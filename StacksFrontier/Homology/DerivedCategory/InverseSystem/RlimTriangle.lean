@@ -115,8 +115,6 @@ end
 open CategoryTheory Limits DerivedCategory Opposite
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-
 namespace Rlim
 
 universe u

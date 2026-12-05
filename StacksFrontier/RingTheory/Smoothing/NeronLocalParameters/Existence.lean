@@ -456,8 +456,7 @@ private lemma exists_basis_of_away_algEquiv (S : NeronSituation) {f : S.A}
   let D := Localization.Away F
   let : Algebra B D := ((eF.symm.toRingHom).comp (algebraMap B C)).toAlgebra
   let eFB : D ≃ₐ[B] C :=
-    { __ := eF
-      commutes' := fun b => eF.apply_symm_apply _ }
+    AlgEquiv.ofCommutes (eF : D ≃+* C) fun b => eF.apply_symm_apply _
   have : IsLocalization.Away z D :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers z) eFB.symm
   have : IsScalarTower S.R B D := IsScalarTower.of_algebraMap_eq fun r => by

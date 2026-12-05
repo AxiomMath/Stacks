@@ -257,7 +257,7 @@ theorem homOfExtensionIso_base_comm :
     change (Q.i ≫ Q.f').hom.base = (f ≫ t).hom.base
     rw [Q.comm]
   refine InducedCategory.hom_ext (PresheafedSpace.Hom.ext _ _ hw ?_)
-  ext V z
+  ext ⟨V⟩ z
   have hR : (E.toDeformationSolution.f'.hom.c.app (op V)).hom z =
       (ψ.inv.hom.hom.app _).hom ((thickeningBaseTranspose Q.f' (f ≫ t) Q.comm).hom.app (op V) z) :=
     congrArg (fun φ => (φ.hom.app (op V)).hom z) hb

@@ -402,7 +402,7 @@ theorem module_finite_L₁ (D : IntegralClosureBaseChange A B K L K₁) :
       (Ideal.Quotient.mkₐ L (nilradical (L ⊗[K] K₁))).toLinearMap
       Ideal.Quotient.mk_surjective
   exact Module.Finite.equiv
-    (AlgEquiv.ofRingEquiv (f := D.eL₁.toRingEquiv) D.eL₁_left).symm.toLinearEquiv
+    (AlgEquiv.ofCommutes D.eL₁.toRingEquiv D.eL₁_left).symm.toLinearEquiv
 
 /-- **A package's compositum is the localisation of `B₁` away from a uniformizer.**
 
@@ -493,7 +493,7 @@ theorem exists_surjective_ringHom_compositum
     Stacks.DiscreteValuationRing.EppLevelInduction.exists_ringEquiv_tensorCancel_includeRight K K₁
       K₂ L
   let e₁ : D₁.L₁ ≃ₐ[K₁] ((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) :=
-    AlgEquiv.ofRingEquiv (f := D₁.eL₁.toRingEquiv) D₁.eL₁_right
+    AlgEquiv.ofCommutes D₁.eL₁.toRingEquiv D₁.eL₁_right
   let e₂ : (D₁.L₁ ⊗[K₁] K₂) ≃ₐ[K₁] (((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) ⊗[K₁] K₂) :=
     Algebra.TensorProduct.congr e₁ AlgEquiv.refl
   let cr := Stacks.DiscreteValuationRing.EppLevelInduction.reductionRingEquiv _ _ c
@@ -627,7 +627,6 @@ theorem isWeakSolution_of_totallyRamified
     [Module.Finite D₁.B₁ D₂.B₁]
     [Module.Flat D₁.B₁ D₂.B₁] [Module.Flat D₂.A₁ D₂.B₁]
     [IsDomain D₁.A₁] [IsDiscreteValuationRing D₁.A₁] [IsFractionRing D₁.A₁ K₁]
-    [IsDedekindDomain D₂.A₁]
     [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂] [IsScalarTower K K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
@@ -759,7 +758,6 @@ theorem isWeakSolution_of_totallyRamified_compositum
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₂.A₁ D₂.B₁] [Module.Flat D₂.A₁ D₂.B₁]
     [IsDomain D₁.A₁] [IsDiscreteValuationRing D₁.A₁] [IsFractionRing D₁.A₁ K₁]
-    [IsDedekindDomain D₂.A₁]
     [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]

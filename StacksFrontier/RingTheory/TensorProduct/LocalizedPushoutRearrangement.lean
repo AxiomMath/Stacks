@@ -434,9 +434,9 @@ include hgf hfg hf in
 `A`-module `M`. -/
 def baseCongr : B₁ ⊗[A] M ≃ₗ[A] B₂ ⊗[A] M :=
   TensorProduct.congr
-    (AlgEquiv.ofRingEquiv (f :=
+    (AlgEquiv.ofCommutes
       { toFun := f, invFun := g, left_inv := hgf, right_inv := hfg,
-        map_mul' := f.map_mul, map_add' := f.map_add }) hf).toLinearEquiv
+        map_mul' := f.map_mul, map_add' := f.map_add } hf).toLinearEquiv
     (LinearEquiv.refl A M)
 
 include hgf hfg hf in

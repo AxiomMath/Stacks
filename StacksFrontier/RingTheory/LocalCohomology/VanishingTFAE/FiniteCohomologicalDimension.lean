@@ -192,7 +192,7 @@ private theorem bijective_comp_counit_localCohomology (I : Ideal A) (hI : I.FG)
       exact (adj.homEquiv_counit _ _ g).symm
     rw [this]
     exact (adj.homEquiv ⟨W, hW⟩ X).symm.bijective
-  exact (P.fullyFaithfulι.homEquiv.bijective.of_comp_iff _).mp hcomp
+  exact (P.fullyFaithfulι.homEquiv.bijective.of_comp_iff (· ≫ adj.counit.app X)).mp hcomp
 
 /-- **Uniqueness of the coreflection.** If `Y` has `I`-power-torsion cohomology and `a : Y ⟶ X`
 is universal among maps to `X` from objects with `I`-power-torsion cohomology, then `Y` is

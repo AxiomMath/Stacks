@@ -23,10 +23,7 @@ an isomorphism of the fibre over `Z`.
 
 @[expose] public section
 
--- Needed throughout: the transfer lemmas below relate `p` and `P.ι ⋙ p`, and the instance
--- arguments of `IsHomLift` and `IsCartesian` are only found after unfolding the composite.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite
@@ -70,6 +67,7 @@ private lemma eq_pullbackFiberHom_iff (α : y ⟶ y') (b : Z ⟶ W)
   exact Fiber.hom_ext (IsCartesian.map_uniq p b (IsPreFibered.pullbackMap y'.property b)
     (IsPreFibered.pullbackMap y.property b ≫ Fiber.fiberInclusion.map α) _ hβ)
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- The equation that determines `pullbackFiberHom α b`: composed with the chosen cartesian lift
 of `b` at `y'` it is the chosen cartesian lift of `b` at `y` followed by `α`. -/
 @[reassoc (attr := simp)]
@@ -158,6 +156,7 @@ lemma pullbackFiberHomEquiv_apply_coe {V Z : 𝒮} (u : p.Fiber Z) (x : p.Fiber 
     (pullbackFiberHomEquiv u x ε χ).val =
       Fiber.fiberInclusion.map χ ≫ IsPreFibered.pullbackMap x.property ε := rfl
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- The defining property of the inverse bijection: the morphism of the fibre it produces,
 composed with the chosen cartesian lift, is the given morphism over `ε`. -/
 @[reassoc (attr := simp)]

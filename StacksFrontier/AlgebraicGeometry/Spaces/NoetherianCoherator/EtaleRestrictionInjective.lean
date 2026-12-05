@@ -72,7 +72,8 @@ theorem exists_injective_iso_pullback_of_etale {X Y : Scheme.{u}} [IsAffine X] [
     Module.injective_object_of_injective_module _ _
   have hI' : Injective I' := hI''
   exact ⟨eX.functor.obj I', eX.functor.injective_obj I', ⟨(Scheme.Modules.pullback f).mapIso
-      ((ObjectProperty.ι _).mapIso (eY.counitIso.app G).symm ≪≫
+      ((ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)).mapIso
+          (eY.counitIso.app G).symm ≪≫
         (affineQuasicoherentModulesEquivCompι Y).app I) ≪≫
     Stacks.AlgebraicGeometry.AffineTilde.tildeOfPullbackIsoApp f I ≪≫
     ((affineQuasicoherentModulesEquivCompι X).app I').symm⟩⟩
@@ -93,7 +94,8 @@ private def representedZariskiModuleIsoInverseObj (T : BigFppfOver B S hS)
   (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
     ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso
-      ((ObjectProperty.ι _).mapIso
+      ((ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+          (representedStructureRingSheaf B S hS T))).mapIso
         ((representedQuasicoherentSchemeEquivalence B S hS T).counitIso.app F).symm)) ≪≫
     representedZariskiModuleQuasicoherentSchemeIso B S hS T _
 

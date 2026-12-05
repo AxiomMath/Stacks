@@ -274,8 +274,8 @@ private theorem h1CotangentMap_liftBaseChange_bijective
   let _ : Algebra (ULift.{max v w} S) (ULift.{max v w} k) := ULift.algebra
   have : IsScalarTower Λ S' k' := IsScalarTower.of_algebraMap_eq fun x =>
     congrArg ULift.up (IsScalarTower.algebraMap_apply Λ S k x)
-  let eS : S ≃ₐ[Λ] S' := { ULift.ringEquiv.symm with commutes' := fun _ => rfl }
-  let eK : k ≃ₐ[Λ] k' := { ULift.ringEquiv.symm with commutes' := fun _ => rfl }
+  let eS : S ≃ₐ[Λ] S' := AlgEquiv.ofCommutes ULift.ringEquiv.symm (fun _ => rfl)
+  let eK : k ≃ₐ[Λ] k' := AlgEquiv.ofCommutes ULift.ringEquiv.symm (fun _ => rfl)
   have : Algebra.IsSeparable S' k' := Algebra.IsSeparable.of_equiv_equiv
     (A₁ := S) (B₁ := k) (A₂ := S') (B₂ := k') eS.toRingEquiv eK.toRingEquiv (by ext; rfl)
   let S'₁ := Algebra.H1Cotangent.mapEquiv Λ S S' eS

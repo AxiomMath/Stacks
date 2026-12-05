@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.Presentable.StrongGenerator
 public import StacksFrontier.AlgebraicGeometry.ProEtale.IndZariski.Basic
 public import StacksFrontier.AlgebraicGeometry.ProEtale.IndZariski
 public import StacksFrontier.RingTheory.ColimitPresentation.Canonical
+import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 
 /-!
 # Local isomorphisms as a morphism property, and the composition of ind-Zariski maps

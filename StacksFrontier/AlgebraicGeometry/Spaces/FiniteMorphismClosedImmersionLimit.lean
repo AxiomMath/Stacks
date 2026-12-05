@@ -264,7 +264,7 @@ theorem exists_integralFiniteSystem_isClosedImmersion_of_isFinite
   obtain ⟨I, _, _, _, D, t, ⟨ht⟩, hD, hsurj⟩ :=
     exists_directed_algebraSheaf_isFinite_isFinitePresentation_locallySurjective (Y := Ya)
       ⟨pushforwardAlgebra B S hS (Over.mk fa), hAqc⟩ hYqc hYqs hAfin
-  have : IsFiltered I := isFiltered_of_directed_le_nonempty I
+  have : IsFiltered I := inferInstance
   have : IsConnected I := IsFiltered.isConnected I
   have := isIso_toRelativeSpecPoints B S hS (f := fa) haff
   have hspec : ∀ i : I,

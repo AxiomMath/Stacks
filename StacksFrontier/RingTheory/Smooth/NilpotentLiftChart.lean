@@ -58,8 +58,7 @@ theorem exists_smooth_chart_of_isSmoothAt
   have hfpT : @FinitePresentation B' T _ _ tSm.toAlgebra := by
     let algCT : Algebra C T := Algebra.TensorProduct.rightAlgebra
     have hfpCT : FinitePresentation C T :=
-      FinitePresentation.equiv
-        { (Algebra.TensorProduct.comm B' C S₁) with commutes' := fun c => rfl }
+      FinitePresentation.equiv (Algebra.TensorProduct.commRight B' C S₁)
     have htower : @IsScalarTower B' C T t.toAlgebra.toSMul algCT.toSMul tSm.toAlgebra.toSMul :=
       @IsScalarTower.of_algebraMap_eq B' C T _ _ _ t.toAlgebra algCT tSm.toAlgebra fun _ => rfl
     exact @FinitePresentation.trans B' C T _ _ t.toAlgebra _ tSm.toAlgebra algCT htower

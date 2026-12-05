@@ -139,7 +139,7 @@ theorem Algebra.trdeg_eq_of_ringEquiv
     simp
   let := hAlgebraic
   have hIso : Algebra.trdeg K L = Algebra.trdeg K L' :=
-    AlgEquiv.trdeg_eq (AlgEquiv.ofRingEquiv (f := eL) (by intro a; rfl))
+    AlgEquiv.trdeg_eq (AlgEquiv.ofCommutes eL (by intro a; rfl))
   have hTower := trdeg_add_eq K K' (A := L')
   rw [trdeg_eq_zero, zero_add] at hTower
   exact hIso.trans hTower.symm
@@ -303,7 +303,7 @@ theorem residueFieldMap_affine_compatible
   have hMap : IsLocalRing.ResidueField.map (localMap.comp eSring.toRingHom) =
       IsLocalRing.ResidueField.map (eXring.toRingHom.comp (f.stalkMap x).hom) := by
     ext z
-    refine Quotient.inductionOn' z fun a => ?_
+    refine Quotient.inductionOn z fun a => ?_
     change IsLocalRing.ResidueField.map (localMap.comp eSring.toRingHom)
         (IsLocalRing.residue (S.presheaf.stalk (f x)) a) =
       IsLocalRing.ResidueField.map (eXring.toRingHom.comp (f.stalkMap x).hom)

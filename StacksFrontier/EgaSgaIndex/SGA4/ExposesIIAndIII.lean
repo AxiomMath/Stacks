@@ -6,6 +6,7 @@ import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Algebra.Category.MonCat.Adjunctions
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.CategoryTheory.Adjunction.Triple
+import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 import Mathlib.CategoryTheory.EquivalenceRelation
 import Mathlib.CategoryTheory.Generator.Sheaf
 import Mathlib.CategoryTheory.Monoidal.Grp
@@ -48,9 +49,10 @@ add_to_sga "4 II 1.1.1" CategoryTheory.GrothendieckTopology.sieves
 add_to_sga "4 II 1.1.1" CategoryTheory.GrothendieckTopology.superset_covering
 add_to_sga "4 II 1.1.1" "empty intersection" CategoryTheory.GrothendieckTopology.top_mem
 add_to_sga "4 II 1.1.1" "empty intersection" CategoryTheory.GrothendieckTopology.top_mem'
-add_to_sga "4 II 1.1.1" "partial" CategoryTheory.isCofilteredOrEmpty_of_directed_ge
+add_to_sga "4 II 1.1.1" "partial" CategoryTheory.instIsCofilteredOrEmptyOfIsCodirectedOrder
 add_to_sga "4 II 1.1.1" "partial" CategoryTheory.isCofilteredOrEmpty_of_semilatticeInf
-add_to_sga "4 II 1.1.1" "more general" CategoryTheory.isCofiltered_of_directed_ge_nonempty
+add_to_sga "4 II 1.1.1" "more general"
+  CategoryTheory.instIsCofilteredOfIsCodirectedOrderOfNonempty
 add_to_sga "4 II 1.1.1" "more general" CategoryTheory.isCofiltered_of_semilatticeInf_nonempty
 add_to_sga "4 II 1.1.2" CategoryTheory.GrothendieckTopology.instLEGrothendieckTopology
 add_to_sga "4 II 1.1.2" CategoryTheory.GrothendieckTopology.instPartialOrder
@@ -314,7 +316,6 @@ add_to_sga "4 II 6.7" "AB5, small constant ring" CategoryTheory.Sheaf.ab5ofSize
 add_to_sga "4 II 6.7" "special case" CategoryTheory.Sheaf.instIsGrothendieckAbelian
 add_to_sga "4 II 6.7" "special case" PresheafOfModules.instAbelian
 add_to_sga "4 II 6.7" "special case" PresheafOfModules.instIsGrothendieckAbelian
-add_to_sga "4 II 6.7" "special case" TopCat.Sheaf.instAbelian
 add_to_sga "4 II 6.8" "special case" CategoryTheory.Sheaf.freeYoneda
 add_to_sga "4 II 6.9" "Remark 6.9, special case" AddCommGrpCat.enoughInjectives
 add_to_sga "4 II 6.9" CategoryTheory.AB4Star

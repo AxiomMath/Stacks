@@ -197,7 +197,7 @@ public theorem tensorSquare (A : Type u) [CommRing A] :
     Functor.prod'_ε_fst, Functor.LaxMonoidal.id_ε, Functor.prod'_ε_snd, tensorHom_id,
     whiskerRight_id, Category.id_comp, Iso.hom_inv_id, Functor.prod'_η_fst,
     Functor.OplaxMonoidal.id_η, Functor.prod'_η_snd, ModuleCat.hom_hom_leftUnitor,
-    ModuleCat.MonoidalCategory.leftUnitor_inv_apply, LinearEquiv.coe_coe, pow_two]
+    ModuleCat.MonoidalCategory.leftUnitor_inv_apply, LinearEquiv.coe_toLinearMap, pow_two]
   change TensorProduct.lid A A ((a * 1) ⊗ₜ[A] (a * 1)) = a * a
   simp [smul_eq_mul]
 

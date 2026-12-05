@@ -433,10 +433,9 @@ theorem curvePointInertiaStalkInput : CurvePointInertiaStalkInput.{u} := by
             (CommRingCat.ofHom τ0.toRingHom) (CommRingCat.ofHom ι') (𝟙 _)
             (by rw [Spec.map_id, Category.id_comp]; exact h1)
         let τK : Ω ≃ₐ[V.obj.residueField (genericPoint V.obj)] Ω :=
-          { τ0.toRingEquiv with
-            commutes' := fun c => by
-              change τ0 (algebraMap _ Ω c) = algebraMap _ Ω c
-              rw [← RingHom.congr_fun hγ c, RingHom.comp_apply, hτι] }
+          AlgEquiv.ofCommutes τ0.toRingEquiv fun c => by
+            change τ0 (algebraMap _ Ω c) = algebraMap _ Ω c
+            rw [← RingHom.congr_fun hγ c, RingHom.comp_apply, hτι]
         have hspec : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τK.toRingEquiv).op).hom =
             α.hom := by rw [hα]; rfl
         have hαx : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τK.toRingEquiv).op).hom ≫

@@ -81,7 +81,7 @@ private theorem tame_of_unram {R K M : Type*} [CommRing R] [IsLocalRing R] [Fiel
     [Module.Finite K M] [Algebra.IsSeparable K M]
     (h : ∀ m : Ideal (integralClosure R M), m.IsMaximal →
       ∀ _ : m.LiesOver (IsLocalRing.maximalIdeal R),
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal R) m = 1 ∧
+        m.ramificationIdx R = 1 ∧
           @Algebra.IsSeparable (R ⧸ IsLocalRing.maximalIdeal R) (integralClosure R M ⧸ m) _ _
             (Ideal.Quotient.algebraOfLiesOver m (IsLocalRing.maximalIdeal R))) :
     Stacks.KummerExtension.IsTamelyRamified R K M := by
@@ -115,26 +115,24 @@ private theorem exists_common_exponent
     (htame : IsTamelyRamifiedWithRespectTo A K L) :
     ∃ e₀ : ℕ, 1 ≤ e₀ ∧ IsUnit (e₀ : ResidueField A) ∧
       ∀ m : Ideal (integralClosure A L), m.IsMaximal → m.LiesOver (IsLocalRing.maximalIdeal A) →
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m ∣ e₀ := by
+        m.ramificationIdx A ∣ e₀ := by
   classical
   let B := integralClosure A L
   have : IsDedekindDomain B := integralClosure.isDedekindDomain A K L
   have : Module.IsTorsionFree A B := Module.isTorsionFree_iff_algebraMap_injective.mpr
     (algebraMap_injective_of_field_isFractionRing A B K L)
-  have hpne : IsLocalRing.maximalIdeal A ≠ ⊥ := IsDiscreteValuationRing.not_a_field A
   let S : Set (Ideal B) := {m | m.IsMaximal ∧ m.LiesOver (IsLocalRing.maximalIdeal A)}
   have hS : S.Finite := (IsDedekindDomain.primesOver_finite (IsLocalRing.maximalIdeal A) B).subset
     fun m hm => ⟨hm.1.isPrime, hm.2⟩
-  refine ⟨∏ m ∈ hS.toFinset, Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m, ?_, ?_, ?_⟩
+  refine ⟨∏ m ∈ hS.toFinset, m.ramificationIdx A, ?_, ?_, ?_⟩
   · refine Nat.one_le_iff_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun m hm => ?_)
-    obtain ⟨hmax, hlies⟩ := hS.mem_toFinset.mp hm
-    have := hmax.isPrime
-    exact Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m hpne
+    have := (hS.mem_toFinset.mp hm).1.isPrime
+    exact (m.ramificationIdx_pos A).ne'
   · rw [Nat.cast_prod, isUnit_iff_ne_zero]
     refine Finset.prod_ne_zero_iff.mpr fun m hm => ?_
     obtain ⟨hmax, hlies⟩ := hS.mem_toFinset.mp hm
     have := hmax.isPrime
-    have hne := Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m hpne
+    have hne := (m.ramificationIdx_pos A).ne'
     obtain ⟨-, hchar⟩ := htame m hmax hlies
     intro h0
     have hdvd := (ringChar.spec (ResidueField A) _).mp h0
@@ -210,7 +208,7 @@ private theorem tame_of_has
         have hx' : x ∉ IsLocalRing.maximalIdeal (A1 K π e) := hmeq ▸ hx
         exact IsLocalRing.notMem_maximalIdeal.mp hx'
       let σ : A1 K π e ≃+* Localization.AtPrime m :=
-        (IsLocalization.atUnits (A1 K π e) m.primeCompl hunits).toRingEquiv
+        IsLocalization.atUnits (A1 K π e) m.primeCompl (S := Localization.AtPrime m) hunits
       have htower := IsLocalization.localization_isScalarTower_of_submonoid_le
         (Localization.AtPrime m) (K1 K π e) m.primeCompl
           (nonZeroDivisors (integralClosure A (K1 K π e))) m.primeCompl_le_nonZeroDivisors
@@ -335,10 +333,9 @@ private theorem formallySmooth_tensor_factor
     rw [← hdF i a]
     exact (hg' (1 ⊗ₜ[K] a)).trans (htF a)
   let gB : H i ≃ₐ[B] E :=
-    { g.toRingEquiv with
-      commutes' := fun b => by
-        change g (algebraMap B (H i) b) = algebraMap B E b
-        rw [hdB i b, hgL, ← IsScalarTower.algebraMap_apply B L E] }
+    AlgEquiv.ofCommutes g.toRingEquiv fun b => by
+      change g (algebraMap B (H i) b) = algebraMap B E b
+      rw [hdB i b, hgL, ← IsScalarTower.algebraMap_apply B L E]
   let c : integralClosure B (H i) ≃ₐ[B] integralClosure B E := gB.mapIntegralClosure
   obtain ⟨fᵢ, hfᵢ, hfᵢA, hformal⟩ := hloc i
   have hcf (z : integralClosure A F) : c (fᵢ z) = f z := by
@@ -375,11 +372,11 @@ private noncomputable def quotientEquivResidue
     [Algebra A C] [Algebra C T] [Algebra A T] [IsScalarTower A C T]
     (n : Ideal C) [n.IsMaximal] [IsLocalization.AtPrime T n] [IsLocalRing T] :
     (C ⧸ n) ≃ₐ[A] IsLocalRing.ResidueField T :=
-  { IsLocalization.AtPrime.equivQuotMaximalIdeal n T with
-    commutes' := fun a => by
+  AlgEquiv.ofCommutes (IsLocalization.AtPrime.equivQuotMaximalIdeal n T).toRingEquiv
+    fun a => by
       change Ideal.Quotient.mk _ (algebraMap C T (algebraMap A C a)) =
         Ideal.Quotient.mk _ (algebraMap A T a)
-      rw [← IsScalarTower.algebraMap_apply A C T] }
+      rw [← IsScalarTower.algebraMap_apply A C T]
 
 private theorem finite_residue_of_localization
     (A C T : Type*) [CommRing A] [CommRing C] [CommRing T]
@@ -419,17 +416,15 @@ theorem isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable
     [Module.IsTorsionFree A C] (n : Ideal C) [n.IsMaximal]
     [n.LiesOver (IsLocalRing.maximalIdeal A)] :
     Algebra.IsUnramifiedAt A n ↔
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) n = 1 ∧
+      n.ramificationIdx A = 1 ∧
       @Algebra.IsSeparable (A ⧸ IsLocalRing.maximalIdeal A) (C ⧸ n) _ _
         (Ideal.Quotient.algebraOfLiesOver n (IsLocalRing.maximalIdeal A)) := by
   let p := IsLocalRing.maximalIdeal A
   let _ := Localization.AtPrime.algebraOfLiesOver p n
-  have hn : n ≠ ⊥ :=
-    Ideal.ne_bot_of_liesOver_of_ne_bot (IsDiscreteValuationRing.not_a_field A) n
-  rw [Algebra.isUnramifiedAt_iff_map_eq A p n,
-    Algebra.isSeparable_residueField_iff,
-    Ideal.IsDedekindDomain.ramificationIdx'_eq_one_iff hn (Ideal.map_le_of_le_comap
-      (Ideal.over_def n p).le)]
+  rw [Algebra.isUnramifiedAt_iff_map_eq A p n, Algebra.isSeparable_residueField_iff,
+    Ideal.ramificationIdx_eq p n, ENat.toNat_eq_iff_eq_natCast, Nat.cast_one,
+    Module.length_eq_one_iff, isSimpleModule_iff_isCoatom, ← Ideal.isMaximal_def,
+    IsLocalRing.isMaximal_iff]
   exact and_comm
 
 private theorem isLocalHom_localization
@@ -455,19 +450,14 @@ private theorem tame_localization
     (hs : @Algebra.IsSeparable (A ⧸ IsLocalRing.maximalIdeal A) (B ⧸ m) _ _
       (Ideal.Quotient.algebraOfLiesOver m (IsLocalRing.maximalIdeal A)))
     (hc : ringChar (A ⧸ IsLocalRing.maximalIdeal A) = 0 ∨
-      Nat.Coprime (ringChar (A ⧸ IsLocalRing.maximalIdeal A))
-        (Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m)) :
-    (ramificationIndex A T =
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m) ∧
+      Nat.Coprime (ringChar (A ⧸ IsLocalRing.maximalIdeal A)) (m.ramificationIdx A)) :
+    (ramificationIndex A T = m.ramificationIdx A) ∧
     (ringChar (IsLocalRing.ResidueField A) = 0 ∨
       Nat.Coprime (ringChar (IsLocalRing.ResidueField A)) (ramificationIndex A T) ∧
         Algebra.IsTranscendentalSeparable
           (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField T)) := by
-  have he : ramificationIndex A T =
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
-    rw [ramificationIndex_eq_ramificationIdx A T,
-      Ideal.ramificationIdx'_eq_ramificationIdx _ _ (IsDiscreteValuationRing.not_a_field A)]
-    exact ramificationIdx_atPrime A B T m
+  have he : ramificationIndex A T = m.ramificationIdx A :=
+    (ramificationIndex_eq_ramificationIdx A T).trans (ramificationIdx_atPrime A B T m)
   refine ⟨he, ?_⟩
   rcases hc with hc | hc
   · exact Or.inl hc
@@ -516,8 +506,7 @@ private theorem isUnramified_tensor_factor
     (htame : IsTamelyRamifiedWithRespectTo A K L)
     (hdiv : ∀ m : Ideal (integralClosure A L), m.IsMaximal →
       m.LiesOver (IsLocalRing.maximalIdeal A) →
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m ∣
-        (IsLocalRing.maximalIdeal (integralClosure A F)).ramificationIdx A) :
+      m.ramificationIdx A ∣ (IsLocalRing.maximalIdeal (integralClosure A F)).ramificationIdx A) :
     IsUnramifiedWithRespectTo (integralClosure A F) F E := by
   classical
   let B := integralClosure A L
@@ -736,14 +725,8 @@ private theorem tame_has_overfields
     change q (f ⊗ₜ[K] 1) = algebraMap F E f
     exact q.commutes f
   have hr : (IsLocalRing.maximalIdeal A₁).ramificationIdx A = e := by
-    obtain ⟨m, hm, hlo, _, hr⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K π e he hπ
-    have hm' : m = IsLocalRing.maximalIdeal A₁ := IsLocalRing.eq_maximalIdeal hm
-    subst m
-    have := hlo
-    have : Module.IsTorsionFree A A₁ := Module.isTorsionFree_iff_algebraMap_injective.mpr
-      (algebraMap_injective_of_field_isFractionRing A A₁ K F)
-    rw [← Ideal.ramificationIdx'_eq_ramificationIdx _ _ (IsDiscreteValuationRing.not_a_field A)]
-    exact hr
+    obtain ⟨m, hm, -, -, hr⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K π e he hπ
+    rwa [IsLocalRing.eq_maximalIdeal hm] at hr
   have hunram : IsUnramifiedWithRespectTo A₁ F E :=
     isUnramified_tensor_factor A K L F E t ht htL htF htame (by
       intro m hm hlo

@@ -687,12 +687,11 @@ private lemma mem_inertia_of_inertiaRefinementIndexShift_eq {R' S : Type*} [Comm
   have hβS_alg : βS = algebraMap p'.ResidueField qS.ResidueField := rfl
   have hβi_alg : βi = algebraMap p'.ResidueField qi.ResidueField := rfl
   let eResAlg : qS.ResidueField ≃ₐ[p'.ResidueField] qi.ResidueField :=
-    { toRingEquiv := eRes
-      commutes' := fun x => by
-        rw [← hβS_alg, ← hβi_alg]
-        have hx := congrArg (fun φ : p'.ResidueField →+* qi.ResidueField => φ x) hβ
-        change Ideal.ResidueField.map qS qi ρ hqScomap (βS x) = βi x
-        simpa only [RingHom.comp_apply] using hx }
+    AlgEquiv.ofCommutes eRes fun x => by
+      rw [← hβS_alg, ← hβi_alg]
+      have hx := congrArg (fun φ : p'.ResidueField →+* qi.ResidueField => φ x) hβ
+      change Ideal.ResidueField.map qS qi ρ hqScomap (βS x) = βi x
+      simpa only [RingHom.comp_apply] using hx
   have hpureQS : IsPurelyInseparable p'.ResidueField qS.ResidueField :=
     eResAlg.symm.isPurelyInseparable
   intro x
@@ -1035,11 +1034,9 @@ public theorem exists_etale_away_fixedPoints_inertia (q : Ideal R) [q.IsPrime] :
     φ.toRingHom hφ
   let : Algebra RI (R' ⊗[RG] RI) := Algebra.TensorProduct.rightAlgebra
   let eRI : (R' ⊗[RG] RI) ≃ₐ[RI] SI :=
-    { toRingEquiv := (AlgEquiv.ofBijective φ hφbij).toRingEquiv
-      commutes' := fun r => Subtype.ext (hφ 1 r) }
-  have : Algebra.Etale RI (R' ⊗[RG] RI) := Algebra.Etale.of_equiv
-    ({ toRingEquiv := (Algebra.TensorProduct.comm RG RI R').toRingEquiv
-       commutes' := fun _ => rfl } : (RI ⊗[RG] R') ≃ₐ[RI] (R' ⊗[RG] RI))
+    AlgEquiv.ofCommutes (AlgEquiv.ofBijective φ hφbij).toRingEquiv fun r => Subtype.ext (hφ 1 r)
+  have : Algebra.Etale RI (R' ⊗[RG] RI) :=
+    Algebra.Etale.of_equiv (Algebra.TensorProduct.commRight RG RI R')
   have : Algebra.Etale RI SI := Algebra.Etale.of_equiv eRI
   let d : SI := ⟨e' f, fun g => by
     change g.val • e' f = e' f

@@ -160,7 +160,7 @@ private theorem periodicDeterminant_localized_quotient_eq_moduleSymbol
     dsimp [eLocalized, e0, localizedQuotientIdealEquiv]
     rw [hqmk, Submodule.mapQ_apply]
     simp only [localizedRingModuleEquiv, LocalizedModule.mkLinearMap_apply,
-      LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+      LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
       LocalizedModule.equivTensorProduct_apply_mk, LinearEquiv.ofBijective_apply,
       LinearMap.coe_mk, AddHom.coe_mk, TensorProduct.rid_tmul, one_smul,
       Ideal.Quotient.mk_eq_mk, map_one, Iq]

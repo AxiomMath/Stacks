@@ -97,7 +97,7 @@ theorem isAssociatedPoint_asFiber_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
         f.stalkFibreIdeal (f.fiberι (f x) (f.asFiber x)))
       ≃ₐ[X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))]
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
-    AlgEquiv.ofRingEquiv (f := Classical.choose (quotientStalk_bridge f x)) fun a => heR a
+    AlgEquiv.ofCommutes (Classical.choose (quotientStalk_bridge f x)) fun a => heR a
   refine (Stacks.FibreStalkModule.isAssociatedPrimeStacks_maximalIdeal_congr
     ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
     (quotientBaseChangeStalkEquiv _ eAlg eL).symm.toAddEquiv (fun r m => ?_) hsurj).symm

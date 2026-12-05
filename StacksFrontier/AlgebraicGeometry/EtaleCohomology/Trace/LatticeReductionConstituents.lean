@@ -140,8 +140,8 @@ theorem hasConstituentsIn_self_of_isSemisimpleModule (i : ι) [IsSemisimpleModul
   refine ⟨W.subtype ∘ₗ C.subtype ∘ₗ e.symm.toLinearMap,
     q ∘ₗ W.projectionOnto D hD, ?_⟩
   ext s
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, LinearMap.id_coe,
-    id_eq]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearMap.id_coe, id_eq]
   rw [show W.projectionOnto D hD (W.subtype (C.subtype (e.symm s))) = C.subtype (e.symm s) from
     Submodule.projectionOnto_apply_left _ _, Submodule.subtype_apply, he, e.apply_symm_apply]
 
@@ -258,7 +258,7 @@ theorem HasConstituentsIn.prop (P : ∀ (X : Type v) [AddCommGroup X] [Module A 
   rcases subsingleton_or_nontrivial X with hs | hnt
   · exact hzero X hs
   have : IsArtinian A X := isArtinian_of_finite
-  have : IsStronglyAtomic (Submodule A X) := instIsStronglyAtomicOfWellFoundedLT
+  have : IsStronglyAtomic (Submodule A X) := WellFoundedLT.isStronglyAtomic
   obtain ⟨S, hS⟩ := IsAtomic.eq_bot_or_exists_atom_le (⊤ : Submodule A X) |>.resolve_left
     (by simp) |>.imp fun _ h => h.1
   have : IsSimpleModule A S := (isSimpleModule_iff_isAtom).2 hS

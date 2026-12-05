@@ -191,7 +191,7 @@ noncomputable def rebaseArtinianAlgebra
       algebra := inferInstance
       isArtinianRing := B.isArtinianRing
       isLocalRing := B.isLocalRing
-      residueEquiv := AlgEquiv.ofRingEquiv (f := B.residueEquiv.toRingEquiv) (fun a => by
+      residueEquiv := AlgEquiv.ofCommutes B.residueEquiv.toRingEquiv (fun a => by
         change B.residueEquiv (residue B (g a)) = algebraMap Λ' k a
         exact hg a) }
 
@@ -224,7 +224,7 @@ noncomputable def rebaseCompleteLocalAlgebra
       commRing := A.commRing
       algebra := inferInstance
       completeLocal := A.completeLocal
-      residueEquiv := AlgEquiv.ofRingEquiv (f := A.residueEquiv.toRingEquiv) (fun a => by
+      residueEquiv := AlgEquiv.ofCommutes A.residueEquiv.toRingEquiv (fun a => by
         change A.residueEquiv (residue A (g a)) = algebraMap Λ' k a
         exact hg a) }
 
@@ -318,14 +318,15 @@ noncomputable def completeLocalAlgIsoOfRingEquiv
     (hres : ∀ a : A,
       B.residueEquiv (residue B (e a)) = A.residueEquiv (residue A a)) : A ≅ B := by
   let forward : A ⟶ B := {
-    hom := AlgHom.mk e.toRingHom halg
+    hom := { e.toRingHom with commutes' := halg }
     isLocal := ⟨fun a ha => (MulEquiv.isUnit_map e).mp ha⟩
     residue_comm := hres }
   let backward : B ⟶ A := {
-    hom := AlgHom.mk e.symm.toRingHom (fun a => by
-      change e.symm (algebraMap Λ B a) = algebraMap Λ A a
-      rw [← halg a]
-      exact e.symm_apply_apply _)
+    hom := { e.symm.toRingHom with
+      commutes' := fun a => by
+        change e.symm (algebraMap Λ B a) = algebraMap Λ A a
+        rw [← halg a]
+        exact e.symm_apply_apply _ }
     isLocal := ⟨fun a ha => (MulEquiv.isUnit_map e.symm).mp ha⟩
     residue_comm := by
       intro b

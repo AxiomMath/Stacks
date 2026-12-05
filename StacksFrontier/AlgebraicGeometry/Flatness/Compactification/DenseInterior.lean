@@ -241,8 +241,8 @@ separated over the base. -/
 @[ega "IV 11.10.1" "(a) ⇒ (d), special case"]
 theorem hom_ext_of_hasDenseInterior {j k : D.category} (hj : HasDenseInterior D.X j)
     (a b : j ⟶ k) : a = b := by
-  have key (c : j ⟶ k) : j.immersion ≫ CompactificationOf.Hom.map c = k.immersion := by
-    simpa [CompactificationOf.Hom.map] using congrArg (Over.forget D.S).map c.hom.w
+  have key (c : j ⟶ k) : j.immersion ≫ CompactificationOf.Hom.map c = k.immersion :=
+    congrArg (Over.forget D.S).map c.hom.w
   apply ObjectProperty.hom_ext
   apply StructuredArrow.ext
   refine eq_of_isSchemeTheoreticallyDense a.hom.right b.hom.right

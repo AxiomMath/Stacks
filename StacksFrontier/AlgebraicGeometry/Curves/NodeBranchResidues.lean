@@ -188,8 +188,8 @@ theorem exists_branchResidues_of_quadraticAlgebra_algEquiv_prod
         (algebraMap k (ResidueField A) c, algebraMap k (ResidueField A) c) := rfl
     rw [h1]
     simp [eκ.commutes]
-  refine ⟨AlgHom.mk ((RingHom.fst k k).comp θ) (fun c => congrArg Prod.fst (hθk c)),
-    AlgHom.mk ((RingHom.snd k k).comp θ) (fun c => congrArg Prod.snd (hθk c)),
+  refine ⟨{ (RingHom.fst k k).comp θ with commutes' := fun c => congrArg Prod.fst (hθk c) },
+    { (RingHom.snd k k).comp θ with commutes' := fun c => congrArg Prod.snd (hθk c) },
     fun a => (congrArg Prod.fst (hθa a)).trans (congrArg Prod.snd (hθa a)).symm, ?_⟩
   intro hcon
   obtain ⟨t, ht⟩ := Ideal.Quotient.mk_surjective (I := J) (e.symm (1, 0))
@@ -378,8 +378,8 @@ theorem exists_branchResidues_of_algEquiv {k : Type u} {A S T : Type*} [Field k]
     intro ε c
     rw [htow c, E.commutes, ← IsScalarTower.algebraMap_apply]
     exact ε.commutes c
-  refine ⟨AlgHom.mk (ε₁.toRingHom.comp E.toAlgHom.toRingHom) (key ε₁),
-    AlgHom.mk (ε₂.toRingHom.comp E.toAlgHom.toRingHom) (key ε₂), fun a => ?_, ?_⟩
+  refine ⟨{ ε₁.toRingHom.comp E.toAlgHom.toRingHom with commutes' := key ε₁ },
+    { ε₂.toRingHom.comp E.toAlgHom.toRingHom with commutes' := key ε₂ }, fun a => ?_, ?_⟩
   · change ε₁ (E (algebraMap A S a)) = ε₂ (E (algebraMap A S a))
     rw [E.commutes]
     exact hres a

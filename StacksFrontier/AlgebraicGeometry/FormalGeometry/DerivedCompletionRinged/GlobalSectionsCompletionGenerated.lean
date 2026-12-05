@@ -185,7 +185,8 @@ theorem bijective_precomp_derivedCompletionUnit_app
       (derivedCompletionUnit X I).app L ≫ g) := by
   have ff := ObjectProperty.fullyFaithfulι (IsDerivedComplete.{u, u, u, u} X I)
   have h : Function.Bijective ((fun g : (derivedCompletion X I).obj L ⟶ E ↦
-      (derivedCompletionUnit X I).app L ≫ g) ∘
+      ((derivedCompletionUnit X I).app L ≫ g :
+        L ⟶ (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).obj ⟨E, hE⟩)) ∘
       (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).map
         (X := (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).leftAdjoint.obj L)
         (Y := ⟨E, hE⟩)) := by

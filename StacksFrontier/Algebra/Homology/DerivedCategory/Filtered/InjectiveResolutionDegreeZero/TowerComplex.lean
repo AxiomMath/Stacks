@@ -65,7 +65,7 @@ private noncomputable def towerComplexMap {M N : ℕ → 𝒜} {e : ∀ n : ℕ,
     {hf : ∀ n : ℕ, f n ≫ f (n + 1) = 0} (φ : ∀ n : ℕ, M n ⟶ N n)
     (hφ : ∀ n : ℕ, φ n ≫ f n = e n ≫ φ (n + 1)) :
     towerComplex M e he ⟶ towerComplex N f hf :=
-  HomologicalComplex.extendMap (CochainComplex.ofHom φ (fun i => by simpa using hφ i)) _
+  HomologicalComplex.extendMap (CochainComplex.ofHom φ (fun i => by simpa using (hφ i).symm)) _
 
 private lemma towerComplexMap_f {M N : ℕ → 𝒜} {e : ∀ n : ℕ, M n ⟶ M (n + 1)}
     {he : ∀ n : ℕ, e n ≫ e (n + 1) = 0} {f : ∀ n : ℕ, N n ⟶ N (n + 1)}

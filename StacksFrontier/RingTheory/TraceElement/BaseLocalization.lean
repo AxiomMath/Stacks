@@ -325,7 +325,7 @@ theorem isTraceElement_of_isLocalization_away
   let algMidMf : Algebra FRs.middle (Sf ⊗[R] FR.middle) := algTensor
   have hawayN : IsLocalization.Away (algebraMap S FRs.middle q) FA0sf.middle := by
     have hequiv : (Sf ⊗[R] FR.middle) ≃ₐ[FRs.middle] FA0sf.middle :=
-      AlgEquiv.ofRingEquiv (f := eMiddle.symm.toRingEquiv) (fun _ => rfl)
+      AlgEquiv.ofCommutes eMiddle.symm.toRingEquiv (fun _ => rfl)
     have : IsLocalization.Away (algebraMap S FRs.middle q) (Sf ⊗[R] FR.middle) := hawayMf
     exact IsLocalization.isLocalization_of_algEquiv _ hequiv
   have halg (a : S) (m : FR.middle) :

@@ -424,8 +424,9 @@ def overBaseChangeSquare :
     exact hm.w.symm
   lift {Z} v y w := by
     refine Over.homMk (hm.lift y.left v.left ?_) ?_
-    · simpa only [Over.comp_left, Over.homMk_left, Over.map_map_left, overStructureBase_left]
-        using (congrArg Over.Hom.left w).symm
+    · have hw := congrArg Over.Hom.left w
+      simp only [Over.comp_left, Over.homMk_left, Over.map_map_left, overStructureBase_left] at hw
+      exact hw.symm
     · rw [show ((Over.map a').obj V').hom = V'.hom ≫ a' from rfl, ← Category.assoc, hm.lift_fst]
       exact Over.w y
   lift_q v y w := by

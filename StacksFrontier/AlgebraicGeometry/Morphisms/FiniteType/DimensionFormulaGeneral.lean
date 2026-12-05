@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteType.DimensionFormula
 public import StacksFrontier.AlgebraicGeometry.NormalizationBaseChange.Basic
 public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.ResidueField

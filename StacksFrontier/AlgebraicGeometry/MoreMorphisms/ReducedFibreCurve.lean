@@ -456,10 +456,10 @@ def Scheme.genericExtensionHomSectionsAlgEquiv (U : S.Opens) [Nonempty U] :
   letI := ((S.genericExtensionHom L).app U).hom.toAlgebra
   letI : Algebra Γ(S, U) L :=
     ((algebraMap S.functionField L).comp (algebraMap Γ(S, U) S.functionField)).toAlgebra
-  AlgEquiv.ofRingEquiv
-    (f := ((Spec (.of L)).presheaf.mapIso
+  AlgEquiv.ofCommutes
+    ((Spec (.of L)).presheaf.mapIso
       (eqToIso (Scheme.genericExtensionHom_preimage_eq_top (L := L) U).symm).op ≪≫
-        Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv) fun a ↦ by
+        Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv fun a ↦ by
     have hη : genericPoint S ∈ U :=
       ((genericPoint_spec S).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›)
     have hle : ⊤ ≤ S.fromSpecStalk (genericPoint S) ⁻¹ᵁ U := by

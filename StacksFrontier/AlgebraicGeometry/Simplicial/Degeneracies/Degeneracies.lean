@@ -491,8 +491,7 @@ private def liftedBaseEquivalence (A : Type u) [CommRing A] :
     · letI : Algebra A (F.obj B).right :=
         ((F.obj B).hom.hom.comp ULift.ringEquiv.symm.toRingHom).toAlgebra
       exact CommAlgCat.isoMk
-        { toRingEquiv := RingEquiv.refl B
-          commutes' := fun _ => rfl }
+        (AlgEquiv.ofCommutes (RingEquiv.refl B) fun _ => rfl)
     · intro X Y f
       rfl
   · refine NatIso.ofComponents (fun B => Under.isoMk (Iso.refl _) ?_) ?_

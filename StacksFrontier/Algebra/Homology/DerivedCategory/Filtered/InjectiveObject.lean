@@ -37,7 +37,6 @@ section
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.FilteredObject.InjectiveSplitting

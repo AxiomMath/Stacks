@@ -123,7 +123,7 @@ theorem map_modelRep_eq_conj (g : G) :
         (Pi.basisFun E (Fin m)).toMatrix (modelBasisE b σ hσ) := by
   rw [map_modelRep, ← basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix
     (modelBasisE b σ hσ) (Pi.basisFun E (Fin m)) (modelBasisE b σ hσ) (Pi.basisFun E (Fin m)),
-    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+    LinearMap.toMatrix_eq_toMatrix', Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin]
 
 /-- **An `O_E`-intertwiner from any `O_E`-model of `σ` to the model `σ'`**, and one back, composing
 to a power of `ℓ` both ways. -/

@@ -18,8 +18,8 @@ file proves that if every descent datum in `𝒳` relative to a covering sieve i
 @[expose] public section
 
 -- The declarations below relate `p` and `𝒴.p` through `BasedFunctor.comp`, whose instance
--- arguments are only found after unfolding the composite.
-set_option backward.isDefEq.respectTransparency false
+-- arguments are only found after unfolding the composite; each of them that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
 namespace CategoryTheory
 
@@ -61,6 +61,7 @@ lemma counitInv_naturality {y y' : 𝒴.obj} (m : y ⟶ y') :
     m ≫ e.counitInv y' = e.counitInv y ≫ e.functor.map (e.inverse.map m) :=
   e.counitIso.inv.toNatTrans.naturality m
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 026F (3) transports along an equivalence over `𝒞`.** If every descent datum in `𝒳`
 relative to a covering sieve of `J` is effective, then so is every descent datum in `𝒴`. -/
 theorem hasEffectiveDescent [𝒳.p.IsFibered] [𝒴.p.IsFibered] (J : GrothendieckTopology 𝒞)

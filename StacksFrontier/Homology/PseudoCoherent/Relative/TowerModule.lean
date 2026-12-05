@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import Mathlib.RingTheory.RingHom.Flat
 public import StacksFrontier.Homology.PseudoCoherent.Relative.Locality
 public import StacksFrontier.Homology.PseudoCoherent.Relative.Tower

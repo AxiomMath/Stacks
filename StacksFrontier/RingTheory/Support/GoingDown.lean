@@ -180,7 +180,7 @@ theorem exists_prime_mem_support_comap_eq
     let : Module C M := tor.module
     have hBCM : IsScalarTower B C M := by
       refine ⟨fun b c m => ?_⟩
-      induction c using Quotient.inductionOn' with
+      induction c using Quotient.inductionOn with
       | _ c =>
         change (Ideal.Quotient.mk I (b * c)) • m = b • (Ideal.Quotient.mk I c) • m
         rw [tor.mk_smul, tor.mk_smul, mul_smul]

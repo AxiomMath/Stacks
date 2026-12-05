@@ -388,7 +388,7 @@ noncomputable def cechComplexMap
     (F : Cᵒᵖ ⥤ A) :
     cechComplex G F ⟶ cechComplex E F :=
   CochainComplex.ofHom (fun n ↦ cechComplexMapDegree E G φ F n)
-    (cechComplexMapDegree_comm E G φ F)
+    (fun n ↦ (cechComplexMapDegree_comm E G φ F n).symm)
 
 /-- In degree `n`, the component of `cechComplexMap` indexed by `i` is restriction along
 the map of iterated fibre products induced by `φ`. -/

@@ -178,14 +178,12 @@ private def homUnitNatTrans
       (CategoryTheory.Prod.snd Cᵒᵖ C ⋙ F) ⋙ H) where
   app X := H.map ((η.app X.1.unop).op, 𝟙 (F.obj X.2))
   naturality {X Y} f := by
-    dsimp
-    rw [← H.map_comp, ← H.map_comp]
+    simp only [Functor.comp_map, ← H.map_comp]
     congr 1
-    apply Prod.ext
-    · dsimp
-      simpa only [Functor.id_map, op_comp, Quiver.Hom.op_unop] using
-        congrArg Quiver.Hom.op (η.naturality f.1.unop).symm
-    · simp
+    rw [prod_comp, prod_comp, Prod.mkHom_eq]
+    refine ⟨?_, by simp⟩
+    simpa only [Functor.prod'_map, Functor.comp_map, Functor.op_map, Prod.fst_map, Functor.id_map,
+      op_comp, Quiver.Hom.op_unop] using congrArg Quiver.Hom.op (η.naturality f.1.unop).symm
 
 private lemma hom_reflection_iso
     {R : Type u} [CommRing R] [HasDerivedCategory.{v} (ModuleCat.{w} R)]

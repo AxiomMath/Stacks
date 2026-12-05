@@ -114,10 +114,8 @@ section ZeroObject
 
 variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
-  [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}]
-  [HasWeakSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (f : RingedSite.Hom X Y)
 

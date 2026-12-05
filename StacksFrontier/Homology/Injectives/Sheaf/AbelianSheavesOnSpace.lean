@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Limits
@@ -68,7 +69,6 @@ instance abelianSheaf_enoughInjectives (X : TopCat.{u}) :
   let J := Opens.grothendieckTopology X
   let : HasSheafify J AddCommGrpCat.{max u v} :=
     hasSheafifyEssentiallySmallSite J AddCommGrpCat
-  let : Abelian (TopCat.Sheaf AddCommGrpCat.{max u v} X) := sheafIsAbelian
   exact @IsGrothendieckAbelian.enoughInjectives.{max u v, max u v, max (u + 1) (v + 1)}
     _ _ _ (Sheaf.isGrothendieckAbelian_of_essentiallySmall J AddCommGrpCat)
 

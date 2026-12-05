@@ -295,9 +295,6 @@ private theorem pointsMap_eq_of_pointsMap_comp_eq {P Q V W X : (BigFppfOver B S 
 
 section StepOne
 
--- Instance search for `Mono (j ≫ ψ)` (the simp lemma's side condition) times out.
-attribute [-simp] pullbackSymmetry_hom_of_mono_eq
-
 variable {X Y : AlgebraicSpaces B S hS} {π : X ⟶ Y} {V U U₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {ι : V ⟶ X.obj} {ψ : V ⟶ U} {q : U ⟶ Y.obj} {j : U₁ ⟶ V}
   {ρ : pullback (j ≫ ψ) (j ≫ ψ) ⟶ pullback π.hom π.hom}

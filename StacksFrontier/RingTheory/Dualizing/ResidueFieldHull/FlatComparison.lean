@@ -86,7 +86,7 @@ private theorem quotientMap_maximalIdealPow_bijective
     intro x
     refine ⟨n + 1, Nat.succ_pos n, ?_⟩
     intro a ha
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | _ x =>
       change Ideal.Quotient.mk (I ^ (n + 1)) (a * x) = 0
       exact Ideal.Quotient.eq_zero_iff_mem.mpr
@@ -107,7 +107,7 @@ private theorem quotientMap_maximalIdealPow_bijective
     Ideal.quotientMap ((I ^ (n + 1)).map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map
   have he (x : M) : e ((TensorProduct.mk R M S).flip 1 x) = q x := by
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | _ x =>
       dsimp [e]
       change (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S

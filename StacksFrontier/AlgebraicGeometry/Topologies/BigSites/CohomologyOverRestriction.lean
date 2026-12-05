@@ -34,7 +34,7 @@ small site form a Grothendieck abelian category,
 `Stacks.Cohomology.BiggerSite.isGrothendieckAbelian_sheaf`, which has enough injectives and
 `u`-small hom-types, hence `Ext`-groups in every universe `max u w`.
 
-`CategoryTheory.Abelian.HasExt` is an abbreviation and Mathlib deliberately registers no general
+`CategoryTheory.HasExt` is a reducible definition and Mathlib deliberately registers no general
 instance of it, so the two `Ext` instances are bound by `letI` in the statement rather than
 registered globally; the statement names the universe of the `Ext`-groups as `max u w`, which
 ranges over every universe in which they can be small.

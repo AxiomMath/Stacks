@@ -161,7 +161,7 @@ def perfectClosureModelFundamentalGroupMap :
     (perfectClosureModelHom B X f K)
   letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
   ContinuousMonoidHom.comp
-    (ContinuousMonoidHom.toContinuousMonoidHom
+    (ContinuousMonoidHom.ofClass
       (etaleFundamentalGroupContinuousMulEquivOfEq (perfectClosureModelPoint_map_map B X f K y)))
     (etaleFundamentalGroupMap (perfectClosureModelProj B X f K).hom _)
 

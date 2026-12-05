@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Invariant.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Finite.GaloisField
@@ -136,7 +137,7 @@ theorem exists_smul_eq_of_algHom (φ φ' : S →ₐ[R] Ω) [Finite (S ⧸ RingHo
   obtain ⟨σ, hσ⟩ := exists_ringEquiv_comp_eq f f'
   set P := Q.under R
   let eR : (S ⧸ Q) ≃ₐ[R ⧸ P] (S ⧸ Q) :=
-    AlgEquiv.ofRingEquiv (f := σ) (fun r => by
+    AlgEquiv.ofCommutes σ (fun r => by
         obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective r
         refine f.injective ?_
         rw [hσ]

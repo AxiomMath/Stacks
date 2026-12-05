@@ -87,13 +87,13 @@ omit [IsLocalRing A] [IsDomain A] in
 /-- A square matrix all of whose multiples by `c` lie in its range factors `c · 1`: the
 preimages of `c · eᵢ` are the columns of a matrix `S` with `T * S = c • 1`. -/
 theorem exists_mul_eq_smul_one {r : ℕ} (T : Matrix (Fin r) (Fin r) A) (c : A)
-    (h : ∀ x : Fin r → A, c • x ∈ LinearMap.range (Matrix.toLin' T)) :
+    (h : ∀ x : Fin r → A, c • x ∈ LinearMap.range T.mulVecLin) :
     ∃ S : Matrix (Fin r) (Fin r) A, T * S = c • (1 : Matrix (Fin r) (Fin r) A) := by
   choose v hv using fun i : Fin r => h (Pi.single i 1)
   refine ⟨Matrix.of fun j i => v i j, ?_⟩
   ext j i
   have hji := congrFun (hv i) j
-  simp only [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Pi.smul_apply, Pi.single_apply,
+  simp only [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Pi.smul_apply, Pi.single_apply,
     smul_eq_mul, mul_ite, mul_one, mul_zero] at hji
   simp only [Matrix.mul_apply, Matrix.of_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
     mul_ite, mul_one, mul_zero]
@@ -102,8 +102,8 @@ theorem exists_mul_eq_smul_one {r : ℕ} (T : Matrix (Fin r) (Fin r) A) (c : A)
 omit [IsLocalRing A] [IsDomain A] in
 /-- A scalar annihilating the cokernel of a matrix carries every vector into its range. -/
 theorem smul_mem_range_of_smul_quotient_eq_zero {r : ℕ} {T : Matrix (Fin r) (Fin r) A} {a : A}
-    (h : ∀ q : (Fin r → A) ⧸ LinearMap.range (Matrix.toLin' T), a • q = 0) (x : Fin r → A) :
-    a • x ∈ LinearMap.range (Matrix.toLin' T) := by
+    (h : ∀ q : (Fin r → A) ⧸ LinearMap.range T.mulVecLin, a • q = 0) (x : Fin r → A) :
+    a • x ∈ LinearMap.range T.mulVecLin := by
   rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_smul]
   exact h _
 
@@ -131,7 +131,7 @@ variable {r s : ℕ} {T : Matrix (Fin r) (Fin r) A}
 factorization `T · S = ϖ · 1` of a uniformizer multiple of the identity forces
 `det T · det S = ϖ^r ≠ 0`. -/
 theorem det_ne_zero_of_smul_mem_range
-    (hann : ∀ a ∈ maximalIdeal A, ∀ x : Fin r → A, a • x ∈ LinearMap.range (Matrix.toLin' T)) :
+    (hann : ∀ a ∈ maximalIdeal A, ∀ x : Fin r → A, a • x ∈ LinearMap.range T.mulVecLin) :
     T.det ≠ 0 := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible A
   obtain ⟨S, hS⟩ := exists_mul_eq_smul_one T ϖ (hann ϖ (irreducible_mem_maximalIdeal hϖ))
@@ -145,7 +145,7 @@ theorem det_ne_zero_of_smul_mem_range
 /-- The order of vanishing of the determinant is at most the rank, when the maximal ideal
 annihilates the cokernel: `ord(det T) + ord(det S) = r` for the factorization `T · S = ϖ · 1`. -/
 theorem length_span_det_le_rank
-    (hann : ∀ a ∈ maximalIdeal A, ∀ x : Fin r → A, a • x ∈ LinearMap.range (Matrix.toLin' T)) :
+    (hann : ∀ a ∈ maximalIdeal A, ∀ x : Fin r → A, a • x ∈ LinearMap.range T.mulVecLin) :
     Module.length A (A ⧸ Ideal.span {T.det}) ≤ (r : ℕ∞) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible A
   obtain ⟨S, hS⟩ := exists_mul_eq_smul_one T ϖ (hann ϖ (irreducible_mem_maximalIdeal hϖ))
@@ -162,8 +162,8 @@ theorem length_span_det_le_rank
 is annihilated by the maximal ideal and has length at most `s`.  This is the
 discrete-valuation-ring bound behind the exponent range of Tag 0B3T. -/
 theorem length_span_det_le_min_of_smul_mem_range
-    (hann : ∀ a ∈ maximalIdeal A, ∀ x : Fin r → A, a • x ∈ LinearMap.range (Matrix.toLin' T))
-    (hlen : Module.length A ((Fin r → A) ⧸ LinearMap.range (Matrix.toLin' T)) ≤ (s : ℕ∞)) :
+    (hann : ∀ a ∈ maximalIdeal A, ∀ x : Fin r → A, a • x ∈ LinearMap.range T.mulVecLin)
+    (hlen : Module.length A ((Fin r → A) ⧸ LinearMap.range T.mulVecLin) ≤ (s : ℕ∞)) :
     Module.length A (A ⧸ Ideal.span {T.det}) ≤ (min s r : ℕ) := by
   have hs : Module.length A (A ⧸ Ideal.span {T.det}) ≤ (s : ℕ∞) := by
     rwa [← matrix_cokerLen_eq_spanLen A r T (det_ne_zero_of_smul_mem_range hann)]
@@ -175,14 +175,14 @@ theorem length_span_det_le_min_of_smul_mem_range
 
 section Residual
 
-variable (e : ((Fin r → A) ⧸ LinearMap.range (Matrix.toLin' T)) ≃ₗ[A] (Fin s → ResidueField A))
+variable (e : ((Fin r → A) ⧸ LinearMap.range T.mulVecLin) ≃ₗ[A] (Fin s → ResidueField A))
 
 include e
 
 omit [IsDomain A] [IsDiscreteValuationRing A] in
 /-- A cokernel isomorphic to `κ^⊕ s` is annihilated by the maximal ideal. -/
 theorem smul_mem_range_of_quotientRangeEquiv (a : A) (ha : a ∈ maximalIdeal A) (x : Fin r → A) :
-    a • x ∈ LinearMap.range (Matrix.toLin' T) := by
+    a • x ∈ LinearMap.range T.mulVecLin := by
   refine smul_mem_range_of_smul_quotient_eq_zero (fun q => ?_) x
   refine e.map_eq_zero_iff.mp ?_
   rw [map_smul]
@@ -268,36 +268,36 @@ variable {P P' : Type*} [AddCommGroup P] [Module A P] [AddCommGroup P'] [Module 
 
 omit [IsLocalRing A] [IsDomain A] [IsDiscreteValuationRing A] in
 /-- Passing to coordinates turns a linear map into its matrix. -/
-theorem equivFun_comp_eq_toLin'_comp (b : Module.Basis (Fin r) A P) (b' : Module.Basis (Fin r) A P')
-    (g : P →ₗ[A] P') :
+theorem equivFun_comp_eq_mulVecLin_comp (b : Module.Basis (Fin r) A P)
+    (b' : Module.Basis (Fin r) A P') (g : P →ₗ[A] P') :
     (b'.equivFun : P' →ₗ[A] (Fin r → A)) ∘ₗ g
-      = Matrix.toLin' (LinearMap.toMatrix b b' g) ∘ₗ (b.equivFun : P →ₗ[A] (Fin r → A)) := by
+      = (LinearMap.toMatrix b b' g).mulVecLin ∘ₗ (b.equivFun : P →ₗ[A] (Fin r → A)) := by
   refine b.ext fun i => ?_
   have hbi : b.equivFun (b i) = Pi.single i 1 := by
     funext k
     rw [b.equivFun_self]
     simp [Pi.single_apply, eq_comm]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, hbi,
-    Matrix.toLin'_apply, Matrix.mulVec_single_one]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, hbi,
+    Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
   funext j
   rw [Matrix.col_apply]
   exact (LinearMap.toMatrix_apply b b' g j i).symm
 
 omit [IsLocalRing A] [IsDomain A] [IsDiscreteValuationRing A] in
 /-- The coordinates carry the range of a linear map onto the range of its matrix. -/
-theorem map_range_eq_range_toLin' (b : Module.Basis (Fin r) A P) (b' : Module.Basis (Fin r) A P')
+theorem map_range_eq_range_mulVecLin (b : Module.Basis (Fin r) A P) (b' : Module.Basis (Fin r) A P')
     (g : P →ₗ[A] P') :
     Submodule.map (b'.equivFun : P' →ₗ[A] (Fin r → A)) (LinearMap.range g)
-      = LinearMap.range (Matrix.toLin' (LinearMap.toMatrix b b' g)) := by
-  rw [← LinearMap.range_comp, equivFun_comp_eq_toLin'_comp b b' g, LinearMap.range_comp,
+      = LinearMap.range (LinearMap.toMatrix b b' g).mulVecLin := by
+  rw [← LinearMap.range_comp, equivFun_comp_eq_mulVecLin_comp b b' g, LinearMap.range_comp,
     LinearEquiv.range, Submodule.map_top]
 
 /-- The cokernel of a linear map of free modules of rank `r` is the cokernel of its matrix. -/
-noncomputable def quotientRangeEquivToLin' (b : Module.Basis (Fin r) A P)
+noncomputable def quotientRangeEquivMulVecLin (b : Module.Basis (Fin r) A P)
     (b' : Module.Basis (Fin r) A P') (g : P →ₗ[A] P') :
     (P' ⧸ LinearMap.range g) ≃ₗ[A]
-      ((Fin r → A) ⧸ LinearMap.range (Matrix.toLin' (LinearMap.toMatrix b b' g))) :=
-  Submodule.Quotient.equiv _ _ b'.equivFun (map_range_eq_range_toLin' b b' g)
+      ((Fin r → A) ⧸ LinearMap.range (LinearMap.toMatrix b b' g).mulVecLin) :=
+  Submodule.Quotient.equiv _ _ b'.equivFun (map_range_eq_range_mulVecLin b b' g)
 
 variable (f : M →ₗ[A] M')
   (e : (M' ⧸ LinearMap.range f) ≃ₗ[A] (Fin s → ResidueField A))
@@ -326,14 +326,14 @@ theorem length_coker_torsionQuotient_le :
 
 omit [IsDomain A] [IsDiscreteValuationRing A] in
 /-- The maximal ideal carries `A^r` into the range of the matrix of the induced map. -/
-theorem smul_mem_range_toLin'_toMatrix
+theorem smul_mem_range_mulVecLin_toMatrix
     (b : Module.Basis (Fin r) A (M ⧸ Submodule.torsion A M))
     (b' : Module.Basis (Fin r) A (M' ⧸ Submodule.torsion A M'))
     {a : A} (ha : a ∈ maximalIdeal A) (x : Fin r → A) :
     a • x ∈
-      LinearMap.range (Matrix.toLin' (LinearMap.toMatrix b b' (torsionQuotientMap f))) := by
+      LinearMap.range (LinearMap.toMatrix b b' (torsionQuotientMap f)).mulVecLin := by
   refine smul_mem_range_of_smul_quotient_eq_zero (fun q => ?_) x
-  obtain ⟨c, rfl⟩ := (quotientRangeEquivToLin' b b' (torsionQuotientMap f)).surjective q
+  obtain ⟨c, rfl⟩ := (quotientRangeEquivMulVecLin b b' (torsionQuotientMap f)).surjective q
   rw [← map_smul, smul_coker_torsionQuotient_eq_zero f e ha c, map_zero]
 
 /-- **The order of the determinant in a right exact sequence over a discrete valuation ring.**
@@ -345,8 +345,8 @@ theorem length_span_det_torsionQuotient_le_min
     Module.length A (A ⧸ Ideal.span {(LinearMap.toMatrix b b' (torsionQuotientMap f)).det})
       ≤ (min s r : ℕ) := by
   refine length_span_det_le_min_of_smul_mem_range
-    (fun a ha => smul_mem_range_toLin'_toMatrix f e b b' ha) ?_
-  rw [← (quotientRangeEquivToLin' b b' (torsionQuotientMap f)).length_eq]
+    (fun a ha => smul_mem_range_mulVecLin_toMatrix f e b b' ha) ?_
+  rw [← (quotientRangeEquivMulVecLin b b' (torsionQuotientMap f)).length_eq]
   exact length_coker_torsionQuotient_le f e
 
 /-- **The basis-free form of the bound.**  The length of the cokernel of the induced map on
@@ -361,10 +361,10 @@ theorem length_coker_torsionQuotient_le_min
   · rw [min_eq_left h]
     exact length_coker_torsionQuotient_le f e
   · rw [min_eq_right h,
-      (quotientRangeEquivToLin' b b' (torsionQuotientMap f)).length_eq,
+      (quotientRangeEquivMulVecLin b b' (torsionQuotientMap f)).length_eq,
       matrix_cokerLen_eq_spanLen A r _ (det_ne_zero_of_smul_mem_range
-        fun a ha => smul_mem_range_toLin'_toMatrix f e b b' ha)]
-    exact length_span_det_le_rank fun a ha => smul_mem_range_toLin'_toMatrix f e b b' ha
+        fun a ha => smul_mem_range_mulVecLin_toMatrix f e b b' ha)]
+    exact length_span_det_le_rank fun a ha => smul_mem_range_mulVecLin_toMatrix f e b b' ha
 
 /-- **The bound at the generic rank.**  For finite modules whose torsion-free quotients have
 rank `r`, the cokernel of the induced map on those quotients has length at most `min s r`; the

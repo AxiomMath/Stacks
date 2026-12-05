@@ -309,7 +309,7 @@ private noncomputable def squareZeroExtensionComparisonIso
       rfl
   let E : A ≃ₐ[S.Λ] C := by
     dsimp [A, artinianSquareZeroExtensionFunctor]
-    exact AlgEquiv.ofRingEquiv (f := e) heAlg
+    exact AlgEquiv.ofCommutes e heAlg
   refine {
     hom := {
       hom := E.toAlgHom

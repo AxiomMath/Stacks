@@ -54,10 +54,10 @@ theorem exists_algEquiv_apply_eq_add_one [IsAlgClosed K] {μ : K} (hμ : Transce
   have hk : ∀ c : k, σ (algebraMap k K c) = algebraMap k K c := fun c => by
     rw [IsScalarTower.algebraMap_apply k A K, hσ]
     exact congrArg (algebraMap A K) (τ.commutes c)
-  refine ⟨AlgEquiv.ofRingEquiv (f := σ) hk, ?_⟩
+  refine ⟨AlgEquiv.ofCommutes σ hk, ?_⟩
   have hμA : μ = algebraMap A K (hx.aevalEquiv (X μ₀)) := by
     rw [AlgebraicIndependent.algebraMap_aevalEquiv, aeval_X]
-  rw [AlgEquiv.ofRingEquiv_apply, hμA, hσ]
+  rw [AlgEquiv.ofCommutes_apply, hμA, hσ]
   simp only [τ, AlgEquiv.trans_apply, AlgEquiv.symm_apply_apply, mvPolynomialTranslate,
     AlgEquiv.ofAlgHom_apply, aeval_X, map_add, map_one, ite_true]
 

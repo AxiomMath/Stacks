@@ -65,7 +65,7 @@ theorem bijective_lift_of_bijective_of_linearEquiv (p : A →ₗ[Λ] L →ₗ[Λ
       TensorProduct.map LinearMap.id lL.toLinearMap := by
     refine TensorProduct.ext' fun a x => ?_
     simp only [TensorProduct.lift.tmul, LinearMap.coe_comp, Function.comp_apply,
-      TensorProduct.map_tmul, LinearMap.id_coe, id_eq, LinearEquiv.coe_coe,
+      TensorProduct.map_tmul, LinearMap.id_coe, id_eq, LinearEquiv.coe_toLinearMap,
       TensorProduct.rid_tmul, map_smul, ev, LinearMap.applyₗ_apply_apply]
     conv_lhs => rw [hx x]
     rw [map_smul]

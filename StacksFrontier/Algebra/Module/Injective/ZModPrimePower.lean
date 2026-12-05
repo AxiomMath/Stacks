@@ -74,7 +74,7 @@ theorem exists_pow_smul_eq_of_pow_smul_eq_zero {J : Type*} [AddCommGroup J]
   obtain ⟨g', hg'⟩ := hJ (LinearMap.range g) φ
   refine ⟨g' 1, ?_⟩
   have h2 : φ ⟨g 1, LinearMap.mem_range_self g 1⟩ = x := by
-    simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearMap.quotKerEquivRange_symm_apply_image]
     rw [Submodule.mkQ_apply, Submodule.liftQ_apply]
     exact one_smul _ x

@@ -59,8 +59,8 @@ That flatness isomorphism is still needed once, in the form
 `nonempty_baseChange_quotient_equiv`: the base change of `↥q ⧸ p.submoduleOf q` is
 `↥(q.baseChange S) ⧸ (p.baseChange S).submoduleOf (q.baseChange S)`. It is assembled from
 Mathlib's `TensorProduct.AlgebraTensorModule.tensorQuotientEquiv` (right exactness) and
-`Submodule.toBaseChange.toLinearEquiv` (flatness), together with `range_baseChange`, which says
-that the range of a base change is the base change of the range.
+`Submodule.toBaseChange.toLinearEquiv` (flatness), together with `LinearMap.range_baseChange`,
+which says that the range of a base change is the base change of the range.
 
 Lemma 05A8 enters as `exists_countablyGenerated_baseChange_eq_iSup_of_internal_directSum`, and
 the countable generation it produces is the set-level `Submodule.IsCountablyGenerated`; the
@@ -205,25 +205,6 @@ section Good
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
   {S : Type w} [CommRing S] [Algebra R S]
 
-/-- Base change of submodules commutes with arbitrary sums. -/
-private lemma baseChange_sSup (𝒩 : Set (Submodule R M)) :
-    (sSup 𝒩).baseChange S = ⨆ N ∈ 𝒩, N.baseChange S := by
-  refine le_antisymm ?_ (iSup₂_le fun N hN ↦ Submodule.baseChange_mono _ (le_sSup hN))
-  rw [Submodule.baseChange_eq_span, Submodule.span_le]
-  rintro y ⟨m, hm, rfl⟩
-  have key : sSup 𝒩 ≤ Submodule.comap (TensorProduct.mk R S M 1)
-      ((⨆ N ∈ 𝒩, N.baseChange S).restrictScalars R) := by
-    refine sSup_le fun N hN z hz ↦ ?_
-    simp only [Submodule.mem_comap, Submodule.restrictScalars_mem, TensorProduct.mk_apply]
-    exact le_iSup₂ (f := fun (N : Submodule R M) (_ : N ∈ 𝒩) ↦ N.baseChange S) N hN
-      (Submodule.tmul_mem_baseChange_of_mem 1 hz)
-  exact key hm
-
-/-- Base change of submodules commutes with binary sums. -/
-private lemma baseChange_sup (p q : Submodule R M) :
-    (p ⊔ q).baseChange S = p.baseChange S ⊔ q.baseChange S := by
-  simpa only [sSup_pair, iSup_pair] using baseChange_sSup (S := S) {p, q}
-
 /-- If an `R`-module is countably generated then so is its base change, over the new ring. -/
 private lemma countablyGenerated_baseChange (h : Module.CountablyGenerated R M) :
     Module.CountablyGenerated S (S ⊗[R] M) := by
@@ -246,21 +227,6 @@ private lemma countablyGenerated_quotient_of_sup_span {p q : Submodule R M} (hpq
   apply Submodule.map_injective_of_injective (Submodule.injective_subtype q)
   rw [Submodule.map_sup, Submodule.map_span, himg, Submodule.map_top, Submodule.range_subtype,
     map_subtype_submoduleOf hpq, ← hq]
-
-/-- The range of a base change is the base change of the range.  This needs no flatness
-hypothesis: base change is right exact. -/
-private lemma range_baseChange {N : Type*} [AddCommGroup N] [Module R N] (f : N →ₗ[R] M) :
-    LinearMap.range (LinearMap.baseChange S f) = (LinearMap.range f).baseChange S := by
-  refine le_antisymm ?_ ?_
-  · rintro _ ⟨y, rfl⟩
-    induction y with
-    | tmul a x =>
-        rw [LinearMap.baseChange_tmul]
-        exact Submodule.tmul_mem_baseChange_of_mem a ⟨x, rfl⟩
-    | add x y hx hy => simpa only [map_add] using add_mem hx hy
-  · rw [Submodule.baseChange_eq_span, Submodule.span_le]
-    rintro _ ⟨m, ⟨x, rfl⟩, rfl⟩
-    exact ⟨1 ⊗ₜ[R] x, by simp⟩
 
 /-- Flat base change of a quotient of nested submodules: for `p ≤ q` submodules of `M` and `S`
 flat over `R`, base change carries `↥q ⧸ p.submoduleOf q` to
@@ -288,7 +254,7 @@ private lemma nonempty_baseChange_quotient_equiv [Module.Flat R S] {p q : Submod
     apply Submodule.map_injective_of_injective
       (Submodule.injective_subtype (q.baseChange S))
     rw [map_subtype_submoduleOf (Submodule.baseChange_mono _ hpq), ← LinearMap.range_comp,
-      ← LinearMap.range_comp, hcomp, range_baseChange, LinearMap.range_comp,
+      ← LinearMap.range_comp, hcomp, LinearMap.range_baseChange, LinearMap.range_comp,
       Submodule.range_subtype, map_subtype_submoduleOf hpq]
   exact ⟨(TensorProduct.AlgebraTensorModule.tensorQuotientEquiv S R S (p.submoduleOf q)).trans
     (Submodule.Quotient.equiv _ _ (Submodule.toBaseChange.toLinearEquiv S q) hmap)⟩
@@ -314,11 +280,13 @@ private lemma support_subset_of_mem_iSup [DirectSum.Decomposition Q] (J : Set I)
       ((DirectSum.component S I (fun j ↦ ↥(Q j)) i).comp
         (DirectSum.decomposeLinearEquiv Q).toLinearMap) := by
     refine iSup₂_le fun j hj y hy ↦ ?_
-    simp only [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply,
+      LinearEquiv.coe_toLinearMap,
       DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component]
     rw [DirectSum.decompose_coe Q (⟨y, hy⟩ : ↥(Q j))]
     exact DirectSum.of_eq_of_ne j i _ fun h ↦ hiJ (h ▸ hj)
-  simpa only [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simpa only [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply,
+    LinearEquiv.coe_toLinearMap,
     DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component] using hle hx
 
 /-- Subsums of an internal direct sum indexed by disjoint sets of indices are disjoint. -/
@@ -381,7 +349,7 @@ private lemma exists_baseChange_sSup_eq_iSup {𝒩 : Set (Submodule R M)}
     ∃ J : Set I, (sSup 𝒩).baseChange S = ⨆ i ∈ J, Q i := by
   choose J hJ using h
   refine ⟨⋃ N : ↥𝒩, J N N.property, ?_⟩
-  rw [baseChange_sSup, iSup_iUnion]
+  rw [Submodule.baseChange_sSup, iSup_iUnion]
   refine le_antisymm (iSup₂_le fun N hN ↦ ?_) (iSup_le fun N ↦ ?_)
   · exact le_iSup_of_le ⟨N, hN⟩ (hJ N hN).le
   · exact le_iSup₂_of_le (N : Submodule R M) N.property (hJ N N.property).ge
@@ -413,7 +381,7 @@ private lemma exists_projective_disjoint_of_baseChange_eq_iSup [Module.Faithfull
   set q := p ⊔ N' with hq
   have hpq : p ≤ q := le_sup_left
   have hqgood : q.baseChange S = ⨆ i ∈ (J ∪ I'), Q i := by
-    rw [hq, baseChange_sup, hJ, hN', iSup_coe_set, iSup_union]
+    rw [hq, Submodule.baseChange_sup, hJ, hN', iSup_coe_set, iSup_union]
   have htq : t ⊆ q := by
     rw [hq]
     exact fun y hy ↦ Submodule.mem_sup_right (htspan ▸ Submodule.subset_span hy)
@@ -459,7 +427,7 @@ private theorem exists_sSupIndep_projective_of_projective_baseChange
   obtain ⟨⟨hind, hmem, J, hJ⟩, hmax⟩ := h𝒩max
   refine ⟨𝒩, hind, ?_, fun N hN ↦ (hmem N hN).2⟩
   by_contra hne
-  obtain ⟨x, -, hx⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hne)
+  obtain ⟨x, -, hx⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hne)
   obtain ⟨C, hCdisj, hxC, hC, hgood⟩ := exists_projective_disjoint_of_baseChange_eq_iSup
     hQinternal hQtop (fun i ↦ (h𝒬 _ i.property).1) hJ x
   have hCnotmem : C ∉ 𝒩 := fun hC ↦ hx (sup_le le_rfl (le_sSup hC) hxC)

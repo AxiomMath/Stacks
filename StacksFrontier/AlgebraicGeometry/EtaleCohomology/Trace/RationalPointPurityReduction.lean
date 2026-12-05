@@ -202,7 +202,7 @@ theorem LAdicSheaf.charpoly_rationalGeometricCompactlySupportedFrobenius_fieldEx
     have hv := LinearMap.congr_fun hl (e.inv.hom v)
     simp only [LinearMap.coe_comp] at hv
     rw [LinearEquiv.conj_apply]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     have hi : e.hom.hom (e.inv.hom v) = v := Iso.inv_hom_id_apply e v
     exact (hv.trans (congrArg (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B
       (fieldExtensionScheme B X f k') ℓ (pullback.snd f (specAlgebraMap k k'))

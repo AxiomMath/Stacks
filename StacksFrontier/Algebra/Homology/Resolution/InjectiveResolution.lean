@@ -376,8 +376,8 @@ private lemma exists_shiftHom_defect (hS : S.ShortExact) {P : CochainComplex A �
       S.X₂.d n (n + 1) ≫ u (n + 1) - u n ≫ P.d n (n + 1) :=
     ⟨fun n => (hSn n).exact.desc _ (key n), fun n => (hSn n).exact.g_desc _ _⟩
   refine ⟨CochainComplex.ofHom v (fun n => ?_), hv⟩
-  rw [← cancel_epi (S.g.f n), ← Category.assoc, hv, ← Category.assoc, S.g.comm,
-    Category.assoc, hv, CochainComplex.shiftFunctor_obj_d',
+  rw [← cancel_epi (S.g.f n), ← Category.assoc, S.g.comm, Category.assoc, hv,
+    ← Category.assoc, hv, CochainComplex.shiftFunctor_obj_d',
     show ((1 : ℤ).negOnePow) = -1 from rfl, Units.neg_smul, one_smul]
   simp [Preadditive.sub_comp, Preadditive.comp_sub]
 

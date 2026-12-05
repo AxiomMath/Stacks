@@ -287,7 +287,6 @@ every nonzero homogeneous `G` of positive degree, some point of `ℙⁿ_ℤ ×_{
 theorem exists_mem_basicOpen_binaryFormMul (G : coordRing.{u} (n + 1)) (d : ℕ) (hd : 0 < d)
     (hG : G ∈ coordGrading.{u} (n + 1) d) (hG0 : G ≠ 0) :
     ∃ y, binaryFormMul n y ∈ Proj.basicOpen (coordGrading.{u} (n + 1)) G := by
-  let : IsDomain (ULift.{u} ℤ) := MulEquiv.isDomain ℤ (ULift.ringEquiv (R := ℤ)).toMulEquiv
   set B := MvPolynomial (Fin (n + 1)) (ULift.{u} ℤ)
   let η : Spec (CommRingCat.of B) := (⊥ : PrimeSpectrum B)
   refine ⟨testPoint n η, ?_⟩

@@ -126,9 +126,9 @@ def TwoComplexEquiv.symm (e : TwoComplexEquiv dC dD) : TwoComplexEquiv dD dC whe
   comm := by
     refine LinearMap.ext fun y => ?_
     have h := congrArg (fun m => m (e.e1.symm y)) e.comm
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply] at h
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [h, LinearEquiv.symm_apply_apply]
 
 /-- **An isomorphism of two-term complexes is a quasi-isomorphism.**  If `e1 : C₁ ≃ D₁` and

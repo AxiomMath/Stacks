@@ -297,7 +297,9 @@ theorem Q_map_openSubspaceRestrictComplexMap_eq (U : Opens Y.carrier)
         (HomotopyCategory.homotopyOfEq _ _ hK)))
 
 omit [∀ V : Opens Y.carrier,
-    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}] in
+    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The identification of the restricted quotient with the Koszul quotient carries the
 restricted quotient map to the Koszul quotient map. -/
 theorem openSubspaceRestrict_π_comp_koszulRestrictedQuotientIso (d : KoszulPresentation Y J) :

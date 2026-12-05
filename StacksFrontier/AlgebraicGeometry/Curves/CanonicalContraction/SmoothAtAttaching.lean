@@ -460,13 +460,12 @@ theorem isTranscendentalSeparable_residueField_complementaryCurve
       (complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop ≫
         (complementaryCurve C).Γevaluation y).hom.toAlgebra
   exact Algebra.IsTranscendentalSeparable.of_algEquiv
-    { __ := RingEquiv.ofBijective ((complementaryCurveι C).residueFieldMap y).hom
-        (bijective_residueFieldMap_of_isClosedImmersion (complementaryCurveι C) y)
-      commutes' := fun r => by
-        simp only [algX, RingHom.algebraMap_toAlgebra,
-          CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
-          Scheme.Hom.comp_appTop]
-        exact Scheme.Γevaluation_naturality_apply (complementaryCurveι C) y _ }
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective ((complementaryCurveι C).residueFieldMap y).hom
+        (bijective_residueFieldMap_of_isClosedImmersion (complementaryCurveι C) y)) fun r => by
+      simp only [algX, RingHom.algebraMap_toAlgebra,
+        CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
+        Scheme.Hom.comp_appTop]
+      exact Scheme.Γevaluation_naturality_apply (complementaryCurveι C) y _)
 
 /-- **Stacks 0E3H, step (v): the closure of the complement of a rational tail is smooth over the
 base field at the attaching point.** Its local ring there is regular

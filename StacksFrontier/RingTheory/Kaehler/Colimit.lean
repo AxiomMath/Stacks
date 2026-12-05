@@ -67,12 +67,7 @@ below, since Mathlib has no API for a module over a colimit ring with varying ba
 
 @[expose] public section
 
--- needed file-wide: `actLevel_ofΩ`, `actLevel_raise`, `actLevel_add`, `actLevel_one`,
--- `actLevel_mul`, `act`, `act_apply_ofΩ`, `Theta_surjective` and `Theta_injective` all
--- rewrite through the level-indexed action definitions, which only match when defeq may
--- unfold them past the default transparency
 set_option backward.isDefEq.respectTransparency false
-
 open scoped TensorProduct
 
 namespace Stacks.KaehlerDifferential.Colimit

@@ -568,7 +568,7 @@ theorem geomIrred_overfield_irreducible
       (@PrimeSpectrum ((R ⊗[k] L) ⊗[L] F) CommRing.toCommSemiring) := hAF
   -- The `L`-algebra commutativity `R ⊗[k] L ≃ₐ[L] L ⊗[k] R` (using the right `L`-structure).
   let ec : (R ⊗[k] L) ≃ₐ[L] (L ⊗[k] R) :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm k R L).toRingEquiv)
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm k R L).toRingEquiv
       (by
         intro l
         rw [Algebra.TensorProduct.right_algebraMap_apply]

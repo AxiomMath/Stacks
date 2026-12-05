@@ -14,7 +14,7 @@ sheaf of rings underlying a sheafified presheaf of commutative rings with the sh
 the underlying presheaf of rings.
 
 The sheaf-condition facts for the forgetful functors of rings are in
-`StacksFrontier/Algebra/Category/ModuleCat/Sheaf/ToposPushforwardModules/HasSheafComposeForget.lean`:
+`StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ToposPushforwardModules.HasSheafComposeForget`:
 the corepresentability of `forget RingCat` (`RingCat.forgetCorepresentableBy`,
 `RingCat.forget_isCorepresentable`), and the global instances
 `Stacks.instHasSheafComposeForgetRingCat` and `Stacks.hasSheafCompose_forget₂_commRingCat`.

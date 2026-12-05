@@ -18,8 +18,6 @@ written out explicitly.
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
@@ -90,6 +88,7 @@ lemma exists_covering_eq_of_baseHomUniverse (hN : q.IsFibredOneMorphism r N)
   rwa [Functor.morPresheaf_map_op_apply, Functor.morPresheaf_map_op_apply,
     Functor.morRestrict_morSection, Functor.morRestrict_morSection] at hmem
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `CategoryTheory.exists_covering_lift_hom` with the hom universe of the base left independent
 of the hom universes of `𝒜` and `ℬ`. -/
 lemma exists_covering_lift_hom_of_baseHomUniverse (hN : q.IsFibredOneMorphism r N)

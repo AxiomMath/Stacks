@@ -103,12 +103,9 @@ theorem span_eq_top_of_span_one_tmul_eq_top {R S M I : Type u} [CommRing R] [Com
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨i, rfl⟩
     exact ⟨(1 : S) ⊗ₜ[R] Finsupp.single i 1, by simp [φ]⟩
-  have hsurj : Function.Surjective (φ.lTensor S) := by
-    rw [← LinearMap.baseChange_eq_lTensor]
-    exact LinearMap.range_eq_top.mp hrange
   rw [← Finsupp.range_linearCombination]
   exact LinearMap.range_eq_top.mpr
-    ((Module.FaithfullyFlat.lTensor_surjective_iff_surjective R S φ).mp hsurj)
+    ((LinearMap.baseChange_surjective_iff _ _).mp (LinearMap.range_eq_top.mp hrange))
 
 /-- **The stalk map of a flat surjective morphism of schemes is faithfully flat**: it is a flat
 local homomorphism of local rings. -/

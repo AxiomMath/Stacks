@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import Mathlib.CategoryTheory.Sites.Whiskering
 public import StacksFrontier.CategoryTheory.Sites.LocallyConstant.Morphisms
 public import StacksFrontier.CategoryTheory.Sites.Sheafification.LocalRepresentatives

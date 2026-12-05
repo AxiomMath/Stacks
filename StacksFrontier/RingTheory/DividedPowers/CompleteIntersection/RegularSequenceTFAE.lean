@@ -286,10 +286,10 @@ private noncomputable def quotientModuleResidueFieldIso {R : Type u} [CommRing R
     rfl
   let eResAlg : ((R ⧸ I) ⧸ IsLocalRing.maximalIdeal (R ⧸ I)) ≃ₐ[R ⧸ I]
       (IsLocalRing.maximalIdeal (R ⧸ I)).ResidueField :=
-    AlgEquiv.ofRingEquiv (f := eRes) fun a =>
+    AlgEquiv.ofCommutes eRes fun a =>
       Ideal.algebraMap_quotient_residueField_mk (I := IsLocalRing.maximalIdeal (R ⧸ I)) a
   exact LinearEquiv.toModuleIso
-    ((AlgEquiv.ofRingEquiv (f := eQuot) heQuotComm).symm.trans eResAlg).toLinearEquiv
+    ((AlgEquiv.ofCommutes eQuot heQuotComm).symm.trans eResAlg).toLinearEquiv
 
 /-- Let `A → B` be a flat local homomorphism of local rings with `B` Noetherian and regular closed
 fibre. A finite `B`-module whose `Tor` against the residue field of `A` vanishes in all large

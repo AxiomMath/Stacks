@@ -1047,14 +1047,7 @@ private def liftedResidueFieldIso
     (changeResidueField (ULift.algEquiv (R := Λ) (A := k))).obj
       (residueFieldObject.{u, max v w, max v w} Λ (ULift.{v} k)) ≅
       residueFieldObject.{u, v, w} Λ k :=
-  isoOfAlgEquivOfResidue
-    { toFun := fun a ↦ ⟨a.down.down⟩
-      invFun := fun a ↦ ⟨⟨a.down⟩⟩
-      left_inv := fun _ ↦ rfl
-      right_inv := fun _ ↦ rfl
-      map_mul' := fun _ _ ↦ rfl
-      map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl } (fun _ ↦ rfl)
+  isoOfAlgEquivOfResidue ULift.algEquiv (fun _ ↦ rfl)
 
 /-- The dual numbers over `ULift k` correspond to the dual numbers over `k` under the change
 of residue field. -/
@@ -1070,7 +1063,7 @@ private def liftedDualNumbersIso
       right_inv := fun _ ↦ rfl
       map_mul' := fun _ _ ↦ rfl
       map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl } (fun _ ↦ rfl)
+      map_smul' := fun _ _ ↦ rfl } (fun _ ↦ rfl)
 
 /-- A deformation functor stays a deformation functor after changing the residue field to
 `ULift k` and raising its values to a common universe. -/

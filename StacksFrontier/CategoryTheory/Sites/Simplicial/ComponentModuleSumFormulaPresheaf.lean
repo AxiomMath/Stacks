@@ -78,7 +78,7 @@ lemma germ_restrict {C D : Type u} [SmallCategory C] [SmallCategory D] (F : C �
       = germ F R A T' ((R.map g).hom r) (A.restrictₛₗ ψ a) := by
   rw [obj_map_germ]
   exact germ_map F R A
-    (CostructuredArrow.homMk (f := CostructuredArrow.mk (T.hom ≫ g)) (f' := T') ψ hψ) _ a
+    (CostructuredArrow.homMk (f := T') (f' := CostructuredArrow.mk (T.hom ≫ g)) ψ hψ) _ a
 
 /-- A germ is the restriction of a germ at the identity index: the germ of `1 ⊗ a` at the index
 `(V, h)` is the restriction along `h` of the germ of `1 ⊗ a` at `(V, 𝟙)`. -/

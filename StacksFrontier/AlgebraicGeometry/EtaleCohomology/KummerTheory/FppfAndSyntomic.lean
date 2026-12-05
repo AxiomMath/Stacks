@@ -268,14 +268,10 @@ private theorem syntomic_specMap
   have hsynR : Algebra.Syntomic R A' :=
     Algebra.IsPushout.syntomic A A' R A'
   let : Algebra R R' := f.appTop.hom.toAlgebra
-  let algEquiv : R' ≃ₐ[R] A' := {
-    toRingEquiv := eR'
-    commutes' := by
-      intro r
-      have h := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A A'))
-      change eR' (f.appTop.hom r) = (algebraMap A A') (eR r)
-      exact congrArg (fun k : R ⟶ CommRingCat.of A' => k r) h
-  }
+  let algEquiv : R' ≃ₐ[R] A' := AlgEquiv.ofCommutes eR' fun r => by
+    have h := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A A'))
+    change eR' (f.appTop.hom r) = (algebraMap A A') (eR r)
+    exact congrArg (fun k : R ⟶ CommRingCat.of A' => k r) h
   change Algebra.Syntomic R R'
   exact RingHom.syntomic_of_algEquiv algEquiv.symm
 

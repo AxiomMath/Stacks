@@ -2,6 +2,7 @@ module
 
 import Mathlib.RingTheory.Finiteness.Descent
 
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import StacksFrontier.RingTheory.CompleteIntersection.BaseChange
 
 /-!

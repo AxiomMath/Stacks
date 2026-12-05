@@ -20,12 +20,7 @@ of a fibre into the domain of a cartesian morphism agree as soon as their compos
 
 @[expose] public section
 
--- Needed by `fiberIsoOfCartesian_hom_fac` and `fiberIsoOfCartesian_inv_fac` only, and at
--- statement level: `@[reassoc]` reassociates their conclusions, which means identifying
--- `Fiber.fiberInclusion.obj z'` with `z'.1`, and that holds only at default transparency.
--- Without this option the generated `..._assoc` lemmas carry a differently bracketed statement.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite
@@ -79,6 +74,9 @@ noncomputable def fiberIsoOfCartesian {Z W : 𝒮} (b : Z ⟶ W) {a : 𝒳}
   have := hφ'
   Fiber.isoMk (IsCartesian.domainUniqueUpToIso p b φ' φ) inferInstance
 
+-- `@[reassoc]` reassociates the conclusions of this lemma and the next one only by identifying
+-- `Fiber.fiberInclusion.obj z'` with `z'.1`, which holds only at default transparency: without
+-- the option the generated `_assoc` lemmas carry a differently bracketed statement.
 /-- The comparison of two cartesian lifts of `b` factors the first lift through the second. -/
 @[reassoc (attr := simp)]
 lemma fiberIsoOfCartesian_hom_fac {Z W : 𝒮} (b : Z ⟶ W) {a : 𝒳}

@@ -166,15 +166,16 @@ attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback
   Stacks.SheafOfModules.Tensor.ringSheaf
 
-/-! ### Two bookkeeping shapes, with every object a variable
+/-! ### Bookkeeping shapes, with every object a variable
 
-Both are pure `CategoryTheory.Category.id_comp` arithmetic, and both are stated over an abstract
-category with every object a variable so that the single identification they are applied across is
-one `isDefEq` rather than a dozen keyed rewrites.
+The three identity shapes are pure `CategoryTheory.Category.id_comp` arithmetic and the last lemma
+reads a conjugation backwards; all are stated over an abstract category with every object a
+variable so that the single identification they are applied across is one `isDefEq` rather than a
+dozen keyed rewrites.
 
 They are public rather than private because the mirror of this file in the first variable,
 `PullbackTensorCommShiftAssemblyFlip.lean` (in this file's directory),
-applies the same three shapes to the flipped chain; a private lemma cannot be used in the body of
+applies the same shapes to the flipped chain; a private lemma cannot be used in the body of
 a public declaration there. -/
 
 /-- A morphism wrapped in two identities, as it comes out of a chain whose associators are
@@ -187,6 +188,15 @@ lemma id_comp_id {D : Type*} [Category D] {A B : D} (g : A ⟶ B) :
 identities — with the first factor replaced along a given equality. -/
 lemma id_paste {D : Type*} [Category D] {A B C : D} {g g' : A ⟶ B} (u : B ⟶ C)
     (h : g = g') : 𝟙 A ≫ g ≫ 𝟙 B ≫ u = 𝟙 A ≫ (g' ≫ u) ≫ 𝟙 C := by
+  rw [h]
+  simp
+
+/-- `id_paste` with the first identity on the right a composite of two identities, as it comes
+out of a pinning isomorphism that is a composite of two isomorphisms with
+`CategoryTheory.Iso.refl` components.  In a localized category such as `DerivedCategory` the
+elaborator does not identify `𝟙 A ≫ 𝟙 A` with `𝟙 A`: the composition there is not exposed. -/
+lemma id_id_paste {D : Type*} [Category D] {A B C : D} {g g' : A ⟶ B} (u : B ⟶ C)
+    (h : g = g') : 𝟙 A ≫ g ≫ 𝟙 B ≫ u = (𝟙 A ≫ 𝟙 A) ≫ (g' ≫ u) ≫ 𝟙 C := by
   rw [h]
   simp
 
@@ -410,14 +420,16 @@ theorem leftComparisonPinnedApp_commShift (h : DerivedToTensorCommShift₂ Y) :
 (leftComparison f)`, conjugated by the two pinning isomorphisms.**
 
 Both sides are `Lf^*((derivedToTensorNatTrans Y).app (K, L)) ≫ (derivedPullbackNatTrans f).app
-(Tot(K ⊗ L))` with identities interleaved: every component of `curryComplexesPullbackOfTensorIso`
-and of `curryComplexesTotalPullbackIso` is `CategoryTheory.Iso.refl`, and both
-`CategoryTheory.Functor.associator`s are identity-valued.  It is nonetheless *not* definitional —
-`rfl` fails on it — because the chain applies `Lf^*` to the identity-wrapped composite
-`𝟙 ≫ (derivedToTensorNatTrans Y).app (K, L) ≫ 𝟙` whereas the curried comparison applies it to the
-bare component, and a functor's action on a composite is not definitionally its action on the
-factors.  So the whole content is one `CategoryTheory.Category.id_comp` for
-`derivedToTensorPinnedApp_app` under `Lf^*`, pasted by `id_paste`.
+(Tot(K ⊗ L))` with identities interleaved: every component of `curryComplexesTotalPullbackIso`
+is `CategoryTheory.Iso.refl`, every component of `curryComplexesPullbackOfTensorIso`, a composite
+of two such isomorphisms, is `𝟙 ≫ 𝟙`, and both `CategoryTheory.Functor.associator`s are
+identity-valued.  It is nonetheless *not* definitional — `rfl` fails on it — because the chain
+applies `Lf^*` to the identity-wrapped composite `𝟙 ≫ (derivedToTensorNatTrans Y).app (K, L) ≫ 𝟙`
+whereas the curried comparison applies it to the bare component, and a functor's action on a
+composite is not definitionally its action on the factors; nor is `𝟙 ≫ 𝟙` definitionally `𝟙` in
+the derived category, whose composition is not exposed.  So the content is one
+`CategoryTheory.Category.id_comp` for `derivedToTensorPinnedApp_app` under `Lf^*`, pasted by
+`id_id_paste`, which also absorbs the `𝟙 ≫ 𝟙`.
 
 This is a step of the proof of `LeftComparisonCommShift₂`, not a clause of any tag, so it carries
 no tag attribute. -/
@@ -427,7 +439,7 @@ theorem leftComparisonPinnedApp_eq_curryApp :
         (Functor.curry.map (leftComparison f)).app K ≫
           ((curryComplexesTotalPullbackIso f).app K).inv := by
   ext L
-  exact id_paste
+  exact id_id_paste
     ((derivedPullbackNatTrans f).app (((tensorComplexBifunctor (Y := Y)).obj K).obj L))
     (congrArg (fun v => (derivedPullback f).map v) (derivedToTensorPinnedApp_app Y K L))
 

@@ -26,7 +26,7 @@ one, so that `curriedTensor (Mod(O))` *is* `Stacks.SheafOfModules.Tensor.sheafTe
 monoidality of sheafification, the second is the counit of the sheafification adjunction, which
 is an isomorphism because the forgetful functor to presheaves of modules is fully faithful.
 `Stacks.SheafOfModules.Tensor.sheafTensor` sheafifies with
-`Stacks.SheafOfModules.Tensor.sheafification`, an `irreducible_def` over Mathlib's
+`Stacks.SheafOfModules.Tensor.sheafification`, a `@[no_expose]` definition over Mathlib's
 `PresheafOfModules.sheafification`, so the isomorphism is computed for Mathlib's sheafification,
 whose monoidality the localized structure provides, and is then carried over by
 `Stacks.SheafOfModules.Tensor.sheafificationIso`, the canonical isomorphism between the two

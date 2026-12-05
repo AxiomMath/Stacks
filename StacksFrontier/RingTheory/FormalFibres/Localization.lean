@@ -552,7 +552,7 @@ private theorem completion_fibers_of_localization
       (maximalIdeal S) (by rw [IsLocalRing.ringJacobson_eq_maximalIdeal])
   let : Module.FaithfullyFlat S T := hff
   let e' : AdicCompletion (maximalIdeal R) R ≃ₐ[R] T :=
-    { e with commutes' := he }
+    AlgEquiv.ofCommutes e he
   have hTower : IsScalarTower R S T := inferInstance
   exact @hdescent R S T inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance hTower inferInstance inferInstance inferInstance hb.1 hff

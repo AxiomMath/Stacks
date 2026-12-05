@@ -304,8 +304,7 @@ private lemma exists_frobeniusColimitVectorBundlesPullback_counit_obj_iso {X : S
     toGIso (U := BC.obj A) e
   obtain ⟨L, ⟨ε⟩⟩ := Pseudofunctor.SinglePreDatum.exists_app_obj_iso_of_map_obj_iso τ sq sq₃
     hF.essSurj N' M' e'
-  exact ⟨⟨L.obj.of, L.property⟩,
-    ⟨ObjectProperty.isoMk _ ((Core.inclusion _).mapIso ((ObjectProperty.ι _).mapIso ε))⟩⟩
+  exact ⟨⟨L.obj.of, L.property⟩, ⟨ObjectProperty.isoMk _ ε.hom.hom.iso⟩⟩
 
 end Descent
 

@@ -224,11 +224,11 @@ private theorem nonempty_algEquiv_quotient_residueField
     [Algebra A B] [Algebra B R] [Algebra A R] [IsScalarTower A B R]
     (m : Ideal B) [m.IsMaximal] [IsLocalization.AtPrime R m] :
     Nonempty ((B ⧸ m) ≃ₐ[A] IsLocalRing.ResidueField R) :=
-  ⟨{ IsLocalization.AtPrime.equivQuotMaximalIdeal m R with
-      commutes' := fun a => by
-        change Ideal.Quotient.mk _ (algebraMap B R (algebraMap A B a)) =
-          Ideal.Quotient.mk _ (algebraMap A R a)
-        rw [← IsScalarTower.algebraMap_apply A B R] }⟩
+  ⟨AlgEquiv.ofCommutes (IsLocalization.AtPrime.equivQuotMaximalIdeal m R).toRingEquiv
+    fun a => by
+      change Ideal.Quotient.mk _ (algebraMap B R (algebraMap A B a)) =
+        Ideal.Quotient.mk _ (algebraMap A R a)
+      rw [← IsScalarTower.algebraMap_apply A B R]⟩
 
 namespace IsDiscreteValuationRing
 
@@ -287,15 +287,13 @@ theorem ramificationIndex_eq_and_tame_of_isLocalization_atPrime
     (R : Type x) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Algebra (integralClosure A L) R] [Algebra A R] [IsScalarTower A (integralClosure A L) R]
     [IsLocalization.AtPrime R m] [IsExtension A R] :
-    ramificationIndex A R = Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m ∧
+    ramificationIndex A R = m.ramificationIdx A ∧
       (ringChar (ResidueField A) = 0 ∨
         Nat.Coprime (ringChar (ResidueField A)) (ramificationIndex A R) ∧
           Algebra.IsTranscendentalSeparable (ResidueField A) (ResidueField R)) := by
   let B := integralClosure A L
   have : IsDedekindDomain B := integralClosure.isDedekindDomain A K L
   have : Module.Finite A B := IsIntegralClosure.finite A K L B
-  have : Module.IsTorsionFree A B := Module.isTorsionFree_iff_algebraMap_injective.mpr
-    (integralClosure.algebraMap_injective_of_isFractionRing A K L)
   obtain ⟨hs, hc⟩ := htame m inferInstance inferInstance
   have hloc : (IsLocalRing.maximalIdeal R).ramificationIdx A = m.ramificationIdx A := by
     have : (IsLocalRing.maximalIdeal R).LiesOver m :=
@@ -306,9 +304,8 @@ theorem ramificationIndex_eq_and_tame_of_isLocalization_atPrime
       Algebra.FormallyUnramified.of_isLocalization m.primeCompl
     have h1 : (IsLocalRing.maximalIdeal R).ramificationIdx B = 1 := Ideal.ramificationIdx_eq_one _ B
     rw [Ideal.ramificationIdx_tower (R := A) m (IsLocalRing.maximalIdeal R), h1, mul_one]
-  have he : ramificationIndex A R = Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
-    rwa [ramificationIndex_eq_ramificationIdx A R,
-      Ideal.ramificationIdx'_eq_ramificationIdx _ _ (IsDiscreteValuationRing.not_a_field A)]
+  have he : ramificationIndex A R = m.ramificationIdx A :=
+    (ramificationIndex_eq_ramificationIdx A R).trans hloc
   refine ⟨he, ?_⟩
   obtain hc | hc := hc
   · exact .inl hc
@@ -365,10 +362,9 @@ theorem exists_formallySmoothNAdic_localization_of_tensorProduct_quotient
   obtain ⟨i, g, hgL, hgF⟩ := Algebra.TensorProduct.exists_algEquiv_factor_of_surjective K L F H d
     hdL hdF E t ht htL htF
   let gB : H i ≃ₐ[B] E :=
-    { g.toRingEquiv with
-      commutes' := fun b => by
-        change g (algebraMap B (H i) b) = algebraMap B E b
-        rw [hdB i b, hgL, ← IsScalarTower.algebraMap_apply B L E] }
+    AlgEquiv.ofCommutes g.toRingEquiv fun b => by
+      change g (algebraMap B (H i) b) = algebraMap B E b
+      rw [hdB i b, hgL, ← IsScalarTower.algebraMap_apply B L E]
   let c : integralClosure B (H i) ≃ₐ[B] integralClosure B E := gB.mapIntegralClosure
   obtain ⟨fᵢ, hfᵢ, hfᵢA, hformal⟩ := hloc i
   have hcf (z : integralClosure A F) : c (fᵢ z) = f z := by
@@ -566,8 +562,7 @@ theorem formallyUnramified_localization_of_tensorProduct_quotient
     (htame : IsTamelyRamifiedWithRespectTo A K L)
     (hdiv : ∀ m : Ideal (integralClosure A L), m.IsMaximal →
       m.LiesOver (IsLocalRing.maximalIdeal A) →
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m ∣
-        (IsLocalRing.maximalIdeal (integralClosure A F)).ramificationIdx A)
+      m.ramificationIdx A ∣ (IsLocalRing.maximalIdeal (integralClosure A F)).ramificationIdx A)
     [Algebra (integralClosure A F) (integralClosure A E)]
     [IsScalarTower (integralClosure A F) (integralClosure A E) E]
     (n : Ideal (integralClosure A E)) [n.IsMaximal] :
@@ -644,8 +639,7 @@ theorem isUnramifiedWithRespectTo_integralClosure_of_tensorProduct_quotient
     (htame : IsTamelyRamifiedWithRespectTo A K L)
     (hdiv : ∀ m : Ideal (integralClosure A L), m.IsMaximal →
       m.LiesOver (IsLocalRing.maximalIdeal A) →
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m ∣
-        (IsLocalRing.maximalIdeal (integralClosure A F)).ramificationIdx A) :
+      m.ramificationIdx A ∣ (IsLocalRing.maximalIdeal (integralClosure A F)).ramificationIdx A) :
     IsUnramifiedWithRespectTo (integralClosure A F) F E := by
   classical
   let C := integralClosure A E

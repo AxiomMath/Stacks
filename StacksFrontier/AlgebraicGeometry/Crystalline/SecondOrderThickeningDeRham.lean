@@ -341,9 +341,9 @@ public theorem isSheaf_dpJetAbPresheaf : TopCat.Presheaf.IsSheaf (dpJetAbPreshea
   obtain ⟨ω, hω, hωU⟩ := (dpDifferentialsSheaf T Y f).isSheaf.isSheafUniqueGluing U _ h₁
   obtain ⟨η, hη, hηU⟩ := (dpSecondExteriorPower T Y f).isSheaf.isSheafUniqueGluing U _ h₂
   refine ⟨dpJetMk ω η, fun i => dpJet_ext ?_ ?_, ?_⟩
-  · exact (congrArg ((dpDifferentialsModules T Y f).map (Opens.leSupr U i).op)
+  · exact (congrArg ((dpDifferentialsModules T Y f).map (Opens.leISup U i).op)
       (dpJetFst_mk ω η)).trans (hω i)
-  · exact (congrArg ((dpSecondExteriorModules T Y f).map (Opens.leSupr U i).op)
+  · exact (congrArg ((dpSecondExteriorModules T Y f).map (Opens.leISup U i).op)
       (dpJetSnd_mk ω η)).trans (hη i)
   · intro s hs
     refine dpJet_ext ?_ ?_

@@ -70,7 +70,7 @@ public theorem isPushout_of_ringEquiv {A B B' : Type*} [CommRing A] [CommRing B]
     rw [h1, he, ← IsScalarTower.algebraMap_apply A B B']
     exact IsScalarTower.algebraMap_apply A (A ⧸ I) B' a
   exact Algebra.IsPushout.of_equiv (h := isPushout_quotient I)
-    (AlgEquiv.ofRingEquiv (f := e) hcomm) (RingHom.ext he)
+    (AlgEquiv.ofCommutes e hcomm) (RingHom.ext he)
 
 /-- **The map to the residue field induced by `AlgebraicGeometry.Scheme.fromSpecResidueField` is
 the residue map**, after the comparison of the stalks at the image of the closed point and

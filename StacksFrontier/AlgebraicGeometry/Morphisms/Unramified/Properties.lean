@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import Mathlib.RingTheory.Unramified.LocalStructure
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 public import StacksFrontier.AlgebraicGeometry.Morphisms.QuasiFinite.Defs

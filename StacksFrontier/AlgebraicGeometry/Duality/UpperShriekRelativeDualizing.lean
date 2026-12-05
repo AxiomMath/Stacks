@@ -159,7 +159,7 @@ def quasiCoherentDerivedPushforwardDiagIso :
   (LocallySmall.closedImmersionPushforwardModelIso D.diag).symm.app _ ≪≫
     ((modulePushforward (Stacks.Duality.closedQuotient D.diag).i).mapDerivedCategorySingleFunctor
       0).app _ ≪≫
-    (DerivedCategory.singleFunctor _ 0).mapIso (modulePushforwardUnitIso D.diag)
+    (DerivedCategory.singleFunctor D.W.Modules 0).mapIso (modulePushforwardUnitIso D.diag)
 
 /-- `L p^* f^!𝒪_Y` at the locally small model, carried from the standard model. -/
 def quasiCoherentDerivedPullbackProjIso :

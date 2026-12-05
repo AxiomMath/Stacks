@@ -211,7 +211,7 @@ def semiRepresentableAugmentationIsoOverSimplicialObjectComparison :
     change ((eqToHom ((semiRepresentableComparisonOverSimplicialObjectComparison a).naturality
         t.base).symm).toNatTrans.app x.fiber ≫
       (semiRepresentableComparisonAppOverSimplicialObjectComparison a y.base).map t.fiber).left = _
-    refine (Over.comp_left _ _ _ _ _).trans ?_
+    refine (Over.comp_left _ _).trans ?_
     refine ((congrArg (· ≫ _) ?_).trans (Category.id_comp _)).trans
       (semiRepresentableComparisonApp_map_left_overSimplicialObjectComparison a y.base t.fiber)
     exact (congrArg CommaMorphism.left (Cat.eqToHom_app _ _ _ x.fiber)).trans

@@ -55,7 +55,7 @@ private def ringEquivAlgEquiv {R : Type u} [CommRing R]
     letI := ringEquivAlgebra A e
     A.carrier ≃ₐ[R] C := by
   let := ringEquivAlgebra A e
-  exact { e with commutes' := fun _ => rfl }
+  exact AlgEquiv.ofCommutes e fun _ => rfl
 
 section Transport
 open scoped DirectSum
@@ -513,9 +513,7 @@ public theorem exists_setVariableDividedPowerExtension
     inferInstance,inferInstance,γ⟩
   let B := setVariableAlgebra A₀ deg hdeg
   let C₀ := ULift.{u} B.carrier
-  let e₀ : B.carrier ≃+* C₀ := ULift.ringEquiv.symm
-  let := ringEquivAlgebra B e₀
-  let e := ringEquivAlgEquiv B e₀
+  let e : B.carrier ≃ₐ[R] C₀ := ULift.algEquiv.symm
   let C := transportedDPAlgebra B e
   let F := transportForward B e
   let K := transportBackward B e

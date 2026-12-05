@@ -109,7 +109,7 @@ private lemma finiteEtaleSpec_full (R : Type u) [CommRing R] :
       exact MorphismProperty.Over.w f
     let g : Y.unop.obj →+* X.unop.obj := (Spec.preimage fl).hom
     let ga : Y.unop.obj →ₐ[R] X.unop.obj :=
-      ⟨g, RingHom.congr_fun (congrArg CommRingCat.Hom.hom hfl)⟩
+      { g with commutes' := RingHom.congr_fun (congrArg CommRingCat.Hom.hom hfl) }
     exact ⟨(ObjectProperty.homMk (CommAlgCat.ofHom ga)).op,
       MorphismProperty.Over.Hom.ext (Spec.map_preimage fl)⟩
 

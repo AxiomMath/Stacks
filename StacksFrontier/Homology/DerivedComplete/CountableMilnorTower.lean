@@ -63,8 +63,6 @@ across `CountableMilnorTower.milnorDegreeIso` to a raw product of module-theoret
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated CategoryTheory.Preadditive
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 universe u v
 
 namespace CountableMilnorTower
@@ -588,6 +586,7 @@ private lemma biprodMapComp {M N M' N' M'' N'' : ModuleCat.{v} A}
     biprod.map (f ≫ f') (g ≫ g') = biprod.map f g ≫ biprod.map f' g' := by
   apply biprod.hom_ext <;> simp [Category.assoc]
 
+set_option backward.defeqAttrib.useBackward true in
 private lemma degreeIso_naturality {F G : Tower.{u, v} (A := A)}
     (f : F ⟶ G) (i : ℤ) :
     (countableMilnorFunctor.map f).f i ≫ (degreeIso G i).hom =

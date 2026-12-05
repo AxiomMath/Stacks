@@ -118,7 +118,7 @@ private theorem isLocalization_mvPolynomial_coefficientQuotientAway (I : Ideal A
       (Localization.Away f ⧸ (I ^ n).map (algebraMap A (Localization.Away f)))
     rwa [Submonoid.map_powers] at h
   refine IsLocalization.isLocalization_of_algEquiv _
-    (AlgEquiv.ofRingEquiv (f := MvPolynomial.mapEquiv σ (quotAwayPowEquiv I f n)) ?_)
+    (AlgEquiv.ofCommutes (MvPolynomial.mapEquiv σ (quotAwayPowEquiv I f n)) ?_)
   intro p
   change MvPolynomial.map (quotAwayPowEquiv I f n).toRingHom
       (MvPolynomial.map (algebraMap (A ⧸ I ^ n)

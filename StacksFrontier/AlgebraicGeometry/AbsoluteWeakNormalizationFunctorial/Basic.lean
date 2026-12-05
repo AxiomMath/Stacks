@@ -157,10 +157,7 @@ private noncomputable def smallTensorRep
   let e := h.choose_spec.choose
   have he : algebraMap A' T = e.toRingHom.comp (algebraMap A' P.eval.obj) :=
     h.choose_spec.choose_spec
-  let g : P.eval.obj ≃ₐ[A'] T := {
-    e with
-    commutes' := fun a => (DFunLike.congr_fun he a).symm
-  }
+  let g : P.eval.obj ≃ₐ[A'] T := AlgEquiv.ofCommutes e fun a => (DFunLike.congr_fun he a).symm
   exact ⟨P.eval.obj, g.symm⟩
 
 private theorem isPurelyInseparable_specResidueFieldMap_iff {A B : Type u}
@@ -433,14 +430,15 @@ private theorem eq_stageComponent_of_comp_algebraMap
   let : IsScalarTower A A' Z :=
     IsScalarTower.of_algebraMap_eq' (R := A) (S := A') (A := Z) rfl
   let D := absoluteWeakNormalizationDiagram A
-  let ψalg : AbsoluteWeakNormalization A →ₐ[A] Z := AlgHom.mk ψ (by
-    intro a
-    have ha := (RingHom.ext_iff.mp hψ) a
-    change ψ (algebraMap A (AbsoluteWeakNormalization A) a) =
-      (algebraMap A' (AbsoluteWeakNormalization A')) (algebraMap A A' a) at ha
-    change ψ (algebraMap A (AbsoluteWeakNormalization A) a) = algebraMap A Z a
-    rw [ha]
-    rfl)
+  let ψalg : AbsoluteWeakNormalization A →ₐ[A] Z :=
+    { ψ with
+      commutes' a := by
+        have ha := (RingHom.ext_iff.mp hψ) a
+        change ψ (algebraMap A (AbsoluteWeakNormalization A) a) =
+          (algebraMap A' (AbsoluteWeakNormalization A')) (algebraMap A A' a) at ha
+        change ψ (algebraMap A (AbsoluteWeakNormalization A) a) = algebraMap A Z a
+        rw [ha]
+        rfl }
   let r := stageRep (A := A) (A' := A') i
   let k := (absoluteWeakNormalizationCategoryObject_isTerminal A').from
     (candidateSmall (A := A) (A' := A') i)

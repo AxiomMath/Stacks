@@ -419,14 +419,14 @@ public theorem completedLocalDepth_adicCompletion (S : BootstrapSituation.{u, v,
     intro x hx
     change Ideal.Quotient.mk S.I x = 0 at hx
     rw [Ideal.Quotient.eq_zero_iff_mem] at hx
-    exact (IsConcreteLE.le_iff.mp hI₀) hx
+    exact (IsMemLE.le_iff_mem_imp_mem.mp hI₀) hx
   have hqbar₁ : qbar₁.comap (Ideal.Quotient.mk I') = q.asIdeal := by
     rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective]
     apply sup_eq_left.mpr
     intro x hx
     change Ideal.Quotient.mk I' x = 0 at hx
     rw [Ideal.Quotient.eq_zero_iff_mem] at hx
-    exact (IsConcreteLE.le_iff.mp hI₁) hx
+    exact (IsMemLE.le_iff_mem_imp_mem.mp hI₁) hx
   have hqbar : qbar₁.comap e₀.toRingHom = qbar₀ := by
     ext x
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -504,14 +504,13 @@ public theorem completedLocalDepth_adicCompletion (S : BootstrapSituation.{u, v,
   have hfccomp : fc.comp (algebraMap R₀ C₀) = (algebraMap R₁ C₁).comp (algebraMap R₀ R₁) :=
     adicCompletionMap_comp_algebraMap _ _ _ _
   let eCA : C₀ ≃ₐ[S.A] C₁ :=
-    { __ := eC
-      commutes' := by
+    AlgEquiv.ofCommutes eC (by
         intro a
         change fc (algebraMap S.A C₀ a) = algebraMap S.A C₁ a
         have h := DFunLike.congr_fun hfccomp (algebraMap S.A R₀ a)
         simpa only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply S.A R₀ C₀,
           ← IsScalarTower.algebraMap_apply S.A R₀ R₁,
-          ← IsScalarTower.algebraMap_apply S.A R₁ C₁] using h }
+          ← IsScalarTower.algebraMap_apply S.A R₁ C₁] using h)
   have hmapI : (I₀.map (algebraMap R₀ C₀)).map eC.toRingHom = I₁.map (algebraMap R₁ C₁) := by
     rw [Ideal.map_map]
     change I₀.map (fc.comp (algebraMap R₀ C₀)) = _

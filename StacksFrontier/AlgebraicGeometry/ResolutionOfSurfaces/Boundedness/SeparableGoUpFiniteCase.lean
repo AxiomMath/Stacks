@@ -72,9 +72,8 @@ theorem isFractionRing_of_isBirational' {R : CommRingCat.{u}} [IsDomain R] {X : 
     rw [RingHom.algebraMap_toAlgebra]
     exact dominantFunctionFieldMap_germ f ⊤ trivial ((Scheme.ΓSpecIso R).inv r)
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors R)
-    { RingEquiv.ofBijective (dominantFunctionFieldMap f)
-        (Stacks.Chow.bijective_dominantFunctionFieldMap_of_isBirational f hf) with
-      commutes' := hψ : (Spec R).functionField ≃ₐ[R] X.functionField }
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective (dominantFunctionFieldMap f)
+      (Stacks.Chow.bijective_dominantFunctionFieldMap_of_isBirational f hf)) hψ)
 
 /-- **The function field of an integral scheme birational over `Spec R` is a fraction field of
 `R`**, for the algebra structure `baseFunctionFieldAlgebra`. -/

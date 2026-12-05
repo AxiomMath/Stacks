@@ -12,7 +12,9 @@ D(A, d) ⥤ D(O)`, induced from `homotopyForget : K(Mod(A, d)) ⥤ D(O)` along t
 `K(Mod(A, d)) ⥤ D(A, d)`. Since `homotopyForget` commutes with the translations
 (`SheafOfModules.DifferentialGradedModule.homotopyForget_commShift`), so does the induced functor
 (Mathlib's `Functor.commShiftOfLocalization`); at the image of a module it is the commutation of
-the localization functor `Q : K(O) ⥤ D(O)` with the translation, at the underlying complex.
+the localization functor `Q : K(O) ⥤ D(O)` with the translation, at the underlying complex, read
+through the identification `Localization.Lifting.iso` of `toDerivedCategory A ⋙ derivedForget A`
+with `homotopyForget A`.
 
 ## Main definitions
 
@@ -22,6 +24,8 @@ the localization functor `Q : K(O) ⥤ D(O)` with the translation, at the underl
 ## Main results
 
 * `SheafOfModules.DifferentialGradedModule.derivedForget_commShiftIso_hom_app`: its value at the
+  image of an object of the homotopy category, and
+  `SheafOfModules.DifferentialGradedModule.derivedForget_commShiftIso_hom_app_quotient` at the
   image of a module.
 -/
 
@@ -37,18 +41,6 @@ variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
 
-/-- `derivedForget` is induced by `homotopyForget` along the localization functor
-`K(Mod(A, d)) ⥤ D(A, d)`; the two composites agree on objects. -/
-noncomputable instance derivedForget_lifting :
-    Localization.Lifting (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
-      (homotopyForget.{w, u, u, u} A) (derivedForget.{w, u, u, u} A) :=
-  ⟨NatIso.ofComponents (fun _ => Iso.refl _) (fun {Z Z'} f => by
-    have h := Functor.congr_hom (toDerivedCategory_comp_derivedForget.{w, u, u, u} A) f
-    refine (Category.comp_id _).trans (h.trans ?_)
-    change 𝟙 _ ≫ (homotopyForget.{w, u, u, u} A).map f ≫ 𝟙 _ =
-      𝟙 _ ≫ (homotopyForget.{w, u, u, u} A).map f
-    rw [Category.id_comp, Category.comp_id, Category.id_comp])⟩
-
 /-- **Forgetting the action `D(A, d) ⥤ D(O)` commutes with the translations.** -/
 @[instance_reducible]
 noncomputable instance derivedForget_commShift : (derivedForget.{w, u, u, u} A).CommShift ℤ :=
@@ -56,50 +48,55 @@ noncomputable instance derivedForget_commShift : (derivedForget.{w, u, u, u} A).
     (quasiIsomorphisms.{u, u, u} A) ℤ (homotopyForget.{w, u, u, u} A) (derivedForget.{w, u, u, u} A)
 
 /-- Forgetting the action of an image under the localization functor `K(Mod(A, d)) ⥤ D(A, d)`
-is forgetting it on the homotopy category. -/
+is forgetting it on the homotopy category, as arrows of `D(O)`. -/
 theorem derivedForget_map_toDerivedCategory_map_eq {Z Z' : HomotopyCategory.{u, u, u} A}
     (f : Z ⟶ Z') :
-    (derivedForget.{w, u, u, u} A).map ((toDerivedCategory.{u, u, u} A).map f) =
-      (homotopyForget.{w, u, u, u} A).map f := by
-  have h := Functor.congr_hom (toDerivedCategory_comp_derivedForget.{w, u, u, u} A) f
-  refine h.trans ?_
-  change 𝟙 _ ≫ (homotopyForget.{w, u, u, u} A).map f ≫ 𝟙 _ = (homotopyForget.{w, u, u, u} A).map f
-  rw [Category.id_comp, Category.comp_id]
+    Arrow.mk ((derivedForget.{w, u, u, u} A).map ((toDerivedCategory.{u, u, u} A).map f)) =
+      Arrow.mk ((homotopyForget.{w, u, u, u} A).map f) :=
+  congrArg (fun F => Arrow.mk (F.map f)) (toDerivedCategory_comp_derivedForget.{w, u, u, u} A)
 
 /-- **The commutation of forgetting the action with the translations, at the image of an object
 of the homotopy category**: the commutation of `toDerivedCategory` with the translation, read
-backwards, followed by that of `homotopyForget`. -/
+backwards, followed by that of `homotopyForget`, read through the identification
+`Localization.Lifting.iso` of `toDerivedCategory A ⋙ derivedForget A` with `homotopyForget A`
+at both ends. -/
 theorem derivedForget_commShiftIso_hom_app (n : ℤ) (Z : HomotopyCategory.{u, u, u} A) :
     ((derivedForget.{w, u, u, u} A).commShiftIso n).hom.app
         ((toDerivedCategory.{u, u, u} A).obj Z) =
-      ((derivedForget.{w, u, u, u} A).map
+      (derivedForget.{w, u, u, u} A).map
           (((toDerivedCategory.{u, u, u} A).commShiftIso n).inv.app Z) ≫
-        ((homotopyForget.{w, u, u, u} A).commShiftIso n).hom.app Z :
-          (derivedForget.{w, u, u, u} A).obj (((toDerivedCategory.{u, u, u} A).obj Z)⟦n⟧) ⟶
-            ((derivedForget.{w, u, u, u} A).obj ((toDerivedCategory.{u, u, u} A).obj Z))⟦n⟧) := by
-  rw [Functor.commShiftOfLocalization_iso_hom_app]
-  exact congrArg (_ ≫ ·) ((Category.id_comp _).trans ((congrArg (_ ≫ ·)
-    ((shiftFunctor _ n).map_id ((homotopyForget.{w, u, u, u} A).obj Z))).trans
-      (Category.comp_id _)))
+        (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
+          (homotopyForget.{w, u, u, u} A) (derivedForget.{w, u, u, u} A)).hom.app (Z⟦n⟧) ≫
+        ((homotopyForget.{w, u, u, u} A).commShiftIso n).hom.app Z ≫
+        (shiftFunctor _ n).map
+          ((Localization.Lifting.iso (toDerivedCategory.{u, u, u} A)
+            (quasiIsomorphisms.{u, u, u} A) (homotopyForget.{w, u, u, u} A)
+            (derivedForget.{w, u, u, u} A)).inv.app Z) :=
+  Functor.commShiftOfLocalization_iso_hom_app _ _ _ _ n Z
 
 /-- **The commutation of forgetting the action with the translations, at a module**: the
 commutation of `toDerivedCategory` with the translation, read backwards, the transport along the
 identification of the underlying complex of the translate with the translate of the underlying
-complex, and the commutation of `Q` with the translation. -/
+complex, and the commutation of `Q` with the translation, read through the identification
+`Localization.Lifting.iso` of `toDerivedCategory A ⋙ derivedForget A` with `homotopyForget A`
+at both ends. -/
 theorem derivedForget_commShiftIso_hom_app_quotient (n : ℤ)
     (M : DifferentialGradedModule.{u, u, u} A) :
     ((derivedForget.{w, u, u, u} A).commShiftIso n).hom.app
         ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M)) =
-      ((derivedForget.{w, u, u, u} A).map (((toDerivedCategory.{u, u, u} A).commShiftIso n).inv.app
+      (derivedForget.{w, u, u, u} A).map (((toDerivedCategory.{u, u, u} A).commShiftIso n).inv.app
           ((HomotopyCategory.quotient A).obj M)) ≫
+        (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
+          (homotopyForget.{w, u, u, u} A) (derivedForget.{w, u, u, u} A)).hom.app
+          (((HomotopyCategory.quotient A).obj M)⟦n⟧) ≫
         eqToHom (homotopyForget_obj_shift.{w} A n M) ≫
-        (DerivedCategory.Q.commShiftIso n).hom.app M.complex :
-          (derivedForget.{w, u, u, u} A).obj
-              (((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦n⟧) ⟶
-            ((derivedForget.{w, u, u, u} A).obj
-              ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M)))⟦n⟧) := by
+        (DerivedCategory.Q.commShiftIso n).hom.app M.complex ≫
+        (shiftFunctor _ n).map
+          ((Localization.Lifting.iso (toDerivedCategory.{u, u, u} A)
+            (quasiIsomorphisms.{u, u, u} A) (homotopyForget.{w, u, u, u} A)
+            (derivedForget.{w, u, u, u} A)).inv.app ((HomotopyCategory.quotient A).obj M)) := by
   rw [derivedForget_commShiftIso_hom_app, homotopyForget_commShiftIso_hom_app]
-  rfl
+  exact whisker_eq _ (whisker_eq _ (Category.assoc _ _ _))
 
 end SheafOfModules.DifferentialGradedModule
 

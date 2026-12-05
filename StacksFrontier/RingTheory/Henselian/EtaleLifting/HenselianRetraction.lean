@@ -532,7 +532,7 @@ lemma hensel_root_unique
     (ha : Polynomial.eval a f = 0) (hb : Polynomial.eval b f = 0)
     (hua : IsUnit (Polynomial.eval a (Polynomial.derivative f)))
     (hab : b - a ∈ maximalIdeal R) : a = b := by
-  obtain ⟨k, hk⟩ := f.binomExpansion a (b - a)
+  obtain ⟨k, hk⟩ := f.binom_expansion a (b - a)
   rw [add_sub_cancel] at hk
   rw [hb, ha, zero_add] at hk
   have hk2 : 0 = (b - a) * (Polynomial.eval a (Polynomial.derivative f) + k * (b - a)) := by

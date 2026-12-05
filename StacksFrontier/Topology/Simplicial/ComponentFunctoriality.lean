@@ -197,11 +197,11 @@ noncomputable def pullbackComponentIso
   have hsq : iX ⋙ v = g ⋙ iY := rfl
   have hfinal :
       ∀ U : SimplicialOpen X,
-        (CostructuredArrow.map₂ (S := iX) (T := U) (U := iY) (V := v.obj U)
+        (CostructuredArrow.map₂ (R := iX) (L := U) (R' := iY) (L' := v.obj U)
           (F := g) (G := v) (eqToHom hsq.symm) (𝟙 (v.obj U))).Final := by
     intro U
-    let F := CostructuredArrow.map₂ (S := iX) (T := U) (U := iY)
-      (V := v.obj U) (F := g) (G := v) (eqToHom hsq.symm) (𝟙 (v.obj U))
+    let F := CostructuredArrow.map₂ (R := iX) (L := U) (R' := iY)
+      (L' := v.obj U) (F := g) (G := v) (eqToHom hsq.symm) (𝟙 (v.obj U))
     change F.Final
     refine ⟨fun Z => ?_⟩
     let W₀ : Opens (X.obj n') :=

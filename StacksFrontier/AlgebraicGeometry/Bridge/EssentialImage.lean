@@ -140,7 +140,7 @@ private theorem oneTensor_bijective_of_surjective_and_annihilated
   let e₀ : A ⧸ I ≃+* B := RingHom.quotientKerEquivOfSurjective (f := f) hf
   have hcomm : ∀ a : A, e₀ (algebraMap A (A ⧸ I) a) = algebraMap A B a := fun a => by
     rw [Ideal.Quotient.algebraMap_eq, RingHom.quotientKerEquivOfSurjective_apply_mk, hcompat]
-  let e : (A ⧸ I) ≃ₐ[A] B := AlgEquiv.ofRingEquiv (f := e₀) hcomm
+  let e : (A ⧸ I) ≃ₐ[A] B := AlgEquiv.ofCommutes e₀ hcomm
   let q := TensorProduct.quotTensorEquivQuotSMul M I
   let q' := (I • (⊤ : Submodule A M)).quotEquivOfEqBot hbot
   let tEquiv := q.trans q'

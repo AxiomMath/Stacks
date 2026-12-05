@@ -374,7 +374,6 @@ public theorem relativeFrobenius_nFoldFrobeniusTwist (S : Scheme.{u}) (p : ℕ)
   apply eq_relativeFrobenius S p hS Z g
   · apply pullback.hom_ext
     · dsimp [g]
-      simp only [Over.pullback_map_left]
       dsimp only [frobeniusTwistCommIso]
       simp only [Iso.trans_hom, Over.comp_left, Z, nFoldFrobeniusTwist,
         Over.pullback_obj_hom, Category.assoc]

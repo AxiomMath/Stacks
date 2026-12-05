@@ -304,8 +304,8 @@ public theorem projectiveModuleTrace_koszulCoinvariantsMap (k : ℕ) (hk : k ≤
     refine LinearMap.ext fun (c : Λ) => ?_
     have hc : c = augmentation (const c : CompletedGroupAlgebra Λ G) :=
       (augmentation_const (Λ := Λ) (G := G) c).symm
-    rw [mulRightEnd_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-      LinearEquiv.coe_coe]
+    rw [mulRightEnd_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap]
     conv_lhs => rw [hc]
     rw [koszulCoinvariantsMap_f_apply, ← hc]
   rw [← projectiveModuleTrace_conj Λ E, hconj, projectiveModuleTrace_mulRightEnd]

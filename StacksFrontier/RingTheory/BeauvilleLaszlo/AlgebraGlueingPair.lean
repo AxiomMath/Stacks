@@ -124,7 +124,7 @@ private theorem congrAway_comp_tensorAwayDifference (f : R) (ε : A ≃ₗ[R] A�
     | add x y hx hy => simp [hx, hy]
   refine LinearMap.ext fun x ↦ ?_
   simp only [LinearMap.coe_comp, Function.comp_apply, tensorAwayDifference_apply,
-    LinearEquiv.coe_coe, congrPair, LinearEquiv.prodCongr_apply, map_sub]
+    LinearEquiv.coe_toLinearMap, congrPair, LinearEquiv.prodCongr_apply, map_sub]
   rw [hb x.1, hl x.2]
 
 /-- **Glueability is invariant under isomorphism of modules.** -/
@@ -146,7 +146,7 @@ theorem IsGlueableFor.of_linearEquiv (f : R) (ε : A ≃ₗ[R] A₂)
     obtain ⟨y, hy⟩ := hsurj ((congrAway (R' := R') f ε).symm z)
     refine ⟨congrPair (R' := R') f ε y, ?_⟩
     have := LinearMap.congr_fun (congrAway_comp_tensorAwayDifference (R' := R') f ε) y
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at this
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at this
     rw [this, hy, LinearEquiv.apply_symm_apply]
 
 end Transport

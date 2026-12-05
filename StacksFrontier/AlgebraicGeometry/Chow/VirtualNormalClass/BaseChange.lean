@@ -114,7 +114,7 @@ instance Comparison.isIso_vectorBundleMap :
   let e := asIso Φ.map
   refine ⟨⟨(Scheme.Modules.vectorBundleMap Z' (F := dualSheaf 𝒩'.bundle)
     (G := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle)) e.inv).left, ?_, ?_⟩⟩
-  · refine (Over.comp_left _ _ _ _ _).symm.trans ?_
+  · refine (Over.comp_left _ _).symm.trans ?_
     refine (congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_comp Z'
       (F := dualSheaf 𝒩'.bundle)
       (G := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
@@ -122,7 +122,7 @@ instance Comparison.isIso_vectorBundleMap :
     refine (congrArg (fun φ => (Scheme.Modules.vectorBundleMap Z' φ).left)
       e.inv_hom_id).trans ?_
     exact congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_id Z')
-  · refine (Over.comp_left _ _ _ _ _).symm.trans ?_
+  · refine (Over.comp_left _ _).symm.trans ?_
     refine (congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_comp Z'
       (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       (G := dualSheaf 𝒩'.bundle)

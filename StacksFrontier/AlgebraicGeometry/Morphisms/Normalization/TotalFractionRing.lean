@@ -143,8 +143,6 @@ theorem totalFractionRing_algEquiv_pi_fractionRing_quotient
   have : Finite (minimalPrimes A) := hA
   have : ∀ p : minimalPrimes A, (p : Ideal A).IsPrime :=
     fun p => p.property.left.left
-  let : (p : minimalPrimes A) → Algebra A (FractionRing (A ⧸ (p : Ideal A))) :=
-    fun p => algebraOfQuotient (p : Ideal A) _
   have : IsLocalization (nonZeroDivisors A)
       (∀ p : minimalPrimes A, Localization.AtPrime (p : Ideal A)) :=
     isLocalization_pi_localization_atPrime (fun p : minimalPrimes A => (p : Ideal A))
@@ -160,7 +158,7 @@ theorem totalFractionRing_algEquiv_pi_fractionRing_quotient
         quotientToAtPrimeFractionRing p.property
       let f := IsLocalization.algEquiv (nonZeroDivisors (A ⧸ (p : Ideal A)))
         (FractionRing (A ⧸ (p : Ideal A))) (Localization.AtPrime (p : Ideal A))
-      exact AlgEquiv.ofRingEquiv (f := f.toRingEquiv) fun x => f.commutes (Ideal.Quotient.mk _ x))
+      exact AlgEquiv.ofCommutes f.toRingEquiv fun x => f.commutes (Ideal.Quotient.mk _ x))
   exact ⟨e.trans eloc.symm⟩
 
 /-- The integral closure in a finite product is the product of the integral closures. -/
@@ -169,11 +167,13 @@ private noncomputable def integralClosurePiEquiv
     (R : Type*) [CommRing R] {ι : Type*} [Finite ι] (S : ι → Type*)
     [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)] :
     integralClosure R (∀ i, S i) ≃ₐ[R] ∀ i, integralClosure R (S i) :=
-  { toFun := fun x i ↦ ⟨x.val i, (isIntegral_pi_iff_const x.val).mp x.property i⟩
-    invFun := fun x ↦ ⟨fun i ↦ (x i).val, (isIntegral_pi_iff_const _).mpr fun i ↦ (x i).property⟩
-    left_inv := fun _ ↦ rfl, right_inv := fun _ ↦ rfl
-    map_mul' := fun _ _ ↦ rfl, map_add' := fun _ _ ↦ rfl
-    commutes' := fun _ ↦ rfl }
+  AlgEquiv.ofCommutes
+    { toFun := fun x i ↦ ⟨x.val i, (isIntegral_pi_iff_const x.val).mp x.property i⟩
+      invFun := fun x ↦
+        ⟨fun i ↦ (x i).val, (isIntegral_pi_iff_const _).mpr fun i ↦ (x i).property⟩
+      left_inv := fun _ ↦ rfl, right_inv := fun _ ↦ rfl
+      map_mul' := fun _ _ ↦ rfl, map_add' := fun _ _ ↦ rfl }
+    fun _ ↦ rfl
 
 /-- Integrality over a ring and over a quotient of it agree, when the algebra structures are
 compatible. -/
@@ -195,12 +195,12 @@ private noncomputable def integralClosureQuotientEquiv
     (∀ r : R, ((algebraMap R (integralClosure (R ⧸ I) S) r :
       integralClosure (R ⧸ I) S) : S) = algebraMap R S r) →
     integralClosure R S ≃ₐ[R] integralClosure (R ⧸ I) S :=
-  fun h' ↦
-  { toFun := fun x ↦ ⟨x.val, (isIntegral_quotient_iff I h x.val).mp x.property⟩
-    invFun := fun x ↦ ⟨x.val, (isIntegral_quotient_iff I h x.val).mpr x.property⟩
-    left_inv := fun _ ↦ rfl, right_inv := fun _ ↦ rfl
-    map_mul' := fun _ _ ↦ rfl, map_add' := fun _ _ ↦ rfl
-    commutes' := fun r ↦ Subtype.ext (h' r).symm }
+  fun h' ↦ AlgEquiv.ofCommutes
+    { toFun := fun x ↦ ⟨x.val, (isIntegral_quotient_iff I h x.val).mp x.property⟩
+      invFun := fun x ↦ ⟨x.val, (isIntegral_quotient_iff I h x.val).mpr x.property⟩
+      left_inv := fun _ ↦ rfl, right_inv := fun _ ↦ rfl
+      map_mul' := fun _ _ ↦ rfl, map_add' := fun _ _ ↦ rfl }
+    fun r ↦ Subtype.ext (h' r).symm
 
 /-- The integral closure of a reduced ring in its total fraction ring is the product of the
 integral closures of its minimal-prime quotients in their fraction fields. -/
@@ -221,8 +221,6 @@ theorem integralClosure_fractionRing_algEquiv_pi_quotient
           integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A))))) := by
   classical
   have : Finite (minimalPrimes A) := hA
-  let (p : minimalPrimes A) : Algebra A (FractionRing (A ⧸ (p : Ideal A))) :=
-    algebraOfQuotient (p : Ideal A) _
   let (p : minimalPrimes A) : Algebra A
       (integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A)))) :=
     algebraOfQuotient (p : Ideal A) _

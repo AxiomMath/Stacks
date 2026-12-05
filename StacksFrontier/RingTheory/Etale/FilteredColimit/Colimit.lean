@@ -71,7 +71,7 @@ lemma IsFilteredColimitOfEtaleHom.transport {R : Type u} [CommRing R]
   let : Algebra R A₂ := f₂.toAlgebra
   obtain ⟨J, instJ, filtJ, F, hEt, c, ⟨eA⟩, ⟨hc⟩⟩ := h
   refine ⟨J, instJ, filtJ, F, hEt, c, ⟨eA ≪≫ CommAlgCat.isoMk
-    (@AlgEquiv.ofRingEquiv R A₁ A₂ _ _ _ f₁.toAlgebra f₂.toAlgebra e
+    (@AlgEquiv.ofCommutes R A₁ A₂ _ _ _ f₁.toAlgebra f₂.toAlgebra e
       he)⟩, ⟨hc⟩⟩
 
 -- Auxiliary lemmas (the reusable Stacks pieces 0BSH, 0BSJ + the outer-colimit step).
@@ -134,7 +134,7 @@ noncomputable def objIso (hg : g = algebraMap R S) (X : CommAlgCat.{u} R) :
     (BC g).obj X ≅ CommAlgCat.of S (TensorProduct R S (X:Type u)) :=
   (commAlgCatEquivUnder (CommRingCat.of S)).inverse.mapIso (underIso g hg X) ≪≫
     CommAlgCat.isoMk
-      (@AlgEquiv.ofRingEquiv S (TensorProduct R S (X:Type u)) (TensorProduct R S (X:Type u))
+      (@AlgEquiv.ofCommutes S (TensorProduct R S (X:Type u)) (TensorProduct R S (X:Type u))
         _ _ _
         (CommRingCat.instAlgebraCarrierRight
           ((CommRingCat.of S).mkUnder (TensorProduct R S (X:Type u))))
@@ -197,7 +197,7 @@ lemma L_baseChange {R : Type u} [CommRing R] {A : Type u} [CommRing A]
       (Algebra.TensorProduct.congr (AlgEquiv.refl)
         (CommAlgCat.isoEquivAlgEquiv eA)) ≪≫ ?_
     exact CommAlgCat.isoMk
-      (@AlgEquiv.ofRingEquiv S (TensorProduct R S A) (TensorProduct R S A) _ _ _
+      (@AlgEquiv.ofCommutes S (TensorProduct R S A) (TensorProduct R S A) _ _ _
         Algebra.TensorProduct.leftAlgebra
         (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := S) (B := A)).toAlgebra
         (RingEquiv.refl _) (fun _ => rfl))
@@ -253,7 +253,6 @@ lemma filtered_factorization
   -- (transport across `commAlgCatEquivUnder` to `Under R`, where finite presentation
   -- of the structure map gives finite presentability). Then apply the general
   -- finitely-presentable-object factorization lemmas to the filtered colimit `cc`.
-  have : Fact (Cardinal.aleph0.{u}).IsRegular := Cardinal.fact_isRegular_aleph0
   have hfp : CategoryTheory.IsFinitelyPresentable.{u} E := by
     refine (CategoryTheory.isCardinalPresentable_iff_of_isEquivalence E Cardinal.aleph0
       (commAlgCatEquivUnder (CommRingCat.of R)).functor).mp ?_
@@ -674,7 +673,7 @@ lemma L_compose {R : Type u} [CommRing R] {A : Type u} [CommRing A]
   -- target with the native algebra instance of `G.obj i` (same `algebraMap`).
   have eC : ∀ i, (c i).pt ≅ G.obj i := fun i =>
     (eC' i) ≪≫ CommAlgCat.isoMk
-      (@AlgEquiv.ofRingEquiv R (G.obj i) (G.obj i) _ _ _
+      (@AlgEquiv.ofCommutes R (G.obj i) (G.obj i) _ _ _
         (algebraMap R (G.obj i)).toAlgebra (G.obj i).algebra (RingEquiv.refl _) (fun _ => rfl))
   -- Build the bundled data `D`.
   set D : LComposeAux.KData R :=
@@ -710,7 +709,7 @@ noncomputable def Gunder
   map {i i'} (h : i ⟶ i') :=
     Under.homMk
       (pushout.map (α.app i) (colimit.ι 𝓡 i) (α.app i') (colimit.ι 𝓡 i')
-        (𝓐.map h) (𝟙 _) (𝓡.map h) (α.naturality h).symm (by simp [colimit.w]))
+        (𝓐.map h) (𝟙 _) (𝓡.map h) (α.naturality h) (by simp [colimit.w]))
       (by simp [pushout.map])
   map_id i := by
     apply Under.UnderMorphism.ext

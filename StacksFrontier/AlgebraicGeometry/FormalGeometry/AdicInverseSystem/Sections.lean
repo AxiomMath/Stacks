@@ -467,7 +467,7 @@ public lemma sectionsQuotientEquiv (S : AdicInverseSystem.{u}) (U : S.X.affineOp
       φ ≫ cokernel.π (C := S.X.Modules) Pι = 0 ↔ φ ≫ t = 0 := by
     intro W φ
     rw [← ht, ← Category.assoc,
-      Preadditive.IsIso.comp_right_eq_zero (g := (S.quotientIso n).hom)]
+      Preadditive.IsIso.comp_right_eq_zero (f := (S.quotientIso n).hom)]
   have hzero : Pι ≫ t = 0 := (hiff Pι).mp (cokernel.condition _)
   have hkerP : IsLimit (KernelFork.ofι (f := t) Pι hzero) :=
     KernelFork.isLimitOfIsLimitOfIff' hcokerKer t hiff

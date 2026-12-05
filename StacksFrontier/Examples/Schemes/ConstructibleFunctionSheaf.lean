@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.TopologicalInvariance.DenseSubsite
 public import StacksFrontier.AlgebraicGeometry.EventualLimitProperties.Basic
 public import StacksFrontier.AlgebraicGeometry.Flatness.Flattening.LimitPreserving
@@ -370,7 +371,6 @@ private lemma exists_nonzero_constructibleFunctionQuotient
     (B : BigEtaleSite.{u}) :
     ∃ X : B.Scheme, Nontrivial (ConstructibleFunctionQuotient X.obj) := by
   let R := ULift.{u} ℤ
-  have : IsDomain R := ULift.ringEquiv.toMulEquiv.isDomain ℤ
   let q : R →+* ZMod 2 := (Int.castRingHom (ZMod 2)).comp ULift.ringEquiv.toRingHom
   let x : PrimeSpectrum R := PrimeSpectrum.comap q ⊥
   have hX : B.Contains (Spec (.of R)) := by

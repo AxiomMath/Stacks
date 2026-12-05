@@ -115,7 +115,7 @@ private lemma localizationTensorEquiv_cechι
     refine IsLocalizedModule.ext (cechSub f s) (LocalizedModule.mkLinearMap (cechSub f s) M)
       (isUnit_algebraMap f (M ⊗[R] N) h (LocalizedModule.mkLinearMap (cechSub f t) _)) ?_
     ext m
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       TensorProduct.mk_apply, LinearMap.flip_apply]
     rw [cechι_mk, localizationTensorEquiv_mk_tmul, localizationTensorEquiv_mk_tmul, cechι_mk]
   exact LinearMap.congr_fun hlin x

@@ -425,7 +425,7 @@ public theorem solution
     {c : Cocone F} (hc : IsColimit c)
     (hcg : ∃ t : Set c.pt, t.Countable ∧ Submodule.span R t = ⊤) :
     ∃ s : Set J, s.Nonempty ∧ s.Countable ∧ DirectedOn (· ≤ ·) s ∧
-      Nonempty (IsColimit (c.whisker (Set.mono_coe s).functor)) := by
+      Nonempty (IsColimit (c.whisker (Set.subtypeVal_monotone s).functor)) := by
   classical
   obtain ⟨T, hTc, hTspan⟩ := hcg
   have := hTc.to_subtype
@@ -569,7 +569,7 @@ public theorem ModuleCat.exists_countable_directedOn_isColimit_whisker
     {c : Cocone F} (hc : IsColimit c)
     (hcg : ∃ t : Set c.pt, t.Countable ∧ Submodule.span R t = ⊤) :
     ∃ s : Set J, s.Nonempty ∧ s.Countable ∧ DirectedOn (· ≤ ·) s ∧
-      Nonempty (IsColimit (c.whisker (Set.mono_coe s).functor)) :=
+      Nonempty (IsColimit (c.whisker (Set.subtypeVal_monotone s).functor)) :=
   Stacks.DirectLimit.CountableSubsystem.solution (F := F) (R := R) hfac hc hcg
 
 end

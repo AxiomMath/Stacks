@@ -92,8 +92,8 @@ def residueFieldFiberAlgEquiv {X Y : Scheme.{u}} (q : X ⟶ Y) (x : X) :
       (q.fiber (q x)).Γevaluation (q.asFiber x)).hom.toAlgebra
   let _ : Algebra (Y.residueField (q x)) (X.residueField x) :=
     (q.residueFieldMap x).hom.toAlgebra
-  refine AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective (q.fiberResidueFieldHom x).hom
+  refine AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective (q.fiberResidueFieldHom x).hom
       (q.bijective_fiberResidueFieldHom x)) fun a => ?_
   have h := DFunLike.congr_fun
     (congrArg CommRingCat.Hom.hom (q.fiberResidueFieldHom_algebraMap x)) a

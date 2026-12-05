@@ -158,7 +158,7 @@ theorem exists_presentation_symmetricPower {I : Type*} [DecidableEq I] (x : I �
         obtain ⟨σ, f⟩ := h
         rw [AddCon.ker_rel, LinearMap.comp_apply, LinearMap.comp_apply, Submodule.mkQ_apply,
           Submodule.mkQ_apply, Submodule.Quotient.eq]
-        simp only [LinearEquiv.coe_coe, he']
+        simp only [LinearEquiv.coe_toLinearMap, he']
         have := tprod_sub_tprod_perm_mem hx _
           (fun jp i₁ i₂ g => LinearMap.mem_range.2 ⟨_, hΨ jp i₁ i₂ g⟩)
           (Equiv.ulift.symm.trans (σ.trans Equiv.ulift)) (fun k => f (ULift.up k))

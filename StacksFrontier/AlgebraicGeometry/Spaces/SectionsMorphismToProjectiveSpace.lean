@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsGenerationOpenSubspace
+public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsMorphismToProjectiveSpaceDefs
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ProjectiveSpaceContracted
 public import StacksFrontier.AlgebraicGeometry.AmpleProjectiveImmersion.Basic
 public import StacksFrontier.AlgebraicGeometry.ProjectiveFromSections.BaseChange
@@ -31,6 +32,14 @@ morphisms are natural in `T`.
 
 * `AlgebraicGeometry.Space.sectionsMorphismToProjectiveSpace_app`: at a scheme point, `φ` is the
   morphism Stacks 01ND attaches to the read pair.
+
+## Implementation notes
+
+The pair is read on opaque copies of the readings (`AlgebraicGeometry.Space.pointBundle`,
+`AlgebraicGeometry.Space.pointBundleSection`, `AlgebraicGeometry.Space.pointBundleComparison`),
+whose bodies are hidden from this file by the module boundary: they are `@[no_expose]` in
+`StacksFrontier/AlgebraicGeometry/Spaces/SectionsMorphismToProjectiveSpaceDefs.lean`, and the kernel
+checks below rely on not unfolding them.
 
 ## References
 
@@ -169,25 +178,6 @@ section Tuple
 
 variable {X : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS X.obj X.property)
 
-/-- **The read module, as an opaque copy.** It is `AlgebraicGeometry.Space.pointModule`
-(`AlgebraicGeometry.Space.pointBundle_def`). -/
-noncomputable irreducible_def pointBundle (T : BigFppfOver B S hS)
-    (k : representedAlgebraicSpace B S hS T ⟶ X) : ((BigFppfOver.toScheme B S hS).obj T).Modules :=
-  pointModule B S hS M T k
-
-/-- The opaque copy of the read module is the read module. -/
-abbrev pointBundleIso (T : BigFppfOver B S hS) (k : representedAlgebraicSpace B S hS T ⟶ X) :
-    pointBundle B S hS M T k ≅ pointModule B S hS M T k :=
-  eqToIso (pointBundle_def B S hS M T k)
-
-/-- The read global section, on the opaque copy of the read module, itself opaque. -/
-noncomputable irreducible_def pointBundleSection (T : BigFppfOver B S hS)
-    (k : representedAlgebraicSpace B S hS T ⟶ X)
-    (σ : (globalSectionsFunctor.{u + 1, u, u, u}
-      (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).obj M) :
-    Γ(pointBundle B S hS M T k, ⊤) :=
-  Scheme.Modules.Hom.app (pointBundleIso B S hS M T k).inv ⊤ (pointGlobalSection B S hS M T k σ)
-
 /-- The nonvanishing locus of the opaque read section is that of the read global section. -/
 theorem nonvanishingLocus_pointBundleSection (T : BigFppfOver B S hS)
     (k : representedAlgebraicSpace B S hS T ⟶ X)
@@ -198,18 +188,6 @@ theorem nonvanishingLocus_pointBundleSection (T : BigFppfOver B S hS)
         (pointGlobalSection B S hS M T k σ) := by
   rw [pointBundleSection_def]
   exact nonvanishingLocus_hom_app_iso (pointBundleIso B S hS M T k).symm _
-
-/-- **The comparison of the opaque readings along `k` and along `k' = h ≫ k`**, itself opaque: it
-is `AlgebraicGeometry.Space.pointModuleComparison` conjugated by the identifications of the opaque
-copies with the readings (`AlgebraicGeometry.Space.pointBundleComparison_def`). -/
-noncomputable irreducible_def pointBundleComparison {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
-    (k : representedAlgebraicSpace B S hS T ⟶ X) (k' : representedAlgebraicSpace B S hS T' ⟶ X)
-    (e : representedMap B S hS h ≫ k = k') :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
-      (pointBundle B S hS M T k) ⟶ pointBundle B S hS M T' k' :=
-  (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
-      (pointBundleIso B S hS M T k).hom ≫ pointModuleComparison B S hS M h k k' e ≫
-        (pointBundleIso B S hS M T' k').inv
 
 /-- For `M` quasi-coherent the comparison of the opaque readings is an isomorphism. -/
 theorem isIso_pointBundleComparison (hM : M.IsQuasicoherentOnSite) {T T' : BigFppfOver B S hS}

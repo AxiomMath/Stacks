@@ -72,7 +72,6 @@ end
 section
 
 open CategoryTheory Limits Opposite ZeroObject
-set_option backward.isDefEq.respectTransparency false
 
 @[expose] public noncomputable section
 
@@ -223,6 +222,7 @@ public lemma proZero_of_exact [Abelian C] {A B D E F : ℕᵒᵖ ⥤ C}
     change a.app n ≫ b.app n = 0 at h
     rw [h, comp_zero]
 
+set_option backward.isDefEq.respectTransparency false in
 public lemma lim_and_cokernel_isZero_of_proZero (A : ℕᵒᵖ ⥤ Ab.{v})
     (hA : ∀ n, ∃ (m : ℕᵒᵖ) (f : m ⟶ n), A.map f = 0) :
     IsZero (limit A) ∧ IsZero (cokernel (Rlim.delta A)) := by

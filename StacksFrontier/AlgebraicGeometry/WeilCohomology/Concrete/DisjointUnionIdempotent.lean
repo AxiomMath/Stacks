@@ -320,7 +320,7 @@ theorem subsingleton_of_isEmpty (hBa : W.KunnethIsomorphism) (hCa : W.CycleClass
   have h1 := congrArg ((TensorProduct.rid F (W.H E)).toLinearMap ∘ₗ
     (LinearMap.lTensor (W.H E) φ)) h0
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul,
-    LinearEquiv.coe_coe, TensorProduct.rid_tmul, map_zero] at h1
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul, map_zero] at h1
   have hone : (1 : W.H E) = 0 := by
     have := congrArg (fun y ↦ (φ 1)⁻¹ • y) h1
     simpa [smul_smul, inv_mul_cancel₀ hφ1] using this

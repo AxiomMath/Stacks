@@ -91,8 +91,7 @@ public noncomputable def baseChangeAdjunction {A A' : Type u}
       let U := (Under.map (CommRingCat.ofHom f)).obj (e'.functor.obj X)
       letI : Algebra A U.right := U.hom.hom.toAlgebra
       letI : Algebra A X := Algebra.compHom X f
-      exact CommAlgCat.isoMk
-        { toRingEquiv := RingEquiv.refl _, commutes' := by intro a; rfl })
+      exact CommAlgCat.isoMk (AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl))
       (by intro X Y g; ext x; rfl)
   exact (b.ofNatIsoLeft leftIso).ofNatIsoRight rightIso
 

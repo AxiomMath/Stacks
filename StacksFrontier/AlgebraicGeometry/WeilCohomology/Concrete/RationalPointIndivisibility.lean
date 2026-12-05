@@ -422,7 +422,8 @@ theorem h0Pairing_cycleClass_closedSubschemeClass (hA : W.PoincareDuality) (hB :
     W.h0Pairing Y d hY a (W.cycleClass Y d (closedSubschemeClass Y.obj.hom i.hom.left d)) =
       Algebra.trace F (W.H0 Z) (H0.pullHom W i a) := by
   rw [W.cycleClass_closedSubschemeClass_eq_pushforward_one hA hB hC i hZ hY d (by simp)]
-  simp only [h0Pairing, LinearMap.compl₁₂_apply, LinearEquiv.coe_coe, LinearEquiv.refl_apply]
+  simp only [h0Pairing, LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.refl_apply]
   rw [← pushforward_trace' hA.perfectPairing i hZ hY 0 0 (2 * d) d (by ring) (by ring) 0 0
     (by ring) (by ring) (by ring) (by ring) (W.h0TwEquiv Y a) (W.unitTw Z 0 0 rfl),
     pairingTw_apply, ← htr]

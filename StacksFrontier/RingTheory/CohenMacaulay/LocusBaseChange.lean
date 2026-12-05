@@ -302,7 +302,7 @@ private theorem exists_isLocalization_fiberRing {R S : Type*} [CommRing R] [Comm
     ((localizationFiberPointAlgEquiv 𝔮).toRingEquiv.toRingHom.comp
       (algebraMap _ (Localization.AtPrime (fiberPoint (R := R) 𝔮).asIdeal))).toAlgebra
   exact ⟨_, IsLocalization.isLocalization_of_algEquiv _
-    (AlgEquiv.ofRingEquiv (f := (localizationFiberPointAlgEquiv 𝔮).toRingEquiv) fun _ ↦ rfl)⟩
+    (AlgEquiv.ofCommutes (localizationFiberPointAlgEquiv 𝔮).toRingEquiv fun _ ↦ rfl)⟩
 
 /-! ### Cohen–Macaulayness over the two fibres -/
 

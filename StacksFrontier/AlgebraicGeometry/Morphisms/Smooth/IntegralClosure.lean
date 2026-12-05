@@ -106,16 +106,14 @@ public noncomputable def sectionsBaseChangeEquiv [QuasiCompact f] [QuasiSeparate
     (f.isCompact_preimage hU.isCompact) (f.isQuasiSeparated_preimage hU.isQuasiSeparated)
   let e₀ := (CommRingCat.isPushout_tensorProduct ..).flip.isoPushout ≪≫
     (pushout.congrHom f.app_eq_appLE rfl ≪≫ @asIso _ _ _ _ _ hiso :)
-  exact
-    { toRingEquiv := e₀.commRingCatIsoToRingEquiv
-      commutes' r := by
-        change (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom ≫ e₀.hom) r =
-          (pullback.snd f g).app V r
-        congr 2
-        simp only [AlgHom.toRingHom_eq_coe, pushoutSection, Iso.trans_hom, pushout.congrHom_hom,
-          asIso_hom, IsPushout.inr_isoPushout_hom_assoc, pushout.inr_desc_assoc, Category.id_comp,
-          Scheme.Hom.app_eq_appLE, e₀]
-        exact pushout.inr_desc _ _ _ }
+  exact AlgEquiv.ofCommutes e₀.commRingCatIsoToRingEquiv fun r => by
+    change (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom ≫ e₀.hom) r =
+      (pullback.snd f g).app V r
+    congr 2
+    simp only [AlgHom.toRingHom_eq_coe, pushoutSection, Iso.trans_hom, pushout.congrHom_hom,
+      asIso_hom, IsPushout.inr_isoPushout_hom_assoc, pushout.inr_desc_assoc, Category.id_comp,
+      Scheme.Hom.app_eq_appLE, e₀]
+    exact pushout.inr_desc _ _ _
 
 /-- On the left tensor factor the identification of `sectionsBaseChangeEquiv` is the map on
 sections induced by the projection `X ×_S Y ⟶ Y`. -/

@@ -53,7 +53,7 @@ public theorem GaloisFunctorData.essSurj_of_bijective
   -- the induced homomorphism is a homeomorphism: compact source, Hausdorff target
   let f : Aut F' ≃ₜ* Aut F := ContinuousMulEquiv.mk'
     (d.hom.continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective d.hom hbij)) (map_mul d.hom)
-  have hf : (f : Aut F' →ₜ* Aut F) = d.hom := by
+  have hf : f.toContinuousMonoidHom = d.hom := by
     ext σ
     rfl
   let A := PreGaloisCategory.functorToContAction F

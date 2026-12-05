@@ -5,6 +5,7 @@ import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import StacksFrontier.RingTheory.GeometricallyReduced.TFAE
 import StacksCore.Tactic.EgaSgaAttribute
 

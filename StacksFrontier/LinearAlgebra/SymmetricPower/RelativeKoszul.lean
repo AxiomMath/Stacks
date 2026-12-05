@@ -644,7 +644,7 @@ public lemma relSymKoszul_exact_of_directLimit_quotient {B A M : Type u} [CommRi
   · intro i
     ext a
     apply E.injective
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, E.apply_symm_apply,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, E.apply_symm_apply,
       hEof]
     rfl
   · intro i

@@ -532,7 +532,7 @@ private theorem localDpowCompCoeffs {m n p : ℕ} (hn : n ≠ 0) (hp : p ≤ m *
   simp only [← Nat.cast_prod, ← Nat.cast_mul, ← Nat.cast_sum]
   rw [Finset.sum_eq_single p]
   · conv_lhs =>
-      rw [Polynomial.coeff_natCast_mul, Polynomial.coeff_X_pow, ite_eq_left, mul_one,
+      rw [Polynomial.coeff_natCast_mul, Polynomial.coeff_X_pow_self, mul_one,
         ← mul_assoc, mul_comm]
       simp only [mul_assoc]
       rw [mul_comm]

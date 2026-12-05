@@ -905,10 +905,11 @@ private theorem isGeometricallyRegular_genericFiber_of_completeLocal
   have : Algebra.IsGeometricallyRegular K₀ (K₀ ⊗[R] C) :=
     isGeometricallyRegular_genericFiber_of_formallySmoothNAdic (A := R) hs
   let e : A ⊗[R] C ≃ₐ[A] B :=
-    { __ := (Algebra.TensorProduct.comm R A C).toRingEquiv.trans (RingEquiv.ofBijective t ht)
-      commutes' := fun x => by
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm R A C).toRingEquiv.trans (RingEquiv.ofBijective t ht))
+      fun x => by
         change t (1 ⊗ₜ[R] x) = algebraMap A B x
-        exact DFunLike.congr_fun htA x }
+        exact DFunLike.congr_fun htA x
   constructor
   intro L _ _ _
   let : Algebra K₀ L := ((algebraMap K L).comp (algebraMap K₀ K)).toAlgebra
@@ -982,9 +983,7 @@ private theorem isRegularRingHom_of_formallySmoothNAdic
     let : Algebra A L := ((algebraMap A' L).comp (algebraMap A A')).toAlgebra
     have : IsScalarTower A A' L := IsScalarTower.of_algebraMap_eq' rfl
     have : IsScalarTower A K L := IsScalarTower.to₁₃₄ A A' K L
-    let e : T ≃ₐ[A'] A' ⊗[A] B :=
-      { __ := (Algebra.TensorProduct.comm A B A').toRingEquiv
-        commutes' := fun _ => rfl }
+    let e : T ≃ₐ[A'] A' ⊗[A] B := (Algebra.TensorProduct.commRight A A' B).symm
     let : CommRing (L ⊗[A'] T) := inferInstance
     have : IsRegularRing (L ⊗[K] (K ⊗[A'] T)) := inferInstance
     have : IsRegularRing (L ⊗[A'] T) := IsRegularRing.of_ringEquiv
@@ -1066,8 +1065,8 @@ private theorem geometricallyRegular_closedFiber_of_fiber
   have hsurj : Function.Surjective (algebraMap R K) :=
     Ideal.algebraMap_residueField_surjective _
   have hker : RingHom.ker (algebraMap R K) = m := Ideal.ker_algebraMap_residueField m
-  let β : k ≃ₐ[R] K := AlgEquiv.ofRingEquiv
-    (f := (Ideal.quotEquivOfEq hker.symm).trans
+  let β : k ≃ₐ[R] K := AlgEquiv.ofCommutes
+    ((Ideal.quotEquivOfEq hker.symm).trans
       (RingHom.quotientKerEquivOfSurjective hsurj)) (fun _ => rfl)
   let βk : k ≃ₐ[k] K := AlgEquiv.ofBijective (Algebra.ofId k K)
     (Ideal.bijective_algebraMap_quotient_residueField m)
@@ -1077,7 +1076,7 @@ private theorem geometricallyRegular_closedFiber_of_fiber
   let ΦR : (k ⊗[R] S) ≃ₐ[R] m.Fiber S :=
     Algebra.TensorProduct.congr β AlgEquiv.refl
   let Φ : (k ⊗[R] S) ≃ₐ[k] m.Fiber S :=
-    AlgEquiv.ofRingEquiv (f := ΦR.toRingEquiv) (by
+    AlgEquiv.ofCommutes ΦR.toRingEquiv (by
       intro x
       change β x ⊗ₜ[R] 1 = βk x ⊗ₜ[R] 1
       rw [show β x = βk x by

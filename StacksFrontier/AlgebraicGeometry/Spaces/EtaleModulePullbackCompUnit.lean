@@ -338,9 +338,6 @@ theorem smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app (s : M.val.obj 
            (etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction
              B S hS (h ≫ g) hhg M W s).symm))) :)
 
-set_option maxHeartbeats 400000 in
--- The statement is the type of the proof term (`type_of%`), so the term is elaborated twice,
--- once in the statement and once as the proof, which exceeds the default limit.
 /-- On a section `s` of `M` over `W`, the three factors of
 `smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf`, applied one after another, take
 `s` to the value of the unit of étale restriction of modules along `h ≫ g`. -/

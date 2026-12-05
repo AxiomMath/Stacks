@@ -113,7 +113,8 @@ public theorem invariantsIsoZerothGroupCohomology_unit
     (M : ContinuousGModule.{u, u} (GeometricPoint.absoluteGaloisGroup s)) :
     (invariantsIsoZerothGroupCohomology K s M).hom =
       Stacks.RightDerivedPlus.rightDerivedZeroUnit
-        (continuousGModuleInvariants (GeometricPoint.absoluteGaloisGroup s)) M := rfl
+        (continuousGModuleInvariants (GeometricPoint.absoluteGaloisGroup s)) M :=
+  invariantsIsoZerothCohomology_hom _ M
 
 end Stacks.EtaleCohomology
 

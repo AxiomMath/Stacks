@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import StacksFrontier.AlgebraicGeometry.PseudoCoherent.StandardCoverSideCondition
 public import StacksFrontier.Homology.PseudoCoherent.Relative.Localization
 
@@ -156,13 +157,12 @@ public def algEquivMvPolynomial (n : Type u) (S : Scheme.{u}) [IsAffine S]
       (eval₂Hom ((AffineSpace.over n S).hom.appTop).hom (AffineSpace.coord S))) := by
     rw [AffineSpace.isoOfIsAffine_hom_appTop (n := n) (S := S)] at h2
     exact @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ _ h2
-  { (asIso (CommRingCat.ofHom
+  AlgEquiv.ofCommutes (asIso (CommRingCat.ofHom
       (eval₂Hom ((AffineSpace.over n S).hom.appTop).hom
-        (AffineSpace.coord S)))).commRingCatIsoToRingEquiv with
-    commutes' := fun r => by
-      change eval₂Hom ((AffineSpace.over n S).hom.appTop).hom (AffineSpace.coord S)
-        (algebraMap Γ(S, ⊤) (MvPolynomial n Γ(S, ⊤)) r) = _
-      rw [MvPolynomial.algebraMap_eq, eval₂Hom_C, halg] }
+        (AffineSpace.coord S)))).commRingCatIsoToRingEquiv fun r => by
+    change eval₂Hom ((AffineSpace.over n S).hom.appTop).hom (AffineSpace.coord S)
+      (algebraMap Γ(S, ⊤) (MvPolynomial n Γ(S, ⊤)) r) = _
+    rw [MvPolynomial.algebraMap_eq, eval₂Hom_C, halg]
 
 /-- The polynomial presentation of the global sections of a finite-dimensional affine space over
 an affine base, with the variables indexed by `Fin M`. -/

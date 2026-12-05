@@ -267,7 +267,7 @@ theorem arrowCongr_conj {S : Type*} [CommSemiring S] {N₁ N₂ N₁' N₂' : Ty
     (e₁ : N₁ ≃ₗ[S] N₁') (e₂ : N₂ ≃ₗ[S] N₂') (f : N₁' →ₗ[S] N₂') :
     LinearEquiv.arrowCongr e₁ e₂ (e₂.symm.toLinearMap ∘ₗ f ∘ₗ e₁.toLinearMap) = f := by
   ext y
-  simp only [LinearEquiv.arrowCongr_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearEquiv.arrowCongr_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
 
 /-- **Flat base change of the determinant of a perfect two-term object is transitive.** Let
@@ -454,8 +454,9 @@ theorem detBaseChangeIso_trans (φ : R →+* A) (ψ : A →+* B) (χ : R →+* B
       have hbase := LinearMap.congr_fun
         (detBaseChange_detIsoEquiv ψ hψ e'.symm)
         ((1 : B) ⊗ₜ[A] detBaseChange φ hφ K ((1 : A) ⊗ₜ[R] x))
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul] at hbase
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearMap.baseChange_tmul] at hbase
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,
         detBaseChangeIso_one_tmul, LinearMap.baseChange_tmul]
       rw [← hbase, ← LinearEquiv.trans_apply, ← detIsoEquiv_trans, hbcc, detIsoEquiv_trans,

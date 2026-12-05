@@ -307,7 +307,7 @@ noncomputable def tensorHomotopyOfSquare (X : Cᵒᵖ) :
       quotientMapOfSquare φ₁ φ₂ ψ β hsq X b •
         differentialsHomotopyOfSquare φ₁ φ₂ ψ ψ' β hsq hsq' a₁ a₂ ρ ha ha' X ω := by
   simp only [tensorHomotopyOfSquare, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.map_tmul, TensorProduct.lid_tmul]
+    LinearEquiv.coe_toLinearMap, TensorProduct.map_tmul, TensorProduct.lid_tmul]
   rfl
 
 /-- The homotopy on local sections is semilinear over the map induced on the two image

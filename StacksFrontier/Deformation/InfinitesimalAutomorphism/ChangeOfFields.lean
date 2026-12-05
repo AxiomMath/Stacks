@@ -869,7 +869,7 @@ private noncomputable def comparisonSquareZeroEquiv
           · exact map_add _ _ _
           · rfl
         · rfl }
-  apply AlgEquiv.ofRingEquiv (f := f.trans e.symm)
+  apply AlgEquiv.ofCommutes (f.trans e.symm)
   intro a
   apply e.injective
   change e (e.symm (f (algebraMap S.Λ _ a))) = e (algebraMap S.Λ _ a)
@@ -894,7 +894,7 @@ private lemma comparisonSquareZeroEquiv_coordinates
       ((squareZeroAlgFunctor B).obj (FGModuleCat.of S.l (ULift.{v} S.l))).right
         (comparisonSquareZeroEquiv S A B a)).val =
       (⟨algebraMap S.k S.l a.fst, a.snd⟩, a.fst) := by
-  simp only [comparisonSquareZeroEquiv, AlgEquiv.ofRingEquiv_apply,
+  simp only [comparisonSquareZeroEquiv, AlgEquiv.ofCommutes_apply,
     RingEquiv.trans_apply, RingEquiv.apply_symm_apply]
   rfl
 

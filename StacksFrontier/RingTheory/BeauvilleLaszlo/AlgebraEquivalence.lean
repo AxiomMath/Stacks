@@ -128,7 +128,7 @@ theorem exists_glued_algebra
   have heL : ∀ a : Asub, eL (l a) = h a :=
     fun a ↦ IsLocalizedModule.linearEquiv_apply _ _ _ a
   let e₁ : Localization.Away (algebraMap R Asub f) ≃ₐ[R] A₁ :=
-    AlgEquiv.ofLinearEquiv eL (by simpa using heL 1)
+    AlgEquiv.ofLinearEquiv eL
       (map_mul_of_isLocalizedModule (Submonoid.powers f) l eL.toLinearMap h heL
         (IsLocalizedModule.map_units h.toLinearMap))
   refine ⟨Asub, inferInstance, inferInstance, e₁, AlgEquiv.ofBijective q hq, fun a ↦ ?_⟩

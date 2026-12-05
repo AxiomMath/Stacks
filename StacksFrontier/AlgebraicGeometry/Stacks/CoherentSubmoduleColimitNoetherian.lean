@@ -108,7 +108,8 @@ variable (B S hS 𝒳) in
 /-- The diagram of the coherent submodules of `ℱ`. -/
 def coherentSubobjectDiagram (F : quasicoherentModules B S hS 𝒳) :
     CoherentSubobject B S hS 𝒳 F ⥤ quasicoherentModules B S hS 𝒳 :=
-  (Subtype.mono_coe _ : Monotone (Subtype.val : CoherentSubobject B S hS 𝒳 F → Subobject F)).functor
+  (Subtype.val_monotone _ :
+    Monotone (Subtype.val : CoherentSubobject B S hS 𝒳 F → Subobject F)).functor
     ⋙ Subobject.underlying
 
 variable (B S hS 𝒳) in
@@ -310,7 +311,7 @@ theorem isFiltered_coherentSubobject_and_isColimit (h𝒳 : IsNoetherianStack.{u
     · exact Subobject.le_of_comm (biprod.inl ≫ factorThruImageSubobject g) (by simp [g])
     · exact Subobject.le_of_comm (biprod.inr ≫ factorThruImageSubobject g) (by simp [g])
   have : Nonempty (CoherentSubobject B S hS 𝒳 F) := ⟨(hex 0).choose⟩
-  have : IsFiltered (CoherentSubobject B S hS 𝒳 F) := isFiltered_of_directed_le_nonempty _
+  have : IsFiltered (CoherentSubobject B S hS 𝒳 F) := inferInstance
   refine ⟨inferInstance, ⟨?_⟩⟩
   -- the coherent subobjects form a small set
   let T : CoherentSubobject B S hS 𝒳 F → Set (F.obj.val.obj (op x)) :=

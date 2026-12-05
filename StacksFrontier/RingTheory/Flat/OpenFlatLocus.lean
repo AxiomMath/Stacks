@@ -365,12 +365,12 @@ private theorem isLocalization_atPrime_of_comp
     ext s
     rw [RingHom.comp_apply, RingHom.comp_apply, hu_map, RingHom.id_comp]
     exact DFunLike.congr_fun h s
-  let e : L ≃ₐ[S] T := {
-    __ := u
-    invFun := v
-    left_inv := fun x => DFunLike.congr_fun hvu x
-    right_inv := fun x => DFunLike.congr_fun huv x
-    commutes' := hu_map }
+  let e : L ≃ₐ[S] T := AlgEquiv.ofCommutes
+    { __ := u
+      invFun := v
+      left_inv := fun x => DFunLike.congr_fun hvu x
+      right_inv := fun x => DFunLike.congr_fun huv x }
+    hu_map
   exact IsLocalization.isLocalization_of_algEquiv q.primeCompl e
 
 /-- A tensor product of localizations maps to a localization of the tensor product, which is then
@@ -1060,7 +1060,7 @@ public theorem Module.isOpen_setOf_flat_localizedModule_atPrime
   have : Algebra.FinitePresentation R (Shrink.{u_1} S) :=
     Algebra.FinitePresentation.equiv e.symm
   let e' : Shrink.{u_1} S ≃ₐ[Shrink.{u_1} S] S :=
-    { __ := e.toRingEquiv, commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl
   have : Module.FinitePresentation (Shrink.{u_1} S) S :=
     Module.FinitePresentation.of_equiv e'.toLinearEquiv
   have : Module.FinitePresentation (Shrink.{u_1} S) M :=

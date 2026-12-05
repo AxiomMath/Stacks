@@ -80,7 +80,7 @@ public theorem exists_isIdempotentElem_res_eq_one_res_eq_zero (X : Scheme.{u})
       (X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom a = 0 := by
   let W : Bool → X.Opens := fun b => if b then V else U
   have hW : ⊤ ≤ iSup W := by
-    rw [IsConcreteLE.le_iff]
+    rw [IsMemLE.le_iff_mem_imp_mem]
     intro x hx
     rcases hcover hx with hxU | hxV
     · exact TopologicalSpace.Opens.mem_iSup.mpr ⟨false, by simpa [W] using hxU⟩

@@ -304,7 +304,7 @@ restricting `I` along the comparison maps of the iterated fibre products. -/
 noncomputable def cechComplexMapOfFunctor (I : Dᵒᵖ ⥤ A) :
     cechComplex (E.map u) I ⟶ cechComplex E (u.op ⋙ I) :=
   CochainComplex.ofHom (fun n ↦ cechComplexMapOfFunctorDegree u E I n)
-    (cechComplexMapOfFunctorDegree_comm u E I)
+    (fun n ↦ (cechComplexMapOfFunctorDegree_comm u E I n).symm)
 
 /-- In degree `n`, the component of `cechComplexMapOfFunctor` indexed by a tuple `i` is
 restriction along the comparison map of the iterated fibre product of `i`. -/

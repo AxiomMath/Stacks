@@ -48,7 +48,6 @@ attribute [local instance] HasDerivedCategory.standard derivedCountableProducts
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-
 open CountableMilnorTower KoszulCoefficientTower
 
 private abbrev scalarDifference (K : DerivedCategory (ModuleCat.{v} A)) (a : A) :
@@ -379,7 +378,6 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open CountableMilnorTower
 

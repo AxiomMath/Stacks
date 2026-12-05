@@ -442,7 +442,7 @@ private theorem tensorProduct_injective_of_local_residueFieldHull
         (Localization.AtPrime q) (Localization.AtPrime q ⊗[A] E)).2 hHull.1
     · have hm : ¬ IsLocalRing.maximalIdeal A ≤ Ideal.comap (algebraMap A B) q := fun hm =>
         h (le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top inferInstance)) hm)
-      obtain ⟨a, ha, hqa⟩ := IsConcreteLE.not_le_iff_exists.mp hm
+      obtain ⟨a, ha, hqa⟩ := not_le_iff_exists_mem_notMem.mp hm
       let : Subsingleton (Localization.AtPrime q ⊗[A] E) :=
         tensorProduct_subsingleton_of_unit_of_torsion a
           (by rw [IsScalarTower.algebraMap_apply A B (Localization.AtPrime q)]

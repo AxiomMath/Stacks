@@ -571,7 +571,7 @@ private noncomputable def piAlgEquivComponent
     (E : (∀ i, X i) ≃ₐ[R] (∀ i, Y i))
     (hE : ∀ i, E (Pi.single i (1 : X i)) = Pi.single i (1 : Y i))
     (i : ι) : X i ≃ₐ[R] Y i :=
-  AlgEquiv.ofRingEquiv (f := piRingEquivComponent E.toRingEquiv hE i) (by
+  AlgEquiv.ofCommutes (piRingEquivComponent E.toRingEquiv hE i) (by
     intro r
     change E (Pi.single i (algebraMap R (X i) r)) i = algebraMap R (Y i) r
     have hx : Pi.single i (algebraMap R (X i) r) =
@@ -726,7 +726,7 @@ theorem exists_ringHom_inducing_at_maximal_ideal
       P (s ⊗ₜ[A] d) i = s i ⊗ₜ[A] d :=
     tensorPiLeftAlgEquiv_tmul (fun i => Localization.AtPrime (m i)) D s d i
   let E'' : S ⊗[A] D ≃ₐ[A] T :=
-    AlgEquiv.ofRingEquiv (f := E'.toRingEquiv) (by
+    AlgEquiv.ofCommutes E'.toRingEquiv (by
       intro x
       change E' (algebraMap S (S ⊗[A] D) (a x)) = algebraMap S T (a x)
       exact E'.commutes (a x))
@@ -794,7 +794,7 @@ theorem exists_ringHom_inducing_at_maximal_ideal
     let : Algebra D (B i) := (p i).toAlgebra
     have : IsScalarTower A D (B i) := IsScalarTower.of_algebraMap_eq (hp_apply i)
     let C' : (Localization.AtPrime (m i) ⊗[A] D) ≃ₐ[Localization.AtPrime (m i)] B i :=
-      AlgEquiv.ofRingEquiv (f := (C i).toRingEquiv) (by
+      AlgEquiv.ofCommutes (C i).toRingEquiv (by
         intro l
         change C i (l ⊗ₜ[A] (1 : D)) = f i l
         rw [hC_pure, map_one, mul_one])

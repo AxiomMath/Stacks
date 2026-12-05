@@ -79,7 +79,7 @@ def centerOpAlgEquiv (A : Type*) [Ring A] [Algebra R A] :
     change MulOpposite.op ((a : A) * b) = MulOpposite.op (a : A) * MulOpposite.op (b : A)
     rw [← MulOpposite.op_mul, Subalgebra.mem_center_iff.1 a.property (b : A)])
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 variable (A : Type u) [Ring A] [Algebra R A] [HasDerivedCategory.{w₁} (ModuleCat.{u} A)]
 variable (B : Type u) [Ring B] [Algebra R B] [HasDerivedCategory.{w₂} (ModuleCat.{u} B)]

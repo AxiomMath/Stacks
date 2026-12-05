@@ -88,10 +88,10 @@ noncomputable def cechComparisonProjection :
       apply AddMonoidHom.ext
       intro s
       simp only [cechComplex_d]
-      change CechCochains.cechD U F p
-          (CechCochains.c U F p (CechCochains.pi U F p s)) =
-        CechCochains.c U F (p + 1)
-          (CechCochains.pi U F (p + 1) (CechCochains.cechD U F p s))
+      change CechCochains.c U F (p + 1)
+          (CechCochains.pi U F (p + 1) (CechCochains.cechD U F p s)) =
+        CechCochains.cechD U F p
+          (CechCochains.c U F p (CechCochains.pi U F p s))
       rw [← CechCochains.c_chainMap U F p (CechCochains.pi U F p s)]
       congr 1)
 
@@ -156,10 +156,10 @@ theorem alternatingCechInclusion_homotopyEquivalence
         intro s
         apply Subtype.ext
         simp only [alternatingCechComplex_d, cechComplex_d]
-        change CechCochains.cechD U G p
-            (CechCochains.c U G p (CechCochains.pi U G p s)) =
-          CechCochains.c U G (p + 1)
-            (CechCochains.pi U G (p + 1) (CechCochains.cechD U G p s))
+        change CechCochains.c U G (p + 1)
+            (CechCochains.pi U G (p + 1) (CechCochains.cechD U G p s)) =
+          CechCochains.cechD U G p
+            (CechCochains.c U G p (CechCochains.pi U G p s))
         rw [← CechCochains.c_chainMap U G p (CechCochains.pi U G p s)]
         congr 1)
   let e : HomotopyEquiv (alternatingCechComplex U G) (cechComplex U G) :=

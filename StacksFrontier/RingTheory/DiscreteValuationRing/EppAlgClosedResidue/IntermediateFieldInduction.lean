@@ -298,13 +298,19 @@ theorem formallyUnramified_integralClosure_fixedField_inertia
   let q := P.under R'
   have hq : q = IsLocalRing.maximalIdeal R' := IsLocalRing.maximalIdeal_comap (algebraMap R' R)
   let : Algebra.Etale A (Localization.AtPrime q) := het
-  let l : R' ≃ₐ[R'] Localization.AtPrime q := IsLocalization.atUnits R' q.primeCompl (by
+  -- An `≃ₐ` onto the localization makes instance search look for
+  -- `SMul ↥R' (Localization.AtPrime q)`, which times out: use the ring equivalence and build the
+  -- inverse with `AlgEquiv.ofCommutes`.
+  let l := (IsLocalization.atUnits R' q.primeCompl (S := Localization.AtPrime q) (by
     intro x hx
     change IsUnit x
     simpa only [hq, Ideal.mem_primeCompl_iff, IsLocalRing.mem_maximalIdeal,
-      mem_nonunits_iff, not_not] using hx)
-  let e' : S ≃ₐ[A] Localization.AtPrime q := e.trans (l.restrictScalars A)
-  exact Algebra.FormallyUnramified.of_equiv (R := A) (A := Localization.AtPrime q) (B := S) e'.symm
+      mem_nonunits_iff, not_not] using hx) : R' ≃+* Localization.AtPrime q)
+  have hl (a : A) : l (e (algebraMap A S a)) = algebraMap A (Localization.AtPrime q) a :=
+    (congrArg l (e.commutes a)).trans (IsScalarTower.algebraMap_apply A R' _ a).symm
+  exact Algebra.FormallyUnramified.of_equiv (R := A) (A := Localization.AtPrime q) (B := S)
+    (AlgEquiv.ofCommutes (e.toRingEquiv.trans l).symm fun a =>
+      (RingEquiv.symm_apply_eq _).mpr (hl a).symm)
 
 /-- The inertia group of the maximal ideal is normal, so its fixed field is a normal subextension.
 
@@ -718,9 +724,6 @@ theorem exists_finite_extension_isWeakSolution
   let K' := ULift.{max uA uB uC uK uL uM} K
   let L' := ULift.{max uA uB uC uK uL uM} L
   let M' := ULift.{max uA uB uC uK uL uM} M
-  let : IsDomain A' := MulEquiv.isDomain A (ULift.ringEquiv (R := A)).toMulEquiv
-  let : IsDomain B' := MulEquiv.isDomain B (ULift.ringEquiv (R := B)).toMulEquiv
-  let : IsDomain C' := MulEquiv.isDomain C (ULift.ringEquiv (R := C)).toMulEquiv
   let : IsDiscreteValuationRing A' :=
     IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
       (ULift.ringEquiv (R := A)).symm

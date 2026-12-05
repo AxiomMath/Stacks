@@ -248,10 +248,10 @@ private theorem genericFieldExtensionHom_toNormalization_mono
     (X.residue (genericPoint X)).hom
     ⟨(X.residue (genericPoint X)).hom.injective, X.residue_surjective _⟩
   let eηA : X.functionField ≃ₐ[A] (X.residueField (genericPoint X)) :=
-    { eη with commutes' _ := rfl }
+    AlgEquiv.ofCommutes eη fun _ => rfl
   let : IsFractionRing A (X.residueField (genericPoint X)) := IsFractionRing.of_algEquiv eηA
   let eF : B ≃ₐ[(X.residueField (genericPoint X))] E :=
-    AlgEquiv.ofRingEquiv (f := e) (by intro x; exact e.apply_symm_apply _)
+    AlgEquiv.ofCommutes e (by intro x; exact e.apply_symm_apply _)
   let : Module.Finite (X.residueField (genericPoint X)) B :=
     Module.Finite.equiv eF.toLinearEquiv.symm
   let : Algebra C B := C.val.toAlgebra

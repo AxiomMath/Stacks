@@ -90,10 +90,9 @@ private def tensorProductBaseChangeRightAssoc
     ((U ⊗[R] S) ⊗[S] T) ≃ₐ[R] U ⊗[R] T := by
   let : Algebra S (U ⊗[R] S) := Algebra.TensorProduct.rightAlgebra
   let e : (U ⊗[R] S) ≃ₐ[S] S ⊗[R] U :=
-    { Algebra.TensorProduct.comm R U S with
-      commutes' := fun s => by
-        change (Algebra.TensorProduct.comm R U S) (1 ⊗ₜ[R] s) = s ⊗ₜ[R] 1
-        rfl }
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R U S).toRingEquiv fun s => by
+      change (Algebra.TensorProduct.comm R U S) (1 ⊗ₜ[R] s) = s ⊗ₜ[R] 1
+      rfl
   exact (((Algebra.TensorProduct.comm S (U ⊗[R] S) T).trans
     (Algebra.TensorProduct.congr (AlgEquiv.refl : T ≃ₐ[S] T) e)).trans
       (Algebra.TensorProduct.cancelBaseChange R S S T U)).restrictScalars R |>.trans
@@ -106,7 +105,7 @@ private lemma tensorProductBaseChangeRightAssoc_tmul
     letI : Algebra S (U ⊗[R] S) := Algebra.TensorProduct.rightAlgebra
     tensorProductBaseChangeRightAssoc R S T U ((u ⊗ₜ[R] s) ⊗ₜ[S] t) =
       u ⊗ₜ[R] (algebraMap S T s * t) := by
-  simp [tensorProductBaseChangeRightAssoc, Algebra.smul_def]
+  simp [tensorProductBaseChangeRightAssoc, Algebra.smul_def, AlgEquiv.ofCommutes_apply]
 
 /-- Quotienting by a nil ideal sends the nilradical onto the nilradical. -/
 private theorem map_nilradical_quotient
@@ -387,11 +386,10 @@ private theorem isWeakSolution_of_isField_tensorProduct
   let e0 : (T ⧸ nilradical T) ≃ₐ[K] T :=
     (Ideal.quotientEquivAlgOfEq K (nilradical_eq_zero T)).trans (AlgEquiv.quotientBot K T)
   let e : D.L₁ ≃ₐ[L] T :=
-    { __ := (D.eL₁.trans e0).toRingEquiv
-      commutes' x := by
-        change e0 (D.eL₁ (algebraMap L D.L₁ x)) = algebraMap L T x
-        rw [D.eL₁_left]
-        rfl }
+    AlgEquiv.ofCommutes (D.eL₁.trans e0).toRingEquiv fun x => by
+      change e0 (D.eL₁ (algebraMap L D.L₁ x)) = algebraMap L T x
+      rw [D.eL₁_left]
+      rfl
   apply (isWeakSolution_iff_of_reducedCompositum_equiv A B K L K₁ T D e ?_).mpr
   · have hf' : f = (mapIntegralClosureOfTower A B K₁ T).toRingHom := by
       ext x
@@ -603,15 +601,10 @@ private theorem exists_finite_extension_isWeakSolution_of_uniformizer_root
     simpa only [hfA] using congrArg (algebraMap C M) h)
   let : IsLocalHom (algebraMap A₁ C) := isLocalHom_of_isIntegral_tower A A₁ C
   let : IsDiscreteValuationRing.IsExtension A₁ C := ⟨⟩
-  obtain ⟨m, hmmax, hmlo, _, hmidx⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K π p
+  obtain ⟨m, hmmax, -, -, hmidx⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K π p
     hp.two_le hπ
-  let : m.IsMaximal := hmmax
-  let : m.LiesOver (IsLocalRing.maximalIdeal A) := hmlo
   have hidx : IsDiscreteValuationRing.ramificationIndex A A₁ = p := by
-    rw [ramificationIndex_eq_ramificationIdx A A₁,
-      ← IsLocalRing.eq_maximalIdeal hmmax,
-      ← Ideal.ramificationIdx'_eq_ramificationIdx
-        (IsLocalRing.maximalIdeal A) m (IsDiscreteValuationRing.not_a_field A)]
+    rw [ramificationIndex_eq_ramificationIdx A A₁, ← IsLocalRing.eq_maximalIdeal hmmax]
     exact hmidx
   have hweak : IsDiscreteValuationRing.IsWeaklyUnramified A₁ C :=
     isWeaklyUnramified_of_ramificationIndex_le A A₁ C (by rwa [hidx])
@@ -619,12 +612,11 @@ private theorem exists_finite_extension_isWeakSolution_of_uniformizer_root
   refine ⟨K₁, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, D, ?_⟩
   let e0 := reducedTensorEquivOfIsPurelyInseparable K K₁ M f
   let e : D.L₁ ≃ₐ[M] M :=
-    { __ := (D.eL₁.trans e0).toRingEquiv
-      commutes' y := by
-        change e0 (D.eL₁ (algebraMap M D.L₁ y)) = y
-        rw [D.eL₁_left]
-        change e0 (Ideal.Quotient.mk _ (y ⊗ₜ[K] (1 : K₁))) = y
-        rw [reducedTensorEquivOfIsPurelyInseparable_tmul, map_one, mul_one] }
+    AlgEquiv.ofCommutes (D.eL₁.trans e0).toRingEquiv fun y => by
+      change e0 (D.eL₁ (algebraMap M D.L₁ y)) = y
+      rw [D.eL₁_left]
+      change e0 (Ideal.Quotient.mk _ (y ⊗ₜ[K] (1 : K₁))) = y
+      rw [reducedTensorEquivOfIsPurelyInseparable_tmul, map_one, mul_one]
   apply (isWeakSolution_iff_of_reducedCompositum_equiv A C K M K₁ M D e ?_).mpr
   · apply forall_ramificationIdx_eq_one_integralClosure A C K₁ M A₁ C hfA
     apply forall_ramificationIdx_eq_one_of_map_maximalIdeal A₁ C
@@ -816,14 +808,13 @@ theorem isWeakSolution_of_iterated_factors
   let e0 := reducedTensorBaseChangePiEquiv K K₁ K₂ L E e
   let e1 := AlgEquiv.piCongrRight fun i => (eF i).symm.restrictScalars K
   let e2 : D.L₁ ≃ₐ[L] ∀ i, F i :=
-    { __ := ((D.eL₁.trans e0).trans e1).toRingEquiv
-      commutes' x := by
-        ext i
-        change (eF i).symm (e0 (D.eL₁ (algebraMap L D.L₁ x)) i) = algebraMap L (F i) x
-        rw [D.eL₁_left]
-        change (eF i).symm (e0 (Ideal.Quotient.mk _ (x ⊗ₜ[K] (1 : K₂))) i) = _
-        rw [reducedTensorBaseChangePiEquiv_tmul, he,
-          ← hFleft, AlgEquiv.symm_apply_apply, ← IsScalarTower.algebraMap_apply L (E i) (F i)] }
+    AlgEquiv.ofCommutes ((D.eL₁.trans e0).trans e1).toRingEquiv fun x => by
+      ext i
+      change (eF i).symm (e0 (D.eL₁ (algebraMap L D.L₁ x)) i) = algebraMap L (F i) x
+      rw [D.eL₁_left]
+      change (eF i).symm (e0 (Ideal.Quotient.mk _ (x ⊗ₜ[K] (1 : K₂))) i) = _
+      rw [reducedTensorBaseChangePiEquiv_tmul, he,
+        ← hFleft, AlgEquiv.symm_apply_apply, ← IsScalarTower.algebraMap_apply L (E i) (F i)]
   apply isWeakSolution_of_factors A B K L K₂ D F e2 ?_ hF
   intro i x
   change (eF i).symm (e0 (D.eL₁ (algebraMap K₂ D.L₁ x)) i) = algebraMap K₂ (F i) x

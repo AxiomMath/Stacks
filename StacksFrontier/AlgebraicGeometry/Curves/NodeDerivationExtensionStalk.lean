@@ -177,7 +177,7 @@ theorem exists_branchResidues_existsUnique_extend_of_algEquiv
       ∀ D : Derivation k A A, ∃! D' : Derivation k S S,
         (∀ a : A, D' (algebraMap A S a) = algebraMap A S (D a)) ∧
           NodalVectorFields.Fixes δ₁ D' ∧ NodalVectorFields.Fixes δ₂ D' := by
-  let E' : S ≃ₐ[k] T := AlgEquiv.ofRingEquiv (f := E.toRingEquiv) fun c => by
+  let E' : S ≃ₐ[k] T := AlgEquiv.ofCommutes E.toRingEquiv fun c => by
     change E (algebraMap k S c) = algebraMap k T c
     rw [htow c, E.commutes, ← IsScalarTower.algebraMap_apply k A T]
   have hE : ∀ a : A, E' (algebraMap A S a) = algebraMap A T a := E.commutes

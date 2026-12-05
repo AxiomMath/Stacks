@@ -250,7 +250,6 @@ private lemma principalConeMapTerm_singleton (f : A)
 
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 private lemma coefficientDifferential_empty (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (n : ℕ) (t : ℤ) :
     coefficientKoszulDifferential (fun _ : Fin 1 => f) n C t ≫ coefficientEmpty C (t + 1) =

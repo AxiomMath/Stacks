@@ -66,9 +66,6 @@ Since this index is finite, `C^p(M)` is modelled as a product rather than a dire
 
 @[expose] public section
 
--- Required: the `Idx`/`cechTermPi` `abbrev`s must unfold during unification, both for the
--- `Subsingleton (cechX f M p)` instances and for the index rewrites in the double-sum vanishing
--- lemma below.
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
@@ -349,7 +346,7 @@ theorem cechdSucc_hom_heq (p : ℤ) (hp : p ∈ Set.Icc (0 : ℤ) (r : ℤ))
   have hcast : (p + 1).toNat = p.toNat + 1 := by omega
   unfold cechdSucc
   rw [dite_eq_left hp, dite_eq_left hp1]
-  simp only [eq_mpr_eq_cast, id_eq, cast_cast]
+  simp only [eq_mpr_eq_cast, cast_cast]
   refine HEq.trans (b := ModuleCat.Hom.hom (ModuleCat.ofHom (cechD f M p.toNat))) ?_ ?_
   · congr 1
     · exact cechX_eq_of_mem_Icc f M hp
@@ -506,7 +503,7 @@ theorem mlocREquiv_cechι (S T : Finset (Fin r)) (h : S ⊆ T) (x : Cech.cechMod
       IsLocalizedModule.ext (Submonoid.powers (∏ i ∈ S, f i))
         (LocalizedModule.mkLinearMap (Submonoid.powers (∏ i ∈ S, f i)) R) hunits ?_
     refine LinearMap.ext fun a => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LocalizedModule.mkLinearMap_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LocalizedModule.mkLinearMap_apply]
     rw [show Cech.cechι f R h (LocalizedModule.mk a 1) = LocalizedModule.mk a 1 from
       Cech.cechι_mk f R h a]
     change mlocREquiv f T (LocalizedModule.mk a 1)

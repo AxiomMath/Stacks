@@ -140,7 +140,7 @@ public lemma relKoszulZeroIso_naturality (B : Type u) [CommRing B] {A A' M M' : 
       (SymPow.symMap q m).comp (SymPow.relKoszulZeroIso B A M q).toLinearMap := by
   refine TensorProduct.ext' fun x y => ?_
   have h := LinearMap.congr_fun (exteriorPower.zeroEquiv_naturality a) x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at h
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h
   change SymPow.relKoszulZeroIso B A' M' q
       (TensorProduct.map (exteriorPower.map 0 a) (SymPow.symMap q m) (x ⊗ₜ[B] y)) =
     SymPow.symMap q m (SymPow.relKoszulZeroIso B A M q (x ⊗ₜ[B] y))
@@ -190,7 +190,7 @@ public lemma symPowZeroExtPowZeroEquiv_naturality (B : Type u) [CommRing B] {M N
   refine (exteriorPower.zeroEquiv B N).injective ?_
   have h2 := LinearMap.congr_fun (exteriorPower.zeroEquiv_naturality f)
     ((exteriorPower.zeroEquiv B M).symm (symPowZeroMap B M x))
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at h2
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h2
   rw [LinearEquiv.apply_symm_apply, h2, LinearEquiv.apply_symm_apply]
 
 /-! ### The relative Koszul differential of a linear map -/

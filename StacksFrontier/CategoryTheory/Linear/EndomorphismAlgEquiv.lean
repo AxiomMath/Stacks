@@ -24,9 +24,9 @@ isomorphism of `R`-algebras.
 ## Implementation notes
 
 The `R`-algebra structure on `End X` is Mathlib's `Algebra.ofModule` instance for an `R`-linear
-category, for which `algebraMap R (End X) r` is `r • 𝟙 X`; this is what makes `commutes'` the
-statement that `F` preserves the scalar multiples of identities, which is `Functor.map_smul`
-together with `Functor.map_id`.
+category, whose scalar action is the one of the linear structure: `(r • f).asHom = r • f.asHom`
+(`CategoryTheory.End.smul_asHom`). The `map_smul'` field of an algebra equivalence is therefore
+the statement that `F` preserves scalar multiples of morphisms, which is `Functor.map_smul`.
 
 Mathlib's `CategoryTheory.Functor.FullyFaithful.mulEquivEnd` gives the multiplicative half; only
 the underlying bijection is reused here, since its `map_mul'` field is `fun x y => F.map_comp y x`
@@ -63,10 +63,7 @@ noncomputable def algEquivEndOfFullyFaithful (hF : F.FullyFaithful) (X : C) :
   right_inv g := by ext; simp
   map_add' f g := by ext; simp [End.add_asHom]
   map_mul' f g := by ext; simp
-  commutes' r := by
-    ext
-    change F.map (r • 𝟙 X) = r • 𝟙 (F.obj X)
-    simp
+  map_smul' r f := by ext; simp
 
 /-- The isomorphism of endomorphism algebras is the action of the functor on morphisms. -/
 @[simp] theorem algEquivEndOfFullyFaithful_apply (hF : F.FullyFaithful) (X : C) (f : End X) :
@@ -97,10 +94,7 @@ noncomputable def endAlgEquiv (e : X ≅ Y) : End X ≃ₐ[R] End Y where
   map_add' f g := by
     ext
     simp [End.add_asHom, Preadditive.add_comp, Preadditive.comp_add]
-  commutes' r := by
-    ext
-    change e.inv ≫ (r • 𝟙 X) ≫ e.hom = r • 𝟙 Y
-    simp
+  map_smul' r f := by ext; simp
 
 /-- The isomorphism of endomorphism algebras attached to an isomorphism is conjugation by it. -/
 @[simp] theorem endAlgEquiv_apply (e : X ≅ Y) (f : End X) :

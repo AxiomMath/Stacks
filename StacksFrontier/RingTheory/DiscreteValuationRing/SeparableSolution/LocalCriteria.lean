@@ -90,7 +90,7 @@ theorem exists_minpoly_eq_X_pow_sub_C_of_finrank_eq_prime
     have : Module.finrank F E = 1 := by
       rw [← IntermediateField.finrank_top', ← h, IntermediateField.finrank_bot]
     exact hp.ne_one (hdegree.symm.trans this)
-  obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne bot_le hbot)
+  obtain ⟨α, -, hα⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne bot_le hbot)
   have hαdegree : Module.finrank F F⟮α⟯ = p := by
     have hdvd := Module.finrank_dvd_finrank_right F F⟮α⟯ E
     rw [hdegree] at hdvd

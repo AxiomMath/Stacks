@@ -143,8 +143,9 @@ theorem transposeLocus_derivedRestrictionMap_isTriangulated {U V : Cᵒᵖ} (a :
   transposeLocus_isTriangulated _ (derivedSections_isWeaklyTriangulated A U)
     (derivedSections_isWeaklyTriangulated A V)
     (_root_.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
-    fun X ↦ ⟨X, ⟨Iso.refl _⟩,
-      shiftSquare_derivedRestrictionMap A a (derivedCategoryModule A X)⟩
+    fun X ↦ by
+      obtain ⟨M, rfl⟩ := exists_module_eq A X
+      exact ⟨_, ⟨Iso.refl _⟩, shiftSquare_derivedRestrictionMap A a M⟩
 
 /-- **`QC(A, d)` is strictly full**: it is closed under isomorphisms. -/
 theorem qc_isClosedUnderIsomorphisms : (QC A).IsClosedUnderIsomorphisms where
@@ -234,7 +235,8 @@ theorem derivedSections_preservesColimitsOfShape_discrete (U : Cᵒᵖ) (J : Typ
         (coproductIsCoproduct M))
   refine ⟨fun {K} ↦ ?_⟩
   exact preservesColimit_of_iso_diagram (derivedSections A U)
-    (Discrete.natIso fun j ↦ Iso.refl (K.obj j) :
+    (Discrete.natIso fun j ↦
+        eqToIso (toDerivedCategory_obj_quotient_obj_derivedCategoryModule A (K.obj j)) :
       Discrete.functor (fun j ↦ derivedCategoryModule A (K.obj ⟨j⟩)) ⋙
         HomotopyCategory.quotient A ⋙ toDerivedCategory A ≅ K)
 

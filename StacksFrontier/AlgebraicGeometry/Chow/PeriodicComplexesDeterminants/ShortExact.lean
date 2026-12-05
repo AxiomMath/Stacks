@@ -175,7 +175,7 @@ private theorem periodicGamma_tensor_interchange
     simpa using LinearMap.congr_fun h₃ (a₃' ⊗ₜ[k] c₃')
   simp only [signedTensorInterchange, TensorProduct.AlgebraTensorModule.curry_apply,
     LinearMap.restrictScalars_self, TensorProduct.curry_apply, LinearMap.coe_comp,
-    LinearMap.coe_smul, LinearEquiv.coe_coe, Function.comp_apply, TensorProduct.comm_tmul,
+    LinearMap.coe_smul, LinearEquiv.coe_toLinearMap, Function.comp_apply, TensorProduct.comm_tmul,
     Pi.smul_apply, LinearEquiv.trans_apply, TensorProduct.assoc_tmul, LinearEquiv.lTensor_tmul,
     TensorProduct.assoc_symm_tmul, LinearEquiv.rTensor_tmul, map_smul, TensorProduct.map_tmul,
     h₁', h₃', TensorProduct.tmul_smul, TensorProduct.smul_tmul, smul_smul, pow_add,

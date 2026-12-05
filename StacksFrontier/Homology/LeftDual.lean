@@ -61,11 +61,6 @@ independent of a choice of bases.
 Because `ExactPairing` is a structure and not a `Prop`, the classification is phrased for an
 arbitrary chosen pairing `p : ExactPairing M N` rather than for the mere existence of one.
 
-The proofs about the total complex raise `synthInstance.maxHeartbeats` and `maxRecDepth`, and
-several of them relax `backward.isDefEq.respectTransparency`, because the summand inclusions
-`ιTensorObj` are definitionally coproduct inclusions indexed by a subtype of `ℤ × ℤ` and the
-proofs must see through that packaging.
-
 The isomorphism `K ⊗ N ≅ Hom^•(M, K)` is obtained by uniqueness of right adjoints: `- ⊗ N` is
 right adjoint to `- ⊗ M` because of the exact pairing, and `Hom^•(M, -)` is right adjoint to
 `- ⊗ M` by the currying isomorphism of Stacks 0A5Y. It is recorded as a family in `K` together
@@ -722,9 +717,6 @@ private theorem signed_transpose_cast
     (-(-i).negOnePow : ℤˣ) • e₀.symm x ((M.d j i).hom m)
   simpa using eq_neg_of_add_eq_zero_left hh
 
--- This proof picks, degree by degree, a homogeneous exact pairing and the identification of
--- its dual term with a linear dual, and then discharges five separate obligations against
--- those choices; the default heartbeat budget is not enough for that.
 /-- A left dual of a complex has finite projective terms, as does the complex itself, and the
 pairing is the termwise linear-dual pairing with signed transpose differential. -/
 private theorem isLinearDualPairing_of_exactPairing
@@ -1153,11 +1145,6 @@ variable {R : Type u} [CommRing R]
 
 open CochainComplex CochainComplex.HomComplex
 
--- The proofs below rewrite through the terms of `HomComplexR`, which are `ModuleCat.of R` of a
--- type of cochains; unification has to unfold that, so reducible-transparency `isDefEq` is
--- disabled throughout this section.
-set_option backward.isDefEq.respectTransparency false
-
 /-- The currying isomorphism of Stacks 0A5Y on a homogeneous summand, with the degrees supplied
 as equalities rather than as sums. -/
 public lemma curryIso_hom_apply_degree
@@ -1204,6 +1191,7 @@ noncomputable def tensorHomAdjunction
           Stacks.HomComplex.MonoidalClosed.tensorHomEquiv_naturality_right,
           Equiv.apply_symm_apply] }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The functorial action of the Hom complex in its second variable alone is
 postcomposition. -/
 private theorem homCxMap_id_postcomp

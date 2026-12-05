@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Algebra.Module.Torsion.Field
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import
   StacksFrontier.AlgebraicGeometry.FundamentalGroup.TameRamification.SeparableClosureInertia
+public import Mathlib.RingTheory.Localization.Integral
 public import StacksFrontier.RingTheory.Invariant.Primes
 import all StacksFrontier.RingTheory.Invariant.Primes
 

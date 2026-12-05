@@ -11,8 +11,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -663,6 +661,7 @@ theorem condition1_iff_condition2_of_enoughPoints (f : RingedToposHom X Y)
   · intro h2
     exact condition1_of_condition2OnFamily f P (fun i => h2 (P.pt i))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- At a point `p`, with both stalk rings local, the stalk square of condition (2) is
 cartesian iff the stalk map `phi_p` is a local ring map. -/
 private theorem isPullback_stalk_iff_isLocalHom (f : RingedToposHom X Y)

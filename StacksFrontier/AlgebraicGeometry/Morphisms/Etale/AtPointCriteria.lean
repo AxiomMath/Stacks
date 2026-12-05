@@ -712,8 +712,7 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
         (IsLocalization.Away.algebraMap_isUnit q).map (Ideal.Quotient.mk _)
       obtain ⟨a, b, n, hab⟩ := P'.cond
       have hbez : φ p.derivative * φ a = φ q ^ n := by
-        have hm := congrArg φ hab
-        simpa [p, q, map_add, map_mul, map_pow, hp] using hm
+        simpa only [p, q, map_add, map_mul, map_pow, hp, zero_mul, add_zero] using congrArg φ hab
       have hder : IsUnit (φ p.derivative) :=
         isUnit_of_dvd_unit ⟨φ a, hbez.symm⟩ (hq.pow n)
       exact ⟨U, V, hxU, hUV, p, q, P'.monic_f, e, hcomm,
@@ -739,15 +738,13 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
             algebraMap R (StandardEtale.StandardEtaleAlg R p q) r := rfl
         rw [hmap]
         exact eQ.commutes r
-      let eAlg : B ≃ₐ[R] Aᵢ := {
-        toRingEquiv := e.trans eQ.toRingEquiv
-        commutes' r := by
+      let eAlg : B ≃ₐ[R] Aᵢ :=
+        AlgEquiv.ofCommutes (e.trans eQ.toRingEquiv) fun r => by
           have hbase : e (algebraMap R B r) = StandardEtale.standardEtaleMap R p q r := by
             change e ((f.appLE V U hUV).hom r) = _
             exact congrArg
               (fun φ : R →+* StandardEtale.StandardEtaleAlg R p q => φ r) hcomm
           exact (congrArg eQ hbase).trans (hQcomm r)
-      }
       let C := etalePresentationBase R p
       have : IsScalarTower R[X] C Aᵢ := by infer_instance
       let dᵢ : Aᵢ := algebraMap C Aᵢ (algebraMap R[X] C p.derivative)
@@ -787,18 +784,13 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
       have : IsLocalization.Away dᵢ A' := by
         change IsLocalization.Away dᵢ (Localization.Away dᵢ)
         infer_instance
-      have hpow : Submonoid.map eAlg (Submonoid.powers dB) = Submonoid.powers dᵢ := by
-        rw [Submonoid.map_powers]
-        congr 1
-        simp [dB]
-      let locIso : B' ≃ₐ[R] A' :=
-        IsLocalization.algEquivOfAlgEquiv B' A' eAlg hpow
-      have hstdA' : Algebra.IsStandardEtale R A' := by
+      have hpow : Submonoid.map eAlg.symm (Submonoid.powers dᵢ) = Submonoid.powers dB :=
+        Submonoid.map_powers _ _
+      have : Algebra.IsStandardEtale R A' := by
         simpa [A', dᵢ, C, Aᵢ, etalePresentationBase, etalePresentationLocalization] using
           etalePresentationLocalization_away_derivative_isStandardEtale p q hp
-      have : Algebra.IsStandardEtale R A' := hstdA'
       have : Algebra.IsStandardEtale R B' :=
-        Algebra.IsStandardEtale.of_equiv locIso.symm
+        .of_equiv (IsLocalization.algEquivOfAlgEquiv A' B' eAlg.symm hpow)
       have hEtAlg : Algebra.Etale R B' := by infer_instance
       exact ⟨W'.val, W'.property, hxW, V.val, V.property, hWU.trans hUV,
           RingHom.etale_algebraMap.mpr hEtAlg⟩

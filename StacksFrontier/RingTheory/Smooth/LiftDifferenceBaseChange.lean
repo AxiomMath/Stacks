@@ -135,7 +135,7 @@ theorem homTensor_bijective_pi (n : ℕ) :
     refine TensorProduct.ext' fun f b => ?_
     apply e₂.injective
     funext i
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearMap.rTensor_tmul, LinearEquiv.apply_symm_apply]
     rw [LinearEquiv.piRing_apply, homTensor_tmul_apply]
     change _ = e₃ (e₁ f ⊗ₜ b) i

@@ -28,6 +28,7 @@ public import StacksFrontier.RingTheory.QuasiFinite.BaseChange
 public import StacksFrontier.RingTheory.QuasiFinite.Basic
 public import StacksFrontier.RingTheory.QuasiFinite.Dimension
 public import StacksFrontier.RingTheory.UniversalHomeomorphism.Examples
+import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 
 /-!
 # Strict henselizations of finite-type schemes over a field
@@ -541,7 +542,7 @@ private theorem sepClosure_is_ind_etale (F E : Type u) [Field F] [Field E]
     change algebraMap F E (eκ (IsLocalRing.residue F x)) = _
     have hh : eκ.symm x = IsLocalRing.residue F x := rfl
     rw [← hh, eκ.apply_symm_apply]
-  let eAlg : E ≃ₐ[F] U := AlgEquiv.ofRingEquiv (f := eEU) (by
+  let eAlg : E ≃ₐ[F] U := AlgEquiv.ofCommutes eEU (by
     intro x
     apply rU.injective
     change rU (rU.symm (ε (algebraMap F E x))) =

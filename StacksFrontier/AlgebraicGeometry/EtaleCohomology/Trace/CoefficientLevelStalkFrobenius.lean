@@ -177,16 +177,15 @@ public theorem trace_geometricPointStalkMap_coeffLevelStacksSheaf {s : Geometric
             (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
           (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom v) := fun v => rfl
   have hconj : L.conj φ =
-      Matrix.toLin'
-        ((σ (etaleFundamentalGroupMulEquiv t g)).val.map (coeffLevelRing.of ℓ O k)) := by
+      ((σ (etaleFundamentalGroupMulEquiv t g)).val.map (coeffLevelRing.of ℓ O k)).mulVecLin := by
     refine LinearMap.ext fun w => ?_
     obtain ⟨v, rfl⟩ := L.surjective w
-    rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply, Matrix.toLin'_apply, hL, hL,
+    rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply, Matrix.mulVecLin_apply, hL, hL,
       hφ, coeffLevelStalkIso_geometricPointStalkMap b B X x σ hρ t a g hg k v,
       levelRepresentation_apply]
     exact coeffLevelVecEquiv_coefficientMatrix_mulVec b k _ _
   change LinearMap.trace (coeffLevelRing ℓ O k) _ φ = _
-  rw [← LinearMap.trace_conj' φ L, hconj, Matrix.trace_toLin'_eq]
+  rw [← LinearMap.trace_conj' φ L, hconj, Matrix.trace_mulVecLin_eq]
   exact (AddMonoidHom.map_trace (coeffLevelRing.of ℓ O k).toAddMonoidHom _).symm
 
 end Stalks

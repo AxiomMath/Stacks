@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
+import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorCoherence
 public import StacksCore.Tactic.StacksAttribute
 

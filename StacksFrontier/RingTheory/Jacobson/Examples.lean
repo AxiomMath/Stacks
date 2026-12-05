@@ -394,7 +394,7 @@ instance isFractionRing_stacksR_at_2 : IsFractionRing ℤ StacksR_at_2 := by
 /-- `ℤ_{(2)}[1/2]` is isomorphic to `ℚ` as a ring. -/
 @[stacks 00G7 "R_2 ≅ ℚ"]
 theorem nonempty_ringEquiv_rat : Nonempty (StacksR_at_2 ≃+* ℚ) :=
-  ⟨(IsLocalization.algEquiv (nonZeroDivisors ℤ) StacksR_at_2 ℚ).toRingEquiv⟩
+  ⟨IsLocalization.algEquiv (nonZeroDivisors ℤ) StacksR_at_2 ℚ⟩
 
 /-- For any ring isomorphism `e : ℤ_{(2)}[1/2] ≃+* ℚ`, the composite
 `Spec ℚ → Spec ℤ_{(2)}[1/2] → Spec ℤ_{(2)}` sends the closed point of `Spec ℚ` to the generic point
@@ -456,7 +456,7 @@ abbrev IntLocalization : Type := Localization (nonZeroDivisors ℤ)
 
 /-- The isomorphism `(ℤ \ {0})⁻¹ ℤ ≃+* ℚ`. -/
 noncomputable def intLocalizationEquivRat : IntLocalization ≃+* ℚ :=
-  (IsLocalization.algEquiv (nonZeroDivisors ℤ) IntLocalization ℚ).toRingEquiv
+  IsLocalization.algEquiv (nonZeroDivisors ℤ) IntLocalization ℚ
 
 /-- `(ℤ \ {0})⁻¹ ℤ` is a field. -/
 noncomputable instance : Field IntLocalization := IsFractionRing.toField ℤ

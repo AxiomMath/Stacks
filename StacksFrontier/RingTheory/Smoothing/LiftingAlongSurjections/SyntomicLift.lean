@@ -427,7 +427,7 @@ private theorem completeIntersection_fiber_of_syntomic_quotient
       (Algebra.TensorProduct.quotIdealMapEquivQuotTensor A I)).trans
       (Algebra.TensorProduct.cancelBaseChange R (R ⧸ I) (R ⧸ I) K A)
   let e : (K ⊗[R ⧸ I] B) ≃ₐ[K] p.Fiber A :=
-    AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) (fun k ↦ by
+    AlgEquiv.ofCommutes e₀.toRingEquiv (fun k ↦ by
       change e₀ (k ⊗ₜ[R ⧸ I] 1) = k ⊗ₜ[R] 1
       simp [e₀, Algebra.TensorProduct.one_def])
   have : Algebra.Syntomic K (p.Fiber A) := syntomic_of_algEquiv e inferInstance
@@ -611,7 +611,7 @@ theorem exists_syntomic_lift_of_surjective
     ⟨by ext x; exact qr.apply_symm_apply x⟩
   let : Algebra A₀ C'bar :=
     (qr.toRingHom.comp (algebraMap A₀ Cbar)).toAlgebra
-  let qalg : Cbar ≃ₐ[A₀] C'bar := AlgEquiv.ofRingEquiv (f := qr) (fun _ => rfl)
+  let qalg : Cbar ≃ₐ[A₀] C'bar := AlgEquiv.ofCommutes qr (fun _ => rfl)
   let qlin : Cbar ≃ₗ[A₀] C'bar := qalg.toLinearEquiv
   let eTensor : Kbar ≃ₛₗ[qr.toRingHom] (C'bar ⊗[A₀] K) :=
     { TensorProduct.congr qlin (LinearEquiv.refl A₀ K) with
@@ -641,7 +641,7 @@ theorem exists_syntomic_lift_of_surjective
     inferInstance
   let eD := symmetricAlgebra_quotientEquiv C' Q J'
   let eC₀bar : C₀ ≃ₐ[A₀] Cbar :=
-    AlgEquiv.ofRingEquiv (f := eC) (fun _ => rfl)
+    AlgEquiv.ofCommutes eC (fun _ => rfl)
   let eC'P : C'bar ≃ₐ[A₀] SymmetricAlgebra A₀ P :=
     (eC₀bar.trans qalg).symm.trans e₀
   let : Algebra A₀ (D ⧸ J'.map (algebraMap C' D)) :=
@@ -658,16 +658,16 @@ theorem exists_syntomic_lift_of_surjective
     IsScalarTower.of_algebraMap_eq' rfl
   let eD₀ : (D ⧸ J'.map (algebraMap C' D)) ≃ₐ[A₀]
       SymmetricAlgebra C'bar Qbar :=
-    AlgEquiv.ofRingEquiv (f := eD.toRingEquiv) (fun a => eD.commutes (algebraMap A₀ C'bar a))
+    AlgEquiv.ofCommutes eD.toRingEquiv (fun a => eD.commutes (algebraMap A₀ C'bar a))
   let eQcongr := symmetricAlgebra_congr C'bar Qbar (C'bar ⊗[A₀] K) eKbarQ.symm
   let eQcongr₀ : SymmetricAlgebra C'bar Qbar ≃ₐ[A₀]
       SymmetricAlgebra C'bar (C'bar ⊗[A₀] K) :=
-    AlgEquiv.ofRingEquiv (f := eQcongr.toRingEquiv)
+    AlgEquiv.ofCommutes eQcongr.toRingEquiv
       (fun a => eQcongr.commutes (algebraMap A₀ C'bar a))
   let eBC := (symmetricAlgebra_baseChangeEquiv A₀ C'bar K).symm
   let eBC₀ : SymmetricAlgebra C'bar (C'bar ⊗[A₀] K) ≃ₐ[A₀]
       C'bar ⊗[A₀] SymmetricAlgebra A₀ K :=
-    AlgEquiv.ofRingEquiv (f := eBC.toRingEquiv) (fun a => eBC.commutes (algebraMap A₀ C'bar a))
+    AlgEquiv.ofCommutes eBC.toRingEquiv (fun a => eBC.commutes (algebraMap A₀ C'bar a))
   let ePoly : (D ⧸ J'.map (algebraMap C' D)) ≃ₐ[A₀]
       MvPolynomial (Fin m) A₀ :=
     (eD₀.trans eQcongr₀).trans eBC₀ |>.trans
@@ -804,7 +804,7 @@ theorem exists_syntomic_lift_of_surjective
     let E₂a : ((D ⧸ I.map (algebraMap R D)) ⧸
         Kideal.map (Ideal.Quotient.mk (I.map (algebraMap R D)))) ≃ₐ[R ⧸ I]
         A ⧸ I.map (algebraMap R A) :=
-      AlgEquiv.ofRingEquiv (f := E₂) (fun x : R ⧸ I ↦ by
+      AlgEquiv.ofCommutes E₂ (fun x : R ⧸ I ↦ by
         obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
         change E₂ (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ (algebraMap R D r))) =
           Ideal.Quotient.mk _ (Ideal.Quotient.mk _ (algebraMap R D r))

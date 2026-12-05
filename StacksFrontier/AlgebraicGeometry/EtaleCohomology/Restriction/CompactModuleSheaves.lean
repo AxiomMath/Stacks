@@ -91,9 +91,6 @@ caller rather than one synthesised here, for the reason given in `CompactReprese
 consumer stating a presentation has already fixed one, and the two must agree for the statements to
 match up.
 
-`Fact Cardinal.aleph0.IsRegular` is a local instance, as in Mathlib's file on finitely presentable
-objects.
-
 ## References
 
 * [Stacks Project, Tag 0738](https://stacks.math.columbia.edu/tag/0738)
@@ -108,8 +105,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe v₂ u₂ v₁ u₁ vI uI r v u
 
 namespace CategoryTheory
-
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 variable {C : Type u} [Category.{v} C]
 

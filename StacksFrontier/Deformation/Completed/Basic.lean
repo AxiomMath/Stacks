@@ -741,13 +741,11 @@ public theorem surjective_of_residueDerivation_comap_injective
     exact Ideal.quotientKerAlgEquivOfSurjective_mk (f := rho) hrho_surj t
   let : Algebra k K := ((Ideal.Quotient.mk I).comp sigma.toRingHom).toAlgebra
   let : IsScalarTower k T K := IsScalarTower.of_algebraMap_eq' rfl
-  let eK : K ≃ₐ[k] k :=
-    { toRingEquiv := e.toRingEquiv
-      commutes' := by
-        intro c
-        change e ((Ideal.Quotient.mk I) (sigma c)) = c
-        rw [he_apply]
-        exact DFunLike.congr_fun hrhosigma c }
+  let eK : K ≃ₐ[k] k := AlgEquiv.ofCommutes e.toRingEquiv <| by
+    intro c
+    change e ((Ideal.Quotient.mk I) (sigma c)) = c
+    rw [he_apply]
+    exact DFunLike.congr_fun hrhosigma c
   let sigmaK : k →ₐ[k] T := Algebra.ofId k T
   let sigmaI : K →ₐ[k] T := sigmaK.comp eK.toAlgHom
   have hsigmaI : ∀ c, Ideal.Quotient.mk I (sigmaI c) = c := by

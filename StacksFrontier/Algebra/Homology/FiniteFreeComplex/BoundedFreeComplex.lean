@@ -51,7 +51,7 @@ the image of `φ (i + 1)`. For `i = e` the source of `φ (e + 1)` is zero, so th
 the leading differential `φ e` is injective. -/
 def Exact (C : BoundedFreeComplex R) : Prop :=
   ∀ i : ℕ, i ≤ C.e →
-    LinearMap.ker (C.φ i).toLin' = LinearMap.range (C.φ (i + 1)).toLin'
+    LinearMap.ker (C.φ i).mulVecLin = LinearMap.range (C.φ (i + 1)).mulVecLin
 
 /-- The differential `D.φ i` of a complex `D` with the same ranks as `C`, reindexed along
 `hn : ∀ i, C.n i = D.n i` to a matrix with `C`'s index types. -/
@@ -146,7 +146,7 @@ theorem depth_zero_witness [IsNoetherianRing R] [IsLocalRing R]
   have hprev : ¬ (m ^ (k-1) ≤ (⊥ : Submodule R R).colon {x}) := by
     have : k - 1 < k := by omega
     exact Nat.find_min hP this
-  rw [IsConcreteLE.not_le_iff_exists] at hprev
+  rw [not_le_iff_exists_mem_notMem] at hprev
   obtain ⟨w, hw, hwc⟩ := hprev
   rw [hcolon] at hwc
   refine ⟨w * x, hwc, ?_⟩
@@ -167,7 +167,7 @@ theorem depth_zero_witness [IsNoetherianRing R] [IsLocalRing R]
 /-- If `A` defines an injective map `R^b → R^a` with `b > 0` and `x ≠ 0`, then some entry `A i j`
 satisfies `A i j * x ≠ 0`. -/
 theorem injective_has_unit_entry {a b : ℕ} (A : Matrix (Fin a) (Fin b) R)
-    (hinj : Function.Injective (A.toLin'))
+    (hinj : Function.Injective A.mulVecLin)
     (x : R) (hx : x ≠ 0) (j0 : Fin b) :
     ∃ i j, A i j * x ≠ 0 := by
   by_contra h
@@ -180,15 +180,15 @@ theorem injective_has_unit_entry {a b : ℕ} (A : Matrix (Fin a) (Fin b) R)
     · simp [h i j0]
     · intro j _ hj; simp [hj]
     · intro hcon; simp at hcon
-  have hker : A.toLin' v = 0 := by rwa [Matrix.toLin'_apply]
-  have hv0 : v = 0 := hinj (by rw [hker]; simp : A.toLin' v = A.toLin' 0)
+  have hker : A.mulVecLin v = 0 := by rwa [Matrix.mulVecLin_apply]
+  have hv0 : v = 0 := hinj (by rw [hker]; simp : A.mulVecLin v = A.mulVecLin 0)
   have : v j0 = 0 := by rw [hv0]; rfl
   simp only [hv, ite_eq_left rfl] at this
   exact hx this
 
 /-- A matrix with no columns defines the zero map, so its range is `⊥`. -/
 theorem range_eq_bot_of_zero_source {a b : ℕ} (hb : b = 0) (M : Matrix (Fin a) (Fin b) R) :
-    LinearMap.range (M.toLin') = ⊥ := by
+    LinearMap.range M.mulVecLin = ⊥ := by
   subst hb
   rw [LinearMap.range_eq_bot]
   apply LinearMap.ext
@@ -198,7 +198,7 @@ theorem range_eq_bot_of_zero_source {a b : ℕ} (hb : b = 0) (M : Matrix (Fin a)
 /-- In an exact complex, if `j ≤ e` and `n (j + 2) = 0`, then `φ j` is injective. -/
 theorem top_map_injective (C : BoundedFreeComplex R) (hC : C.Exact)
     (j : ℕ) (hle : j ≤ C.e) (hzero : C.n (j + 2) = 0) :
-    Function.Injective (C.φ j).toLin' := by
+    Function.Injective (C.φ j).mulVecLin := by
   rw [← LinearMap.ker_eq_bot, hC j hle, range_eq_bot_of_zero_source hzero]
 
 /-- Over a Noetherian local ring `R` with maximal ideal in `Ass R`, if `C` is exact, `j ≤ e`,
@@ -483,11 +483,11 @@ theorem iso_exact {C D : BoundedFreeComplex R} (f : C.Iso D) (he : D.e = C.e)
     fun j => (LinearEquiv.funCongrLeft R R (finCongr (f.hn j))) ≪≫ₗ
       ((f.P j).toLinearEquiv' (Matrix.invertibleOfIsUnitDet _ (f.unit j))) with hβ
   have hβfwd : ∀ k, (↑(β k) : (Fin (D.n k) → R) →ₗ[R] (Fin (C.n k) → R))
-      = (f.P k).toLin'.comp (LinearMap.funLeft R R (⇑(finCongr (f.hn k)))) := by
+      = (f.P k).mulVecLin.comp (LinearMap.funLeft R R (⇑(finCongr (f.hn k)))) := by
     intro k
     rw [hβ]
     apply LinearMap.ext; intro x
-    rw [LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
        show ((f.P k).toLinearEquiv' (Matrix.invertibleOfIsUnitDet _ (f.unit k)))
               ((LinearEquiv.funCongrLeft R R (finCongr (f.hn k))) x)
           = (↑((f.P k).toLinearEquiv' (Matrix.invertibleOfIsUnitDet _ (f.unit k))) :
@@ -496,18 +496,18 @@ theorem iso_exact {C D : BoundedFreeComplex R} (f : C.Iso D) (he : D.e = C.e)
        Matrix.toLinearEquiv'_apply]
     simp [LinearEquiv.funCongrLeft, LinearMap.funLeft]
   have hβsymm : ∀ k, (↑(β k).symm : (Fin (C.n k) → R) →ₗ[R] (Fin (D.n k) → R))
-      = (LinearMap.funLeft R R (⇑(finCongr (f.hn k)).symm)).comp ((f.P k)⁻¹.toLin') := by
+      = (LinearMap.funLeft R R (⇑(finCongr (f.hn k)).symm)).comp ((f.P k)⁻¹.mulVecLin) := by
     intro k
     rw [hβ]
     apply LinearMap.ext; intro x
-    rw [LinearEquiv.coe_coe, LinearEquiv.symm_trans_apply,
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_trans_apply,
        show ((f.P k).toLinearEquiv' (Matrix.invertibleOfIsUnitDet _ (f.unit k))).symm x
           = (↑((f.P k).toLinearEquiv' (Matrix.invertibleOfIsUnitDet _ (f.unit k))).symm :
               (Fin (C.n k) → R) →ₗ[R] _) x from rfl,
        Matrix.toLinearEquiv'_symm_apply, Matrix.invOf_eq_nonsing_inv]
     simp [LinearEquiv.funCongrLeft, LinearMap.funLeft]
-  have hconj : ∀ j, (D.φ j).toLin'
-      = (↑(β j).symm : (Fin (C.n j) → R) →ₗ[R] _) ∘ₗ (C.φ j).toLin'
+  have hconj : ∀ j, (D.φ j).mulVecLin
+      = (↑(β j).symm : (Fin (C.n j) → R) →ₗ[R] _) ∘ₗ (C.φ j).mulVecLin
         ∘ₗ (↑(β (j + 1)) : _ →ₗ[R] _) := by
     intro j
     rw [hDφ j]
@@ -515,7 +515,8 @@ theorem iso_exact {C D : BoundedFreeComplex R} (f : C.Iso D) (he : D.e = C.e)
         rfl]
     rw [show (Fin.cast (f.hn (j + 1)).symm : Fin (D.n (j + 1)) → Fin (C.n (j + 1)))
         = ⇑(finCongr (f.hn (j + 1)).symm) from rfl]
-    rw [Matrix.toLin'_submatrix, Matrix.toLin'_mul, Matrix.toLin'_mul, hβsymm j, hβfwd (j + 1)]
+    rw [Matrix.mulVecLin_submatrix, Matrix.mulVecLin_mul, Matrix.mulVecLin_mul, hβsymm j,
+      hβfwd (j + 1)]
     rw [show ((finCongr (f.hn (j + 1)).symm).symm : Fin (C.n (j+1)) ≃ Fin (D.n (j+1)))
           = finCongr (f.hn (j + 1)) from by ext a; simp]
     rfl
@@ -670,8 +671,8 @@ theorem exists_iso_blockDiag_one [IsNoetherianRing R] [IsLocalRing R]
 
 /-- Reindexing the columns of a matrix by an equivalence does not change the range. -/
 theorem range_reindex_col {m a a' : ℕ} (X : Matrix (Fin m) (Fin a) R) (e : Fin a' ≃ Fin a) :
-    LinearMap.range (X.submatrix id e).toLin' = LinearMap.range X.toLin' := by
-  rw [show e = ⇑(e : Fin a' ≃ Fin a) from rfl, Matrix.toLin'_submatrix]
+    LinearMap.range (X.submatrix id e).mulVecLin = LinearMap.range X.mulVecLin := by
+  rw [show e = ⇑(e : Fin a' ≃ Fin a) from rfl, Matrix.mulVecLin_submatrix]
   rw [show (LinearMap.funLeft R R (id : Fin m → Fin m)) = LinearMap.id from by
         ext f j; simp [LinearMap.funLeft]]
   rw [LinearMap.id_comp]
@@ -683,13 +684,13 @@ theorem range_reindex_col {m a a' : ℕ} (X : Matrix (Fin m) (Fin a) R) (e : Fin
 /-- If column `0` of `B` vanishes, dropping it does not change the range of the map. -/
 theorem range_drop_zero_col {m β : ℕ} (B : Matrix (Fin m) (Fin (β + 1)) R)
     (hcol : ∀ p, B p 0 = 0) :
-    LinearMap.range (B.submatrix id Fin.succ).toLin' = LinearMap.range B.toLin' := by
+    LinearMap.range (B.submatrix id Fin.succ).mulVecLin = LinearMap.range B.mulVecLin := by
   apply le_antisymm
   · rw [LinearMap.range_le_iff_comap, eq_top_iff]
     intro v _
     rw [Submodule.mem_comap, LinearMap.mem_range]
     refine ⟨Fin.cons 0 v, ?_⟩
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply]
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply]
     funext p
     rw [Matrix.mulVec, Matrix.mulVec, dotProduct, dotProduct, Fin.sum_univ_succ]
     simp only [Matrix.submatrix_apply, id_eq, Fin.cons_zero, Fin.cons_succ, hcol p, zero_mul,
@@ -698,7 +699,7 @@ theorem range_drop_zero_col {m β : ℕ} (B : Matrix (Fin m) (Fin (β + 1)) R)
     intro v _
     rw [Submodule.mem_comap, LinearMap.mem_range]
     refine ⟨Fin.tail v, ?_⟩
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply]
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply]
     funext p
     rw [Matrix.mulVec, Matrix.mulVec, dotProduct, dotProduct, Fin.sum_univ_succ]
     rw [hcol p, zero_mul, zero_add]

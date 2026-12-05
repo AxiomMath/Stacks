@@ -406,7 +406,7 @@ public theorem existsUnique_extend_integralClosure_branchResidues_of_isNodalAlge
     obtain ⟨j, hj, hjle⟩ := (hmax i hi).isPrime.prod_le.mp hle
     exact hdistinct j (Finset.mem_of_mem_erase hj) i hi (Finset.ne_of_mem_erase hj)
       ((hmax j (Finset.mem_of_mem_erase hj)).eq_of_le (hmax i hi).ne_top hjle)
-  obtain ⟨α₀, hα₀prod, hα₀notmem⟩ := IsConcreteLE.not_le_iff_exists.mp hnotle
+  obtain ⟨α₀, hα₀prod, hα₀notmem⟩ := not_le_iff_exists_mem_notMem.mp hnotle
   have hcondε : ∀ b : A, ε₁ (algebraMap A ↥(integralClosure A (FractionRing A)) b) = 0 →
       α₀ * b ∈ ∏ j ∈ s, 𝔪 j := by
     intro b hb

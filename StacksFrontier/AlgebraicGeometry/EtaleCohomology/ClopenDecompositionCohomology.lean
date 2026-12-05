@@ -261,7 +261,10 @@ theorem bijective_etaleCohomologyRestrictionMap_pi [Finite ι]
   have hε := isIso_biproduct_desc_extensionByZero_counit j hdisj hcov
     ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
       (AddCommGrpCat.of (ULift ℤ)))
-  have hΨ := (Function.Bijective.piMap fun k =>
+  -- Spell the domain `Sheaf.H F q`, as in the goal: inferred from the counit it is
+  -- `Ext ((𝟭 _).obj _) F q`, which `convert` does not identify with `Sheaf.H F q`.
+  have hΨ : Function.Bijective (_ ∘ fun (_ : Sheaf.H.{w} F q) (_ : ι) => _) :=
+    (Function.Bijective.piMap fun k =>
       Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso (Z := F)
         ((extensionByZero.{u, v} (j k)).mapIso
           (((etaleAbelianInverseImageConstantIso.{u, v} (j k)).app

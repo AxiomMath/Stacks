@@ -55,7 +55,7 @@ public theorem isHomLift_of_underPostFiber {x : X} {P U : C} (hx : p.obj x = P) 
   have hy : p.obj a.val.right = U := congrArg Under.right a.property
   apply IsHomLift.of_fac p g a.val.hom hx hy
   have hw := Under.w (eqToHom a.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right a.property.symm] at hw
   change p.map a.val.hom ≫ eqToHom hy = eqToHom hx ≫ g at hw
   rw [hw]
   simp

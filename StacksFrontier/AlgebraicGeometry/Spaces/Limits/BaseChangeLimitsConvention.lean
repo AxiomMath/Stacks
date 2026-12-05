@@ -63,7 +63,7 @@ over `j` of the opposite of the whole preorder: every index at or beyond `j` is 
 `a`. The functor is `CategoryTheory.Over.post` of the inclusion. -/
 def overOpSubtypeGeEquivalence {I : Type u} [Preorder I] (a : I) (j : {i : I // a ≤ i}ᵒᵖ) :
     Over j ≌ Over (op j.unop.val) :=
-  CategoryTheory.Equivalence.mk (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op)
+  CategoryTheory.Equivalence.mk (Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op)
     { obj k := Over.mk (X := j) (Y := op ⟨k.left.unop, j.unop.property.trans (leOfHom k.hom.unop)⟩)
         (homOfLE (show j.unop ≤ ⟨k.left.unop, j.unop.property.trans (leOfHom k.hom.unop)⟩ from
           leOfHom k.hom.unop)).op
@@ -81,7 +81,7 @@ upper set. -/
 theorem overOpSubtypeGeEquivalence_functor {I : Type u} [Preorder I] (a : I)
     (j : {i : I // a ≤ i}ᵒᵖ) :
     (overOpSubtypeGeEquivalence a j).functor =
-      Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op := rfl
+      Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op := rfl
 
 end CategoryTheory
 
@@ -239,7 +239,8 @@ base changes of the restricted system is, through
 theorem SiteContainsBaseChangeLimits.comp_subtypeGe {I : Type u} [Preorder I]
     {Dsys : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (h : SiteContainsBaseChangeLimits B S hS Dsys) (a : I) :
-    SiteContainsBaseChangeLimits B S hS ((Subtype.mono_coe fun i => a ≤ i).functor.op ⋙ Dsys) := by
+    SiteContainsBaseChangeLimits B S hS
+      ((Subtype.val_monotone fun i => a ≤ i).functor.op ⋙ Dsys) := by
   intro j Z g W hW
   exact h.limitInSite_of_equivalence (g' := g) (overOpSubtypeGeEquivalence a j) (Iso.refl _) W hW
 

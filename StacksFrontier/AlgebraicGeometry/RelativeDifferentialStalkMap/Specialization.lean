@@ -257,7 +257,7 @@ theorem relativeDifferentialsStalkKaehlerEquivₗ_stalkSpecializes (q : X ⟶ S)
       (X.presheaf.germ U x hxU s) = X.presheaf.germ U y (h.mem_open U.isOpen hxU) s :=
     ringGerm_stalkSpecializes_apply hxU h s
   simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply,
-    LinearEquiv.coe_coe, KaehlerDifferential.map_D, halg]
+    LinearEquiv.coe_toLinearMap, KaehlerDifferential.map_D, halg]
   rw [← hx, LinearEquiv.symm_apply_apply]
   exact (congrArg (relativeDifferentialsStalkKaehlerEquivₗ q y)
     (stalkSpecializesₗ_germ (Scheme.Hom.relativeDifferentials q) hxU h _)).trans hy

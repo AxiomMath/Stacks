@@ -116,7 +116,7 @@ public theorem baseChangeLocalizedEquiv_comp
       (LinearMap.baseChange B φ).restrictScalars R := by
   refine LinearMap.ext fun x => ?_
   simp only [LinearMap.coe_comp, Function.comp_apply, LocalizedModule.mkLinearMap_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap]
   induction x with
   | tmul b m =>
       rw [LinearMap.baseChange_tmul]

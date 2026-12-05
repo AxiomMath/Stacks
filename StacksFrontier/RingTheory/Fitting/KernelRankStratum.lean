@@ -117,12 +117,10 @@ theorem hasFreeKernelSplitting_of_basis_kernelRankStratum (A : Matrix (Fin m) (F
   have e₁ : Q * Sg = 1 := by
     rw [← LinearMap.toMatrix'_comp, hσ, LinearMap.toMatrix'_id]
   have e₂ : Q * Aᵀ = 0 := by
-    rw [← LinearMap.toMatrix'_toLin' Aᵀ, ← LinearMap.toMatrix'_comp, Matrix.toLin'_apply',
-      hqA, map_zero]
+    rw [← Matrix.toMatrix'_mulVecLin Aᵀ, ← LinearMap.toMatrix'_comp, hqA, map_zero]
   have e₃ : Aᵀ * T + Sg * Q = 1 := by
-    rw [← LinearMap.toMatrix'_toLin' Aᵀ, ← LinearMap.toMatrix'_comp,
-      ← LinearMap.toMatrix'_comp, ← map_add, Matrix.toLin'_apply', hτ, sub_add_cancel,
-      LinearMap.toMatrix'_id]
+    rw [← Matrix.toMatrix'_mulVecLin Aᵀ, ← LinearMap.toMatrix'_comp,
+      ← LinearMap.toMatrix'_comp, ← map_add, hτ, sub_add_cancel, LinearMap.toMatrix'_id]
   refine ⟨Qᵀ, Sgᵀ, Tᵀ, ?_, ?_, ?_⟩
   · rw [← Matrix.transpose_mul, e₁, Matrix.transpose_one]
   · rw [← Matrix.transpose_transpose A, ← Matrix.transpose_mul, e₂, Matrix.transpose_zero]

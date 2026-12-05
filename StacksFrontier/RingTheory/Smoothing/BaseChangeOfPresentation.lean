@@ -11,7 +11,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Base change of elementary and strictly standard elements
 

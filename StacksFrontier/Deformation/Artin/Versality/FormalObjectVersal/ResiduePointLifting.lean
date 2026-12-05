@@ -483,7 +483,7 @@ theorem isVersalAt_iff_liftsAtCompletionResiduePoint
       ← Spec.map_comp]
     rfl
   let Eₐ : U.left.residueField u₀ ≃ₐ[Λ] ResidueField R :=
-    { __ := E, commutes' := DFunLike.congr_fun hc }
+    AlgEquiv.ofCommutes E (DFunLike.congr_fun hc)
   have hequiv := liftsAtResiduePoint_iff_changeResidueField Eₐ
     (S.fromSpecStalk (Deformation.Artin.basePoint U u₀)) q U x hx (U.left.fromSpecResidueField u₀)
   have hEₐ : Spec.map (CommRingCat.ofHom Eₐ.toAlgHom.toRingHom) ≫

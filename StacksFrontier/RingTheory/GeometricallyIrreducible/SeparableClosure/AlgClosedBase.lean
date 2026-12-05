@@ -646,10 +646,8 @@ theorem algClosedBase_core
         hψinj Function.injective_id
     exact Function.Injective.isDomain Φ.toRingHom hΦinj
   have eglue : (Ebar ⊗[Ω] Kt) ⊗[Kt] F' ≃+* Ebar ⊗[Ω] F' := by
-    have hmap : ∀ x : Kt, (algebraMap Kt (Ebar ⊗[Ω] Kt)) x = 1 ⊗ₜ[Ω] x := fun x => rfl
     have einner : (Ebar ⊗[Ω] Kt) ≃ₐ[Kt] (Kt ⊗[Ω] Ebar) :=
-      AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm Ω Ebar Kt).toRingEquiv)
-        (by intro x; rw [hmap]; simp)
+      (Algebra.TensorProduct.commRight Ω Kt Ebar).symm
     have e0 := Algebra.TensorProduct.comm Kt (Ebar ⊗[Ω] Kt) F'
     have e1 := Algebra.TensorProduct.congr (AlgEquiv.refl (R := Kt) (A₁ := F')) einner
     have e2 := Algebra.TensorProduct.cancelBaseChange Ω Kt Kt F' Ebar

@@ -83,7 +83,7 @@ public theorem isLocalization_away_levelToChart (r : AmbientRing k) (n : ℕ) :
   have : IsLocalization.Away (Ideal.Quotient.mk ((idealT k) ^ n) r) (L ⧸ Iₗ) :=
     Rig.isLocalization_away_quotient ((idealT k) ^ n) r
   refine IsLocalization.isLocalization_of_algEquiv (R := levelRing k n) _
-    (AlgEquiv.ofRingEquiv (f := Ideal.quotEquivOfEq (span_algebraMap_tVar_pow k r n).symm)
+    (AlgEquiv.ofCommutes (Ideal.quotEquivOfEq (span_algebraMap_tVar_pow k r n).symm)
       fun z => ?_)
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
   change Ideal.quotEquivOfEq (span_algebraMap_tVar_pow k r n).symm

@@ -107,10 +107,8 @@ specialization is recorded as
 `Ideal.fiberBotRingEquivOfIsLocalization` makes `Ideal.Fiber ⊥ 𝒪_{X, x}` the ring in which
 assumption (5) of Stacks Tag 0BD7 lives.
 
-`Algebra.TensorProduct.rightAlgebra` is not a global instance, so the declaration that needs the
-`A`-algebra structure on a tensor product introduces it locally. The `κ(𝔭) ⊗_R A`-algebra
-structure on `κ(𝔭) ⊗_R B` inside `Ideal.isDomain_fiber_of_isLocalization` is
-`Algebra.TensorProduct.lTensor` of the localization map — the library's own bundled form, which
+The `κ(𝔭) ⊗_R A`-algebra structure on `κ(𝔭) ⊗_R B` inside `Ideal.isDomain_fiber_of_isLocalization`
+is `Algebra.TensorProduct.lTensor` of the localization map — the library's own bundled form, which
 also makes its scalar tower `IsScalarTower.of_algHom` rather than a computation. The same
 construction is already present, `private` and in another chapter's namespace, as
 `Proof_T_00PK.toFiberLocalization` and `Proof_T_00PK.fiberLocalizationAlgebra`
@@ -160,47 +158,22 @@ theorem tmul_one_eq_one_tmul_algebraMap_of_isLocalization
 
 end Algebra.TensorProduct
 
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- **Base change along a localization is trivial on algebras that already live over it.** For
-`R` a localization of `T` at `N` and `A` an `R`-algebra, `R ⊗_T A` is the localization of `A` at
-the image of `N` (`IsLocalization.tensorRight`), and that image consists of units of `A`, so the
-localization map is an isomorphism. It is `R`-linear by
-`Algebra.TensorProduct.tmul_one_eq_one_tmul_algebraMap_of_isLocalization`. -/
+`R` a localization of `T` at `N` and `A` an `R`-algebra, `A ≃ₐ[R] R ⊗_T A`: the inverse of
+Mathlib's `IsLocalization.algebraLid`, the multiplication map `r ⊗ a ↦ r • a`. -/
 noncomputable def IsLocalization.baseTensorAlgEquiv
     {T R A : Type u} [CommRing T] [CommRing R] [CommRing A]
     [Algebra T R] [Algebra R A] [Algebra T A] [IsScalarTower T R A]
-    (N : Submonoid T) [IsLocalization N R] : A ≃ₐ[R] R ⊗[T] A := by
-  have hN : Algebra.algebraMapSubmonoid A N ≤ IsUnit.submonoid A := by
-    rintro a ⟨n, hn, rfl⟩
-    change IsUnit _
-    rw [IsScalarTower.algebraMap_apply T R A n]
-    exact (IsLocalization.map_units R (⟨n, hn⟩ : N)).map (algebraMap R A)
-  have h₁ : IsLocalization (Algebra.algebraMapSubmonoid A N) A := IsLocalization.self hN
-  have h₂ : IsLocalization (Algebra.algebraMapSubmonoid A N) (R ⊗[T] A) :=
-    IsLocalization.tensorRight (R := T) (S := A) (A := R) N
-  let ε : A ≃ₐ[A] R ⊗[T] A := IsLocalization.algEquiv (Algebra.algebraMapSubmonoid A N) A _
-  have hε : ∀ a : A, ε a = (1 : R) ⊗ₜ[T] a := fun a => ε.commutes a
-  exact
-    { toFun := ε
-      invFun := ε.symm
-      left_inv := ε.left_inv
-      right_inv := ε.right_inv
-      map_mul' := ε.map_mul
-      map_add' := ε.map_add
-      commutes' := fun x => by
-        rw [hε]
-        exact (Algebra.TensorProduct.tmul_one_eq_one_tmul_algebraMap_of_isLocalization
-          N x).symm }
+    (N : Submonoid T) [IsLocalization N R] : A ≃ₐ[R] R ⊗[T] A :=
+  (IsLocalization.algebraLid N R A).symm
 
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- **The identification `A = R ⊗_T A` sends `a` to `1 ⊗ a`.** -/
 theorem IsLocalization.baseTensorAlgEquiv_apply
     {T R A : Type u} [CommRing T] [CommRing R] [CommRing A]
     [Algebra T R] [Algebra R A] [Algebra T A] [IsScalarTower T R A]
     (N : Submonoid T) [IsLocalization N R] (a : A) :
-    IsLocalization.baseTensorAlgEquiv (A := A) N a = (1 : R) ⊗ₜ[T] a := by
-  simp only [IsLocalization.baseTensorAlgEquiv]
-  exact AlgEquiv.commutes _ a
+    IsLocalization.baseTensorAlgEquiv (A := A) N a = (1 : R) ⊗ₜ[T] a :=
+  (AlgEquiv.symm_apply_eq _).mpr (one_smul R a).symm
 
 namespace Ideal
 

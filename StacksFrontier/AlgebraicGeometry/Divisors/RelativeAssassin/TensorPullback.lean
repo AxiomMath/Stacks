@@ -444,7 +444,7 @@ private lemma mem_associatedPoints_fiber_iff {X S : Scheme.{u}}
             (S.presheaf.stalk (f (f.fiberι (f x) (f.asFiber x))))))
       ≃ₐ[X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))]
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
-    AlgEquiv.ofRingEquiv (f := Classical.choose (quotientStalk_bridge f x)) fun a => heR a
+    AlgEquiv.ofCommutes (Classical.choose (quotientStalk_bridge f x)) fun a => heR a
   exact (mem_exactAssPrimes_iff.symm.trans
     (maximalIdeal_mem_exactAssPrimes_surjective_iff hsurj)).trans
       (mem_exactAssPrimes_congr (quotientBaseChangeStalkEquiv _ eAlg eL))

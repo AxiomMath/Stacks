@@ -52,7 +52,6 @@ namespace FormalGlueing
 universe u v x w
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory TensorProduct
 open scoped ChangeOfRings
 
@@ -115,7 +114,7 @@ private theorem sectionDefect_baseChange
         b ⊗ₜ[R] (X.alpha i (LocalizedModule.mkLinearMap _ _ z.1) - 1 ⊗ₜ[R] z.2 i)
       rw [map_sub, map_sub, baseChangeAlpha_commutes, genericBaseEquiv_symm_tmul,
         genericLocalizationEquiv_mk, genericLocalTensorEquiv_one_tmul]
-      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe,
+      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
         pushoutTensorEquiv_tmul, tmul_sub]
     · apply (TensorProduct.piRight R B B _).injective
       simp only [LinearEquiv.apply_symm_apply,
@@ -135,7 +134,7 @@ private theorem sectionDefect_baseChange
           LocalizedModule.mkLinearMap _ _ (z.2 j))
       rw [map_sub, baseChangeAlphaIJ_commutes, localOverlapEquiv_mk_tensor,
         localOverlapEquiv_mk_tensor]
-      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe, tmul_sub]
+      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap, tmul_sub]
 
 private noncomputable def sectionsBaseEquiv
     {R : Type u} (S : Type v) (B : Type x)
@@ -321,8 +320,6 @@ private theorem canonicalLocalBaseEquiv_symm_mk
     ← awayLocalizationBaseChange_mk, LinearEquiv.symm_apply_apply, localizedEquiv_mk]
   rfl
 
-set_option maxHeartbeats 800000 in
--- Elaborating the scalar restrictions of glueing data needs a larger budget.
 private noncomputable def canonicalBaseChangeMap
     {R : Type u} (S : Type v) (B : Type x)
     [CommRing R] [CommRing S] [CommRing B] [Algebra R S] [Algebra R B]
@@ -355,7 +352,7 @@ private noncomputable def canonicalBaseChangeMap
         apply (genericLocalTensorEquiv S B (f i)
           ((FormalGlueing.canonicalDatum.{u, v, max u v x w} S f M).localPiece i)).injective
         rw [baseChangeAlpha_commutes, genericLocalizationEquiv_mk]
-        simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe]
+        simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap]
         change ((show B from b) • t) ⊗ₜ[S]
             (FormalGlueing.canonicalAlpha S f M i (LocalizedModule.mkLinearMap _ _ (1 ⊗ₜ[R] m))) =
           genericLocalTensorEquiv S B (f i) (FormalGlueing.canonicalLocalPiece f M i)
@@ -416,7 +413,7 @@ private noncomputable def canonicalBaseChangeMap
       conv_rhs =>
         erw [localOverlapEquiv_mk_tensor B f j (FormalGlueing.canonicalLocalPiece f M j)
           {i} b (FormalGlueing.canonicalLocalMk f M j m)]
-      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe]
+      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap]
       exact congrArg (fun value => b ⊗ₜ[R] value) (FormalGlueing.canonicalAlphaIJ_mk f M i j m)
 
 private theorem localizedLinearMap_ext
@@ -767,7 +764,7 @@ private theorem genericCounit_localized_bijective
     apply (X.alpha i).injective
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
       LocalizedModule.mkLinearMap_apply, LocalizedModule.map_mk,
-      LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, e]
+      LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, e]
     exact (FormalGlueing.sectionsCounit S f X).alpha_compatibility i m
   rw [h]
   exact e.bijective

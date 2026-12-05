@@ -145,7 +145,7 @@ theorem bijective_baseChangeLim (hT : T.IsAdmissible) (n : ℕ) :
         (fun d => (e d).toLinearMap) (DirectSum.lof (Rg.obj (op n)) ℕ
           (fun d => Rg.obj (op n) ⊗[(limit Rg : CommRingCat.{u})] T.piece d) d (a ⊗ₜ y))) = _
       rw [DirectSum.lmap_lof, DirectSum.decomposeLinearEquiv_symm_apply, DirectSum.lof_eq_of,
-        DirectSum.decompose_symm_of, LinearEquiv.coe_coe, he d a y, Submodule.coe_smul,
+        DirectSum.decompose_symm_of, LinearEquiv.coe_toLinearMap, he d a y, Submodule.coe_smul,
         coe_pieceProj, Algebra.smul_def]
 
 end GradedTower

@@ -540,7 +540,7 @@ private def extendScalarsRestrictUliftIso
       LinearEquiv.invFun_eq_symm, TensorProduct.congr_symm, LinearEquiv.symm_mk, LinearMap.coe_mk,
       AddHom.coe_mk, Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm, TensorProduct.congr_tmul,
       LinearEquiv.coe_mk, LinearEquiv.refl_apply, Function.comp_apply, TensorProduct.map_tmul,
-      LinearMap.coe_comp, LinearEquiv.coe_coe, ULift.moduleEquiv_apply,
+      LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, ULift.moduleEquiv_apply,
       ModuleCat.restrictScalars.map_apply, ULift.moduleEquiv_symm_apply, ULift.up.injEq, J, e, a]
     change (ULift.up x : A₀) ⊗ₜ[R₀] f m.down =
       (f.hom.lTensor A₀) ((ULift.up x : A₀) ⊗ₜ[R₀] m.down)

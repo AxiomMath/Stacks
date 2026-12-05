@@ -47,11 +47,7 @@ criterion for two pairs to have the same class, and the formula computing a rest
 
 @[expose] public section
 
--- The fibre of a functor, the projections of the 2-fibre product and `sliceFunctor` are plain
--- `def`s, so goals mentioning an object of a fibre, its underlying object of the 2-fibre product,
--- or the value `f^* y` of `sliceFunctor` are not type-correct at `implicit` transparency.
 set_option backward.isDefEq.respectTransparency false
-
 open Opposite
 
 namespace CategoryTheory
@@ -236,6 +232,9 @@ lemma mk_surjective {f : Over U} (t : (presheaf F c y h𝒳 h𝒴 hF).obj (op f)
   exact congrArg (isoClassMk (projection p𝒳 F c y))
     (Equiv.symm_apply_apply (objEquiv F c y h𝒴 f) A)
 
+-- The fibre of a functor, the projections of the 2-fibre product and `sliceFunctor` are plain
+-- `def`s, so goals mentioning an object of a fibre, its underlying object of the 2-fibre product,
+-- or the value `f^* y` of `sliceFunctor` are not type-correct at `implicit` transparency.
 /-- Two pairs over `f : V ⟶ U` have the same isomorphism class exactly when there is an
 isomorphism `ψ : x ≅ x'` in the fibre `𝒳_V` with `F(ψ) ∘ φ = φ'`. -/
 lemma mk_eq_mk_iff {f : Over U} (x x' : p𝒳.Fiber f.left)

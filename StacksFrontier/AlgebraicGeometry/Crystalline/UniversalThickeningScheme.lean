@@ -273,7 +273,7 @@ private theorem inclusion_comp_rawHom
   refine PresheafedSpace.hext _ _ ?_ ?_
   · rfl
   · apply heq_of_eq
-    ext W a
+    ext ⟨W⟩ a
     exact congrArg
       (fun φ : T.scheme.sheaf.obj ⟶ T.scheme.sheaf.obj => (φ.app (op W)).hom a) hg
 
@@ -432,7 +432,7 @@ public theorem firstOrderThickeningP₁Hom_comp_base :
   refine PresheafedSpace.hext _ _ ?_ ?_
   · rfl
   · apply heq_of_eq
-    ext V a
+    ext ⟨V⟩ a
     exact firstOrderThickeningP₁_app_of_base T Y f V a
 
 /-! ### Kernels of morphisms of sheaves of modules -/

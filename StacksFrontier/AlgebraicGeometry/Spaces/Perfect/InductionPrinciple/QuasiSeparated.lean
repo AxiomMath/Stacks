@@ -288,8 +288,13 @@ theorem representableOpenSubobject_isQuasiSeparated
     (isAlgebraicSpace_yoneda B S hS T) hTqs _
     (representableOpenSubobject_isOpen B S hS T W)
 
+-- A theorem rather than an `alias`: the target lives in the privately imported
+-- `StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Fibres.Dimension`, which a public alias would
+-- have to import publicly into every downstream module.
 /-- An isomorphism of presheaves is étale. -/
-alias etale_of_iso_presheaves := AlgebraicGeometry.Space.isEtale_of_iso
+theorem etale_of_iso_presheaves (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) : IsEtale B S hS e.hom :=
+  isEtale_of_iso B S hS e
 
 end AlgebraicGeometry.Space
 

@@ -122,8 +122,8 @@ def horizontalComplexHom (hsqM : IsSquareZero p D Om wedge deRham M nablaM hleib
   CochainComplex.ofHom (fun i ↦ AddCommGrpCat.ofHom (horizontalTerm p D M N Om e i))
     (fun i ↦ by
       rw [complex_d, complex_d]
-      exact AddCommGrpCat.ext fun x ↦ horizontalTerm_comm p D M N Om e wedge deRham nablaM
-        nablaN hleib hnabla i x)
+      exact AddCommGrpCat.ext fun x ↦ (horizontalTerm_comm p D M N Om e wedge deRham nablaM
+        nablaN hleib hnabla i x).symm)
 
 /-- The degree-`i` component of the induced morphism of complexes. -/
 @[simp] theorem horizontalComplexHom_f

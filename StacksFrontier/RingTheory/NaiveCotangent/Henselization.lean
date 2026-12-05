@@ -533,7 +533,7 @@ private theorem quasiIso_baseChangeComparison_of_bijective
     apply ((Generators.self A B).cotangentSpaceBasis.baseChange B').ext
     intro x
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
-      Module.Basis.baseChange_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      Module.Basis.baseChange_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
       LinearMap.baseChange_tmul, LinearMap.liftBaseChange_tmul, one_smul]
     apply congrArg eH'
     rw [Generators.cotangentSpaceBasis_apply]

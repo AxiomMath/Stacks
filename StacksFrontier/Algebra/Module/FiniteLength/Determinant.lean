@@ -703,13 +703,13 @@ public theorem values_exact (M₁ : Type v₁) (M₂ : Type v₂) (M₃ : Type v
   let f' : Module.AEval' φ₁ →ₗ[R[X]] Module.AEval' φ₂ :=
     LinearMap.ofAEval φ₁ ((Module.AEval'.of φ₂).toLinearMap.comp f)
       (fun x => by
-        simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           Module.AEval'.X_smul_of, Module.End.smul_def]
           using congrArg (Module.AEval'.of φ₂) (LinearMap.congr_fun hfφ x))
   let g' : Module.AEval' φ₂ →ₗ[R[X]] Module.AEval' φ₃ :=
     LinearMap.ofAEval φ₂ ((Module.AEval'.of φ₃).toLinearMap.comp g)
       (fun x => by
-        simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           Module.AEval'.X_smul_of, Module.End.smul_def]
           using congrArg (Module.AEval'.of φ₃) (LinearMap.congr_fun hgφ x))
   have h := moduleInvariants_exact R f' g' hf hexact hg

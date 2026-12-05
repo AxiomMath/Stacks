@@ -159,7 +159,7 @@ theorem exists_Lam_eq (x : TT N hN f S H e L hL)
       LinearMap.id := by
     apply TensorProduct.ext'
     intro a n
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.rTensor_tmul,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.rTensor_tmul,
       LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply, LinearMap.id_apply]
     congr 1
     exact (qeT N hN f S H e L hL hNS hflat).symm_apply_apply a

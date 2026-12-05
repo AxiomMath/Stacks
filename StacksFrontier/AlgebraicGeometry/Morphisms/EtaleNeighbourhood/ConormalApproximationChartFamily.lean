@@ -187,12 +187,14 @@ def restrictAlgHom {T Y : Scheme.{u}} (p : Y ⟶ T) {T₀ : T.Opens} {C : Type u
     Γ(Y, U) →ₐ[C] Γ(Y, U') :=
   letI := chartAlgebra p hUT eC
   letI := chartAlgebra p hU'T eC
-  AlgHom.mk (Y.presheaf.map (homOfLE hUU).op).hom fun c => by
-    have h1 := algebraMap_chartAlgebra p hUT eC (eC.symm c)
-    have h2 := algebraMap_chartAlgebra p hU'T eC (eC.symm c)
-    rw [eC.apply_symm_apply] at h1 h2
-    change (Y.presheaf.map (homOfLE hUU).op).hom (algebraMap C Γ(Y, U) c) = algebraMap C Γ(Y, U') c
-    rw [h1, h2, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+  { (Y.presheaf.map (homOfLE hUU).op).hom with
+    commutes' := fun c => by
+      have h1 := algebraMap_chartAlgebra p hUT eC (eC.symm c)
+      have h2 := algebraMap_chartAlgebra p hU'T eC (eC.symm c)
+      rw [eC.apply_symm_apply] at h1 h2
+      change (Y.presheaf.map (homOfLE hUU).op).hom (algebraMap C Γ(Y, U) c) =
+        algebraMap C Γ(Y, U') c
+      rw [h1, h2, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map] }
 
 /-! ### The chart of a base change that a member of the index cuts out -/
 

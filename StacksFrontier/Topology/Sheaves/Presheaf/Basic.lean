@@ -16,7 +16,8 @@ In Mathlib a presheaf of `C`-objects on `X` is a contravariant functor `(Opens X
 namely `TopCat.Presheaf C X`. At `C = Type u` the action on objects is `U ↦ F(U)`, the action on
 morphisms gives the restriction maps, and the functoriality laws `map_id` and `map_comp` are the
 two axioms above. Morphisms of presheaves are natural transformations, naturality being
-compatibility with the restriction maps, and the category is `TopCat.instCategoryPresheaf`.
+compatibility with the restriction maps: `TopCat.Presheaf C X` is an abbreviation, and its
+category structure is the functor category `CategoryTheory.Functor.category`.
 
 ## References
 
@@ -30,4 +31,4 @@ add_to_stacks 006E "a presheaf of sets on `X` is a functor `(Opens X)ᵒᵖ ⥤ 
   of `PSh(X)`" TopCat.Presheaf
 add_to_stacks 006E "morphisms of presheaves of sets are natural transformations, naturality
   being compatibility with the restriction maps; the category `PSh(X)`"
-  TopCat.instCategoryPresheaf
+  CategoryTheory.Functor.category

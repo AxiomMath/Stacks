@@ -623,11 +623,10 @@ public theorem quadraticAlgebra_equiv_adjoinRoot (k : Type u) (A : Type v) [Fiel
       rw [Ideal.map_map]
       congr 1)
   let eκ : (B ⧸ J) ≃ₐ[ResidueField A] quadraticAlgebra A :=
-    { __ := eF.toRingEquiv
-      commutes' r := by
-        obtain ⟨a, rfl⟩ := residue_surjective r
-        change eF (algebraMap A (B ⧸ J) a) = algebraMap A _ a
-        exact eF.commutes a }
+    AlgEquiv.ofCommutes eF.toRingEquiv fun r => by
+      obtain ⟨a, rfl⟩ := residue_surjective r
+      change eF (algebraMap A (B ⧸ J) a) = algebraMap A _ a
+      exact eF.commutes a
   exact ⟨eκ.symm.trans eB⟩
 
 end Stacks.Curves

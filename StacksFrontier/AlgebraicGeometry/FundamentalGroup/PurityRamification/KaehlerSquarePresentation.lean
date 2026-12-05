@@ -92,7 +92,8 @@ theorem subsingleton_kaehlerDifferential_of_extension {R : Type u} {B : Type v} 
     (e.toLinearMap ∘ₗ P.cotangentComplex ∘ₗ ψ) (P.toKaehler ∘ₗ e.symm.toLinearMap)
     (P.toKaehler_surjective.comp e.symm.surjective) ?_ hloc
   ext v
-  simp only [LinearMap.mem_range, LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [LinearMap.mem_range, LinearMap.mem_ker, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap,
     Function.comp_apply]
   constructor
   · rintro ⟨w, rfl⟩
@@ -130,7 +131,7 @@ theorem formallyUnramified_of_extension {R : Type u} {B : Type v} [CommRing R]
     Module.notMem_support_iff'.mpr fun m => by
       obtain ⟨r, hr, hrm⟩ := hall m
       exact ⟨r, hr, hrm⟩
-  rw [Module.mem_support_iff_of_finite, IsConcreteLE.not_le_iff_exists] at hns
+  rw [Module.mem_support_iff_of_finite, not_le_iff_exists_mem_notMem] at hns
   obtain ⟨s, hs, hsq⟩ := hns
   exact ⟨s, hsq, Module.mem_annihilator.mp hs⟩
 

@@ -246,7 +246,7 @@ public theorem relIndex_translate_stdLattice (hv : v.IsDiscrete) (g : GL (Fin n)
   have htr : translate g (stdLattice v n) = (LinearMap.range (Matrix.mulVecLin A)).map ι := by
     ext x
     simp only [translate, stdLattice, Submodule.mem_map, LinearMap.mem_range,
-      LinearMap.coe_restrictScalars, Matrix.toLin'_apply, Matrix.mulVecLin_apply]
+      LinearMap.coe_restrictScalars, Matrix.mulVecLin_apply]
     constructor
     · rintro ⟨_, ⟨y, rfl⟩, rfl⟩
       exact ⟨A *ᵥ y, ⟨y, rfl⟩, compLeft_mulVec g hg y⟩
@@ -259,7 +259,7 @@ public theorem relIndex_translate_stdLattice (hv : v.IsDiscrete) (g : GL (Fin n)
     AddSubgroup.relIndex_map_map_of_injective _ _
       (show Function.Injective (ι : (Fin n → v.integers) →+ (Fin n → v.completion)) from hι),
     Submodule.top_toAddSubgroup, AddSubgroup.relIndex_top_right, index_range_eq hv _ hφ,
-    ← Matrix.toLin'_apply', LinearMap.det_toLin', coe_det_integralMatrix g hg]
+    Matrix.det_mulVecLin, coe_det_integralMatrix g hg]
 
 end Stacks.Drinfeld.Lattice
 

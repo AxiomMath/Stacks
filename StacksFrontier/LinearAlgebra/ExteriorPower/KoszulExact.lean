@@ -75,7 +75,7 @@ theorem exists_contraction_eq_of_isKoszulRegular {r : ℕ} (ψ : M →ₗ[R] R)
   set g : M ≃ₗ[R] (Fin r → R) := e.equivFun
   have hψ : ψ = Koszul.seqDual f ∘ₗ g.toLinearMap := by
     refine e.ext fun i ↦ ?_
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change ψ (e i) = Koszul.seqDual f (e.equivFun (e i))
     have he : e.equivFun (e i) = Pi.single i 1 := by
       funext j

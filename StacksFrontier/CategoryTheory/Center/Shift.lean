@@ -219,17 +219,18 @@ variable [E.functor.Additive] [E.functor.Linear R]
 /-- **Transport of structure for the shift-compatible centre.** A shift-commuting `R`-linear
 additive equivalence `E : C ≌ D` induces an isomorphism of `R`-algebras between the
 shift-compatible centres of `C` and of `D`. -/
-def transportShiftAlgEquiv : shiftSubalgebra R C A ≃ₐ[R] shiftSubalgebra R D A where
-  toFun z := ⟨transport E z.val, (transport_mem_shiftSubalgebra_iff E R z.val).2 z.property⟩
-  invFun w := ⟨transport E.symm w.val, by
-    refine (mem_shiftSubalgebra_iff_commShift _).2 ((commShift_transport_iff E _).1 ?_)
-    rw [transport_transport_symm]
-    exact (mem_shiftSubalgebra_iff_commShift _).1 w.property⟩
-  left_inv z := Subtype.ext (transport_transport_symm E.symm z.val)
-  right_inv w := Subtype.ext (transport_transport_symm E w.val)
-  map_mul' x y := Subtype.ext (transport_mul E x.val y.val)
-  map_add' x y := Subtype.ext (transport_add E x.val y.val)
-  commutes' r := Subtype.ext (transport_algebraMap E R r)
+def transportShiftAlgEquiv : shiftSubalgebra R C A ≃ₐ[R] shiftSubalgebra R D A :=
+  .ofCommutes
+    { toFun z := ⟨transport E z.val, (transport_mem_shiftSubalgebra_iff E R z.val).2 z.property⟩
+      invFun w := ⟨transport E.symm w.val, by
+        refine (mem_shiftSubalgebra_iff_commShift _).2 ((commShift_transport_iff E _).1 ?_)
+        rw [transport_transport_symm]
+        exact (mem_shiftSubalgebra_iff_commShift _).1 w.property⟩
+      left_inv z := Subtype.ext (transport_transport_symm E.symm z.val)
+      right_inv w := Subtype.ext (transport_transport_symm E w.val)
+      map_mul' x y := Subtype.ext (transport_mul E x.val y.val)
+      map_add' x y := Subtype.ext (transport_add E x.val y.val) }
+    fun r => Subtype.ext (transport_algebraMap E R r)
 
 /-- The underlying central element of the image of `z` under
 `CategoryTheory.CatCenter.transportShiftAlgEquiv E R` is the transport of `z` along `E`. -/

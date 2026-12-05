@@ -155,8 +155,9 @@ theorem smulCompatible (f' : D.relSpec.left ⟶ Spec (.of B))
   rw [coprodPushforwardIso_hom D M hqc]
   exact Stacks.Cohomology.FormalFunctions.rees_assemble
     (smul_key D S M k n b ((ObjectProperty.ι _).map (D.baseChangeModuleIso M hqc).inv)
-      ((ObjectProperty.ι _).map ((relativeSpecQcohEquivalence D.sheaf).functor.map
-        (ObjectProperty.homMk ((b : B) • 𝟙 (D.baseChangeModule M hqc)))))
+      ((ObjectProperty.ι (_root_.SheafOfModules.isQuasicoherent D.sheaf.ringSheaf)).map
+        ((relativeSpecQcohEquivalence D.sheaf).functor.map
+          (ObjectProperty.homMk ((b : B) • 𝟙 (D.baseChangeModule M hqc)))))
       (by
         intro U w
         exact congrArg (fun t : D.relSpec.left.ringCatSheaf.obj.obj

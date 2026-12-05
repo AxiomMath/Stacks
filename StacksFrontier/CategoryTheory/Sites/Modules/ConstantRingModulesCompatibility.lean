@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ConstantSheafFiniteness
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ConstantSheafHom
 public import StacksFrontier.CategoryTheory.Sites.Modules.ModuleSheavesAsConstantRingModules

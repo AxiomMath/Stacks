@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import StacksFrontier.AlgebraicGeometry.FormalGeometry.Completion.AdicQuotientDerivedLimit
 public import
   StacksFrontier.AlgebraicGeometry.FormalGeometry.Completion.AdicQuotientLimitAffineSections
@@ -159,17 +160,17 @@ theorem existsUnique_bijective_adicQuotientLimitSections_homology_derivedComplet
     existsUnique_bijective_adicComparison_homology_derivedSections 𝓘 K U hK q
   refine ⟨c ∘ₗ ((adicCompletionHomologyLimitSectionsEquiv 𝓘 K U hK q).symm :
       Lim →ₗ[Γ(X, U.val)] AdicCompletion (𝓘.ideal U) (Hq K)), fun m => ?_, ?_, fun c' hc' => ?_⟩
-  · simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  · simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply] using hcof m
   · exact hcbij.comp (adicCompletionHomologyLimitSectionsEquiv 𝓘 K U hK q).symm.bijective
   · have : c' ∘ₗ ((adicCompletionHomologyLimitSectionsEquiv 𝓘 K U hK q) :
         AdicCompletion (𝓘.ideal U) (Hq K) →ₗ[Γ(X, U.val)] Lim) = c := by
       refine hcuniq _ fun m => ?_
-      simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe] using hc' m
+      simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using hc' m
     refine LinearMap.ext fun x => ?_
     have hx := LinearMap.congr_fun this
       ((adicCompletionHomologyLimitSectionsEquiv 𝓘 K U hK q).symm x)
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
       using hx
 
 /-! ### Parts (4) and (5) at the cohomology sheaves -/

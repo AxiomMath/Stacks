@@ -303,7 +303,7 @@ lemma geomIrred_lemmaX_subF
   have hcoeff : ∀ (p : MvPolynomial σ E) (m : σ →₀ ℕ),
       (F p).coeff m = f (p.coeff m) := by
     intro p m
-    simp only [F, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [F, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       AddMonoidAlgebra.coeffLinearEquiv_apply, AddMonoidAlgebra.coeffLinearEquiv_symm_apply,
       AddMonoidAlgebra.coeff_ofCoeff, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply]
   have hC : ∀ e : E, F (MvPolynomial.C e) = MvPolynomial.C (f e) := by

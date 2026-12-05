@@ -315,7 +315,8 @@ theorem map_comap_eq_comap_map_of_flat {R S A B : Type*} [CommRing R] [CommRing 
     (ecb.injective.comp ec.injective).comp (e1.toLinearEquiv.restrictScalars A).injective
   have hΦval : ∀ y : S, Φ (Ideal.Quotient.mk _ (algebraMap S B y)) = (1 : A ⧸ Jp) ⊗ₜ[R] y := by
     intro y
-    simp only [Φ, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.restrictScalars_apply]
+    simp only [Φ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.restrictScalars_apply]
     rw [show
         (e1.toLinearEquiv) (Ideal.Quotient.mk _ (algebraMap S B y)) =
           (1 : A ⧸ Jp) ⊗ₜ[A] (algebraMap S B y)
@@ -418,7 +419,7 @@ lemma sqCore_ker_mk_one (A M : Type*) [CommRing A] [AddCommGroup M] [Module A M]
       (𝔪 • (⊤ : Submodule A M)).mkQ := by
     ext x
     simp only [LinearMap.coe_comp, Function.comp_apply, TensorProduct.mk_apply,
-      LinearEquiv.coe_coe, Submodule.mkQ_apply]
+      LinearEquiv.coe_toLinearMap, Submodule.mkQ_apply]
     rw [show (1 : A ⧸ 𝔪) = Ideal.Quotient.mk 𝔪 1 from rfl,
       TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul]
   have hk :

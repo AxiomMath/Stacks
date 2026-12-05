@@ -233,13 +233,13 @@ private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
       (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf t) (a : W ⟶ T₁)
     (ha : IsPullback (yoneda.map a) w t (π.app (op i₀))) :
     ∃ (Ws : {i : I // i₀ ≤ i}ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
-      (ws : Ws ⋙ yoneda ⟶ (Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor.op ⋙ D)
+      (ws : Ws ⋙ yoneda ⟶ (Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D)
       (πW : (Functor.const {i : I // i₀ ≤ i}ᵒᵖ).obj W ⟶ Ws),
       (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf (ws.app i)) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
         IsPullback (yoneda.map (Ws.map g)) (ws.app a) (ws.app b)
-          (((Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor.op ⋙ D).map g)) ∧
+          (((Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D).map g)) ∧
       (∀ i : {i : I // i₀ ≤ i}ᵒᵖ,
         IsPullback (yoneda.map (πW.app i)) w (ws.app i) (π.app (op i.unop.val))) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
@@ -255,8 +255,8 @@ private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
   let _ : P.presheaf.IsStableUnderBaseChange := P.relative_isStableUnderBaseChange (F := yoneda)
   let J := {k : I // i₀ ≤ k}
   have _ : Nonempty J := ⟨⟨i₀, le_rfl⟩⟩
-  let ι : J ⥤ I := (Subtype.mono_coe (fun k : I => i₀ ≤ k)).functor
-  have _ : ι.Final := (Monotone.final_functor_iff (Subtype.mono_coe fun k : I => i₀ ≤ k)).2
+  let ι : J ⥤ I := (Subtype.val_monotone (fun k : I => i₀ ≤ k)).functor
+  have _ : ι.Final := (Monotone.final_functor_iff (Subtype.val_monotone fun k : I => i₀ ≤ k)).2
     fun k => by
       obtain ⟨m, h₀, hk⟩ := exists_ge_ge i₀ k
       exact ⟨⟨m, h₀⟩, hk⟩
@@ -392,13 +392,13 @@ theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
     (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf w) :
     ∃ (i₀ : I) (Ws : {i : I // i₀ ≤ i}ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
-      (ws : Ws ⋙ yoneda ⟶ (Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor.op ⋙ D)
+      (ws : Ws ⋙ yoneda ⟶ (Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D)
       (πW : (Functor.const {i : I // i₀ ≤ i}ᵒᵖ).obj W ⟶ Ws),
       (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf (ws.app i)) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
         IsPullback (yoneda.map (Ws.map g)) (ws.app a) (ws.app b)
-          (((Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor.op ⋙ D).map g)) ∧
+          (((Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D).map g)) ∧
       (∀ i : {i : I // i₀ ≤ i}ᵒᵖ,
         IsPullback (yoneda.map (πW.app i)) w (ws.app i) (π.app (op i.unop.val))) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),

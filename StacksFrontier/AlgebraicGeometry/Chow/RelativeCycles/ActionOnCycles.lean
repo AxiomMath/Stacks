@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.FieldTheory.FinTrdeg
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Chow.RelativeCycles.Basic
 public import StacksFrontier.Topology.Dimension.SpecializingSurjection
 public import StacksCore.Tactic.StacksAttribute
@@ -186,7 +187,7 @@ private theorem trdeg_toNat_eq_of_comm {K A L M : Type u} [Field K] [Field A] [F
   let : Algebra A L := g.toAlgebra
   let : Algebra K A := j.toRingHom.toAlgebra
   let : Algebra A M := (e.toRingHom.comp g).toAlgebra
-  let eA : L ≃ₐ[A] M := AlgEquiv.ofRingEquiv (f := e) fun _ => rfl
+  let eA : L ≃ₐ[A] M := AlgEquiv.ofCommutes e fun _ => rfl
   have : Algebra.IsAlgebraic K A := ⟨fun a => by
     obtain ⟨b, rfl⟩ := j.surjective a
     exact isAlgebraic_algebraMap b⟩

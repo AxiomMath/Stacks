@@ -72,14 +72,7 @@ theorem cohomologySupportedOn_singleFunctor_pushforward_unit [IsClosedImmersion 
     exact (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso
       ((toAb T.ringCatSheaf).mapIso
         ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _))
-  · let _ : HasZeroMorphisms (TopCat.Presheaf AddCommGrpCat.{u} T.toTopCat) :=
-      inferInstanceAs (HasZeroMorphisms ((Opens T.toTopCat)ᵒᵖ ⥤ AddCommGrpCat.{u}))
-    have hpres : (toAb T.ringCatSheaf).PreservesZeroMorphisms := by
-      change (SheafOfModules.forget T.ringCatSheaf ⋙
-        PresheafOfModules.toPresheaf T.ringCatSheaf.obj).PreservesZeroMorphisms
-      infer_instance
-    let _ := hpres
-    refine Functor.map_isZero _ (Functor.map_isZero (toAb T.ringCatSheaf) ?_)
+  · refine Functor.map_isZero _ (Functor.map_isZero (toAb T.ringCatSheaf) ?_)
     refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ n).mapIso
       ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _))
     refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctorFactors _ n).app _)

@@ -260,9 +260,9 @@ theorem charpoly_exteriorPower_map_map [FiniteDimensional K V] {L : Type*} [Fiel
       (((f.charpoly.map ι).roots.powersetCard k).map fun s => X - C s.prod).prod := by
   set b := Module.finBasis K V
   set A := LinearMap.toMatrix b b f
-  set g : Module.End L (Fin (finrank K V) → L) := Matrix.toLin' (A.map ι)
+  set g : Module.End L (Fin (finrank K V) → L) := (A.map ι).mulVecLin
   have hg : LinearMap.toMatrix (Pi.basisFun L _) (Pi.basisFun L _) g = A.map ι := by
-    rw [LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+    rw [LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin]
   have hgc : g.charpoly = f.charpoly.map ι := by
     rw [← LinearMap.charpoly_toMatrix g (Pi.basisFun L _), hg, Matrix.charpoly_map,
       LinearMap.charpoly_toMatrix]

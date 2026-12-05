@@ -41,7 +41,7 @@ finite generation.
 
 `Ideal.ofList ((List.ofFn f).take i)` is converted to `precedingIdeal f i` through
 `Fin.ofFn_take_eq_take_ofFn`, so no list induction appears.  The index of
-`RingTheory.Sequence.isWeaklyRegular_iff_Fin` lives in `Fin (List.ofFn f).length` rather than
+`RingTheory.Sequence.isWeaklyRegular_iff_fin` lives in `Fin (List.ofFn f).length` rather than
 `Fin r`, and the two are related by `finCongr List.length_ofFn`; the equivalence is used through
 `Equiv.forall_congr` rather than by rewriting the length, which would have to transport the
 `getElem` proofs.
@@ -109,7 +109,7 @@ section WeaklyRegular
 when each member carries nothing into the ideal of its predecessors from outside it. -/
 theorem isWeaklyRegular_ofFn_iff (f : Fin r → R) :
     IsWeaklyRegular R (List.ofFn f) ↔ ∀ i : Fin r, IsRegularRel (f i) (precedingIdeal f i) := by
-  rw [isWeaklyRegular_iff_Fin]
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
   have hlen : (List.ofFn f).length = r := List.length_ofFn
   refine (finCongr hlen).forall_congr fun i => ?_
   have hget : (List.ofFn f)[i] = f (finCongr hlen i) := by

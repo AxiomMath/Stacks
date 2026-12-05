@@ -145,7 +145,7 @@ theorem coneKilledNat07Q9_pairPullbackHom_of_tower
     rw [← θ₀.commutes a, ← hcomm]
     exact congrArg Θ (g.completedRingMap_algebraMap07Q9 (p := p) 0 a)
   let := algebraTop07Q9 T
-  let θ' : E'.completedRing p 0 ≃ₐ[A] (T.top : Type u) := AlgEquiv.ofRingEquiv (f := Θ)
+  let θ' : E'.completedRing p 0 ≃ₐ[A] (T.top : Type u) := AlgEquiv.ofCommutes Θ
     (fun _ ↦ rfl)
   refine coneKilledNat07Q9_pairPullbackHom V g nabla beta hbeta hδ hint ?_
   exact baseChangeConeKilled07Q9_of_genuine p A g hp hp' (B : Type u) B.dividedPowers

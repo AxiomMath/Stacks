@@ -583,7 +583,12 @@ private theorem exists_strictlyPerfect_model_on_nestedOpen (X : RingedSpace.{u, 
         DerivedCategory.Q.obj (RingedSpace.restrictComplex G
           ((SheafedSpace.IsOpenImmersion.opensFunctor (nestedOpenInclusion U W)).obj ⊤))) := by
   let B : Opens X := (SheafedSpace.IsOpenImmersion.opensFunctor (nestedOpenInclusion U W)).obj ⊤
-  let eIso := nestedOpenToAmbientIso U W
+  -- Stated with the let-bound `B`, not the expanded image of `W` that `nestedOpenToAmbientIso`
+  -- gives, so that the types built from `eIso` stay small: the unifier walks them as trees (in
+  -- `getFunInfo`) when it compares stuck functor projections, and the expanded spelling makes
+  -- them trees of about 2·10⁹ nodes.
+  let eIso : (X.restrict U.isOpenEmbedding).restrict W.isOpenEmbedding ≅
+      X.restrict B.isOpenEmbedding := nestedOpenToAmbientIso U W
   let iMap := (X.restrict U.isOpenEmbedding).ofRestrict W.isOpenEmbedding
   let fMap := X.ofRestrict U.isOpenEmbedding
   let jMap := X.ofRestrict B.isOpenEmbedding
@@ -604,14 +609,16 @@ private theorem exists_strictlyPerfect_model_on_nestedOpen (X : RingedSpace.{u, 
     (DerivedCategory.isIso_Q_map_iff_quasiIso
       (C := SheafOfModules.{u} (structureSheafRing ((X.restrict U.isOpenEmbedding).restrict
         W.isOpenEmbedding))) eP).2 heP
-  exact (derivedPushforwardIsoComplexIso eIso P).symm ≪≫
+  -- For the same reason, `(… :)` elaborates the chain on its own, so that its type (spelled
+  -- with `B`) is compared with the goal (spelled with the expanded image) from its side.
+  exact ((derivedPushforwardIsoComplexIso eIso P).symm ≪≫
     (derivedPushforwardAlongIso eIso).mapIso
       (asIso (QW.map eP) ≪≫ (derivedRestrictionComplexIso
         (X.restrict U.isOpenEmbedding) W F).symm) ≪≫
     (bc.app ((DerivedCategory.Q (C := SheafOfModules.{u}
       (structureSheafRing (X.restrict U.isOpenEmbedding)))).obj F)).symm ≪≫
     (derivedRestrictionAlongOpen X B).mapIso ((Rj.mapIso eFE) ≪≫ eG.symm) ≪≫
-    derivedRestrictionComplexIso X B G
+    derivedRestrictionComplexIso X B G :)
 
 /-- If the opens `B i` cover `U` and `S ⊆ U` is closed, then the `B i` together with the
 complement of `S` cover the whole space. -/

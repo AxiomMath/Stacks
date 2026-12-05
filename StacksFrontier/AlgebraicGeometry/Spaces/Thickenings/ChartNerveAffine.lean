@@ -105,7 +105,7 @@ theorem _root_.Module.Descent.IsNerveReduction.exists_tensor_equiv {R' B C D : T
   let eC : C ≃+* B₁ ⊗[A₁] B₁ :=
     RingEquiv.ofBijective πC ⟨(RingHom.injective_iff_ker_eq_bot _).2 hkC, hsC⟩
   let : Algebra A₁ B := ((eB.symm : B₁ →+* B).comp (algebraMap A₁ B₁)).toAlgebra
-  let eBA : B ≃ₐ[A₁] B₁ := AlgEquiv.ofRingEquiv (f := eB) fun a => by
+  let eBA : B ≃ₐ[A₁] B₁ := AlgEquiv.ofCommutes eB fun a => by
     change eB (eB.symm (algebraMap A₁ B₁ a)) = _
     rw [RingEquiv.apply_symm_apply]
   have : Algebra.Etale A₁ B := Algebra.Etale.of_equiv eBA.symm

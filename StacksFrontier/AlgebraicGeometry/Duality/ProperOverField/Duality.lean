@@ -126,10 +126,12 @@ private theorem bijective_derivedPushforward_map_comp_trace (L : quasiCoherentDe
     Function.Bijective (fun g : L.obj ⟶ (ωX).obj ↦ (derivedPushforward f).map g ≫
       (relativeDualizingComplexTrace f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).hom) := by
-  let e := ((ObjectProperty.fullyFaithfulι _).homEquiv.symm.trans
-    ((relativeDualizingComplexHomEquiv f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-      (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))) L).trans
-        (ObjectProperty.fullyFaithfulι _).homEquiv))
+  let e : (L.obj ⟶ (ωX).obj) ≃ ((derivedPushforward f).obj L.obj ⟶
+      (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))).obj) :=
+    (ObjectProperty.fullyFaithfulι _).homEquiv.symm.trans
+      ((relativeDualizingComplexHomEquiv f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
+        (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))) L).trans
+          (ObjectProperty.fullyFaithfulι _).homEquiv)
   convert e.bijective using 1
   funext g
   simp [e, relativeDualizingComplexHomEquiv_apply]

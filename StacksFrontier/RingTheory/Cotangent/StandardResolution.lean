@@ -79,7 +79,6 @@ public theorem standardResolution_obj_isPolynomialAlgebra (A : Type u) [CommRing
   refine ⟨(((polynomialComonad.{u, v} A).toFunctor.iterate n.unop.len).obj B), ⟨?_⟩⟩
   have hn : n = op ⦋n.unop.len⦌ := by rw [SimplexCategory.mk_len]
   rw [hn, standardResolution_obj_mvPolynomial]
-  exact AlgEquiv.refl
 
 end CommAlgCat
 

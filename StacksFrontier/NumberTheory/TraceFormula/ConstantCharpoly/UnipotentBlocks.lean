@@ -78,7 +78,7 @@ omit [Fintype ι] in
 /-- The diagonal block of the identity matrix is the identity matrix. -/
 theorem toSquareBlock_one (t : ℤ) : (1 : Matrix ι ι R).toSquareBlock d t = 1 := by
   ext ⟨i, hi⟩ ⟨j, hj⟩
-  simp [Matrix.toSquareBlock_def, Matrix.one_apply]
+  simp [Matrix.one_apply]
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- Taking a diagonal block commutes with subtraction. -/
@@ -95,7 +95,7 @@ theorem toSquareBlock_mul_of_isGradedUpper {S U : Matrix ι ι R} (hS : IsGraded
     (hU : IsGradedUpper d U) (t : ℤ) :
     (S * U).toSquareBlock d t = S.toSquareBlock d t * U.toSquareBlock d t := by
   ext ⟨i, hi⟩ ⟨j, hj⟩
-  simp only [Matrix.toSquareBlock_def, Matrix.of_apply, Matrix.mul_apply]
+  simp only [Matrix.toSquareBlock_def, Matrix.toBlock_apply, Matrix.mul_apply]
   rw [← Fintype.sum_subtype_add_sum_subtype (fun k => d k = t)]
   have h0 : ∑ k : {k // ¬ d k = t}, S i k * U k j = 0 := by
     refine Finset.sum_eq_zero fun k _ => ?_
@@ -192,7 +192,7 @@ theorem apply_eq_one_apply_of_isNilpotent_sub_one {r : ℕ} (T : A → Matrix (F
     rw [← toSquareBlock_one (R := E) (d := d) t, ← toSquareBlock_sub,
       ← toSquareBlock_pow_of_isGradedUpper ((hup b).sub isGradedUpper_one), hm]
     ext
-    simp [Matrix.toSquareBlock_def]
+    simp
   set X : A → Matrix (Fin r) (Fin r) K := fun b => (gradedDiag d (T b)).map (algebraMap E K)
     with hX_def
   have hXbd : ∀ b i j, d i ≠ d j → X b i j = 0 := fun b i j h => by

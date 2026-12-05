@@ -89,7 +89,7 @@ def transport (nabla : Connection A B pi M) (e : Omega ≃ₗ[B] Omega')
       b • TensorProduct.map LinearMap.id e.toLinearMap (nabla m) +
         m ⊗ₜ[B] pi' (KaehlerDifferential.D A B b)
     rw [nabla.leibniz, _root_.map_add, map_smul, TensorProduct.map_tmul, LinearMap.id_apply,
-      LinearEquiv.coe_coe, he]
+      LinearEquiv.coe_toLinearMap, he]
 
 /-- The value of the transported connection. -/
 theorem transport_apply (nabla : Connection A B pi M) (e : Omega ≃ₗ[B] Omega')
@@ -126,8 +126,8 @@ theorem map_leftWedge_transport (p : ℕ) (ω : ⋀[B]^p Omega) (z : M ⊗[B] Om
   induction z using TensorProduct.inductionOn with
   | tmul n η =>
     simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.flip_apply,
-      LinearEquiv.coe_coe]
-    rw [← LinearEquiv.coe_coe, leftWedge_exteriorPowerMap]
+      LinearEquiv.coe_toLinearMap]
+    rw [← LinearEquiv.coe_toLinearMap, leftWedge_exteriorPowerMap]
   | add x y hx hy => simp only [_root_.map_add, hx, hy]
 
 /-- **The extended connections of a connection and of its transport correspond under
@@ -168,7 +168,7 @@ theorem map_oneEquiv_symm_transport (z : M ⊗[B] Omega) :
         (TensorProduct.map LinearMap.id (exteriorPower.oneEquiv B Omega).symm.toLinearMap z) := by
   induction z using TensorProduct.inductionOn with
   | tmul n η =>
-    simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe,
+    simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
       exteriorPower.oneEquiv_symm_apply, exteriorPower.map_apply_ιMulti]
     rfl
   | add x y hx hy => simp only [_root_.map_add, hx, hy]

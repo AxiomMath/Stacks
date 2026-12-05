@@ -58,7 +58,7 @@ theorem Module.Flat.prod [Module.Flat T X] [Module.Flat T Y] : Module.Flat T (X 
   intro z z' hzz'
   have hz := DFunLike.congr_fun key z
   have hz' := DFunLike.congr_fun key z'
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.prodMap_apply, Prod.ext_iff] at hz hz'
   refine (TensorProduct.prodRight T T N X Y).injective (Prod.ext (hX ?_) (hY ?_))
   · rw [← hz.1, ← hz'.1, hzz']

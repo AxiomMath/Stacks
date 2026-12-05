@@ -163,7 +163,7 @@ public theorem exists_presentation_bijective_of_etale {S : Type u} [CommRing S]
     Algebra.FiniteType.iff_quotient_mvPolynomial''.mp (inferInstance : Algebra.FiniteType S S')
   let G : Algebra.Generators S S' (Fin n) := Algebra.Generators.ofAlgHom g hg
   let e' : (adicCompletionObj J (B := S')).carrier ≃ₐ[S] X.carrier :=
-    AlgEquiv.ofRingEquiv (f := e) fun s => he s
+    AlgEquiv.ofCommutes e fun s => he s
   have h0 : Function.Bijective (completedNaiveCotangentComplex (adicCompletionObj J (B := S'))
       (presentationCompletion J G)).differential := bijective_completedDifferential J G
   exact ⟨(presentationCompletion J G).ofAlgEquiv e', bijective_differential_ofAlgEquiv _ e' h0⟩
@@ -212,7 +212,7 @@ public theorem isRigSmoothArrow_canonicalMap (hf : f.Etale) (hB : TopologicalRin
   let eQ := LinearEquiv.ofBijective _ hQ
   refine ⟨(algebraMap B (adicFiniteTypeAlgebra (CompletionOver.canonicalMap f) hft I hI).carrier
     a) • eQ.symm.toLinearMap, LinearMap.ext fun x => ?_⟩
-  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.id_apply]
   rw [show eQ.symm ((completedNaiveCotangentComplex _ Q).differential x) = x from
     eQ.symm_apply_apply x]

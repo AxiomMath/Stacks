@@ -162,8 +162,7 @@ public theorem isFilteredColimit_finitePresentation_universalHomeomorphism
   intro C hC φ
   let : Algebra A B := f.toAlgebra
   let : Algebra A C.right := C.hom.hom.toAlgebra
-  let ψ : C.right →ₐ[A] B :=
-    ⟨φ.right.hom, fun a ↦ congr($(Under.w φ).hom a)⟩
+  let ψ : C.right →ₐ[A] B := { φ.right.hom with commutes' a := congr($(Under.w φ).hom a) }
   let B' : Subalgebra A B := ψ.range
   let q : C.right →ₐ[A] B' := ψ.rangeRestrict
   let inc : B' →ₐ[A] B := B'.val

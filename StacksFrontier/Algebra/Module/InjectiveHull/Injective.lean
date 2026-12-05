@@ -464,9 +464,9 @@ private theorem small_quotient_ext {R : Type u} {M : Type v} [Ring R] [AddCommGr
   have hf : Function.Injective f := by
     intro x y h
     revert h
-    refine Quotient.inductionOn' x ?_
+    refine Quotient.inductionOn x ?_
     intro a
-    refine Quotient.inductionOn' y ?_
+    refine Quotient.inductionOn y ?_
     intro b h
     change (K.mkQ a, (H.comap K.subtype).mkQ (res a)) =
       (K.mkQ b, (H.comap K.subtype).mkQ (res b)) at h

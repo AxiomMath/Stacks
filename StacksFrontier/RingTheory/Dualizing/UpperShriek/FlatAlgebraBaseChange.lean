@@ -89,7 +89,7 @@ theorem PolynomialPresentation.isPerfectModule_of_flat [IsNoetherianRing R]
   let : Module p.Poly A := Module.compHom A p.toRingHom
   exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
     (Algebra.Perfect.exists_finite_projective_resolution
-      (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+      { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
 
 /-- For a flat `φ : R → A` of finite type over a Noetherian ring `R`, the universe lift
 `ULift.{v} A` is a perfect module over the polynomial algebra of every polynomial presentation

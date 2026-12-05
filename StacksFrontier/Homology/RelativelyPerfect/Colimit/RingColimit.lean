@@ -700,7 +700,7 @@ private theorem stage_above_directLimit_lift_bijective {R₀ : Type uR} [CommRin
   let f : ∀ l l' : {l : K // k ≤ l}, l ≤ l' →
       stageAlgebra F A₀ (G.obj l.val) →ₐ[stageAlgebra F A₀ (G.obj k)]
         stageAlgebra F A₀ (G.obj l'.val) := fun l l' h ↦
-    { stageDirectedMap F A₀ G l.val l'.val h with
+    { (stageDirectedMap F A₀ G l.val l'.val h).toRingHom with
       commutes' := fun y ↦ hmm _ _ _ l.property h y }
   let g : ∀ l : {l : K // k ≤ l}, stageAlgebra F A₀ (G.obj l.val) →ₐ[stageAlgebra F A₀ (G.obj k)]
       c.pt ⊗[R₀] A₀ := fun l ↦

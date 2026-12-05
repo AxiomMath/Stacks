@@ -116,20 +116,20 @@ def deRhamShiftTowerMap :
   CochainComplex.ofHom (deRhamShiftTowerF A B C) fun p ↦ by
     cases p with
     | zero =>
-        change deRhamShiftTowerF A B C 0 ≫ (LaurentDeRham.deRhamComplexShift A C).d 0 1 =
-          (LaurentDeRham.deRhamComplexShift A B).d 0 1 ≫ deRhamShiftTowerF A B C 1
+        change (LaurentDeRham.deRhamComplexShift A B).d 0 1 ≫ deRhamShiftTowerF A B C 1 =
+          deRhamShiftTowerF A B C 0 ≫ (LaurentDeRham.deRhamComplexShift A C).d 0 1
         rw [LaurentDeRham.deRhamComplexShift_d_zero, LaurentDeRham.deRhamComplexShift_d_zero,
           Limits.comp_zero, Limits.zero_comp]
     | succ q =>
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[B]^q (Ω[B⁄A]), y = ω := ⟨ω, rfl⟩
-        change ((LaurentDeRham.deRhamComplexShift A C).d (q + 1) (q + 1 + 1)).hom
-            ((deRhamShiftTowerF A B C (q + 1)).hom ω) =
-          (deRhamShiftTowerF A B C (q + 1 + 1)).hom
-            (((LaurentDeRham.deRhamComplexShift A B).d (q + 1) (q + 1 + 1)).hom ω)
+        change (deRhamShiftTowerF A B C (q + 1 + 1)).hom
+            (((LaurentDeRham.deRhamComplexShift A B).d (q + 1) (q + 1 + 1)).hom ω) =
+          ((LaurentDeRham.deRhamComplexShift A C).d (q + 1) (q + 1 + 1)).hom
+            ((deRhamShiftTowerF A B C (q + 1)).hom ω)
         rw [LaurentDeRham.deRhamComplexShift_d_succ, LaurentDeRham.deRhamComplexShift_d_succ]
-        change -deRhamDifferential (A := A) (B := C) q (mapExteriorPower A B C q ω) =
-          mapExteriorPower A B C (q + 1) (-deRhamDifferential (A := A) (B := B) q ω)
+        change mapExteriorPower A B C (q + 1) (-deRhamDifferential (A := A) (B := B) q ω) =
+          -deRhamDifferential (A := A) (B := C) q (mapExteriorPower A B C q ω)
         rw [map_neg, mapExteriorPower_deRhamDifferential]
 
 /-- The degree-`p` component of `deRhamShiftTowerMap` is `deRhamShiftTowerF`. -/

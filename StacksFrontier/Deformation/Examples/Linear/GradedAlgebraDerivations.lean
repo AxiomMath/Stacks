@@ -154,11 +154,9 @@ private theorem tensorDualNumberCoordinates
   let : Algebra R k := b.toRingHom.toAlgebra
   let : Algebra R P := ((algebraMap k P).comp b.toRingHom).toAlgebra
   let : IsScalarTower R k P := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let aa : M ≃ₐ[R] P :=
-    { a with
-      commutes' := fun r => by
-        change a (algebraMap R M r) = algebraMap k P (b r)
-        simpa [Algebra.smul_def] using ha r 1 }
+  let aa : M ≃ₐ[R] P := AlgEquiv.ofCommutes a fun r => by
+    change a (algebraMap R M r) = algebraMap k P (b r)
+    simpa [Algebra.smul_def] using ha r 1
   let cc : S →ₐ[R] DualNumber P :=
     { (dualNumberRingHom (algebraMap k P)).comp c.toRingHom with
       commutes' := fun r => by
@@ -690,11 +688,10 @@ private noncomputable def coordinateDerivationAut
       E (ar y) = derivationDualNumberAlgHom D.val (E y) :=
     E.apply_symm_apply _
   let a : x.val.left.carrier ≃ₐ[x.val.left.base] x.val.left.carrier :=
-    { ar with
-      commutes' := fun s => by
-        apply E.injective
-        change E (ar (algebraMap _ _ s)) = E (algebraMap _ _ s)
-        rw [har, map_algebraMap_of_map_smul E _ hs, derivationDualNumberAlgHom_scalar] }
+    AlgEquiv.ofCommutes ar fun s => by
+      apply E.injective
+      change E (ar (algebraMap _ _ s)) = E (algebraMap _ _ s)
+      rw [har, map_algebraMap_of_map_smul E _ hs, derivationDualNumberAlgHom_scalar]
   apply gradedFiberAut x a
   · intro d y
     rw [hm, hm]

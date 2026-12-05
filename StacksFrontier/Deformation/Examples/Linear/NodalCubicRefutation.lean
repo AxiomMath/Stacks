@@ -142,16 +142,25 @@ theorem algebraMap_ABase_PRed_eq (a : ABase) :
 /-- `Q/(x)·Q ≅ Q ⊗_P M`, the identification that makes `hN` free. Its type is left inferred for
 the reason `qRedComparison` records: the `Algebra.toModule` instance path is the one
 `Deformation.FlatModuleLiftBaseChangeStatement` can use, and writing `QRed ⊗[PRed] NC` out loud
-picks the other one. -/
+picks the other one.
+
+The two equivalences are composed as ring equivalences and the result is made a
+`QRed`-algebra equivalence by `AlgEquiv.ofCommutes`, whose scalar actions come from the `Algebra`
+instances. `AlgEquiv.trans` would synthesize `SMul QRed (QRed ⊗[PRed] _)` again, and on these
+concrete rings that search exceeds its heartbeat budget. -/
 def ncTensorComparison :=
-  (Algebra.TensorProduct.quotIdealMapEquivTensorQuot QRed (Ideal.span {xRed})).trans
-    (Algebra.TensorProduct.congr (AlgEquiv.refl : QRed ≃ₐ[QRed] QRed) ncAlgEquivQuotXRed)
+  letI e₁ := Algebra.TensorProduct.quotIdealMapEquivTensorQuot QRed (Ideal.span {xRed})
+  letI e₂ := Algebra.TensorProduct.congr (AlgEquiv.refl : QRed ≃ₐ[QRed] QRed) ncAlgEquivQuotXRed
+  AlgEquiv.ofCommutes ((RingEquiv.ofClass e₁).trans (RingEquiv.ofClass e₂)) fun r =>
+    (congrArg e₂ (e₁.commutes r)).trans (e₂.commutes r)
 
 /-- `Q ⊗_{Q'} N' ≅ Q/(x)·Q` for `N' = Q' ⧸ (x − t·z)`, which is the `Q'`-side half of the
-conclusion. Type inferred, for the same reason. -/
+conclusion. Type inferred and assembled as `ncTensorComparison` is, for the same reasons. -/
 def qLiftComparison :=
-  (Algebra.TensorProduct.quotIdealMapEquivTensorQuot QRed vIdeal).symm.trans
-    (Ideal.quotientEquivAlgOfEq QRed map_vIdeal_eq)
+  letI e₁ := Algebra.TensorProduct.quotIdealMapEquivTensorQuot QRed vIdeal
+  letI e₂ := Ideal.quotientEquivAlgOfEq QRed map_vIdeal_eq
+  AlgEquiv.ofCommutes ((RingEquiv.ofClass e₁).symm.trans (RingEquiv.ofClass e₂)) fun r =>
+    (congrArg e₂ ((RingEquiv.symm_apply_eq _).mpr (e₁.commutes r).symm)).trans (e₂.commutes r)
 
 /-! ### The two halves of the failing biconditional, each on its own -/
 
@@ -246,7 +255,7 @@ theorem not_flatModuleLiftBaseChangeStatement :
     flat_PBase flat_QBase_ABase flat_QBase_PBase flat_QRed_PRed
     (Ideal.span {omegaP}) bijective_quotientMap_omegaP
     NC ((QRed : Type) ⧸ (Ideal.span {xRed}).map (algebraMap PRed QRed))
-    ⟨ncTensorComparison.symm.toLinearEquiv⟩
+    ⟨ncTensorComparison.toLinearEquiv.symm⟩
     (fun g hg => hlocal_nodal hg)
   obtain ⟨M', _, _, _, _, hflatM, ⟨e⟩⟩ := key.2 exists_flat_lift_QLift
   have := hflatM

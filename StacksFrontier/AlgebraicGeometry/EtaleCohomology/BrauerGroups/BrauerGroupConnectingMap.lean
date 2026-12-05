@@ -201,11 +201,11 @@ private theorem splitCocycle_mk_iff (A : Type*) [Ring A] [Algebra K A]
   rw [MulEquiv.apply_symm_apply, pglToMatrixAlgAutEquiv_apply]
   refine ⟨fun h z => ?_, fun h => AlgEquiv.ext fun M => ?_⟩
   · simpa [pglToMatrixAlgAut_mk_apply, splitTransportAlgAut, splitTransportAut,
-      matrixGaloisAut, AlgEquiv.ofRingEquiv_apply, RingEquiv.mapMatrix_apply,
+      matrixGaloisAut, AlgEquiv.ofCommutes_apply, RingEquiv.mapMatrix_apply,
       Function.comp_def, Matrix.GeneralLinearGroup.coe_inv] using
       (congrArg (fun f : Matrix (Fin d) (Fin d) Ksep ≃ₐ[Ksep] _ => f ((e z).map σ)) h).symm
   · simpa [pglToMatrixAlgAut_mk_apply, splitTransportAlgAut, splitTransportAut,
-      matrixGaloisAut, AlgEquiv.ofRingEquiv_apply, RingEquiv.mapMatrix_apply,
+      matrixGaloisAut, AlgEquiv.ofCommutes_apply, RingEquiv.mapMatrix_apply,
       Function.comp_def, Matrix.GeneralLinearGroup.coe_inv] using
       (h (e.symm (M.map σ.symm))).symm
 
@@ -370,7 +370,7 @@ omit [IsSepClosure K Ksep] in
 /-- The canonical splitting of a matrix algebra over the ground field. -/
 private def matrixSplitEquiv (n : ℕ) :
     Ksep ⊗[K] Matrix (Fin n) (Fin n) K ≃ₐ[Ksep] Matrix (Fin n) (Fin n) Ksep :=
-  AlgEquiv.ofRingEquiv (f := (matrixEquivTensor (Fin n) K Ksep).symm.toRingEquiv) (by
+  AlgEquiv.ofCommutes (matrixEquivTensor (Fin n) K Ksep).symm.toRingEquiv (by
     intro x
     change (matrixEquivTensor (Fin n) K Ksep).symm
       (x ⊗ₜ[K] (1 : Matrix (Fin n) (Fin n) K)) = _

@@ -104,16 +104,16 @@ def affineSectionsAlgEquiv (P : PolynomialChart Λ B hS X hX) :
       MvPolynomial P.variableIndex Λ :=
   letI : Algebra Λ ((affinePresheaf Λ B hS X hX).obj (Opposite.op P)) :=
     RingHom.toAlgebra (((basePresheafMap Λ B hS X hX).app (Opposite.op P)).hom :)
-  AlgEquiv.ofRingEquiv
-    (f := (({ hom := P.affineEquiv.inv.appTop
-              inv := P.affineEquiv.hom.appTop
-              hom_inv_id := by
-                rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-              inv_hom_id := by
-                rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop] } :
-            Γ(P.affineSpace, ⊤) ≅
-              Γ(Spec (CommRingCat.of (MvPolynomial P.variableIndex Λ)), ⊤)) ≪≫
-      Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).commRingCatIsoToRingEquiv)
+  AlgEquiv.ofCommutes
+    (({ hom := P.affineEquiv.inv.appTop
+        inv := P.affineEquiv.hom.appTop
+        hom_inv_id := by
+          rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
+        inv_hom_id := by
+          rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop] } :
+          Γ(P.affineSpace, ⊤) ≅
+            Γ(Spec (CommRingCat.of (MvPolynomial P.variableIndex Λ)), ⊤)) ≪≫
+      Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).commRingCatIsoToRingEquiv
     (fun x => by
       have hc : P.affineEquiv.hom.appTop ≫ P.affineEquiv.inv.appTop = 𝟙 _ := by
         rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop]

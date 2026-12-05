@@ -76,11 +76,11 @@ private theorem exists_conj_centralizer_hom {r : ℕ}
   let cb := (b.smulTower c).reindex ((Equiv.prodComm _ _).trans finProdFinEquiv)
   let std := Pi.basisFun F (Fin r)
   have hconj : ∀ M : Matrix (Fin r) (Fin r) F,
-      cb.toMatrix std * M * std.toMatrix cb = LinearMap.toMatrix cb cb (Matrix.toLin' M) := by
+      cb.toMatrix std * M * std.toMatrix cb = LinearMap.toMatrix cb cb M.mulVecLin := by
     intro M
     rw [← basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix (b := cb) (b' := std) (c := cb)
       (c' := std),
-      LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+      LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin]
   let lin : Submonoid.centralizer (Set.range α) →* Module.End E (Fin r → F) :=
     { toFun := fun M =>
         { toFun := fun v => M.val *ᵥ v
@@ -90,7 +90,7 @@ private theorem exists_conj_centralizer_hom {r : ℕ}
               Submonoid.mem_centralizer_iff.1 M.property _ ⟨x, rfl⟩] }
       map_one' := LinearMap.ext fun v => Matrix.one_mulVec v
       map_mul' := fun M N => LinearMap.ext fun v => (Matrix.mulVec_mulVec v _ _).symm }
-  have hlin : ∀ M, (lin M).restrictScalars F = Matrix.toLin' M.val := fun _ => rfl
+  have hlin : ∀ M, (lin M).restrictScalars F = M.val.mulVecLin := fun _ => rfl
   refine ⟨Module.finrank E (Fin r → F), std.toMatrix cb, cb.toMatrix std,
     (LinearMap.toMatrixAlgEquiv c).toAlgHom.toMonoidHom.comp lin,
     Module.Basis.toMatrix_mul_toMatrix_flip _ _, Module.Basis.toMatrix_mul_toMatrix_flip _ _,

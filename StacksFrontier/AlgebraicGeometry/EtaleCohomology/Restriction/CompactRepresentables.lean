@@ -54,10 +54,6 @@ The finite coproducts are taken with respect to a `HasColimitsOfShape` instance 
 caller rather than one synthesised here, because a consumer stating a presentation has already
 fixed one and the two must agree for the statements to match up.
 
-`Fact Cardinal.aleph0.IsRegular` is a local instance, as in Mathlib's own file on finitely
-presentable objects: `IsFinitelyPresentable` is by definition `ℵ₀`-presentability, and every
-lemma about the latter requires regularity of the cardinal.
-
 ## References
 
 * [Stacks Project, Tag 0738](https://stacks.math.columbia.edu/tag/0738)
@@ -72,8 +68,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u
 
 namespace CategoryTheory
-
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 /-- A colimit over a finite category of finitely presentable objects is finitely presentable. -/
 @[sga "4 I 8.7.6", sga "4 VI 1.24.2" "more general"]

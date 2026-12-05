@@ -346,7 +346,7 @@ lemma transitionInv_tmul_restrict (r : (crisCommRing S).obj U) (s : F.val.obj (o
 
 /-- The transition along `k`, as a morphism of the index category. -/
 abbrev transitionHom : CostructuredArrow.mk h₀ ⟶ CostructuredArrow.mk h₁ :=
-  CostructuredArrow.homMk (f := CostructuredArrow.mk h₀) (f' := CostructuredArrow.mk h₁) k.op e
+  CostructuredArrow.homMk (f := CostructuredArrow.mk h₁) (f' := CostructuredArrow.mk h₀) k.op e
 
 omit [IsAffine A₀.obj.thickening.target.scheme] [IsAffine A₁.obj.thickening.target.scheme] in
 /-- The transition along `k` undoes `transitionInvAux`, up to the base change of sections. -/
@@ -490,8 +490,9 @@ theorem exists_restrictOpenLE_eq_ι_tauIdx (W : B.thickening.target.scheme.Opens
     map_restrictOpenHom_comp_op_comp_eq_tauIdx τ h V₂ _ σ' hσ' _ (prodLiftι_snd _ _)
   obtain ⟨w, hw⟩ := (bijective_diagramMap_transitionHom F k (tauIdx τ W') σ'.op hk hF hcrys).2
     (diagramMap (CrystallineThickening.ι S) (crisCommRing S) (ulModel F)
-      (CostructuredArrow.homMk (f := CostructuredArrow.mk (h₁ ≫ (B.restrictOpenLE h).op))
-        (f' := CostructuredArrow.mk σ'.op) j.op hj)
+      (CostructuredArrow.homMk
+        (f := (CostructuredArrow.mk σ'.op : CostructuredArrow (CrystallineThickening.ι S).op _))
+        (f' := CostructuredArrow.mk (h₁ ≫ (B.restrictOpenLE h).op)) j.op hj)
       (baseChangeMap ((crisCommRing S).map h₁).hom
         ((crisCommRing S).map (h₁ ≫ (B.restrictOpenLE h).op)).hom
         (σ := ((crisCommRing S).map (B.restrictOpenLE h).op).hom) (ρ := RingHom.id _)
@@ -540,8 +541,10 @@ theorem exists_restrictOpenLE_tauRestrict_eq_zero (W : B.thickening.target.schem
   let D := (diagramMap (CrystallineThickening.ι S) (crisCommRing S) (ulModel F)
     (transitionHom k (tauIdx τ W') σ'.op hk)).hom.toAddMonoidHom
   let J := (diagramMap (CrystallineThickening.ι S) (crisCommRing S) (ulModel F)
-    (CostructuredArrow.homMk (f := CostructuredArrow.mk (b ≫ (B.restrictOpenLE h).op))
-      (f' := CostructuredArrow.mk σ'.op) (P.restrictOpenHom V₂).op hb)).hom.toAddMonoidHom
+    (CostructuredArrow.homMk
+      (f := (CostructuredArrow.mk σ'.op : CostructuredArrow (CrystallineThickening.ι S).op _))
+      (f' := CostructuredArrow.mk (b ≫ (B.restrictOpenLE h).op))
+      (P.restrictOpenHom V₂).op hb)).hom.toAddMonoidHom
   let Ψ :=
     (diagramMap (CrystallineThickening.ι S) (crisCommRing S) (ulModel F) ψ).hom.toAddMonoidHom
   have hcomm : ∀ z, D (R₁ z) = J (R₂ (Ψ z)) := fun z ↦ by

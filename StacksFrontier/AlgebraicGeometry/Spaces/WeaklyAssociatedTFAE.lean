@@ -204,7 +204,7 @@ private theorem isWeaklyAssociatedPoint_iff_isWeaklyAssociatedPrime_strictHensel
       (algebraMap (IsLocalRing.ResidueField (Y.presheaf.stalk y)) L)).toAlgebra
   let eres : L ≃ₐ[IsLocalRing.ResidueField (Y.presheaf.stalk y)]
       IsLocalRing.ResidueField T.strictHenselization :=
-    { T.strictHenselizationResidueEquiv with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes T.strictHenselizationResidueEquiv fun _ => rfl
   have : IsSepClosed L :=
     IsSepClosure.sep_closed (IsLocalRing.ResidueField (Y.presheaf.stalk y))
   have : IsSepClosed (IsLocalRing.ResidueField T.strictHenselization) :=
@@ -387,7 +387,7 @@ theorem isWeaklyAssociatedPoint_restrictToChart_of_isWeaklyAssociatedPrime
       (asIso (chartStalkTensorComparison B S hS X.property V F)).toLinearEquiv.symm h
   let eR : (chartHenselizationTower B S hS X.obj V).strictHenselization ≃ₐ[
       chartLocalRing B S hS X.obj V] (etaleLocalRing B S hS X.obj xbar) :=
-    { chartStrictHenselizationEquiv B S hS X.obj X.property V with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (chartStrictHenselizationEquiv B S hS X.obj X.property V) fun _ => rfl
   have h3 : IsWeaklyAssociatedPrime (chartHenselizationTower B S hS X.obj V).strictHenselization
       (TensorProduct (chartLocalRing B S hS X.obj V)
         (chartHenselizationTower B S hS X.obj V).strictHenselization

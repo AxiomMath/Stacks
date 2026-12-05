@@ -167,8 +167,8 @@ instance isCoverDense :
     exact (mem_functorPushforward_proj_iff F
       (Sieve.coverByImage (CostructuredArrow.map (S := yoneda (C := C)) η) Y)
       (CostructuredArrow.homMk
-        (f := (CostructuredArrow.map (S := yoneda (C := C)) η).obj
-          (CostructuredArrow.mk (yonedaEquiv.symm r))) (f' := Y) f
+        (f' := (CostructuredArrow.map (S := yoneda (C := C)) η).obj
+          (CostructuredArrow.mk (yonedaEquiv.symm r))) (f := Y) f
         ((hom_condition_iff F (X := (CostructuredArrow.map (S := yoneda (C := C)) η).obj
           (CostructuredArrow.mk (yonedaEquiv.symm r))) (Y := Y) f).2
           (hz.trans hr).symm))).2
@@ -197,8 +197,8 @@ instance isLocallyFull :
       exact hk
     refine (mem_functorPushforward_proj_iff G _ (liftHom G U k)).2
       ⟨CostructuredArrow.homMk
-        (f := (CostructuredArrow.mk (yoneda.map k ≫ U.hom) :
-          CostructuredArrow (yoneda (C := C)) G)) (f' := V) (k ≫ f.left)
+        (f' := (CostructuredArrow.mk (yoneda.map k ≫ U.hom) :
+          CostructuredArrow (yoneda (C := C)) G)) (f := V) (k ≫ f.left)
         ((hom_condition_iff G (X := (CostructuredArrow.mk (yoneda.map k ≫ U.hom) :
           CostructuredArrow (yoneda (C := C)) G)) (Y := V) (k ≫ f.left)).2 hcond), ?_⟩
     ext

@@ -113,7 +113,7 @@ the field. -/
 noncomputable def residueFieldAlgEquivOfSurjective {R B : Type*} [CommRing R] [IsLocalRing R]
     [Field B] [Algebra R B] (h : Function.Surjective (algebraMap R B)) :
     IsLocalRing.ResidueField R ≃ₐ[R] B :=
-  AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq (IsLocalRing.ker_eq_maximalIdeal _ h).symm).trans
+  AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq (IsLocalRing.ker_eq_maximalIdeal _ h).symm).trans
     (RingHom.quotientKerEquivOfSurjective h)) fun _ => rfl
 
 /-- For a local homomorphism of local rings `R → A`, the fibre quotient `A ⧸ m_R A` is local. -/

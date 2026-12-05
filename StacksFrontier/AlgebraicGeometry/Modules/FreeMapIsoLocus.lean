@@ -118,7 +118,7 @@ theorem bijective_app_top_freeHomOfSections_of_basis (M : Z.Modules)
       map_smul' := Hom.app_smul _ }
   have hL : L = ((freeSectionsBasis Z r).equiv b (Equiv.refl _)).toLinearMap := by
     refine (freeSectionsBasis Z r).ext fun j ↦ ?_
-    rw [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+    rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
     exact freeHomOfSections_app_freeSectionsBasis M b j
   change Function.Bijective L
   rw [hL]

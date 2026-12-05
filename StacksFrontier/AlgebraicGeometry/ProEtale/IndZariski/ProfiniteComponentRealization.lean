@@ -846,14 +846,14 @@ private noncomputable def chosenStageIdentityHom
   have hr : r = RingHom.id (q → A) := by
     ext x t
     simp [r, stageRestrictRingHom]
-  refine @AlgHom.mk (q → A) S.B S.B inferInstance inferInstance inferInstance
-    (chosenStageAlgebra A T q f) (chosenStageRestrictAlgebra A T q q le_rfl f)
-    (RingHom.id S.B) ?_
-  intro a
-  change (RingHom.id S.B) (algebraMap (q → A) S.B a) =
-    algebraMap (q → A) S.B (r a)
-  rw [hr]
-  rfl
+  have hcomm (a : q → A) :
+      RingHom.id S.B (algebraMap (q → A) S.B a) = algebraMap (q → A) S.B (r a) := by
+    rw [hr]
+    rfl
+  exact @AlgHom.mk (q → A) S.B S.B _ _ _ (chosenStageAlgebra A T q f)
+    (chosenStageRestrictAlgebra A T q q le_rfl f) (RingHom.id S.B) hcomm
+    (@map_smul_of_commutes (q → A) S.B S.B _ _ _ (chosenStageAlgebra A T q f)
+      (chosenStageRestrictAlgebra A T q q le_rfl f) (RingHom.id S.B) (map_mul _) hcomm)
 
 private lemma chosenStageTransitionPackage_id
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
@@ -1120,8 +1120,6 @@ private lemma chosenStageSchemeDiagram_eq_lift
     chosenStageSchemeDiagram A T f =
       (chosenStageIndexEquiv A T).functor ⋙ chosenStageSchemeDiagramLift A T f :=
   CategoryTheory.Functor.ext (by intros; rfl) (by intros; rfl)
-
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 
 private noncomputable def chosenStageAlgColimit
@@ -1727,7 +1725,7 @@ private lemma isPullback_of_componentPullback_homeomorph
     ⟨fun z => ⟨((s.fst z).down, (s.snd z).down), hk z⟩,
       ((continuous_uliftDown.comp s.fst.hom.continuous).prodMk
         (continuous_uliftDown.comp s.snd.hom.continuous)).subtype_mk hk⟩
-  refine ⟨TopCat.ofHom ((e.symm : C(_, _)).comp k), ?_, ?_, ?_⟩
+  refine ⟨TopCat.ofHom (e.symm.toContinuousMap.comp k), ?_, ?_, ?_⟩
   · apply TopCat.hom_ext
     apply ContinuousMap.ext
     intro z

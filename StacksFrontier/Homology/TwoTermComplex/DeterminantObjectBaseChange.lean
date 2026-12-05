@@ -120,7 +120,7 @@ theorem detBaseChange_one_tmul (hφ : letI : Algebra R A := φ.toAlgebra; Module
   have : Module.Flat R A := hφ
   have key := LinearMap.congr_fun
     (presentationTransport_baseChange φ hφ (presentation R K) P (Iso.refl K.obj)) (1 ⊗ₜ[R] x)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.baseChange_tmul,
     Functor.mapIso_refl] at key
   have hcomp := presentationTransport_trans_refl ((presentation R K).baseChange φ)
     (P.baseChange φ) (presentation A (PerfectTwoTermComplex.baseChange φ K))

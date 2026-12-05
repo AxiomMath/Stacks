@@ -615,7 +615,7 @@ private theorem cohomologyDifferential_mk (f : A) (C : EtaComplex.Complex.{u, v}
         cohomologyEquiv f C hC (i + 1)
           (Submodule.Quotient.mk (EtaComplex.quotientDifferential f C i q)) := by
   simp only [cohomologyDifferential, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, boundaryQuotientDifferential_mk]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, boundaryQuotientDifferential_mk]
 
 private theorem cohomologyDifferential_comp (f : A) (C : EtaComplex.Complex.{u, v} A)
     (hC : EtaComplex.IsTorsionFree f C) (i : ℤ) (h : reducedCohomology f C i) :
@@ -789,9 +789,7 @@ namespace Stacks.EtaComplex.FractionalPowerBockstein
 
 noncomputable section
 
--- The cokernels of the fractional-power inclusions are compared up to defeq throughout.
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits
 open EtaPow
 
@@ -1336,9 +1334,7 @@ noncomputable def bocksteinRepresentativeClass
 
 section EtaBocksteinConstruction
 
--- The tensor total complex is compared with its single nonzero summand up to defeq.
 set_option backward.isDefEq.respectTransparency false
-
 private lemma tensorSingleTermIso_d
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (N : ModuleCat.{u} A) (i : ℤ) :
     (Stacks.EtaComplex.FractionalPowerBockstein.tensorSingleTermIso M N i).hom ≫
@@ -1894,8 +1890,6 @@ private lemma powerReductionMap_class_eq_zero_iff
     exact (hb w).symm.trans hz
 
 -- The boundary subcomplex of 0F7S is exactly the kernel of the comparison.
-set_option maxHeartbeats 400000 in
--- The boundary-subcomplex theorem supplies a large dependent tuple of canonical maps.
 private lemma quotientBocksteinMap_quasiIso
     (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)

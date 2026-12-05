@@ -4,6 +4,7 @@ import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.FieldTheory.IsPerfectClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import Mathlib.RingTheory.Smooth.IntegralClosure
 
 public import StacksFrontier.RingTheory.IntegrallyClosed.Polynomial

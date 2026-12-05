@@ -293,8 +293,7 @@ public theorem jacobianDet_smul_naiveCotangentComplex_eq_zero
   have hT' : a • 𝟙 (DerivedCategory.Q.obj T) = 0 := by
     rw [← DerivedCategory.Q.map_id, ← DerivedCategory.Q.map_smul]
     exact (DerivedCategory.Q_map_eq_of_homotopy _ H).trans (by simp)
-  convert hT' using 1
-  rfl
+  exact hT'
 
 end
 
@@ -555,9 +554,8 @@ public theorem jacobianDet_smul_ext_one_naiveCotangentComplex_eq_zero
   let e₀ : C.X 0 ≅ K.X 0 :=
     HomologicalComplex.doubleXIso₁ (K.d 1 0)
       (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl) (by omega)
-  convert ext_one_annihilated_of_factor C hge hle (Projective.of_iso e₀.symm hpK) a
-    (lifted_factor_canonical_jacobian f h) N x using 1
-  rfl
+  exact ext_one_annihilated_of_factor C hge hle (Projective.of_iso e₀.symm hpK) a
+    (lifted_factor_canonical_jacobian f h) N x
 
 end
 

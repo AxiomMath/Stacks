@@ -63,7 +63,7 @@ theorem lTensor_tensorProduct_injective_iff {N N' : Type*} [AddCommMonoid N] [Ad
     Function.Injective (f.lTensor (S' ⊗[S] M)) ↔
       Function.Injective ((AlgebraTensorModule.lTensor S M f).lTensor S') := by
   have h := congrArg DFunLike.coe (lTensor_tensorProduct_eq (S := S) (S' := S') (M := M) f)
-  simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe] at h
+  simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap] at h
   rw [← (AlgebraTensorModule.assoc R S S' S' M N').injective.of_comp_iff, h,
     EquivLike.injective_comp]
 

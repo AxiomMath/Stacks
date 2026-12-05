@@ -309,7 +309,7 @@ theorem injective_lTensor_of_injective_lTensor_baseChange
   obtain ⟨v, rfl⟩ := (AlgebraTensorModule.cancelBaseChange A E K K M).surjective y
   have h1 := LinearMap.congr_fun hcomm u
   have h2 := LinearMap.congr_fun hcomm v
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h1 h2
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2
   have hxy' : (AlgebraTensorModule.cancelBaseChange A E K K N)
       ((AlgebraTensorModule.lTensor K K (AlgebraTensorModule.lTensor E E φ)) u) =
       (AlgebraTensorModule.cancelBaseChange A E K K N)

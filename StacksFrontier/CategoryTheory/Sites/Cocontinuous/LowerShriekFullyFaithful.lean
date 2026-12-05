@@ -11,8 +11,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -139,6 +137,7 @@ noncomputable abbrev adjStar :
     gInv u J K ⊣ gStar u J K :=
   u.sheafAdjunctionCocontinuous (Ab.{max u₁ v₁}) J K
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `u` is fully faithful, then the counit of `adjStar` (i.e. `g⁻¹ ⊣ g_*`) at a sheaf `F`
 is an isomorphism of underlying presheaves. -/
 @[sga "4 I 5.7" "special case"]

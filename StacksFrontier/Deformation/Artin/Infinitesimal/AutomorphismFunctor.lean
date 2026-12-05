@@ -351,11 +351,13 @@ public theorem underRestrictArrow_isHomLift {W : C} (i : V ⟶ W) (k : U ⟶ W) 
     (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
     (Under.post p).IsHomLift (underBaseMap p f x i k h)
       (underRestrictArrow p c f x i k h t) := by
-  apply IsHomLift.of_fac' _ _ _ (isoFiberToUnderObj p c f x _).property
-    (isoFiberToUnderObj p c k x t).property
+  have ha := (isoFiberToUnderObj p c f x (isoFiberRestrict p c f x i k h t)).property
+  have hb := (isoFiberToUnderObj p c k x t).property
+  apply IsHomLift.of_fac' _ _ _ ha hb
   apply Under.UnderMorphism.ext
   change p.map (c.map i t.obj.left) = _
-  simp only [Under.comp_right, Under.eqToHom_right, underBaseMap, Under.homMk_right]
+  simp only [Under.comp_right, Under.eqToHom_right ha.symm, Under.eqToHom_right hb, underBaseMap,
+    Under.homMk_right]
   exact IsHomLift.fac' p i (c.map i t.obj.left)
 
 include hp in
@@ -674,7 +676,7 @@ private theorem liftFiber_isHomLift (M : SiteModule A B)
   have hy : p.obj a.val.right = squareZeroOver A B S hS toS M := congrArg Under.right a.property
   apply IsHomLift.of_fac p (squareZeroArrow A B S hS toS hA M) a.val.hom hx hy
   have hw := Under.w (eqToHom a.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right a.property.symm] at hw
   change p.map a.val.hom ≫ eqToHom hy = eqToHom hx ≫ squareZeroArrow A B S hS toS hA M at hw
   rw [hw]
   simp

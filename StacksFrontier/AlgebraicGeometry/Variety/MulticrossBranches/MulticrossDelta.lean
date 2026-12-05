@@ -219,6 +219,17 @@ private theorem multicrossNormalizationEquiv_apply_algebraMap
           ↥(integralClosure ↥(multicross k n)
             (FractionRing ↥(multicross k n))) m) = m.val := by
   funext i
+  -- `AlgEquiv.commutes` below synthesizes the algebra structure of the product of the branches
+  -- from this family: the type `≃ₐ` records only the scalar actions.
+  let : (p : minimalPrimes ↥(multicross k n)) →
+      Algebra ↥(multicross k n)
+        ↥(integralClosure (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))
+          (FractionRing (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n))))) :=
+    fun p =>
+      ((algebraMap (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))
+        ↥(integralClosure (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))
+          (FractionRing (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))))).comp
+        (Ideal.Quotient.mk (p : Ideal ↥(multicross k n)))).toAlgebra
   simp only [multicrossNormalizationEquiv, Set.mem_ofPred_eq,
     multicrossMinimalPrimeIntegralClosureEquiv, multicrossMinimalPrimeQuotientEquiv,
     multicrossProjection, multicrossQuotientEquiv, RingEquiv.coe_trans, RingEquiv.coe_mk,
@@ -264,8 +275,8 @@ private def multicrossNormalizationAlgEquiv
     ↥(integralClosure ↥M (FractionRing ↥M)) ≃ₐ[↥M] (Fin n → PowerSeries k) := by
   let M := multicross k n
   let : Algebra ↥M (Fin n → PowerSeries k) := M.subtype.toAlgebra
-  exact { multicrossNormalizationEquiv k n with
-    commutes' := multicrossNormalizationEquiv_apply_algebraMap k n }
+  exact AlgEquiv.ofCommutes (multicrossNormalizationEquiv k n)
+    (multicrossNormalizationEquiv_apply_algebraMap k n)
 
 /-- The delta invariant of the multicross ring is the length of the product of the branches
 modulo the multicross ring itself. -/

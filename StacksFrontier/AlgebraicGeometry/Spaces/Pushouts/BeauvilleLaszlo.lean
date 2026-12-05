@@ -314,10 +314,7 @@ private theorem isGlueableFor_baseChange_of_flat_algebra
         d' (e0 x) = E1 (d.baseChange A' x) := (hbase_d x).symm
         _ = E1 (d.baseChange A' y) := congrArg E1 hxy
         _ = d' (e0 y) := hbase_d y
-    have hinjTensor : Function.Injective (d.lTensor A') := by
-      simpa only [LinearMap.baseChange_eq_lTensor] using hinjBase
-    have hinjA : Function.Injective d :=
-      (Module.FaithfullyFlat.lTensor_injective_iff_injective A A' d).1 hinjTensor
+    have hinjA : Function.Injective d := (LinearMap.baseChange_injective_iff _ _).1 hinjBase
     have hexBase : Function.Exact (d.baseChange A') (e.baseChange A') :=
       (Function.Exact.iff_of_ladder_linearEquiv hbase_d' hbase_e').mp hexactD'
     have hexTensor : Function.Exact (d.lTensor A') (e.lTensor A') := by
@@ -333,10 +330,7 @@ private theorem isGlueableFor_baseChange_of_flat_algebra
         e2 (e.baseChange A' (E1.symm w)) = e' (E1 (E1.symm w)) := hbase_e _
         _ = e' w := congrArg e' (E1.apply_symm_apply w)
         _ = e2 z := hw
-    have hsurjTensor : Function.Surjective (e.lTensor A') := by
-      simpa only [LinearMap.baseChange_eq_lTensor] using hsurjBase
-    have hsurjA : Function.Surjective e :=
-      (Module.FaithfullyFlat.lTensor_surjective_iff_surjective A A' e).1 hsurjTensor
+    have hsurjA : Function.Surjective e := (LinearMap.baseChange_surjective_iff _ _).1 hsurjBase
     exact ⟨hinjA, hexactA, hsurjA⟩
 
 universe uA
@@ -1095,7 +1089,7 @@ theorem exists_etaleCovering_iff_isGlueable
       let : Module.FaithfullyFlat Γ(G.obj V, ⊤) Γ(G.obj V, ⊤) :=
         Module.FaithfullyFlat.self _
       let eAlg : Γ(G.obj V, ⊤) ≃ₐ[Γ(G.obj V, ⊤)] (∀ i : I', Ai i) :=
-        AlgEquiv.ofRingEquiv (f := eR) (by
+        AlgEquiv.ofCommutes eR (by
           intro x
           simp [RingHom.algebraMap_toAlgebra])
       exact Module.FaithfullyFlat.of_linearEquiv

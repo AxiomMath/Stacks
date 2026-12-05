@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.CofilteredSystem
+public import Mathlib.LinearAlgebra.LeftExact
 public import StacksFrontier.CategoryTheory.MittagLefflerSections
 public import StacksFrontier.RingTheory.Module.AdicSystem.Hom.SystemLimits
 import all StacksFrontier.RingTheory.Module.AdicSystem.Hom.SystemLimits

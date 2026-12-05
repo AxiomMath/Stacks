@@ -430,7 +430,8 @@ public theorem alternating_trace_eq_padicTrace {ℓ : ℕ} [Fact ℓ.Prime]
     rfl
   rw [hsum, ← perfectTrace_eq_sum_homology L (DerivedCategory.Q.map gq)]
   rw [FilteredDerived.perfectDerivedTrace_eq_alternatingTrace ℚ_[ℓ] L
-    (DerivedCategory.Q.map gq) Pq hPq (Iso.refl _) gq (by exact (Category.comp_id _).symm)]
+    (DerivedCategory.Q.map gq) Pq hPq (Iso.refl _) gq
+    ((Category.id_comp _).trans (Category.comp_id _)).symm]
   rw [alternatingTrace_eval_baseChange φ P hP g]
   have htraceP := FilteredDerived.perfectDerivedTrace_eq_alternatingTrace ℤ_[ℓ] MK κ P hP eP g hg
   rw [← htraceP, htrace]

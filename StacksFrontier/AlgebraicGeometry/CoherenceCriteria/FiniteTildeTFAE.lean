@@ -13,8 +13,8 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.CoherentFinitePres
 public import StacksFrontier.Topology.Sheaves.Modules.Coherent
 public import StacksFrontier.Topology.Sheaves.Modules.FiniteType
 public import StacksFrontier.Topology.Sheaves.Modules.LocallyFree
+public import StacksFrontier.AlgebraicGeometry.Cohomology.LocallyNoetherian.StructureSheafCoherent
 import StacksFrontier.AlgebraicGeometry.FlatBaseChange.Descent
-import StacksFrontier.AlgebraicGeometry.Cohomology.LocallyNoetherian.StructureSheafCoherent
 
 /-! # Stacks Tag 01XZ
 -/

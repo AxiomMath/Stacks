@@ -150,7 +150,7 @@ theorem poincareDuality_toWeilData : (h.toWeilData hA1 hA3 hA5 hA6).PoincareDual
       simp only [WeilData.pairing, LinearMap.compr₂_apply, untwistTrace]
       refine congrArg (W.trace X d hX) ?_
       refine (tateTwistCoordinates (V := 𝔇.grade X (2 * (d : ℤ))) 𝔇.coord (d : ℤ)).injective ?_
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
       refine (tateTwistCoordinates_tateCupLeft (L := 𝔇.tate) 𝔇.coord
         (W.cup X i j (2 * (d : ℤ)) hij) (d : ℤ) a b).trans ?_
       refine Subtype.ext ?_

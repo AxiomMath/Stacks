@@ -445,14 +445,14 @@ theorem exists_algEquiv_tensorBaseChange
     (A' A P' P Q' : Type u) [CommRing A'] [CommRing A] [CommRing P'] [CommRing P] [CommRing Q']
     [Algebra A' A] [Algebra A' P'] [Algebra A' P] [Algebra A' Q'] [Algebra A P]
     [Algebra P' P] [Algebra P' Q'] [IsScalarTower A' A P] [IsScalarTower A' P' P]
-    [IsScalarTower A' P' Q'] [Algebra A (P ⊗[P'] Q')]
+    [IsScalarTower A' P' Q'] [iAPQ : Algebra A (P ⊗[P'] Q')]
     (hsurjA : Function.Surjective (algebraMap A' A))
     (hsurjP : Function.Surjective (algebraMap P' P))
     (hkerP : RingHom.ker (algebraMap P' P) =
       (RingHom.ker (algebraMap A' A)).map (algebraMap A' P'))
     (hAPQ : ∀ a : A, algebraMap A (P ⊗[P'] Q') a =
       algebraMap P (P ⊗[P'] Q') (algebraMap A P a)) :
-    ∃ e : (A ⊗[A'] Q') ≃ₐ[A] (P ⊗[P'] Q'),
+    ∃ e : @AlgEquiv A (A ⊗[A'] Q') (P ⊗[P'] Q') _ _ _ _ _ iAPQ.toSMul,
       ∀ x : Q', e (1 ⊗ₜ[A'] x) = algebraMap Q' (P ⊗[P'] Q') x := by
   have hs1 : Function.Surjective (algebraMap Q' (A ⊗[A'] Q')) :=
     surjective_includeRight A' A Q' hsurjA
@@ -476,7 +476,7 @@ theorem exists_algEquiv_tensorBaseChange
     rw [hedef, ← h1, RingEquiv.trans_apply, RingEquiv.symm_apply_apply,
       RingEquiv.trans_apply, show (Ideal.quotEquivOfEq heq) (Ideal.Quotient.mk _ x) =
         Ideal.Quotient.mk _ x from rfl, h2]
-  refine ⟨AlgEquiv.ofRingEquiv (f := e) ?_, fun x => hcompat x⟩
+  refine ⟨AlgEquiv.ofCommutes e ?_, fun x => hcompat x⟩
   intro a
   obtain ⟨a', rfl⟩ := hsurjA a
   rw [algebraMap_tensorProduct_comm A' A Q', hcompat, hAPQ, IsScalarTower.algebraMap_apply A' P' Q',
@@ -558,7 +558,7 @@ theorem hasFlatAlgebraLift_of_syntomic (A' A A₀ : Type u) [CommRing A'] [CommR
         Ideal.Quotient.mk _ d from rfl]
     rfl
   refine ⟨D, inferInstance, inferInstance, hflat,
-    ⟨AlgEquiv.ofRingEquiv (f := r2.symm.trans e.symm) ?_⟩⟩
+    ⟨AlgEquiv.ofCommutes (r2.symm.trans e.symm) ?_⟩⟩
   intro a
   obtain ⟨a', rfl⟩ := hsurjA a
   rw [RingEquiv.trans_apply, algebraMap_tensorProduct_comm A' A D, ← hr2mk, r2.symm_apply_apply,
@@ -755,7 +755,7 @@ public theorem hasFlatAlgebraLift_imp_baseChange_of_presentation
   have hsurjC : Function.Surjective (algebraMap (P ⊗[P'] Q') C) :=
     e.surjective.comp (surjective_tmul_one P B hsurjB (P ⊗[P'] Q'))
   have eC : (((P ⊗[P'] Q') ⊗[P] B)) ≃ₗ[P ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   intro hB
   refine hasFlatAlgebraLift_of_exists_flatModuleLift hsurjQ hnilQ hsurjC eQQ heQQ ?_
   exact (h0DZ2 A' A P' P Q' (P ⊗[P'] Q') hsurjA hnilA hsurjP hkerP hsurjQ hkerQ
@@ -831,7 +831,7 @@ public theorem hasFlatAlgebraLift_of_baseChange_of_presentation
   have : IsScalarTower Q' (P ⊗[P'] Q') C := IsScalarTower.of_algebraMap_eq hQ2
   have : IsScalarTower A (P ⊗[P'] Q') C := IsScalarTower.of_algebraMap_eq hAe
   have eC : (((P ⊗[P'] Q') ⊗[P] B)) ≃ₗ[P ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   rintro ⟨C', _, _, hflatC', ⟨eCa⟩⟩
   obtain ⟨g, hg⟩ := hlift C' inferInstance inferInstance eCa
   refine hasFlatAlgebraLift_of_exists_flatModuleLift hsurjP hnilP hsurjB ePP hePP ?_

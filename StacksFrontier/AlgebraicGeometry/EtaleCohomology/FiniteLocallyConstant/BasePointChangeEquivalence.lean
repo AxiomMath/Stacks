@@ -71,7 +71,7 @@ geometric fibre functors: the inverse of conjugation by `t`. -/
 public def etaleFundamentalGroupBasePointHom
     (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
     EtaleFundamentalGroup X x' →ₜ* EtaleFundamentalGroup X x :=
-  (etaleFundamentalGroupContinuousMulEquiv t).symm
+  (etaleFundamentalGroupContinuousMulEquiv t).symm.toContinuousMonoidHom
 
 /-- Conjugation by `t` sends `etaleFundamentalGroupBasePointHom t g` back to `g`. -/
 public theorem etaleFundamentalGroupMulEquiv_basePointHom

@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AbstractKunnethMap
 public import StacksFrontier.CategoryTheory.Adjunction.ProjectionFormulaMapTransport
+import Mathlib.CategoryTheory.Products.Bifunctor
 
 /-!
 # The projection map along equivalences of the base and the top

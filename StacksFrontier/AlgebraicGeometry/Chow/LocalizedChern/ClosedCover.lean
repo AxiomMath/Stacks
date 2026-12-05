@@ -393,7 +393,7 @@ theorem idRule_snd_eq_zero_of_closedCoverSum_eq_zero
       k γ =
       chowPush C (m ≫ sX₂) _ (pullback.snd j₁ j₂) (by rw [hm, Category.assoc]) k
         (chowGroupCongr C hγs k γ) :=
-    properChowPushforward_chowGroupCongr C hγs rfl _ _ _ k
+    properChowPushforward_chowGroupCongr (sB := pullback.fst i₂ g ≫ sX₂) C hγs rfl _ _ _ k
       (properPushforwardDescends C _ _ _ _ _) (properPushforwardDescends C _ _ _ _ _) γ
   have hlift : (pullback.fst j₁ j₂ ≫ pullback.fst i₁ g) ≫ i₁ =
       (pullback.snd j₁ j₂ ≫ pullback.fst i₂ g) ≫ i₂ := by
@@ -1014,7 +1014,7 @@ theorem closedCoverExtension_eq_of_closedCover (hcover : Set.range i₁ ∪ Set.
       k α =
       chowPush C ((pullback.snd i₁' g ≫ g) ≫ sX) (g ≫ sX) (pullback.snd i₁' g)
         (Category.assoc _ _ _).symm k (chowGroupCongr C hb k α) :=
-    properChowPushforward_chowGroupCongr C hb rfl _ _ _ k
+    properChowPushforward_chowGroupCongr (sB := g ≫ sX) C hb rfl _ _ _ k
       (properPushforwardDescends C _ _ _ _ _) (properPushforwardDescends C _ _ _ _ _) α
   have hn : (pullback.snd i₂ (pullback.snd i₁' g ≫ g) ≫ pullback.fst i₁' g) ≫ i₁' =
       pullback.fst i₂ (pullback.snd i₁' g ≫ g) ≫ i₂ := by

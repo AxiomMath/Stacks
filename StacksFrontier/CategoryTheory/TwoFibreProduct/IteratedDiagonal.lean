@@ -106,10 +106,10 @@ def diagComparison : diagComparisonSource G₁ G₂ ⥤ diagComparisonTarget G�
       snd := G₁.map f.fst.fst
       w := by
         apply Prod.ext
-        · simp only [Functor.prod'_map, Functor.diag_map, prod_comp_fst, Iso.prod_hom,
+        · simp only [Functor.prod'_map, Functor.diag_map, prod_comp, Iso.prod_hom,
             Functor.mapIso_hom, Iso.symm_hom]
           rw [← G₁.map_comp, ← G₁.map_comp, diagComparisonFstIso_inv_naturality]
-        · simp only [Functor.prod'_map, Functor.diag_map, prod_comp_snd, Iso.prod_hom,
+        · simp only [Functor.prod'_map, Functor.diag_map, prod_comp, Iso.prod_hom,
             Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Category.assoc]
           have hp : G₂.map f.fst.snd ≫ Y.fst.iso.inv
                   = X.fst.iso.inv ≫ G₁.map f.fst.fst := by
@@ -158,8 +158,7 @@ instance full_diagComparison : (diagComparison G₁ G₂).Full where
   map_surjective {X Y} h := by
     have hw1 := congrArg (·.1) h.w
     have hw2 := congrArg (·.2) h.w
-    simp only [Functor.prod'_map, Functor.diag_map, prod_comp_fst, prod_comp_snd,
-      Functor.diag_obj] at hw1 hw2
+    simp only [Functor.prod'_map, Functor.diag_map, prod_comp, Functor.diag_obj] at hw1 hw2
     have e1 : G₁.map h.fst ≫ G₁.map (diagComparisonFstIso G₁ G₂ Y).inv
             = G₁.map (diagComparisonFstIso G₁ G₂ X).inv ≫ h.snd := hw1
     have e2 : G₂.map h.fst ≫ (G₂.map (diagComparisonSndIso G₁ G₂ Y).inv ≫ Y.fst.iso.inv)

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.Restricted.RigSmoothCriteria
 public import StacksFrontier.RingTheory.Rig.NaiveCotangent.Completion

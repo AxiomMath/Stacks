@@ -95,7 +95,7 @@ def resolution'Map {X Y : TopRep k G} (g : X ⟶ Y) : resolution' X ⟶ resoluti
   CochainComplex.ofHom (fun i ↦ resolutionXMap g (i + 1)) (fun i ↦ by
     dsimp only [resolution']
     rw [CochainComplex.of_d, CochainComplex.of_d]
-    exact resolutionXMap_comp_d g (i + 1))
+    exact (resolutionXMap_comp_d g (i + 1)).symm)
 
 /-- The component of `resolution'Map g` in degree `i` is `resolutionXMap g (i + 1)`. -/
 @[simp]

@@ -99,7 +99,9 @@ theorem ι_map_traceOfCompactifications
   have := hp.source_noetherian
   have := pseudoCoherent_of_isFinite hq (f := f)
   have h := (derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.naturality
-    ((ObjectProperty.ι _).map (twistedInverseImageObjIso c hpe hωS 𝒦X 𝒦Y).inv)
+    ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
+      (SheafOfModules.isQuasicoherent X.ringCatSheaf))).map
+        (twistedInverseImageObjIso c hpe hωS 𝒦X 𝒦Y).inv)
   rw [traceOfCompactifications, relativeDualizingComplexTrace, Functor.map_comp,
     ι_map_twistedInverseImageAdjunction_counit_app_eq f 𝒦Y.complex]
   exact (Category.assoc _ _ _).symm.trans ((eq_whisker h _).trans ((Category.assoc _ _ _).trans

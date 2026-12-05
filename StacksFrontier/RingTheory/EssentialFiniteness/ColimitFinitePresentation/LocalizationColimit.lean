@@ -659,11 +659,11 @@ lemma baseChangeQuotient
   -- `Ideal.Quotient` structure on the (defeq) quotient type.
   let bi : Tobj fR lam0 hbot n m frel i
       ≃ₐ[Robj i] (MvPolynomial (Fin n) (Robj i) ⧸ Irel fR lam0 hbot n m frel i) :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.refl (Tobj fR lam0 hbot n m frel i)) (fun _ => rfl)
+    AlgEquiv.ofCommutes (RingEquiv.refl (Tobj fR lam0 hbot n m frel i)) (fun _ => rfl)
   let bj : (MvPolynomial (Fin n) (Robj j) ⧸ Irel fR lam0 hbot n m frel j)
       ≃ₐ[Robj i] Tobj fR lam0 hbot n m frel j :=
-    AlgEquiv.ofRingEquiv
-      (f := RingEquiv.refl (MvPolynomial (Fin n) (Robj j) ⧸ Irel fR lam0 hbot n m frel j))
+    AlgEquiv.ofCommutes
+      (RingEquiv.refl (MvPolynomial (Fin n) (Robj j) ⧸ Irel fR lam0 hbot n m frel j))
       (fun r => by
       show (algebraMap (Robj i) (MvPolynomial (Fin n) (Robj j) ⧸ Irel fR lam0 hbot n m frel j)) r
           = (algebraMap (Robj i) (Tobj fR lam0 hbot n m frel j)) r

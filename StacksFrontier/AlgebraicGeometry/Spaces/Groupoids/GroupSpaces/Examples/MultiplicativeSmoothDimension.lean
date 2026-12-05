@@ -119,9 +119,7 @@ theorem smooth_multiplicativeGroupBaseChange (S : Scheme.{u}) :
 /-- The Krull dimension of the multiplicative group over a field is one. -/
 theorem topologicalKrullDim_multiplicativeGroupBaseChange (k : Type u) [Field k] :
     topologicalKrullDim (multiplicativeGroupBaseChange (Spec (.of k))) = 1 := by
-  let : Algebra (ULift.{u} ℤ) k :=
-    ((Int.castRingHom k).comp (ULift.ringEquiv (R := ℤ)).toRingHom).toAlgebra
-  let : Module (ULift.{u} ℤ) k := Algebra.toModule
+  let : Algebra (ULift.{u} ℤ) k := ULift.algebra' ℤ k
   have hfrom : specULiftZIsTerminal.from (Spec (.of k)) =
       Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) :=
     specULiftZIsTerminal.hom_ext _ _
@@ -131,17 +129,17 @@ theorem topologicalKrullDim_multiplicativeGroupBaseChange (k : Type u) [Field k]
   let e : multiplicativeGroupBaseChange (Spec (.of k)) ≅
       Spec (.of (TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k)) :=
     pullback.congrHom hstr hfrom ≪≫ pullbackSpecIso _ _ _
-  let e' : TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k ≃+*
-      LaurentPolynomial k :=
-    (Algebra.TensorProduct.comm (ULift.{u} ℤ) _ _).toRingEquiv.trans
-      (AddMonoidAlgebra.scalarTensorEquiv (ULift.{u} ℤ) (M := ℤ) k).toRingEquiv
   calc topologicalKrullDim (multiplicativeGroupBaseChange (Spec (.of k)))
       = topologicalKrullDim
           (PrimeSpectrum (TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k)) :=
         e.hom.homeomorph.isHomeomorph.topologicalKrullDim_eq
     _ = ringKrullDim (TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k) :=
         PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _
-    _ = ringKrullDim (LaurentPolynomial k) := ringKrullDim_eq_of_ringEquiv e'
+    _ = ringKrullDim (TensorProduct (ULift.{u} ℤ) k (LaurentPolynomial (ULift.{u} ℤ))) :=
+        ringKrullDim_eq_of_ringEquiv
+          (Algebra.TensorProduct.comm (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k)
+    _ = ringKrullDim (LaurentPolynomial k) :=
+        ringKrullDim_eq_of_ringEquiv (AddMonoidAlgebra.scalarTensorEquiv (ULift.{u} ℤ) (M := ℤ) k)
     _ = 1 := LaurentPolynomial.ringKrullDim_eq_one k
 
 namespace Space

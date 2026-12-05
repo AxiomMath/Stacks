@@ -43,8 +43,9 @@ restriction `f ∣_ U`.
 Finiteness is Zariski local on the target, so a morphism finite over each member of a family of
 opens is finite over their supremum. That is what reduces the statement to an affine target and,
 inside that case, what assembles the neighbourhoods of the generic points. The locality is
-`Stacks.Morphisms.isFinite_isZariskiLocalAtTarget` rather than instance synthesis, which cannot
-solve for the affine-target parameter of `AlgebraicGeometry.HasAffineProperty` here.
+`AlgebraicGeometry.isZariskiLocalAtTarget_isFinite`, installed as a local instance: instance
+synthesis cannot derive it from `AlgebraicGeometry.HasAffineProperty` here, since it cannot solve
+for the affine-target parameter.
 
 Over an affine target the source is quasi-compact, so Tag 03J1,
 `AlgebraicGeometry.exists_dense_open_isSeparated`, provides a separated dense open `V` of the
@@ -93,15 +94,9 @@ namespace AlgebraicGeometry
 
 -- Neither of these synthesizes at this Mathlib pin: the affine-target parameter of
 -- `AlgebraicGeometry.HasAffineProperty` for `AlgebraicGeometry.IsFinite` cannot be solved for
--- without reducibility settings this development does not use. Restating them here, as in
--- `StacksFrontier/AlgebraicGeometry/Morphisms/QuasiFinite/BaseChangeDecomposition.lean`, makes them
--- available to instance search.
-private instance isZariskiLocalAtTarget_isFinite :
-    IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
-  Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
-
-private instance : MorphismProperty.RespectsIso (@IsFinite : MorphismProperty Scheme.{u}) :=
-  isZariskiLocalAtTarget_isFinite.toRespects
+-- without reducibility settings this development does not use. Installing the two theorems as
+-- local instances makes them available to instance search.
+attribute [local instance] isZariskiLocalAtTarget_isFinite Stacks.Morphisms.isFinite_respectsIso
 
 /-- Finiteness being Zariski local on the target, a morphism finite over each member of a family
 of opens is finite over their supremum. -/

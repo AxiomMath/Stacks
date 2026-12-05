@@ -175,14 +175,14 @@ theorem span_koszul_tmul_eq_ker_map_id (b : Module.Basis ι R A) (e : M ≃ₗ[R
     have h1a : e (π a) = Finsupp.linearCombination R c (b.repr a) :=
       congrArg (fun f : A →ₗ[R] R => f a) h1
     simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.id_coe, id_eq,
-      LinearEquiv.coe_coe, hΨ_tmul, hΦ_tmul, map_smul, smul_eq_mul, h1a]
+      LinearEquiv.coe_toLinearMap, hΨ_tmul, hΦ_tmul, map_smul, smul_eq_mul, h1a]
   have hker : LinearMap.ker (TensorProduct.map π (LinearMap.id : M →ₗ[R] M))
       = Submodule.comap (Φ : A ⊗[R] M →ₗ[R] (ι →₀ R))
           (LinearMap.ker (Finsupp.linearCombination R c)) := by
     ext z
     have hz := LinearMap.congr_fun h2 z
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hz
-    simp only [LinearMap.mem_ker, Submodule.mem_comap, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hz
+    simp only [LinearMap.mem_ker, Submodule.mem_comap, LinearEquiv.coe_toLinearMap]
     rw [← hz, LinearEquiv.map_eq_zero_iff]
   have hspanc : Submodule.span R (Set.range c) = ⊤ :=
     (span_eq_top_iff_span_linearEquiv_eq_top e sgen).mp hspan
@@ -195,7 +195,7 @@ theorem span_koszul_tmul_eq_ker_map_id (b : Module.Basis ι R A) (e : M ≃ₗ[R
   congr 1
   rw [← Set.range_comp]
   refine congrArg Set.range (funext fun p => ?_)
-  simp only [Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap]
   exact (Φ.symm_apply_eq.2 (himg p).symm).symm
 
 end TensorKernel

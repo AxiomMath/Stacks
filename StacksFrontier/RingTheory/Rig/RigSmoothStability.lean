@@ -451,8 +451,6 @@ private theorem continuous_tensorProduct_congr_left
       (R := B) (M := M) (N := C)).mem_of_mem (i := i₀) trivial] with x hx
   exact hsub x hx
 
-set_option synthInstance.maxHeartbeats 80000 in
--- instance synthesis over the completed tensor product's ring and topology instances is heavy
 /-- The common core of the completed base change statements: the completed tensor product
 `A ⊗̂_B C` is adic Noetherian, and `C → A ⊗̂_B C` is a finite type adic algebra, whose rig
 property `P` is transported from the base change of `adicFiniteTypeAlgebra` along any
@@ -528,10 +526,7 @@ private theorem completedTensorProduct_baseChange_core
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl
   }
-  let eAB : A ≃ₐ[B] B₁.carrier := {
-    toRingEquiv := eA
-    commutes' := fun _ => rfl
-  }
+  let eAB : A ≃ₐ[B] B₁.carrier := AlgEquiv.ofCommutes eA fun _ => rfl
   have hcarrier : B₁.carrier = A := rfl
   let : TopologicalSpace B₁.carrier := hcarrier.symm ▸
     (inferInstance : TopologicalSpace A)
@@ -609,10 +604,11 @@ private theorem completedTensorProduct_baseChange_core
   let eT : T ≃+* (BC.functor.obj B₁).carrier :=
     (eComp.trans eAdic).trans
         (BC.completedTensorProductEquiv B₁).symm
+  -- the `C`-algebra structure of `Rig.adicFiniteTypeAlgebra (algebraMap C T)`; `T ≃ₐ[C] _` would
+  -- synthesize the completion's scalar action instead, so `ofCommutes` gives `eAlg` its type
   let : Algebra C T := (algebraMap C T).toAlgebra
-  let eAlg : T ≃ₐ[C] (BC.functor.obj B₁).carrier := {
-    toRingEquiv := eT
-    commutes' := by
+  let eAlg :=
+    AlgEquiv.ofCommutes (R := C) eT (by
       intro c
       apply (BC.completedTensorProductEquiv B₁).injective
       rw [BC.algebraMap_completedTensorProductEquiv]
@@ -628,7 +624,7 @@ private theorem completedTensorProduct_baseChange_core
         simp [eS]
       rw [hcomp]
       exact AdicCompletionBridge.adicCompletionRingEquiv_coe J₁ hJ₁adic
-        (Algebra.TensorProduct.includeRight c) }
+        (Algebra.TensorProduct.includeRight c))
   let J_T : Ideal T := I₂.map (algebraMap C T)
   let J_BC : Ideal (BC.functor.obj B₁).carrier :=
     I₂.map (algebraMap C (BC.functor.obj B₁).carrier)
@@ -651,14 +647,13 @@ private theorem completedTensorProduct_baseChange_core
     let eQuotRing : (T ⧸ J_T) ≃+* ((BC.functor.obj B₁).carrier ⧸ J_BC) :=
       Ideal.quotientEquiv J_T J_BC eT hJmap
     let eQuot : (T ⧸ J_T) ≃ₐ[C ⧸ I₂]
-        ((BC.functor.obj B₁).carrier ⧸ J_BC) := {
-      toRingEquiv := eQuotRing
-      commutes' := by
+        ((BC.functor.obj B₁).carrier ⧸ J_BC) :=
+      AlgEquiv.ofCommutes eQuotRing (by
         intro c
         obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective c
         change Ideal.Quotient.mk J_BC (eT (algebraMap C T c)) =
           Ideal.Quotient.mk J_BC (algebraMap C (BC.functor.obj B₁).carrier c)
-        exact congrArg (Ideal.Quotient.mk J_BC) (eAlg.commutes c) }
+        exact congrArg (Ideal.Quotient.mk J_BC) (eAlg.commutes c))
     exact Algebra.FiniteType.equiv (BC.functor.obj B₁).property.2 eQuot.symm
   obtain ⟨I_T, hI_Tdef, hI_Tadic⟩ := hTadic.1
   have hTfg : ∃ J : Ideal T, TopologicalRing.IsIdealOfDefinition J ∧ J.FG :=

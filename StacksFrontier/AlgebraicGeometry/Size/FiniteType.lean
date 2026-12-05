@@ -4,6 +4,7 @@ public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import Mathlib.Algebra.MvPolynomial.Cardinal
+import Mathlib.RingTheory.Localization.InvSubmonoid
 
 public import StacksFrontier.AlgebraicGeometry.Size.Basic
 

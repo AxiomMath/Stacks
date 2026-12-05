@@ -112,10 +112,10 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian'
     exact (RingHom.congr_fun (chartRestrict_comp (hF := hF) (g j) (pr₂ i j)) c).symm
   let l : ∀ i j, chartRing B S hS F hF (Y i) →ₐ[chartRing B S hS F hF W]
       chartRing B S hS F hF (Pb i j) := fun i j ↦
-    AlgHom.mk (chartRestrict (hF := hF) (pr₁ i j)) (hu i j)
+    { chartRestrict (hF := hF) (pr₁ i j) with commutes' := hu i j }
   let r : ∀ i j, chartRing B S hS F hF (Y j) →ₐ[chartRing B S hS F hF W]
       chartRing B S hS F hF (Pb i j) := fun i j ↦
-    AlgHom.mk (chartRestrict (hF := hF) (pr₂ i j)) (hv i j)
+    { chartRestrict (hF := hF) (pr₂ i j) with commutes' := hv i j }
   obtain ⟨eP, heP⟩ : ∃ eP : ∀ i j, TensorProduct (chartRing B S hS F hF W)
       (chartRing B S hS F hF (Y i)) (chartRing B S hS F hF (Y j))
         ≃ₗ[chartRing B S hS F hF W] chartRing B S hS F hF (Pb i j),

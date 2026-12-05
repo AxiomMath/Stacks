@@ -64,7 +64,8 @@ theorem isStagesColimit_rTensor
     intro i y
     induction y using TensorProduct.inductionOn with
     | tmul x m =>
-      simp only [E, directLimitLeft_symm_of_tmul, LinearMap.rTensor_tmul, LinearEquiv.coe_coe]
+      simp only [E, directLimitLeft_symm_of_tmul, LinearMap.rTensor_tmul,
+        LinearEquiv.coe_toLinearMap]
       congr 1
       exact (Module.DirectLimit.lift_of (G := G) (f := f) ι
         (fun i j h x => hG.ι_trans i j h x) x).symm

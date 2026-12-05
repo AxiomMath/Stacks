@@ -93,7 +93,7 @@ private lemma finSepDegree_residueFieldMap_comp_of_isIso
     rw [Scheme.residueFieldMap_comp]
     rfl
   exact (Field.finSepDegree_eq_of_equiv (V.residueField (π (i z)))
-    (U.residueField (i z)) (Z.residueField z) (AlgEquiv.ofRingEquiv hcompat)).symm
+    (U.residueField (i z)) (Z.residueField z) (AlgEquiv.ofCommutes _ hcompat)).symm
 
 /-- The term of a weighted fibre sum is unchanged by restricting the source along a morphism
 which induces an isomorphism on the residue field at the point in question. This is the

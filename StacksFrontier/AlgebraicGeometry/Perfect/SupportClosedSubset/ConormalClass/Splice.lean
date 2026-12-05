@@ -204,6 +204,7 @@ complexes.** -/
 def spliceMap : splice W F K e ⟶ splice W G K' e' :=
   CochainComplex.ofHom (spliceMapF W φ₀ e e' φ) (by
     intro n
+    symm
     cases n with
     | zero =>
       exact (congrArg (fun g => φ₀ ≫ g) (splice_d_zero W G K' e')).trans

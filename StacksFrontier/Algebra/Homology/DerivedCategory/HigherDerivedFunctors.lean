@@ -10,8 +10,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -354,6 +352,7 @@ theorem everywhere_defined_plus :
   exact Functor.instIsRightDerivedFunctorLiftInvFac
     (HomotopyCategory.Plus.quasiIso A) (functorPlus_isInvertedBy F)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Statement (3): `RF : D(A) ⥤ D(B)` is everywhere defined.**
 `RF` relative to `Qis(A)` is defined at every object of `K(A)` (Stacks Definition 2,
 tag 05SV), and the chosen functor `RF F = F.mapDerivedCategory`, together with its

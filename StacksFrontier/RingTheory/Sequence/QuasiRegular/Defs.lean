@@ -819,7 +819,7 @@ noncomputable def srcMap : Source M f →ₗ[R] Source N (fun i => algebraMap R 
 theorem srcMap_srcMono (e : Fin c →₀ ℕ) (m : M) :
     srcMap S f bc (srcMono f e m) = srcMono (fun i => algebraMap R S (f i)) e (bc m) := by
   have h2 := srcFinsuppEquiv_srcMono (fun i => algebraMap R S (f i)) e (bc m)
-  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.restrictScalars_symm_apply, LinearEquiv.restrictScalars_apply,
     srcFinsuppEquiv_srcMono, mapRange_linearMap_single, barMap_mk]
   rw [← h2, LinearEquiv.symm_apply_apply]

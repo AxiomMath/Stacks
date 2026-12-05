@@ -66,10 +66,9 @@ theorem minorIdeal_eq_of_linearEquiv {R : Type*} [CommRing R] [Nontrivial R] {r 
     ⟨LinearMap.toMatrix' e'.toLinearMap, LinearMap.toMatrix' e'.symm.toLinearMap,
       by simp [← LinearMap.toMatrix'_comp], by simp [← LinearMap.toMatrix'_comp]⟩
   have hE : (V : Matrix (Fin s) (Fin s) R) * D * (U : Matrix (Fin r) (Fin r) R) = E := by
-    have hD : LinearMap.toMatrix' D.mulVecLin = D := LinearMap.toMatrix'_toLin' D
-    have hE : LinearMap.toMatrix' E.mulVecLin = E := LinearMap.toMatrix'_toLin' E
     have hc : (V : Matrix (Fin s) (Fin s) R) * D = E * LinearMap.toMatrix' e.toLinearMap := by
-      simpa only [LinearMap.toMatrix'_comp, hD, hE] using congrArg LinearMap.toMatrix' h
+      simpa only [LinearMap.toMatrix'_comp, Matrix.toMatrix'_mulVecLin] using
+        congrArg LinearMap.toMatrix' h
     rw [hc, Matrix.mul_assoc]
     simp [U, ← LinearMap.toMatrix'_comp]
   rw [← hE, minorIdeal_units_mul_mul_units_eq]

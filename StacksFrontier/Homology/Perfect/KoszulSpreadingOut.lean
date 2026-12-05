@@ -533,9 +533,9 @@ theorem exists_away_koszul_description {R S : Type u} [CommRing R] [CommRing S] 
       exact congrArg (fun h : S →+* Localization.Away g => h (algebraMap R S x)) hφτ
     have : IsScalarTower R (Localization.Away g₀ ⧸ I) (Localization.Away g ⧸ J) := by
       refine ⟨fun x y z => ?_⟩
-      induction y using Quotient.inductionOn' with
+      induction y using Quotient.inductionOn with
       | _ y =>
-        induction z using Quotient.inductionOn' with
+        induction z using Quotient.inductionOn with
         | _ z =>
           change Ideal.Quotient.mk J
               (algebraMap (Localization.Away g₀) (Localization.Away g) (x • y) * z) =

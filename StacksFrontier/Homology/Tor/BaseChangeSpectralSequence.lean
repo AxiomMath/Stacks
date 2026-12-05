@@ -353,8 +353,8 @@ open TotalTensorComplex.SingleTensor
 -- lifted tensor product a local instance settles the choice for the rest of this file.
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 /-! ### The abutment: homology of `K ⊗ P` is `Tor` over `B'` -/
 
 private theorem quasiIso_tensorModule_map

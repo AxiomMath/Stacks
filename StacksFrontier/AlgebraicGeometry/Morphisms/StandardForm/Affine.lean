@@ -73,7 +73,7 @@ private lemma isStandardEtale_transport_ringEquiv {R₀ R A₀ A : Type u} [Comm
   let : Algebra.IsStandardEtale R₀ A₀ := hf₀
   have h₁ : Algebra.IsStandardEtale R₀ A :=
     Algebra.IsStandardEtale.of_equiv
-      { eA with commutes' := fun r => rfl : A₀ ≃ₐ[R₀] A }
+      (AlgEquiv.ofCommutes eA fun _ => rfl : A₀ ≃ₐ[R₀] A)
   let : Algebra R₀ R := eR.toRingHom.toAlgebra
   let : Algebra R A := f.toAlgebra
   let : IsScalarTower R₀ R A := IsScalarTower.of_algebraMap_eq fun x =>
@@ -101,7 +101,7 @@ private lemma relativeGCI_transport_ringEquiv {R₀ R A₀ A : Type u} [CommRing
   let : Algebra.IsRelativeGlobalCompleteIntersection R₀ A₀ := hf₀
   have h₁ : Algebra.IsRelativeGlobalCompleteIntersection R₀ A :=
     Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv
-      { eA with commutes' := fun r => rfl : A₀ ≃ₐ[R₀] A }
+      (AlgEquiv.ofCommutes eA fun _ => rfl : A₀ ≃ₐ[R₀] A)
   exact relativeGCI_of_baseRingEquiv eR f₁ f hcomp h₁
 
 /-- The two ring isomorphisms on global sections induced by an isomorphism of arrows of affine

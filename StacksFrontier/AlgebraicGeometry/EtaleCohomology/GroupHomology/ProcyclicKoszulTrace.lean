@@ -780,7 +780,8 @@ public theorem projectiveModuleTrace_shiftKoszulCoinvariantsMap (k : ℕ) (hk : 
   have hconj : E.toLinearMap ∘ₗ ((shiftKoszulCoinvariantsMap γ hgen hn hpow hΛ hV).f k).hom ∘ₗ
       E.symm.toLinearMap = A := by
     refine LinearMap.ext fun m => ?_
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap,
       shiftKoszulCoinvariantsMap_f_apply, hA]
   rw [← projectiveModuleTrace_conj Λ E, hconj]
 

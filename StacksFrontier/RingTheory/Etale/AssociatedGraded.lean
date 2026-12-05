@@ -174,7 +174,8 @@ theorem quotMap_succ_bijective
     change (DoubleQuot.quotQuotEquivQuotOfLE hle_pow) (DoubleQuot.quotQuotMk (I^(n+1)) (I^n) x)
       = Ideal.Quotient.mk (I^n) x
     rw [DoubleQuot.quotQuotEquivQuotOfLE_quotQuotMk]
-  let d : ((R ⧸ I^(n+1)) ⧸ K) ≃ₐ[R] (R ⧸ I^n) := AlgEquiv.ofRingEquiv hdcomm
+  let d : ((R ⧸ I^(n+1)) ⧸ K) ≃ₐ[R] (R ⧸ I^n) :=
+    AlgEquiv.ofCommutes (DoubleQuot.quotQuotEquivQuotOfLE hle_pow) hdcomm
   let mkJn : (S) →ₐ[R] (S ⧸ J^n) := Ideal.Quotient.mkₐ R (J^n)
   let g : S →ₐ[R] ((R ⧸ I^(n+1)) ⧸ K) :=
     (d.symm.toAlgHom).comp ((e_n.symm.toAlgHom).comp mkJn)
@@ -284,7 +285,8 @@ theorem quotMap_succ_bijective
       change (DoubleQuot.quotQuotEquivQuotOfLE hleJ) (DoubleQuot.quotQuotMk (J^(n+1)) (J^n) x)
         = Ideal.Quotient.mk (J^n) x
       rw [DoubleQuot.quotQuotEquivQuotOfLE_quotQuotMk]
-    let dtgt : ((S ⧸ J^(n+1)) ⧸ Ktgt) ≃ₐ[S] (S ⧸ J^n) := AlgEquiv.ofRingEquiv hdtgt_comm
+    let dtgt : ((S ⧸ J^(n+1)) ⧸ Ktgt) ≃ₐ[S] (S ⧸ J^n) :=
+      AlgEquiv.ofCommutes (DoubleQuot.quotQuotEquivQuotOfLE hleJ) hdtgt_comm
     have hpSd : ∀ x : (S ⧸ J^(n+1)), pS x = dtgt (Ideal.Quotient.mk Ktgt x) := by
       intro x
       obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective x

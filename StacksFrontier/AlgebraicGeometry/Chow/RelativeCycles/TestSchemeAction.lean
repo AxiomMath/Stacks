@@ -76,11 +76,13 @@ def relativeCycleCap {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (k :
     apply Subtype.ext
     have h := congrArg Subtype.val (cap_zero_right C (g ≫ sY) (pullback.snd p g) r k
       (baseChangeFamily p g r α))
+    rw [AddSubgroup.coe_zero] at h ⊢
     exact h
   map_add' β₁ β₂ := by
     apply Subtype.ext
     have h := congrArg Subtype.val (cap_add_right C (g ≫ sY) (pullback.snd p g)
       (baseChangeFamily p g r α) β₁ β₂)
+    rw [AddSubgroup.coe_add] at h ⊢
     exact h
 
 /-- The underlying cycle of `g^*α ∩ β` is the action of Section 0H65. -/

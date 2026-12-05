@@ -225,7 +225,7 @@ private theorem quotient_isPerfect_of_isKoszulRegularIdeal
       dsimp only [P]
       rw [hspan]
       exact quotient_isPerfect_of_isKoszulRegular f hf
-    · obtain ⟨g, hgI, hgp⟩ := IsConcreteLE.not_le_iff_exists.mp hp
+    · obtain ⟨g, hgI, hgp⟩ := not_le_iff_exists_mem_notMem.mp hp
       refine ⟨g, hgp, ?_⟩
       have htop : I.map (algebraMap R (Localization.Away g)) = ⊤ :=
         Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hgI)

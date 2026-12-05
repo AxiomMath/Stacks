@@ -358,8 +358,8 @@ noncomputable def restrictionCocone
               (A.restrictₛₗ ψ.left a)
             = germ F R A (CostructuredArrow.mk (T.hom ≫ g)) ((R.map g).hom 1) a
         exact (germ_map F R A
-          (CostructuredArrow.homMk (f := CostructuredArrow.mk (T.hom ≫ g))
-            (f' := CostructuredArrow.mk (T'.hom ≫ g)) ψ.left
+          (CostructuredArrow.homMk (f' := CostructuredArrow.mk (T.hom ≫ g))
+            (f := CostructuredArrow.mk (T'.hom ≫ g)) ψ.left
             (by
               change F.op.map ψ.left ≫ T'.hom ≫ g = T.hom ≫ g
               rw [← Category.assoc, CostructuredArrow.w ψ])) _ a).symm }
@@ -427,10 +427,10 @@ lemma ι_mk_eq {U : Dᵒᵖ} {V V' : Cᵒᵖ} (h : F.op.obj V ⟶ U) (h' : F.op.
     (e : F.op.map ψ ≫ h' = h) (y : diagramObj F R A (CostructuredArrow.mk h)) :
     colimit.ι (diagram F R A U) (CostructuredArrow.mk h) y =
       colimit.ι (diagram F R A U) (CostructuredArrow.mk h')
-        (diagramMap F R A (CostructuredArrow.homMk (f := CostructuredArrow.mk h)
-          (f' := CostructuredArrow.mk h') ψ e) y) :=
+        (diagramMap F R A (CostructuredArrow.homMk (f' := CostructuredArrow.mk h)
+          (f := CostructuredArrow.mk h') ψ e) y) :=
   (ConcreteCategory.congr_hom (colimit.w (diagram F R A U)
-    (CostructuredArrow.homMk (f := CostructuredArrow.mk h) (f' := CostructuredArrow.mk h') ψ e))
+    (CostructuredArrow.homMk (f' := CostructuredArrow.mk h) (f := CostructuredArrow.mk h') ψ e))
     y).symm
 
 end Diagram
@@ -491,8 +491,8 @@ lemma unit_restrict
     (obj F R A).map (F.op.map g) (unit F R A V a) = unit F R A V' (A.restrictₛₗ g a) := by
   rw [unit, obj_map_germ, map_one]
   exact germ_map F R A
-    (CostructuredArrow.homMk (f := CostructuredArrow.mk (𝟙 (F.op.obj V) ≫ F.op.map g))
-      (f' := CostructuredArrow.mk (𝟙 (F.op.obj V'))) g
+    (CostructuredArrow.homMk (f' := CostructuredArrow.mk (𝟙 (F.op.obj V) ≫ F.op.map g))
+      (f := CostructuredArrow.mk (𝟙 (F.op.obj V'))) g
       (by
         change F.op.map g ≫ 𝟙 (F.op.obj V') = 𝟙 (F.op.obj V) ≫ F.op.map g
         rw [Category.comp_id, Category.id_comp])) 1 a

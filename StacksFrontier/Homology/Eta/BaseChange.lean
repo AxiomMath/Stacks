@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.Localization.BaseChange
 public import StacksFrontier.Homology.Eta.Cohomology
 public import StacksFrontier.RingTheory.GradedAlgebra.Proj.LaurentAway
 import StacksCore.Tactic.EgaSgaAttribute
+import StacksFrontier.LinearAlgebra.TensorProduct.SubmoduleBaseChange
 
 @[expose] public section
 
@@ -451,7 +452,7 @@ theorem bchEquiv_comp (f : A)
   apply LinearMap.ext
   intro x
   simp only [LinearMap.coe_comp, Function.comp_apply, LocalizedModule.mkLinearMap_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap]
   induction x with
   | tmul b m => rw [LinearMap.baseChange_tmul]; exact bchEquiv_mk (B := B) f φ b m
   | add x y hx hy =>
@@ -482,59 +483,6 @@ theorem isLocalizedModule_baseChange (f : A)
   have := isLocalizedModule_baseChange_restrictScalars (B := B) f φ
   exact IsLocalizedModule.of_restrictScalars (Submonoid.powers f) (LinearMap.baseChange B φ)
 
-/-- Flat base change preserves kernels. -/
-theorem baseChange_ker [Module.Flat A B]
-    {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
-    (d : M →ₗ[A] N) :
-    Submodule.baseChange B (LinearMap.ker d) = LinearMap.ker (LinearMap.baseChange B d) := by
-  have h := Module.Flat.ker_lTensor_eq (R := A) B (M := B) d
-  have he : (TensorProduct.AlgebraTensorModule.lTensor B B d) = LinearMap.baseChange B d := by
-    ext b; simp [TensorProduct.AlgebraTensorModule.lTensor, LinearMap.baseChange_tmul]
-  have he2 : (TensorProduct.AlgebraTensorModule.lTensor B B (LinearMap.ker d).subtype)
-      = LinearMap.baseChange B (LinearMap.ker d).subtype := by
-    ext b; simp [TensorProduct.AlgebraTensorModule.lTensor, LinearMap.baseChange_tmul]
-  rw [he, he2] at h
-  rw [Submodule.baseChange, ← h]
-
-/-- Flat base change of a submodule `W` is the kernel of the base change of `W.mkQ`. -/
-private theorem baseChange_eq_ker_baseChange_mkQ [Module.Flat A B]
-    {M : Type*} [AddCommGroup M] [Module A M] (W : Submodule A M) :
-    Submodule.baseChange B W = LinearMap.ker (LinearMap.baseChange B W.mkQ) := by
-  rw [← baseChange_ker (B := B) W.mkQ, Submodule.ker_mkQ]
-
-/-- Flat base change commutes with `Submodule.comap`. -/
-theorem baseChange_comap [Module.Flat A B]
-    {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
-    (L : M →ₗ[A] N) (W : Submodule A N) :
-    Submodule.baseChange B (W.comap L)
-      = Submodule.comap (LinearMap.baseChange B L) (Submodule.baseChange B W) := by
-  have e1 : W.comap L = LinearMap.ker (W.mkQ ∘ₗ L) := by
-    rw [LinearMap.ker_comp, Submodule.ker_mkQ]
-  rw [e1, baseChange_ker (B := B) (W.mkQ ∘ₗ L), baseChange_eq_ker_baseChange_mkQ,
-    LinearMap.baseChange_comp, LinearMap.ker_comp]
-
-/-- Flat base change commutes with intersection of submodules. -/
-theorem baseChange_inf [Module.Flat A B]
-    {M : Type*} [AddCommGroup M] [Module A M] (W1 W2 : Submodule A M) :
-    Submodule.baseChange B (W1 ⊓ W2)
-      = Submodule.baseChange B W1 ⊓ Submodule.baseChange B W2 := by
-  have e1 : W1 ⊓ W2 = LinearMap.ker ((W1.mkQ).prod (W2.mkQ)) := by
-    rw [LinearMap.ker_prod, Submodule.ker_mkQ, Submodule.ker_mkQ]
-  have eprod : LinearMap.ker (LinearMap.baseChange B ((W1.mkQ).prod (W2.mkQ)))
-      = LinearMap.ker ((LinearMap.baseChange B W1.mkQ).prod (LinearMap.baseChange B W2.mkQ)) := by
-    have hcomp : ((TensorProduct.prodRight A B B (M ⧸ W1) (M ⧸ W2)).toLinearMap).comp
-            (LinearMap.baseChange B ((W1.mkQ).prod (W2.mkQ)))
-        = (LinearMap.baseChange B W1.mkQ).prod (LinearMap.baseChange B W2.mkQ) := by
-      ext x
-      · simp [LinearMap.baseChange_tmul]
-      · simp [LinearMap.baseChange_tmul]
-    rw [← hcomp]
-    refine (LinearMap.ker_comp_of_ker_eq_bot _ ?_).symm
-    rw [LinearMap.ker_eq_bot]
-    exact (TensorProduct.prodRight A B B _ _).injective
-  rw [e1, baseChange_ker (B := B) ((W1.mkQ).prod (W2.mkQ)), eprod, LinearMap.ker_prod,
-    baseChange_eq_ker_baseChange_mkQ, baseChange_eq_ker_baseChange_mkQ]
-
 /-- The localization-base-change iso `B ⊗ M_f ≃ₗ[B] (B⊗M)_g`. -/
 noncomputable def psiEquiv (f : A) (M : Type*) [AddCommGroup M] [Module A M] :
     (B ⊗[A] LocalizedModule (Submonoid.powers f) M) ≃ₗ[B]
@@ -559,7 +507,7 @@ theorem etaBCPsi_eq_psiEquiv (f : A) (M : Type*) [AddCommGroup M] [Module A M]
     apply LinearMap.ext
     intro m
     simp only [LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, TensorProduct.mk_apply, LocalizedModule.mkLinearMap_apply]
+      LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply, LocalizedModule.mkLinearMap_apply]
     rw [etaBCPsi_mk_one]
     have h1 : (1 : B) ⊗ₜ[A] (LocalizedModule.mk m (1 : Submonoid.powers f))
         = LinearMap.baseChange B (LocalizedModule.mkLinearMap (Submonoid.powers f) M)
@@ -627,7 +575,7 @@ theorem comap_fLoc_baseChange_eq (f : A) [Module.Flat A B] {M N : Type*}
     apply LinearMap.ext; intro z
     simp only [TensorProduct.AlgebraTensorModule.curry_apply, LinearMap.coe_comp,
       LinearMap.coe_restrictScalars, Function.comp_apply, TensorProduct.curry_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     rw [tmul_eq_smul_one_tmul, map_smul, map_smul, ← etaBCPsi_eq_psiEquiv, map_smul,
       ← etaBCPsi_fLoc f d z, map_smul, LinearMap.baseChange_tmul, ← etaBCPsi_eq_psiEquiv]
   -- RHS rewritten via the bridge and flat base change of comap
@@ -635,15 +583,15 @@ theorem comap_fLoc_baseChange_eq (f : A) [Module.Flat A B] {M N : Type*}
   -- LHS: fpow g = map Ψ_N (baseChange B V)
   rw [fpowSub_baseChange_eq f N k, span_image_etaBCPsi f N V]
   -- baseChange of comap = comap of baseChange (flatness)
-  rw [baseChange_comap (B := B) L V]
+  rw [Submodule.baseChange_comap B L V]
   -- transport: the map equation Ψ_N.symm ∘ fLoc g bcd = baseChange L ∘ Ψ_M.symm
   have hsymm : ((psiEquiv (B := B) f N).symm : _ →ₗ[B] _).comp
         (fLoc (algebraMap A B f) (LinearMap.baseChange B d))
       = (LinearMap.baseChange B L).comp ((psiEquiv (B := B) f M).symm : _ →ₗ[B] _) := by
     apply LinearMap.ext; intro y
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     have := LinearMap.congr_fun hint ((psiEquiv (B := B) f M).symm y)
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply] at this
     rw [this, LinearEquiv.symm_apply_apply]
   rw [Submodule.map_equiv_eq_comap_symm (psiEquiv (B := B) f N) (Submodule.baseChange B V),
@@ -670,7 +618,7 @@ theorem span_image_etaBCPsi_inf (f : A) [Module.Flat A B] {M : Type*}
           ⊓ (Submodule.span B
             ((etaBCPsi (B := B) f M) '' (W2 : Set (LocalizedModule (Submonoid.powers f) M)))) := by
   rw [span_image_etaBCPsi f M (W1 ⊓ W2), span_image_etaBCPsi f M W1, span_image_etaBCPsi f M W2,
-    baseChange_inf (B := B) W1 W2,
+    ArtinReesBaseChange.baseChange_inf (B := B) W1 W2,
     Submodule.map_equiv_eq_comap_symm, Submodule.map_equiv_eq_comap_symm,
     Submodule.map_equiv_eq_comap_symm, Submodule.comap_inf]
 

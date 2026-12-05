@@ -117,7 +117,7 @@ noncomputable def moduleFamilyProductObj (n : ℕ) (A : Fin n → Type u)
   letI : Module (∀ i, S i) (∀ i, (M i : Type w)) :=
     inferInstance
   letI : Module (B : Type (max u v)) (∀ i, (M i : Type w)) :=
-    Module.compHom (∀ i, (M i : Type w)) e.toRingEquiv.toRingHom
+    Module.compHom (∀ i, (M i : Type w)) (e : (B : Type (max u v)) ≃+* ∀ i, S i).toRingHom
   exact ModuleCat.of (B : Type (max u v)) (∀ i, (M i : Type w))
 
 /-- Scalar multiplication in the assembled module is componentwise, through
@@ -153,10 +153,10 @@ noncomputable def moduleFamilyProductMap (n : ℕ) (A : Fin n → Type u)
   letI (i : Fin n) : Module (SC i) (N i : Type w) := inferInstance
   letI : Module (∀ i, SB i) (∀ i, (M i : Type w)) := inferInstance
   letI : Module (B : Type (max u v)) (∀ i, (M i : Type w)) :=
-    Module.compHom (∀ i, (M i : Type w)) eB.toRingEquiv.toRingHom
+    Module.compHom (∀ i, (M i : Type w)) (eB : (B : Type (max u v)) ≃+* ∀ i, SB i).toRingHom
   letI : Module (∀ i, SC i) (∀ i, (N i : Type w)) := inferInstance
   letI : Module (C : Type (max u v)) (∀ i, (N i : Type w)) :=
-    Module.compHom (∀ i, (N i : Type w)) eC.toRingEquiv.toRingHom
+    Module.compHom (∀ i, (N i : Type w)) (eC : (C : Type (max u v)) ≃+* ∀ i, SC i).toRingHom
   letI : Module (B : Type (max u v)) (∀ i, (N i : Type w)) :=
     Module.compHom (∀ i, (N i : Type w)) f.hom.toRingHom
   exact ModuleCat.ofHom
@@ -168,8 +168,7 @@ noncomputable def moduleFamilyProductMap (n : ℕ) (A : Fin n → Type u)
     map_smul' := by
       intro b x
       funext i
-      change (g i).hom (eB.toRingEquiv b i • x i) =
-        eC.toRingEquiv (f.hom b) i • (g i).hom (x i)
+      change (g i).hom (eB b i • x i) = eC (f.hom b) i • (g i).hom (x i)
       rw [(g i).hom.map_smul]
       have hn := piAlgFactorAlgEquiv_natural.{v, u} n A B C f b i
       exact congrArg (fun z => z • (g i).hom (x i)) hn.symm }

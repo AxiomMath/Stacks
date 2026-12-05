@@ -401,14 +401,14 @@ theorem conclusion_surj ⦃A B : Finset R⦄ (h : A ≤ B) :
   · rintro z (hz | hz)
     · obtain ⟨b, hbB, rfl⟩ := hz
       have hbRB : b ∈ RAsub B := Algebra.subset_adjoin (by exact_mod_cast hbB)
-      apply IsConcreteLE.le_iff.mp le_sup_right
+      apply IsMemLE.le_iff_mem_imp_mem.mp le_sup_right
       refine ⟨⟨b, hbRB⟩, ?_⟩
       apply Subtype.ext
       rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, IsScalarTower.coe_toAlgHom',
           RingHom.algebraMap_toAlgebra]
       exact phiA_coe φ gen B ⟨b, hbRB⟩
     · have hzSA : z ∈ SAsub φ gen A := Algebra.subset_adjoin (Or.inr hz)
-      apply IsConcreteLE.le_iff.mp le_sup_left
+      apply IsMemLE.le_iff_mem_imp_mem.mp le_sup_left
       exact ⟨⟨z, hzSA⟩, Subtype.ext rfl⟩
   · exact fun r => intCast_mem _ r
   · exact fun _ _ _ _ => add_mem

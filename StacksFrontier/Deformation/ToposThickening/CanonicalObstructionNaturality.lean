@@ -451,10 +451,9 @@ theorem canonicalObstructionMap_natural
     rw [hv]
     dsimp only [LiftedDifferentialCurvature.tensorComparison, cQ,
       canonicalDerivedTensorProductFunctor]
-    convert comparison_natural_of_resolution (canonicalDerivedTensorProduct R) u
-      cP.kernelResolutionMap cP.isKFlat cQ.isKFlat cP.kernelResolution_isKFlat using 1
     simp only [Category.assoc]
-    rfl
+    exact comparison_natural_of_resolution (canonicalDerivedTensorProduct R) u
+      cP.kernelResolutionMap cP.isKFlat cQ.isKFlat cP.kernelResolution_isKFlat
   rw [wK.eq_curvature P bP hPbound hPfree eP LP cP,
     wL.eq_curvature Q bQ hQbound hQfree eQ LQ cQ]
   change DerivedCategory.Q.map u = eP.hom ≫ g ≫ eQ.inv at hu

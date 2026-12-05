@@ -229,7 +229,7 @@ noncomputable def chartArtinResidueEquiv
   letI := chartArtinStalkAlgebra S A iΛ g s hs hpoint
   have hres := chartArtin_residueMap_comp_stalkAlgebraMap
     S A iΛ g s hs hRpoint hpoint
-  refine { A.residueEquiv.toRingEquiv with commutes' := ?_ }
+  refine AlgEquiv.ofCommutes A.residueEquiv.toRingEquiv ?_
   intro r
   change A.residueEquiv (algebraMap (S.presheaf.stalk s)
     (IsLocalRing.ResidueField A) r) =

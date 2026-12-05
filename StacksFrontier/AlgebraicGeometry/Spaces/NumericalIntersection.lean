@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.Nat.Choose.Sum
 public import StacksCore.Tactic.StacksAttribute

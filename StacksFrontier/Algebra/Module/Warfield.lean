@@ -185,5 +185,5 @@ theorem summand_sum_cyclic_iff_lifting
       (by rw [hrk]; exact ker_smul_eq_inf_of_torsion_lift β ht) ε.symm.toLinearMap
     refine ⟨I, fun i => i.1, φ, ε.toLinearMap ∘ₗ β, LinearMap.ext fun p => ?_⟩
     have h := LinearMap.congr_fun hφ p
-    simp only [LinearMap.comp_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_coe] at h ⊢
+    simp only [LinearMap.comp_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_toLinearMap] at h ⊢
     rw [h, ε.apply_symm_apply]

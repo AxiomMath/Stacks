@@ -123,8 +123,6 @@ comparison sending `1 ⊗ x` to the coordinatewise image of `x`. -/
 noncomputable def tensorAlgEquiv (m : FiniteFreeAlgebra R d) :
     S ⊗[R] Carrier m ≃ₐ[S] Carrier (map (algebraMap R S) m) :=
   AlgEquiv.ofLinearEquiv (tensorLinearEquiv m)
-    (by
-      rw [Algebra.TensorProduct.one_def, tensorLinearEquiv_one_tmul, map_one])
     (fun z w => by
       induction z with
       | add z₁ z₂ h₁ h₂ => rw [add_mul, map_add, map_add, h₁, h₂, add_mul]

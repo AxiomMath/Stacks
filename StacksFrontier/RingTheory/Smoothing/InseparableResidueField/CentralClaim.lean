@@ -336,7 +336,7 @@ private theorem exists_derivation_sub_mem_span {k K M : Type*} [Field k] [Field 
     have h2 : φ.quotKerEquivRange.symm ⟨φ x, ⟨x, rfl⟩⟩ = Submodule.Quotient.mk x :=
       φ.quotKerEquivRange.symm_apply_eq.2
         (Subtype.ext (LinearMap.quotKerEquivRange_apply_mk φ x).symm)
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, h2,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, h2,
       Submodule.liftQ_apply] at h1
     exact h1
   refine ⟨KaehlerDifferential.linearMapEquivDerivation ℤ K g,

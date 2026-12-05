@@ -524,8 +524,8 @@ def awayEquiv (n : ℕ) :
   letI _inst : Algebra (Polynomial k) (Localization.Away (xCoord k n)) := (awayHom k n).toAlgebra
   haveI : IsLocalization.Away (X : Polynomial k) (Localization.Away (xCoord k n)) :=
     isLocalization_away_X k n rfl
-  (IsLocalization.algEquiv (Submonoid.powers (X : Polynomial k))
-      (Localization.Away (X : Polynomial k)) (Localization.Away (xCoord k n))).toRingEquiv
+  IsLocalization.algEquiv (Submonoid.powers (X : Polynomial k))
+    (Localization.Away (X : Polynomial k)) (Localization.Away (xCoord k n))
 
 end Localization
 

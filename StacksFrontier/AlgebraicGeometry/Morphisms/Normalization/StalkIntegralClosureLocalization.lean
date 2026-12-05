@@ -80,7 +80,7 @@ public theorem nonempty_algEquiv_integralClosure_fractionRing_reduction
       (AlgEquiv.refl (R := R) (A₁ := T))
   let eL := AlgebraicGeometry.Scheme.fractionRingReductionLocalizationEquiv R C M
   let eL' : L ≃ₐ[C] FractionRing (C ⧸ nilradical C) :=
-    AlgEquiv.ofRingEquiv (f := eL.toRingEquiv) eL.commutes
+    AlgEquiv.ofCommutes eL.toRingEquiv eL.commutes
   exact ⟨(eC.trans eL'.mapIntegralClosure).symm⟩
 
 end

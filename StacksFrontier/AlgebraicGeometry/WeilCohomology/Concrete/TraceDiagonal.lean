@@ -125,7 +125,7 @@ private theorem traceContract_eq_sum
     (hl : 𝔇.kunnethMap X X (DiagonalExpansion.tensorSum l) = 𝔇.untwistClass X d g)
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F) :
     𝔇.traceContract hA5 X d lam g = (l.map fun t => 𝔇.untwistTrace X d lam t.2.2 • t.2.1).sum := by
-  simp only [traceContract, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [traceContract, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [𝔇.kunnethEquiv_symm_untwistClass hA5 X d g l hl, DiagonalExpansion.map_tensorSum]
   simp
 

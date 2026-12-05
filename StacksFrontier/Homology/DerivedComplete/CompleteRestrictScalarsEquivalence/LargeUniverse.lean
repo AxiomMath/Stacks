@@ -26,8 +26,6 @@ universe uA uB v u w
 namespace CompleteRestrictScalarsEquivalence
 
 set_option backward.isDefEq.respectTransparency false
-
-
 open StacksDraft.TotalComplexQuasiIso
 open scoped ZeroObject
 
@@ -664,11 +662,7 @@ private theorem bijective_quotientMap_quotient
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     simp only [DoubleQuot.quotQuotEquivComm_symm, RingEquiv.coe_trans, Function.comp_apply,
-      DoubleQuot.quotQuotEquivComm_mk_mk, Ideal.quotientEquiv_apply, RingHom.toMonoidHom_eq_coe,
-      OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass,
-      Ideal.quotientMap_algebraMap,
-      Ideal.Quotient.algebraMap_eq, RingHom.coe_coe, RingEquiv.coe_ofBijective,
-      Ideal.quotientMap_mk, fJ, e, eI, fI]
+      DoubleQuot.quotQuotEquivComm_mk_mk, Ideal.quotientMap_mk, fJ, e, eI, fI]
     exact Ideal.quotEquivOfEq_mk hI.symm _
   change Function.Bijective (Ideal.quotientMap
     ((I.map (Ideal.Quotient.mk J)).map fJ) fJ Ideal.le_comap_map)

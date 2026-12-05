@@ -997,7 +997,7 @@ noncomputable def rangeEquivPart [F.IsFinitePresentation] (n : ℕ) :
       constructor
       · intro a b hab
         have h := congrArg Subtype.val hab
-        simp only [LinearMap.restrict_apply, LinearEquiv.coe_coe] at h
+        simp only [LinearMap.restrict_apply, LinearEquiv.coe_toLinearMap] at h
         exact Subtype.ext ((A.exteriorPowerStalkEquiv n x).injective h)
       · intro y
         refine ⟨⟨(A.exteriorPowerStalkEquiv n x).symm y.val, ?_⟩, ?_⟩
@@ -1005,7 +1005,7 @@ noncomputable def rangeEquivPart [F.IsFinitePresentation] (n : ℕ) :
           rw [LinearEquiv.apply_symm_apply]
           exact (Stacks.ExteriorAnnihilator.mem_part_iff y.val).mp y.property μ
         · refine Subtype.ext ?_
-          simp only [LinearMap.restrict_apply, LinearEquiv.coe_coe]
+          simp only [LinearMap.restrict_apply, LinearEquiv.coe_toLinearMap]
           exact (A.exteriorPowerStalkEquiv n x).apply_symm_apply y.val)
 
 /-- **The stalk of the degree-`n` exterior annihilator is the degree-`n` part of the annihilator

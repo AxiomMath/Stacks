@@ -73,8 +73,9 @@ Locality is what makes the closed point of `Spec κ` land on `s`, which is what
 `Deformation.Artin.exists_localHom_fromSpecStalk` asks for.
 
 `Deformation.Artin.stalkObj` reuses the carrier, the ring, the Artinian and local structures
-and the underlying equivalence of residue fields of its input, replacing only the algebra
-structure and the `commutes'` field. Everything else being literally reused is what makes
+and the underlying ring equivalence of residue fields of its input, replacing only the algebra
+structure; the residue identification is rebuilt from that ring equivalence by
+`AlgEquiv.ofCommutes`. Everything else being literally reused is what makes
 `Deformation.Artin.residueMap_stalkObj` and the two surjectivity transfers hold by `rfl`, and
 it is what makes `Deformation.Artin.schemeMap` at the two presentations of one base the same
 morphism: the two identifications are proofs of equalities between the same pair of objects,
@@ -226,9 +227,8 @@ public def stalkObj (C : ArtinianLocalAlgCat.{u, u, u} Λ k)
   algebra := stalkAlgebra iΛ s hloc C hres
   residueEquiv :=
     letI := stalkAlgebra iΛ s hloc C hres
-    { C.residueEquiv with
-      commutes' := fun t =>
-        RingHom.congr_fun (residueMap_stalkAlgebra iΛ s hloc C hres) t }
+    .ofCommutes C.residueEquiv.toRingEquiv fun t =>
+      RingHom.congr_fun (residueMap_stalkAlgebra iΛ s hloc C hres) t
 
 /-- The carrier of `Deformation.Artin.stalkObj` is that of its input. -/
 public theorem stalkObj_carrier (C : ArtinianLocalAlgCat.{u, u, u} Λ k)

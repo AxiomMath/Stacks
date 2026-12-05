@@ -12,6 +12,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.CategoryTheory.Monoidal.Mod
 import Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1
 import Mathlib.CategoryTheory.Sites.SheafHom
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.DirectSum.Finite
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
@@ -22,6 +24,7 @@ import Mathlib.RingTheory.DedekindDomain.Instances
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.RingTheory.Finiteness.Quotient
 import Mathlib.RingTheory.Flat.CategoryTheory
+import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Flat.Rank

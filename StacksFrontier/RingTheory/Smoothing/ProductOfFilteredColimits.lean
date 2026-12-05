@@ -7,7 +7,9 @@ public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.CategoryTheory.Limits.Preserves.Over
 public import Mathlib.CategoryTheory.WithTerminal.Cone
 public import Mathlib.CategoryTheory.WithTerminal.Lemmas
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.Smooth.Pi
 public import Mathlib.RingTheory.TotallySplit
 import StacksCore.Tactic.EgaSgaAttribute
 
@@ -149,17 +151,15 @@ private theorem smooth_transfer.{v, w} (R A : Type v) (R' A' : Type w)
     have : IsScalarTower R' R A := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     have hSR : Algebra.Smooth R' R := by
       have ee : R ≃ₐ[R'] R' :=
-        { eR.symm with
-          commutes' := fun s => by
-            change eR.symm (algebraMap R' R s) = s
-            exact eR.symm_apply_apply s }
+        AlgEquiv.ofCommutes eR.symm fun s => by
+          change eR.symm (algebraMap R' R s) = s
+          exact eR.symm_apply_apply s
       exact Algebra.Smooth.of_equiv (R := R') (A := R') (B := R) ee.symm
     exact Algebra.Smooth.comp R' R A
   have eAR' : A ≃ₐ[R'] A' :=
-    { eA.symm with
-      commutes' := fun r => by
-        change eA.symm ((algebraMap R A) (eR r)) = algebraMap R' A' r
-        rw [hcompat] }
+    AlgEquiv.ofCommutes eA.symm fun r => by
+      change eA.symm ((algebraMap R A) (eR r)) = algebraMap R' A' r
+      rw [hcompat]
   exact Algebra.Smooth.of_equiv (R := R') (A := A) (B := A') eAR'
 
 /-- **`ULift` of a smooth algebra is smooth.** Lifting both base `R` and carrier `A` by
@@ -215,7 +215,7 @@ private theorem smooth_prod_aux.{u}
       right_inv := fun f => by funext b; cases b <;> rfl
       map_mul' := fun p q => by funext b; cases b <;> rfl
       map_add' := fun p q => by funext b; cases b <;> rfl
-      commutes' := fun r => by funext b; cases b <;> rfl }
+      map_smul' := fun r p => by funext b; cases b <;> rfl }
   exact ⟨Algebra.FormallySmooth.of_equiv e.symm, Algebra.FinitePresentation.equiv e.symm⟩
 
 /-- **The componentwise product of a smooth `R₁`-algebra and a smooth `R₂`-algebra is a smooth

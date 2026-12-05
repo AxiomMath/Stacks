@@ -131,7 +131,7 @@ theorem corrEquivCorrespondence_tensorCorr_diagonal_fundamentalClassCorr
   refine (corrEquivCorrespondence_tensor k (canonicalDiagonalClassFamily k) X.obj.hom Y.obj.hom
     X.obj.hom 𝐏.obj.hom (canonicalDiagonalClassFamily_isoInvariant k) hX hY hX
     relativeDimension_tensorUnit_hom hXY hXP 0 (-(e : ℤ)) _ _).trans ?_
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [corrEquivCorrespondence_correspondenceDiagonal X hX]
   rw [corrEquivCorrespondence_fundamentalClassCorr hY]
   rw [tensorBlock_closedSubscheme k _ _ _ _ hX hY hX relativeDimension_tensorUnit_hom 0 (-(e : ℤ))
@@ -254,7 +254,7 @@ theorem corrEquivCorrespondence_whiskerLeft_rightUnitor (hX : RelativeDimension 
   refine (corrEquivCorrespondence_comp k (X ⊗ Y).obj.hom (X ⊗ 𝐏).obj.hom
     (canonicalDiagonalClassFamily k) (canonicalDiagonalClassFamily_isoInvariant k) X.obj.hom
     hXY hXP hX (0 + -(e : ℤ)) 0 _ _).trans ?_
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [corrEquivCorrespondence_tensorCorr_diagonal_fundamentalClassCorr hX hY hXY hXP,
     corrEquivCorrespondence_graph_rightUnitor_inv hX hXP, composition_tmul,
     compositionInt_diagUnit_rightUnitor hX hXY hXP]
@@ -284,7 +284,7 @@ theorem corrEquivCorrespondence_whiskerLeft_fundamentalClassCorr_comp
   refine (corrEquivCorrespondence_comp k (X ⊗ Y).obj.hom X.obj.hom
     (canonicalDiagonalClassFamily k) (canonicalDiagonalClassFamily_isoInvariant k) 𝐏.obj.hom
     hXY hX relativeDimension_tensorUnit_hom ((0 + -(e : ℤ)) + 0) (-(d : ℤ)) _ _).trans ?_
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [corrEquivCorrespondence_whiskerLeft_rightUnitor hX hY hXY hXP,
     corrEquivCorrespondence_fundamentalClassCorr hX, composition_tmul,
     compositionInt_projEmbedding_unitSection hX hXY]

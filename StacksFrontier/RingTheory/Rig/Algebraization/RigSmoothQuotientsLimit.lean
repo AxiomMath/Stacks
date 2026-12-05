@@ -561,7 +561,7 @@ theorem flat_of_isBijectiveMod
         (algebraMap B'.carrier (AdicCompletion K B'.carrier) x) from rfl, h,
       AlgEquiv.symm_apply_eq]
     rfl
-  let E' : AdicCompletion K B'.carrier ≃ₐ[B'.carrier] B.carrier := AlgEquiv.ofRingEquiv hE
+  let E' : AdicCompletion K B'.carrier ≃ₐ[B'.carrier] B.carrier := AlgEquiv.ofCommutes _ hE
   exact Module.Flat.of_linearEquiv E'.symm.toLinearEquiv
 
 /-- **A prime of `B` over a prime of `B'` lying in a maximal ideal which contains `I`.** -/
@@ -1074,7 +1074,7 @@ theorem exists_mem_cotangentFactorizationIdeal_of_smoothAwayFrom (r : ℕ)
     exact hle (Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ hy))
   have hSA := hsmooth 𝔪 h𝔪p hnot
   obtain ⟨t, ht, ht𝔪⟩ :=
-    IsConcreteLE.not_le_iff_exists.mp (not_retractionIdeal_le_of_smoothAt G 𝔪 hSA)
+    not_le_iff_exists_mem_notMem.mp (not_retractionIdeal_le_of_smoothAt G 𝔪 hSA)
   obtain ⟨ψG, hψG⟩ := ht
   have hψG' : ∀ y, ψG (presentationDifferential G y) = t • y := fun y ↦ LinearMap.congr_fun hψG y
   obtain ⟨t', rfl⟩ := hφsurj t

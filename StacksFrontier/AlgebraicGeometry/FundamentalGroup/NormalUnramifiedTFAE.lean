@@ -530,7 +530,7 @@ private noncomputable def functionFieldMapSectionsEquiv
   let e := (Spec (.of L)).presheaf.mapIso
     (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem i hx).symm).op ≪≫
       Scheme.ΓSpecIso (.of L)
-  refine { __ := e.commRingCatIsoToRingEquiv, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv ?_
   intro a
   exact ConcreteCategory.congr_hom (app_comp_functionFieldMap X L i hi U hx) a
 
@@ -555,14 +555,12 @@ private noncomputable def normalizationSectionsEquiv
   let N := Γ(i.normalization, i.fromNormalization ⁻¹ᵁ U)
   letI : Algebra A S := (i.app U).hom.toAlgebra
   letI : Algebra A N := (i.fromNormalization.app U).hom.toAlgebra
-  let e : N ≃ₐ[A] integralClosure A S := {
-    __ := (i.normalizationObjIso hU).commRingCatIsoToRingEquiv
-    commutes' a := by
+  let e : N ≃ₐ[A] integralClosure A S :=
+    AlgEquiv.ofCommutes (i.normalizationObjIso hU).commRingCatIsoToRingEquiv fun a => by
       change (i.normalizationObjIso hU).hom (i.fromNormalization.app U a) = _
       rw [i.fromNormalization_app hU]
       simp
       rfl
-  }
   exact e.trans (functionFieldMapSectionsEquiv X L i hi U).mapIntegralClosure
 
 private theorem inertia_eq_one_of_unramified_integralClosure
@@ -615,15 +613,11 @@ private theorem etale_fixedPoints_of_inertia_eq_bot
         rwa [h q] at this
       change (σ : G) • b = b
       rw [heq, one_smul]
-    let e : RI ≃ₐ[RG] B := {
-      __ := RingEquiv.ofBijective RI.subtype hbij
-      commutes' _ := rfl
-    }
+    let e : RI ≃ₐ[RG] B := AlgEquiv.ofCommutes (RingEquiv.ofBijective RI.subtype hbij) fun _ => rfl
     have hmap : (Submonoid.powers g).map e.toRingEquiv.toMonoidHom =
         Submonoid.powers (e g) := by simp
-    let e' : Localization.Away g ≃ₐ[RG] Localization.Away (e g) := {
-      __ := IsLocalization.ringEquivOfRingEquiv _ _ e.toRingEquiv hmap
-      commutes' a := by
+    let e' : Localization.Away g ≃ₐ[RG] Localization.Away (e g) :=
+      AlgEquiv.ofCommutes (IsLocalization.ringEquivOfRingEquiv _ _ e.toRingEquiv hmap) fun a => by
         rw [IsScalarTower.algebraMap_apply RG RI (Localization.Away g)]
         change (IsLocalization.ringEquivOfRingEquiv _ _ e.toRingEquiv hmap)
           (algebraMap RI (Localization.Away g) (algebraMap RG RI a)) = _
@@ -631,7 +625,6 @@ private theorem etale_fixedPoints_of_inertia_eq_bot
         change algebraMap B _ (e (algebraMap RG RI a)) = _
         rw [e.commutes]
         exact (IsScalarTower.algebraMap_apply RG B (Localization.Away (e g)) a).symm
-    }
     exact ⟨e g, hg, Algebra.Etale.of_equiv e'⟩
   let s : Set B := {b | Algebra.Etale RG (Localization.Away b)}
   have hs : Ideal.span s = ⊤ := by
@@ -1382,12 +1375,10 @@ private noncomputable def piEquivOfCompleteOrthogonalIdempotents
   have hcard : Fintype.card (Fin n) = Module.finrank F V := by simp [hdim]
   let b := basisOfLinearIndependentOfCardEqFinrank' (K := F) e hli hcard
   have hb : ⇑b = e := coe_basisOfLinearIndependentOfCardEqFinrank' (K := F) e hli hcard
-  refine AlgEquiv.ofLinearEquiv b.equivFun.symm ?_ ?_
-  · rw [b.equivFun_symm_apply]
-    simpa [hb] using he.complete
-  · intro c d
-    rw [b.equivFun_symm_apply, b.equivFun_symm_apply, b.equivFun_symm_apply, hb]
-    exact (sum_smul_mul_sum_smul he c d).symm
+  refine AlgEquiv.ofLinearEquiv b.equivFun.symm ?_
+  intro c d
+  rw [b.equivFun_symm_apply, b.equivFun_symm_apply, b.equivFun_symm_apply, hb]
+  exact (sum_smul_mul_sum_smul he c d).symm
 
 /-- The integral closure of a normal domain in a finite product of copies of its fraction field is
 the product of the same number of copies of the domain. -/

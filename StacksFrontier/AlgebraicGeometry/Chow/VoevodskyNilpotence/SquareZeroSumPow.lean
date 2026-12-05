@@ -5,7 +5,7 @@ public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Data.Fintype.Perm
-public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.GroupTheory.Perm.Support.Basic
 
 /-!
 # Two counting identities behind the Voevodsky nilpotence argument

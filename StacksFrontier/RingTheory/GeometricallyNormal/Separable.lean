@@ -40,10 +40,10 @@ Three steps of the source's proof are not tags of the Stacks Project and are pro
 stated in the generality it has rather than the one it is used in.
 
 * `isField_tensorProduct_of_isTranscendentalSeparable_of_isPurelyInseparable` carries the
-  mathematics. It lives in `StacksFrontier.RingTheory.GeometricallyReduced.TensorProduct`, in namespace
-  `Stacks.GeometricallyReduced.Separability`, beside Lemma 030U, which it uses. It is stated for an
-  arbitrary purely inseparable extension `k'/k` rather than for the perfect closure the source
-  names, nothing beyond pure inseparability being used; purely inseparable is Mathlib's
+  mathematics. It lives in `StacksFrontier.RingTheory.GeometricallyReduced.TensorProduct`, in
+  namespace `Stacks.GeometricallyReduced.Separability`, beside Lemma 030U, which it uses. It is
+  stated for an arbitrary purely inseparable extension `k'/k` rather than for the perfect closure
+  the source names, nothing beyond pure inseparability being used; purely inseparable is Mathlib's
   `IsPurelyInseparable`, and Lemma [stacks, 046W] enters as the instance of it for
   `perfectClosure k (AlgebraicClosure k)`. "The spectrum is a point" is
   `Subsingleton (PrimeSpectrum _)`, and it comes from Mathlib's

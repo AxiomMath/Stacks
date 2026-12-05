@@ -258,7 +258,7 @@ private lemma finite_pullback_residueField
     rw [← CommRingCat.hom_comp, hbase]
     exact residueFieldMap_snd_specTensorTo t p
   let alg : (pullback f g).residueField z →ₐ[B] p.asIdeal.ResidueField :=
-    AlgHom.mk e1.hom fun r => RingHom.congr_fun hring1 r
+    { e1.hom with commutes' r := RingHom.congr_fun hring1 r }
   exact (Module.Finite.equiv
     (AlgEquiv.ofBijective alg (ConcreteCategory.bijective_of_isIso e1)).symm.toLinearEquiv :
       Module.Finite B ((pullback f g).residueField z))

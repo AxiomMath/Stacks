@@ -223,8 +223,7 @@ def multicospanSectionsEquiv (W : Opens X) :
         · rfl
         · rcases b' with ⟨i, j⟩
           exact ((Functor.map_comp_apply S.F _ _ _).trans (s.property i j)).symm
-        · simp
-          rfl }
+        · simp }
   left_inv x := by
     ext (a | b)
     · rfl

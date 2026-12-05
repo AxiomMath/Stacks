@@ -246,8 +246,6 @@ add_to_ega "0 1.2.3" "A_p is a local ring" IsLocalization.AtPrime.isLocalRing
 add_to_ega "0 1.2.3" "partial" IsLocalization.AtPrime.isMaximal_map
 add_to_ega "0 1.2.3" "partial" IsLocalization.AtPrime.map_eq_maximalIdeal
 add_to_ega "0 1.2.3" "special case" IsLocalization.AtPrime.under_map_of_isMaximal
-add_to_ega "0 1.2.3" "contraction of q is p" IsLocalization.AtPrime.under_maximalIdeal
-add_to_ega "0 1.2.3" "special case" IsLocalization.AtPrime.under_maximalIdeal_pow
 add_to_ega "0 1.2.3" IsLocalization.Away
 add_to_ega "0 1.2.3" IsLocalization.Away.mvPolynomialQuotientEquiv
 add_to_ega "0 1.2.3" "ring clause: A_1 ≅ A" IsLocalization.atOne
@@ -256,10 +254,8 @@ add_to_ega "0 1.2.3" IsLocalizedModule.AtPrime
 add_to_ega "0 1.2.3" Localization.AtPrime
 add_to_ega "0 1.2.3" "contraction of q is p" Localization.AtPrime.under_maximalIdeal
 add_to_ega "0 1.2.3" "contraction of q is p" Localization.AtPrime.eq_maximalIdeal_iff_under_eq
-add_to_ega "0 1.2.3" "contraction of q is p" Localization.AtPrime.eq_maximalIdeal_iff_under_eq
 add_to_ega "0 1.2.3" "A_p is a local ring" Localization.AtPrime.isLocalRing
 add_to_ega "0 1.2.3" "partial" Localization.AtPrime.map_eq_maximalIdeal
-add_to_ega "0 1.2.3" "contraction of q is p" Localization.AtPrime.under_maximalIdeal
 add_to_ega "0 1.2.3" Localization.Away
 add_to_ega "0 1.2.3" Localization.awayEquivAdjoin
 add_to_ega "0 1.2.3" LocalizedModule.AtPrime
@@ -305,13 +301,10 @@ add_to_ega "0 1.2.6" "more general"
 add_to_ega "0 1.2.6" "partial" IsLocalization.isPrime_iff_isPrime_disjoint
 add_to_ega "0 1.2.6" IsLocalization.localizationLocalizationAtPrimeIsoLocalization
 add_to_ega "0 1.2.6" "partial" IsLocalization.map_under
-add_to_ega "0 1.2.6" "partial" IsLocalization.map_under
 add_to_ega "0 1.2.6" "partial" IsLocalization.orderEmbedding
 add_to_ega "0 1.2.6" IsLocalization.orderIsoOfPrime
 add_to_ega "0 1.2.6" IsLocalization.primeSpectrumOrderIso
 add_to_ega "0 1.2.6" "partial" IsLocalization.under_le_under_iff
-add_to_ega "0 1.2.6" "partial" IsLocalization.under_map_of_isPrimary_disjoint
-add_to_ega "0 1.2.6" "partial" IsLocalization.under_map_of_isPrime_disjoint
 add_to_ega "0 1.2.7" "S = A∖{0}" IsFractionRing.injective
 add_to_ega "0 1.2.7" IsLocalization.AtPrime
 add_to_ega "0 1.2.7" "A_p is local" IsLocalization.AtPrime.isLocalRing
@@ -542,7 +535,6 @@ add_to_ega "0 2.1.3" "partial" TopologicalSpace.Closeds.coe_eq_singleton_of_isAt
 add_to_ega "0 2.1.3" "partial" TopologicalSpace.IsOpenCover.exists_finite_of_compactSpace
 add_to_ega "0 2.1.3" closedPoints
 add_to_ega "0 2.1.3" "partial" exists_isOpen_xor_mem
-add_to_ega "0 2.1.3" "partial" exists_isOpen_xor_mem
 add_to_ega "0 2.1.3" "more general" genericPoints.component_injective
 add_to_ega "0 2.1.3" "special case" genericPoints_eq_singleton
 add_to_ega "0 2.1.3" "more general" isCompact_iff_finite_subcover
@@ -550,7 +542,6 @@ add_to_ega "0 2.1.3" "partial" isCompact_iff_finite_subfamily_closed
 add_to_ega "0 2.1.3" mem_closedPoints_iff
 add_to_ega "0 2.1.3" "partial" minimal_nonempty_closed_eq_singleton
 add_to_ega "0 2.1.3" "partial" minimal_nonempty_closed_subsingleton
-add_to_ega "0 2.1.3" t0Space_iff_exists_isOpen_xor_mem
 add_to_ega "0 2.1.3" t0Space_iff_exists_isOpen_xor_mem
 add_to_ega "0 2.1.3" t0Space_iff_inseparable
 add_to_ega "0 2.1.3" t0Space_iff_not_inseparable

@@ -100,7 +100,7 @@ def parity : M →ₗ[R] M :=
 theorem parity_apply_of_mem {n : ℤ} {x : M} (hx : x ∈ ℳ n) :
     parity ℳ x = (n.negOnePow : ℤ) • x := by
   classical
-  rw [parity, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [parity, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     DirectSum.decomposeLinearEquiv_apply, DirectSum.decompose_of_mem ℳ hx]
   rw [show (DirectSum.of (fun i => ℳ i) n ⟨x, hx⟩)
       = DirectSum.lof R ℤ (fun i => ℳ i) n ⟨x, hx⟩ from rfl]

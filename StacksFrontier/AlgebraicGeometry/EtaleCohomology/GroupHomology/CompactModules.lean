@@ -96,7 +96,7 @@ def equivariantHoms (M N : CompactGModule.{u, v} G) : AddSubgroup (M →ₜ+ N) 
   carrier := {f | ∀ (g : G) (m : M), f (g • m) = g • f m}
   zero_mem' _ _ := (smul_zero _).symm
   add_mem' {f f'} hf hf' g m := by
-    simp only [ContinuousAddMonoidHom.add_apply, hf g m, hf' g m, smul_add]
+    simp only [add_apply, hf g m, hf' g m, smul_add]
   neg_mem' {f} hf g m := by
     change -f (g • m) = g • -f m
     rw [hf g m, smul_neg]
@@ -156,7 +156,7 @@ instance (M N : CompactGModule.{u, v} G) : AddCommGroup (M ⟶ N) :=
 instance : Preadditive (CompactGModule.{u, v} G) where
   add_comp _ _ _ f f' h :=
     hom_ext (ContinuousAddMonoidHom.ext fun m ↦ by
-      simp only [comp_hom_apply, add_hom, ContinuousAddMonoidHom.add_apply, map_add])
+      simp only [comp_hom_apply, add_hom, add_apply, map_add])
   comp_add _ _ _ _ _ _ := hom_ext (ContinuousAddMonoidHom.ext fun _ ↦ rfl)
 
 /-- The trivial group is a topological group. -/

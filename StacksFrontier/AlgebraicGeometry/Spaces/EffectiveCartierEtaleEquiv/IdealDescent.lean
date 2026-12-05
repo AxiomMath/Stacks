@@ -126,7 +126,7 @@ def idealTensorEquivMap {A C : Type*} [CommRing A] [CommRing C] [Algebra A C]
       | add x y hx hy => simpa using Ideal.add_mem _ hx hy
       | tmul s x =>
         change f (TensorProduct.tmul A s x) ∈ _
-        simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           TensorProduct.AlgebraTensorModule.lTensor_tmul,
           TensorProduct.AlgebraTensorModule.rid_tmul]
         simpa only [Submodule.coe_subtype, Algebra.smul_def] using

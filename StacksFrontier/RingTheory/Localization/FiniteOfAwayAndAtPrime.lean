@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Module.LocalizedModule.Int
 public import Mathlib.RingTheory.Localization.Finiteness
 
 /-!

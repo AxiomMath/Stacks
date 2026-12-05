@@ -208,7 +208,7 @@ theorem tensorInt_closedSubscheme_of_isIntegral {d d' e e' : ℕ} (hX : Relative
     rw [hpt]
     exact isCohenMacaulayLocalRing_stalk_of_relativeDimension_eq k qA' hv
   simp only [tensorInt, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
-    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   rw [flatPullbackChow_mk_cycleAssociatedToClosedSubscheme (tensorBase sX sX' sY sY')
       (prodBase sX sY) (tensorPr₁₃ sX sX' sY sY') (tensorPr₁₃_comp_prodBase sX sX' sY sY')
       (e' + d') (relativeDimension_tensorPr₁₃ k sX sX' sY sY' hX' hY') a _

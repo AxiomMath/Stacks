@@ -235,7 +235,7 @@ lemma homogeneousKoszulZeroIso_differential (B M : Type*) [CommRing B]
     apply (exteriorPower.oneEquiv B M).injective
     simp [exteriorPower.oneEquiv_ιMulti]
   simp only [LinearMap.compr₂ₛₗ_apply, LinearMap.comp_apply,
-    TensorProduct.mk_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    TensorProduct.mk_apply, TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap,
     LinearMap.id_apply, hx]
   rw [homogeneousKoszulDifferential, koszulDifferential_tmul]
   simp [homogeneousKoszulZeroIso, exteriorPower.zeroEquiv_ιMulti,

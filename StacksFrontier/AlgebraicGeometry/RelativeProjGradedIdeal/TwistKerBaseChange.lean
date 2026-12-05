@@ -163,7 +163,7 @@ theorem eq_zero_of_forall_one_tmul_eq_zero {R : Type*} [CommRing R] {ι : Type*}
   let κ : (R ⧸ I) →ₗ[R] N := (Submodule.subtype _).comp
     (LinearMap.toSpanSingleton R N n).quotKerEquivRange.toLinearMap
   have hκ : Function.Injective κ := by
-    simp only [κ, LinearMap.coe_comp, LinearEquiv.coe_coe]
+    simp only [κ, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
     exact Subtype.val_injective.comp (LinearEquiv.injective _)
   have hκ1 : κ (Submodule.Quotient.mk 1) = n := by
     change (LinearMap.toSpanSingleton R N n) 1 = n

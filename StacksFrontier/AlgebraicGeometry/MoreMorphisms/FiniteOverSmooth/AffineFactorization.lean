@@ -78,7 +78,7 @@ theorem purelyTranscendental_of_ringEquiv {k k' K K' : Type*} [Field k] [Field k
   let μ : MvRatFunc s k' ≃+* MvRatFunc s k :=
     IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv ↥s e.symm)
   let τ : MvRatFunc s k' ≃+* K' := μ.trans (ψ.toRingEquiv.trans E)
-  refine (AlgEquiv.ofRingEquiv (f := τ) fun a => ?_).purelyTranscendental
+  refine (AlgEquiv.ofCommutes τ fun a => ?_).purelyTranscendental
   have h1 : μ (algebraMap k' (MvRatFunc s k') a) =
       algebraMap k (MvRatFunc s k) (e.symm a) := by
     rw [IsScalarTower.algebraMap_apply k' (MvPolynomial ↥s k') (MvRatFunc ↥s k'),

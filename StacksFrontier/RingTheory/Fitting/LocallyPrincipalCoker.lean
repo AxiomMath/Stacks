@@ -116,7 +116,8 @@ theorem exists_map_fittingIdeal_atPrime_eq_span (δ : K₀ →ₗ[A] K₁) (p : 
   let Mx := LinearMap.toMatrix b₀ b₁ δR
   have hδR : (b₁.equivFun.toLinearMap ∘ₗ δR) = Mx.mulVecLin ∘ₗ b₀.equivFun.toLinearMap := by
     refine LinearMap.ext fun x => ?_
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, Matrix.mulVecLin_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      Matrix.mulVecLin_apply,
       Module.Basis.equivFun_apply, Mx, LinearMap.toMatrix_mulVec_repr]
   let ecok : Stacks.FamilyFitting.coker δR ≃ₗ[R]
       ((Fin n → R) ⧸ LinearMap.range Mx.mulVecLin) :=

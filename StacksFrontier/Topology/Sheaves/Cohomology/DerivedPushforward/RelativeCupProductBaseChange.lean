@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Products.Bifunctor
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.RelativeCupProductAndBaseChange
 public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedPullback.PullbackTensorIsoCompositionLaw
 public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.BaseChangeMap

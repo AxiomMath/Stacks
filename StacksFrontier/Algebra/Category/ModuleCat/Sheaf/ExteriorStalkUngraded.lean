@@ -311,7 +311,7 @@ theorem exteriorAlgebraStalkEquiv_germ_homogeneousProd (x : ↥X) (n : ℕ) (U :
   simp only [exteriorAlgebraStalkEquiv, LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_apply, DirectSum.coe_congrLinearEquiv,
     ← DirectSum.lof_eq_of ↑(TopCat.Presheaf.stalk Osharp.obj x), DirectSum.lmap_lof,
-    LinearEquiv.coe_coe, DirectSum.decomposeLinearEquiv_symm_lof]
+    LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_symm_lof]
   exact Eq.trans
     (congrArg Subtype.val (exteriorPowerStalkEquiv_germ_homogeneousProd A gen hA n x U hx s))
     (exteriorPower.ιMulti_apply_coe ↑(TopCat.Presheaf.stalk Osharp.obj x) n _)

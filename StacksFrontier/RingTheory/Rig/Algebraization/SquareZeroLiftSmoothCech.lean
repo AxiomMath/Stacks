@@ -183,7 +183,7 @@ private theorem iso_cechι_apply {M : Type*} [AddCommGroup M] [Module S M]
       (LocalizedModule.mkLinearMap (cechSub (gS f S) s) M)
       (Cech.isUnit_algebraMap (gS f S) M h (φ t))
     refine LinearMap.ext fun m ↦ ?_
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     rw [cechι_mk, hmk, hmk, hψ]
   exact LinearMap.congr_fun key z
 

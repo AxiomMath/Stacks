@@ -241,7 +241,7 @@ lemma exact_iff_forall {S T : Type*} [CommRing S] [CommRing T] [IsNoetherianRing
       ((k + 1 : ℕ) : ℕ∞) ≤ Module.depth T ((Ideal.span (Stacks.DeterminantalRank.minorSet (M k)
         r)).map f) T)]
   refine exists_congr fun r => and_congr_right' (and_congr_right' ?_)
-  rw [← span_minorSet_map, ← Matrix.toLin'_apply', LinearMap.toMatrix'_toLin']
+  rw [← span_minorSet_map, Matrix.toMatrix'_mulVecLin]
   have hset : {x : T | ∃ (ρ : Fin r → Fin (n k)) (γ : Fin r → Fin (n (k + 1))),
       (((M k).map f).submatrix ρ γ).det = x} = Stacks.DeterminantalRank.minorSet ((M k).map f) r :=
     Set.ext fun _ => ⟨fun ⟨ρ, γ, h⟩ => ⟨ρ, γ, h.symm⟩, fun ⟨ρ, γ, h⟩ => ⟨ρ, γ, h.symm⟩⟩
@@ -264,7 +264,7 @@ lemma mulVecLin_comp_equivFun {a b : ℕ} (φ : (Fin a → S) →ₗ[S] (Fin b �
         (tensorBasis (S := S) T a).equivFun.toLinearMap =
       (tensorBasis (S := S) T b).equivFun.toLinearMap ∘ₗ φ.baseChange T := by
   refine LinearMap.ext fun x => ?_
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     Matrix.mulVecLin_apply, Module.Basis.equivFun_apply]
   have := LinearMap.toMatrix_mulVec_repr (tensorBasis (S := S) T a) (tensorBasis (S := S) T b)
     (φ.baseChange T) x
@@ -286,7 +286,7 @@ lemma baseChange_exact_iff (e : ℕ) (n : ℕ → ℕ)
           ((LinearMap.toMatrix' (φ k)).map (algebraMap S T)).mulVecLin) := by
   refine and_congr ?_ (forall₂_congr fun k _ => ?_)
   · have h := congrArg DFunLike.coe (mulVecLin_comp_equivFun (T := T) (φ e))
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe] at h
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap] at h
     rw [← EquivLike.injective_comp (tensorBasis (S := S) T (n (e + 1))).equivFun, h,
       EquivLike.comp_injective]
   · exact LinearMap.exact_iff_of_surjective_of_bijective_of_injective _ _ _ _
@@ -455,7 +455,7 @@ lemma eventually_le_depth_map [Algebra.FiniteType R S] (d : ℕ)
     · push Not at hall
       obtain ⟨y, hy, hyq⟩ := hall
       exact hunit q' y (hys y hy) hyq
-  · obtain ⟨x, hxI, hxq⟩ := IsConcreteLE.not_le_iff_exists.mp hIq
+  · obtain ⟨x, hxI, hxq⟩ := not_le_iff_exists_mem_notMem.mp hIq
     filter_upwards [(PrimeSpectrum.basicOpen x).isOpen.mem_nhds hxq] with q' hq'
     exact hunit q' x hxI hq'
 

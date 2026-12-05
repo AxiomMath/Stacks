@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import StacksCore.Tactic.StacksAttribute
 import StacksFrontier.AlgebraicGeometry.Descent.LocalOnTarget.FibreDimension
 import StacksFrontier.RingTheory.Fitting.ProjectiveDimension
@@ -115,7 +116,7 @@ private theorem isCompleteIntersection_ulift_of_isCompleteIntersectionLocalRing
   let : Algebra k' (R ⧸ Ideal.ofList f) := ULift.algebra' k _
   have hRess' : Algebra.EssFiniteType k' R := essFiniteType_ulift k R
   have he : A ≃ₐ[k'] R ⧸ Ideal.ofList f := by
-    apply AlgEquiv.ofRingEquiv (f := e.toRingEquiv)
+    apply AlgEquiv.ofCommutes e.toRingEquiv
     intro x
     simp [k', e.commutes (x.down)]
   exact ⟨R, hRring, inferInstance, hRreg, hRess', f, hseq, ⟨he⟩⟩
@@ -299,7 +300,7 @@ private noncomputable def kaehlerDifferential_equiv_of_baseRingEquiv
   let : IsScalarTower R R' B := IsScalarTower.of_algebraMap_eq' he
   let : IsLocalization (IsUnit.submonoid R) R' :=
     IsLocalization.isLocalization_of_algEquiv (IsUnit.submonoid R)
-      (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl) : R ≃ₐ[R] R')
+      (AlgEquiv.ofCommutes e (fun _ => rfl) : R ≃ₐ[R] R')
   let : Algebra.FormallyEtale R R' :=
     Algebra.FormallyEtale.of_isLocalization (IsUnit.submonoid R)
   have hi : Function.Injective (KaehlerDifferential.map R R' B B) := by
@@ -554,7 +555,7 @@ private theorem fittingIdeal_kaehler_genericFiber_eq_top
   let : IsScalarTower (LaurentSeries K) κQ T :=
     IsScalarTower.of_algebraMap_eq' (R := LaurentSeries K) (S := κQ) (A := T) rfl
   let eBaseField : κQ ≃ₐ[LaurentSeries K] LaurentSeries K :=
-    AlgEquiv.ofRingEquiv (f := eκ.toRingEquiv) fun a => eκ.apply_symm_apply a
+    AlgEquiv.ofCommutes eκ.toRingEquiv fun a => eκ.apply_symm_apply a
   let eGeneric : T ≃ₐ[LaurentSeries K] TensorProduct R' (LaurentSeries K) Q :=
     Algebra.TensorProduct.congr eBaseField (AlgEquiv.refl : Q ≃ₐ[R'] Q)
   have : Algebra.Smooth (LaurentSeries K) (TensorProduct R' (LaurentSeries K) Q) := hgeneric
@@ -647,7 +648,7 @@ private theorem exists_powerSeries_of_powerSeries_ulift
   let : Algebra (PowerSeries k) B := (algebraMap R' B).comp ePS.toRingHom |>.toAlgebra
   have : IsScalarTower (PowerSeries k) R' B :=
     IsScalarTower.of_algebraMap_eq' (RingHom.ext fun _ => rfl)
-  let ePSAlg : PowerSeries k ≃ₐ[PowerSeries k] R' := AlgEquiv.ofRingEquiv (f := ePS) fun _ => rfl
+  let ePSAlg : PowerSeries k ≃ₐ[PowerSeries k] R' := AlgEquiv.ofCommutes ePS fun _ => rfl
   have : Algebra.FiniteType (PowerSeries k) R' :=
     Algebra.FiniteType.of_surjective ePSAlg.toAlgHom ePS.surjective
   have : Algebra.EssFiniteType (PowerSeries k) R' :=
@@ -673,7 +674,7 @@ private theorem exists_powerSeries_of_powerSeries_ulift
     ((RingHom.Flat.of_bijective ePS.bijective).comp
       (RingHom.flat_algebraMap_iff.mpr ‹Module.Flat R' B›)), inferInstance, inferInstance, ?_, ?_⟩
   · rw [hX, ← hJ]
-    refine ⟨AlgEquiv.ofRingEquiv (f := e) fun a => ?_⟩
+    refine ⟨AlgEquiv.ofCommutes e fun a => ?_⟩
     rw [IsScalarTower.algebraMap_apply k B (B ⧸ J), IsScalarTower.algebraMap_apply k k' B,
       ← IsScalarTower.algebraMap_apply k' B (B ⧸ J)]
     exact he _

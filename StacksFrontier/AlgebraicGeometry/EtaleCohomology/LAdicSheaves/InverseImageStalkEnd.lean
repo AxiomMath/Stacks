@@ -101,7 +101,7 @@ public theorem rationalInverseImageStalkEquiv_rationalStalkEnd (F : LAdicSheaf B
         (rationalInverseImageStalkEquiv B f F x).toLinearMap := by
   apply TensorProduct.AlgebraTensorModule.ext
   intro c v
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     rationalInverseImageStalkEquiv, LAdicSheaf.rationalStalkEnd_tmul, LinearEquiv.baseChange_tmul]
   exact congrArg _ (inverseImageStalkEquiv_stalkEnd B f F x a v)
 

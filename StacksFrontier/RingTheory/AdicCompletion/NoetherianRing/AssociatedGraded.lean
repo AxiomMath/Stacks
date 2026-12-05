@@ -233,7 +233,7 @@ lemma grPiece_smul_mk (S : Type*) [CommRing S] (J : Ideal S) (n : ℕ) (c : S)
 noncomputable instance grPieceTower (S : Type*) [CommRing S] (J : Ideal S) (n : ℕ) :
     IsScalarTower S (S ⧸ J) (grPiece S J n) := by
   refine ⟨fun s q x => ?_⟩
-  induction q using Quotient.inductionOn' with
+  induction q using Quotient.inductionOn with
   | h c =>
     change (s • (Ideal.Quotient.mk J c)) • x = s • ((Ideal.Quotient.mk J c) • x)
     rw [grPiece_smul_mk]

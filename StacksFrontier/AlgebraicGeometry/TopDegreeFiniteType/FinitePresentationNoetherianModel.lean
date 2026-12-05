@@ -90,7 +90,6 @@ noncomputable def modelProjection : modelDiagram D i₀ M ⟶ Over.forget i₀ �
   app stage := pullback.fst (D.map stage.hom) M.hom
   naturality stage next transition := by
     dsimp [Over.post]
-    simp only [Over.pullback_map_left, Over.mk_left, Over.mk_hom, Over.homMk_left]
     exact pullback.lift_fst _ _ _
 
 /-- **The cone over the diagram of base changes induced by a cone over the original diagram.**

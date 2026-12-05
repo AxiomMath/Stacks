@@ -380,7 +380,7 @@ public theorem exists_comp_eq_of_ker_le {W : Type*} [AddCommGroup W] [Module K W
     rw [LinearEquiv.apply_symm_apply]
     exact Subtype.ext (LinearMap.quotKerEquivRange_apply_mk g y).symm
   rw [this]
-  simp only [h₀, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+  simp only [h₀, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
   rw [hu, Submodule.mkQ_apply, Submodule.liftQ_apply]
 
 /-- The `i`-th power of `-N^∨ : φ ↦ -(φ ∘ N)` sends `ψ` to `(-1)^i ψ ∘ N^i`. -/

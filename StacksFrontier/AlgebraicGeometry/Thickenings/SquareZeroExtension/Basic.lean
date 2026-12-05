@@ -193,9 +193,8 @@ private theorem squareZero_kernelSheafInclusion_mono
   intro Z f g h
   apply (TopCat.Sheaf.forget AddCommGrpCat X).map_injective
   ext U x
-  let U' : (Opens X)ᵒᵖ := Opposite.op U
-  apply squareZero_kernelMap_injective E U'
-  exact congrArg (fun q => q.hom.app U' x) h
+  apply squareZero_kernelMap_injective E U
+  exact congrArg (fun q => q.hom.app U x) h
 
 private noncomputable def squareZero_kernelFactorElement
     {X S : Scheme.{u}} {f : X ⟶ S} (E : SquareZeroExtension f)
@@ -267,9 +266,8 @@ private theorem squareZero_kernelFactor_fac
     squareZero_kernelFactor E q hq ≫ squareZero_kernelSheafInclusion E = q := by
   apply (TopCat.Sheaf.forget AddCommGrpCat X).map_injective
   ext U x
-  let U' : (Opens X)ᵒᵖ := Opposite.op U
-  change E.ι U' (squareZero_kernelFactorElement E q hq U' x) = q.hom.app U' x
-  exact squareZero_kernelFactorElement_spec E q hq U' x
+  change E.ι U (squareZero_kernelFactorElement E q hq U x) = q.hom.app U x
+  exact squareZero_kernelFactorElement_spec E q hq U x
 
 private theorem squareZero_kernelFactor_unique
     {X S : Scheme.{u}} {f : X ⟶ S} (E : SquareZeroExtension f)

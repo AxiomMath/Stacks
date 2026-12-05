@@ -581,8 +581,11 @@ theorem isIso_localCohomologyDerived_map_localCohomologyComparison
           f ≫ (εI.app ((Dualizing.localCohomologyFunctor A J₀ hJ₀).obj K).obj ≫
             (Dualizing.localCohomologyAdjunction A J₀ hJ₀).counit.app K)) := by
     intro J₀ hJ₀ W hWI hWJ
-    convert (localCohomology_counit_bijective J₀ hJ₀ K W hWJ).comp
-      (localCohomology_counit_bijective I hI _ W hWI) using 2
+    have h : Function.Bijective
+        (α := W ⟶ F.obj ((Dualizing.localCohomologyFunctor A J₀ hJ₀).obj K).obj) _ :=
+      (localCohomology_counit_bijective J₀ hJ₀ K W hWJ).comp
+        (localCohomology_counit_bijective I hI _ W hWI)
+    convert h using 2
     exact (Category.assoc _ _ _).symm
   have hg : g ≫ εJ'.app K = εJ.app K :=
     localCohomologyComparison_comp_counit J J' hJ hJ' hle K

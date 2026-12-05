@@ -412,7 +412,7 @@ public theorem transitionMap_completedFormsShapeLevelEquiv (hI : I.FG) (i : ℕ)
       (completedFormsShapeLevelEquiv hI i m hi).toLinearMap.comp
         (AdicCompletion.transitionMap I ↥(⋀[R]^i N) h) := by
     refine quotSmulTop_exteriorPower_hom_ext (I ^ n) fun v => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.restrictScalars_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.restrictScalars_apply,
       completedFormsShapeLevelEquiv_mk_ιMulti, adicTransitionMap_mk]
   exact congrFun (congrArg DFunLike.coe key) x
 

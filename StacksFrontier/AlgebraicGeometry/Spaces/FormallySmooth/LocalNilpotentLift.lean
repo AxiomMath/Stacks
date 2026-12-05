@@ -50,7 +50,7 @@ theorem hasFiniteLocalNilpotentSections_specOver {A' : Type u} [CommRing A']
   let e : R ≃+* Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv
   let : Algebra R₀ Γ(Spec (.of R), ⊤) := ((e : R →+* Γ(Spec (.of R), ⊤)).comp
     (algebraMap R₀ R)).toAlgebra
-  let e' : R ≃ₐ[R₀] Γ(Spec (.of R), ⊤) := { e with commutes' := fun _ => rfl }
+  let e' : R ≃ₐ[R₀] Γ(Spec (.of R), ⊤) := AlgEquiv.ofCommutes e (fun _ => rfl)
   exact ⟨R₀, inferInstance, inferInstance, (inferInstance : Algebra R₀ Γ(Spec (.of R), ⊤)), hR₀,
     Module.Finite.equiv e'.toLinearEquiv⟩
 

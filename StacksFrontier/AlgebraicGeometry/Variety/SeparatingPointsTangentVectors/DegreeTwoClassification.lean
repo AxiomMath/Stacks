@@ -255,15 +255,15 @@ theorem finrank_sections_specMap {k A : Type u} [Field k] [CommRing A]
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map ψ).appTop).hom.toAlgebra
   have hnat := Scheme.ΓSpecIso_inv_naturality ψ
   let e : Γ(Spec (.of A), ⊤) ≃ₐ[k] A :=
-    { (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv with
-      commutes' := fun r => by
+    AlgEquiv.ofCommutes (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
+      fun r => by
         have hr : algebraMap k Γ(Spec (.of A), ⊤) r = (Scheme.ΓSpecIso (.of A)).inv (ψ r) := by
           rw [RingHom.algebraMap_toAlgebra]
           exact (congrArg (fun t : CommRingCat.of k ⟶ Γ(Spec (.of A), ⊤) => t.hom r) hnat).symm
         rw [hr]
         change (Scheme.ΓSpecIso (.of A)).hom ((Scheme.ΓSpecIso (.of A)).inv (ψ r)) = _
         rw [← CommRingCat.comp_apply, Iso.inv_hom_id]
-        rfl }
+        rfl
   exact e.toLinearEquiv.finrank_eq
 
 /-- **The dual numbers over a field isomorphic to `k` are two-dimensional over `k`**, for the

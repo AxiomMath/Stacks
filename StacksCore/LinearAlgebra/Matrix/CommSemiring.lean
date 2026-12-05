@@ -34,7 +34,7 @@ literature (Plus 1990, Butkovič–Gaubert 1999) this corresponds to `p` and `q`
 namespace SubRegular
 
 /-- If `p` and `q` are sub-regular in a nontrivial semiring then `p ≠ q`. -/
-@[grind ., simp] theorem ne {R : Type*} [NonAssocSemiring R] [Nontrivial R] {p q : R}
+@[grind .] theorem ne {R : Type*} [NonAssocSemiring R] [Nontrivial R] {p q : R}
     (h : SubRegular p q) : p ≠ q :=
   fun heq ↦ one_ne_zero <| h <| by grind
 

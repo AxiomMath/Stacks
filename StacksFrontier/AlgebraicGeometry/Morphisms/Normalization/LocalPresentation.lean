@@ -237,7 +237,7 @@ theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
     (f.app U).hom.toAlgebra
   let eSA : Γ(Scheme.genericPointResidueSpectrum X, f ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
       minimalPrimes.enumResidueFieldProduct σ :=
-    AlgEquiv.ofRingEquiv (f := genericPreimageSectionsRingEquivResidueFieldProduct hU)
+    AlgEquiv.ofCommutes (genericPreimageSectionsRingEquivResidueFieldProduct hU)
       (genericPreimageSectionsRingEquivResidueFieldProduct_app hU)
   let eIC := eSA.mapIntegralClosure
   let iso1 : (f.fromNormalization ⁻¹ᵁ U).toScheme ≅

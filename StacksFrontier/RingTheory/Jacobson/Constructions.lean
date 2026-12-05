@@ -570,7 +570,7 @@ theorem exists_mul_vCapD_singleton_of_finite {R : Type*} [CommRing R]
     rw [p.isPrime.prod_le]
     rintro ⟨q, hq, hle⟩
     exact hnotle q hq hle
-  obtain ⟨g, hgprod, hgnp⟩ := IsConcreteLE.not_le_iff_exists.mp hprodnotle
+  obtain ⟨g, hgprod, hgnp⟩ := not_le_iff_exists_mem_notMem.mp hprodnotle
   refine ⟨g, hgnp, ?_⟩
   have hginq : ∀ q ∈ S, g ∈ q.asIdeal := fun q hq =>
     (Ideal.prod_le_inf.trans (Finset.inf_le (f := fun i => i.asIdeal) hq)) hgprod

@@ -38,7 +38,6 @@ result is stated without the fibredness hypotheses of the source, which makes it
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory
 
 namespace CategoryTheory

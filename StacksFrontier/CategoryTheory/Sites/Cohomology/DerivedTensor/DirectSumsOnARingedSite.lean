@@ -26,7 +26,7 @@ Removing the pins is what a consumer of [Stacks, Tag 08JJ] needs. That tag is st
 `Stacks.SheafOfModules.derivedTensorProductFunctor`, the bifunctor of
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct`, and under
 `CategoryTheory.HasDerivedCategory.standard`; that bifunctor is a *different* term from
-`Stacks.Cohomology.TorAmplitude.derTensor`, both being opaque `irreducible_def` constructions, so
+`Stacks.Cohomology.TorAmplitude.derTensor`, both built on opaque `@[no_expose]` constructions, so
 the scheme-level result says nothing about it.
 
 ## The argument

@@ -338,10 +338,10 @@ public theorem solution (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [Ad
   have : IsDirectedOrder (↥s) := ⟨fun a b ↦ by
     obtain ⟨k, hk, hak, hbk⟩ := hsdir a a.property b b.property
     exact ⟨⟨k, hk⟩, hak, hbk⟩⟩
-  set F' : ↥s ⥤ ModuleCat.{v} R := (Set.mono_coe s).functor ⋙ F
+  set F' : ↥s ⥤ ModuleCat.{v} R := (Set.subtypeVal_monotone s).functor ⋙ F
   have : ∀ i, Module.FinitePresentation R (F'.obj i) := fun i ↦ hfp _
   have hMLsys := ((F'.tfae_isMittagLefflerSystem hc').out 1 4).mp hone
-  have : Module.Flat R ((c.whisker (Set.mono_coe s).functor).pt : Type v) :=
+  have : Module.Flat R ((c.whisker (Set.subtypeVal_monotone s).functor).pt : Type v) :=
     ‹Module.Flat R M›
   exact projective_of_isColimit hc' hMLsys
 

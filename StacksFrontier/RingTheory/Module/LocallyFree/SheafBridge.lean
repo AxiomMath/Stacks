@@ -86,12 +86,8 @@ The rank-`r` variant is included as well.
 -/
 
 @[expose] public section
--- needed file-scoped: 18 declarations fail without it, e.g. `bridge_N_gamma_carrier_addEquiv`
--- and `bridge_N_gamma_csmul_val`, whose `↑(…)` coercions need `bridgeNGammaTilde` unfolded to
--- `{ f // (StructureSheaf.isLocallyFraction R M).pred f }` at `default` transparency; also
--- `bridge_N_fromTildeΓ_isIso` (`SheafOfModules.pushforward … |>.IsRightAdjoint` synthesis)
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 open AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u v

@@ -426,7 +426,7 @@ private theorem isIntegral_strictHenselization {K : Type w} [Field K]
       -- the goal is stated through `σ.toRingEquiv.symm`, hence the explicit term.
       exact (σ.symm.commutes _).symm
   let E' : U ≃ₐ[Rh] Rsh :=
-    { E.toRingEquiv with commutes' := fun a => algHom_apply_algebraMap E.toAlgHom a }
+    AlgEquiv.ofCommutes (E : U ≃+* Rsh) fun a => algHom_apply_algebraMap E.toAlgHom a
   have := hintU
   have : Algebra.IsIntegral Rh U :=
     Algebra.isIntegral_of_ringEquiv eRh.symm (RingEquiv.refl U) (RingHom.ext fun _ => rfl)
@@ -450,8 +450,8 @@ private theorem exists_quotient_tensorProduct_equiv [IsLocalRing B] [IsLocalHom 
     Nonempty (((B ⊗[A] C) ⧸ (maximalIdeal B).map (algebraMap B (B ⊗[A] C))) ≃+*
       ResidueField C) := by
   let eAB : ResidueField A ≃ₐ[A] ResidueField B :=
-    { RingEquiv.ofBijective (ResidueField.map (algebraMap A B)) hres with
-      commutes' := fun a => ResidueField.map_residue (algebraMap A B) a }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (ResidueField.map (algebraMap A B)) hres)
+      fun a => ResidueField.map_residue (algebraMap A B) a
   exact ⟨(Algebra.TensorProduct.quotIdealMapEquivQuotTensor (B ⊗[A] C)
     (maximalIdeal B)).toRingEquiv.trans
     ((Algebra.TensorProduct.cancelBaseChange A B (ResidueField B) (ResidueField B)

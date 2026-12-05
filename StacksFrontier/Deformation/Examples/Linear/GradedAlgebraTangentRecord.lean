@@ -314,9 +314,7 @@ theorem isFiberRecord_eq_of_nonempty_iso (V : FGModuleCat.{w} k)
       right_inv := hψφ
       map_mul' := φ.map.map_mul
       map_add' := φ.map.map_add
-      commutes' := fun a => by
-        have h := hsmul a 1
-        rwa [map_one φ.map, Algebra.smul_def, Algebra.smul_def, mul_one, mul_one] at h }
+      map_smul' := hsmul }
   have hΦπ : ∀ c : C, (H'.map (Φ c) : P) = (H.map c : P) := fun c =>
     congrArg (fun u => u.map c) (Over.w i.hom.val)
   exact GradedAlgebra.squareZeroRecord_eq_of_algEquiv grading gr gr'

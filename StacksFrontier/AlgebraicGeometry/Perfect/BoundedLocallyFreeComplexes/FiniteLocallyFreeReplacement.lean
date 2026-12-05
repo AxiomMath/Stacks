@@ -201,7 +201,7 @@ private lemma exists_finiteType_cycle_subobject_epi
     change Mono (image.ι (α'.app i)); infer_instance
   have hμmono : Mono μ := NatTrans.mono_of_mono_app μ
   have hgmono : Mono g := by
-    have : IsFiltered ι := isFiltered_of_directed_le_nonempty ι
+    have : IsFiltered ι := inferInstance
     have : IsConnected ι := @IsFiltered.isConnected ι inferInstance inferInstance
     have : PreservesFiniteLimits (colim (J := ι) (C := X.Modules)) := inferInstance
     have hmap : Mono ((colim (J := ι) (C := X.Modules)).map μ) :=

@@ -93,7 +93,7 @@ public theorem isTranscendentalSeparable_of_quotient_ringEquiv {k κ T L : Type*
   let fld : Field (T ⧸ I) := hfld.toField
   have htower : Algebra.IsTranscendentalSeparable k (T ⧸ I) :=
     Algebra.IsTranscendentalSeparable.trans_of_isSeparable k κ (T ⧸ I)
-  exact Algebra.IsTranscendentalSeparable.of_algEquiv { __ := e, commutes' := he }
+  exact Algebra.IsTranscendentalSeparable.of_algEquiv (AlgEquiv.ofCommutes e he)
 
 /-! ### Separability of the residue fields of the normalization -/
 

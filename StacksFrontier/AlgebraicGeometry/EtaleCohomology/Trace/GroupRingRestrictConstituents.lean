@@ -389,10 +389,10 @@ theorem powSMulRange_map_linearEquiv {L L' : Type v} [AddCommGroup L] [Module A 
   constructor
   · rintro ⟨y, hy, rfl⟩
     obtain ⟨z, rfl⟩ := mem_powSMulRange.1 hy
-    exact ⟨e z, by rw [LinearEquiv.coe_coe, map_nsmul]⟩
+    exact ⟨e z, by rw [LinearEquiv.coe_toLinearMap, map_nsmul]⟩
   · rintro ⟨z, rfl⟩
     exact ⟨ℓ ^ k • e.symm z, mem_powSMulRange.2 ⟨_, rfl⟩, by
-      rw [LinearEquiv.coe_coe, map_nsmul, LinearEquiv.apply_symm_apply]⟩
+      rw [LinearEquiv.coe_toLinearMap, map_nsmul, LinearEquiv.apply_symm_apply]⟩
 
 /-- **Isogenous lattices have the same constituents modulo `ℓ`** (Brauer–Nesbitt): if
 `ι : L₂ → L₁`, `κ : L₁ → L₂` compose to `ℓⁿ` both ways, `L₂` has no `ℓ`-torsion and `L₁ / ℓ L₁`

@@ -254,9 +254,6 @@ theorem innerUnitVal₁₂₃ (s : M.val.obj W) :
          ((etaleModulePullback.{u, u} B S hS h hh).obj
            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W s) :)
 
-set_option maxHeartbeats 400000 in
--- The statement is the type of the proof term (`type_of%`), so the term is elaborated twice,
--- once in the statement and once as the proof, which exceeds the default limit.
 /-- **The inner unit on a section is the unit of étale restriction along `h ≫ g` on that
 section.**  The threefold decomposition, then the comparison of the two direct images read as an
 iterated restriction of sheaves of sets, then the composition law of Stacks 03LQ. -/

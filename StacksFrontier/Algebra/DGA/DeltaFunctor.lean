@@ -469,9 +469,7 @@ private noncomputable def canonicalDeltaFunctor :
       (@asIso _ _ _ _ ((quasiIsomorphisms A).Q.map
         ((toHomotopyCategory A).map (coneToQuotient A S))) hInv) ?_ ?_ ?_)
     · exact (Category.comp_id _).trans (Category.id_comp _).symm
-    · exact (Category.comp_id _).trans
-        ((localization_coneInclusion_comp_coneToQuotient A S).trans
-          (Category.id_comp _).symm)
+    · exact (localization_coneInclusion_comp_coneToQuotient A S).trans (Category.id_comp _).symm
     · have hid := (CategoryTheory.shiftFunctor (derivedCategory.{u, v, w} A) (1 : ℤ)).map_id
         ((quasiIsomorphisms A).Q.mapTriangle.obj (coneTriangle S.f)).obj₁
       exact (congrArg (fun m =>

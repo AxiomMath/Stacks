@@ -109,7 +109,7 @@ public theorem det_one_sub_smul_inducedEnd (f : ℕ) (ψ : M →ₗ[R] M) (t : R
       apply LinearMap.ext
       rintro ⟨x, y⟩
       apply e.injective
-      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply]
       funext i
       refine Fin.cases ?_ (fun j => ?_) i
@@ -186,7 +186,7 @@ public theorem det_piDiag : ∀ (ι : Type w) [Fintype ι] (V : ι → Type v) [
       funext b
       obtain ⟨a, rfl⟩ := e.surjective b
       rw [LinearEquiv.conj_apply, LinearEquiv.symm_symm]
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
         piDiag_apply]
       change ψ (e a) ((Equiv.piCongrLeft V e v) (e a)) =
         (Equiv.piCongrLeft V e (fun a => ψ (e a) (v a))) (e a)
@@ -270,7 +270,7 @@ public theorem charSeries_eq_prod_of_cyclicMap_bijective (Φ : W →ₗ[R] W) (m
     refine LinearMap.ext fun w => ?_
     apply E.injective
     rw [LinearEquiv.conj_apply, LinearEquiv.symm_symm]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, E,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, E,
       LinearEquiv.ofBijective_apply, cyclicMap_apply, map_sum, piDiag_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ]

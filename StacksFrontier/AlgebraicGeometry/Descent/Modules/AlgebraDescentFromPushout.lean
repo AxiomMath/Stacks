@@ -241,11 +241,10 @@ Given pushout squares exhibiting `P` as `C ⊗[R] A` and `Q` as `A ⊗[R] C`, an
 `Φ : P ≅ Q` over `A ⊗[R] A`, this is the transition isomorphism
 `C ⊗[R] A ≃ₐ[R] A ⊗[R] C` that `ModuleCat.bijective_productMap_descentInvariants` consumes. -/
 def algebraTransitionOfPushout : (C ⊗[R] A) ≃ₐ[R] (A ⊗[R] C) :=
-  { ringTransitionOfPushout hP hQ Φ with
-    commutes' := fun r => by
-      have := ringTransitionOfPushout_algebraMap_tmul hP hQ Φ h1 h2 (algebraMap R A r) 1
-      rw [← IsScalarTower.algebraMap_apply, map_one] at this
-      exact this }
+  .ofCommutes (ringTransitionOfPushout hP hQ Φ) fun r => by
+    have := ringTransitionOfPushout_algebraMap_tmul hP hQ Φ h1 h2 (algebraMap R A r) 1
+    rw [← IsScalarTower.algebraMap_apply, map_one] at this
+    exact this
 
 /-- On elements, `ModuleCat.algebraTransitionOfPushout` agrees with the ring isomorphism
 `ModuleCat.ringTransitionOfPushout`. -/

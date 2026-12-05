@@ -512,7 +512,7 @@ add_to_ega "I 1.6.2" "special case"
 add_to_ega "I 1.6.2" "special case"
   AlgebraicGeometry.Scheme.isOpenImmersion_SpecMap_localizationAway
 add_to_ega "I 1.6.2" "special case" AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap
-add_to_ega "I 1.6.2" AlgebraicGeometry.isIso_SpecMap_stakMap_localization
+add_to_ega "I 1.6.2" AlgebraicGeometry.isIso_specMap_stalkMap_localization
 add_to_ega "I 1.6.2" "partial" IsLocalization.AtPrime.primeSpectrumOrderIso
 add_to_ega "I 1.6.2" "partial" IsLocalization.coe_primeSpectrumOrderIso_apply_coe_asIdeal
 add_to_ega "I 1.6.2" "special case" PrimeSpectrum.localization_away_isOpenEmbedding

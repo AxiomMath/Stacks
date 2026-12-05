@@ -44,7 +44,6 @@ sequence entries whose indices do not occur in that vector.
 -/
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits
 open scoped ExteriorAlgebra
 
@@ -573,7 +572,7 @@ private lemma degreeBasis_apply {R : Type u} [CommRing R] {r : ℕ}
     (f : Fin r → R) (n p : ℕ) (hp : p ≤ r) (t : {t : Finset (Fin r) // t.card = p}) :
     degreeBasis f n p hp t = (degreeIso f n p (r - p) (by omega)).hom
       (exteriorBasis R r (r - p) (complementIndex (by omega) t)) := by
-  simp only [degreeBasis, Module.Basis.reindex_apply, Module.Basis.map_apply]
+  simp only [degreeBasis, Module.Basis.reindex_apply]
   rfl
 
 private lemma cechLeg_basis {R : Type u} [CommRing R] {r : ℕ}

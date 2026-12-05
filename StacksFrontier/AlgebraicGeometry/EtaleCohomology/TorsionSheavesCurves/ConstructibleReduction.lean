@@ -304,7 +304,6 @@ theorem exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf (B : BigEtaleSite
       (Cocone.ext (asIso (Stacks.Torsion.torsionFiltrationDesc
         (SmallEtale.topology B X.obj X.property) F))
         (fun j => Stacks.Torsion.ι_torsionFiltrationDesc _ F j))
-  have : Fact Cardinal.aleph0.IsRegular := Cardinal.fact_isRegular_aleph0
   have : IsCardinalFiltered (ULift.{u + 1} ℕ) Cardinal.aleph0 :=
     (isCardinalFiltered_aleph0_iff _).2 inferInstance
   obtain ⟨m, f, hf⟩ := IsCardinalPresentable.exists_hom_of_isColimit Cardinal.aleph0 hc (𝟙 F)

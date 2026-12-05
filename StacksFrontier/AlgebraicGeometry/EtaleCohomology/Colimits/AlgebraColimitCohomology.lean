@@ -70,7 +70,7 @@ def specCone : Cone (specDiagram A B) where
 /-- **`Spec` of the colimit is the limit of the `Spec B_i` over `Spec A`.** -/
 def isLimitSpecCone [Nonempty I] [IsDirected I (· ≤ ·)] (hcB : IsColimit cB) :
     IsLimit (specCone A B cB) := by
-  haveI : IsFiltered I := isFiltered_of_directed_le_nonempty I
+  haveI : IsFiltered I := inferInstance
   haveI : IsConnected I := IsFiltered.isConnected I
   haveI : IsConnected Iᵒᵖ := isConnected_op
   have h1 : IsColimit ((Under.forget A).mapCocone cB) := isColimitOfPreserves (Under.forget A) hcB

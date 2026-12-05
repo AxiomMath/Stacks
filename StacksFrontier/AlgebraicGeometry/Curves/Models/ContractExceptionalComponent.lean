@@ -380,7 +380,7 @@ public theorem contractedGenericFiberIso_hom_fst
       S.genericFiberIso.hom ≫ pullback.fst S.X_to_R _ ≫ f := by
   simp only [contractedGenericFiberIso, Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc]
   rw [← pullback.condition, pullbackRightPullbackFstIso_inv_fst_assoc]
-  simp only [pullback.congrHom, pullback.map, Category.comp_id, asIso_hom]
+  simp only [pullback.congrHom, pullback.map, Category.comp_id]
   rw [pullback.lift_fst_assoc]
 
 /-- **Stacks Project, Tag 0C6C, the contracted model.** Let `f : X ⟶ X'` contract an

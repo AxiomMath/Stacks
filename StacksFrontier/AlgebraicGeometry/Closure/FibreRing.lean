@@ -97,7 +97,7 @@ public theorem formallySmooth_residueField_tensor_of_quotient
     Ideal.Quotient.mk_surjective.forall.2 he
   have _ : Algebra.FormallySmooth (R ⧸ maximalIdeal R)
       (B ⧸ Ideal.map (algebraMap R B) (maximalIdeal R)) :=
-    Algebra.FormallySmooth.of_equiv (AlgEquiv.ofRingEquiv (f := e) hcomm).symm
+    Algebra.FormallySmooth.of_equiv (AlgEquiv.ofCommutes e hcomm).symm
   exact (Algebra.FormallySmooth.of_equiv
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor B (maximalIdeal R)) :
       Algebra.FormallySmooth (R ⧸ maximalIdeal R) ((R ⧸ maximalIdeal R) ⊗[R] B))

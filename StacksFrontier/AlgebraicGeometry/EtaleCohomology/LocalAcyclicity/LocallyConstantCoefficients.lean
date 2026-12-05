@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
+public import Mathlib.Data.PNat.Prime
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.LocalAcyclicity.Basic
 public import StacksFrontier.CategoryTheory.Sites.LocallyConstant.Defs

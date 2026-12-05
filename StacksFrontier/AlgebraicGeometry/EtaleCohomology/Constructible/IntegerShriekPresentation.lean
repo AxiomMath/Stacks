@@ -160,8 +160,6 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- A finite locally constant sheaf of abelian groups becomes, under the equivalence with
 `ULift ℤ`-modules, a locally constant sheaf of finitely generated `ULift ℤ`-modules. This is
 `AlgebraicGeometry.isFiniteTypeLocallyConstant_moduleCatIntEquivalence` with the ring lifted into

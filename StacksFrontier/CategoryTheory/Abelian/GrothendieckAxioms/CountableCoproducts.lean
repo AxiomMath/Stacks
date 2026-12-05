@@ -68,10 +68,7 @@ telescoping retraction. As `succ : ℕ ⥤ ℕ` is final, `colim (P ∘ succ) = 
 
 @[expose] public section
 
--- Works around the isDefEq-transparency change in this Lean bump: numerous `rw`/`calc`/
--- `simp` steps over category composition rely on defeq (not syntactic) object matching.
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits
 
 namespace Stacks.CountableCoproducts

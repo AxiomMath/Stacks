@@ -175,22 +175,20 @@ private theorem sepDegree_eq_two_of_subsingleton (A : Type u) [CommRing A] [IsLo
     (Ideal.map_comap_of_surjective g hgsurj m₀.asIdeal).symm
   let ealg : (↥(integralClosure A (FractionRing (A ⧸ nilradical A))) ⧸ m₀'.asIdeal)
       ≃ₐ[ResidueField A] (↥(integralClosure A (FractionRing A)) ⧸ m₀.asIdeal) :=
-    { Ideal.quotientEquiv m₀'.asIdeal m₀.asIdeal eC.toRingEquiv hmap with
-      commutes' := by
-        intro r
-        obtain ⟨a, rfl⟩ := residue_surjective r
-        change Ideal.quotientEquiv m₀'.asIdeal m₀.asIdeal eC.toRingEquiv hmap
-            (Ideal.quotientMap m₀'.asIdeal
-              (algebraMap A ↥(integralClosure A (FractionRing (A ⧸ nilradical A))))
-              (le_of_eq (hcon m₀')) (Ideal.Quotient.mk (maximalIdeal A) a)) = _
-        rw [Ideal.quotientMap_mk]
-        change Ideal.Quotient.mk m₀.asIdeal
-            (eC (algebraMap A ↥(integralClosure A (FractionRing (A ⧸ nilradical A))) a)) = _
-        rw [eC.commutes]
-        change _ = Ideal.quotientMap m₀.asIdeal
-          (algebraMap A ↥(integralClosure A (FractionRing A))) (le_of_eq hcontract)
-          (Ideal.Quotient.mk (maximalIdeal A) a)
-        rw [Ideal.quotientMap_mk] }
+    AlgEquiv.ofCommutes (Ideal.quotientEquiv m₀'.asIdeal m₀.asIdeal eC.toRingEquiv hmap) fun r => by
+      obtain ⟨a, rfl⟩ := residue_surjective r
+      change Ideal.quotientEquiv m₀'.asIdeal m₀.asIdeal eC.toRingEquiv hmap
+          (Ideal.quotientMap m₀'.asIdeal
+            (algebraMap A ↥(integralClosure A (FractionRing (A ⧸ nilradical A))))
+            (le_of_eq (hcon m₀')) (Ideal.Quotient.mk (maximalIdeal A) a)) = _
+      rw [Ideal.quotientMap_mk]
+      change Ideal.Quotient.mk m₀.asIdeal
+          (eC (algebraMap A ↥(integralClosure A (FractionRing (A ⧸ nilradical A))) a)) = _
+      rw [eC.commutes]
+      change _ = Ideal.quotientMap m₀.asIdeal
+        (algebraMap A ↥(integralClosure A (FractionRing A))) (le_of_eq hcontract)
+        (Ideal.Quotient.mk (maximalIdeal A) a)
+      rw [Ideal.quotientMap_mk]
   rwa [← Field.sepDegree_eq_of_equiv _ _ _ ealg]
 
 /-! ### Two abstract criteria for separability of the fibre -/

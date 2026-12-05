@@ -123,7 +123,7 @@ theorem LinearMap.exists_comp_eq_of_finitePresentation {K P : Type*} [CommRing K
   refine ⟨j, (LinearMap.ker π).liftQ (φ j hi₀j) hker ∘ₗ
     (π.quotKerEquivOfSurjective hπ).symm.toLinearMap, LinearMap.ext fun p => ?_⟩
   obtain ⟨x, rfl⟩ := hπ p
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply, ← LinearMap.comp_apply,
     hφ, LinearMap.comp_apply]
 

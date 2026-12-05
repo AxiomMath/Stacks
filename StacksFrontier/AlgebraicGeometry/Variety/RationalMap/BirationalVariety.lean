@@ -67,8 +67,8 @@ noncomputable def Variety.rationalFunctionsAlgEquivFunctionField (X : Variety k)
   letI : Algebra k (Stacks.Chow.rationalFunctions X.toScheme) :=
     ((Stacks.Chow.ofSectionRingHom X.toScheme ⟨⊤, dense_univ⟩).comp
       ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
-  refine AlgEquiv.ofRingEquiv
-    (f := (Stacks.Chow.rationalFunctionsEquivFunctionField X.toScheme).val) ?_
+  refine AlgEquiv.ofCommutes
+    (Stacks.Chow.rationalFunctionsEquivFunctionField X.toScheme).val ?_
   intro a
   change (Stacks.Chow.rationalFunctionsEquivFunctionField X.toScheme).val
       (((Stacks.Chow.ofSectionRingHom X.toScheme ⟨⊤, dense_univ⟩).comp

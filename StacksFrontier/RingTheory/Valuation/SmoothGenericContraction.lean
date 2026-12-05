@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import StacksFrontier.Algebra.Module.ContentIdeal
 public import StacksFrontier.Algebra.Module.Projective.Invertible
@@ -360,7 +361,7 @@ private theorem flat_quotient_comap_generic
     intro r hr
     apply IsSMulRegular.of_right_eq_zero_of_smul
     intro q
-    refine Quotient.inductionOn' q ?_
+    refine Quotient.inductionOn q ?_
     intro x hx
     apply Ideal.Quotient.eq_zero_iff_mem.mpr
     have hxJ : algebraMap R A r * x ∈ J := by

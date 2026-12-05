@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Flat.FiniteTypeOpenLocus
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Flat.PointwiseOpenLocus
 public import StacksFrontier.RingTheory.Flat.FlatLocusFiniteTypeAlgebra

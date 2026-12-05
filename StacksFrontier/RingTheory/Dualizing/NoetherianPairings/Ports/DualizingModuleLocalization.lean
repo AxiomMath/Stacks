@@ -164,7 +164,7 @@ private theorem baseChangeTargetEquiv_tmul
   have hone : baseChangeTargetEquiv f ((1 : Af) ⊗ₜ[A] b) = b :=
     (baseChangeTargetEquiv f).commutes b
   have hleft : baseChangeTargetEquiv f (a ⊗ₜ[A] (1 : B)) = algebraMap Af B a :=
-    (AlgEquiv.restrictScalars Af (baseChangeTargetEquiv f)).commutes a
+    (AlgEquiv.restrictScalars Af (baseChangeTargetEquiv (A := A) (B := B) (Af := Af) f)).commutes a
   rw [hsplit, map_mul, hone, hleft]
 
 /-- If the comparison of `F` with `G` sends `x` to `y`, then comparing `F` with a third
@@ -287,7 +287,7 @@ public theorem dualizingModule_equiv_of_isLocalization_away_trans
       (algebraMap Pe.middle B) fun xa c => by
         have hinner : algebraMap Pf.middle B ((1 : Af) ⊗ₜ[A] c) = algebraMap F.middle B c := by
           change baseChangeTargetEquiv f ((1 : Af) ⊗ₜ[A] algebraMap F.middle B c) = _
-          exact (baseChangeTargetEquiv f).commutes _
+          exact (baseChangeTargetEquiv (A := A) (B := B) (Af := Af) f).commutes _
         have hL : algebraMap Pff.middle B (xa ⊗ₜ[Af] ((1 : Af) ⊗ₜ[A] c)) =
             algebraMap Aff B xa * algebraMap F.middle B c := by
           change baseChangeTargetEquiv f'

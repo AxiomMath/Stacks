@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Filtered.Connected
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Subobject.Limits
@@ -550,7 +551,7 @@ private theorem constantPresheafMap_ext_one (Y : TopCat.{u})
       α.app (op (⊤ : Opens Y)) n = β.app (op (⊤ : Opens Y)) n := fun n =>
     (apply_eq_zsmul_one (α.app _) n).trans
       ((congrArg (n.down • ·) h).trans (apply_eq_zsmul_one (β.app _) n).symm)
-  ext V n
+  ext ⟨V⟩ n
   let i : (op (⊤ : Opens Y)) ⟶ op V :=
     (homOfLE (le_top : V ≤ ⊤)).op
   have hα := NatTrans.naturality_apply α i n

@@ -449,7 +449,7 @@ public noncomputable def twoWedge {Omega : Type*} [AddCommGroup Omega] [Module B
     (x : ⋀[B]^2 Omega) (y : ⋀[B]^i Omega) :
     (twoWedge i x y : ExteriorAlgebra B Omega) =
       (x : ExteriorAlgebra B Omega) * (y : ExteriorAlgebra B Omega) := by
-  rw [twoWedge, LinearMap.compr₂_apply, LinearEquiv.coe_coe, exteriorPower.coe_degCongr,
+  rw [twoWedge, LinearMap.compr₂_apply, LinearEquiv.coe_toLinearMap, exteriorPower.coe_degCongr,
     exteriorPower.wedgeMul_apply_coe]
 
 /-- **The graded Leibniz rule against a one-form, as an identity of forms**:

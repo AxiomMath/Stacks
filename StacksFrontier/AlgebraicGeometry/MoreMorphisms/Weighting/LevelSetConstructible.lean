@@ -280,7 +280,7 @@ theorem finSepDegree_eq_one_of_isIso_residueFieldMap
     change ((asIso (f.residueFieldMap x)).inv.hom).comp
       (f.residueFieldMap x).hom = RingHom.id K
     exact congrArg CommRingCat.Hom.hom (Iso.hom_inv_id (asIso (f.residueFieldMap x)))
-  let ae : L ≃ₐ[K] K := AlgEquiv.ofRingEquiv (f := e) (fun a => DFunLike.congr_fun hRing a)
+  let ae : L ≃ₐ[K] K := AlgEquiv.ofCommutes e (fun a => DFunLike.congr_fun hRing a)
   simpa [K, L, Field.finSepDegree_self] using (Field.finSepDegree_eq_of_equiv K L K ae)
 
 /-- A section `s` of `p` satisfies `p (s y) = y`. -/

@@ -342,9 +342,6 @@ private noncomputable abbrev tensorIsoOfKFlatLeft
     (DerivedInternalHom.Model.adjunction R).tensorIso L K hK ≪≫
     DerivedCategory.Q.mapIso (β_ L K)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 /-- The comparison for a K-flat left factor is natural in both complex variables. -/
 private theorem tensorIsoOfKFlatLeft_naturality
     (K K' L L' : CochainComplex (ModuleCat R) ℤ)

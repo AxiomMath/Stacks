@@ -197,8 +197,8 @@ private noncomputable def restrictedChartAlgEquiv
   let Bu := (f ⁻¹ᵁ U).toScheme.presheaf.obj (Opposite.op ((f ∣_ U) ⁻¹ᵁ V))
   letI : Algebra A Bx := (f.app Vx).hom.toAlgebra
   letI : Algebra A Bu := (f ∣_ U).app V |>.hom.toAlgebra
-  let eAlg : Bx ≃ₐ[A] Bu := AlgEquiv.ofRingEquiv
-    (f := commRingIsoToRingEquiv (restrictedSectionsIso f U V))
+  let eAlg : Bx ≃ₐ[A] Bu := AlgEquiv.ofCommutes
+    (commRingIsoToRingEquiv (restrictedSectionsIso f U V))
     (restrictedSectionsIso_hom_apply f U V)
   letI : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
   have hVx : IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
@@ -508,7 +508,7 @@ private theorem restrictedChartIso_fromSource
   have hdomx := specSectionsMap_dominant f Vx hVx
   have hdomu := specSectionsMap_dominant (f ∣_ U) V hV
   let eBase : Bx ≃ₐ[A] Bu :=
-    AlgEquiv.ofRingEquiv (f := eB) (restrictedSectionsIso_hom_apply f U V)
+    AlgEquiv.ofCommutes eB (restrictedSectionsIso_hom_apply f U V)
   have hWNVal (x : Nx) : ((eAlg x : Nu) : Bu) = eB (x : Bx) := by
     change ((relativeWeakNormalizationAlgEquiv eBase hdomx hdomu x : Nu) : Bu) = _
     exact relativeWeakNormalizationAlgEquiv_apply_val eBase hdomx hdomu x

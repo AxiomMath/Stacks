@@ -69,8 +69,7 @@ theorem tensorBaseChange (A' A P' Pg' : Type u) [CommRing A'] [CommRing A] [Comm
     | add p q hp hq => rw [map_add, map_add, hp, hq, map_add]
   exact IsLocalization.isLocalization_of_algEquiv
     (Submonoid.powers (algebraMap P' (TensorProduct A' P' A) g))
-    (AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.cancelBaseChange A' P' P' Pg' A).toRingEquiv) hΦ)
+    (AlgEquiv.ofCommutes (Algebra.TensorProduct.cancelBaseChange A' P' P' Pg' A).toRingEquiv hΦ)
 
 end IsLocalization.Away
 

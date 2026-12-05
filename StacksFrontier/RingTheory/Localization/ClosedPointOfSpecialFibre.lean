@@ -54,12 +54,8 @@ A prime `q ⊆ R[x_1, …, x_n]` is in *good position* if `q ⊔ 𝔪_R R[x_1, �
 -/
 
 @[expose] public section
--- needed file-wide: `isLocalizationOfQuotientMap_comp`, `quotKerAlgEquivOfSurjective_mk`,
--- `loc_of_quot_of_lift` and `exists_isLocalizationOfQuotientMap` all rewrite through the
--- `Ideal.Quotient`/`Localization` `IsScalarTower` coercions, which only unfold with defeq
--- transparency relaxed.
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 universe u v
 
 /-! ### Localizations of quotients -/

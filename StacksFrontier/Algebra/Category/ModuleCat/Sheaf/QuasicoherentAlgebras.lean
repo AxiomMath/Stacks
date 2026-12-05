@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import Mathlib.Topology.Sheaves.Module
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FreePowerPresentation
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.QuasicoherentGradedCoprod

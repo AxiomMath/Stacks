@@ -543,8 +543,8 @@ theorem uliftIsPushoutSquare {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : T
   -- move the fourth corner, then the two legs, then the base
   have step1 : Algebra.IsPushout S S' T (ULift.{max v uS uT uSp uTp} T') :=
     Algebra.IsPushout.of_equiv
-      (AlgEquiv.ofRingEquiv
-        (f := (ULift.ringEquiv : ULift.{max v uS uT uSp uTp} T' ≃+* T').symm) fun _ => rfl)
+      (AlgEquiv.ofCommutes
+        (ULift.ringEquiv : ULift.{max v uS uT uSp uTp} T' ≃+* T').symm fun _ => rfl)
       (RingHom.ext fun _ => rfl)
   have step2 : Algebra.IsPushout S S' (ULift.{max v uS uT uSp uTp} T)
       (ULift.{max v uS uT uSp uTp} T') :=

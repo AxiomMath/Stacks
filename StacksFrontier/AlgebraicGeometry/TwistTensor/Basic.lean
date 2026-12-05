@@ -103,7 +103,7 @@ lemma map_lid_tensorLocalization (P : Submonoid S) (u v : LocalizedModule P S) :
     induction v using LocalizedModule.induction_on with
     | h y t =>
       rw [tensorLocalizationEquivOverLocalization_mk, LocalizedModule.map_mk,
-        LinearEquiv.coe_coe, TensorProduct.lid_tmul, smul_eq_mul]
+        LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul, smul_eq_mul]
       exact (Localization.mk_mul _ _ _ _).symm
 
 variable {p q : S} {e d : ℕ}

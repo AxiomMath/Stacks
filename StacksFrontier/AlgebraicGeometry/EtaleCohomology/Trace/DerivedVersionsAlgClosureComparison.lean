@@ -155,7 +155,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (g : Y ⟶ X) [ConnectedSpace X
 the restriction of `ρ` along `π₁(Y, y₀) ⟶ π₁(X, g(y₀)) = π₁(X, x)` is `g⁻¹ ℱ_ρ`. -/
 def representationSheafPullbackIsoOfEq {x : GeometricPoint X.obj} (h : y₀.map g.hom = x) :
     finiteTypeContinuousModuleRes.{0, u + 1, u + 1} Λ
-        ((ContinuousMonoidHom.toContinuousMonoidHom
+        ((ContinuousMonoidHom.ofClass
           (etaleFundamentalGroupContinuousMulEquivOfEq h)).comp
           (etaleFundamentalGroupMap g.hom y₀)) ⋙
         representationSheaf.{u, 0} B Y y₀ Λ ≅

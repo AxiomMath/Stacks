@@ -179,13 +179,8 @@ theorem isLocalization_pi_stalk_genericPoints_top {X : Scheme.{u}} [IsAffine X]
     (show (∀ η : {η : genericPoints X // η.val ∈ (⊤ : X.Opens)}, X.presheaf.stalk η.val.val)
         ≃ₐ[Γ(X, ⊤)]
         (∀ η : genericPoints X, X.presheaf.stalk η.val) from
-      { toFun := fun s η => s ⟨η, trivial⟩
-        invFun := fun s η => s η.val
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl })
+      AlgEquiv.piCongrLeft Γ(X, ⊤) (fun η : genericPoints X => X.presheaf.stalk η.val)
+        (Equiv.subtypeUnivEquiv fun _ => trivial))
 
 /-- **The affine-chart computation.** Let `X` be an affine scheme whose weakly associated points
 are generic points of irreducible components and whose quasi-compact opens have finitely many
@@ -227,14 +222,12 @@ theorem isLocalization_pi_sections_of_genericPoints {ι : Type*} (X : Scheme.{u}
       ConcreteCategory.bijective_of_isIso ((f z.1).stalkMap z.2)).comp
         (RingEquiv.piCongrLeft (fun η : genericPoints X => X.presheaf.stalk η.val) e).symm.bijective
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors Γ(X, ⊤))
-    { __ := (RingEquiv.ofBijective a ha).trans G.symm
-      commutes' := by
-        intro r
-        refine G.injective ?_
-        change G (G.symm (a (algebraMap Γ(X, ⊤) _ r))) = G (algebraMap Γ(X, ⊤) _ r)
-        rw [G.apply_symm_apply]
-        funext z
-        exact (f z.1).germ_stalkMap_apply ⊤ z.2 trivial r }
+    (AlgEquiv.ofCommutes ((RingEquiv.ofBijective a ha).trans G.symm) fun r => by
+      refine G.injective ?_
+      change G (G.symm (a (algebraMap Γ(X, ⊤) _ r))) = G (algebraMap Γ(X, ⊤) _ r)
+      rw [G.apply_symm_apply]
+      funext z
+      exact (f z.1).germ_stalkMap_apply ⊤ z.2 trivial r)
 
 end AlgebraicGeometry
 

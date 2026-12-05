@@ -26,7 +26,6 @@ surjective, and the stackification of `u_p 𝒮'` is the stackification of `u_p 
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
@@ -72,19 +71,12 @@ theorem locallyEqual_pullbackFiberHom
   intro A B m₁ m₂ h
   obtain ⟨a, ψ, rfl⟩ := Comma.exists_fiberObj_eq p u W A
   obtain ⟨b, ω, rfl⟩ := Comma.exists_fiberObj_eq p u W B
-  have hn : ∀ m : Comma.fiberObj p u W a ψ ⟶ Comma.fiberObj p u W b ω,
-      (Comma.pullbackProj p u).map (Functor.Fiber.fiberInclusion.map m) = 𝟙 W := fun m ↦ by
-    have : (Comma.pullbackProj p u).IsHomLift (𝟙 W)
-      (Functor.Fiber.fiberInclusion.map m) := m.property
-    exact (IsHomLift.eq_of_isHomLift (Comma.pullbackProj p u)
-      (a := (Comma.fiberObj p u W a ψ).val) (b := (Comma.fiberObj p u W b ω).val) (𝟙 W)
-      (Functor.Fiber.fiberInclusion.map m)).symm
   have hΨn : (pullbackLocalizationMap u hGG).map (Functor.Fiber.fiberInclusion.map m₁) =
       (pullbackLocalizationMap u hGG).map (Functor.Fiber.fiberInclusion.map m₂) :=
     congrArg Functor.Fiber.fiberInclusion.map h
   obtain ⟨T, hT, hTeq⟩ := locallyEqual_of_pullbackLocalizationMap_map_eq u p p' J K hu hGG hinj
-    ψ ω (Functor.Fiber.fiberInclusion.map m₁) (Functor.Fiber.fiberInclusion.map m₂) (hn m₁)
-    (hn m₂) hΨn
+    ψ ω (Functor.Fiber.fiberInclusion.map m₁) (Functor.Fiber.fiberInclusion.map m₂) m₁.property
+    m₂.property hΨn
   refine ⟨T, hT, ?_⟩
   intro W' β hβ
   refine (Functor.pullbackFiberHom_uniq m₁ β (Functor.pullbackFiberHom m₂ β) ?_).symm
@@ -192,8 +184,7 @@ theorem localEssSurj_pullbackLocalizationMap
   have : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
   rintro V ⟨W, hW⟩
   obtain ⟨Y, rfl⟩ : ∃ Y, (Comma.idBaseStronglyCartesian p' u).Q.obj Y = W :=
-    ⟨_, (Localization.Construction.objEquiv
-      (Comma.idBaseStronglyCartesian p' u)).apply_symm_apply W⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ W⟩
   obtain ⟨V₀, a, ψ⟩ := Y
   have hV : V₀ = V := (Comma.pullbackProj_obj p' u (Comma.mk V₀ a ψ)).symm.trans hW
   subst hV

@@ -223,7 +223,7 @@ theorem exists_ramificationIdx_eq (hn : 2 ≤ n) (hπ : Irreducible π) :
       m.LiesOver (IsLocalRing.maximalIdeal A) ∧
       (∀ m' : Ideal (A1 K π n), m'.IsMaximal →
         m'.LiesOver (IsLocalRing.maximalIdeal A) → m' = m) ∧
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m = n := by
+      m.ramificationIdx A = n := by
   have hn1 : 1 ≤ n := by omega
   have := fact_irreducible_kummerPoly K π n hn hπ
   have hdvr : IsDiscreteValuationRing (A1 K π n) := isDiscreteValuationRing_A1 K π n hn hπ
@@ -238,8 +238,8 @@ theorem exists_ramificationIdx_eq (hn : 2 ≤ n) (hπ : Irreducible π) :
       push_cast [hπ']; rfl
     rw [hcoe, piRoot_pow]
     rfl
-  refine ⟨m, IsLocalRing.maximalIdeal.isMaximal _, ?_, ?_, ?_⟩
-  · refine ⟨?_⟩
+  have hlies : m.LiesOver (IsLocalRing.maximalIdeal A) := by
+    refine ⟨?_⟩
     have hle : IsLocalRing.maximalIdeal A ≤ Ideal.under A m := by
       rw [hπ.maximalIdeal_eq, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe,
         Ideal.mem_under, hmspan, Ideal.mem_span_singleton]
@@ -252,25 +252,15 @@ theorem exists_ramificationIdx_eq (hn : 2 ≤ n) (hπ : Irreducible π) :
       exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top (Ideal.eq_top_of_unit_mem _ _ 1 h1
           (one_mul 1))
     exact ((IsLocalRing.maximalIdeal.isMaximal A).eq_of_le hne hle)
-  · intro m' hm'max _
-    exact IsLocalRing.eq_maximalIdeal hm'max
-  · have hmapeq : Ideal.map (algebraMap A (A1 K π n)) (IsLocalRing.maximalIdeal A) = m ^ n := by
-      rw [hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton, hmspan,
-        Ideal.span_singleton_pow, hpow]
-    apply Ideal.ramificationIdx'_spec
-    · rw [hmapeq]
-    · rw [hmapeq]
-      rw [hmspan, Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-        Ideal.span_singleton_le_span_singleton]
-      intro hdvd
-      obtain ⟨c, hc⟩ := hdvd
-      have hne0 : (π' ^ n : A1 K π n) ≠ 0 := pow_ne_zero _ hirr.ne_zero
-      have hcancel : π' * c = 1 := by
-        apply mul_left_cancel₀ hne0
-        rw [mul_one]
-        conv_rhs => rw [hc]
-        rw [pow_succ]; ring
-      exact hirr.not_isUnit (IsUnit.of_mul_eq_one c hcancel)
+  refine ⟨m, IsLocalRing.maximalIdeal.isMaximal _, hlies,
+    fun m' hm'max _ ↦ IsLocalRing.eq_maximalIdeal hm'max, ?_⟩
+  have hmapeq : Ideal.map (algebraMap A (A1 K π n)) (IsLocalRing.maximalIdeal A) = m ^ n := by
+    rw [hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton, hmspan,
+      Ideal.span_singleton_pow, hpow]
+  have hm0 : m ≠ ⊥ := IsDiscreteValuationRing.not_a_field _
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal A) m
+    (hmapeq ▸ pow_ne_zero n hm0), hmapeq,
+    multiplicity_pow_self_of_prime (Ideal.prime_of_isPrime hm0 inferInstance)]
 
 /-- `K_1 / K` is totally ramified with respect to `A`, whatever the residue characteristic of
 `A`. -/

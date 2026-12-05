@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.FourierDeligne.RelativeKernelVanishing
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.FourierDeligne.FourierOffAntidiagonalCoordinates
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.FourierDeligne.KernelSupport

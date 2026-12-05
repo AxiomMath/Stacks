@@ -330,7 +330,7 @@ private theorem cechModSectionsEquiv_naturality {X : Scheme.{u}} [IsAffine X] {c
       (Cech.isUnit_algebraMap f Γ(F, ⊤) h
         (LocalizedModule.mkLinearMap (Cech.cechSub f t) Γ(F, ⊤)))
     ext m
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Cech.cechι_mk]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Cech.cechι_mk]
     apply eT.injective
     simp only [LinearEquiv.apply_symm_apply]
     change cechModSectionsEquiv f F t _ =

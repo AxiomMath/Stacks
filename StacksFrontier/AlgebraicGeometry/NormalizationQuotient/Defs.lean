@@ -171,12 +171,10 @@ public theorem normalizationModuleStalkMap_epi_iff_ringStalkMap_surjective (X : 
 reduction is the total ring of fractions. -/
 public noncomputable def reductionFractionRingAlgEquivSelf (A : Type u) [CommRing A]
     [IsReduced A] :
-    letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
     FractionRing (A ⧸ nilradical A) ≃ₐ[A] FractionRing A :=
-  letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
   let hq : A ⧸ nilradical A ≃+* A :=
     (Ideal.quotEquivOfEq (nilradical_eq_bot_iff.2 inferInstance)).trans (RingEquiv.quotientBot A)
-  AlgEquiv.ofRingEquiv (f := IsFractionRing.ringEquivOfRingEquiv hq) fun a => by
+  AlgEquiv.ofCommutes (IsFractionRing.ringEquivOfRingEquiv hq) fun a => by
     change IsFractionRing.ringEquivOfRingEquiv hq
         (algebraMap (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A))
           (Ideal.Quotient.mk (nilradical A) a)) = algebraMap A (FractionRing A) a
@@ -196,11 +194,13 @@ public noncomputable def normalizationStalkAlgEquivIntegralClosureSelf (X : Sche
   letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
   letI : IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
+  have hc := (reductionFractionRingAlgEquivSelf (X.presheaf.stalk x)).commutes
   letI : Algebra (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
     (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
   (normalizationStalkAlgEquivIntegralClosureFractionRing X hX x).trans
-    (reductionFractionRingAlgEquivSelf (X.presheaf.stalk x)).mapIntegralClosure
+    (AlgEquiv.ofCommutes (reductionFractionRingAlgEquivSelf (X.presheaf.stalk x) : _ ≃+* _)
+      hc).mapIntegralClosure
 
 /-- On a reduced scheme the stalk of the ring map to the normalization is injective: it is the
 inclusion of a local ring into its integral closure in its total ring of fractions. -/

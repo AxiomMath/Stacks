@@ -195,7 +195,7 @@ private lemma one_le_ringKrullDim_quotient_of_no_quasiFiniteAt
     ext x
     simp
   let β : ResidueField R ≃ₐ[R] (maximalIdeal R).ResidueField :=
-    AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hkerres.symm).trans
+    AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hkerres.symm).trans
       (RingHom.quotientKerEquivOfSurjective hsurjres)) (fun _ => rfl)
   let Φ : (ResidueField R ⊗[R] B) ≃ₐ[R] (maximalIdeal R).Fiber B :=
     Algebra.TensorProduct.congr β AlgEquiv.refl

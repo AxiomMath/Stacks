@@ -1,8 +1,8 @@
 module
 
+public import StacksFrontier.CategoryTheory.Sites.Hypercovering.ConstantPowerMatching
 public import StacksFrontier.Deformation.Artin.Versality.FormalObjectApproximation.ResidueFieldTransport
 import StacksFrontier.CategoryTheory.FiberedCategory.HomLift
-import StacksFrontier.CategoryTheory.Sites.Hypercovering.ConstantPowerMatching
 
 /-!
 # Algebraization of a versal formal object: second-order descent
@@ -255,7 +255,7 @@ theorem exists_algEquiv_of_fieldPoint_iso
     rw [← hε₀', ← Spec.map_comp, ← CommRingCat.ofHom_comp] at h
     have h2 := Spec.map_injective h
     exact congrArg (fun m : CommRingCat.of Λ ⟶ CommRingCat.of k => m.hom) h2
-  refine ⟨AlgEquiv.ofRingEquiv (f := ε₀) (fun r => ?_), ?_⟩
+  refine ⟨AlgEquiv.ofCommutes ε₀ (fun r => ?_), ?_⟩
   · exact congrArg (fun m : Λ →+* k => m r) hring
   · change w = _
     exact hε₀'.symm

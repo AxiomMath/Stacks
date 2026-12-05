@@ -57,7 +57,6 @@ universe u r
 namespace AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 variable (B : BigEtaleSite.{u})
 

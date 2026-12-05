@@ -85,10 +85,6 @@ namespace AddCommGrpCat
 
 attribute [local instance] AddCommGrpCat.monoidalCategory AddCommGrpCat.braidedCategoryGeneral
 
-/-- The universe-lifted integers are a domain. -/
-lemma isDomain_uliftInt : IsDomain (ULiftInt.{w}) :=
-  MulEquiv.isDomain ℤ ULift.ringEquiv.toMulEquiv
-
 /-- The universe-lifted integers are a principal ideal ring. -/
 lemma isPrincipalIdealRing_uliftInt_unconditional : IsPrincipalIdealRing (ULiftInt.{w}) :=
   IsPrincipalIdealRing.of_surjective (ULift.ringEquiv.{0, w} (R := ℤ)).symm
@@ -98,7 +94,6 @@ lemma isPrincipalIdealRing_uliftInt_unconditional : IsPrincipalIdealRing (ULiftI
 is a monomorphism is flat. -/
 lemma flat_of_mono_zsmul (M : ModuleCat.{w} ULiftInt.{w})
     (hM : ∀ n : ℤ, n ≠ 0 → Mono (n • 𝟙 M)) : Module.Flat ULiftInt.{w} M := by
-  have := isDomain_uliftInt.{w}
   have := isPrincipalIdealRing_uliftInt_unconditional.{w}
   rw [Module.Flat.flat_iff_torsion_eq_bot_of_isBezout, eq_bot_iff]
   intro x hx
@@ -415,7 +410,7 @@ theorem isFlat_colimit {J : Type*} [Category J]
   refine (isFlat_iff_mono_zsmul _).2 fun n hn ↦ ?_
   have h : n • 𝟙 (colimit D) = colim.map (n • 𝟙 D) := by
     refine colimit.hom_ext fun j ↦ ?_
-    simp
+    simp [NatTrans.app_zsmul]
   have : Mono (n • 𝟙 D) := by
     have (j : J) : Mono ((n • 𝟙 D).app j) := mono_zsmul_of_isFlat (hD j) n hn
     exact NatTrans.mono_of_mono_app _

@@ -5,8 +5,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Tensoring a short exact sequence with flat quotient
 
@@ -39,6 +37,7 @@ theorem rTensor_injective_iff_lTensor
     Function.Injective (LinearMap.rTensor M f) ↔ Function.Injective (LinearMap.lTensor M f) :=
   (LinearMap.lTensor_inj_iff_rTensor_inj M f).symm
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `0 → F'' → F' → F → 0` is a short exact sequence of `R`-modules with `F` flat, then the
 character-module dual `CharacterModule.dual a` of the injection `a : F'' → F'` has a linear
 section. -/

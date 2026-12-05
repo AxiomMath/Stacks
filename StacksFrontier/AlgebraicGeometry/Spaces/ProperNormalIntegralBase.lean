@@ -72,16 +72,16 @@ theorem isFractionRing_appTop_fromSpecResidueField_genericPoint (T : Scheme.{u})
     refine ⟨?_, IsLocalRing.residue_surjective⟩
     exact (IsLocalRing.residue T.functionField).injective
   let e : T.functionField ≃ₐ[Γ(T, ⊤)] Γ(Spec (T.residueField (genericPoint T)), ⊤) :=
-    { (RingEquiv.ofBijective _ hres).trans
-        (Scheme.ΓSpecIso (T.residueField (genericPoint T))).symm.commRingCatIsoToRingEquiv with
-      commutes' := fun a => by
+    AlgEquiv.ofCommutes ((RingEquiv.ofBijective _ hres).trans
+        (Scheme.ΓSpecIso (T.residueField (genericPoint T))).symm.commRingCatIsoToRingEquiv)
+      fun a => by
         change (Scheme.ΓSpecIso (T.residueField (genericPoint T))).inv.hom
             ((T.residue (genericPoint T)).hom ((T.germToFunctionField ⊤).hom a)) =
           (T.fromSpecResidueField (genericPoint T)).appTop.hom a
         simp only [Scheme.fromSpecResidueField, Scheme.Hom.comp_appTop, Scheme.fromSpecStalk_appTop,
           Scheme.germToFunctionField]
         exact congrArg (fun φ => φ.hom ((T.presheaf.germ ⊤ (genericPoint T) trivial).hom a))
-          (Scheme.ΓSpecIso_inv_naturality (T.residue (genericPoint T))) }
+          (Scheme.ΓSpecIso_inv_naturality (T.residue (genericPoint T)))
   exact IsFractionRing.of_algEquiv e
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}

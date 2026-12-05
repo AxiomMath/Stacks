@@ -150,8 +150,6 @@ private lemma postcomp_quasiIso_of_isKProjective {R : Type u} [CommRing R]
     StacksDraft.DerivedHom.Construction.homClassesMap_postcomp_toHom] using
     (hP _ hf).comp (CohomologyClass.toHom_bijective P L n)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- formerly a file-wide option; which declarations need it was not determined
 set_option backward.isDefEq.respectTransparency false in
 private lemma homCxMap_eq_precomp_postcomp {R : Type u} [CommRing R]
     (P P' L L' : C R) (f : P' ⟶ P) (g : L ⟶ L') :
@@ -424,7 +422,6 @@ namespace StacksDraft.DerivedHom
 namespace DerivedInternalHom.Model
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- Composition of derived internal Homs, precomposed with the tensor product of `a` and `b`, is
 the transpose of the composite of `a`, precomposition with the transpose of `b`, and the inverse of
 the currying isomorphism. -/
@@ -464,8 +461,6 @@ open CochainComplex HomComplex
 
 variable {R : Type u} [CommRing R]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- formerly a file-wide option; which declarations need it was not determined
 /-- The morphism of complexes `K ⊗ L ⟶ M` corresponding to a morphism `K ⟶ Hom(L, M)` under
 currying. -/
 def uncurry {K L M : CochainComplex (ModuleCat R) ℤ}

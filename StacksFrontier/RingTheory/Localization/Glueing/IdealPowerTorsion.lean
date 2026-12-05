@@ -146,7 +146,7 @@ private lemma unitMap_surjective_of_annihilator
       exact ⟨x + y, by simp⟩
   | tmul m s =>
       obtain ⟨r, hr⟩ := hq (Ideal.Quotient.mk _ s)
-      induction r using Quotient.inductionOn' with
+      induction r using Quotient.inductionOn with
       | _ r =>
         refine ⟨r • m, ?_⟩
         change (r • m) ⊗ₜ[R] (1 : S) = m ⊗ₜ[R] s
@@ -194,7 +194,7 @@ private lemma bijective_unitMap_of_annihilator
   let e : TensorProduct R (R ⧸ I) S ≃ₗ[R] S ⧸ I.map (algebraMap R S) :=
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S I).symm.toLinearEquiv.restrictScalars R
   have he (x : R ⧸ I) : e (unitMap R S (R ⧸ I) x) = q x := by
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | _ x =>
       change (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S I).symm
         (Ideal.Quotient.mk I x ⊗ₜ[R] (1 : S)) =
@@ -354,7 +354,7 @@ theorem baseChange_bijective_iff_quotientMap_bijective
   let e : TensorProduct R (R ⧸ I) S ≃ₗ[R] S ⧸ I.map (algebraMap R S) :=
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S I).symm.toLinearEquiv.restrictScalars R
   have he (x : R ⧸ I) : e (unitMap R S (R ⧸ I) x) = q x := by
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | _ x =>
       change (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S I).symm
         (Ideal.Quotient.mk I x ⊗ₜ[R] (1 : S)) = q (Ideal.Quotient.mk I x)
@@ -378,7 +378,7 @@ theorem baseChange_bijective_iff_quotientMap_bijective
       intro a ha
       rcases x with ⟨x⟩
       apply ULift.ext
-      induction x using Quotient.inductionOn' with
+      induction x using Quotient.inductionOn with
       | _ x =>
         change Ideal.Quotient.mk I (a * x) = 0
         exact Ideal.Quotient.eq_zero_iff_mem.mpr (I.mul_mem_right x (by simpa using ha))

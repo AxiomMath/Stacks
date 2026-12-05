@@ -61,7 +61,7 @@ theorem HasConstituentsIn.reindex (f : ι → ι') (e : ∀ i, 𝓜 i ≃ₗ[A] 
   intro W S _ _ q hq hS
   obtain ⟨i, a, b, hab⟩ := h W S q hq hS
   refine ⟨f i, (e i).toLinearMap ∘ₗ a, b ∘ₗ (e i).symm.toLinearMap, LinearMap.ext fun s => ?_⟩
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   exact LinearMap.congr_fun hab s
 
 end Algebra

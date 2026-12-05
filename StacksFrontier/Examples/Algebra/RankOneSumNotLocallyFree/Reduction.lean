@@ -133,7 +133,7 @@ theorem injective_mulMap_pointIdeals (r j : ℕ) (hj : j < r) :
     TensorProduct.ext' fun x y => by
       simp only [ModTwoInvariant.mulMap, TensorProduct.lift.tmul, LinearMap.comp_apply,
         Submodule.subtype_apply, LinearMap.lsmul_apply, LinearMap.rTensor_tmul,
-        LinearEquiv.coe_coe, TensorProduct.lid_tmul]
+        LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul]
   rw [hmul, partialSup_pointIdeals r j hj.le, pointIdeals_of_lt hj]
   exact key
 

@@ -30,7 +30,7 @@ presheaf model: `M~` is the sheafification of `U ↦ 𝒪(U) ⊗_R M`
 sheaf of modules is the sheafification of the sectionwise exterior power of any presheaf model
 of it (`SheafOfModules.presheafModelExteriorPowerIso`), and the sectionwise exterior power of
 that particular model is the model of `(⋀ⁿ_R M)~` because exterior powers commute with base
-change (`ExteriorAlgebra.exteriorPowerBaseChange`). The three identifications compose to the
+change (`exteriorPower.baseChangeEquiv`). The three identifications compose to the
 comparison.
 
 The exterior case is not a specialisation of the symmetric one: the two universal properties
@@ -81,8 +81,8 @@ variable (R : CommRingCat.{u}) (X : RingedSpace.{u, u}) (α : ↥R →+* X.presh
 /-- The base-change comparison `𝒪(U) ⊗_R ⋀ⁿ_R M ≅ ⋀ⁿ_{𝒪(U)}(𝒪(U) ⊗_R M)` over one open.
 
 The two sides are the sections over `U` of the two presheaves compared by
-`specTildeExteriorPowerPresheafIso`; the identification is `exteriorPowerBaseChange` with no
-retyping, because the sections of the sectionwise exterior power are the exterior power of the
+`specTildeExteriorPowerPresheafIso`; the identification is `exteriorPower.baseChangeEquiv` with
+no retyping, because the sections of the sectionwise exterior power are the exterior power of the
 sections (`ExteriorAlgebra.intPiece_natCast`). -/
 noncomputable def specTildeExteriorPowerPointIso (U : (Opens X.carrier)ᵒᵖ) :
     (associatedPresheaf X α (exteriorPowerSource R M n)).obj U ≅

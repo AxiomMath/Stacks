@@ -2,6 +2,7 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 import StacksCore.FieldTheory.IntermediateField.Adjoin.Defs
 public import StacksCore.FieldTheory.MvRatFunc.Basic

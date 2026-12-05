@@ -676,7 +676,7 @@ theorem exists_constantSheaf_iso_overPullback_of_graded [IsNoetherianRing Λ] [U
       have e2 : (P.hom.app (op T)).hom ((constSection J Dl T).hom (θ.hom l)) =
           ∑ a, (eq l a) • gradedPath (ψW T) w (y T a) := by
         rw [hP]
-        simp only [θ, Φ, ModuleCat.hom_ofHom, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simp only [θ, Φ, ModuleCat.hom_ofHom, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           LinearEquiv.apply_symm_apply, gradedEval_apply, X, Finset.sum_apply]
         refine Finset.sum_congr rfl fun a _ => ?_
         change gradedPolyAct (ψW T) (hψW T) (eq l a • X) (Pi.single 0 (y T a)) n = _

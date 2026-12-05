@@ -46,13 +46,13 @@ theorem toSquareBlock_blockDiagonal' (M : ∀ i, Matrix (m i) (m i) R) (a : o) :
   ext ⟨⟨i, x⟩, hx⟩ ⟨⟨j, y⟩, hy⟩
   simp only at hx hy
   subst hx hy
-  simp [toSquareBlock_def, blockDiagonal'_apply_eq, Equiv.sigmaSubtype]
+  simp [blockDiagonal'_apply_eq, Equiv.sigmaSubtype]
 
 /-- **The characteristic polynomial of a block diagonal matrix is the product of those of its
 blocks.** -/
 theorem charpoly_blockDiagonal' (M : ∀ i, Matrix (m i) (m i) R) :
     (blockDiagonal' M).charpoly = ∏ i, (M i).charpoly := by
-  rw [(blockTriangular_blockDiagonal' M).charpoly]
+  rw [(blockTriangular_blockDiagonal' M).charpoly_eq]
   simp only [toSquareBlock_blockDiagonal', charpoly_reindex]
   refine Finset.prod_subset (Finset.subset_univ _) fun a _ ha => ?_
   have : IsEmpty (m a) := ⟨fun x => ha (Finset.mem_image.2 ⟨⟨a, x⟩, Finset.mem_univ _, rfl⟩)⟩

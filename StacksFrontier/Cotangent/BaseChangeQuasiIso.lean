@@ -308,8 +308,8 @@ def standardResolutionBaseChangeMap (n : SimplexCategoryᵒᵖ) :
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   Algebra.TensorProduct.productLeftAlgHom
     (Algebra.ofId A' ((standardResolution.{u, u} A' B').left.obj n : Type u))
-    (AlgHom.mk (standardResolutionSquareMap.{u, u, u} (algebraSquareOfAlgHom b) n)
-      (standardResolutionSquareMap_algebraMap.{u, u, u} (algebraSquareOfAlgHom b) n))
+    { standardResolutionSquareMap.{u, u, u} (algebraSquareOfAlgHom b) n with
+      commutes' := standardResolutionSquareMap_algebraMap.{u, u, u} (algebraSquareOfAlgHom b) n }
 
 /-- The map on a pure tensor: `a' ⊗ p ↦ a' · u(p)`. -/
 @[simp]

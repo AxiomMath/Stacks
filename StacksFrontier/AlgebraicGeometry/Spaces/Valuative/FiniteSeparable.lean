@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Basic

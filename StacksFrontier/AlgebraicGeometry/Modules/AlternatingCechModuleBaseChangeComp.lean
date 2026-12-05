@@ -176,7 +176,7 @@ def alternatingCechModuleComplexMap (t : G ⟶ H) :
   CochainComplex.ofHom (fun p ↦ alternatingCechModuleObjMap f U t p) (fun p ↦ by
     rw [alternatingCechModuleComplex_d, alternatingCechModuleComplex_d]
     ext s
-    exact Subtype.ext (cochainMap_cechD U t.mapPresheaf p s.val).symm)
+    exact Subtype.ext (cochainMap_cechD U t.mapPresheaf p s.val))
 
 /-- In each degree the induced morphism of complexes is the degreewise one. -/
 @[simp]

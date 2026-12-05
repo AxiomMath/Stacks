@@ -258,7 +258,8 @@ private theorem derivedKoszul_snoc_chain_triangle {A : Type u} [CommRing A]
       rw [Category.comp_id, Category.id_comp, hmul])
     (by
       change DerivedCategory.Q.map (CochainComplex.mappingCone.triangle q₁).mor₂ ≫
-        DerivedCategory.Q.map eC.hom = DerivedCategory.Q.map q₂
+        DerivedCategory.Q.map eC.hom = 𝟙 _ ≫ DerivedCategory.Q.map q₂
+      rw [Category.id_comp]
       exact (DerivedCategory.Q.map_comp _ _).symm)
     (by
       change δ ≫ (CategoryTheory.shiftFunctor (DerivedCategory (ModuleCat.{u} A))

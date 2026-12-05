@@ -144,7 +144,7 @@ def etaHomologyLinearEquivHeta (hf : IsRegular f) (j : ℤ) :
       (Submodule.Quotient.equiv _ _ (etaCyclesEquivZeta M hf j) (by
         ext x
         simp only [Submodule.mem_map, Submodule.submoduleOf, Submodule.mem_comap,
-          Submodule.subtype_apply, LinearMap.mem_range, LinearEquiv.coe_coe]
+          Submodule.subtype_apply, LinearMap.mem_range, LinearEquiv.coe_toLinearMap]
         constructor
         · rintro ⟨y, ⟨w, hw⟩, rfl⟩
           refine ⟨w.val, (term_toCochainComplex_eq M j) ▸ w.property, ?_⟩

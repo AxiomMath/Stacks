@@ -195,7 +195,7 @@ theorem exists_isLimit_isProper_finitePresentation_isClosedImmersion
     obtain ⟨w, hzw, hkw⟩ := hIdir.directed z k
     exact ⟨⟨w, hkw⟩, hxz.trans hzw, hyz.trans hzw⟩⟩
   have : IsDirectedOrder Tail := ⟨fun x y => hTdir.directed x y⟩
-  have hmono : Monotone (Subtype.val : Tail → I) := Subtype.mono_coe _
+  have hmono : Monotone (Subtype.val : Tail → I) := Subtype.val_monotone _
   have : hmono.functor.Final := by
     rw [Monotone.final_functor_iff hmono]
     intro x

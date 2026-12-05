@@ -264,7 +264,7 @@ theorem exists_regular_parameter_notMem_sq_map_ne_zero {A R : Type u} [CommRing 
     (hpos : ringKrullDim A ≠ 0) :
     ∃ t : A, t ∈ IsLocalRing.maximalIdeal A ∧
       t ∉ (IsLocalRing.maximalIdeal A) ^ 2 ∧ φ t ≠ 0 := by
-  obtain ⟨t, ht, ht2⟩ := IsConcreteLE.exists_of_lt
+  obtain ⟨t, ht, ht2⟩ := exists_mem_notMem_of_lt
     (IsLocalRing.maximalIdeal_sq_lt_of_ringKrullDim_ne_zero hpos)
   exact ⟨t, ht, ht2, fun hzero ↦ ht2 ((hφ (hzero.trans φ.map_zero.symm)) ▸ Ideal.zero_mem _)⟩
 

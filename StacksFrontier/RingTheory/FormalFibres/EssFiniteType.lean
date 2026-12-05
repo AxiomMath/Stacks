@@ -185,9 +185,7 @@ private theorem formalFibersHaveAt_of_essFiniteType_local
   let : Module.FaithfullyFlat R T := Module.FaithfullyFlat.of_flat_of_isLocalHom
   let B := S ⊗[R] T
   let : Algebra T B := Algebra.TensorProduct.rightAlgebra
-  let e : (T ⊗[R] S) ≃ₐ[T] B :=
-    { (Algebra.TensorProduct.comm R T S).toRingEquiv with
-      commutes' := fun _ => rfl }
+  let e : (T ⊗[R] S) ≃ₐ[T] B := Algebra.TensorProduct.commRight R T S
   have : Algebra.EssFiniteType T B :=
     (Algebra.EssFiniteType.iff_of_algEquiv e).mp inferInstance
   have : IsNoetherianRing B := Algebra.EssFiniteType.isNoetherianRing T B

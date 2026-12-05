@@ -307,7 +307,7 @@ theorem LAdicSheaf.directImageStalkLift_inc (x x' : GeometricLifts B π y)
       Pi.single (M := fun x : GeometricLifts B π y =>
         LAdicSheaf.stalk B X ℓ F (geometricPointLift (B.inclusion.map π) y x)) x w x' := by
   rw [← LAdicSheaf.directImageStalkEquiv_apply, LAdicSheaf.directImageStalkInc,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rfl
 
 /-- The component at a lift composed with the inclusion of its own summand is the identity. -/

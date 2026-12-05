@@ -484,7 +484,7 @@ theorem LAdicSheaf.exists_open_compactSupportWeightLE_of_weightBoundInDimension
       ((MvPolynomial.finSuccEquiv k n).symm.toRingHom.comp Polynomial.C).toAlgebra
     let eP : Polynomial (MvPolynomial (Fin n) k) ≃ₐ[MvPolynomial (Fin n) k]
         MvPolynomial (Fin (n + 1)) k :=
-      AlgEquiv.ofRingEquiv (f := (MvPolynomial.finSuccEquiv k n).symm.toRingEquiv)
+      AlgEquiv.ofCommutes (MvPolynomial.finSuccEquiv k n).symm.toRingEquiv
         (fun _ => rfl)
     have : Algebra.IsStandardSmoothOfRelativeDimension 1 (MvPolynomial (Fin n) k)
         (MvPolynomial (Fin (n + 1)) k) := by

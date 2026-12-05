@@ -13,7 +13,7 @@ identifies the tensor product of `Stacks.SheafOfModules.DerivedMonoidal.derivedM
 generic derived bifunctor `CochainComplex.KFlatBifunctor.derivedBifunctor`, but Tag 06YU hands its
 consumers the derived tensor product
 `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct`, which is made opaque with
-`irreducible_def` (defining equation
+`@[no_expose]` (defining equation
 `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct_def`): no amount of unfolding
 relates its bifunctor to `derivedBifunctor`.
 
@@ -306,7 +306,7 @@ theorem derivedBifunctorTensorIso_hom_app_app (K L : Complexes R)
 
 /-- **The derived tensor bifunctor of `CochainComplex.KFlatBifunctor` is the *canonical*
 derived tensor product of Tag 06YU.**  The canonical derived tensor product is
-made opaque with `irreducible_def`; this is the comparison
+made opaque with `@[no_expose]`; this is the comparison
 that makes statements about it available to the monoidal structure of Tag 0FPT. -/
 def canonicalTensorIso :
     derivedBifunctor (curriedTensor (Mod R)) ≅

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import Mathlib.RingTheory.Nakayama
 public import StacksFrontier.RingTheory.Depth.Defs.Defs
 

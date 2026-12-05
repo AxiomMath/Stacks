@@ -201,7 +201,7 @@ noncomputable def pthRootDifferentialTrace (p : ℕ) [Fact p.Prime]
       ((TensorProduct.map (LinearMap.id : A →ₗ[P] A)
         (KaehlerDifferential.polynomialEquiv R).toLinearMap)
         ((x ^ i • (1 : A)) ⊗ₜ[P] KaehlerDifferential.D R P X)) = x ^ i
-    rw [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe,
+    rw [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
       KaehlerDifferential.polynomialEquiv_D]
     simp
   change coeffMap (tensorCoeff (e.symm

@@ -1122,7 +1122,7 @@ private theorem localCohomologyModuleMapOfLE_surjective_of_local_vanishing
       (IsLocalizedModule.subsingleton_iff p.primeCompl
         (LocalizedModule.mkLinearMap p.primeCompl
           (localCohomologyModule A K hKfg M i))).mp hlocvan y
-    obtain ⟨a, haJ, hap⟩ := IsConcreteLE.not_le_iff_exists.mp hJp
+    obtain ⟨a, haJ, hap⟩ := not_le_iff_exists_mem_notMem.mp hJp
     let b := a * s
     have hbJ : b ∈ J := J.mul_mem_right s haJ
     have hbp : b ∉ p := p.primeCompl.mul_mem hap hs

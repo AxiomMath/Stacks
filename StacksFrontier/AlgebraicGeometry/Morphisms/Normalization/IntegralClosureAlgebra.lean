@@ -688,13 +688,13 @@ theorem integralSectionsPresheaf_isSheaf (X : Scheme.{u})
   let s : (integralSectionsPresheaf X A).obj (op (iSup U)) := ⟨sA, by
     intro x hx
     obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp hx
-    have hi : A.right.presheaf.map (Opens.leSupr U i).op sA = sfA i := hsA i
+    have hi : A.right.presheaf.map (Opens.leISup U i).op sA = sfA i := hsA i
     change RingHom.IsIntegralElem _ (A.right.presheaf.germ (iSup U) x hx sA)
     have hres : A.right.presheaf.germ (iSup U) x hx sA =
         A.right.presheaf.germ (U i) x hxi
-          ((A.right.presheaf.map (Opens.leSupr U i).op).hom sA) := by
+          ((A.right.presheaf.map (Opens.leISup U i).op).hom sA) := by
       simpa only [CommRingCat.comp_apply] using congrArg (fun f => f sA)
-        (A.right.presheaf.germ_res (Opens.leSupr U i) x hxi).symm
+        (A.right.presheaf.germ_res (Opens.leISup U i) x hxi).symm
     rw [hres, hi]
     change RingHom.IsIntegralElem _
       (A.right.presheaf.germ (U i) x hxi ((incl.app (op (U i))).hom (sf i)))
@@ -707,14 +707,14 @@ theorem integralSectionsPresheaf_isSheaf (X : Scheme.{u})
     apply hsAuniq
     intro i
     have hi : (incl.app (op (U i))).hom
-        (((integralSectionsPresheaf X A).map (Opens.leSupr U i).op).hom t) =
-        (A.right.presheaf.map (Opens.leSupr U i).op).hom
+        (((integralSectionsPresheaf X A).map (Opens.leISup U i).op).hom t) =
+        (A.right.presheaf.map (Opens.leISup U i).op).hom
           ((incl.app (op (iSup U))).hom t) := by
       simpa only [CommRingCat.comp_apply] using congrArg (fun g => g t)
         (congrArg CommRingCat.Hom.hom
-          (incl.naturality (Opens.leSupr U i).op))
+          (incl.naturality (Opens.leISup U i).op))
     rw [ht i] at hi
-    change (A.right.presheaf.map (Opens.leSupr U i).op).hom t.val = sfA i
+    change (A.right.presheaf.map (Opens.leISup U i).op).hom t.val = sfA i
     exact hi.symm
 
 /-- The sheaf of sections of `A` whose germs are everywhere integral over the local rings. -/

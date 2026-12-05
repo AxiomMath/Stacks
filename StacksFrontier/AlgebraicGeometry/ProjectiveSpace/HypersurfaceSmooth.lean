@@ -195,9 +195,9 @@ theorem smooth_of_ker_eq_zeroScheme {k : Type u} [Field k] {n d : ℕ} (F : poly
       ((chartPresentation i l).comp MvPolynomial.C).toAlgebra
     let eq : (MvPolynomial (Fin n) k ⧸ Ideal.span {dehomCoeff k l F}) ≃ₐ[k]
         Γ(Z, subschemeChart i l) :=
-      { (Ideal.quotEquivOfEq hk.symm).trans
-          (RingHom.quotientKerEquivOfSurjective (chartPresentation_surjective i l)) with
-        commutes' := fun _ => rfl }
+      AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hk.symm).trans
+          (RingHom.quotientKerEquivOfSurjective (chartPresentation_surjective i l)))
+        fun _ => rfl
     have := Stacks.AffineHypersurface.smooth_quotient_of_span_eq_top
       (span_dehomCoeff_eq_top k l hFh (hjac l))
     exact Algebra.Smooth.of_equiv eq

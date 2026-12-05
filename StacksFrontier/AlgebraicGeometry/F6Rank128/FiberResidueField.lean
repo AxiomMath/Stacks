@@ -170,8 +170,8 @@ theorem Scheme.Hom.trdeg_residueField_fiber :
     (f.residueFieldMap x).hom.toAlgebra
   let e : (X.residueField x : Type u) ≃ₐ[Y.residueField (f x)]
       ((f.fiber (f x)).residueField (f.asFiber x) : Type u) :=
-    AlgEquiv.ofRingEquiv
-      (f := RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
+    AlgEquiv.ofCommutes
+      (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
         (f.bijective_fiberResidueFieldHom x)) (fun a => by
       have h := DFunLike.congr_fun
         (congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)) a

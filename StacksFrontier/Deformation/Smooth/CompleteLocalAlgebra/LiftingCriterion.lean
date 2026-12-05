@@ -369,13 +369,7 @@ private theorem formallySmooth_flat_specialFibre_tfae
   let Bbar := R ⊗[Λ] k'
   let : Algebra k' Bbar := Algebra.TensorProduct.rightAlgebra
   let e := localizedSpecialFibre_algEquiv R rfl
-  let eFG : F ≃ₐ[ResidueField T] G :=
-    { toRingEquiv := (Algebra.TensorProduct.comm T R (ResidueField T)).toRingEquiv
-      commutes' := by
-        intro a
-        change (Algebra.TensorProduct.comm T R (ResidueField T)).toRingEquiv
-            ((1 : R) ⊗ₜ[T] a) = a ⊗ₜ[T] (1 : R)
-        exact Algebra.TensorProduct.comm_tmul T (1 : R) a }
+  let eFG : F ≃ₐ[ResidueField T] G := (Algebra.TensorProduct.commRight T (ResidueField T) R).symm
   obtain ⟨htriv, hlocal, hnoeth⟩ := specialFibre_isLocalNoetherian R p rfl
   let : Nontrivial Bbar := htriv
   let : IsLocalRing Bbar := hlocal
@@ -545,11 +539,8 @@ private theorem restrictedCoyoneda_lifts_implies_local_formallySmooth
     let q : A →+* A ⧸ J := Ideal.Quotient.mk J
     let fΛ : Λ →+* A := f.comp (algebraMap Λ T)
     let : Algebra Λ A := fΛ.toAlgebra
-    let : Algebra Λ (A ⧸ J) := (q.comp fΛ).toAlgebra
     let : IsLocalHom q := IsLocalHom.of_surjective q hsurj
-    let qAlg : A →ₐ[Λ] A ⧸ J :=
-      { toRingHom := q
-        commutes' := fun a => rfl }
+    let qAlg : A →ₐ[Λ] A ⧸ J := Ideal.Quotient.mkₐ Λ J
     let : IsLocalHom qAlg := ⟨fun a ha =>
       (IsLocalHom.of_surjective q hsurj).map_nonunit a ha⟩
     let gbarAlg : R →ₐ[Λ] A ⧸ J :=

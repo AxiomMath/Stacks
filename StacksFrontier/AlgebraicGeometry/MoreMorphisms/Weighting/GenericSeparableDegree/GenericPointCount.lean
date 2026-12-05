@@ -271,21 +271,20 @@ theorem existsUnique_minimalPrime_of_strictHenselization
     (Algebra.ofId (ResidueField Rsh) (maximalIdeal Rsh).ResidueField)
     (Ideal.bijective_algebraMap_quotient_residueField (maximalIdeal Rsh))
   let equiv : κ ≃ₐ[ResidueField R] ResidueField Rsh :=
-    { hsh.residueFieldEquiv.trans quotientEquivSh.symm.toRingEquiv with
-      commutes' := by
-        intro element
-        obtain ⟨element, rfl⟩ := residue_surjective element
-        apply quotientEquivSh.injective
-        change quotientEquivSh (quotientEquivSh.symm
-          (hsh.residueFieldEquiv (algebraMap (ResidueField R) κ (residue R element)))) = _
-        rw [quotientEquivSh.apply_symm_apply, ResidueField.algebraMap_residue]
-        change hsh.residueFieldEquiv
-          (algebraMap (maximalIdeal R).ResidueField κ
-            (algebraMap R (maximalIdeal R).ResidueField element)) =
-          algebraMap Rsh (maximalIdeal Rsh).ResidueField (algebraMap R Rsh element)
-        exact (RingHom.congr_fun hsh.residueFieldEquiv_comp
-          (algebraMap R (maximalIdeal R).ResidueField element)).trans
-          (Ideal.ResidueField.map_algebraMap _ _ _ _ _) }
+    AlgEquiv.ofCommutes (hsh.residueFieldEquiv.trans quotientEquivSh.symm.toRingEquiv) <| by
+      intro element
+      obtain ⟨element, rfl⟩ := residue_surjective element
+      apply quotientEquivSh.injective
+      change quotientEquivSh (quotientEquivSh.symm
+        (hsh.residueFieldEquiv (algebraMap (ResidueField R) κ (residue R element)))) = _
+      rw [quotientEquivSh.apply_symm_apply, ResidueField.algebraMap_residue]
+      change hsh.residueFieldEquiv
+        (algebraMap (maximalIdeal R).ResidueField κ
+          (algebraMap R (maximalIdeal R).ResidueField element)) =
+        algebraMap Rsh (maximalIdeal Rsh).ResidueField (algebraMap R Rsh element)
+      exact (RingHom.congr_fun hsh.residueFieldEquiv_comp
+        (algebraMap R (maximalIdeal R).ResidueField element)).trans
+        (Ideal.ResidueField.map_algebraMap _ _ _ _ _)
   let : IsSepClosed (maximalIdeal Rsh).ResidueField := hsh.sepClosed
   let : IsSepClosed (ResidueField Rsh) :=
     IsSepClosed.of_ringEquiv quotientEquivSh.toRingEquiv

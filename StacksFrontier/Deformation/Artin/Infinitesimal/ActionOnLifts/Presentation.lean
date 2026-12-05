@@ -510,8 +510,8 @@ private lemma map_eq_of_lift {D E : AffineDeformation A B S hS toS hA}
     refine IsHomLift.of_fac' _ _ _ e.property d.property ?_
     apply Under.UnderMorphism.ext
     have := hφ.toIsHomLift
-    simpa [ψ, underMap, Under.post, Under.eqToHom_right] using
-      IsHomLift.fac' p f.right φ
+    simpa [ψ, underMap, Under.post, Under.eqToHom_right e.property.symm,
+      Under.eqToHom_right d.property] using IsHomLift.fac' p f.right φ
   let := hψ
   have hc := (underPost_isFiberedInGroupoids p hp x).isStronglyCartesian_homLift
     (underMap p x hx f) ψ

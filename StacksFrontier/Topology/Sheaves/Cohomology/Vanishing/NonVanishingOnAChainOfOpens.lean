@@ -364,7 +364,7 @@ lemma isSheaf_towerPresheaf :
     have hle : basicOpen.{u} k.val ≤ ⨆ i, V i := le_trans k.property (le_iSup V i)
     exact hwd k.val (idx ⟨k.val, hle⟩) i (hidx ⟨k.val, hle⟩) k.property
   · refine towerSections_ext A fun n => ?_
-    have h3 : (((towerPresheaf A).map (Opens.leSupr V (idx n)).op) t).val ⟨n.val, hidx n⟩ =
+    have h3 : (((towerPresheaf A).map (Opens.leISup V (idx n)).op) t).val ⟨n.val, hidx n⟩ =
         (sf (idx n)).val ⟨n.val, hidx n⟩ := by rw [ht (idx n)]
     exact h3
 

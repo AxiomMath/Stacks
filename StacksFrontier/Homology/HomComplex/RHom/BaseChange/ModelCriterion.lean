@@ -303,7 +303,6 @@ section ScalarAdjunctionComparison
 universe u
 
 set_option backward.isDefEq.respectTransparency false
-
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 
 /-- Extension of scalars along `f` is a left adjoint, with right adjoint restriction of scalars. -/

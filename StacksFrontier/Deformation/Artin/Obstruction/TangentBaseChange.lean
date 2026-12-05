@@ -140,7 +140,8 @@ public theorem underFiberClass_eq_of_cartesian
   refine Quotient.sound ⟨Functor.Fiber.isoMk (Under.isoMk ⟨ι, ι', hιι', hι'ι⟩ hunder) ?_⟩
   refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _ v₁.property v₂.property ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.id_right]
+  simp only [Under.comp_right, Under.eqToHom_right v₁.property.symm,
+    Under.eqToHom_right v₂.property, Under.id_right]
   exact IsHomLift.fac' p (𝟙 V') ι
 
 end LiftPullback

@@ -6,6 +6,7 @@ public import StacksFrontier.RingTheory.RelativeDimension.BaseChange
 public import StacksFrontier.RingTheory.Spectrum.Prime.SpectralComap
 public import StacksFrontier.Topology.Dimension.LocalKrullDim
 public import Mathlib.RingTheory.RingHom.QuasiFinite
+import Mathlib.RingTheory.Extension.Presentation.Core
 public import StacksFrontier.RingTheory.RelativeDimension.QuasiFiniteAffineSpace
 
 @[expose] public section
@@ -42,7 +43,7 @@ by `m ≤ n`.
 `κ(𝔭)[t_i] ⊗_{R[t_i]} T`, for `T` an `R[t_i]`-algebra, is only needed as a ring isomorphism,
 since it is used to compare Krull dimensions; it is assembled from
 `Algebra.TensorProduct.cancelBaseChange` and `MvPolynomial.algebraTensorAlgEquiv`, the latter
-upgraded to an `R[t_i]`-algebra equivalence by `AlgEquiv.ofRingEquiv`.
+upgraded to an `R[t_i]`-algebra equivalence by `AlgEquiv.ofCommutes`.
 
 *Stacks 00QE.*  It is `quasiFinite_over_polynomial_of_relativeDimension` in
 `StacksFrontier.RingTheory.RelativeDimension.QuasiFinite`.  Its relative dimension is read at a
@@ -110,8 +111,8 @@ private theorem ringKrullDim_fiber_le_natCard {R T σ : Type*} [CommRing R] [Com
     simp [Algebra.TensorProduct.algebraMap_apply]
   let eP : (MvPolynomial σ R ⊗[R] 𝔭.ResidueField) ≃ₐ[MvPolynomial σ R]
       MvPolynomial σ 𝔭.ResidueField :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R (MvPolynomial σ R) 𝔭.ResidueField).toRingEquiv.trans
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm R (MvPolynomial σ R) 𝔭.ResidueField).toRingEquiv.trans
         (MvPolynomial.algebraTensorAlgEquiv R 𝔭.ResidueField).toRingEquiv) hmap
   have e : 𝔭.Fiber T ≃+* (MvPolynomial σ 𝔭.ResidueField) ⊗[MvPolynomial σ R] T :=
     (Algebra.TensorProduct.comm R 𝔭.ResidueField T).toRingEquiv.trans

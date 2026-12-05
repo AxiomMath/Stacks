@@ -28,7 +28,7 @@ open SmoothProjectiveScheme
 section LinearAlgebra
 
 variable {F : Type*} [Field F] (F' : Type*) [Field F'] [Algebra F F']
-  {V : Type*} [AddCommGroup V] [Module F V] {W : Type*} [AddCommGroup W] [Module F W]
+  {V : Type*} [AddCommGroup V] [Module F V]
 
 /-- `v ↦ 1 ⊗ v`, `V → F' ⊗_F V`, is injective. -/
 theorem injective_one_tmul : Injective fun v : V => (1 : F') ⊗ₜ[F] v := by
@@ -38,18 +38,6 @@ theorem injective_one_tmul : Injective fun v : V => (1 : F') ⊗ₜ[F] v := by
   apply (TensorProduct.lid F V).symm.injective
   apply h
   simpa using hvw
-
-/-- An `F`-linear map is bijective once its extension of scalars to `F'` is. -/
-theorem bijective_of_bijective_baseChange (f : V →ₗ[F] W)
-    (h : Bijective (f.baseChange F')) : Bijective f := by
-  rw [LinearMap.baseChange_eq_lTensor] at h
-  exact (Module.FaithfullyFlat.lTensor_bijective_iff_bijective F F' f).mp h
-
-/-- An `F`-linear map is injective once its extension of scalars to `F'` is. -/
-theorem injective_of_injective_baseChange (f : V →ₗ[F] W)
-    (h : Injective (f.baseChange F')) : Injective f := by
-  rw [LinearMap.baseChange_eq_lTensor] at h
-  exact (Module.FaithfullyFlat.lTensor_injective_iff_injective F F' f).mp h
 
 end LinearAlgebra
 
@@ -104,7 +92,7 @@ theorem coproductAxiom (h : 𝔇'.CoproductAxiom) : 𝔇.CoproductAxiom := by
       have h1 := LinearMap.congr_fun (Φ.iso_comp_baseChange_pull i) x
       have h2 := LinearMap.congr_fun (Φ.iso_comp_baseChange_pull j) x
       simp only [LinearMap.coe_comp, Function.comp_apply, AlgEquiv.toLinearMap_apply] at h1 h2
-      simp only [LinearMap.coe_comp, Function.comp_apply, e, LinearEquiv.coe_coe,
+      simp only [LinearMap.coe_comp, Function.comp_apply, e, LinearEquiv.coe_toLinearMap,
         LinearEquiv.trans_apply, hpr, LinearEquiv.prodCongr_apply, AlgEquiv.toLinearEquiv_apply,
         LinearMap.prod_apply, h1, h2]
       rfl
@@ -114,7 +102,7 @@ theorem coproductAxiom (h : 𝔇'.CoproductAxiom) : 𝔇.CoproductAxiom := by
     have : Bijective (g.baseChange F') := by
       have := e.symm.bijective.comp hb
       simpa [Function.comp_def] using this
-    exact bijective_of_bijective_baseChange F' g this
+    exact (LinearMap.baseChange_bijective_iff _ _).1 this
 
 end FieldExtensionComparison
 

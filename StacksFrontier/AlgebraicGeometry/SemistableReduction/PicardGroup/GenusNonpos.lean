@@ -132,7 +132,7 @@ public noncomputable def relabelPicardEquiv (T : NumericalType)
     funext j
     simp only [relabelType, relabelCoordinates, picardRelationMap,
       LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply,
-      Matrix.toLin'_apply, Matrix.mulVec, dotProduct, picardRelationMatrix,
+      Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, picardRelationMatrix,
       Equiv.symm_apply_apply, r]
     change (∑ i, T.intersection (e.symm i) j / T.weight j * x i) =
       ∑ i, T.intersection i j / T.weight j * x (e i)
@@ -193,8 +193,7 @@ private theorem picardGroup_equiv_int_of_componentCount_eq_one
     exact (mul_eq_zero.mp hs).resolve_right (T.multiplicity_pos _).ne'
   have hrel : picardRelationMap T = 0 := by
     ext x j
-    simp [picardRelationMap, picardRelationMatrix,
-      Matrix.toLin'_apply, Matrix.mulVec, hzero]
+    simp [picardRelationMap, picardRelationMatrix, Matrix.mulVec, hzero]
   have hrange : LinearMap.range (picardRelationMap T) = ⊥ := by
     rw [hrel, LinearMap.range_zero]
   exact ⟨(Submodule.quotEquivOfEqBot _ hrange).trans

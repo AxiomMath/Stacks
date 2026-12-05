@@ -154,9 +154,10 @@ theorem traceExtension_mul_pushforward_one (δ : X ⟶ P)
     (ExternallyGraded.degreeCast (R := F) (X := (S.H X).piece)
       (show (0 : ℤ) = 2 * (S.dimension X : ℤ) - 2 * (S.dimension X : ℤ) by ring) (S.H X).one)
   simp only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe] at h
+    LinearEquiv.coe_toLinearMap] at h
   rw [ExternallyGradedAlgebra.traceExtension_of_eq _ _ _ (by ring),
-    ExternallyGradedAlgebra.traceExtension_self, LinearEquiv.coe_coe, LinearEquiv.coe_coe, ← h]
+    ExternallyGradedAlgebra.traceExtension_self, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, ← h]
   congr 1
   refine eq_of_heq ((ExternallyGraded.degreeCast_heq (R := F) _ _).trans ?_)
   refine (ExternallyGradedAlgebra.mul_degreeCast_heq (A := S.H X) _ 0 _ (by ring) _ _).trans ?_
@@ -336,7 +337,7 @@ theorem integration_mul_kunnethCoordinate_pushforward_one
           ((S.H X).mul (2 * (S.dimension X : ℤ) - i) i a (e l))) := by
     intro l
     rw [S.traceExtension_mul_comm X, ExternallyGradedAlgebra.traceExtension_of_eq _ _ _ (by omega),
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
   rw [← hleft, ← (LinearEquiv.ofBijective _ hK).apply_symm_apply
     (DirectSum.lof F ℤ (fun n => (S.H P).piece n) (2 * (S.dimension X : ℤ)) _),
     LinearEquiv.ofBijective_apply,
@@ -344,7 +345,8 @@ theorem integration_mul_kunnethCoordinate_pushforward_one
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [TensorProduct.lift.tmul, LinearMap.compl₁₂_apply, LinearMap.comp_apply,
     LinearMap.comp_apply, LinearMap.flip_apply, LinearMap.flip_apply, LinearMap.mul_apply',
-    hswap, ExternallyGradedAlgebra.traceExtension_of_eq _ _ _ (by omega), LinearEquiv.coe_coe]
+    hswap, ExternallyGradedAlgebra.traceExtension_of_eq _ _ _ (by omega),
+    LinearEquiv.coe_toLinearMap]
   have hs := gradedSign_cancel (F := F) i (S.dimension X : ℤ)
   linear_combination (exp := 1) (S.integration X (ExternallyGraded.degreeCast (R := F)
       (X := (S.H X).piece) (show 2 * (S.dimension X : ℤ) - i + i = 2 * (S.dimension X : ℤ) by

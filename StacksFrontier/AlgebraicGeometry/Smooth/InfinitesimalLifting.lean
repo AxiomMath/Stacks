@@ -46,6 +46,7 @@ public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.ReduceModChar
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import StacksFrontier.AlgebraicGeometry.Scheme.ResidueFieldMapFromSpec
+import Mathlib.RingTheory.Smooth.Local
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!
@@ -98,16 +99,8 @@ In Lean's left-to-right composition `g ∘ h = h ≫ g`, the compatibility
 -/
 
 @[expose] public section
--- needed file-wide: `stalkClosedPointTo_specMap`,
--- `formallySmooth_stalkMap_liftsAgainstSquareZero`, `otilde_smul_mP_eq_zero`, `otilde_smul`,
--- `defect_link`, `residueFieldMap_isIso_of_surjective`,
--- `LiftsAgainstResiduallyTrivialSmallExtension.algLiftsResTrivSmall_of_lifts` and
--- `formallySmooth_stalkMap_smoothAt` all rewrite (or synthesize instances) through the
--- `CommRingCat`/`Scheme.presheaf.stalk`/`TrivSqZeroExt` bundling, which only unfolds with defeq
--- transparency relaxed.
--- (`backward.isDefEq.respectTransparency.types` was also set here and was not needed.)
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 open AlgebraicGeometry CategoryTheory
 
 namespace InfinitesimalLifting
@@ -2071,7 +2064,7 @@ theorem residueField_cotangentComplexBaseChange_injective_of_algLifts
   rw [Algebra.Extension.cotangentComplexBaseChange_eq_lTensor_cotangentComplex
       (R := R) (S := A) (P := Algebra.Extension.ofSurjective f hf) (A := IsLocalRing.ResidueField
           A)]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (LinearEquiv.injective _).comp (core.comp (LinearEquiv.injective _))
 
 /-- A finitely presented local algebra that lifts against residually trivial small extensions

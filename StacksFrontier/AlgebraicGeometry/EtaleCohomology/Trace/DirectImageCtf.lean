@@ -60,8 +60,8 @@ theorem isUnit_ringChar_cast_appTop_of_coprime (Λ : Type) [Ring Λ] [Finite Λ]
       Nat.dvd_gcd ((ringChar.dvd h0).trans hΛ) (ringChar.dvd (FiniteField.cast_card_eq_zero k))
     rw [hcop] at h1
     exact CharP.ringChar_ne_one (Nat.dvd_one.1 h1)
-  have := (isUnit_iff_ne_zero.2 hk).map ((Scheme.ΓSpecIso (.of k)).inv ≫ fY.appTop).hom
-  simpa using this
+  simpa only [map_natCast] using
+    (isUnit_iff_ne_zero.2 hk).map ((Scheme.ΓSpecIso (.of k)).inv ≫ fY.appTop).hom
 
 /-- **Proper direct images of extensions by zero along curve fibrations lie in `D_ctf`**, for a
 finite coefficient ring `Λ` of order prime to `#k`: the statement

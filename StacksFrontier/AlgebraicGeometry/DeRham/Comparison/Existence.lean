@@ -297,7 +297,8 @@ theorem chartTwistedEquiv_chartGarelSectionMap (c : {c : f.chartIndex.ι // f.Ch
     f.chartTwistedEquiv hf c p (f.chartGarelSectionMap hf c p s) =
       f.chartGarelMap hf c p (Scheme.absoluteFormsSectionsEquiv Y c.val.val.2.property p s) := by
   let := f.chartAlgebra c.val.property
-  simp only [chartGarelSectionMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  unfold chartGarelSectionMap
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
 
 variable {f} in

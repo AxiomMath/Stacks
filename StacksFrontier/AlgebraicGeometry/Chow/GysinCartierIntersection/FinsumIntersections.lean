@@ -624,7 +624,7 @@ lemma length_quotient_sup_ker_eq_length_quotient_map
       (Ideal.Quotient.mk I (Ideal.Quotient.mk q b)) = _
     rw [Ideal.quotientEquiv_mk, RingHom.quotientKerEquivOfSurjective_apply_mk]
   let eA : (B ⧸ (q ⊔ J)) ≃ₐ[B] (C ⧸ JC) :=
-    AlgEquiv.ofRingEquiv (f := e) he
+    AlgEquiv.ofCommutes e he
   calc
     Module.length B (B ⧸ (J ⊔ q)) =
         Module.length B (B ⧸ (q ⊔ J)) := by rw [sup_comm]

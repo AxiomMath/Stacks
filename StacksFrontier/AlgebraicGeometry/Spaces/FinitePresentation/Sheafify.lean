@@ -106,11 +106,11 @@ theorem exists_cofiltered_common_refinement
   let O : Finset I := insert i (Finset.univ.image j)
   have hi : i ∈ O := Finset.mem_insert_self _ _
   have hj (k : K) : j k ∈ O := by simp [O]
-  let H : Finset (Σ' (X Y : I) (_ : X ∈ O) (_ : Y ∈ O), X ⟶ Y) :=
-    Finset.univ.image (fun k : K ↦ ⟨j k, i, hj k, hi, f k⟩)
+  let H : Finset (Σ' (X Y : I) (_ : X ∈ O) (_ : Y ∈ O), Y ⟶ X) :=
+    Finset.univ.image (fun k : K ↦ ⟨i, j k, hi, hj k, f k⟩)
   exact ⟨IsCofiltered.inf O H, IsCofiltered.infTo O H hi,
     fun k ↦ IsCofiltered.infTo O H (hj k), fun k ↦
-      IsCofiltered.infTo_commutes O H (hj k) hi
+      IsCofiltered.infTo_commutes O H hi (hj k)
         (Finset.mem_image_of_mem _ (Finset.mem_univ k))⟩
 
 /-- A finite family of elements, one in each of finitely many filtered colimits over the same

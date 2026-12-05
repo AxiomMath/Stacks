@@ -134,10 +134,9 @@ def topLinearEquivOfBasis (b : Module.Basis (Fin n) R M) : (⋀[R]^n M) ≃ₗ[R
 standard basis and `φ` the linear map of an `n × n` matrix `A`, the map `⋀ⁿ φ` on `⋀ⁿ(Rⁿ)` is
 multiplication by `Matrix.det A`. -/
 theorem map_top_pi_eq_det_smul (A : Matrix (Fin n) (Fin n) R) (x : ⋀[R]^n (Fin n → R)) :
-    map n (Matrix.toLin' A) x = A.det • x := by
+    map n A.mulVecLin x = A.det • x := by
   classical
-  rw [map_top_eq_det_smul (Pi.basisFun R (Fin n)) (Matrix.toLin' A) x,
-    LinearMap.det_toLin']
+  rw [map_top_eq_det_smul (Pi.basisFun R (Fin n)) A.mulVecLin x, Matrix.det_mulVecLin]
 
 end exteriorPower
 

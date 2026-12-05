@@ -299,7 +299,7 @@ private lemma finitePresentation_of_bijective_piScalarRightHom [Small.{v} R] (M 
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp
       (hs ▸ (Submodule.mem_top : x ∈ (⊤ : Submodule R M)))
     refine ⟨(LinearEquiv.piCongrRight fun _ => Shrink.linearEquiv R R).symm c, ?_⟩
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
       Fintype.linearCombination_apply]
     exact hc
   have : Module.Free R L := Module.Free.of_basis b

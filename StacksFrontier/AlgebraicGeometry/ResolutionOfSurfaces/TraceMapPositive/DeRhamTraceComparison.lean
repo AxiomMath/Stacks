@@ -200,7 +200,7 @@ private theorem higherTraceOne_apply (hp : p.Prime) [CharP Λ p] (a : R)
     higherTraceOne hp a e ω = exteriorPower.oneEquiv R (Ω[R⁄Λ])
       (higherTrace (t := 0) hp a e (exteriorPower.ιMulti S 1 fun _ => ω)) := by
   rw [higherTraceOne]
-  simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
     exteriorPower.oneEquiv_symm_apply]
 
 /-- The degree-one trace kills every multiple of a differential pulled back from `R`. -/

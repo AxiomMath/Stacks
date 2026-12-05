@@ -138,7 +138,7 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
     exact ⟨⟨e, h₀e⟩, had.trans hde, hbd.trans hde⟩
   have : Nonempty Tail := ⟨⟨j₀, le_rfl⟩⟩
   let toC : Tail → C := Subtype.val
-  have htoC : Monotone toC := Subtype.mono_coe _
+  have htoC : Monotone toC := Subtype.val_monotone _
   let F : Tail ⥤ C := htoC.functor
   have hFfinal : F.Final := by
     rw [Monotone.final_functor_iff htoC]

@@ -84,7 +84,7 @@ private theorem adicCompletionTensorMap_bijective_of_pi
     apply TensorProduct.ext'
     intro x n
     funext j
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       adicCompletionTensorMap_tmul]
     simp only [p, c, LinearEquiv.restrictScalars_apply]
     rw [AdicCompletion.piEquivOfFintype_apply, AdicCompletion.congr_apply]

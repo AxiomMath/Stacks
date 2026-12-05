@@ -102,9 +102,9 @@ public def mapQMaximalIdealSMulTop {M N : Type*} [AddCommGroup M] [Module S M]
   toFun := Submodule.mapQ _ _ f (Submodule.smul_top_le_comap_smul_top _ f)
   map_add' x y := by simp
   map_smul' c x := by
-    induction c using Quotient.inductionOn' with
+    induction c using Quotient.inductionOn with
     | h a =>
-      induction x using Quotient.inductionOn' with
+      induction x using Quotient.inductionOn with
       | h m =>
         change (Submodule.mapQ _ _ f _) (Submodule.Quotient.mk (a • m)) =
           _ • (Submodule.mapQ _ _ f _) (Submodule.Quotient.mk m)

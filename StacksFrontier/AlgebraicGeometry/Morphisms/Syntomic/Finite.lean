@@ -241,7 +241,7 @@ private theorem nonempty_algEquiv_quotient_of_subsingleton (R S : Type u) [CommR
       right_inv := fun _ => Subsingleton.elim _ _
       map_add' := fun _ _ => Subsingleton.elim _ _
       map_mul' := fun _ _ => Subsingleton.elim _ _
-      commutes' := fun _ => Subsingleton.elim _ _ }
+      map_smul' := fun _ _ => Subsingleton.elim _ _ }
 
 /-- A finite syntomic morphism of schemes is, over a suitable affine open neighbourhood of every
 point of the target, cut out of a polynomial ring by as many equations as variables. -/

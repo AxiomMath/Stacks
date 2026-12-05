@@ -456,7 +456,7 @@ omit [Nonempty I] [IsDirectedOrder I] in
 /-- The tail of the index set above `i₀`, mapped to the index set, is the inclusion of the
 stages at or above `i₀`. -/
 theorem tailFunctor_comp_forget_eq (i₀ : I) :
-    tailFunctor i₀ ⋙ Over.forget (op i₀) = (Subtype.mono_coe fun j : I => i₀ ≤ j).functor.op :=
+    tailFunctor i₀ ⋙ Over.forget (op i₀) = (Subtype.val_monotone fun j : I => i₀ ≤ j).functor.op :=
   CategoryTheory.Functor.ext (fun _ => rfl) (fun _ _ _ => Subsingleton.elim _ _)
 
 /-- **The image system embeds into its base changes.** For `a : j ⟶ k` over a stage `i₀`

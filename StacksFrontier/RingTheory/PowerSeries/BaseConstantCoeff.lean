@@ -219,7 +219,7 @@ theorem nonempty_ringEquiv_constantCoeffInBase_congr {k : Type*} {K : Type*} {K'
 /-- **A `Fin 2`-indexed product of algebras is the product of its two factors.** -/
 def _root_.AlgEquiv.piFinTwo (k : Type*) [CommSemiring k] (R : Fin 2 → Type*)
     [∀ i, Semiring (R i)] [∀ i, Algebra k (R i)] : (∀ i, R i) ≃ₐ[k] R 0 × R 1 :=
-  AlgEquiv.ofRingEquiv (f := RingEquiv.piFinTwo R) fun _ => rfl
+  AlgEquiv.ofCommutes (RingEquiv.piFinTwo R) fun _ => rfl
 
 /-- **Over a finite product of copies of the base field, the power series with constant
 coefficient in the base are the multicross ring.** -/

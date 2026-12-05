@@ -77,8 +77,12 @@ variable {X S : Scheme.{u}}
 
 /-! ### Membership in the support, read on a fibre -/
 
+-- Not an `alias` of `AlgebraicGeometry.apply_fiberι`: a public `alias` needs its target in the
+-- public scope, and `Divisors.RelativeAssassin.TensorPullbackWeakAssassin` is imported privately so
+-- that it is not re-exported to the importers of this file.
 /-- A point of the scheme-theoretic fibre over `s` lies over `s`. -/
-alias fiberι_apply_base := AlgebraicGeometry.apply_fiberι
+theorem fiberι_apply_base (f : X ⟶ S) (s : S) (y : f.fiber s) : f (f.fiberι s y) = s :=
+  AlgebraicGeometry.apply_fiberι f s y
 
 /-- A point of a fibre lies in the support of a family of cycles, read in the total space,
 exactly when it lies in the support of the cycle on that fibre. -/

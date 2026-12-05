@@ -342,7 +342,6 @@ private theorem freeUnit_isFinitelyPresentable (T : Type u) [Ring T] :
 
 private theorem regularModule_isFinitelyPresentable (T : Type u) [CommRing T] :
     IsFinitelyPresentable.{u} (ModuleCat.of T T) := by
-  let : Fact (Cardinal.aleph0.IsRegular) := Cardinal.fact_isRegular_aleph0
   let : IsFinitelyPresentable.{u} ((ModuleCat.free T).obj PUnit.{u + 1}) :=
     freeUnit_isFinitelyPresentable T
   exact isCardinalPresentable_of_iso (ModuleCat.FreeMonoidal.εIso T).symm Cardinal.aleph0
@@ -437,7 +436,7 @@ private noncomputable def quotientModuleFunctor (R : Type v) [CommRing R]
       map_add' := f.hom.map_add
       map_smul' := by
         intro s x
-        refine Quotient.inductionOn' s ?_
+        refine Quotient.inductionOn s ?_
         intro r
         simp only [RingHom.id_apply]
         change f.hom (Ideal.Quotient.mk (Module.annihilator R Q) r • x) =
@@ -484,7 +483,7 @@ private noncomputable def quotientCounitIsoApp (R : Type v) [CommRing R]
     map_add' := by intros; rfl
     map_smul' := by
       intro s x
-      refine Quotient.inductionOn' s ?_
+      refine Quotient.inductionOn s ?_
       intro r
       rfl
     invFun := fun x => x
@@ -533,7 +532,6 @@ private theorem equivalence_freeImage_isFinitePresentation (X : Scheme.{u})
     (e : ModuleCat.{u} R ≌
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (e.functor.obj (ModuleCat.of R R)).obj.IsFinitePresentation := by
-  let : Fact (Cardinal.aleph0.IsRegular) := Cardinal.fact_isRegular_aleph0
   let : IsFinitelyPresentable.{u} (ModuleCat.of R R) :=
     regularModule_isFinitelyPresentable R
   exact (AlgebraicGeometry.isFinitelyPresentable_iff_isFinitePresentation X _).mp

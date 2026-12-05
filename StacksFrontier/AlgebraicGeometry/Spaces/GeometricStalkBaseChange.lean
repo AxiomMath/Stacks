@@ -173,7 +173,7 @@ theorem faithfullyFlat_chartLocalRingToEtaleLocalRing {x : GeometricPoint B S hS
     (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
   let e : (chartHenselizationTower B S hS X V).strictHenselization ≃ₐ[
       ↥(chartLocalRing B S hS X V)] ↥(etaleLocalRing B S hS X x) :=
-    { chartStrictHenselizationEquiv B S hS X hX V with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (chartStrictHenselizationEquiv B S hS X hX V) fun _ => rfl
   exact Module.FaithfullyFlat.of_linearEquiv _ _ e.toLinearEquiv.symm
 
 /-- The canonical map `𝒪_{U, u} → 𝒪_{X, x̄}` is flat, so the base change of Stacks 05VP along

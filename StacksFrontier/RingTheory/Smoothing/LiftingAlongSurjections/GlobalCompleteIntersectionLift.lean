@@ -274,7 +274,7 @@ noncomputable def specialFiberAlgEquiv
   letI : Algebra R₀
       (A ⧸ Ideal.map (algebraMap R A) (RingHom.ker (algebraMap R R₀))) :=
     (specialFiberBaseMap R R₀ A hR).toAlgebra
-  exact AlgEquiv.ofRingEquiv (f := e)
+  exact AlgEquiv.ofCommutes e
     (ringEquiv_specialFiberBaseMap R R₀ A₀ A hR e he)
 
 /-- If `φ : A → S` is a surjection of `R`-algebras with kernel `I A` and `φ g` is a unit, then `S`

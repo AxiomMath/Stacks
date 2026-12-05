@@ -168,6 +168,8 @@ private theorem henselizationMapOfLE_id {Q : Type w} [CommRing Q] (I : Ideal Q)
         (@algebraMap Q H _ _ targetAlg) q := rfl
   let g : @AlgHom Q (henselization Q I : Type w) H _ _ _ sourceAlg targetAlg :=
     @AlgHom.mk Q (henselization Q I : Type w) H _ _ _ sourceAlg targetAlg (RingHom.id H) hmaps
+      (@map_smul_of_commutes Q (henselization Q I : Type w) H _ _ _ sourceAlg targetAlg
+        (RingHom.id H) (map_mul (RingHom.id H)) hmaps)
   have hI : I ≤ (I.map (algebraMap Q H)).comap (algebraMap Q H) :=
     fun q hq => Ideal.mem_map_of_mem _ hq
   have huniq := @henselizationLift_unique Q H _ _ targetAlg I (I.map (algebraMap Q H))

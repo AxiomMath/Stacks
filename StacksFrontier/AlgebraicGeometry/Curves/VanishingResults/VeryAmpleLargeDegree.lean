@@ -136,8 +136,8 @@ theorem subschemeDegree_ker_eq_of_isZeroDimensionalOfDegree {Z : Scheme.{u}} (r 
         r.toImage.appTop = (Scheme.ΓSpecIso (.of S.k)).inv ≫ (r ≫ S.f).appTop := by
       rw [← Scheme.Hom.comp_appTop, ← Category.assoc, Scheme.Hom.toImage_imageι]
     let e : Γ(r.ker.subscheme, ⊤) ≃ₐ[S.k] Γ(Z, ⊤) :=
-      AlgEquiv.ofRingEquiv
-        (f := (Scheme.Γ.mapIso (asIso r.toImage).op).commRingCatIsoToRingEquiv)
+      AlgEquiv.ofCommutes
+        (Scheme.Γ.mapIso (asIso r.toImage).op).commRingCatIsoToRingEquiv
         (fun c => congrArg (fun φ => φ.hom c) key)
     exact e.toLinearEquiv.finrank_eq.trans hfin
 

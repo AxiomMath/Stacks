@@ -242,7 +242,7 @@ theorem exists_ambientSection_eq_of_isStableCompact (F : X.Sheaf C) (S : Set X)
   obtain ⟨t, hzt⟩ := hKW ((z : X)) ⟨z, hz, rfl⟩
   have hgerm : F.presheaf.germ (⨆ t, W t) (Stacks.subsetInclusion X S z) (hVO hz) s =
       F.presheaf.germ (N t.val) (Stacks.subsetInclusion X S z) hzt.2 (a t.val) := by
-    rw [← F.presheaf.germ_res_apply (Opens.leSupr W t)
+    rw [← F.presheaf.germ_res_apply (Opens.leISup W t)
       (Stacks.subsetInclusion X S z) hzt s, hs t]
     exact F.presheaf.germ_res_apply (homOfLE (inf_le_right : M ⊓ N t.val ≤ N t.val))
       (Stacks.subsetInclusion X S z) hzt (a t.val)

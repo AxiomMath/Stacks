@@ -38,10 +38,7 @@ agree it assembles into the isomorphism of presheaves
 
 @[expose] public section
 
--- The transports below relate `p` and `𝒴.p` through `BasedFunctor.comp`, whose instance
--- arguments are only found after unfolding the composite.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite

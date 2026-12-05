@@ -11,8 +11,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Vanishing of first Čech cohomology gives surjectivity on sections
 
@@ -480,7 +478,6 @@ theorem cech_h1_vanishing_implies_surjective_on_sections
     rw [hterm 0, hterm 1, hterm 2]
     simp only [hd_def, secRes_sub, secRes_secRes]
     simp only [Function.comp_apply, Fin.succAbove_zero]
-    set_option backward.isDefEq.respectTransparency true in
     change (-1 : ℤ) ^ (0 : ℕ) • (secRes S.X₂ (𝒰.inter_le_index τ 1) (g (τ 1))
           - secRes S.X₂ (𝒰.inter_le_index τ 2) (g (τ 2)))
         + (-1 : ℤ) ^ (1 : ℕ) • (secRes S.X₂ (𝒰.inter_le_index τ 0) (g (τ 0))
@@ -507,6 +504,7 @@ theorem cech_h1_vanishing_implies_surjective_on_sections
     have h0 : 𝒰.inter ![k₀, k₁] ≤ 𝒰.obj k₀ := (le_of_eq heq).trans inf_le_left
     have h1 : 𝒰.inter ![k₀, k₁] ≤ 𝒰.obj k₁ := (le_of_eq heq).trans inf_le_right
     have hkey := hf ![k₀, k₁]
+    set_option backward.isDefEq.respectTransparency false in
     rw [ht, cechDiff_zero_apply, map_sub] at hkey
     simp only [hd_def, Matrix.cons_val_zero, Matrix.cons_val_one] at hkey
     have hfun0 : (![k₀, k₁] ∘ (0 : Fin 2).succAbove) = (fun _ : Fin 1 => k₁) := by
@@ -539,7 +537,6 @@ theorem cech_h1_vanishing_implies_surjective_on_sections
           Q - P = A - B → A + P = B + Q := by
         intro G _ A B P Q hh; rw [add_comm B Q]; exact sub_eq_sub_iff_add_eq_add.mp hh.symm
       refine rearrange _ _ _ _ ?_
-      set_option backward.isDefEq.respectTransparency true in
       exact hkey
     rw [secRes_congr_source S.X₂ h0 inf_le_left heq.symm (e k₀),
         secRes_congr_source S.X₂ h1 inf_le_right heq.symm (e k₁),

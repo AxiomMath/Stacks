@@ -54,8 +54,6 @@ theorem flat_of_mono {M N : ModuleCat.{w} (ULift.{w} ℤ)} (i : M ⟶ N) [Mono i
   let : IsPrincipalIdealRing (ULift.{w} ℤ) :=
     IsPrincipalIdealRing.of_surjective (ULift.ringEquiv : ULift.{w} ℤ ≃+* ℤ).symm.toRingHom
       (ULift.ringEquiv : ULift.{w} ℤ ≃+* ℤ).symm.surjective
-  let : IsDomain (ULift.{w} ℤ) :=
-    MulEquiv.isDomain ℤ (ULift.ringEquiv : ULift.{w} ℤ ≃+* ℤ).toMulEquiv
   have hi : Function.Injective i.hom := (ModuleCat.mono_iff_injective i).1 inferInstance
   have : Module.IsTorsionFree (ULift.{w} ℤ) M :=
     hi.moduleIsTorsionFree i.hom (fun r m => i.hom.map_smul r m)

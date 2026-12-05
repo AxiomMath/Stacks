@@ -176,11 +176,11 @@ isomorphism `Aᵐ/T₂Aᵐ ≅ T₁Aᵐ/T₁T₂Aᵐ` for injective `T₁`; and 
 /-! ### Multiplicativity of the cokernel length under matrix product
 
 For square matrices `T₁ T₂` over a one-dimensional Noetherian local domain `A`, with both
-determinants nonzero, so that both `toLin'` are injective over the domain `A`,
-`length_A(Aᵐ/range(toLin'(T₁*T₂)))`
-`= length_A(Aᵐ/range(toLin' T₁)) + length_A(Aᵐ/range(toLin' T₂))`.
-The route: `Matrix.toLin'_mul` turns `toLin'(T₁*T₂)` into the
-composition `toLin' T₁ ∘ₗ toLin' T₂`; the nested-submodule SES
+determinants nonzero, so that both `mulVecLin` are injective over the domain `A`,
+`length_A(Aᵐ/range((T₁*T₂).mulVecLin))`
+`= length_A(Aᵐ/range(T₁.mulVecLin)) + length_A(Aᵐ/range(T₂.mulVecLin))`.
+The route: `Matrix.mulVecLin_mul` turns `(T₁*T₂).mulVecLin` into the
+composition `T₁.mulVecLin ∘ₗ T₂.mulVecLin`; the nested-submodule SES
 `0 → range φ ⧸ range(φ∘ψ) → Aᵐ ⧸ range(φ∘ψ) → Aᵐ ⧸ range φ → 0` (`Module.length_eq_add_of_exact`)
 plus the iso `range φ ⧸ range(φ∘ψ) ≅ Aᵐ ⧸ range ψ` (from `LinearEquiv.ofInjective φ` and
 `Submodule.Quotient.equiv`) give the additivity.
@@ -236,32 +236,32 @@ theorem matrix_cokerLen_mul
     (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     [Ring.KrullDimLE 1 A]
     (m : ℕ) (T₁ T₂ : Matrix (Fin m) (Fin m) A) (h₁ : T₁.det ≠ 0) :
-    Module.length A ((Fin m → A) ⧸ LinearMap.range (Matrix.toLin' (T₁ * T₂)))
-      = Module.length A ((Fin m → A) ⧸ LinearMap.range (Matrix.toLin' T₁))
-        + Module.length A ((Fin m → A) ⧸ LinearMap.range (Matrix.toLin' T₂)) := by
-  have hinj : Function.Injective (Matrix.toLin' T₁) :=
+    Module.length A ((Fin m → A) ⧸ LinearMap.range (T₁ * T₂).mulVecLin)
+      = Module.length A ((Fin m → A) ⧸ LinearMap.range T₁.mulVecLin)
+        + Module.length A ((Fin m → A) ⧸ LinearMap.range T₂.mulVecLin) := by
+  have hinj : Function.Injective T₁.mulVecLin :=
     (injective_iff_map_eq_zero _).2 fun x hx =>
-      Matrix.eq_zero_of_mulVec_eq_zero h₁ (by rwa [Matrix.toLin'_apply] at hx)
-  rw [Matrix.toLin'_mul, matrix_cokerLen_mul_helper A (Fin m → A) _ _ hinj, add_comm]
+      Matrix.eq_zero_of_mulVec_eq_zero h₁ (by rwa [Matrix.mulVecLin_apply] at hx)
+  rw [Matrix.mulVecLin_mul, matrix_cokerLen_mul_helper A (Fin m → A) _ _ hinj, add_comm]
 
 /-- SCALAR BASE CASE of the matrix base case.  For `a : A` (with `a ≠ 0`) the cokernel of the
 scalar matrix `a • 1 : Matrix (Fin m) (Fin m) A` has `A`-length `m · length_A(A ⧸ span{a})`.
-The map `Matrix.toLin' (a • 1)` is the diagonal map `x ↦ a • x` on `Fin m → A`, so the cokernel
+The map `(a • 1).mulVecLin` is the diagonal map `x ↦ a • x` on `Fin m → A`, so the cokernel
 is `(Fin m → A) ⧸ (a • ⊤) ≅ ∏ (A ⧸ span{a})`, whence `Module.length_pi`. -/
 @[ega "IV 21.10.13" "special case"]
 theorem matrix_cokerLen_scalar
     (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     [Ring.KrullDimLE 1 A]
     (m : ℕ) (a : A) :
-    Module.length A ((Fin m → A) ⧸ LinearMap.range (Matrix.toLin' (a • (1 : Matrix (Fin m) (Fin m)
-        A))))
+    Module.length A
+        ((Fin m → A) ⧸ LinearMap.range (a • (1 : Matrix (Fin m) (Fin m) A)).mulVecLin)
       = m * Module.length A (A ⧸ Ideal.span {a}) := by
   -- Submodule.quotientPi + Module.length_pi; even true without `a ≠ 0`).
   have hrange :
-      LinearMap.range (Matrix.toLin' (a • (1 : Matrix (Fin m) (Fin m) A)))
+      LinearMap.range (a • (1 : Matrix (Fin m) (Fin m) A)).mulVecLin
         = Submodule.pi Set.univ (fun _ : Fin m => Ideal.span {a}) := by
     have hmul : ∀ x : Fin m → A,
-        Matrix.toLin' (a • (1 : Matrix (Fin m) (Fin m) A)) x = a • x := by
+        (a • (1 : Matrix (Fin m) (Fin m) A)).mulVecLin x = a • x := by
       intro x; ext i; simp
     ext x
     simp only [LinearMap.mem_range, Submodule.mem_pi, Set.mem_univ, forall_true_left,
@@ -494,30 +494,31 @@ theorem cokerLen_intertwine (A : Type*) [CommRing A] {X Y : Type*}
   have hχ : χ = (α : X →ₗ[A] Y) ∘ₗ ψ ∘ₗ (α.symm : Y →ₗ[A] X) := by
     apply LinearMap.ext; intro y
     have := LinearMap.congr_fun h (α.symm y)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at this ⊢
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.apply_symm_apply] at this ⊢
     rw [← this]
   rw [hχ]
   exact (cokerLen_conj_eq A ψ α.symm α).symm
 
 /-- Cokernel length under reindexing of a square matrix is unchanged. -/
-theorem cokerLen_reindex (A : Type*) [CommRing A] {k l : Type*}
-    [Fintype k] [DecidableEq k] [Fintype l] [DecidableEq l]
+theorem cokerLen_reindex (A : Type*) [CommRing A] {k l : Type*} [Fintype k] [Fintype l]
     (e : k ≃ l) (T : Matrix k k A) :
-    Module.length A ((l → A) ⧸ LinearMap.range (Matrix.toLin' (Matrix.reindex e e T)))
-      = Module.length A ((k → A) ⧸ LinearMap.range (Matrix.toLin' T)) := by
-  rw [Matrix.toLin'_reindex]
-  exact cokerLen_conj_eq A (Matrix.toLin' T)
+    Module.length A ((l → A) ⧸ LinearMap.range (Matrix.reindex e e T).mulVecLin)
+      = Module.length A ((k → A) ⧸ LinearMap.range T.mulVecLin) := by
+  rw [Matrix.mulVecLin_reindex]
+  exact cokerLen_conj_eq A T.mulVecLin
     (LinearEquiv.funCongrLeft A A e) (LinearEquiv.funCongrLeft A A e.symm)
 
 /-- Cokernel of an invertible matrix (unit determinant) is trivial. -/
 theorem cokerLen_isUnit (A : Type*) [CommRing A] {m : Type*} [Fintype m] [DecidableEq m]
     (T : Matrix m m A) (hT : IsUnit T.det) :
-    Module.length A ((m → A) ⧸ LinearMap.range (Matrix.toLin' T)) = 0 := by
+    Module.length A ((m → A) ⧸ LinearMap.range T.mulVecLin) = 0 := by
   apply Module.length_eq_zero_iff.mpr
-  have hsurj : Function.Surjective (Matrix.toLin' T) := by
+  have hsurj : Function.Surjective T.mulVecLin := by
     intro y
     refine ⟨T⁻¹.mulVec y, ?_⟩
-    rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv T hT, Matrix.one_mulVec]
+    rw [Matrix.mulVecLin_apply, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv T hT,
+      Matrix.one_mulVec]
   rw [← LinearMap.range_eq_top] at hsurj
   rw [hsurj, Submodule.Quotient.subsingleton_iff]
 
@@ -531,21 +532,21 @@ open Matrix in
 /-- For a block-upper-triangular matrix `fromBlocks C D 0 S` with `det C ≠ 0` and `det S ≠ 0`,
 the cokernel length splits as `cokerLen C + cokerLen S`. -/
 theorem block_cokerLen (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    [Ring.KrullDimLE 1 A] {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    [Ring.KrullDimLE 1 A] {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
     (C : Matrix ι ι A) (D : Matrix ι κ A) (S : Matrix κ κ A)
     (hSdet : S.det ≠ 0) :
-    Module.length A (((ι ⊕ κ) → A) ⧸ LinearMap.range (Matrix.toLin' (Matrix.fromBlocks C D 0 S)))
-      = Module.length A ((ι → A) ⧸ LinearMap.range (Matrix.toLin' C))
-        + Module.length A ((κ → A) ⧸ LinearMap.range (Matrix.toLin' S)) := by
+    Module.length A (((ι ⊕ κ) → A) ⧸ LinearMap.range (Matrix.fromBlocks C D 0 S).mulVecLin)
+      = Module.length A ((ι → A) ⧸ LinearMap.range C.mulVecLin)
+        + Module.length A ((κ → A) ⧸ LinearMap.range S.mulVecLin) := by
   set B := Matrix.fromBlocks C D 0 S with hB
-  set φ : ((ι ⊕ κ) → A) →ₗ[A] ((ι ⊕ κ) → A) := Matrix.toLin' B with hφ
+  set φ : ((ι ⊕ κ) → A) →ₗ[A] ((ι ⊕ κ) → A) := B.mulVecLin with hφ
   set pr : ((ι ⊕ κ) → A) →ₗ[A] (κ → A) := LinearMap.funLeft A A Sum.inr with hpr
   set N : Submodule A ((ι ⊕ κ) → A) := LinearMap.ker pr with hN
   have hφapp : ∀ (g : (ι ⊕ κ) → A),
       φ g = Sum.elim (C.mulVec (g ∘ Sum.inl) + D.mulVec (g ∘ Sum.inr))
         (S.mulVec (g ∘ Sum.inr)) := by
     intro g
-    rw [hφ, Matrix.toLin'_apply, hB, Matrix.fromBlocks_mulVec]
+    rw [hφ, Matrix.mulVecLin_apply, hB, Matrix.fromBlocks_mulVec]
     simp [Matrix.zero_mulVec]
   have hmemN : ∀ g, g ∈ N ↔ g ∘ Sum.inr = 0 := by
     intro g; rw [hN, LinearMap.mem_ker, hpr]; rfl
@@ -553,10 +554,10 @@ theorem block_cokerLen (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A
     intro g; rw [hφapp]; rfl
   have hφinl : ∀ g, (φ g) ∘ Sum.inl = C.mulVec (g ∘ Sum.inl) + D.mulVec (g ∘ Sum.inr) := by
     intro g; rw [hφapp]; rfl
-  have hSinj : Function.Injective (Matrix.toLin' S) := by
+  have hSinj : Function.Injective S.mulVecLin := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro x hx
-    rw [LinearMap.mem_ker, Matrix.toLin'_apply] at hx
+    rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hx
     exact Matrix.eq_zero_of_mulVec_eq_zero hSdet hx
   have hφN : N ≤ Submodule.comap φ N := by
     intro g hg
@@ -571,7 +572,7 @@ theorem block_cokerLen (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A
       Submodule.Quotient.mk_eq_zero] at hz
     rw [hmemN, hφinr] at hz
     have hgr : g ∘ Sum.inr = 0 := hSinj (by
-      rw [Matrix.toLin'_apply, Matrix.toLin'_apply, hz, Matrix.mulVec_zero])
+      rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, hz, Matrix.mulVec_zero])
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, hmemN]
     exact hgr
   rw [matrix_cokerLen_devissage A _ N φ hφN hbar_inj]
@@ -583,11 +584,11 @@ theorem block_cokerLen (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A
     LinearMap.quotKerEquivOfSurjective pr hprsurj
   have hβ : ∀ g, β (Submodule.Quotient.mk g) = g ∘ Sum.inr := fun g => rfl
   have hpieceS : Module.length A ((((ι ⊕ κ) → A) ⧸ N) ⧸ LinearMap.range (N.mapQ N φ hφN))
-      = Module.length A ((κ → A) ⧸ LinearMap.range (Matrix.toLin' S)) := by
-    refine cokerLen_intertwine A (N.mapQ N φ hφN) (Matrix.toLin' S) β (LinearMap.ext fun z => ?_)
+      = Module.length A ((κ → A) ⧸ LinearMap.range S.mulVecLin) := by
+    refine cokerLen_intertwine A (N.mapQ N φ hφN) S.mulVecLin β (LinearMap.ext fun z => ?_)
     obtain ⟨g, rfl⟩ := Submodule.mkQ_surjective N z
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
-    rw [Submodule.mkQ_apply, Submodule.mapQ_apply, hβ, hβ, Matrix.toLin'_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
+    rw [Submodule.mkQ_apply, Submodule.mapQ_apply, hβ, hβ, Matrix.mulVecLin_apply]
     exact hφinr g
   -- Sub piece: N ⧸ range (φ.restrict) ≅ cokerLen C
   let fwd : N →ₗ[A] (ι → A) := (LinearMap.funLeft A A Sum.inl).comp N.subtype
@@ -607,17 +608,17 @@ theorem block_cokerLen (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A
         exact (congrFun ((hmemN g.val).mp g.property) b).symm)
   have hγ : ∀ (g : N), γ g = (g : (ι ⊕ κ) → A) ∘ Sum.inl := fun g => rfl
   have hpieceC : Module.length A (N ⧸ LinearMap.range (φ.restrict hφN))
-      = Module.length A ((ι → A) ⧸ LinearMap.range (Matrix.toLin' C)) := by
-    apply cokerLen_intertwine A (φ.restrict hφN) (Matrix.toLin' C) γ
+      = Module.length A ((ι → A) ⧸ LinearMap.range C.mulVecLin) := by
+    apply cokerLen_intertwine A (φ.restrict hφN) C.mulVecLin γ
     apply LinearMap.ext
     intro g
     have hg := (hmemN g.val).mp g.property
     have hkey : (φ (g : (ι ⊕ κ) → A)) ∘ Sum.inl = C.mulVec ((g : (ι ⊕ κ) → A) ∘ Sum.inl) := by
       rw [hφinl, hg, Matrix.mulVec_zero, add_zero]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [LinearMap.restrict_apply]
-    change (φ (g : (ι ⊕ κ) → A)) ∘ Sum.inl = Matrix.toLin' C (γ g)
-    rw [hγ, Matrix.toLin'_apply]
+    change (φ (g : (ι ⊕ κ) → A)) ∘ Sum.inl = C.mulVecLin (γ g)
+    rw [hγ, Matrix.mulVecLin_apply]
     exact hkey
   rw [hpieceC, hpieceS]
 
@@ -626,12 +627,12 @@ open Matrix in
 splits as `cokerLen C + cokerLen S`. -/
 theorem block_cokerLen_lower (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     [IsLocalRing A] [Ring.KrullDimLE 1 A]
-    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     (C : Matrix ι ι A) (W : Matrix κ ι A) (S : Matrix κ κ A)
     (hCdet : C.det ≠ 0) :
-    Module.length A (((ι ⊕ κ) → A) ⧸ LinearMap.range (Matrix.toLin' (Matrix.fromBlocks C 0 W S)))
-      = Module.length A ((ι → A) ⧸ LinearMap.range (Matrix.toLin' C))
-        + Module.length A ((κ → A) ⧸ LinearMap.range (Matrix.toLin' S)) := by
+    Module.length A (((ι ⊕ κ) → A) ⧸ LinearMap.range (Matrix.fromBlocks C 0 W S).mulVecLin)
+      = Module.length A ((ι → A) ⧸ LinearMap.range C.mulVecLin)
+        + Module.length A ((κ → A) ⧸ LinearMap.range S.mulVecLin) := by
   have hswap : Matrix.reindex (Equiv.sumComm ι κ) (Equiv.sumComm ι κ) (Matrix.fromBlocks C 0 W S)
       = Matrix.fromBlocks S W 0 C := by
     ext i j
@@ -679,17 +680,17 @@ theorem spanLen_pow (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [
 theorem cokerLen_mul (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     [Ring.KrullDimLE 1 A] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (T₁ T₂ : Matrix ι ι A) (h₁ : T₁.det ≠ 0) :
-    Module.length A ((ι → A) ⧸ LinearMap.range (Matrix.toLin' (T₁ * T₂)))
-      = Module.length A ((ι → A) ⧸ LinearMap.range (Matrix.toLin' T₁))
-        + Module.length A ((ι → A) ⧸ LinearMap.range (Matrix.toLin' T₂)) := by
-  have hinj : ∀ (T : Matrix ι ι A), T.det ≠ 0 → Function.Injective (Matrix.toLin' T) := by
+    Module.length A ((ι → A) ⧸ LinearMap.range (T₁ * T₂).mulVecLin)
+      = Module.length A ((ι → A) ⧸ LinearMap.range T₁.mulVecLin)
+        + Module.length A ((ι → A) ⧸ LinearMap.range T₂.mulVecLin) := by
+  have hinj : ∀ (T : Matrix ι ι A), T.det ≠ 0 → Function.Injective T.mulVecLin := by
     intro T hT
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro x hx
-    rw [LinearMap.mem_ker, Matrix.toLin'_apply] at hx
+    rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hx
     exact Matrix.eq_zero_of_mulVec_eq_zero hT hx
-  rw [Matrix.toLin'_mul]
-  rw [matrix_cokerLen_mul_helper A (ι → A) (Matrix.toLin' T₁) (Matrix.toLin' T₂) (hinj T₁ h₁)]
+  rw [Matrix.mulVecLin_mul]
+  rw [matrix_cokerLen_mul_helper A (ι → A) T₁.mulVecLin T₂.mulVecLin (hinj T₁ h₁)]
   rw [add_comm]
 
 /-! ### The matrix base case in length form (Stacks 02QH)
@@ -711,7 +712,7 @@ on `m` wiring these together with the Schur clearing `E₋ · T` block-upper-tri
 `det E₋ = t₁₁ᵐ`, and Schur complement `S = t₁₁ T₀ - w vᵀ` with `det S ≠ 0`, peeled off by
 multiplicativity.
 
-Both `cokerLen` and `length (A ⧸ span {det})` are finite, since `det T ≠ 0` makes `toLin' T`
+Both `cokerLen` and `length (A ⧸ span {det})` are finite, since `det T ≠ 0` makes `T.mulVecLin`
 injective over a domain and so the cokernel torsion of finite length, but the `ℕ∞` statement
 needs no `.toNat` juggling.
 -/
@@ -721,11 +722,11 @@ with nonzero `(0,0)` entry. -/
 theorem step_sumform_corner (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     [IsLocalRing A] [Ring.KrullDimLE 1 A] (n : ℕ)
     (IH : ∀ (S : Matrix (Fin n) (Fin n) A), S.det ≠ 0 →
-      Module.length A ((Fin n → A) ⧸ LinearMap.range (Matrix.toLin' S))
+      Module.length A ((Fin n → A) ⧸ LinearMap.range S.mulVecLin)
         = Module.length A (A ⧸ Ideal.span {S.det}))
     (T' : Matrix (Fin 1 ⊕ Fin n) (Fin 1 ⊕ Fin n) A) (hT' : T'.det ≠ 0)
     (ha : T' (Sum.inl 0) (Sum.inl 0) ≠ 0) :
-    Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' T'))
+    Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range T'.mulVecLin)
       = Module.length A (A ⧸ Ideal.span {T'.det}) := by
   set a := T' (Sum.inl 0) (Sum.inl 0) with hadef
   set t := T'.toBlocks₁₁ with htdef
@@ -762,38 +763,38 @@ theorem step_sumform_corner (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianR
     intro h0
     rw [h0, mul_zero] at hdetrel
     exact (mul_ne_zero (pow_ne_zero _ ha) hT') hdetrel
-  have hcok1 : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' (Em * T')))
-      = Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' Em))
-        + Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' T')) :=
+  have hcok1 : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Em * T').mulVecLin)
+      = Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range Em.mulVecLin)
+        + Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range T'.mulVecLin) :=
     cokerLen_mul A Em T' hdetEm_ne
-  have hcok2 : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' (Em * T')))
-      = Module.length A ((Fin 1 → A) ⧸ LinearMap.range (Matrix.toLin' (a • t)))
-        + Module.length A ((Fin n → A) ⧸ LinearMap.range (Matrix.toLin' S)) := by
+  have hcok2 : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Em * T').mulVecLin)
+      = Module.length A ((Fin 1 → A) ⧸ LinearMap.range (a • t).mulVecLin)
+        + Module.length A ((Fin n → A) ⧸ LinearMap.range S.mulVecLin) := by
     rw [hprod]; exact block_cokerLen A (a • t) (a • v) S hSdet_ne
-  have hcokEm : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' Em))
-      = Module.length A ((Fin 1 → A) ⧸ LinearMap.range (Matrix.toLin' (a • (1 : Matrix (Fin 1) (Fin
-          1) A))))
+  have hcokEm : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range Em.mulVecLin)
+      = Module.length A
+          ((Fin 1 → A) ⧸ LinearMap.range (a • (1 : Matrix (Fin 1) (Fin 1) A)).mulVecLin)
         + Module.length A ((Fin n → A) ⧸ LinearMap.range
-            (Matrix.toLin' (a • (1 : Matrix (Fin n) (Fin n) A)))) := by
+            (a • (1 : Matrix (Fin n) (Fin n) A)).mulVecLin) := by
     rw [hEmdef]
     exact block_cokerLen_lower A (a • (1 : Matrix (Fin 1) (Fin 1) A)) (-w)
       (a • (1 : Matrix (Fin n) (Fin n) A))
       (by rw [Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin, pow_one]; exact ha)
   set sa := Module.length A (A ⧸ Ideal.span {a}) with hsa
   have hsa_ne : sa ≠ ⊤ := spanLen_ne_top A a ha
-  have hcokEm_val : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' Em))
+  have hcokEm_val : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range Em.mulVecLin)
       = (↑(n + 1) : ℕ∞) * sa := by
     rw [hcokEm, matrix_cokerLen_scalar A 1 a, matrix_cokerLen_scalar A n a, ← hsa]
     push_cast; ring
-  have hcokC_val : Module.length A ((Fin 1 → A) ⧸ LinearMap.range (Matrix.toLin' (a • t)))
+  have hcokC_val : Module.length A ((Fin 1 → A) ⧸ LinearMap.range (a • t).mulVecLin)
       = (2 : ℕ∞) * sa := by
     rw [hat, matrix_cokerLen_scalar A 1 (a * a),
       length_span_mul A a a ha, ← hsa]
     push_cast; ring
-  have hcokS : Module.length A ((Fin n → A) ⧸ LinearMap.range (Matrix.toLin' S))
+  have hcokS : Module.length A ((Fin n → A) ⧸ LinearMap.range S.mulVecLin)
       = Module.length A (A ⧸ Ideal.span {S.det}) := IH S hSdet_ne
   have hcokEq : (↑(n + 1) : ℕ∞) * sa
-        + Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' T'))
+        + Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range T'.mulVecLin)
       = (2 : ℕ∞) * sa + Module.length A (A ⧸ Ideal.span {S.det}) := by
     rw [← hcokEm_val, ← hcokC_val, ← hcokS, ← hcok1, ← hcok2]
   have hdet_eq : (↑(n + 1) : ℕ∞) * sa + Module.length A (A ⧸ Ideal.span {T'.det})
@@ -814,10 +815,10 @@ open Matrix in
 theorem step_sumform (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     [IsLocalRing A] [Ring.KrullDimLE 1 A] (n : ℕ)
     (IH : ∀ (S : Matrix (Fin n) (Fin n) A), S.det ≠ 0 →
-      Module.length A ((Fin n → A) ⧸ LinearMap.range (Matrix.toLin' S))
+      Module.length A ((Fin n → A) ⧸ LinearMap.range S.mulVecLin)
         = Module.length A (A ⧸ Ideal.span {S.det}))
     (T' : Matrix (Fin 1 ⊕ Fin n) (Fin 1 ⊕ Fin n) A) (hT' : T'.det ≠ 0) :
-    Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' T'))
+    Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range T'.mulVecLin)
       = Module.length A (A ⧸ Ideal.span {T'.det}) := by
   -- column `inl 0` is nonzero
   obtain ⟨r, hr⟩ : ∃ i, T' i (Sum.inl 0) ≠ 0 := by
@@ -841,10 +842,10 @@ theorem step_sumform (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     exact hr
   have hPT'det : (P * T').det ≠ 0 := by rw [Matrix.det_mul]; exact mul_ne_zero hPdet_ne hT'
   -- cokernel: cokerLen (P*T') = cokerLen P + cokerLen T' = cokerLen T'
-  have hcokP : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' P)) = 0 :=
+  have hcokP : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range P.mulVecLin) = 0 :=
     cokerLen_isUnit A P hPunit
-  have hcok : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' (P * T')))
-      = Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' T')) := by
+  have hcok : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (P * T').mulVecLin)
+      = Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range T'.mulVecLin) := by
     rw [cokerLen_mul A P T' hPdet_ne, hcokP, zero_add]
   -- span: spanLen (det (P*T')) = spanLen (det T')
   have hspan : Module.length A (A ⧸ Ideal.span {(P * T').det})
@@ -874,7 +875,7 @@ Given the identity for all `n × n` matrices as induction hypothesis, prove it f
   * Recombine on the span side with `length_span_mul` using the two determinant relations.
 -/
 
-/-- Over a one-dimensional Noetherian local domain `A`, if the cokernel length of `toLin' S`
+/-- Over a one-dimensional Noetherian local domain `A`, if the cokernel length of `S.mulVecLin`
 equals `length (A ⧸ span {det S})` for every `n × n` matrix `S` with `det S ≠ 0`, then the same
 holds for every `(n+1) × (n+1)` matrix `T` with `det T ≠ 0`. -/
 theorem matrix_cokerLen_eq_spanLen_step
@@ -882,10 +883,10 @@ theorem matrix_cokerLen_eq_spanLen_step
     [Ring.KrullDimLE 1 A]
     (n : ℕ)
     (IH : ∀ (S : Matrix (Fin n) (Fin n) A), S.det ≠ 0 →
-      Module.length A ((Fin n → A) ⧸ LinearMap.range (Matrix.toLin' S))
+      Module.length A ((Fin n → A) ⧸ LinearMap.range S.mulVecLin)
         = Module.length A (A ⧸ Ideal.span {S.det}))
     (T : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (hT : T.det ≠ 0) :
-    Module.length A ((Fin (n + 1) → A) ⧸ LinearMap.range (Matrix.toLin' T))
+    Module.length A ((Fin (n + 1) → A) ⧸ LinearMap.range T.mulVecLin)
       = Module.length A (A ⧸ Ideal.span {T.det}) := by
   -- Reindex to `Fin 1 ⊕ Fin n` and apply the Schur-clearing reduction `step_sumform`.
   set e : Fin (n + 1) ≃ (Fin 1 ⊕ Fin n) :=
@@ -893,26 +894,26 @@ theorem matrix_cokerLen_eq_spanLen_step
   set T' := Matrix.reindex e e T with hT'def
   have hdetT' : T'.det = T.det := by rw [hT'def, Matrix.det_reindex_self]
   have hT'ne : T'.det ≠ 0 := by rw [hdetT']; exact hT
-  have hcok : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range (Matrix.toLin' T'))
-      = Module.length A ((Fin (n + 1) → A) ⧸ LinearMap.range (Matrix.toLin' T)) :=
+  have hcok : Module.length A (((Fin 1 ⊕ Fin n) → A) ⧸ LinearMap.range T'.mulVecLin)
+      = Module.length A ((Fin (n + 1) → A) ⧸ LinearMap.range T.mulVecLin) :=
     cokerLen_reindex A e T
   rw [← hcok, step_sumform A n IH T' hT'ne, hdetT']
 
 /-- For a square matrix `T` over a one-dimensional Noetherian local domain with `det T ≠ 0`,
-the cokernel length of `toLin' T` equals `length (A ⧸ span {det T})`. -/
+the cokernel length of `T.mulVecLin` equals `length (A ⧸ span {det T})`. -/
 @[ega "IV 21.10.17.3" "special case"]
 theorem matrix_cokerLen_eq_spanLen
     (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     [Ring.KrullDimLE 1 A]
     (m : ℕ) (T : Matrix (Fin m) (Fin m) A) (hT : T.det ≠ 0) :
-    Module.length A ((Fin m → A) ⧸ LinearMap.range (Matrix.toLin' T))
+    Module.length A ((Fin m → A) ⧸ LinearMap.range T.mulVecLin)
       = Module.length A (A ⧸ Ideal.span {T.det}) := by
   -- Stacks 02QH; the standard length-of-cokernel = ord-of-det identity).
   -- WIRING (VERIFIED): induction on `m`.  Base case `m = 0` is the zero module on both sides;
   -- the inductive step is `matrix_cokerLen_eq_spanLen_step` (the Part-II.4 Schur-clearing core).
   -- `T`/`hT` depend on `m`, so prove the universally-quantified statement by induction.
   suffices h : ∀ (k : ℕ) (S : Matrix (Fin k) (Fin k) A), S.det ≠ 0 →
-      Module.length A ((Fin k → A) ⧸ LinearMap.range (Matrix.toLin' S))
+      Module.length A ((Fin k → A) ⧸ LinearMap.range S.mulVecLin)
         = Module.length A (A ⧸ Ideal.span {S.det}) by
     exact h m T hT
   intro k
@@ -921,7 +922,7 @@ theorem matrix_cokerLen_eq_spanLen
     intro S _
     have hdet : S.det = 1 := by simp [Matrix.det_fin_zero]
     rw [hdet, Ideal.span_singleton_one]
-    have hl : Module.length A ((Fin 0 → A) ⧸ LinearMap.range (Matrix.toLin' S)) = 0 :=
+    have hl : Module.length A ((Fin 0 → A) ⧸ LinearMap.range S.mulVecLin) = 0 :=
       Module.length_eq_zero_iff.mpr ⟨fun a b => Subsingleton.elim a b⟩
     rw [hl]
     symm
@@ -930,7 +931,7 @@ theorem matrix_cokerLen_eq_spanLen
     intro S hS
     exact matrix_cokerLen_eq_spanLen_step A n IH S hS
 
-/-- The order of vanishing of `det T` equals the length of the cokernel of `toLin' T`. -/
+/-- The order of vanishing of `det T` equals the length of the cokernel of `T.mulVecLin`. -/
 @[ega "IV 21.10.17.3" "special case"]
 theorem ordInt_matrix_det_eq_length_cokernel
     (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
@@ -939,7 +940,7 @@ theorem ordInt_matrix_det_eq_length_cokernel
     (m : ℕ) (T : Matrix (Fin m) (Fin m) A) (hT : T.det ≠ 0)
     (hTK : algebraMap A K T.det ≠ 0) :
     ordInt A (algebraMap A K T.det) hTK =
-      ((Module.length A ((Fin m → A) ⧸ LinearMap.range (Matrix.toLin' T))).toNat : ℤ) := by
+      ((Module.length A ((Fin m → A) ⧸ LinearMap.range T.mulVecLin)).toNat : ℤ) := by
   -- CITATION: Stacks Tag 02QH matrix base case.  Reduced (this iteration) to the pure `ℕ∞`
   -- length identity `matrix_cokerLen_eq_spanLen` via the already-proven `ordInt_algebraMap`
   -- applied to `r = T.det`.  SANITY CHECK PASSED.
@@ -1250,7 +1251,7 @@ theorem det_baseChange_eq_algebraMap_det
     apply LinearMap.ext
     intro x
     obtain ⟨y, rfl⟩ := e.surjective x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     have hey : e y = (j.baseChange K) y := rfl
     rw [hey]
     have := LinearMap.congr_fun hint y
@@ -1304,7 +1305,7 @@ theorem length_quot_range_eq_of_intertwine
       = Module.length A (LinearMap.range j ⧸ LinearMap.range ψF) := by
     apply cokerLen_intertwine A S ψF (LinearEquiv.ofInjective j hjinj)
     refine LinearMap.ext fun x => Subtype.ext ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [hψFdef, LinearMap.coe_restrict_apply]
     rw [LinearEquiv.ofInjective_apply, LinearEquiv.ofInjective_apply]
     exact (hjSeq x).symm
@@ -1512,19 +1513,20 @@ theorem defect_devissage_free
     rw [hdetS, h, map_zero]
   have hSneK : algebraMap A K (LinearMap.det S) ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective A K)).mpr hSne
-  -- Step 1 (matrix base case via the matrix `T := toMatrix' S`, `S = toLin' T`, `det S = det T`).
+  -- Step 1 (matrix base case via the matrix `T := toMatrix' S`, `S = T.mulVecLin`,
+  -- `det S = det T`).
   set T := LinearMap.toMatrix' S with hT
-  have hST : S = Matrix.toLin' T := by rw [hT, Matrix.toLin'_toMatrix']
+  have hST : S = T.mulVecLin := by rw [hT, LinearMap.mulVecLin_toMatrix']
   have hTdet : T.det = LinearMap.det S := by rw [hT, LinearMap.det_toMatrix']
   have hTne : T.det ≠ 0 := by rw [hTdet]; exact hSne
   have hTneK : algebraMap A K T.det ≠ 0 := by rw [hTdet]; exact hSneK
-  -- matrix base case: ord(alg(det T)) = length(Aʳ/range(toLin' T)).toNat
+  -- matrix base case: ord(alg(det T)) = length(Aʳ/range(T.mulVecLin)).toNat
   have hmbc :
       ordInt A (algebraMap A K T.det) hTneK =
         ((Module.length A ((Fin (Module.finrank K (TensorProduct A K M)) → A) ⧸
-            LinearMap.range (Matrix.toLin' T))).toNat : ℤ) :=
+            LinearMap.range T.mulVecLin)).toNat : ℤ) :=
     ordInt_matrix_det_eq_length_cokernel A K (Module.finrank K (TensorProduct A K M)) T hTne hTneK
-  -- Step 2 (length side): length(M/range ψ) = length(Aʳ/range S) = length(Aʳ/range(toLin' T)).
+  -- Step 2 (length side): length(M/range ψ) = length(Aʳ/range S) = length(Aʳ/range(T.mulVecLin)).
   have hlen : Module.length A (M ⧸ LinearMap.range ψ) =
       Module.length A ((Fin (Module.finrank K (TensorProduct A K M)) → A) ⧸ LinearMap.range S) :=
     length_quot_range_eq_of_intertwine A K M ψ hψinj j hjinj hjlen S hS
@@ -2090,7 +2092,7 @@ theorem baseChangeDet_lmul_eq_norm
     ext k
     simp only [ TensorProduct.AlgebraTensorModule.curry_apply,
       TensorProduct.curry_apply, LinearMap.coe_restrictScalars, LinearMap.baseChange_tmul,
-      LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, he]
+      LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, he]
     rw [LinearEquiv.eq_symm_apply, IsBaseChange.equiv_tmul, IsBaseChange.equiv_tmul]
     simp only [one_smul, AlgHom.toLinearMap_apply, IsScalarTower.coe_toAlgHom']
     change algebraMap B L ((Algebra.lmul A B b) k) = (Algebra.lmul K L (algebraMap B L b))
@@ -2410,7 +2412,7 @@ theorem localizedModule_offdiag_subsingleton
   set M := B ⧸ Ideal.span {b} with hM
   have : IsArtinian B M := isArtinian_quot_span_of_ne_zero A B b hb
   -- choose `s ∈ m_v` with `s ∉ m_w` (distinct maximal ideals are incomparable)
-  have hsExists : ∃ s ∈ v.asIdeal, s ∉ w.asIdeal := IsConcreteLE.not_le_iff_exists.mp fun hle =>
+  have hsExists : ∃ s ∈ v.asIdeal, s ∉ w.asIdeal := not_le_iff_exists_mem_notMem.mp fun hle =>
     hvw (MaximalSpectrum.ext (v.isMaximal.eq_of_le w.isMaximal.ne_top hle))
   obtain ⟨s, hsv, hsw⟩ := hsExists
   rw [LocalizedModule.subsingleton_iff]
@@ -2554,7 +2556,7 @@ theorem quot_span_nonempty_equiv_pi_localized
     have hkey : l = (pe.symm.toLinearMap.comp (mkPe.toLinearMap.comp mkw)) := by
       refine LinearMap.ext fun m => ?_
       apply pe.injective
-      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply]
       change (l m) w = _
       simp only [hl, LinearMap.comp_apply, LinearMap.pi_apply, LinearMap.proj_apply]
@@ -2577,7 +2579,7 @@ theorem quot_span_nonempty_equiv_pi_localized
       (fun x => IsLocalizedModule.map_units (g.comp F) x)
     rw [IsLocalizedModule.map_comp]
     refine LinearMap.ext fun m => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show (IsLocalizedModule.iso P.primeCompl f).symm (f m) = LocalizedModule.mk m 1 from ?_]
     · rw [IsLocalizedModule.iso_apply_mk]; simp
     · rw [IsLocalizedModule.iso_symm_apply' P.primeCompl f (f m) m 1 (by simp)]

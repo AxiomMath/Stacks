@@ -437,7 +437,7 @@ private noncomputable def polynomialKernelAlgEquiv_pi (hℓ : ℓ.Prime) (hζ : 
     AlgEquiv.piCongrRight fun i => Polynomial.quotientSpanXSubCAlgEquiv (sigmaPoint ℓ ζ i)
   let r : (Polynomial A ⧸ Ideal.span {isogenyPolynomial ℓ ζ}) ≃+* (ZMod ℓ → A) :=
     ecrt.trans e.toRingEquiv
-  refine AlgEquiv.ofRingEquiv (f := r) ?_
+  refine AlgEquiv.ofCommutes r ?_
   intro a
   ext i
   have hcomponent : ecrt (algebraMap A
@@ -644,7 +644,7 @@ private lemma polynomialKernelAlgEquiv_pi_generator
     (hsplit : ∏ i : ZMod ℓ, (X - C (ζ ^ i.val)) = X ^ ℓ - 1) (i : ZMod ℓ) :
     polynomialKernelAlgEquiv_pi ℓ ζ hℓ hζ hsplit (Ideal.Quotient.mk _ X) i =
       sigmaPoint ℓ ζ i := by
-  simp only [polynomialKernelAlgEquiv_pi, AlgEquiv.ofRingEquiv_apply,
+  simp only [polynomialKernelAlgEquiv_pi, AlgEquiv.ofCommutes_apply,
     RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk]
   change Polynomial.quotientSpanXSubCAlgEquiv _
     (Ideal.quotientInfToPiQuotient (fun i : ZMod ℓ => Ideal.span {X - C (sigmaPoint ℓ ζ i)})

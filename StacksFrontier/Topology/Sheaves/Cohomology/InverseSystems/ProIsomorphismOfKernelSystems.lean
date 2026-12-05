@@ -10,7 +10,6 @@ public import StacksFrontier.RingTheory.Module.AdicSystem.Homology
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Kernel systems of an endomorphism and the cokernel tower
 

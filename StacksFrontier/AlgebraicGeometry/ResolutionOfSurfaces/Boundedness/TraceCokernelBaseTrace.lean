@@ -122,9 +122,13 @@ theorem bijective_derivedGlobalSectionsOver_map_comp_baseTrace
   set hpush := StandardModel.isQuasicoherent_homology_derivedPushforward f with hhp
   set ωt := (derivedTilde (CommRingCat.of A)).obj ωA with hωt
   set G := derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A))) with hG
-  let e₁ := (ObjectProperty.fullyFaithfulι (DerivedCategoryB.derivedCategoryB
-    (A := X.Modules) (SheafOfModules.isQuasicoherent X.ringCatSheaf))).homEquiv
-      (X := L) (Y := (properRightAdjoint f).obj ωt)
+  -- `e₁` lands in the Hom type of the statement, so that `convert` below meets one type: the
+  -- Hom types of the standard model, a constructed localization, no longer unfold for `congr!`
+  let e₁ : (L ⟶ (properRightAdjoint f).obj ωt) ≃
+      (L.obj ⟶ ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj) :=
+    (ObjectProperty.fullyFaithfulι (DerivedCategoryB.derivedCategoryB
+      (A := X.Modules) (SheafOfModules.isQuasicoherent X.ringCatSheaf))).homEquiv
+        (X := L) (Y := (properRightAdjoint f).obj ωt)
   let e₂ := relativeDualizingComplexHomEquiv f hpush ωt L
   let e₃ := (Functor.FullyFaithful.ofFullyFaithful
     (derivedGlobalSectionsQuasicoherent (CommRingCat.of A))).homEquiv

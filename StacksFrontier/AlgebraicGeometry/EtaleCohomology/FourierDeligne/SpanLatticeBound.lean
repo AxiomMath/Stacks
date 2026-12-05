@@ -144,13 +144,13 @@ variable {E K ι A : Type*} [Field E] [Field K] [IsAlgClosed K] [Algebra E K] [F
 /-- **Burnside for a family of matrices**: if `M : A → M_ι(E)` is closed under products, contains
 `1`, and its image over an algebraically closed field `K ⊇ E` stabilizes no subspace of `K^ι`
 other than `0` and `K^ι`, then the images of the `M a` span `End_K(K^ι)` over `K`. -/
-private theorem span_range_toLin'_map_eq_top [Nonempty ι] (M : A → Matrix ι ι E)
+private theorem span_range_mulVecLin_map_eq_top [Nonempty ι] (M : A → Matrix ι ι E)
     (hmul : ∀ a b, ∃ c, M a * M b = M c) (hone : ∃ a, M a = 1)
     (hirr : ∀ W : Submodule K (ι → K), (∀ a, ∀ v ∈ W, (M a).map (algebraMap E K) *ᵥ v ∈ W) →
       W = ⊥ ∨ W = ⊤) :
-    Submodule.span K (Set.range fun a => Matrix.toLin' ((M a).map (algebraMap E K))) = ⊤ := by
+    Submodule.span K (Set.range fun a => ((M a).map (algebraMap E K)).mulVecLin) = ⊤ := by
   classical
-  let f : A → Module.End K (ι → K) := fun a => Matrix.toLin' ((M a).map (algebraMap E K))
+  let f : A → Module.End K (ι → K) := fun a => ((M a).map (algebraMap E K)).mulVecLin
   -- the image of the family is a submonoid
   let s : Submonoid (Module.End K (ι → K)) :=
     { carrier := Set.range f
@@ -158,38 +158,38 @@ private theorem span_range_toLin'_map_eq_top [Nonempty ι] (M : A → Matrix ι 
         rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩
         obtain ⟨c, hc⟩ := hmul a b
         refine ⟨c, ?_⟩
-        simp only [f, ← hc, Matrix.map_mul, Matrix.toLin'_mul, Module.End.mul_eq_comp]
+        simp only [f, ← hc, Matrix.map_mul, Matrix.mulVecLin_mul, Module.End.mul_eq_comp]
       one_mem' := by
         obtain ⟨a, ha⟩ := hone
         refine ⟨a, ?_⟩
-        simp only [f, ha, Matrix.map_one _ (map_zero _) (map_one _), Matrix.toLin'_one]
+        simp only [f, ha, Matrix.map_one _ (map_zero _) (map_one _), Matrix.mulVecLin_one]
         rfl }
   -- Burnside over `K`
   have hS : Algebra.adjoin K (Set.range f) = ⊤ :=
     subalgebra_eq_top_of_forall_stable _ fun W hW => hirr W fun a v hv => by
       have := hW _ (Algebra.subset_adjoin ⟨a, rfl⟩) v hv
-      rwa [Matrix.toLin'_apply] at this
+      rwa [Matrix.mulVecLin_apply] at this
   have h1 := congrArg Subalgebra.toSubmodule hS
   rw [Algebra.adjoin_eq_span, Algebra.top_toSubmodule] at h1
   refine eq_top_iff.2 (h1.symm.le.trans (Submodule.span_le.2 fun x hx => ?_))
   have : Submonoid.closure (Set.range f) ≤ s := Submonoid.closure_le.2 le_rfl
   exact Submodule.subset_span (this hx)
 
-omit [IsAlgClosed K] in
+omit [IsAlgClosed K] [DecidableEq ι] in
 /-- If the images over `K ⊇ E` of a family of matrices `M a` over `E` span `End_K(K^ι)` over `K`,
 then `dim_K End_K(K^ι)` is at most the dimension of the `E`-span of the `M a`. -/
-private theorem finrank_end_le_finrank_span_of_span_toLin'_map_eq_top (M : A → Matrix ι ι E)
+private theorem finrank_end_le_finrank_span_of_span_mulVecLin_map_eq_top (M : A → Matrix ι ι E)
     (hspanK :
-      Submodule.span K (Set.range fun a => Matrix.toLin' ((M a).map (algebraMap E K))) = ⊤) :
+      Submodule.span K (Set.range fun a => ((M a).map (algebraMap E K)).mulVecLin) = ⊤) :
     Module.finrank K (Module.End K (ι → K)) ≤
       Module.finrank E (Submodule.span E (Set.range M)) := by
   classical
-  let f : A → Module.End K (ι → K) := fun a => Matrix.toLin' ((M a).map (algebraMap E K))
+  let f : A → Module.End K (ι → K) := fun a => ((M a).map (algebraMap E K)).mulVecLin
   -- the `E`-span and a basis of it
   set Aspan := Submodule.span E (Set.range M)
   let b := Module.finBasis E Aspan
   let Ψ : Matrix ι ι E →ₗ[E] Matrix ι ι K := (Algebra.linearMap E K).mapMatrix
-  let Θ : Matrix ι ι K ≃ₗ[K] Module.End K (ι → K) := Matrix.toLin'
+  let Θ : Matrix ι ι K →ₗ[K] Module.End K (ι → K) := Matrix.mulVecBilin K K
   have hcover : Set.range f ⊆ Submodule.span K (Set.range fun i => Θ (Ψ (b i))) := by
     rintro _ ⟨a, rfl⟩
     have hx : M a ∈ Aspan := Submodule.subset_span ⟨a, rfl⟩
@@ -232,8 +232,8 @@ theorem span_range_eq_top_of_forall_mulVec_map_mem (M : A → Matrix ι ι E)
         simp [Module.finrank_matrix]
     _ = Module.finrank K (Module.End K (ι → K)) := by
         rw [Module.finrank_linearMap]; simp
-    _ ≤ _ := finrank_end_le_finrank_span_of_span_toLin'_map_eq_top M
-        (span_range_toLin'_map_eq_top M hmul hone hirr)
+    _ ≤ _ := finrank_end_le_finrank_span_of_span_mulVecLin_map_eq_top M
+        (span_range_mulVecLin_map_eq_top M hmul hone hirr)
 
 omit [IsAlgClosed K] [DecidableEq ι] in
 /-- **A family of matrices spanning `M_ι(E)` is irreducible over every extension**: the matrices

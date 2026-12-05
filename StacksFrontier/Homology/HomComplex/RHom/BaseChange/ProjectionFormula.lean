@@ -363,7 +363,6 @@ end AdjunctionComparison
 section ProjectionFormula
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory.MonoidalCategory
 
 universe u

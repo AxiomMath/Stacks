@@ -325,7 +325,8 @@ lemma cechDiff₀_eq_amitsurDiff₀ {W V : C} (q₁ q₂ : V ⟶ W)
   have hr := congr($(Module.Descent.rTensor_includeLeftSubRight A B M) x)
   rw [LinearMap.sub_apply] at hr
   rw [cechDiff₀_apply, h₁, h₂, ← map_sub, ← hr,
-    Module.Descent.amitsurDiff₀_eq_assoc_rTensor, LinearMap.comp_apply, LinearEquiv.coe_coe, he]
+    Module.Descent.amitsurDiff₀_eq_assoc_rTensor, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    he]
 
 omit [Module.FaithfullyFlat A B] in
 /-- **The degree-one identification, from the three projections taken separately.**  The
@@ -352,7 +353,7 @@ lemma cechDiff₁_eq_amitsurDiff₁ {V V₃ : C} (t₁₂ t₁₃ t₂₃ : V₃
     P.cechDiff₁ t₁₂ t₁₃ t₂₃ (eV x) = eV₃ (Module.Descent.amitsurDiff₁ A B M x) := by
   obtain ⟨y, rfl⟩ := (TensorProduct.assoc A B B M).surjective x
   have hd := congr($(Module.Descent.amitsurDiff₁_comp_assoc A B M) y)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.add_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.add_apply,
     LinearMap.sub_apply] at hd
   rw [cechDiff₁_apply, he, h₂₃, h₁₃, h₁₂, hd, map_add, map_sub, he₃, he₃, he₃]
 

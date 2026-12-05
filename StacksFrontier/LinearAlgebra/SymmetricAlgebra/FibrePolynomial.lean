@@ -137,8 +137,7 @@ theorem LinearMap.bijective_baseChange_of_bijective_baseChange_tower
     exact ((LinearEquiv.ofBijective _ h).lTensor L).bijective
   have hb : Function.Bijective ((f.baseChange K).baseChange L) :=
     (bijective_baseChange_baseChange_iff (B := K) f).2 hL
-  rw [LinearMap.baseChange_eq_lTensor] at hb
-  exact (Module.FaithfullyFlat.lTensor_bijective_iff_bijective K L _).1 hb
+  exact (LinearMap.baseChange_bijective_iff _ _).1 hb
 
 /-- **The fibre of a symmetric algebra is a polynomial ring.** Let `θ : Sym_R(M) ⟶ A` be a
 morphism of `R`-algebras whose base change to `R'` is bijective, with `R' ⊗_R M` free on a finite

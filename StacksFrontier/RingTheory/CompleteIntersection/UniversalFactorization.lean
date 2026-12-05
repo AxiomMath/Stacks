@@ -88,7 +88,7 @@ noncomputable def universalFactorizationMapBaseChangeAlgHomEquiv (K L : Type*) [
   haveI : IsScalarTower R (MvPolynomial (Fin n) R) L := .of_algebraMap_eq' rfl
   (AlgHom.liftEquiv _ K _ L).symm.trans <|
     ({ toFun g := ⟨g.restrictScalars R, AlgHom.ext fun x ↦ g.commutes x⟩
-       invFun f := { f.val with commutes' := fun x ↦ congr($(f.property) x) }
+       invFun f := { f.val.toRingHom with commutes' := fun x ↦ congr($(f.property) x) }
        left_inv _ := rfl
        right_inv _ := rfl } :
       ((MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) →ₐ[MvPolynomial (Fin n) R] L) ≃

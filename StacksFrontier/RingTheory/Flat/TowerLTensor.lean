@@ -51,8 +51,8 @@ theorem lTensor_baseChange_injective_iff (u : X →ₗ[A] Y) :
     Function.Injective (LinearMap.lTensor (D ⊗[C] P) u) ↔
       Function.Injective (LinearMap.lTensor D (lTensor C P u)) := by
   rw [← coe_lTensor (A := C), ← EquivLike.comp_injective _ (assoc A C C D P Y),
-    ← LinearEquiv.coe_coe, ← LinearMap.coe_comp, assoc_comp_lTensor, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, EquivLike.injective_comp]
+    ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, assoc_comp_lTensor, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap, EquivLike.injective_comp]
 
 end TensorProduct.AlgebraTensorModule
 

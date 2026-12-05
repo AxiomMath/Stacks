@@ -70,7 +70,7 @@ public theorem exists_restrict_basisMatrix (M : Matrix (Fin n) (Fin n) K)
     have h1 : (M * C) i j = (M *ᵥ (bZ j : Fin n → K)) i := by
       simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct, C, Matrix.of_apply]
     have h2 : M *ᵥ (bZ j : Fin n → K) = ((f (bZ j) : Z) : Fin n → K) := by
-      rw [hf, LinearMap.coe_restrict_apply, Matrix.toLin'_apply]
+      rw [hf, LinearMap.coe_restrict_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
     have h3 : (C * B) i j = (C *ᵥ fun l => B l j) i := by
       simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct]
     have h4 : (fun l => B l j) = bZ.equivFun (f (bZ j)) := by
@@ -83,13 +83,13 @@ public theorem exists_restrict_basisMatrix (M : Matrix (Fin n) (Fin n) K)
     rwa [LinearMap.comp_apply, LinearMap.id_apply, Submodule.coe_subtype] at this
   let D : Matrix (Fin k) (Fin n) K := LinearMap.toMatrix' (bZ.equivFun.toLinearMap ∘ₗ g)
   have hDx : ∀ x : Fin n → K, D *ᵥ x = bZ.equivFun (g x) := fun x => by
-    rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix', LinearMap.comp_apply, LinearEquiv.coe_coe]
+    rw [LinearMap.toMatrix'_mulVec, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   refine ⟨k, C, D, B, hMC, ?_, ?_, ?_, ?_⟩
-  · refine Matrix.toLin'.injective ?_
-    rw [Matrix.toLin'_mul, Matrix.toLin'_one]
+  · refine Matrix.mulVecLin_injective ?_
+    rw [Matrix.mulVecLin_mul, Matrix.mulVecLin_one]
     refine LinearMap.ext fun u => ?_
-    rw [LinearMap.comp_apply, Matrix.toLin'_apply (M := C), hCcol, Matrix.toLin'_apply, hDx, hgx,
-      LinearEquiv.apply_symm_apply, LinearMap.id_apply]
+    rw [LinearMap.comp_apply, Matrix.mulVecLin_apply (M := C), hCcol, Matrix.mulVecLin_apply, hDx,
+      hgx, LinearEquiv.apply_symm_apply, LinearMap.id_apply]
   · intro x hx
     rw [hDx, hCcol, hgx ⟨x, hx⟩, LinearEquiv.symm_apply_apply]
   · intro u
@@ -140,8 +140,8 @@ public theorem exists_mulVec_map_eq_smul_of_isRoot_charpoly_restrict
   · rw [map_mulVec_map_mulVec, hMC, ← map_mulVec_map_mulVec, hBu, Matrix.mulVec_smul]
   · intro M' hM'
     have hM'C : M' * C = C := by
-      refine Matrix.toLin'.injective (LinearMap.ext fun u => ?_)
-      rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec]
+      refine Matrix.mulVecLin_injective (LinearMap.ext fun u => ?_)
+      rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, ← Matrix.mulVec_mulVec]
       exact hM' _ (hCZ u)
     rw [map_mulVec_map_mulVec, hM'C]
 
@@ -161,9 +161,9 @@ theorem mulVec_map_eq_zero_of_forall_mulVec_eq_zero_rect {L : Type*} [Field L] (
   choose ψ hψ using hrow
   let C : Matrix p m K := LinearMap.toMatrix' (LinearMap.pi ψ)
   have hBC : B = C * A := by
-    apply Matrix.toLin'.injective
+    apply Matrix.mulVecLin_injective
     refine LinearMap.ext fun y => ?_
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec,
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, ← Matrix.mulVec_mulVec,
       LinearMap.toMatrix'_mulVec]
     funext i
     rw [LinearMap.pi_apply, hψ i y]
@@ -184,8 +184,8 @@ public theorem isRoot_charpoly_restrict_of_mulVec_map_eq_smul (M : Matrix (Fin n
   let T : Finset J → Submodule K (Fin n → K) := fun s =>
     ⨅ j ∈ s, LinearMap.ker (Matrix.toLin' (Ms j) - LinearMap.id)
   have hmemT : ∀ s x, x ∈ T s ↔ ∀ j ∈ s, Ms j *ᵥ x = x := fun s x => by
-    simp only [T, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, Matrix.toLin'_apply,
-      LinearMap.id_apply, sub_eq_zero]
+    simp only [T, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, Matrix.toLin'_apply',
+      Matrix.mulVecLin_apply, LinearMap.id_apply, sub_eq_zero]
   obtain ⟨_, ⟨s, rfl⟩, hs⟩ := (wellFounded_lt (α := Submodule K (Fin n → K))).has_min
     (Set.range T) ⟨T ∅, ∅, rfl⟩
   have hfin : ∀ x, (∀ j ∈ s, Ms j *ᵥ x = x) → x ∈ Z := by
@@ -284,9 +284,9 @@ public theorem toLin'_mem_invariants_of_mem_normalizer (ρ : G →* GL (Fin r) E
   have hFh : F⁻¹ * (h : G) * F ∈ H := (Subgroup.mem_normalizer_iff''.1 hF h).1 h.property
   have := hv ⟨_, hFh⟩
   simp only [MonoidHom.comp_apply, Subgroup.coe_subtype, matrixRepresentation_apply] at this ⊢
-  rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, ← Units.val_mul, ← map_mul,
-    show (h : G) * F = F * (F⁻¹ * h * F) by group, map_mul, Units.val_mul, ← Matrix.mulVec_mulVec,
-    this]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_mulVec, ← Units.val_mul,
+    ← map_mul, show (h : G) * F = F * (F⁻¹ * h * F) by group, map_mul, Units.val_mul,
+    ← Matrix.mulVec_mulVec, this]
 
 end Invariants
 

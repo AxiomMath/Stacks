@@ -65,17 +65,16 @@ and compatible scalar towers express the induced inclusion of fraction fields.
 namespace Stacks.DiscreteValuationRing.Ramification
 
 /-- The ramification index of `B` over `A`: the ramification index of the maximal ideal of `B`
-over the maximal ideal of `A`. -/
+over `A`. -/
 @[sga "7 VIII 7.3.5"]
 noncomputable def ramificationIdx (A B : Type*)
     [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B] [Algebra A B] : ℕ :=
-  Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal B)
+  (IsLocalRing.maximalIdeal B).ramificationIdx A
 
-/-- The ramification index of `B` over `A` is the ramification index of the maximal ideal of `A`
-in the maximal ideal of `B`. -/
+/-- The ramification index of `B` over `A` is the ramification index of the maximal ideal of `B`
+over `A`. -/
 theorem ramificationIdx_def (A B : Type*) [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
-    [Algebra A B] : ramificationIdx A B =
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal B) := rfl
+    [Algebra A B] : ramificationIdx A B = (IsLocalRing.maximalIdeal B).ramificationIdx A := rfl
 
 /-- For an extension of discrete valuation rings `A → B` and any uniformizer `π_A` of `A`, the
 `B`-valuation of the image of `π_A` equals the ramification index of `B` over `A`. -/
@@ -88,20 +87,36 @@ theorem addVal_algebraMap_eq_ramificationIdx (A B : Type*) [CommRing A] [IsDomai
   obtain ⟨πB, hπB⟩ := IsDiscreteValuationRing.exists_irreducible B
   obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
     ((map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective A B)).mpr hπA.ne_zero) hπB
-  have hval : IsDiscreteValuationRing.addVal B (f πA) = (n : ℕ∞) :=
-    IsDiscreteValuationRing.addVal_def (f πA) u hπB n hn
-  rw [hval]
+  rw [IsDiscreteValuationRing.addVal_def (f πA) u hπB n hn]
   congr 1
-  rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer πA).mp hπA,
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer πB).mp hπB]
-  symm
-  apply Ideal.ramificationIdx'_spec <;>
-    rw [Ideal.map_span, Set.image_singleton, Ideal.span_singleton_pow,
-      Ideal.span_singleton_le_span_singleton]
-  · exact hn ▸ Dvd.intro_left _ rfl
-  · intro hdvd
-    rw [← IsDiscreteValuationRing.addVal_le_iff_dvd, hval, hπB.addVal_pow] at hdvd
-    exact n.not_succ_le_self (by exact_mod_cast hdvd)
+  have hmB : IsLocalRing.maximalIdeal B ≠ ⊥ := IsDiscreteValuationRing.not_a_field B
+  rcases n.eq_zero_or_pos with rfl | hn0
+  · -- `πA` maps to a unit, so the maximal ideal of `B` lies over the zero ideal of `A`.
+    have hunder : (IsLocalRing.maximalIdeal B).under A = ⊥ := by
+      refine (Submodule.eq_bot_iff _).mpr fun x hx => ?_
+      by_contra hx0
+      obtain ⟨k, v, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hx0 hπA
+      rw [Ideal.mem_under, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, map_mul, map_pow, hn,
+        pow_zero, mul_one] at hx
+      exact hx ((v.isUnit.map f).mul (u.isUnit.pow k))
+    have := IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain B hmB
+      (Localization.AtPrime (IsLocalRing.maximalIdeal B))
+    rw [Ideal.ramificationIdx_def, hunder, Ideal.map_bot, Module.length_quotient,
+      IsDiscreteValuationRing.coheight_bot, ENat.toNat_top]
+  · -- Otherwise `πA` maps into the maximal ideal of `B`, which then lies over that of `A`.
+    have hle : IsLocalRing.maximalIdeal A ≤ (IsLocalRing.maximalIdeal B).under A := by
+      rw [hπA.maximalIdeal_eq, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe,
+        Ideal.mem_under, hn]
+      exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_of_mem _
+        ((IsLocalRing.mem_maximalIdeal πB).mpr hπB.not_isUnit) n hn0)
+    have : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
+      ⟨(IsLocalRing.maximalIdeal.isMaximal A).eq_of_le Ideal.IsPrime.ne_top' hle⟩
+    have hmap : (IsLocalRing.maximalIdeal A).map f = IsLocalRing.maximalIdeal B ^ n := by
+      rw [hπA.maximalIdeal_eq, hπB.maximalIdeal_eq, Ideal.map_span, Set.image_singleton, hn,
+        Ideal.span_singleton_mul_left_unit u.isUnit, Ideal.span_singleton_pow]
+    rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal A)
+      (IsLocalRing.maximalIdeal B) (hmap ▸ pow_ne_zero n hmB), hmap,
+      multiplicity_pow_self_of_prime (Ideal.prime_of_isPrime hmB inferInstance)]
 
 /-- **Stacks 09E6**.
 Let `A ⊂ B` be an extension of discrete valuation rings inducing the field extension `K ⊂ L`. If
@@ -267,10 +282,8 @@ theorem residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
     rw [hmap, IsDiscreteValuationRing.length_quotient_pow_maximalIdeal]
   have hlenA := IsLocalRing.length_restrictScalars A B (B ⧸ I)
   rw [hlenB, Module.length_eq_finrank] at hlenA
-  have heq : Stacks.DiscreteValuationRing.Ramification.ramificationIdx A B =
-      mB.ramificationIdx A :=
-    Ideal.ramificationIdx'_eq_ramificationIdx _ _ (IsDiscreteValuationRing.not_a_field A)
-  rwa [hlenA, ← Nat.cast_mul, ENat.natCast_le_natCast, heq] at hlen_le
+  rwa [hlenA, ← Nat.cast_mul, ENat.natCast_le_natCast,
+    Stacks.DiscreteValuationRing.Ramification.ramificationIdx_def] at hlen_le
 
 /-- Ramification indices and residue degrees multiply in a tower of extensions
 of discrete valuation rings. -/

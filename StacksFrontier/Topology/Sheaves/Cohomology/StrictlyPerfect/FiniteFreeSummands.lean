@@ -16,7 +16,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Strictly perfect complexes and the cone
 

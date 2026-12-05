@@ -554,7 +554,7 @@ theorem openDualityLinearEquiv_restrict (K : BoundedCoherentDerived U) (i : ℤ)
         (restrictShiftIso p V K i).hom.hom := by
     change cohomologyUnitHomLinearEquiv (V.ι ≫ p) ((restrictBoundedCoherentLift V.ι).obj K) i
       (cohomologyRestrict p V K i x) = _
-    simp only [cohomologyRestrict, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [cohomologyRestrict, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
     rfl
   have hf : (openDualityUnitHomLinearEquiv (V.ι ≫ p) (((restrictBoundedCoherentLift V.ι).obj K)⟦i⟧)

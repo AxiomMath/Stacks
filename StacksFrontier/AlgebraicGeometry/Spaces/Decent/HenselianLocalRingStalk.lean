@@ -397,7 +397,6 @@ def openRestrictionNeighborhoodHom (U : ElementaryEtaleNeighborhood B S hS X hX 
     apply Over.OverMorphism.ext
     apply B.inclusion.map_injective
     dsimp [f, f₁, ObjectProperty.homMk, openRestrictionMap, openRestrictionScheme]
-    change f₀ ≫ W'.ι = W.ι
     rw [Scheme.homOfLE_ι]
   refine ⟨f, ?_, ?_⟩
   · change yoneda.map f ≫
@@ -449,7 +448,6 @@ def openRestrictionNeighborhoodMap {V U : ElementaryEtaleNeighborhood B S hS X h
     apply Over.OverMorphism.ext
     apply B.inclusion.map_injective
     dsimp [k, k₁, Rv, Ru, ObjectProperty.homMk, openRestrictionMap, openRestrictionScheme]
-    change k₀ ≫ W.ι = Wv.ι ≫ f.hom.left.hom
     exact morphismRestrict_ι _ _
   refine ⟨k, ?_, ?_⟩
   · change yoneda.map k ≫ (yoneda.map (openRestrictionMap B S hS X hX x U W) ≫ U.toSpace) =
@@ -1104,7 +1102,7 @@ theorem henselianLocalRing_isHenselization (hDecent : IsDecentSpace B S hS X)
     U.scheme.left.obj U.point Rh
   obtain ⟨e, he⟩ := exists_henselianLocalRing_equiv B S hS X hX x hDecent U Rh ι hc
   apply isHenselization_of_algEquiv (A := Rh)
-  refine { e with commutes' := ?_ }
+  refine AlgEquiv.ofCommutes e ?_
   intro r
   obtain ⟨W, hW, s, rfl⟩ := U.scheme.left.obj.presheaf.exists_germ_eq r
   let V := openRestrictionNeighborhood B S hS X hX x U W hW

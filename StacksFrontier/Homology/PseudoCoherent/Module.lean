@@ -53,10 +53,7 @@ cohomologically bounded-above object whose degree-`i` cohomology is `(m - i)`-ps
 
 @[expose] public section
 
--- Needed so that the `singleFunctor`, mapping-cone and stupid-truncation normalisations below
--- close by `rfl`.
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open scoped ZeroObject
 

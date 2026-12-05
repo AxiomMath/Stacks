@@ -60,7 +60,6 @@ theorem fextPullbackDiagram_map_snd {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
     (fextPullbackDiagram (k := k) (K := K) Y r).map g ≫ pullback.snd (spectrumMap k j.unop.val) r =
       pullback.snd (spectrumMap k i.unop.val) r := by
   dsimp [fextPullbackDiagram, fextOverDiagram]
-  simp only [Over.pullback_map_left]
   exact pullback.lift_snd _ _ _
 
 /-- The projections `Y ×_k K ⟶ Y ×_k E_i` of `fextPullbackCone` commute with the projections
@@ -69,7 +68,6 @@ theorem fextPullbackCone_π_snd (i : (FExt k K)ᵒᵖ) :
     (fextPullbackCone (k := k) (K := K) Y r).π.app i ≫ pullback.snd (spectrumMap k i.unop.val) r =
       pullback.snd (spectrumMap k K) r := by
   dsimp [fextPullbackCone, fextPullbackDiagram, fextOverCone, fextOverDiagram]
-  simp only [Over.pullback_map_left]
   exact pullback.lift_snd _ _ _
 
 /-- **Equivariant morphisms of finite étale covers descend to a finite stage.** A morphism

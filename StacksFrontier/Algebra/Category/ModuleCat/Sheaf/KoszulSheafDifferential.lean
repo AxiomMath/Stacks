@@ -631,7 +631,7 @@ theorem exteriorKoszulStalkEquiv_stalkLin (n : ℕ) (x : ↥X)
       (LinearEquiv.symm_apply_eq _).2
         (Stacks.SheafOfModules.exteriorKoszulStalkEquiv_germ_exteriorBasisSection A (n + 1)
           (⊤ : Opens ↥X) (Opens.mem_top x) (wedgeIndex (n + 1) t)).symm
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [hb, hsymm]
     refine Eq.trans (congrArg (Stacks.SheafOfModules.exteriorKoszulStalkEquiv A n x)
       (stalkLin_germAddHom (K.dNat n).val (⊤ : Opens ↥X) (Opens.mem_top x)
@@ -640,7 +640,7 @@ theorem exteriorKoszulStalkEquiv_stalkLin (n : ℕ) (x : ↥X)
       (wedgeIndex (n + 1) t)
   have h := DFunLike.congr_fun key
     (Stacks.SheafOfModules.exteriorKoszulStalkEquiv A (n + 1) x m)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at h
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at h
   exact h
 
 end Free

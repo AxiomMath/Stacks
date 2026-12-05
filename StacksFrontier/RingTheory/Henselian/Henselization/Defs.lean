@@ -458,16 +458,16 @@ public def commAlgCatRestrictScalarsEquivalence {R : Type u} {S : Type v} [CommR
   functor := commAlgCatRestrictScalars e
   inverse := commAlgCatRestrictScalars e.symm
   unitIso := NatIso.ofComponents (fun A => CommAlgCat.isoMk <|
-    @AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) _ _ _ _ _ _ A.algebra
+    @AlgEquiv.ofCommutes _ _ _ _ _ _ A.algebra
       ((commAlgCatRestrictScalars e.symm).obj ((commAlgCatRestrictScalars e).obj A)).algebra
-      (fun s => by
+      (RingEquiv.refl _) (fun s => by
         change algebraMap S A s = algebraMap S A (e (e.symm s))
         rw [e.apply_symm_apply]))
   counitIso := NatIso.ofComponents (fun A => CommAlgCat.isoMk <|
-    @AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) _ _ _ _ _ _
+    @AlgEquiv.ofCommutes _ _ _ _ _ _
       ((commAlgCatRestrictScalars e).obj
         ((commAlgCatRestrictScalars e.symm).obj A)).algebra A.algebra
-      (fun r => by
+      (RingEquiv.refl _) (fun r => by
         change algebraMap R A (e.symm (e r)) = algebraMap R A r
         rw [e.symm_apply_apply]))
 
@@ -484,7 +484,7 @@ public theorem ind_etale_restrictScalars {R : Type u} {S : Type v} [CommRing R] 
     ((algebraMap S (pres.diag.obj j)).comp e.toRingHom).toAlgebra
   have : IsScalarTower R S (pres.diag.obj j) := IsScalarTower.of_algebraMap_eq' rfl
   have : Algebra.Etale R S :=
-    Algebra.Etale.of_equiv (show R ≃ₐ[R] S from { e with commutes' := fun _ => rfl })
+    Algebra.Etale.of_equiv (show R ≃ₐ[R] S from .ofCommutes e fun _ => rfl)
   have : Algebra.Etale S (pres.diag.obj j) := het j
   exact Algebra.Etale.comp R S (pres.diag.obj j)
 

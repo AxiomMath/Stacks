@@ -63,7 +63,7 @@ theorem conj_eq_comp (e : M ≃ₗ[S] N) (e' : M' ≃ₗ[S] N') (D : M →ₗ[R]
 theorem restrictScalars_toLinearMap_apply (e : M ≃ₗ[S] N) (m : M) :
     e.toLinearMap.restrictScalars R m = e m :=
   (LinearMap.restrictScalars_apply R e.toLinearMap m).trans
-    (congrFun (LinearEquiv.coe_coe e) m)
+    (congrFun (LinearEquiv.coe_toLinearMap e) m)
 
 end Stacks.DifferentialOperator
 

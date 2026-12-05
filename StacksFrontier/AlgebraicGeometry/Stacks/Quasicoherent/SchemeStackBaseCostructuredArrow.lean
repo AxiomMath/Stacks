@@ -135,7 +135,7 @@ def isTerminalBaseSliceCostructuredArrow {t : CostructuredArrow P y.left} (ht : 
     have hw' : P.map g.left ≫ t.hom = baseSliceUnhom y X.hom := by
       rw [← hw, baseSliceUnhom_baseSliceHom]
     have key := ht.hom_ext (CostructuredArrow.homMk (S := P) (T := y.left)
-        (f := baseSliceCostructuredArrowUnmk P y X) (f' := t) g.left hw')
+        (f' := baseSliceCostructuredArrowUnmk P y X) (f := t) g.left hw')
         (ht.from (baseSliceCostructuredArrowUnmk P y X))
     have key' := congrArg CommaMorphism.left key
     exact key'

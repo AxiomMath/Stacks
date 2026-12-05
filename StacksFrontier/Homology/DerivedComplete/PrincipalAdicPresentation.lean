@@ -224,7 +224,7 @@ lemma completionLift_seriesToCompletion {f : A}
     (hF : Function.Injective (LinearMap.lsmul A F f))
     (hM : Function.Bijective (recurrence (M := M) f)) (g : F →ₗ[A] M) (z : ℕ → F) :
     completionLift hF hM g (seriesToCompletion (F := F) f z) = seriesLift hM g z := by
-  simp only [completionLift, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [completionLift, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
 
 /-- The factorization through the completion is surjective whenever `g` is. -/

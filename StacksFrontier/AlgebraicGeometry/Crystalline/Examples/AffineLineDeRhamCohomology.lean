@@ -241,14 +241,16 @@ public def coeff (n : ℕ) : completedMonomials p →ₗ[ℤ_[p]] ℤ_[p] :=
 @[simp]
 public theorem coeff_of (n : ℕ) (f : monomials p) :
     coeff p n (AdicCompletion.of (baseIdeal p) (monomials p) f) = f n := by
-  simp only [coeff, LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+  simp only [coeff, LinearMap.comp_apply, LinearMap.coe_restrictScalars,
+    LinearEquiv.coe_toLinearMap,
     AdicCompletion.map_of, AdicCompletion.ofLinearEquiv_symm_of,
     Finsupp.lapply_apply]
 
 private lemma of_coeff (n : ℕ) (x : completedMonomials p) :
     AdicCompletion.of (baseIdeal p) ℤ_[p] (coeff p n x)
       = AdicCompletion.map (baseIdeal p) (Finsupp.lapply (M := ℤ_[p]) (R := ℤ_[p]) n) x := by
-  simp only [coeff, LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+  simp only [coeff, LinearMap.comp_apply, LinearMap.coe_restrictScalars,
+    LinearEquiv.coe_toLinearMap]
   exact AdicCompletion.of_ofLinearEquiv_symm _ _
 
 /-- **The coefficients are computed at any level.**  The `n`-th coefficient of `x` agrees modulo

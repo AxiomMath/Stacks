@@ -1312,7 +1312,7 @@ theorem nonempty_algEquiv_tensorProduct_of_algEquiv (A₀ Ai A B₀ Bi : Type*)
     Algebra.TensorProduct.congr AlgEquiv.refl eBi.symm
   -- A ⊗[Ai] Bi ≃ₐ[A] Bi ⊗[Ai] A               (comm, upgraded to A-algebra)
   let e4 : A ⊗[Ai] Bi ≃ₐ[A] Bi ⊗[Ai] A := by
-    refine AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm Ai A Bi).toRingEquiv) ?_
+    refine AlgEquiv.ofCommutes (Algebra.TensorProduct.comm Ai A Bi).toRingEquiv ?_
     intro a
     change (Algebra.TensorProduct.comm Ai A Bi) (algebraMap A _ a) = algebraMap A _ a
     rw [Algebra.TensorProduct.algebraMap_apply]
@@ -1428,9 +1428,9 @@ theorem smooth_descends_to_filtered_colimit
       -- algebra is `algAiBi`, the target is the canonical `leftAlgebra`, which `algAiBi` equals.
       have eBi : @AlgEquiv (↑(F.obj i) : Type u)
           (↑(CommRingCat.of ((↑(F.obj i) : Type u) ⊗[A₀] B₀)) : Type u)
-          ((↑(F.obj i) : Type u) ⊗[A₀] B₀) _ _ _ algAiBi
-          (Algebra.TensorProduct.leftAlgebra) :=
-        @AlgEquiv.ofRingEquiv (↑(F.obj i) : Type u)
+          ((↑(F.obj i) : Type u) ⊗[A₀] B₀) _ _ _ _ algAiBi.toSMul
+          Algebra.TensorProduct.leftAlgebra.toSMul :=
+        @AlgEquiv.ofCommutes (↑(F.obj i) : Type u)
           (↑(CommRingCat.of ((↑(F.obj i) : Type u) ⊗[A₀] B₀)) : Type u)
           ((↑(F.obj i) : Type u) ⊗[A₀] B₀) _ _ _ algAiBi Algebra.TensorProduct.leftAlgebra
           (RingEquiv.refl _) (fun _ => rfl)

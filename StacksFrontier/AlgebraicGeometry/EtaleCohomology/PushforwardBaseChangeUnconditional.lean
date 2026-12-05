@@ -235,7 +235,7 @@ private lemma exists_pullback_map_quasiCompact_geometricallyConnected {W V : Sch
   let kTZ : pullback a g ⟶ pullback b g := eZ.hom ≫ pullback.fst (pullback.fst b g) k
   have heZ_U : eZ.hom ≫ pullback.snd (pullback.fst b g) k = pullback.fst a g := by
     simp only [pullback.congrHom, pullback.map, Category.comp_id, Iso.trans_symm, Iso.trans_hom,
-      asIso_hom, Iso.symm_hom, Category.assoc, pullbackSymmetry_inv_comp_snd,
+      Iso.symm_hom, Category.assoc, pullbackSymmetry_inv_comp_snd,
       pullbackRightPullbackFstIso_inv_fst, pullback.lift_fst, eZ, eCommon, eWCommon]
   have heCommon_snd : eCommon.hom ≫ pullback.snd (k ≫ b) g = pullback.snd a g := by
     change pullback.map a g (k ≫ b) g (𝟙 W) (𝟙 T) (𝟙 S)

@@ -90,7 +90,7 @@ theorem trace_algebraMap_of_isPushout [Module.Finite R₁ B₁] [Module.Projecti
         e.symm.toLinearMap) := by
     refine LinearMap.ext fun x => ?_
     obtain ⟨t, rfl⟩ := e.surjective x
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.symm_apply_apply]
     induction t using TensorProduct.inductionOn with
     | tmul r y =>

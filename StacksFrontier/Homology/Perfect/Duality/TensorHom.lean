@@ -161,7 +161,6 @@ private theorem tensorHomEquiv_eq_uncurry
 end ModelComparison
 
 set_option backward.isDefEq.respectTransparency false
-
 private theorem tensorHom_natural_left
     {K K' : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))} (f : K ⟶ K')
     (L : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))) :

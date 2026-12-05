@@ -157,8 +157,9 @@ theorem newShriekStructureSheafZerothIso_eq :
         ((comparison X).inverse.mapIso
           ((ObjectProperty.ι _).mapIso ((upperShriek (ftsHomSelf hf) (c f hf)).mapIso
               (dualizingQCohIso c 𝒦Y (isDualizing_stdComplex c hωS 𝒦Y))) ≪≫
-            (ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso
-              (upperShriekObjIso c hpe hωS hf 𝒦X 𝒦Y).symm))) :=
+            (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := X.Modules)
+                (SheafOfModules.isQuasicoherent X.ringCatSheaf))).mapIso
+              ((ObjectProperty.ι _).mapIso (upperShriekObjIso c hpe hωS hf 𝒦X 𝒦Y).symm))) :=
   rfl
 
 end Stacks.Duality.NormalizedOnOpens

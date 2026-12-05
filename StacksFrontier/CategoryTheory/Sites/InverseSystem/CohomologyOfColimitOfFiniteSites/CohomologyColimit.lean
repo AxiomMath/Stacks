@@ -1552,9 +1552,8 @@ private def liftFromResolution {Y : CochainComplex 𝒞 ℕ} (ε : P ⟶ Y.X 0) 
     (hf : f ≫ T.d 0 1 = 0) : Y ⟶ T :=
   CochainComplex.mkHom _ _ (liftFromResolutionZero ε hεmono hT f)
     (liftFromResolutionOne ε hεmono hε hex₀ hT f hf)
-    (liftFromResolutionOne_comm ε hεmono hε hex₀ hT f hf).symm
-    fun n ⟨g, g', w⟩ => ⟨(liftFromResolutionSucc hexs hT n g g' w.symm).1,
-      (liftFromResolutionSucc hexs hT n g g' w.symm).2.symm⟩
+    (liftFromResolutionOne_comm ε hεmono hε hex₀ hT f hf)
+    fun n ⟨g, g', w⟩ => liftFromResolutionSucc hexs hT n g g' w
 
 /-- The comparison map extends `f`. -/
 private theorem liftFromResolution_comm {Y : CochainComplex 𝒞 ℕ} (ε : P ⟶ Y.X 0)

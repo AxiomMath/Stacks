@@ -177,12 +177,11 @@ theorem isTranscendentalSeparable_residueField_subscheme (k : Type u) [Field k] 
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
       I.subscheme.Γevaluation z).hom.toAlgebra
   exact Algebra.IsTranscendentalSeparable.of_algEquiv
-    { __ := RingEquiv.ofBijective (I.subschemeι.residueFieldMap z).hom
-        (bijective_residueFieldMap_of_isClosedImmersion I.subschemeι z)
-      commutes' := fun r => by
-        simp only [algX, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp, RingHom.coe_comp,
-          Function.comp_apply, Scheme.Hom.comp_appTop]
-        exact Scheme.Γevaluation_naturality_apply I.subschemeι z _ }
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective (I.subschemeι.residueFieldMap z).hom
+        (bijective_residueFieldMap_of_isClosedImmersion I.subschemeι z)) fun r => by
+      simp only [algX, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp, RingHom.coe_comp,
+        Function.comp_apply, Scheme.Hom.comp_appTop]
+      exact Scheme.Γevaluation_naturality_apply I.subschemeι z _)
 
 /-- **A branch through a node is smooth over the ground field there.** The local ring of the
 branch is regular (`Stacks.Curves.isRegularLocalRing_stalk_subscheme_of_mem_minimalPrimes`) and

@@ -292,21 +292,20 @@ theorem pullback_has_fixed_residueField_iff (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶
     let er : ResidueField (AlgHom.pullback f₁.hom f₂.hom) ≃+* k :=
       RingEquiv.ofBijective q ⟨hqinj, hqsurj⟩
     let e : ResidueField (AlgHom.pullback f₁.hom f₂.hom) ≃ₐ[Λ] k :=
-      { er with
-        commutes' := by
-          intro r
-          change q (algebraMap Λ (ResidueField (AlgHom.pullback f₁.hom f₂.hom)) r) = _
-          rw [show algebraMap Λ (ResidueField (AlgHom.pullback f₁.hom f₂.hom)) r =
-              residue (AlgHom.pullback f₁.hom f₂.hom)
-                (algebraMap Λ (AlgHom.pullback f₁.hom f₂.hom) r) from rfl,
-            show q (residue (AlgHom.pullback f₁.hom f₂.hom)
-              (algebraMap Λ (AlgHom.pullback f₁.hom f₂.hom) r)) =
-                pullbackToResidueField f₁ f₂
-                  (algebraMap Λ (AlgHom.pullback f₁.hom f₂.hom) r) from
-              DFunLike.congr_fun hq _]
-          simp only [pullbackToResidueField, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
-            AlgHom.coe_toRingHom, AlgHom.commutes]
-          exact A.residueEquiv.commutes r }
+      AlgEquiv.ofCommutes er (by
+        intro r
+        change q (algebraMap Λ (ResidueField (AlgHom.pullback f₁.hom f₂.hom)) r) = _
+        rw [show algebraMap Λ (ResidueField (AlgHom.pullback f₁.hom f₂.hom)) r =
+            residue (AlgHom.pullback f₁.hom f₂.hom)
+              (algebraMap Λ (AlgHom.pullback f₁.hom f₂.hom) r) from rfl,
+          show q (residue (AlgHom.pullback f₁.hom f₂.hom)
+            (algebraMap Λ (AlgHom.pullback f₁.hom f₂.hom) r)) =
+              pullbackToResidueField f₁ f₂
+                (algebraMap Λ (AlgHom.pullback f₁.hom f₂.hom) r) from
+            DFunLike.congr_fun hq _]
+        simp only [pullbackToResidueField, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
+          AlgHom.coe_toRingHom, AlgHom.commutes]
+        exact A.residueEquiv.commutes r)
     exact ⟨e, hq⟩
 
 /-- The ring of compatible pairs, with its canonical residue map and the two ordinary

@@ -149,7 +149,7 @@ theorem etaleFundamentalGroupMap_app_fst_of_comm_of_eq {X X' S S' : Scheme.{u}}
     (q' : finiteEtaleFiber (x'.map f') ((finiteEtaleBaseChange s).obj V))
     (hq : q'.val ≫ pullback.fst V.hom s = q.val) :
     (((etaleFundamentalGroupMap f (GeometricPoint.mk x'.residueField h₀)
-        ((ContinuousMonoidHom.toContinuousMonoidHom
+        ((ContinuousMonoidHom.ofClass
           (etaleFundamentalGroupContinuousMulEquivOfEq hx)).comp
           (etaleFundamentalGroupMap g x') γ')).asIso.app V).hom q).val =
       (((etaleFundamentalGroupMap f' x' γ').asIso.app ((finiteEtaleBaseChange s).obj V)).hom

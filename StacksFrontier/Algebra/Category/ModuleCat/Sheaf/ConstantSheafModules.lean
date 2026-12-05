@@ -589,7 +589,7 @@ theorem bijective_tensorComparison (M : ModuleCat.{x} R) (Q : ModuleCat.{y} R)
     apply LinearMap.ext
     intro v
     rw [hgg_hom, ModuleCat.hom_sum, LinearMap.sum_apply]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [piScalarRight_symm_apply, map_sum, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp [gq, q, piProj]
@@ -600,7 +600,7 @@ theorem bijective_tensorComparison (M : ModuleCat.{x} R) (Q : ModuleCat.{y} R)
     obtain ⟨η, hη⟩ := LinearMap.lTensor_surjective (M : Type x) hψ ξ
     refine ⟨φn η, ?_⟩
     rw [hgg_hom]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply]
     rw [hη, hξ]
   -- the image of `cc` is the kernel of `gg`

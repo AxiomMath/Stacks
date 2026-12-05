@@ -18,7 +18,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory MonoidalCategory
 
 /-!
@@ -165,7 +164,7 @@ theorem seqDual_append_comp_jVAppend {r s : ℕ} (f : Fin r → R) (g : Fin s �
         ((finAppendProdEquiv r s).symm.toLinearMap.comp (jVAppend r s))
       = seqDual f := by
   ext v
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, jVAppend, LinearMap.inl_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, jVAppend, LinearMap.inl_apply]
   rw [finAppendProdEquiv_symm_apply, seqDual_append]
   simp [seqDual]
 
@@ -176,7 +175,7 @@ theorem seqDual_append_comp_jWAppend {r s : ℕ} (f : Fin r → R) (g : Fin s �
         ((finAppendProdEquiv r s).symm.toLinearMap.comp (jWAppend r s))
       = seqDual g := by
   ext w
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, jWAppend, LinearMap.inr_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, jWAppend, LinearMap.inr_apply]
   rw [finAppendProdEquiv_symm_apply, seqDual_append]
   simp [seqDual]
 
@@ -350,12 +349,12 @@ theorem d_append_directSum_comm {r s : ℕ} (f : Fin r → R) (g : Fin s → R) 
         simp only [map_add, hx, hy]
     | tmul a b =>
         rw [LinearMap.comp_apply, DirectSum.toModule_lof, LinearMap.comp_apply,
-          LinearMap.comp_apply, LinearEquiv.coe_coe]
+          LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
         exact (d_append_directSum_comm_lof_tmul f g n p q h a b).symm
   rw [hmain]
   apply LinearMap.ext
   intro x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
 
 /-- The unit `(-1 : ℤˣ) ^ p` acts on an `R`-module as the scalar `(-1 : R) ^ p`. -/
 private theorem neg_one_units_pow_smul {M : Type*} [AddCommGroup M] [Module R M]

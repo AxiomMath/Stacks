@@ -264,8 +264,8 @@ noncomputable def stageBaseChangeRingReductionEquiv (J : WeakIdealsBelow R J₀)
       ≃ₐ[R ⧸ (OrderDual.ofDual J.val).val]
         stageBaseChangeRing D v hY hV hv (OrderDual.toDual J₀) := by
   have hsq := isPushout_stageBaseChangeRingHom D v hY hV hv (weakIdealsBelowTransition J)
-  refine AlgEquiv.ofRingEquiv
-    (f := CommRingCat.quotientEquivOfIsPushout hsq (Ideal.Quotient.factor_ker J.property)
+  refine AlgEquiv.ofCommutes
+    (CommRingCat.quotientEquivOfIsPushout hsq (Ideal.Quotient.factor_ker J.property)
       (Ideal.Quotient.factor_surjective J.property)) fun r => ?_
   exact (CommRingCat.quotientEquivOfIsPushout_mk hsq (Ideal.Quotient.factor_ker J.property)
     (Ideal.Quotient.factor_surjective J.property) _).trans
@@ -309,8 +309,8 @@ noncomputable def stageLiftReductionEquiv (J : WeakIdealsBelow R J₀) :
           (stageLiftReduction D v hY hV hv J₀ J)))
       ≃ₐ[R ⧸ (OrderDual.ofDual J.val).val]
         stageBaseChangeRing D v hY hV hv (OrderDual.toDual J₀) := by
-  refine AlgEquiv.ofRingEquiv
-    (f := ((Ideal.quotEquivOfEq (map_stageNilIdeal_stageLiftReduction D v hY hV hv J₀ J)).trans
+  refine AlgEquiv.ofCommutes
+    (((Ideal.quotEquivOfEq (map_stageNilIdeal_stageLiftReduction D v hY hV hv J₀ J)).trans
       (DoubleQuot.quotQuotEquivQuotOfLE (Ideal.map_mono J.property))).trans
         (stageLiftAlgebraEquiv D v hY hV hv J₀)) fun r => ?_
   obtain ⟨r₀, rfl⟩ := Ideal.Quotient.mk_surjective r

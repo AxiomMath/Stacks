@@ -308,7 +308,7 @@ public theorem hasFlatAlgebraLift_imp_baseChange_of_presentation_at
   have hsurjC : Function.Surjective (algebraMap (P ⊗[P'] Q') C) :=
     e.surjective.comp (surjective_tmul_one P B hsurjB (P ⊗[P'] Q'))
   have eC : (((P ⊗[P'] Q') ⊗[P] B)) ≃ₗ[P ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   intro hB
   refine hasFlatAlgebraLift_of_exists_flatModuleLift hsurjQ hnilQ hsurjC eQQ heQQ ?_
   obtain ⟨N', _, _, _, _, hflatN', ⟨eN⟩⟩ := h0DZ2.mp
@@ -369,7 +369,7 @@ public theorem hasFlatAlgebraLift_of_baseChange_of_presentation_at
   have : IsScalarTower Q' (P ⊗[P'] Q') C := IsScalarTower.of_algebraMap_eq hQ2
   have : IsScalarTower A (P ⊗[P'] Q') C := IsScalarTower.of_algebraMap_eq hAe
   have eC : (((P ⊗[P'] Q') ⊗[P] B)) ≃ₗ[P ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   rintro ⟨C', _, _, hflatC', ⟨eCa⟩⟩
   obtain ⟨g, hg⟩ := hlift C' inferInstance inferInstance eCa
   refine hasFlatAlgebraLift_of_exists_flatModuleLift hsurjP hnilP hsurjB ePP hePP (h0DZ2.mpr ?_)
@@ -552,7 +552,7 @@ theorem hasFlatAlgebraLift_adicCompletion_of_hasFlatAlgebraLift_of_isNoetherianR
       (ofTensorProductAlgEquiv b' B)
   refine ⟨AdicCompletion b' B', inferInstance, inferInstance,
     Module.Flat.trans A' B' (AdicCompletion b' B'),
-    ⟨AlgEquiv.ofRingEquiv (f := e1.toRingEquiv.trans e2.toRingEquiv) fun a => ?_⟩⟩
+    ⟨AlgEquiv.ofCommutes ((e1 : _ ≃+* _).trans e2.toRingEquiv) fun a => ?_⟩⟩
   -- the composite is `A`-linear: `algebraMap A B a` comes from `B'`, over which both are maps
   obtain ⟨x, hx⟩ := hsurjP (algebraMap A B a)
   rw [RingEquiv.trans_apply]

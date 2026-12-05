@@ -60,7 +60,7 @@ theorem subsingleton_sheafH_spec_of_kummer (K : Type u) [Field K] {ℓ : ℕ} (h
   set κ := (Spec (CommRingCat.of K)).residueField (sbar.hom default)
   let e : K ≃+* κ := residueFieldSpecRingEquiv K (sbar.hom default)
   let : Algebra K κ := e.toRingHom.toAlgebra
-  let eA : K ≃ₐ[K] κ := AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)
+  let eA : K ≃ₐ[K] κ := AlgEquiv.ofCommutes e (fun _ => rfl)
   have : Module.Finite K κ := Module.Finite.equiv eA.toLinearEquiv
   have hfinκ : finrank K κ = 1 := by rw [← eA.toLinearEquiv.finrank_eq, finrank_self]
   have : Algebra.IsSeparable K κ := Algebra.IsSeparable.of_algHom K K eA.symm.toAlgHom

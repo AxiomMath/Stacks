@@ -76,7 +76,7 @@ public theorem map_adicCompletion_smul (hI : I.FG) {n : ℕ} {M Q : Type*} [AddC
 /-- Every class in the `n`-th truncation of `R ^∧_I` is represented by a scalar of `R`. -/
 public theorem exists_eval_eq (n : ℕ) (r : AdicCompletion I R) :
     ∃ a : R, eval I R n r = eval I R n (of I R a) :=
-  Quotient.inductionOn' (eval I R n r) fun a => ⟨a, rfl⟩
+  Quotient.inductionOn (eval I R n r) fun a => ⟨a, rfl⟩
 
 /-! ### Transporting a tower limit along an isomorphism of towers -/
 

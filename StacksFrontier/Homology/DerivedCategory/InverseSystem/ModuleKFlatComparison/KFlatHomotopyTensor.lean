@@ -58,8 +58,8 @@ private abbrev Modules (A : Functor ℕᵒᵖ CommRingCat.{u}) :=
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 private def liftedUnit (A : ℕᵒᵖ ⥤ CommRingCat.{u}) : Systems.{u, t} A where
   obj n := ModuleCat.of (A.obj n) (ULift.{t} (A.obj n))
   map {m n} f := ModuleCat.ofHom
@@ -610,8 +610,6 @@ private lemma quasiIso_tright_map_between_kFlat {R : Type u} [CommRing R]
   have := CochainComplex.DerivedTensor.quasiIso_tleftCochain_map f hK hK' L
   exact (quasiIso_tleft_map_iff_tright_map L f).1 inferInstance
 
-set_option maxHeartbeats 800000 in
--- The final `exact` unifies two `evaluationTensorIso` arrows, an expensive `whnf` check.
 /-- Tensoring a quasi-isomorphism between componentwise K-flat systems with an arbitrary
 system preserves quasi-isomorphisms. -/
 private lemma tensor_right_inverts_between_kFlat (A : ℕᵒᵖ ⥤ CommRingCat.{u})

@@ -393,7 +393,7 @@ def resolutionDiff :
 theorem resolutionDiff_cellBlockEmbed_zero (z : cellBlock C M₀ 0) :
     resolutionDiff C M₀ (cellBlockEmbed C M₀ 0 z) = 0 := by
   rw [resolutionDiff, cellBlockEmbed]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [resolutionDiffCurried, DirectSum.toModule_lof (R := C.Aᵐᵒᵖ)]
   change (resolutionCurry C M₀).symm (0 : ⨁ (m : ℕ), cellBlock C M₀ m) = 0
   rw [map_zero]
@@ -404,7 +404,7 @@ theorem resolutionDiff_cellBlockEmbed_succ (m : ℕ) (z : cellBlock C M₀ (m + 
     resolutionDiff C M₀ (cellBlockEmbed C M₀ (m + 1) z) =
       cellBlockEmbed C M₀ m (cellDiff C M₀ m z) := by
   rw [resolutionDiff, cellBlockEmbed, cellBlockEmbed]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [resolutionDiffCurried, DirectSum.toModule_lof (R := C.Aᵐᵒᵖ)]
   rfl
 
@@ -418,7 +418,7 @@ theorem resolutionDiff_comp_resolutionDiff (x : ⨁ (_ : resolutionIndex C M₀)
     rw [resolutionDiffCurried_apply, resolutionDiffCurried_apply, DirectSum.zero_apply]
     exact (cellDiff_eq_zero_iff C M₀ m _).mpr ⟨w (m + 1 + 1), rfl⟩
   rw [resolutionDiff]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [key, map_zero]
 
 /-! ### The grading of the resolution -/
@@ -540,7 +540,7 @@ theorem resolutionCurry_resolutionDiff (x : ⨁ (_ : resolutionIndex C M₀), C.
     (resolutionCurry C M₀ (resolutionDiff C M₀ x)) m =
       cellDiff C M₀ m ((resolutionCurry C M₀ x) (m + 1)) := by
   rw [resolutionDiff]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [resolutionDiffCurried_apply]
 
 /-- The coordinates of the differential of the resolution, in the form the cell-decomposition
@@ -641,14 +641,14 @@ theorem resolutionAugMap_cellBlockEmbed_zero (z : cellBlock C (moduleObj C M) 0)
     resolutionAugMap C M (cellBlockEmbed C (moduleObj C M) 0 z) =
       resolutionCover C M z := by
   rw [resolutionAugMap_apply, cellBlockEmbed]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [DirectSum.lof_eq_of, DirectSum.of_eq_same]
 
 /-- The augmentation kills the cells of positive level. -/
 theorem resolutionAugMap_cellBlockEmbed_succ (m : ℕ) (z : cellBlock C (moduleObj C M) (m + 1)) :
     resolutionAugMap C M (cellBlockEmbed C (moduleObj C M) (m + 1) z) = 0 := by
   rw [resolutionAugMap_apply, cellBlockEmbed]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [DirectSum.lof_eq_of, DirectSum.of_eq_of_ne _ _ _ (by omega : (0 : ℕ) ≠ m + 1)]
   exact map_zero _
 

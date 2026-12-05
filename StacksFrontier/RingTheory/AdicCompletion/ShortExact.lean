@@ -2,6 +2,7 @@ module
 
 import Mathlib.RingTheory.Smooth.Quotient
 import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import Mathlib.RingTheory.AdicCompletion.Exactness
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 

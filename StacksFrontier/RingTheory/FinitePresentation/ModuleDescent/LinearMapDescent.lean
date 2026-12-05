@@ -268,7 +268,7 @@ theorem statement_three
   have hfact : vi ∘ₗ ej = gj := by
     apply LinearMap.ext
     intro x
-    simp only [hvi_def, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [hvi_def, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show (ej.quotKerEquivOfSurjective hej).symm (ej x) = Submodule.Quotient.mk x from ?_]
     · rw [Submodule.liftQ_apply]
     · rw [LinearEquiv.symm_apply_eq]; rfl

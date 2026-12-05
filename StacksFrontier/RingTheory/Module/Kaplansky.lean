@@ -584,7 +584,7 @@ theorem projective_local_free_summand {R : Type*} [CommRing R] [IsLocalRing R]
         rw [hvm, ← Matrix.mul_nonsing_inv B hdet, Matrix.mul_apply]
       rw [hρdef]
       simp only [LinearMap.coe_comp, Function.comp_apply, h1, Matrix.vecMulLinear_apply, h2,
-        LinearEquiv.coe_coe, Module.Basis.equivFun_symm_apply]
+        LinearEquiv.coe_toLinearMap, Module.Basis.equivFun_symm_apply]
       simp [Matrix.one_apply]
     have hρ : ∀ z : ↥(Submodule.span R (Set.range y)), ρ ↑z = z := by
       have hcomp : ρ ∘ₗ (Submodule.span R (Set.range y)).subtype = LinearMap.id := by

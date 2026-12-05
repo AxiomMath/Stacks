@@ -495,7 +495,8 @@ theorem exists_isSlotFamily_envelope :
     fun b ↦ (LinearEquiv.symm_apply_eq _).mpr (heqv b).symm
   refine ⟨fun k ↦ eqv.symm.toLinearMap ∘ₗ (π k).baseChange E.object ∘ₗ eqv.toLinearMap,
     ⟨fun k k' b ↦ ?_, ?_⟩⟩
-  · simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, heqv, LinearMap.baseChange_tmul, hπ]
+  · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, heqv, LinearMap.baseChange_tmul,
+      hπ]
     split_ifs
     · exact hsymm _
     · rw [TensorProduct.tmul_zero, map_zero]
@@ -543,8 +544,8 @@ theorem exists_isSlotFamily_envelopeObject :
       IsSlotFamily (fun k (b : sectionsDPRing S ((L k).object hp)) ↦
         sectionsDPRingMap (proj hp L k) b) π := by
   let e : @AlgEquiv (baseSectionsRing S) (⨂[baseSectionsRing S] k, (L k).ring) (tensorRing L)
-      _ _ _ _ (algebraMap (baseSectionsRing S) (tensorRing L)).toAlgebra :=
-    @AlgEquiv.ofRingEquiv _ _ _ _ _ _ _
+      _ _ _ _ _ (algebraMap (baseSectionsRing S) (tensorRing L)).toAlgebra.toSMul :=
+    @AlgEquiv.ofCommutes _ _ _ _ _ _ _
       (algebraMap (baseSectionsRing S) (tensorRing L)).toAlgebra (RingEquiv.refl _)
       fun _ ↦ rfl
   let inst : Algebra (baseSectionsRing S) (tensorRing L) :=

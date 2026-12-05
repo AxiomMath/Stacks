@@ -93,7 +93,7 @@ theorem exists_eq_smul_linearEquiv (bA : Module.Basis (Fin 1) R A) (bB : Module.
     (φ : A →ₗ[R] B) : ∃ e : A ≃ₗ[R] B, φ = (bB.repr (φ (bA 0)) 0) • e.toLinearMap := by
   refine ⟨bA.equiv bB (Equiv.refl _), bA.ext fun i => ?_⟩
   obtain rfl : i = 0 := Subsingleton.elim _ _
-  simp only [LinearMap.smul_apply, LinearEquiv.coe_coe, Module.Basis.equiv_apply,
+  simp only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply,
     Equiv.refl_apply]
   conv_lhs => rw [← bB.sum_repr (φ (bA 0))]
   simp
@@ -127,7 +127,7 @@ surjective forces `g` to be a unit. -/
 theorem isUnit_of_surjective_pow_smul (bA : Module.Basis (Fin 1) R A) (g : R) (k : ℕ)
     (E : A ≃ₗ[R] B) (h : Function.Surjective (g ^ (k + 1) • E.toLinearMap)) : IsUnit g := by
   obtain ⟨a, ha⟩ := h (E (bA 0))
-  simp only [LinearMap.smul_apply, LinearEquiv.coe_coe, ← map_smul] at ha
+  simp only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, ← map_smul] at ha
   have ha' := congrArg (fun v => bA.repr v 0) (E.injective ha)
   simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Module.Basis.repr_self,
     Finsupp.single_eq_same] at ha'
@@ -191,12 +191,12 @@ theorem app_eq_zero_of_app_eq_zero [IsReduced X] {A B C : SheafOfModules.{u} �
   have h1 : g ^ (k + 1) • z = 0 := by
     have h2 := stalkMapL_grpGerm β x U hx s
     rw [hs, map_zero, hβ] at h2
-    simp only [LinearMap.smul_apply, LinearEquiv.coe_coe] at h2
+    simp only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap] at h2
     rw [← map_smul] at h2
     exact (LinearEquiv.map_eq_zero_iff Φ).mp h2
   have h3 := smul_eq_zero_of_pow_smul_eq_zero bA g z k h1
   rw [← stalkMapL_grpGerm ε x U hx s, hε]
-  simp only [LinearMap.smul_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap]
   rw [← map_smul, h3, map_zero]
 
 /-- The stalk of the tensor product of two morphisms is the tensor product of their stalks,
@@ -228,7 +228,7 @@ theorem stalkMapL_tensorSheafMap {F F' G G' : SheafOfModules.{u} 𝒪} (φ : F �
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).obj (F', G')).val x
   refine LinearMap.ext fun m => (tensorStalkIso X.toRingedSpace x F' G').injective ?_
   have hm := LinearMap.congr_fun h m
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hm ⊢
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hm ⊢
   rw [LinearEquiv.apply_symm_apply]
   exact hm.symm
 

@@ -112,7 +112,7 @@ public theorem bijective_of_basis_unit (bM : Module.Basis Unit P M)
     Function.Bijective e := by
   have hb : ((bM.baseChange Q).equiv bN (Equiv.refl Unit)).toLinearMap = e := by
     refine (bM.baseChange Q).ext fun i => ?_
-    rw [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply,
+    rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
       Module.Basis.baseChange_apply]
     cases i
     exact he.symm

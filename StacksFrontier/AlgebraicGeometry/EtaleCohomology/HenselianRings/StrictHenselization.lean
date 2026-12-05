@@ -109,9 +109,9 @@ public abbrev etaleLocalRingAlgEquivStrictHenselization :
     (geometricHenselizationTower S s).strictHenselization ≃ₐ[
         ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))]
       ↥(etaleLocalRing B S hS s) :=
-  { etaleLocalRingEquivStrictHenselization B S hS s with
-    commutes' := (etaleLocalRing_strictHenselization_canonical B S hS s
-      (geometricHenselizationTower S s)).property.1 }
+  AlgEquiv.ofCommutes (etaleLocalRingEquivStrictHenselization B S hS s)
+    (etaleLocalRing_strictHenselization_canonical B S hS s
+      (geometricHenselizationTower S s)).property.1
 
 /-- The map from the ordinary local ring at the image of a geometric point to the étale local
 ring there is a local homomorphism. -/

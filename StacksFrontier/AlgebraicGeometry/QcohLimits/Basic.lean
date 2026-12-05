@@ -87,7 +87,7 @@ instance isQuasicoherent_kernel {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N
         (appₗ φ U)) ∘ₗ eU.toLinearMap =
       eV.toLinearMap ∘ₗ restrictₗ (kernel φ) (X.basicOpen_le a) := by
     refine LinearMap.ext fun x ↦ Subtype.ext ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.toKerIsLocalized_apply_coe, heU, heV]
     exact (app_naturality (kernel.ι φ) (X.basicOpen_le a) x).symm
   have h1 : IsLocalizedModule.Away a ((LinearMap.toKerIsLocalized (Submonoid.powers a)

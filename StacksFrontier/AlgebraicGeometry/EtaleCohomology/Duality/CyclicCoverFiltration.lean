@@ -225,7 +225,8 @@ theorem finrank_ker_sheafFiber_map_shift :
     apply e.injective
     have h := ConcreteCategory.congr_hom (sheafFiber_map_shift_comp hS Φ) x
     rw [ModuleCat.comp_apply, ModuleCat.comp_apply] at h
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
     exact h
   have hker : LinearMap.ker ((Φ.sheafFiber (A := ModuleCat.{u + 1} (ZMod ℓ))).map

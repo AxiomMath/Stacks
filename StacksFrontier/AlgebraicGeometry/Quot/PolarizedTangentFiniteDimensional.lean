@@ -144,8 +144,8 @@ theorem map_right_eq_of_fiberHom (y y' : LiftFiber B hS hT toS hk x₀ hx V) (e 
     (𝟙 (Under.mk (eqToHom hx ≫ squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V))))
     e.val
   have h2 := congrArg (fun φ => φ.right) h1
-  simp only [Under.comp_right, Under.eqToHom_right, Under.post_map, Category.id_comp,
-    Under.homMk_right] at h2
+  simp only [Under.comp_right, Under.eqToHom_right y.property.symm,
+    Under.eqToHom_right y'.property, Under.post_map, Category.id_comp, Under.homMk_right] at h2
   rw [h2, CategoryTheory.Functor.map_id, squareZeroOverMap_id, Category.id_comp, eqToHom_trans]
 
 /-- **The class of the graded deformation of a lift**, as a map from the isomorphism classes of

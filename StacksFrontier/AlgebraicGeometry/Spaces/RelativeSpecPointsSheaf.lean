@@ -118,7 +118,7 @@ theorem compPushforwardAlgebraMap_comp_of_left {P Q R : Over X}
     compPushforwardAlgebraMap B S hS (compPushforwardAlgebraMap B S hS α f) k =
       compPushforwardAlgebraMap B S hS α f' := by
   rw [← compPushforwardAlgebraMap_comp]
-  exact compPushforwardAlgebraMap_congr B S hS α ((Over.comp_left _ _ _ _ _).trans h)
+  exact compPushforwardAlgebraMap_congr B S hS α ((Over.comp_left k f).trans h)
 
 /-! ### The covering of the base-changed charts -/
 

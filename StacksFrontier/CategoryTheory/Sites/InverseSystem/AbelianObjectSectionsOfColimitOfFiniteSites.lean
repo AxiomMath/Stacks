@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 public import StacksFrontier.CategoryTheory.Sites.InverseSystem.CocycleSystemsOfColimitOfFiniteSites
 import all StacksFrontier.CategoryTheory.Sites.InverseSystem.CohomologyOfColimitOfFiniteSites
 

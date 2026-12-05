@@ -170,13 +170,13 @@ public lemma towerConormalPullback_self
 /-- The map on conormal cokernels induced by the identity of `N` is the identity. -/
 public lemma conormalCokernelPush_id (y : extOneCokernel A B N) :
     conormalCokernelPush A B (LinearMap.id : N →ₗ[B] N) y = y := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h δ => rfl
 
 /-- For the trivial tower `A → B → B`, the map on conormal cokernels is the identity. -/
 public lemma conormalCokernelPullback_self (y : extOneCokernel A B N) :
     conormalCokernelPullback A B B y = y := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h e =>
     change Submodule.Quotient.mk (towerConormalPullback A B B e) = Submodule.Quotient.mk e
     rw [towerConormalPullback_self]
@@ -636,7 +636,7 @@ public def pushoutExtension : (algebraExtensionProblem A B N).CompatibleExtensio
   exact
     { B' := pushoutRing c X
       algebraA'B' := pushoutAlgebra c X
-      toB := AlgHom.mk (pushoutToBRingHom c X) (fun a ↦ (reduction X).commutes a)
+      toB := { pushoutToBRingHom c X with commutes' := fun a ↦ (reduction X).commutes a }
       surjective := by
         intro b
         obtain ⟨x, hx⟩ := reduction_surjective X b

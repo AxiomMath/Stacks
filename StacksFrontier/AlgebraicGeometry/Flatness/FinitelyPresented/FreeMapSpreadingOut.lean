@@ -164,7 +164,7 @@ private lemma injective_rTensor_of_square
         = LocalizedModule.mkLinearMap W M' (α m) := by
       simp [LocalizedModule.mkLinearMap_apply]
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.restrictScalars_apply,
-      LinearEquiv.coe_coe, h1, IsLocalizedModule.linearEquiv_apply]
+      LinearEquiv.coe_toLinearMap, h1, IsLocalizedModule.linearEquiv_apply]
     exact LinearMap.congr_fun hβ m
   have hsqR : ∀ x, LinearMap.rTensor Q (β.restrictScalars R)
         (LinearMap.rTensor Q ((IsLocalizedModule.linearEquiv W

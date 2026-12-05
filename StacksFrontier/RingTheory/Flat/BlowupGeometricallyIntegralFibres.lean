@@ -273,8 +273,8 @@ private theorem coefficientIdeal_baseChange_le {R S A : Type u} [CommRing R] [Co
   let B := S ⊗[R] A
   let _ : Algebra A B := Algebra.TensorProduct.rightAlgebra
   let eAB : (A ⊗[R] S) ≃ₐ[A] B :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R A S).toRingEquiv) (by
+    AlgEquiv.ofCommutes
+      (Algebra.TensorProduct.comm R A S).toRingEquiv (by
         intro x
         rfl)
   obtain ⟨s, hs⟩ := Module.Projective.out (R := R) (P := S)
@@ -873,7 +873,7 @@ theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis_of_projective
     let B := S ⊗[R] A
     let : Algebra A B := Algebra.TensorProduct.rightAlgebra
     let eAB : (A ⊗[R] S) ≃ₐ[A] B :=
-      AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R A S).toRingEquiv) (fun x ↦ rfl)
+      AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R A S).toRingEquiv (fun x ↦ rfl)
     let : Module.Flat A B := Module.Flat.of_linearEquiv eAB.symm.toLinearEquiv
     have hI'chart : Ideal.map (algebraMap R A) I' = Ideal.span {algebraMap R A b} :=
       blowup_map_eq_span_of_mul I' f b hb
@@ -1100,7 +1100,7 @@ theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis_of_good_halves
     intro p hp
     let _ : Algebra p.ResidueField (S ⊗[R] p.ResidueField) := Algebra.TensorProduct.rightAlgebra
     refine Algebra.IsGeometricallyIntegral.of_algEquiv
-      (AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R p.ResidueField S).toRingEquiv)
+      (AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R p.ResidueField S).toRingEquiv
         (fun x ↦ by
           simp [Algebra.TensorProduct.comm_tmul,
             Algebra.TensorProduct.right_algebraMap_apply])) (hfibre p hp)

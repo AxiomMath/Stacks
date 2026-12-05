@@ -704,7 +704,7 @@ theorem comparison_eq_twistCongr {A : 𝒜} {e : ℕ} (φ : A ⟶ S.T1 e)
     S.comparison E.str φ f f' hf hf' z = twistCongr hff z := by
   have key : S.comparison E.str φ f f' hf hf' = (twistCongr hff).toLinearMap := by
     refine baseChange_ext fun m ↦ ?_
-    rw [S.comparison_one_tmul, LinearEquiv.coe_coe, twistCongr_one_tmul]
+    rw [S.comparison_one_tmul, LinearEquiv.coe_toLinearMap, twistCongr_one_tmul]
     have hd : (φ ≫ S.v e 0) ≫ S.diag e = φ := S.hom_ext_T1 (by simp) (by simp [hφ])
     have hk : (O.map (φ ≫ S.v e 0).op).hom.comp (S.a e) = f := by
       rw [← hf, ← S.ptRing_id, ← S.ptRing_comp, ← S.ptRing_comp, Category.comp_id]

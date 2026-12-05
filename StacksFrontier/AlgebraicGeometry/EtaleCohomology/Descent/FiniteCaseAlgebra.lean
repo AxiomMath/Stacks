@@ -196,7 +196,7 @@ theorem exists_notMem_algebraMap_eq_zero_of_forall_not_liesOver
   · obtain ⟨Q, -, hQ, hQ'⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p (⊥ : Ideal T)
       (by simpa [← RingHom.ker_eq_comap_bot] using hker)
     exact absurd ((Ideal.liesOver_iff Q p).mpr hQ'.symm) (h Q hQ)
-  · obtain ⟨a, ha, hap⟩ := IsConcreteLE.not_le_iff_exists.mp hker
+  · obtain ⟨a, ha, hap⟩ := not_le_iff_exists_mem_notMem.mp hker
     exact ⟨a, hap, ha⟩
 
 /-- **Swapping the two factors of a product of algebras.** The ring isomorphism
@@ -204,7 +204,7 @@ theorem exists_notMem_algebraMap_eq_zero_of_forall_not_liesOver
 of a product is the pair of the structure maps. -/
 def prodCommAlgEquiv (A R S : Type*) [CommSemiring A] [Semiring R] [Semiring S]
     [Algebra A R] [Algebra A S] : (R × S) ≃ₐ[A] (S × R) :=
-  { RingEquiv.prodComm with commutes' := fun _ => rfl }
+  AlgEquiv.ofCommutes RingEquiv.prodComm fun _ => rfl
 
 /-- Quasi-finiteness at a prime only depends on the prime. This transports it along an equality of
 ideals, which `rw` cannot do because the predicate carries the primality instance. -/
@@ -524,8 +524,7 @@ theorem isPurelyInseparable_residueField_of_surjectiveOnStalks
       Ideal.ResidueField.map_algebraMap, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
       AlgHom.commutes]
   exact AlgEquiv.isPurelyInseparable
-    ({ RingEquiv.ofBijective _ hbij with
-        commutes' := fun x => RingHom.congr_fun key x } :
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective _ hbij) (RingHom.congr_fun key) :
       q₁.ResidueField ≃ₐ[p.ResidueField] q₂.ResidueField)
 
 /-- **Pure inseparability of a residue field extension passes along a surjection.** Let
@@ -1021,11 +1020,11 @@ noncomputable def tensorCancelMid (A B C A' : Type*) [CommRing A] [CommRing B] [
     [CommRing A'] [Algebra A B] [Algebra A C] [Algebra A A'] [Algebra B C]
     [IsScalarTower A B C] :
     ((A' ⊗[A] B) ⊗[B] C) ≃ₐ[A'] A' ⊗[A] C :=
-  AlgEquiv.ofRingEquiv (f :=
+  AlgEquiv.ofCommutes
     ((((Algebra.TensorProduct.comm B (A' ⊗[A] B) C).trans
         (Algebra.TensorProduct.congr AlgEquiv.refl
           (Algebra.TensorProduct.commRight A B A').symm)).trans
-      (Algebra.TensorProduct.cancelBaseChange A B B C A')).toRingEquiv).trans
+      (Algebra.TensorProduct.cancelBaseChange A B B C A')).toRingEquiv.trans
       (Algebra.TensorProduct.commRight A A' C).symm.toRingEquiv)
     (fun x => by simp)
 
@@ -1183,10 +1182,10 @@ localization of `S`, as algebras over `R[1/a]`. -/
 noncomputable def awayAlgEquiv :
     Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) ≃ₐ[Localization.Away a]
       Localization.Away (algebraMap R S a) :=
-  AlgEquiv.ofRingEquiv (f := (IsLocalization.algEquiv
+  AlgEquiv.ofCommutes (IsLocalization.algEquiv
       (Algebra.algebraMapSubmonoid S (Submonoid.powers a))
       (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))
-      (Localization.Away (algebraMap R S a))).toRingEquiv) <| fun x => by
+      (Localization.Away (algebraMap R S a))).toRingEquiv <| fun x => by
     refine RingHom.congr_fun (IsLocalization.ringHom_ext (Submonoid.powers a)
       (j := (IsLocalization.algEquiv (Algebra.algebraMapSubmonoid S (Submonoid.powers a))
           (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))

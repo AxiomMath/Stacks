@@ -65,7 +65,7 @@ theorem trdeg_functionField_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let := functionFieldAlgebra k f
-  exact (AlgEquiv.trdeg_eq (AlgEquiv.ofRingEquiv (f := genericResidueEquiv X)
+  exact (AlgEquiv.trdeg_eq (AlgEquiv.ofCommutes (genericResidueEquiv X)
     (fun a => rfl))).trans (trdeg_residueField_genericPoint_eq_one k f)
 
 end AlgebraicGeometry

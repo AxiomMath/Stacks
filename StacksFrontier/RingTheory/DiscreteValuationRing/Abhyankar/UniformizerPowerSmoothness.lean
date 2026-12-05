@@ -278,7 +278,6 @@ private theorem exists_integralClosure_localization_equiv
   obtain ⟨e, he⟩ := exists_localizationAtPrime_equiv_of_fractionRing C S E p rfl hp0
   exact ⟨f, hf, p, inferInstance, rfl, e.toRingEquiv, he⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem formallySmoothNAdic_of_fractionRing_baseChange
     (A : Type u) (B : Type v) (K L K₁ E S T : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -401,7 +400,6 @@ set_option maxHeartbeats 1600000 in
 -- Elaborating the many nested localization and tensor-product algebra structures here is
 -- expensive.
 set_option synthInstance.maxHeartbeats 200000 in
-set_option backward.isDefEq.respectTransparency false in
 theorem formallySmoothNAdic_of_uniformizer_pow_eq
     (A : Type u) (B : Type v) (K L K₁ E S T : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]

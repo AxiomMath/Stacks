@@ -68,13 +68,13 @@ private theorem CategoryTheory.IsCofiltered.exists_comp_eq_comp_of_finite {C : T
   have mZ (i : ι) : Z i ∈ O :=
     Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _
       (Finset.mem_univ i)))
-  let H : Finset (Σ' (P Q : C) (_ : P ∈ O) (_ : Q ∈ O), P ⟶ Q) :=
-    Finset.univ.image (fun i ↦ ⟨X, Z i, mX, mZ i, f i⟩) ∪
-      Finset.univ.image (fun i ↦ ⟨X', Z i, mX', mZ i, f' i⟩)
+  let H : Finset (Σ' (P Q : C) (_ : P ∈ O) (_ : Q ∈ O), Q ⟶ P) :=
+    Finset.univ.image (fun i ↦ ⟨Z i, X, mZ i, mX, f i⟩) ∪
+      Finset.univ.image (fun i ↦ ⟨Z i, X', mZ i, mX', f' i⟩)
   obtain ⟨P, T, hT⟩ := IsCofiltered.inf_exists O H
   refine ⟨P, T mX, T mX', fun i ↦ ?_⟩
-  rw [hT mX (mZ i) (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))),
-    hT mX' (mZ i) (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))]
+  rw [hT (mZ i) mX (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))),
+    hT (mZ i) mX' (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))]
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 

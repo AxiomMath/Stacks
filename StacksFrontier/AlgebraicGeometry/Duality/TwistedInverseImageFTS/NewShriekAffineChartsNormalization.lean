@@ -319,10 +319,13 @@ theorem affineNormalizationAt_chart_restrict (U : Y.affineOpens) {V W : X.affine
         (c _ hW) (F.precompOpen (affineRestrictHom (hp := hp) (hq := hq) hpe hWV)
           (affineRestrictHom_comp hpe hWV)).compactification).app
         D))
-    ((ObjectProperty.ι _).mapIso ((upperShriek (ftsHomSelf hW) (c _ hW)).mapIso
+    ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
+        (SheafOfModules.isQuasicoherent (W.val : Scheme.{u}).ringCatSheaf))).mapIso
+      ((upperShriek (ftsHomSelf hW) (c _ hW)).mapIso
         (dualizingQCohIso c 𝒦Y (isDualizing_stdComplex c hωS 𝒦Y))) ≪≫
-      (ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso
-        (affineChartNormalization c 𝒦X 𝒦Y hpe U W hWU).symm))
+      (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
+        (SheafOfModules.isQuasicoherent (W.val : Scheme.{u}).ringCatSheaf))).mapIso
+        ((ObjectProperty.ι _).mapIso (affineChartNormalization c 𝒦X 𝒦Y hpe U W hWU).symm))
     ((ObjectProperty.ι _ ⋙ ObjectProperty.ι _ :
       quasiCoherentDerivedCategoryPlusOfModel (ftsOf (W.val.ι ≫ f) hW.separatedFiniteType).left ⥤
         DerivedCategory (ftsOf (W.val.ι ≫ f) hW.separatedFiniteType).left.Modules).mapIso
@@ -338,10 +341,13 @@ theorem affineNormalizationAt_chart_restrict (U : Y.affineOpens) {V W : X.affine
       ((DominatingCompactification.upperShriekPlusIso (affineHom (hp := hp) (hq := hq) hpe V)
         (c _ hV) F.compactification).app
         D))
-    ((ObjectProperty.ι _).mapIso ((upperShriek (ftsHomSelf hV) (c _ hV)).mapIso
+    ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
+        (SheafOfModules.isQuasicoherent (V.val : Scheme.{u}).ringCatSheaf))).mapIso
+      ((upperShriek (ftsHomSelf hV) (c _ hV)).mapIso
         (dualizingQCohIso c 𝒦Y (isDualizing_stdComplex c hωS 𝒦Y))) ≪≫
-      (ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso
-        (affineChartNormalization c 𝒦X 𝒦Y hpe U V hVU).symm))
+      (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
+        (SheafOfModules.isQuasicoherent (V.val : Scheme.{u}).ringCatSheaf))).mapIso
+        ((ObjectProperty.ι _).mapIso (affineChartNormalization c 𝒦X 𝒦Y hpe U V hVU).symm))
     ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent (V.val : Scheme.{u}).ringCatSheaf))).mapIso
       ((UpperShriek.shriekOfIsoPullbackOfIsOpenImmersion c V.val.ι

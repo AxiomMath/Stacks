@@ -603,7 +603,7 @@ theorem canBeResolved_of_isRegularLocalRing_of_isTranscendentalSeparable
   let : Algebra (R ⧸ I) Q' :=
     (eQQ'.toRingHom.comp (algebraMap (R ⧸ I) Q)).toAlgebra
   let eQQ'A : Q ≃ₐ[R ⧸ I] Q' :=
-    AlgEquiv.ofRingEquiv (f := eQQ') (by
+    AlgEquiv.ofCommutes eQQ' (by
       intro x
       rfl)
   have hPTQ' : IsFilteredColimitOfSmooth.{u, w, max u w} (R ⧸ I) Q' :=

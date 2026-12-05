@@ -70,9 +70,9 @@ public theorem isHeckeSublattice_translate_iff (h : GL (Fin n) v.completion)
   have hsmul : IsLocalRing.maximalIdeal v.integers • translate h Λ =
       translate h (IsLocalRing.maximalIdeal v.integers • Λ) := (Submodule.map_smul'' _ _ _).symm
   have hinj : Function.Injective
-      ((Matrix.toLin' h.val).restrictScalars v.integers).toAddMonoidHom := by
+      (h.val.mulVecLin.restrictScalars v.integers).toAddMonoidHom := by
     intro x y hxy
-    simpa [Matrix.toLin'_apply, mulVec_inv_mulVec] using
+    simpa [mulVec_inv_mulVec] using
       congrArg (fun z => (h⁻¹ : GL (Fin n) v.completion).val *ᵥ z) hxy
   have hidx : (translate h Λ').toAddSubgroup.relIndex (translate h Λ).toAddSubgroup =
       Λ'.toAddSubgroup.relIndex Λ.toAddSubgroup := by

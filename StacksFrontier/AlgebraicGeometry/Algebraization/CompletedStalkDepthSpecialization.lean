@@ -846,7 +846,7 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
           (algebraMap (completedLocalRing J y') (completedStalkLocalization J y' q hq)) from rfl,
       Ideal.map_map]
     rfl
-  refine ⟨e₀.toRingEquiv.trans (adicCompletionCongr hKeq), fun b => ?_⟩
+  refine ⟨(e₀ : completedLocalRing J y ≃+* _).trans (adicCompletionCongr hKeq), fun b => ?_⟩
   -- the structure map `𝒪_{X,y'} ⟶ ((𝒪_{X,y'}^∧)_𝔮)^∧` the two maps are compared through
   set ρ : (X.presheaf.stalk y') →+*
       AdicCompletion (completedStalkLocalizationIdeal J y' q hq)
@@ -882,7 +882,7 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
     rwa [hmapn n] at hn
   have key := ringHom_eq_of_comp_algebraMap_eq (IdealSheafData.stalk J y') hfg ρ hsep
     ((adicCompletionCongr hKeq).toRingHom.comp
-      (e₀.toRingEquiv.toRingHom.comp (completedLocalRingSpecializes J h)))
+      ((e₀ : completedLocalRing J y ≃+* _).toRingHom.comp (completedLocalRingSpecializes J h)))
     ((algebraMap (completedStalkLocalization J y' q hq)
         (AdicCompletion (completedStalkLocalizationIdeal J y' q hq)
           (completedStalkLocalization J y' q hq))).comp
@@ -894,7 +894,8 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
           (algebraMap (X.presheaf.stalk y') (completedLocalRing J y') r) =
         algebraMap (X.presheaf.stalk y') (completedLocalRing J y) r := by
       exact completedLocalRingSpecializes_algebraMap J h r
-    have h2 : e₀.toRingEquiv (algebraMap (X.presheaf.stalk y') (completedLocalRing J y) r) =
+    have h2 : (e₀ : completedLocalRing J y ≃+* _)
+          (algebraMap (X.presheaf.stalk y') (completedLocalRing J y) r) =
         algebraMap (X.presheaf.stalk y')
           (AdicCompletion ((IdealSheafData.stalk J y').map
             (algebraMap (X.presheaf.stalk y') (completedStalkLocalization J y' q hq)))

@@ -72,7 +72,7 @@ public lemma mono_moduleExtension_map_of_universallyInjective {A : Type u} [Comm
   refine eM.injective (hQ ?_)
   have hx := LinearMap.congr_fun hcomm x
   have hy := LinearMap.congr_fun hcomm y
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hx hy
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hx hy
   rw [hx, hy, hxy']
 
 /-- A monomorphism between extended module-valued functors stays injective after tensoring with a

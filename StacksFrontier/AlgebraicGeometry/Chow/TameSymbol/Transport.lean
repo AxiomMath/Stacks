@@ -195,7 +195,7 @@ theorem map_periodicDeterminant_restrictScalars
   apply TensorProduct.ext'
   intro a b
   apply (determinantRestrictScalarsEquiv hκ hM).injective
-  simp only [LinearMap.comp_apply, TensorProduct.comm_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, TensorProduct.comm_tmul, LinearEquiv.coe_toLinearMap,
     LinearMap.smul_apply, map_smulₛₗ]
   rw [periodicGamma_determinantRestrictScalarsEquiv,
     periodicGamma_determinantRestrictScalarsEquiv]
@@ -206,7 +206,7 @@ theorem map_periodicDeterminant_restrictScalars
           (hM.of_injective (LinearMap.range ψ).subtype_injective) a)
         (determinantRestrictScalarsEquiv hκ
           (hM.of_injective (LinearMap.range φ).subtype_injective) b))
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.smul_apply] at hd
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.smul_apply] at hd
   convert hd using 1
   · congr 1
   · congr 1

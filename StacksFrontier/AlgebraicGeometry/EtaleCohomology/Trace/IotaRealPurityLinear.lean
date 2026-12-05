@@ -147,7 +147,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
     have h2 := hzt _ h1 i hij
     rwa [Matrix.mulVec_single_one, Matrix.col_apply] at h2
   have hrootnorm : ∀ (P : ℤ → Prop) [DecidablePred P] (x : K),
-      x ∈ ((exp B).toSquareBlockProp fun i => P (d i)).charpoly.roots →
+      x ∈ ((exp B).toBlock (fun i => P (d i)) fun i => P (d i)).charpoly.roots →
         ∃ i, P (d i) ∧ ‖ι x‖ = rr (d i) := fun P _ x hx =>
     exists_norm_eq_of_isRoot_toSquareBlockProp ι hzbd hrr P
       ((Polynomial.mem_roots (Matrix.charpoly_monic _).ne_zero).mp hx)
@@ -161,7 +161,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
   set β := rr t with hβ_def
   have hβ : 0 < β := by
     have : Nonempty {i // d i = t} := ⟨⟨i₀, hi₀⟩⟩
-    have hdeg0 : ((exp B).toSquareBlockProp fun i => d i = t).charpoly.degree ≠ 0 := by
+    have hdeg0 : ((exp B).toBlock (fun i => d i = t) fun i => d i = t).charpoly.degree ≠ 0 := by
       rw [Polynomial.degree_eq_natDegree (Matrix.charpoly_monic _).ne_zero,
         Matrix.charpoly_natDegree_eq_dim]
       exact_mod_cast Fintype.card_ne_zero
@@ -177,8 +177,8 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
   set W := coordSubspace (K := K) p with hW_def
   set N' := Fintype.card {i // p i} with hN'_def
   set k := N' + 1 with hk_def
-  set Zp := (exp B).toSquareBlockProp p with hZp_def
-  set Zq := (exp B).toSquareBlockProp fun i => ¬ p i with hZq_def
+  set Zp := (exp B).toBlock p p with hZp_def
+  set Zq := (exp B).toBlock (fun i => ¬ p i) fun i => ¬ p i with hZq_def
   have hzc : (exp B).charpoly = Zp.charpoly * Zq.charpoly :=
     charpoly_eq_mul_toSquareBlockProp _ p fun i hi j hj =>
       hzbd i j fun e => hi (by change β < rr (d i); rw [e]; exact hj)
@@ -253,15 +253,16 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
     convert h using 2
     ring
   have hdet : ∀ (Q : ℤ → Prop) [DecidablePred Q] (y : Y),
-      ‖ι ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toSquareBlockProp fun i => Q (d i)).det‖ ^ e =
-        ‖ι ((exp B).toSquareBlockProp fun i => Q (d i)).det‖ ^ deg y := by
+      ‖ι ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toBlock (fun i => Q (d i))
+          fun i => Q (d i)).det‖ ^ e =
+        ‖ι ((exp B).toBlock (fun i => Q (d i)) fun i => Q (d i)).det‖ ^ deg y := by
     intro Q _ y
     obtain ⟨hzW, hdetW⟩ := norm_det_pow_eq_of_stable ι σ' hσc H φ hH U.index hGH hG hu hA hAn
       hBn hBG hAB hsum (W := coordSubspace (K := K) fun i => Q (d i)) (fun g => hstab Q g)
       (hFr y)
     simpa only [stabRestrict, det_restrict_coordSubspace] using hdetW
-  have hle : ∀ (y : Y) (μ : K), ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toSquareBlockProp
-      fun i => d i = t).charpoly.IsRoot μ → ‖ι μ‖ ^ e ≤ β ^ deg y := by
+  have hle : ∀ (y : Y) (μ : K), ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toBlock
+      (fun i => d i = t) fun i => d i = t).charpoly.IsRoot μ → ‖ι μ‖ ^ e ≤ β ^ deg y := by
     intro y μ hμ
     obtain ⟨v, hv0, hvt, hgv⟩ := exists_mulVec_eq_of_isRoot_toSquareBlockProp
       (p := fun i => d i = t) (fun i j hj hi => hσbd (Fr y) i j fun e => hi (e ▸ hj)) hμ
@@ -277,17 +278,17 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
       change β < rr (d i) at hpi
       rw [hdi] at hpi
       exact lt_irrefl _ hpi
-    set f := Matrix.toLin' (σ' (Fr y) : Matrix (Fin r) (Fin r) K) with hf_def
+    set f := (σ' (Fr y) : Matrix (Fin r) (Fin r) K).mulVecLin with hf_def
     have hWf : ∀ v ∈ W, f v ∈ W := fun v hv => by
-      rw [Matrix.toLin'_apply]
+      rw [Matrix.mulVecLin_apply]
       exact hstab (fun s => β < rr s) (Fr y) v hv
     have hE := hasEigenvalue_exteriorPower_map_mul_det f W hWf hvW
-      (by rw [Matrix.toLin'_apply]; exact hgv)
+      (by rw [Matrix.mulVecLin_apply]; exact hgv)
     have hfr : Module.finrank K W = N' := by
       rw [LinearEquiv.finrank_eq (coordSubspaceEquiv p), Module.finrank_fintype_fun_eq_card]
     rw [hfr, Module.End.hasEigenvalue_iff_isRoot_charpoly] at hE
     have hcp := charpoly_exteriorPower_map_map (RingHom.id K) f k
-    rw [Polynomial.map_id, Polynomial.map_id, hf_def, Matrix.charpoly_toLin'] at hcp
+    rw [Polynomial.map_id, Polynomial.map_id, hf_def, Matrix.charpoly_mulVecLin] at hcp
     rw [hcp] at hE
     have hρc : (σ' (Fr y) : Matrix (Fin r) (Fin r) K).charpoly =
         (ρ (Fr y) : Matrix (Fin r) (Fin r) F).charpoly.map (algebraMap F K) := by
@@ -297,7 +298,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
     have hα := hrank y (ι (μ * LinearMap.det (f.restrict hWf)))
       (by rw [← Polynomial.map_map]; exact Polynomial.IsRoot.map _ hE)
     have hdetW : ‖ι (LinearMap.det (f.restrict hWf))‖ ^ e = D ^ deg y := by
-      rw [← hD, det_restrict_coordSubspace hWf]
+      rw [← hD, show LinearMap.det (f.restrict hWf) = _ from det_restrict_coordSubspace hWf]
       exact hdet (fun s => β < rr s) y
     rw [map_mul, norm_mul, mul_pow, hdetW, mul_pow, mul_comm (D ^ deg y)] at hα
     exact le_of_mul_le_mul_right hα (pow_pos hDpos _)
@@ -323,13 +324,13 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
   · rw [hroots', ← map_multiset_prod, ← Matrix.det_eq_prod_roots_charpoly, Multiset.card_map,
       IsAlgClosed.card_roots_eq_natDegree, Matrix.charpoly_natDegree_eq_dim]
     have hdetV : ‖ι Mt.det‖ ^ e = _ := hdet (· = t) y
-    have hzt : ∀ x ∈ ((exp B).toSquareBlockProp fun i => d i = t).charpoly.roots,
+    have hzt : ∀ x ∈ ((exp B).toBlock (fun i => d i = t) fun i => d i = t).charpoly.roots,
         ‖ι x‖ = β := by
       intro x hx
       obtain ⟨i, hi, hn⟩ := hrootnorm (· = t) x hx
       have hi' : d i = t := hi
       rw [hn, hi']
-    rw [Matrix.det_eq_prod_roots_charpoly ((exp B).toSquareBlockProp _),
+    rw [Matrix.det_eq_prod_roots_charpoly ((exp B).toBlock _ _),
       norm_map_multiset_prod, Multiset.map_congr rfl hzt, Multiset.map_const',
       Multiset.prod_replicate, IsAlgClosed.card_roots_eq_natDegree,
       Matrix.charpoly_natDegree_eq_dim] at hdetV

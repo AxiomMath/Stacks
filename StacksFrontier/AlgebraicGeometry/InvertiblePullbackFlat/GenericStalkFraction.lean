@@ -34,7 +34,7 @@ The neighbourhood is taken affine, and the two germs are spread over a *common* 
 both are needed at once: affineness identifies the denominator submonoid, and a common open is
 what makes the quotient a single section.
 
-`TopCat.Presheaf.germ_exist` is a deprecated alias; the current spellings are
+`TopCat.Presheaf.exists_germ_eq` is a deprecated alias; the current spellings are
 `TopCat.Presheaf.exists_germ_eq` and, for a section inside a prescribed neighbourhood,
 `TopCat.Presheaf.exists_le_germ_eq`.
 

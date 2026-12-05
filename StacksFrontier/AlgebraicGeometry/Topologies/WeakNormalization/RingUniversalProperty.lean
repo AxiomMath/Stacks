@@ -60,8 +60,6 @@ available only for `Scheme.{u}`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 universe u
 
 namespace Algebra

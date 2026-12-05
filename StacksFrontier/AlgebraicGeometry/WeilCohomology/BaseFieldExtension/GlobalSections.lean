@@ -181,7 +181,7 @@ theorem globalSectionsAxiom (h : 𝔇'.GlobalSectionsAxiom) : 𝔇.GlobalSection
       simp [← hcomm]
     rw [this]
     exact (Φ.gradeEquiv X 0).symm.bijective.comp (hg'.comp (Φ.gradeEquiv S 0).bijective)
-  exact bijective_of_bijective_baseChange F' g hb
+  exact (LinearMap.baseChange_bijective_iff _ _).1 hb
 
 end FieldExtensionComparison
 

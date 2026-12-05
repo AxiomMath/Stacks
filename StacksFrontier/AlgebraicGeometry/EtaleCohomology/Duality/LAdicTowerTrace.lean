@@ -119,7 +119,7 @@ theorem trace_toZModLinearMap_eq_toZModPow_trace (φ : limit F ⟶ limit F) (n :
   let b := Module.Free.chooseBasis ℤ_[p] ↑(limit F)
   obtain ⟨e, he⟩ := exists_levelAddEquiv hkill hsurj hker htors hfin n b
   let A' := (LinearMap.toMatrix b b φ.hom).map (PadicInt.toZModPow (p := p) (n + 1))
-  let T := Matrix.toLin' A'
+  let T := A'.mulVecLin
   have hT : ∀ x : ↑(limit F), T (basisReduction b n x) = basisReduction b n (φ.hom x) := by
     intro x
     funext i
@@ -136,7 +136,7 @@ theorem trace_toZModLinearMap_eq_toZModPow_trace (φ : limit F ⟶ limit F) (n :
   have hlin : T.toAddMonoidHom.toZModLinearMap (p ^ (n + 1)) = T := by
     ext v; rfl
   rw [hlin, LinearMap.trace_eq_matrix_trace (ZMod (p ^ (n + 1))) (Pi.basisFun _ _),
-    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin',
+    LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin,
     LinearMap.trace_eq_matrix_trace ℤ_[p] b, AddMonoidHom.map_trace]
 
 include hkill hsurj hker htors hfin in

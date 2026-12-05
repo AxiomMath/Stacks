@@ -85,7 +85,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe d a u
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 attribute [local implicit_reducible] CoproductsFromFiniteFiltered.liftToFinsetObj
   CoproductsFromFiniteFiltered.finiteSubcoproductsCocone
 

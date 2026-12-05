@@ -123,18 +123,18 @@ theorem exists_isFormsTrace_of_twisted [Module.Finite A B] [Module.Projective A 
       Module.Dual A B ⊗[B] (B ⊗[A] ⋀[A]^p Ω[A⁄ℤ]) := fun p ↦
     (TensorProduct.comm B _ _).toLinearMap ∘ₗ
       LinearMap.rTensor (Module.Dual A B)
-        (ExteriorAlgebra.exteriorPowerBaseChange A B Ω[A⁄ℤ] p).symm.toLinearMap ∘ₗ
+        (exteriorPower.baseChangeEquiv A Ω[A⁄ℤ] B p).symm.toLinearMap ∘ₗ
       u.lTensor _ ∘ₗ c p
   refine ⟨fun p ↦ dualContract (⋀[A]^p Ω[A⁄ℤ]) ∘ₗ (Φ p).restrictScalars A, ?_⟩
   intro p b ω
-  have h1 : (ExteriorAlgebra.exteriorPowerBaseChange A B Ω[A⁄ℤ] p).symm
+  have h1 : (exteriorPower.baseChangeEquiv A Ω[A⁄ℤ] B p).symm
       (ExteriorAlgebra.exteriorPowerBaseChangeMap A B Ω[A⁄ℤ] p ω) = 1 ⊗ₜ ω := by
     rw [LinearEquiv.symm_apply_eq, ExteriorAlgebra.exteriorPowerBaseChange_tmul, one_smul]
   have h2 : Φ p (formsMap A B p ω) = trace A B ⊗ₜ (1 ⊗ₜ ω) := by
     obtain ⟨ζ, hζ⟩ := hE p (ExteriorAlgebra.exteriorPowerBaseChangeMap A B Ω[A⁄ℤ] p ω)
     rw [formsMap_eq_map_mapBaseChange, ← hζ]
     simp only [Φ, LinearMap.coe_comp, Function.comp_apply, hc,
-      LinearMap.lTensor_tmul, hu, LinearMap.rTensor_tmul, LinearEquiv.coe_coe]
+      LinearMap.lTensor_tmul, hu, LinearMap.rTensor_tmul, LinearEquiv.coe_toLinearMap]
     rw [hζ]
     simp only [h1, TensorProduct.comm_tmul]
   change dualContract (⋀[A]^p Ω[A⁄ℤ]) (Φ p (b • formsMap A B p ω)) = _

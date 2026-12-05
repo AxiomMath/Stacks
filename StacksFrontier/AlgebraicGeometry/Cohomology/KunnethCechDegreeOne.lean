@@ -395,7 +395,7 @@ theorem Φ_bijective [Finite ι] [Finite κ]
     intro a b
     rw [Φ_tmul]
     funext i j
-    simp only [e, LinearEquiv.coe_coe, LinearEquiv.trans_apply, TensorProduct.piLeft,
+    simp only [e, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, TensorProduct.piLeft,
       LinearEquiv.piCongrRight_apply, TensorProduct.piRight_apply,
       TensorProduct.piRightHom_tmul, TensorProduct.comm_tmul]
     rw [Stacks.AffineProduct.prodSectionsEquiv_tmul]

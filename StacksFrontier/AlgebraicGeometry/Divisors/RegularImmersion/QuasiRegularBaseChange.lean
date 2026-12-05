@@ -46,10 +46,8 @@ private theorem flat_tensor_right {A R A' : Type*} [CommRing A] [CommRing R] [Al
     letI : Algebra A' (R ⊗[A] A') := Algebra.TensorProduct.rightAlgebra
     Module.Flat A' (R ⊗[A] A') := by
   let : Algebra A' (R ⊗[A] A') := Algebra.TensorProduct.rightAlgebra
-  let ec : A' ⊗[A] R ≃ₐ[A'] R ⊗[A] A' :=
-    { (Algebra.TensorProduct.comm A A' R).toRingEquiv with commutes' := fun a => rfl }
   have _ : Module.Flat A' (A' ⊗[A] R) := Module.Flat.baseChange A A' R
-  exact Module.Flat.of_linearEquiv ec.symm.toLinearEquiv
+  exact Module.Flat.of_linearEquiv (Algebra.TensorProduct.commRight A A' R).symm.toLinearEquiv
 
 /-- **The quotient by a base-changed sequence stays flat.**  If `B/(f₁, …, f_r)` is flat over
 `A`, then `B' / (f₁ ⊗ 1, …, f_r ⊗ 1)` is flat over `A'`, where `B' = B ⊗_A A'`. -/
@@ -72,14 +70,12 @@ theorem flat_quotient_span_range_baseChange
   let e₁ : (B ⧸ I) ⊗[A] A' ≃ₐ[A] C ⧸ I.map j.toRingHom :=
     Algebra.TensorProduct.quotientTensorEquiv (R := A) (S := A) (T := A') (A := B) I
   let e₁A : ((B ⧸ I) ⊗[A] A') ≃ₐ[A'] (C ⧸ I.map j.toRingHom) :=
-    { e₁.toRingEquiv with
-      commutes' := by
-        intro a
-        change Algebra.TensorProduct.quotientTensorEquiv (R := A) (S := A) (T := A')
-            (A := B) I (Ideal.Quotient.mk I (1 : B) ⊗ₜ[A] a) =
-          Ideal.Quotient.mk (I.map j.toRingHom) ((1 : B) ⊗ₜ[A] a)
-        rw [Algebra.TensorProduct.quotientTensorEquiv_apply_tmul]
-        rfl }
+    AlgEquiv.ofCommutes e₁.toRingEquiv fun a => by
+      change Algebra.TensorProduct.quotientTensorEquiv (R := A) (S := A) (T := A')
+          (A := B) I (Ideal.Quotient.mk I (1 : B) ⊗ₜ[A] a) =
+        Ideal.Quotient.mk (I.map j.toRingHom) ((1 : B) ⊗ₜ[A] a)
+      rw [Algebra.TensorProduct.quotientTensorEquiv_apply_tmul]
+      rfl
   rw [← hmap]
   exact Module.Flat.of_linearEquiv e₁A.toLinearEquiv.symm
 
@@ -102,8 +98,7 @@ theorem isRegular_atPrime_baseChange_of_isQuasiRegular
   let C := B ⊗[A] A'
   let g := KoszulH1.fp (A := A) (A' := A') f
   let _ : Algebra A' C := Algebra.TensorProduct.rightAlgebra
-  let eC : (A' ⊗[A] B) ≃ₐ[A'] C :=
-    { (Algebra.TensorProduct.comm A A' B).toRingEquiv with commutes' := fun a => rfl }
+  let eC : (A' ⊗[A] B) ≃ₐ[A'] C := Algebra.TensorProduct.commRight A A' B
   have _ : Module.Flat A' C := flat_tensor_right (A := A) (R := B) (A' := A')
   let _ : Algebra.FinitePresentation A' (A' ⊗[A] B) :=
     Algebra.FinitePresentation.baseChange (R := A) (A := B) A'

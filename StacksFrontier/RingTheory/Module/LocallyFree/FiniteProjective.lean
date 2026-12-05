@@ -4,6 +4,7 @@ public import StacksCore.RingTheory.Support
 public import StacksFrontier.RingTheory.Flat.Localization
 public import Mathlib.Algebra.Module.StablyFree.Basic
 public import Mathlib.RingTheory.LocalProperties.FinitePresentation
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.TotallySplit
 public import Mathlib.RingTheory.WittVector.IsPoly

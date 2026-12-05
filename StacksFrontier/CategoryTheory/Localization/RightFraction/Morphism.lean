@@ -91,7 +91,8 @@ precomposition with `W.Q.map s` gives back `W.Q.map f`. -/
 theorem Q_map_s_comp_fInvS [W.HasRightCalculusOfFractions]
     {X Y X' : C} (f : X' ⟶ Y) (s : X' ⟶ X) (hs : W s) :
     W.Q.map s ≫ fInvS W f s hs = W.Q.map f :=
-  MorphismProperty.RightFraction.map_s_comp_map _ W.Q (MorphismProperty.Q_inverts W)
+  MorphismProperty.RightFraction.map_s_comp_map (fracPair W f s hs) W.Q
+    (MorphismProperty.Q_inverts W)
 
 end RightLocalizationAsFraction
 

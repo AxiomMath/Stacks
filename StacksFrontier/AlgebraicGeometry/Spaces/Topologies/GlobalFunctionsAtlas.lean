@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Limits
 public import StacksFrontier.AlgebraicGeometry.Spaces.Category
+public import StacksFrontier.AlgebraicGeometry.Spaces.GlobalSectionsAlgebra
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation
 public import StacksFrontier.AlgebraicGeometry.Spaces.Topologies.SmallEtaleStructureSheaf
 public import StacksFrontier.AlgebraicGeometry.Topologies.BigFppfStructureSheaf
@@ -18,7 +19,8 @@ compatible families of regular functions on *all* scheme charts of `F`.
 ## Main definitions
 
 * `AlgebraicGeometry.Space.globalFunctions'`: global regular functions on `F`, the sections of
-  the structure presheaf of its small étale site.
+  the structure presheaf of its small étale site; this is the type
+  `AlgebraicGeometry.Space.globalFunctions`, with its ring structure.
 * `AlgebraicGeometry.Space.chartFunctions`: families of regular functions on *all* scheme
   charts of `F`, compatible with restriction, with
   `AlgebraicGeometry.Space.chartFunctionsToSmall` the restriction to the étale charts and
@@ -139,7 +141,8 @@ theorem gamma_map_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (s : Γ(
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The ring of global regular functions on `F`: the global sections of the structure presheaf
-of its small étale site. -/
+of its small étale site.  This is `AlgebraicGeometry.Space.globalFunctions`, and its ring
+structure is `AlgebraicGeometry.Space.globalFunctionsCommRing`. -/
 abbrev globalFunctions' :=
   (structurePresheaf B S hS F ⋙ forget CommRingCat.{u}).sections
 
@@ -156,12 +159,6 @@ defined pointwise. -/
 instance chartFunctionsCommRing : CommRing (chartFunctions B S hS F) :=
   @Subring.toCommRing (∀ j, (chartPresheaf B S hS F).obj j) _
     (RingCat.sectionsSubring (chartPresheaf B S hS F ⋙ forget₂ CommRingCat RingCat))
-
-/-- The ring structure on global regular functions on `F`, defined pointwise. -/
-noncomputable instance globalFunctionsCommRing' : CommRing (globalFunctions' B S hS F) :=
-  @Subring.toCommRing (∀ j, (structurePresheaf B S hS F).obj j) _
-    (RingCat.sectionsSubring
-      (structurePresheaf B S hS F ⋙ forget₂ CommRingCat RingCat))
 
 /-- Precomposition of compatible functions along a morphism of presheaves. -/
 def chartFunctionsMap {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : G ⟶ F) :

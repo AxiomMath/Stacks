@@ -262,14 +262,14 @@ lemma sheaf_gluing {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
   · intro i
     have := hglue i
     simp only [TopCat.Presheaf.IsGluing, ModuleSheaf.res] at *
-    have h3 : Opens.leSupr V i = homOfLE (le_iSup V i) := rfl
+    have h3 : Opens.leISup V i = homOfLE (le_iSup V i) := rfl
     rw [h3] at this
     exact this
   · intro t ht
     apply huniq
     intro i
     simp only [TopCat.Presheaf.IsGluing, ModuleSheaf.res] at *
-    have h3 : Opens.leSupr V i = homOfLE (le_iSup V i) := rfl
+    have h3 : Opens.leISup V i = homOfLE (le_iSup V i) := rfl
     rw [h3]
     exact ht i
 

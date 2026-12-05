@@ -299,7 +299,7 @@ private theorem prodToDirectSum_symm_blockIncl (n : ℕ)
       ⟨prodDecomposition.symm (blockIncl (R := R) n
         (fun pq => TensorProduct R (⋀[R]^pq.1 M) (⋀[R]^pq.2 N)) y), hy⟩ = y := by
   rw [prodToDirectSum]
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   exact congrFun (congrArg (fun (f : _ →ₗ[R] _) ↦ (f : _ → _))
     (blockProj_blockIncl (R := R) n
@@ -441,7 +441,7 @@ theorem prodToDirectSum_injective (n : ℕ) :
   rw [injective_iff_map_eq_zero]
   intro x hx
   rw [prodToDirectSum] at hx
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe] at hx
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap] at hx
   have hsupp : prodDecomposition (x : ExteriorAlgebra R (M × N))
       ∈ LinearMap.range (blockIncl (R := R) n
         (fun pq => TensorProduct R (⋀[R]^pq.1 M) (⋀[R]^pq.2 N))) := by

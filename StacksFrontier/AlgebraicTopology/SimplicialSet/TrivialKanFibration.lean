@@ -261,8 +261,6 @@ public instance isStableUnderProductsOfShape_trivialKanFibrations (J : Type w) :
 
 section FilteredColimits
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- A full and essentially surjective functor is final: over any object `d` of the target, the
 category of arrows `d ⟶ F.obj c` is connected, every one of them being connected to a chosen
 isomorphism `d ≅ F.obj c₀` by a lift of its composite with that isomorphism. -/

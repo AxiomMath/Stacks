@@ -116,7 +116,7 @@ def baseChangeSectionsAlgEquiv :
   let := affineSectionsAlgebra f
   let := affineSectionsAlgebra g
   let := affineSectionsAlgebra f'
-  AlgEquiv.ofRingEquiv (f := (baseChangeSectionsIso hpb).commRingCatIsoToRingEquiv) fun r => by
+  AlgEquiv.ofCommutes (baseChangeSectionsIso hpb).commRingCatIsoToRingEquiv fun r => by
     have h := congrArg (fun k => k.hom r) (includeRight_baseChangeSectionsIso hpb)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
     change (baseChangeSectionsIso hpb).hom.hom (algebraMap Γ(S', ⊤) _ r) =

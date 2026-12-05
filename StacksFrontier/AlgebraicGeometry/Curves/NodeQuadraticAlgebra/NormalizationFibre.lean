@@ -163,12 +163,19 @@ public theorem quadraticAlgebraSpecIsoNormalizationFiber
   let : Algebra A C := Subalgebra.algebra C
   let : Algebra A (Scheme.normalizationPushforwardStalk X hX x) :=
     Scheme.normalizationPushforwardStalkAlgebra X hX x
+  let eFrac₀ := Stacks.NormalizationStalkAmbient.fractionRingReductionAlgEquiv A hA.2.1
+  -- `eFrac₀` commutes with the algebra map of the local instance below, stated with that map so
+  -- that `AlgEquiv.ofCommutes` rebuilds `eFrac₀` over the local instance.
+  have hFrac (r : A) : eFrac₀ (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A r) =
+      algebraMap A (FractionRing A) r :=
+    eFrac₀.commutes r
   -- Keep the canonical map from `A` into the fraction ring of its reduction in scope:
   -- the equivalence of normalization stalks below is stated using this particular
   -- algebra structure, which need not be definitionally the default localization one.
   let : Algebra A (FractionRing (A ⧸ nilradical A)) :=
     (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A).toAlgebra
-  let eFrac := Stacks.NormalizationStalkAmbient.fractionRingReductionAlgEquiv A hA.2.1
+  let eFrac := AlgEquiv.ofCommutes
+    (eFrac₀ : FractionRing (A ⧸ nilradical A) ≃+* FractionRing A) hFrac
   let eN : N ≃ₐ[A] C :=
     (Scheme.normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields
       X hX x).symm.trans

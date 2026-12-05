@@ -512,7 +512,7 @@ compatibly with the base, viewed as an object of `𝒞_Λ`. -/
     (hbase : ∀ r : Λ, eA (IsLocalRing.residue A (algebraMap Λ A r)) = algebraMap Λ l r) :
     Deformation.ArtinianLocalAlgCat.{u, u, u} Λ l where
   carrier := A
-  residueEquiv := AlgEquiv.ofRingEquiv (f := eA) (by
+  residueEquiv := AlgEquiv.ofCommutes eA (by
     intro r
     rw [IsScalarTower.algebraMap_apply Λ A (IsLocalRing.ResidueField A),
       IsLocalRing.ResidueField.algebraMap_eq]

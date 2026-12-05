@@ -225,7 +225,7 @@ theorem exists_addEquiv_localizedModule_stalk_restrict_tilde :
   have hlocR : IsLocalization (underlyingPrime S y).asIdeal.primeCompl
       ↑(S.U.toScheme.presheaf.stalk y) := by
     refine (IsLocalization.isLocalization_iff_of_algEquiv _
-      (AlgEquiv.ofRingEquiv (f := (pointStalkRingEquiv S y).symm) ?_)).mp inferInstance
+      (AlgEquiv.ofCommutes (pointStalkRingEquiv S y).symm ?_)).mp inferInstance
     intro r
     exact (RingEquiv.symm_apply_eq _).mpr (pointStalkRingEquiv_baseToPointStalk_apply S y r).symm
   have hiso := isIso_restrictStalkInv S.U.ι (AlgebraicGeometry.tilde M) y

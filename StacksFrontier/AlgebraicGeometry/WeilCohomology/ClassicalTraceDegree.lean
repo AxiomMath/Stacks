@@ -123,7 +123,7 @@ theorem integration_eq_integration_pushforward (f : X ⟶ Y)
       (sub_zero (2 * (S.dimension X : ℤ))).symm a)
   rw [S.pullback_one] at key
   simp only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply,
-    LinearEquiv.coe_coe, LinearMap.comp_apply] at key
+    LinearEquiv.coe_toLinearMap, LinearMap.comp_apply] at key
   convert key using 2 <;> apply eq_of_heq
   · exact ((ExternallyGraded.degreeCast_heq (R := F) _ _).trans
       (((S.H X).one_mul _ _).trans (ExternallyGraded.degreeCast_heq (R := F) _ _))).symm

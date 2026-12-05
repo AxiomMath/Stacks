@@ -19,5 +19,5 @@ characteristic polynomials of its blocks. -/
   obtain ⟨_, _⟩ := exists_wellFoundedLT o
   obtain _ | _ := isEmpty_or_nonempty m
   · simp
-  simp [(blockTriangular_blockDiagonal _).charpoly,
+  simp [(blockTriangular_blockDiagonal _).charpoly_eq,
     Finset.image_univ_of_surjective Prod.snd_surjective, -reindex_apply, charpoly_reindex]

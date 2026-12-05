@@ -215,7 +215,7 @@ lemma bijective_comparisonStalkMap : Function.Bijective (comparisonStalkMap g A 
     funext w
     have e := LinearMap.congr_fun (comparisonStalkMap_comp g A t)
       ((sourceStalkEquiv g A t).symm w)
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply] at e
     exact e
   rw [h]

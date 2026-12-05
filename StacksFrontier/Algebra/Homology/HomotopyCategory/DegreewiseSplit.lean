@@ -484,7 +484,7 @@ an identity, which is contractible by `CochainComplex.mappingCone.homotopyToZero
 private noncomputable def homotopyToZeroOfIdMappingCocone [HasBinaryBiproducts A]
     (L : CochainComplex A ℤ) : Homotopy (𝟙 (mappingCocone (𝟙 L))) 0 := by
   change Homotopy (𝟙 ((mappingCone (𝟙 L))⟦(-1 : ℤ)⟧)) 0
-  simpa using (mappingCone.homotopyToZeroOfId (K := L)).shift (-1)
+  exact (mappingCone.homotopyToZeroOfId (K := L)).shift (-1)
 
 /-- The mapping cone of `f : K ⟶ L` is strictly `≤ n` as soon as `K` is strictly `≤ n + 1`
 and `L` is strictly `≤ n`; the dual of `CochainComplex.isStrictlyGE_mappingCone`. -/

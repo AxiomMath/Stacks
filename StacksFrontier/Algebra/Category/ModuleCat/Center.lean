@@ -128,9 +128,11 @@ def centerAlgEquiv : (Subalgebra.center R A) ≃ₐ[R] CatCenter (ModuleCat.{u} 
       change _ = ((centerToCatCenter R A a).app M).hom m + ((centerToCatCenter R A b).app M).hom m
       rw [centerToCatCenter_app_apply, centerToCatCenter_app_apply]
       exact add_smul _ _ _)
-  commutes' r :=
+  map_smul' r a :=
     CatCenter.ext _ _ fun M => ModuleCat.hom_ext (LinearMap.ext fun m => by
-      rw [CatCenter.algebraMap_app, centerToCatCenter_app_apply]
+      rw [Algebra.smul_def r (centerToCatCenter R A a), CatCenter.mul_app', ModuleCat.hom_comp,
+        LinearMap.comp_apply, centerToCatCenter_app_apply, centerToCatCenter_app_apply,
+        CatCenter.algebraMap_app, Subalgebra.coe_smul, Algebra.smul_def, mul_smul]
       rfl)
 
 /-- The isomorphism `ModuleCat.centerAlgEquiv` sends a central element `a` of `A` to

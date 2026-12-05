@@ -164,7 +164,7 @@ commute. -/
 public lemma conormalCokernelPullback_push (c : M →ₗ[T] N) (y : extOneCokernel R T M) :
     conormalCokernelPullback R S T (conormalCokernelPush R T c y)
       = conormalCokernelPush R S (c.restrictScalars S) (conormalCokernelPullback R S T y) := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h δ => rfl
 
 /-- **The restriction map of Stacks 0GPV is natural in the coefficients.** Restriction along

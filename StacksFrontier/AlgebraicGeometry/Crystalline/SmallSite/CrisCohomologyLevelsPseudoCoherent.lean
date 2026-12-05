@@ -293,7 +293,8 @@ def levelRingTower : ℕᵒᵖ ⥤ CommRingCat.{u} where
     exact RingHom.congr_fun (baseChangeRingHom_id (S.levelSituation (h₀.mul n.unop))) x
   map_comp {k m n} f g := by
     refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
-    exact (congrArg (fun φ ↦ baseChangeRingHom φ x) (S.levelTransition_comp (h₀.mul n.unop)
+    exact (congrArg (fun φ ↦ baseChangeRingHom (S := S.levelSituation (h₀.mul n.unop))
+      (S' := S.levelSituation (h₀.mul k.unop)) φ x) (S.levelTransition_comp (h₀.mul n.unop)
       (h₀.mul m.unop) (h₀.mul k.unop) (tower_le (leOfHom g.unop))
       (tower_le (leOfHom f.unop)))).symm.trans
       (baseChangeRingHom_comp_apply (S₁ := S.levelSituation (h₀.mul n.unop))

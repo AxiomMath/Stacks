@@ -87,7 +87,7 @@ private theorem targetMap_symm_apply {Y Y' : Type*} [AddCommGroup Y] [Module A Y
   induction z using Submodule.Quotient.induction_on with
   | H y =>
     change Submodule.Quotient.mk _ = Submodule.Quotient.mk _
-    rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe, e.symm_apply_apply]
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, e.symm_apply_apply]
 
 /-- A map `I ^ c X / I ^ n X → Y / Y[I ^ d]` whose kernel is killed by `I ^ d` transports along
 linear equivalences of `X` and of `Y`. -/

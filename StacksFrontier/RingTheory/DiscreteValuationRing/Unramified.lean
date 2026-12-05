@@ -90,8 +90,8 @@ The results producing a discrete valuation ring are stated as the conjunction of
 
 The finitely many maximal ideals of the integral closure are represented by a duplicate-free
 family indexed by `Fin n`; ramification indices and residue degrees use Mathlib's canonical
-`Ideal.ramificationIdx` and `Ideal.inertiaDeg`, while the ramification predicates use
-`Ideal.ramificationIdx'` and the residue extension supplied by
+`Ideal.ramificationIdx` and `Ideal.inertiaDeg`, and the ramification predicates use
+`Ideal.ramificationIdx` and the residue extension supplied by
 `Ideal.Quotient.algebraOfLiesOver`. Completeness means maximal-ideal-adic completeness. The tame
 and total predicates are transparent abbreviations of `Stacks.KummerExtension.IsTamelyRamified` and
 `Stacks.KummerExtension.IsTotallyRamified`. Containment of field extensions is represented by
@@ -276,8 +276,6 @@ private lemma isLocalRing_of_finite_domain_of_henselian
   let U := ULift.{u} B
   let : Algebra A U := ULift.algebra
   have : Module.Finite A U := Module.Finite.equiv (ULift.algEquiv (R := A)).toLinearEquiv.symm
-  have : IsDomain U :=
-    (ULift.ringEquiv : U ≃+* B).injective.isDomain (ULift.ringEquiv : U ≃+* B)
   obtain ⟨n, C, hCring, hCalg, hlocal, hfinite, ⟨e⟩⟩ :=
     exists_algEquiv_pi_isLocalRing A U
   let : ∀ i, CommRing (C i) := hCring
@@ -424,7 +422,7 @@ def IsUnramifiedWithRespectTo
     [Algebra.IsSeparable K L] [Algebra A L] [IsScalarTower A K L] : Prop :=
   ∀ m : Ideal (integralClosure A L), m.IsMaximal →
     ∀ _ : m.LiesOver (IsLocalRing.maximalIdeal A),
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m = 1 ∧
+      m.ramificationIdx A = 1 ∧
         @Algebra.IsSeparable (A ⧸ IsLocalRing.maximalIdeal A) (integralClosure A L ⧸ m) _ _
           (Ideal.Quotient.algebraOfLiesOver m (IsLocalRing.maximalIdeal A))
 
@@ -461,20 +459,10 @@ theorem ramificationIdx_eq_finrank_of_totallyRamified
     (htot : IsTotallyRamifiedWithRespectTo A K L)
     (m : Ideal (integralClosure A L)) (hmmax : m.IsMaximal)
     (hmlies : m.LiesOver (IsLocalRing.maximalIdeal A)) :
-    Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m = Module.finrank K L := by
-  classical
-  let B := integralClosure A L
-  let p : Ideal A := IsLocalRing.maximalIdeal A
-  have : Module.Finite A B := IsIntegralClosure.finite A K L B
-  have : IsDedekindDomain B := integralClosure.isDedekindDomain A K L
-  have : Module.IsTorsionFree A B :=
-    Module.isTorsionFree_iff_algebraMap_injective.mpr (algebraMap_integralClosure_injective A K L)
-  have : p.IsMaximal := IsLocalRing.maximalIdeal.isMaximal A
-  have hpne : p ≠ ⊥ := IsDiscreteValuationRing.not_a_field A
+    m.ramificationIdx A = Module.finrank K L := by
   obtain ⟨m₀, hm₀max, hm₀lies, huniq, hinert⟩ := htot
   have hm : m = m₀ := huniq m hmmax hmlies
   subst hm
-  have : m.IsPrime := hmmax.isPrime
   obtain ⟨-, -, -, -, n, ms, hmsmax, hmsiff, hmslies, -, hsum, -, -⟩ :=
     integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia A K L
   obtain ⟨i₀, hi₀, hi₀uniq⟩ := (hmsiff m).mp hmmax
@@ -483,7 +471,7 @@ theorem ramificationIdx_eq_finrank_of_totallyRamified
     rw [Finset.sum_eq_single i₀
       (fun b _ hb => absurd (hi₀uniq b (huniq (ms b) (hmsmax b) (hmslies b))) hb)
       (fun h => absurd (Finset.mem_univ i₀) h), hi₀]
-  rw [Ideal.ramificationIdx'_eq_ramificationIdx p m hpne, hsum, hsingle, hinert, mul_one]
+  rw [hsum, hsingle, hinert, mul_one]
 
 /-! ### Permanence properties of unramified extensions -/
 
@@ -513,9 +501,6 @@ private theorem isUnramifiedWithRespectTo_iff_formallyUnramified
   let B := integralClosure A L
   let p := IsLocalRing.maximalIdeal A
   have : Module.Finite A B := IsIntegralClosure.finite A K L B
-  have : IsDedekindDomain B := integralClosure.isDedekindDomain A K L
-  have : Module.IsTorsionFree A B :=
-    Module.isTorsionFree_iff_algebraMap_injective.mpr (algebraMap_integralClosure_injective A K L)
   constructor
   · intro h
     apply formallyUnramified_of_forall_maximal
@@ -525,18 +510,12 @@ private theorem isUnramifiedWithRespectTo_iff_formallyUnramified
     obtain ⟨he, hs⟩ := h m hm hmp
     apply (Algebra.isUnramifiedAt_iff_map_eq A p m).mpr
     refine ⟨Algebra.isSeparable_residueField_iff.mpr hs, ?_⟩
-    apply (Ideal.IsDedekindDomain.ramificationIdx'_eq_one_iff ?_ ?_).mp he
-    · intro hm0
-      have hp0 : p = ⊥ := by simpa [hm0, Ideal.under_bot] using (m.over_def p)
-      exact IsDiscreteValuationRing.not_a_field A hp0
-    · exact Ideal.map_le_of_le_comap (m.over_def p).le
+    rwa [Ideal.ramificationIdx_eq p m, ENat.toNat_eq_iff_eq_natCast, Nat.cast_one,
+      Module.length_eq_one_iff, isSimpleModule_iff_isCoatom, ← Ideal.isMaximal_def,
+      IsLocalRing.isMaximal_iff] at he
   · intro h m hm hmp
     let := Localization.AtPrime.algebraOfLiesOver p m
-    constructor
-    · rw [Ideal.ramificationIdx'_eq_ramificationIdx p m
-        (IsDiscreteValuationRing.not_a_field A)]
-      exact Ideal.ramificationIdx_eq_one m A
-    · exact Algebra.isSeparable_residueField_iff.mp inferInstance
+    exact ⟨Ideal.ramificationIdx_eq_one m A, Algebra.isSeparable_residueField_iff.mp inferInstance⟩
 
 /-- An intermediate Dedekind domain of a formally unramified integral extension is itself
 formally unramified. -/

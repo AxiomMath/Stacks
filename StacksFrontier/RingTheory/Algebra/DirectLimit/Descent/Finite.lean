@@ -236,7 +236,7 @@ private theorem adjoin_one_tmul_image_baseChange_eq_top (S : Type*) [CommRing S]
       Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
     rfl
   let gC : C →ₐ[B] TensorProduct R S C :=
-    { Algebra.TensorProduct.includeRight (R := R) (A := S) (B := C) with
+    { (Algebra.TensorProduct.includeRight (R := R) (A := S) (B := C)).toRingHom with
       commutes' := galg }
   have hcomm : ∀ (x : TensorProduct R S B) (y : C),
       Commute ((Algebra.ofId (TensorProduct R S B) (TensorProduct R S C)) x) (gC y) :=

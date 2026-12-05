@@ -201,7 +201,7 @@ theorem isLocalization_totalQuotientSheaf_obj
   have hb := bijective_toSheafify_totalQuotientPresheaf_app hass hfinite hU
   let e : X.presheaf.totalQuotientPresheaf.obj (op U) ≃ₐ[Γ(X, U)]
       X.totalQuotientSheaf.obj.obj (op U) :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _ hb) (fun a => by
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective _ hb) (fun a => by
       change ((toSheafify (Opens.grothendieckTopology X)
           X.presheaf.totalQuotientPresheaf).app (op U)).hom
           ((X.presheaf.toTotalQuotientPresheaf.app (op U)).hom a) =

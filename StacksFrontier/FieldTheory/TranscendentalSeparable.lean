@@ -640,7 +640,7 @@ theorem separablyGenerated_fg_exists_primitive_transcendence_basis
     have hfd : FiniteDimensional F ↥(IntermediateField.adjoin F (↑S : Set K)) :=
       IntermediateField.finiteDimensional_adjoin hInteg
     rw [hStop] at hfd
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := F) (E := K)).toLinearEquiv.finiteDimensional
   -- Primitive element theorem: `K = F⟮θ⟯` for some `θ`.
   obtain ⟨θ, hθ⟩ := Field.exists_primitive_element F K
   -- Assemble the `(r+1)`-tuple by appending `θ`.

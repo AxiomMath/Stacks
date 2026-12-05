@@ -115,7 +115,7 @@ theorem isTraceElement_finiteFlatTraceElement (A : Type u) (B : Type v)
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_smul' := fun _ _ => rfl }
   have : Module.Projective A F.middle := Module.Projective.of_equiv' e₀.symm.toLinearEquiv
   let f₀ : Module.Dual A F.middle :=
     (finiteProjectiveTrace A F.middle).comp (Algebra.lmul A F.middle).toLinearMap

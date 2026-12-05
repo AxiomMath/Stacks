@@ -453,7 +453,6 @@ instance isMonoidal_sheafPushforwardContinuousCompSheafToPresheafIso_hom :
       Functor.whiskerLeft_app, Functor.comp_map, ObjectProperty.ι_map, NatTrans.id_app,
       tensorHom_id, id_whiskerRight, Category.id_comp, NatTrans.comp_app,
       Functor.Monoidal.whiskeringLeft_μ_app]
-    exact (Category.id_comp ((μ (sheafToPresheaf K A) M N).app _)).symm
 
 /-- If `a ≫ b ≫ c` is an isomorphism and `a`, `b` are, then so is `c`. -/
 private theorem isIso_of_isIso_fac {C : Type*} [Category C] {W X Y Z : C} (a : W ⟶ X) (b : X ⟶ Y)

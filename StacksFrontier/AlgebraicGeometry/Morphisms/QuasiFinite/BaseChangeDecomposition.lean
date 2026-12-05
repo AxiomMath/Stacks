@@ -77,13 +77,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-private instance isZariskiLocalAtTarget_isFinite : IsZariskiLocalAtTarget
-    (@IsFinite : MorphismProperty Scheme.{u}) :=
-  Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
-
-private instance : MorphismProperty.RespectsIso
-    (@IsFinite : MorphismProperty Scheme.{u}) :=
-  isZariskiLocalAtTarget_isFinite.toRespects
+attribute [local instance] isZariskiLocalAtTarget_isFinite Stacks.Morphisms.isFinite_respectsIso
 
 private instance {X Y : Scheme.{u}} (f : X ⟶ Y) :
     MorphismProperty.IsStableUnderBaseChangeAlong (@Surjective) f :=

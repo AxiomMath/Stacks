@@ -229,7 +229,7 @@ public theorem conj_coefficientRepresentationSheaf_stalkEnd {s : GeometricPoint 
       Matrix.toLin' (ρ (etaleFundamentalGroupMulEquiv t σ)).val := by
   refine LinearMap.ext fun v => ?_
   rw [LinearEquiv.conj_apply_apply, coefficientRepresentationSheafStalkLinearEquiv_stalkEnd B X x
-    b ρ hρ t a σ hσ, LinearEquiv.apply_symm_apply, Matrix.toLin'_apply]
+    b ρ hρ t a σ hσ, LinearEquiv.apply_symm_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
 
 /-- **The `O`-trace of an endomorphism of the geometric point on the stalk of `ℱ_ρ` is
 `tr ρ(g)`.** -/
@@ -239,7 +239,8 @@ public theorem trace_coefficientRepresentationSheaf_stalkEnd {s : GeometricPoint
     LinearMap.trace O _ ((coefficientRepresentationSheaf B X x b ρ hρ).stalkEnd a) =
       (ρ (etaleFundamentalGroupMulEquiv t σ)).val.trace := by
   rw [← LinearMap.trace_conj' _ (coefficientRepresentationSheafStalkLinearEquiv B X x b ρ hρ t),
-    conj_coefficientRepresentationSheaf_stalkEnd B X x b ρ hρ t a σ hσ, Matrix.trace_toLin'_eq]
+    conj_coefficientRepresentationSheaf_stalkEnd B X x b ρ hρ t a σ hσ, Matrix.toLin'_apply',
+    Matrix.trace_mulVecLin_eq]
 
 /-! ### Twisting by a character -/
 

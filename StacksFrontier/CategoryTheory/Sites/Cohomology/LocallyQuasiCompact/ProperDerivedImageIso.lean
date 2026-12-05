@@ -74,8 +74,8 @@ The identity that turns the restriction along `Over.map q` of an inclusion of op
 immersion of the smaller open subobject is `CategoryTheory.Over.w` of that inclusion read in
 `LC_Zar/T`; `Over.map` leaves the left component untouched, so `Over.OverMorphism.ext` closes it.
 
-`HasExt` is an `abbrev` for a universally quantified statement, so
-`Stacks.Topology.hasExt_sheafOpens` cannot be registered as an instance and is introduced by
+`HasExt` is a reducible definition of a universally quantified statement, so
+`Stacks.Topology.hasExt_sheafOpens` is not registered as an instance and is introduced by
 `let` inside each proof, as in
 `StacksFrontier/Topology/Sheaves/Cohomology/CompactSubset/ProperFibrewiseVanishing.lean`.
 

@@ -101,10 +101,18 @@ of `R[Xⱼ : j ∈ σ]` at the variable `Xᵢ`, for the grading by total degree.
 abbrev chartRing (R : Type u) [CommRing R] {σ : Type v} (i : σ) : Type (max u v) :=
   HomogeneousLocalization.Away (homogeneousSubmodule σ R) (X i)
 
-/-- The coefficient ring acts on the chart ring through the degree-zero part of the grading. -/
-instance algebraChartRing (i : σ) : Algebra R (chartRing R i) :=
-  ((algebraMap (homogeneousSubmodule σ R 0) (chartRing R i)).comp
-    (algebraMap R (homogeneousSubmodule σ R 0))).toAlgebra
+/-- The coefficient ring acts on the chart ring through the degree-zero part of the grading. The
+scalar multiplication is the one a homogeneous localization already carries, so that algebra
+equivalences, whose type records that action, agree with this structure. -/
+instance algebraChartRing (i : σ) : Algebra R (chartRing R i) where
+  algebraMap := (algebraMap (homogeneousSubmodule σ R 0) (chartRing R i)).comp
+    (algebraMap R (homogeneousSubmodule σ R 0))
+  commutes' _ _ := mul_comm _ _
+  smul_def' r z := by
+    apply HomogeneousLocalization.val_injective
+    rw [HomogeneousLocalization.val_smul, HomogeneousLocalization.val_mul, Algebra.smul_def,
+      IsScalarTower.algebraMap_apply R (MvPolynomial σ R), ← Localization.mk_one_eq_algebraMap]
+    rfl
 
 /-- The fraction `p / Xᵢ ^ n`, for `p` homogeneous of degree `n`. -/
 def mkChart (i : σ) (n : ℕ) (p : MvPolynomial σ R) (hp : p ∈ homogeneousSubmodule σ R n) :

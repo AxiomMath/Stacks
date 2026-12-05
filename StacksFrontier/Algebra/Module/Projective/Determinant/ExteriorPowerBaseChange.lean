@@ -9,9 +9,9 @@ public import StacksFrontier.LinearAlgebra.ExteriorPower.BaseChange
 Let `R` be a commutative ring, `A` a commutative `R`-algebra and `M` an `R`-module. The
 degree-`n` part of the annihilator of the degree-one elements of `⋀_R M` commutes with base
 change along the degreewise comparison of exterior powers
-`ExteriorAlgebra.exteriorPowerBaseChange`: one inclusion holds for every `M`, and for `M` finite
+`exteriorPower.baseChangeEquiv`: one inclusion holds for every `M`, and for `M` finite
 projective the two sides agree. Both sides are compared inside the exterior **algebra** of the
-base change, along `ProjectiveDeterminant.exteriorAlgebraBaseChange`, for which the
+base change, along the inverse of Mathlib's `ExteriorAlgebra.baseChangeEquiv`, for which the
 corresponding statement is `ProjectiveDeterminant.annihilatorPart_baseChange_map`.
 
 ## Main results
@@ -52,16 +52,16 @@ variable (R : Type*) [CommRing R] (A : Type*) [CommRing A] [Algebra R A]
 /-! ### The two base-change comparisons agree -/
 
 /-- **The degreewise comparison of exterior powers agrees with the comparison of exterior
-algebras.** Read inside `ExteriorAlgebra A (A ⊗_R M)` and then carried along
-`ProjectiveDeterminant.exteriorAlgebraBaseChange`, the map
+algebras.** Read inside `ExteriorAlgebra A (A ⊗_R M)` and then carried along the inverse of
+`ExteriorAlgebra.baseChangeEquiv`, the map
 `ExteriorAlgebra.exteriorPowerBaseChangeMap` is `x ↦ 1 ⊗ x`. -/
 theorem exteriorAlgebraBaseChange_exteriorPowerBaseChangeMap (n : ℕ) (x : ↥(⋀[R]^n M)) :
-    exteriorAlgebraBaseChange R A M
+    (ExteriorAlgebra.baseChangeEquiv R M A).symm
         ((ExteriorAlgebra.exteriorPowerBaseChangeMap R A M n x :
           ExteriorAlgebra A (A ⊗[R] M))) =
       1 ⊗ₜ[R] (x : ExteriorAlgebra R M) := by
   let f : ↥(⋀[R]^n M) →ₗ[R] A ⊗[R] ExteriorAlgebra R M :=
-    { toFun := fun y => exteriorAlgebraBaseChange R A M
+    { toFun := fun y => (ExteriorAlgebra.baseChangeEquiv R M A).symm
         ((ExteriorAlgebra.exteriorPowerBaseChangeMap R A M n y :
           ExteriorAlgebra A (A ⊗[R] M)))
       map_add' := fun y z => by simp only [map_add, Submodule.coe_add]
@@ -76,7 +76,7 @@ theorem exteriorAlgebraBaseChange_exteriorPowerBaseChangeMap (n : ℕ) (x : ↥(
         simp only [SetLike.val_smul, RingHom.id_apply, TensorProduct.tmul_smul] }
   have hfg : f = g := by
     refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v => ?_)
-    change exteriorAlgebraBaseChange R A M
+    change (ExteriorAlgebra.baseChangeEquiv R M A).symm
         ((ExteriorAlgebra.exteriorPowerBaseChangeMap R A M n (exteriorPower.ιMulti R n v) :
           ExteriorAlgebra A (A ⊗[R] M))) =
       1 ⊗ₜ[R] ((exteriorPower.ιMulti R n v : ↥(⋀[R]^n M)) : ExteriorAlgebra R M)
@@ -89,15 +89,15 @@ theorem exteriorAlgebraBaseChange_exteriorPowerBaseChangeMap (n : ℕ) (x : ↥(
 `a ⊗ y ↦ a ⊗ y`. -/
 private def exteriorPowerBaseChangeIntoAlgebra (n : ℕ) :
     A ⊗[R] ↥(⋀[R]^n M) →ₗ[A] A ⊗[R] ExteriorAlgebra R M :=
-  (exteriorAlgebraBaseChange R A M).toLinearMap ∘ₗ
+  (ExteriorAlgebra.baseChangeEquiv R M A).symm.toLinearMap ∘ₗ
     ((⋀[A]^n (A ⊗[R] M)).subtype ∘ₗ
-      (ExteriorAlgebra.exteriorPowerBaseChange R A M n : _ →ₗ[A] _))
+      (exteriorPower.baseChangeEquiv R M A n : _ →ₗ[A] _))
 
 private theorem exteriorPowerBaseChangeIntoAlgebra_tmul (n : ℕ) (a : A) (y : ↥(⋀[R]^n M)) :
     exteriorPowerBaseChangeIntoAlgebra R A M n (a ⊗ₜ[R] y) =
       a ⊗ₜ[R] (y : ExteriorAlgebra R M) := by
-  change exteriorAlgebraBaseChange R A M
-      ((ExteriorAlgebra.exteriorPowerBaseChange R A M n (a ⊗ₜ[R] y) :
+  change (ExteriorAlgebra.baseChangeEquiv R M A).symm
+      ((exteriorPower.baseChangeEquiv R M A n (a ⊗ₜ[R] y) :
         ExteriorAlgebra A (A ⊗[R] M))) = _
   rw [ExteriorAlgebra.exteriorPowerBaseChange_tmul, Submodule.coe_smul, map_smul,
     exteriorAlgebraBaseChange_exteriorPowerBaseChangeMap, TensorProduct.smul_tmul',
@@ -121,17 +121,17 @@ theorem mul_exteriorPowerBaseChange_eq_zero (n : ℕ) (x : ↥(⋀[R]^n M))
     (hx : ∀ m : M, ExteriorAlgebra.ι R m * (x : ExteriorAlgebra R M) = 0)
     (a : A) (w : A ⊗[R] M) :
     ExteriorAlgebra.ι A w *
-        (ExteriorAlgebra.exteriorPowerBaseChange R A M n (a ⊗ₜ[R] x) :
+        (exteriorPower.baseChangeEquiv R M A n (a ⊗ₜ[R] x) :
           ExteriorAlgebra A (A ⊗[R] M)) = 0 := by
   rw [ExteriorAlgebra.exteriorPowerBaseChange_tmul, Submodule.coe_smul, mul_smul_comm]
   refine Eq.trans (congrArg (fun z => a • z) ?_) (smul_zero a)
-  refine (EquivLike.injective (exteriorAlgebraBaseChange R A M)) ?_
+  refine (EquivLike.injective (ExteriorAlgebra.baseChangeEquiv R M A).symm) ?_
   rw [map_mul, map_zero, exteriorAlgebraBaseChange_exteriorPowerBaseChangeMap]
   induction w using TensorProduct.inductionOn with
   | tmul b m =>
       rw [show (b ⊗ₜ[R] m : A ⊗[R] M) = b • ((1 : A) ⊗ₜ[R] m) by
           rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one],
-        map_smul, map_smul, exteriorAlgebraBaseChange_ι, smul_mul_assoc,
+        map_smul, map_smul, ExteriorAlgebra.baseChangeEquiv_symm_apply, smul_mul_assoc,
         Algebra.TensorProduct.tmul_mul_tmul, hx m, TensorProduct.tmul_zero, smul_zero]
   | add u v hu hv => rw [map_add, map_add, add_mul, hu, hv, add_zero]
 
@@ -140,7 +140,7 @@ base change.** This is the inclusion of
 `ProjectiveDeterminant.annihilatorPart_exteriorPowerBaseChange_map` that needs no hypothesis on
 `M`. -/
 theorem map_baseChange_annihilatorPart_le (n : ℕ) :
-    Submodule.map (ExteriorAlgebra.exteriorPowerBaseChange R A M n).toLinearMap
+    Submodule.map (exteriorPower.baseChangeEquiv R M A n).toLinearMap
         (Submodule.baseChange A
           ((⨅ m : M, LinearMap.ker (LinearMap.mulLeft R (ExteriorAlgebra.ι R m))).comap
             (⋀[R]^n M).subtype)) ≤
@@ -171,7 +171,7 @@ theorem mul_coe_exteriorPowerBaseChange_eq_zero (n : ℕ) (t : A ⊗[R] ↥(⋀[
         (⋀[R]^n M).subtype))
     (w : A ⊗[R] M) :
     ExteriorAlgebra.ι A w *
-        (ExteriorAlgebra.exteriorPowerBaseChange R A M n t : ExteriorAlgebra A (A ⊗[R] M)) = 0 := by
+        (exteriorPower.baseChangeEquiv R M A n t : ExteriorAlgebra A (A ⊗[R] M)) = 0 := by
   have h := map_baseChange_annihilatorPart_le R A M n (Submodule.mem_map_of_mem ht)
   exact (mem_comap_iInf_ker_mulLeft_iff _ _).1 h w
 
@@ -197,7 +197,7 @@ part of the annihilator of the degree-one elements of `⋀_A(A ⊗_R M)`.
 The submodules on the two sides are the ones `Stacks.ExteriorAnnihilator.part` is defined to be,
 so this applies to those submodules with no transport. -/
 theorem annihilatorPart_exteriorPowerBaseChange_map (n : ℕ) :
-    Submodule.map (ExteriorAlgebra.exteriorPowerBaseChange R A M n).toLinearMap
+    Submodule.map (exteriorPower.baseChangeEquiv R M A n).toLinearMap
         (Submodule.baseChange A
           ((⨅ m : M, LinearMap.ker (LinearMap.mulLeft R (ExteriorAlgebra.ι R m))).comap
             (⋀[R]^n M).subtype)) =
@@ -209,7 +209,7 @@ theorem annihilatorPart_exteriorPowerBaseChange_map (n : ℕ) :
     have hmemA : ((⋀[A]^n (A ⊗[R] M)).subtype z) ∈ component (R := A) (M := A ⊗[R] M) n := by
       rw [← map_annihilatorPart_eq_component (R := A) (M := A ⊗[R] M) n]
       exact Submodule.mem_map_of_mem ((mem_comap_iInf_ker_mulLeft_iff _ z).2 hz)
-    have hEz : exteriorAlgebraBaseChange R A M ((z : ExteriorAlgebra A (A ⊗[R] M))) ∈
+    have hEz : (ExteriorAlgebra.baseChangeEquiv R M A).symm ((z : ExteriorAlgebra A (A ⊗[R] M))) ∈
         Submodule.baseChange A (component (R := R) (M := M) n) := by
       rw [← component_baseChange_map R A M n]
       exact Submodule.mem_map_of_mem hmemA
@@ -225,7 +225,7 @@ theorem annihilatorPart_exteriorPowerBaseChange_map (n : ℕ) :
         (exteriorPowerBaseChangeIntoAlgebra_tmul R A M n 1 y).trans rfl⟩
     obtain ⟨w, hw, hwe⟩ := hle hEz
     exact ⟨w, hw,
-      Subtype.ext ((EquivLike.injective (exteriorAlgebraBaseChange R A M)) hwe)⟩
+      Subtype.ext ((EquivLike.injective (ExteriorAlgebra.baseChangeEquiv R M A).symm) hwe)⟩
 
 end ProjectiveDeterminant
 

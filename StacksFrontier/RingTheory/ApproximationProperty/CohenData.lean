@@ -163,17 +163,16 @@ private theorem isRegularRingHom_int_cohenData (Λ : Type*) [CommRing Λ] [IsDom
     have : Finite (Ideal.span {a}).ResidueField :=
       Finite.of_surjective _ (Ideal.bijective_algebraMap_quotient_residueField _).2
     let m : Ideal ℤ := Ideal.span {a}
-    let e₀ : (ℤ ⧸ m) ≃ₐ[ℤ] m.ResidueField :=
-      AlgEquiv.ofBijective (IsScalarTower.toAlgHom ℤ (ℤ ⧸ m) m.ResidueField)
-        m.bijective_algebraMap_quotient_residueField
-    let e₁ : m.Fiber Λ ≃ₐ[ℤ] Λ ⧸ m.map (algebraMap ℤ Λ) :=
-      (Algebra.TensorProduct.congr e₀.symm (AlgEquiv.refl : Λ ≃ₐ[ℤ] Λ)).trans
-        ((Algebra.TensorProduct.comm ℤ (ℤ ⧸ m) Λ).trans
-          ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot Λ m).symm.restrictScalars ℤ))
+    let e₀ := AlgEquiv.ofBijective (IsScalarTower.toAlgHom ℤ (ℤ ⧸ m) m.ResidueField)
+      m.bijective_algebraMap_quotient_residueField
+    let e₁ : Λ ⧸ m.map (algebraMap ℤ Λ) ≃+* m.Fiber Λ :=
+      ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot Λ m).trans
+        (Algebra.TensorProduct.congr AlgEquiv.refl e₀)).trans
+        (Algebra.TensorProduct.commRight ℤ Λ m.ResidueField)
     have hmap : m.map (algebraMap ℤ Λ) = Ideal.span {(a : Λ)} := by
       rw [Ideal.map_span, Set.image_singleton, eq_intCast]
     have : IsRegularRing (Λ ⧸ m.map (algebraMap ℤ Λ)) := hmap ▸ hq a ha
-    have : IsRegularRing (m.Fiber Λ) := IsRegularRing.of_ringEquiv e₁.symm.toRingEquiv
+    have : IsRegularRing (m.Fiber Λ) := IsRegularRing.of_ringEquiv e₁
     exact Stacks.GRing.isGeometricallyRegular_of_perfectField _ _
 
 end Helpers

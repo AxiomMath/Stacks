@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import StacksCore.Tactic.StacksAttribute

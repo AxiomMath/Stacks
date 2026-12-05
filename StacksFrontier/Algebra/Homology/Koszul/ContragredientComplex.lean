@@ -110,8 +110,8 @@ noncomputable def koszulHomComplexPrecomp
       ext t : 2
       simp only [CochainComplex.of_d]
       ext x
-      change t ((K.d (n + 1) n ≫ f.f n) x) =
-        t ((f.f (n + 1) ≫ L.d (n + 1) n) x)
+      change t ((f.f (n + 1) ≫ L.d (n + 1) n) x) =
+        t ((K.d (n + 1) n ≫ f.f n) x)
       rw [f.comm])
 
 /-- Precomposition in the source and postcomposition in the target commute. -/

@@ -260,7 +260,7 @@ private def quotientLinearMapEquiv
     toFun := fun f =>
       { toFun := f
         map_add' := f.map_add
-        map_smul' := fun q x => Quotient.inductionOn' q fun r => f.map_smul r x }
+        map_smul' := fun q x => Quotient.inductionOn q fun r => f.map_smul r x }
     invFun := fun g => g.restrictScalars A
     left_inv := fun f => by ext; rfl
     right_inv := fun g => by ext; rfl
@@ -285,7 +285,7 @@ private def quotientLinearEquivOfLinearEquiv
     left_inv := e.left_inv
     right_inv := e.right_inv
     map_add' := e.map_add
-    map_smul' := fun q x => Quotient.inductionOn' q fun r => e.map_smul r x }
+    map_smul' := fun q x => Quotient.inductionOn q fun r => e.map_smul r x }
 
 private def matlisDualQuotientLinearEquiv
     (A : Type u) [CommRing A] (I : Ideal A)
@@ -331,7 +331,7 @@ private def matlisDualQuotientLinearEquivOverQuotient
     left_inv := e.left_inv
     right_inv := e.right_inv
     map_add' := e.map_add
-    map_smul' := fun q f => Quotient.inductionOn' q fun r => e.map_smul r f }
+    map_smul' := fun q f => Quotient.inductionOn q fun r => e.map_smul r f }
 
 private def matlisBidualQuotientLinearEquiv
     (A : Type u) [CommRing A] (I : Ideal A)

@@ -822,7 +822,8 @@ theorem pointTensorIso_naturality {F G : Sheaf S.totalTopology Ab.{u}} (α : F �
           (freeObj (pointPresheaf S)))) (barModuleMap S α) :=
     CategoryTheory.Prod.hom_ext
       ((Category.id_comp (pointIntegerModuleIso S).hom).trans
-        (Category.comp_id (pointIntegerModuleIso S).hom).symm) (by simp)
+        (Category.comp_id (pointIntegerModuleIso S).hom).symm)
+      ((Category.comp_id (barModuleMap S α)).trans (Category.id_comp (barModuleMap S α)).symm)
   rw [pointTensorIso_hom, pointTensorIso_hom]
   refine square_comp ?_
     (tensorSheafifySecondIso_hom_naturality.{u, u, u, u, u} S.totalTopology (intUnit S)

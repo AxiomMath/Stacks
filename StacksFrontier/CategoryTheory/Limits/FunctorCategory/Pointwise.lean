@@ -410,8 +410,7 @@ cosimplicial objects, so for `D = Δ`, it is their pushout. It is the dual of
 noncomputable def pointwisePushout (f : F ⟶ G) (g : F ⟶ H)
     [∀ d, HasPushout (f.app d) (g.app d)] : D ⥤ C where
   obj d := pushout (f.app d) (g.app d)
-  map φ := pushout.map _ _ _ _ (G.map φ) (H.map φ) (F.map φ)
-    (f.naturality φ).symm (g.naturality φ).symm
+  map φ := pushout.map _ _ _ _ (G.map φ) (H.map φ) (F.map φ) (f.naturality φ) (g.naturality φ)
   map_id d := by simp only [Functor.map_id, pushout.map_id]
   map_comp φ ψ := by simp only [Functor.map_comp, pushout.map_comp]
 

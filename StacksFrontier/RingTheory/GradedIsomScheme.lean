@@ -239,7 +239,7 @@ def ofBijective (f : Hom M N) (hf : ∀ n, Function.Bijective (f.app n)) : Iso M
     { app n := (LinearEquiv.ofBijective (f.app n) (hf n)).symm.toLinearMap
       app_mul i j a b := by
         apply (hf (i + j)).1
-        simp only [LinearEquiv.coe_coe, f.app_mul]
+        simp only [LinearEquiv.coe_toLinearMap, f.app_mul]
         simp
       app_one := by
         apply (hf 0).1

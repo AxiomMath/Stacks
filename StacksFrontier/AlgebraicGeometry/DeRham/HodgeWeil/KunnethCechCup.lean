@@ -170,7 +170,6 @@ theorem tensor_cycleClass_eq_of_comp_eq {X Y Z : CochainComplex (ModuleCat.{u} R
               (X, Y))) ≫ H.map (DerivedCategory.Q.map cup) ≫ H.map t := by
         rw [← hs]
         simp only [Category.assoc]
-        rfl
     _ = ((λ_ (ModuleCat.of R R)).inv ≫ (z ⊗ₘ w) ≫ cycleClass z₀) ≫
           H.map (DerivedCategory.Q.map cup) ≫ H.map t :=
         congrArg (fun x => x ≫ H.map (DerivedCategory.Q.map cup) ≫ H.map t)
@@ -539,9 +538,6 @@ open Stacks.Cohomology.CechSheaf (coverObject)
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
 
-set_option maxHeartbeats 1000000 in
--- the large composites of total Čech complexes and cup products in this statement are slow to
--- elaborate and unify
 /-- **The Čech cup product at the sheaf-tensor coefficients followed by a multiplication of
 sheaves placed in degree `0` is the Čech cup product of the bilinear map on sections** of that
 multiplication. -/
@@ -736,9 +732,6 @@ open Stacks.Cohomology.CechSheaf (coverObject abSections)
 variable (S : RingedSpace.{u, u}) {I : Type u} (U : I → Opens S.carrier)
   (hU : (⊤ : Opens S.carrier) = ⨆ i, U i)
 
-set_option maxHeartbeats 1000000 in
--- the large composites of total Čech complexes and cup products in this statement are slow to
--- elaborate and unify
 /-- **The cup product of the cochains attached to two Čech cocycles in degree `0`, followed by a
 multiplication**, over `Γ(S, 𝒪_S)`: the cochain attached to their Alexander–Whitney product. -/
 theorem cupPair_cochainOfAt_cechCupProductSheafTensor_comp_map
@@ -801,9 +794,6 @@ theorem cupPair_cochainOfAt_cechCupProductSheafTensor_comp_map
     (unitTensor_cechAlexanderWhitney_sliceMor β U hU c e)
   exact key.trans (cochainOfAtTo_eq_comp_ιTotalCechTo U hU _ _ _).symm
 
-set_option maxHeartbeats 1000000 in
--- the large composites of total Čech complexes and cup products in this statement are slow to
--- elaborate and unify
 /-- **The Čech cup product of two Čech cocycles in degree `0`, followed by a multiplication, on
 cycles**: the cocycle of the total Čech complex of the target attached to their
 Alexander–Whitney product. -/
@@ -969,9 +959,6 @@ theorem totalCupPairing_cechBaseClass_comp_cohomologyMap_apply
     (totalCupPairing_cechBaseClass_comp_cohomologyMap S U hU K L M μ z w z₀ hz₀)
   exact Eq.trans rfl h
 
-set_option maxHeartbeats 1000000 in
--- the large composites of total Čech complexes and cup products in this statement are slow to
--- elaborate and unify
 /-- **The class of the product cycle is the class of the Alexander–Whitney product of the two
 Čech cocycles.** -/
 theorem cechBaseClass_cyclesMap_cechCupProductSheafTensor_apply

@@ -1636,13 +1636,11 @@ public theorem exists_open_injective_ideal_sum_with_section
   let Rq : Type u := Γ(Spec (.of (A ⧸ J)), ⊤)
   let : CommRing Rq := inferInstance
   let : Algebra A Rq := q.appTop.hom.toAlgebra
-  let eRq : Rq ≃ₐ[A] A ⧸ J := {
-    toRingEquiv := (Scheme.ΓSpecIso (.of (A ⧸ J))).commRingCatIsoToRingEquiv
-    commutes' a := by
+  let eRq : Rq ≃ₐ[A] A ⧸ J :=
+    AlgEquiv.ofCommutes (Scheme.ΓSpecIso (.of (A ⧸ J))).commRingCatIsoToRingEquiv fun a => by
       have h := congrArg
         (fun k : CommRingCat.of A ⟶ CommRingCat.of (A ⧸ J) => k.hom a) hq_appTop
       exact h
-  }
   have hpush : IsPushout f₁.appTop q.appTop
       (pullback.fst f₁ q).appTop (pullback.snd f₁ q).appTop :=
     isPushout_appTop_of_isPullback (IsPullback.of_hasPullback f₁ q)
@@ -1669,9 +1667,8 @@ public theorem exists_open_injective_ideal_sum_with_section
     (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B J).toRingEquiv.trans
       ((Algebra.TensorProduct.congr (AlgEquiv.refl : B ≃ₐ[A] B) eRq).symm.toRingEquiv.trans eC)
   let : Algebra (A ⧸ J) (B ⧸ Ideal.map (algebraMap A B) J) := inferInstance
-  let eBCAlg : (B ⧸ Ideal.map (algebraMap A B) J) ≃ₐ[A ⧸ J] C := {
-    toRingEquiv := eBC
-    commutes' x := by
+  let eBCAlg : (B ⧸ Ideal.map (algebraMap A B) J) ≃ₐ[A ⧸ J] C :=
+    AlgEquiv.ofCommutes eBC fun x => by
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
       have hmk : (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B J)
           ((algebraMap (A ⧸ J) (B ⧸ Ideal.map (algebraMap A B) J))
@@ -1704,7 +1701,6 @@ public theorem exists_open_injective_ideal_sum_with_section
           ((Scheme.ΓSpecIso (.of (A ⧸ J))).inv.hom (Ideal.Quotient.mk J a))
       simpa only [Algebra.TensorProduct.right_algebraMap_apply] using
         heC_right ((Scheme.ΓSpecIso (.of (A ⧸ J))).inv.hom (Ideal.Quotient.mk J a))
-  }
   have hQuotRank : Module.IsFiniteLocallyFreeOfRank (A ⧸ J)
       (B ⧸ Ideal.map (algebraMap A B) J) r.val :=
     locallyFreeRank_of_linearEquiv eBCAlg.symm.toLinearEquiv hCrank

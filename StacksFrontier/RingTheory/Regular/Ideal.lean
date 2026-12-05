@@ -269,7 +269,7 @@ private theorem isMQuasiregularSeq_of_bijective_canonicalMap
     apply Finsupp.lhom_ext
     intro d m
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-      LinearEquiv.coe_coe, Finsupp.lsum_single]
+      LinearEquiv.coe_toLinearMap, Finsupp.lsum_single]
     change phiMonoR f d m = quasiRegularCanonicalMap f (e.symm (Finsupp.single d m))
     simp only [e, TensorProduct.equivFinsuppOfBasisLeft_symm_apply, Finsupp.sum_single_index,
       TensorProduct.tmul_zero]

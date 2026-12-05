@@ -139,8 +139,8 @@ theorem isLocalization_pointStalk [Algebra S.A (S.U.toScheme.presheaf.stalk y)]
   have hbij : Function.Bijective (S.U.ι.stalkMap y).hom :=
     ConcreteCategory.bijective_of_isIso (S.U.ι.stalkMap y)
   refine IsLocalization.isLocalization_of_algEquiv (underlyingPrime S y).asIdeal.primeCompl
-    (AlgEquiv.ofRingEquiv (R := S.A)
-      (f := RingEquiv.ofBijective (S.U.ι.stalkMap y).hom hbij) ?_)
+    (AlgEquiv.ofCommutes (R := S.A)
+      (RingEquiv.ofBijective (S.U.ι.stalkMap y).hom hbij) ?_)
   intro a
   rw [halg, RingEquiv.ofBijective_apply, hstalk a]
   rfl

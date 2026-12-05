@@ -124,9 +124,10 @@ variable {K : Type u} [Field K]
 
 /-- Evaluation of a Laurent polynomial at a unit, as a map of `K`-algebras. -/
 def laurentEval (c : Kˣ) : K[T;T⁻¹] →ₐ[K] K :=
-  AlgHom.mk (LaurentPolynomial.eval₂ (RingHom.id K) c) fun r => by
-    rw [← LaurentPolynomial.C_eq_algebraMap]
-    exact LaurentPolynomial.eval₂_C _ _ r
+  { LaurentPolynomial.eval₂ (RingHom.id K) c with
+    commutes' r := by
+      rw [← LaurentPolynomial.C_eq_algebraMap]
+      exact LaurentPolynomial.eval₂_C _ _ r }
 
 @[simp]
 theorem laurentEval_T_one (c : Kˣ) : laurentEval c (T 1) = c := by

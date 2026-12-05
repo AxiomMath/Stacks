@@ -486,7 +486,7 @@ theorem EtaleSheafSystem.subsingleton_H_of_injective [∀ i, CompactSpace (D.obj
       ⟨fun _ ↦ inferInstance⟩
     exact MorphismProperty.Over.mkIdTerminal _ _
   exact (((Abelian.extFunctor (q + 1)).mapIso
-    (Stacks.CechSite.freeSheafIsoConstantSheaf (smallEtaleTopology c.pt) he).op).app
+    (Stacks.CechSite.freeSheafIsoConstantSheaf.{u + 1} (smallEtaleTopology c.pt) he).op).app
       𝓖).addCommGroupIsoToAddEquiv.subsingleton_congr.mpr hsub
 
 end Stage

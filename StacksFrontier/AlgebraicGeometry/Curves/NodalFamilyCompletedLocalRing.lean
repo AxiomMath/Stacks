@@ -1261,7 +1261,7 @@ private theorem nodalPowerSeriesQuotientAlgEquiv_of_completion
   let eκ := completionResidueFieldEquiv R
   let eN := nodalPowerSeriesQuotientRingEquiv eκ.symm
   let E := eN.trans e
-  refine ⟨{ __ := E, commutes' := ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes E ?_⟩
   intro a
   change E (algebraMap A _ a) = algebraMap A D a
   obtain ⟨r, hr⟩ := completion_approx R a 1
@@ -1337,7 +1337,7 @@ private theorem completion_quotient_equiv (R : Type*) [CommRing R] [IsLocalRing 
       (show IsNoetherianCompleteLocalRing H from ⟨inferInstance, inferInstance, inferInstance⟩)
       J hJ).isComplete
   let E := e.trans (AdicCompletion.ofAlgEquiv (maximalIdeal D)).symm.toRingEquiv
-  refine ⟨{ __ := E, commutes' := ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes E ?_⟩
   intro r
   change (AdicCompletion.ofAlgEquiv (maximalIdeal D)).symm
     (e (algebraMap Q (AdicCompletion (maximalIdeal Q) Q) (qR r))) = _
@@ -1416,7 +1416,7 @@ private noncomputable def completionAlgEquiv {k C D : Type*}
     (e : C ≃ₐ[k] D) :
     AdicCompletion (maximalIdeal C) C ≃ₐ[k]
       AdicCompletion (maximalIdeal D) D := by
-  refine { __ := completionRingEquiv e.toRingEquiv, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes (completionRingEquiv e.toRingEquiv) ?_
   intro c
   change completionRingEquiv e.toRingEquiv
     (algebraMap C _ (algebraMap k C c)) =
@@ -1448,7 +1448,7 @@ private noncomputable def openStalkAlgEquiv
   letI : Algebra k (X.presheaf.stalk x.val) := kToStalkX.toAlgebra
   letI : Algebra k (U.toScheme.presheaf.stalk x) := kToStalkU.toAlgebra
   let e := (U.stalkIso x).symm.commRingCatIsoToRingEquiv
-  refine { __ := e, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes e ?_
   intro c
   have h2 : X.presheaf.germ ⊤ x.val trivial ≫ U.ι.stalkMap x =
       U.ι.appTop ≫ U.toScheme.presheaf.germ ⊤ x trivial :=
@@ -1523,24 +1523,22 @@ private theorem ordinaryNode_of_iso
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop ≫
       Y.presheaf.germ ⊤ (e.hom x) (by simp)).hom.toAlgebra
   let E : Y.presheaf.stalk (e.hom x) ≃ₐ[k] X.presheaf.stalk x :=
-    { (asIso (e.hom.stalkMap x)).commRingCatIsoToRingEquiv with
-      commutes' := by
-        intro a
-        change (e.hom.stalkMap x).hom
-          (((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop ≫
-            Y.presheaf.germ ⊤ (e.hom x) (by simp)).hom a) =
-          (((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
-            X.presheaf.germ ⊤ x (by simp)).hom a)
-        have h : (Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop ≫
-            Y.presheaf.germ ⊤ (e.hom x) (by simp) ≫ e.hom.stalkMap x =
-            (Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
-            X.presheaf.germ ⊤ x (by simp) := by
-          rw [Scheme.Hom.germ_stalkMap]
-          rw [← he]
-          simp only [Scheme.Hom.appTop, TopologicalSpace.Opens.map_top,
-            Scheme.Hom.comp_app, Iso.cancel_iso_inv_left]
-          exact (Category.assoc _ _ _).symm
-        exact ConcreteCategory.congr_hom h a }
+    AlgEquiv.ofCommutes (asIso (e.hom.stalkMap x)).commRingCatIsoToRingEquiv fun a => by
+      change (e.hom.stalkMap x).hom
+        (((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop ≫
+          Y.presheaf.germ ⊤ (e.hom x) (by simp)).hom a) =
+        (((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
+          X.presheaf.germ ⊤ x (by simp)).hom a)
+      have h : (Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop ≫
+          Y.presheaf.germ ⊤ (e.hom x) (by simp) ≫ e.hom.stalkMap x =
+          (Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
+          X.presheaf.germ ⊤ x (by simp) := by
+        rw [Scheme.Hom.germ_stalkMap]
+        rw [← he]
+        simp only [Scheme.Hom.appTop, TopologicalSpace.Opens.map_top,
+          Scheme.Hom.comp_app, Iso.cancel_iso_inv_left]
+        exact (Category.assoc _ _ _).symm
+      exact ConcreteCategory.congr_hom h a
   let : Algebra k (multicross k 2) := multicrossAlgebra k 2
   have hc : IsClosed ({x} : Set X) ↔ IsClosed ({e.hom x} : Set Y) := by
     simpa using (e.hom.homeomorph.isClosed_image (s := {x})).symm
@@ -1630,11 +1628,9 @@ private noncomputable def integralClosureRingEquiv
   letI : Algebra S (FractionRing R) :=
     ((algebraMap R (FractionRing R)).comp e.symm.toRingHom).toAlgebra
   let eKR : FractionRing R ≃ₐ[R] FractionRing S :=
-    { eK with
-      commutes' := IsFractionRing.ringEquivOfRingEquiv_algebraMap e }
+    AlgEquiv.ofCommutes eK (IsFractionRing.ringEquivOfRingEquiv_algebraMap e)
   let eKS : FractionRing S ≃ₐ[S] FractionRing R :=
-    { eK.symm with
-      commutes' := IsFractionRing.ringEquivOfRingEquiv_algebraMap e.symm }
+    AlgEquiv.ofCommutes eK.symm (IsFractionRing.ringEquivOfRingEquiv_algebraMap e.symm)
   have hRS : (algebraMap S (FractionRing S)).comp e.toRingHom =
       algebraMap R (FractionRing S) := rfl
   have hSR : (algebraMap R (FractionRing R)).comp e.symm.toRingHom =
@@ -1739,7 +1735,7 @@ theorem quadraticAlgebra_split_of_ringEquiv
   let b : quadraticAlgebra S ≃+*
       (ResidueField S × ResidueField S) :=
     eQ.symm.trans a.toRingEquiv |>.trans (RingEquiv.prodCongr eκ eκ)
-  refine ⟨AlgEquiv.ofRingEquiv (f := b) ?_⟩
+  refine ⟨AlgEquiv.ofCommutes b ?_⟩
   intro c
   let d := eκ.symm c
   have hQ := quadraticAlgebraRingEquiv_residue R S e d
@@ -1958,7 +1954,7 @@ private lemma fiber_stalk_quotient_algEquiv {T S : Scheme.{u}}
       (f.fiberι (f t)).stalkMap (f.asFiber t)
   let : Algebra R Q := (f.stalkMap t).hom.toAlgebra
   let : Algebra R F := (j.hom.comp (f.stalkMap t).hom).toAlgebra
-  let g : Q →ₐ[R] F := ⟨j.hom, fun _ => rfl⟩
+  let g : Q →ₐ[R] F := { j.hom with commutes' := fun _ => rfl }
   have hker := fiber_stalk_quotient f t
   have hsurj := fiber_stalk_surjective f t
   change Nonempty ((Q ⧸ (maximalIdeal R).map (f.stalkMap t).hom) ≃ₐ[R] F)
@@ -2048,9 +2044,7 @@ private lemma completed_fiber_stalk_algEquiv {T S : Scheme.{u}}
   obtain ⟨e₂⟩ := fiber_stalk_quotient_algEquiv f t
   let e₁R : AdicCompletion (maximalIdeal (Q ⧸ I)) (Q ⧸ I) ≃ₐ[R]
       (B ⧸ I.map (algebraMap Q B)) :=
-    { __ := e₁.toRingEquiv, commutes' := by
-        intro r
-        exact e₁.commutes ((f.stalkMap t).hom r) }
+    AlgEquiv.ofCommutes e₁.toRingEquiv fun r => e₁.commutes ((f.stalkMap t).hom r)
   change Nonempty ((B ⧸ (maximalIdeal A).map φ) ≃ₐ[R]
     AdicCompletion (maximalIdeal F) F)
   rw [hI]

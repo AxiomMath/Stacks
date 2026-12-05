@@ -2851,7 +2851,6 @@ public import StacksFrontier.Algebra.Homology.KFlat
 public import StacksFrontier.Algebra.Homology.KFlatStrictReplacement
 public import StacksFrontier.Algebra.Homology.Koszul.AlternatingCechColimit
 public import StacksFrontier.Algebra.Homology.Koszul.AlternatingCechComputesCohomology
-public import StacksFrontier.Algebra.Homology.Koszul.AlternatingCechFunctor
 public import StacksFrontier.Algebra.Homology.Koszul.AlternatingCechTotal
 public import StacksFrontier.Algebra.Homology.Koszul.ContragredientComplex
 public import StacksFrontier.Algebra.Homology.Koszul.Situation
@@ -17891,6 +17890,7 @@ public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisEquiv
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisEquivariantDerivedGlobalSections
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisEquivariantGlobalSections
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisEquivariantStalkComparison
+public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisEquivariantStalkComparisonDefs
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisGlobalSectionsAcyclic
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisGlobalSectionsDirectImage
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GaloisGlobalSectionsPairing
@@ -39780,6 +39780,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairG
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairReduction
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairSheafDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairSpec
+public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairSpecDefs
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairSpecSurjective
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.Schemes
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.SeparatedColimitCriterion
@@ -40888,6 +40889,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsGenerationOpenSubs
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsInvertibleQuotients
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsMorphismFibreReading
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsMorphismToProjectiveSpace
+public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsMorphismToProjectiveSpaceDefs
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsOfPullback
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsWithSupport
 public import StacksFrontier.AlgebraicGeometry.Spaces.SectionsWithSupportEtaleLocal
@@ -57039,6 +57041,7 @@ public import StacksFrontier.LinearAlgebra.ExteriorPower.KoszulSplitting
 public import StacksFrontier.LinearAlgebra.ExteriorPower.LineSubmodule
 public import StacksFrontier.LinearAlgebra.ExteriorPower.Localization
 public import StacksFrontier.LinearAlgebra.ExteriorPower.LocalizationSupplement
+public import StacksFrontier.LinearAlgebra.ExteriorPower.MapEquiv
 public import StacksFrontier.LinearAlgebra.ExteriorPower.Presentation
 public import StacksFrontier.LinearAlgebra.ExteriorPower.PresentationCounterexample
 public import StacksFrontier.LinearAlgebra.ExteriorPower.Prod

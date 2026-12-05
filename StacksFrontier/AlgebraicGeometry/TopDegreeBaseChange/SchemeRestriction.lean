@@ -70,9 +70,9 @@ are packaged as the two functor equalities `higherDirectImageRestrictIso_source`
 nested-opens cocycle of
 `StacksFrontier/AlgebraicGeometry/TopDegreeBaseChange/SchemeRestrictionCocycle.lean` needs.
 
-`Mathlib.Topology.Sheaves.Abelian` is imported for `TopCat.instAbelianPresheaf`, without which
-`(TopCat.Presheaf.stalkFunctor Ab y).PreservesZeroMorphisms` does not synthesize and the stalk
-argument cannot be stated; the stalk comparison itself is Mathlib's
+`Mathlib.Topology.Sheaves.Abelian` is imported for the additivity of the stalk functor, without
+which `(TopCat.Presheaf.stalkFunctor Ab y).PreservesZeroMorphisms` does not synthesize and the
+stalk argument cannot be stated; the stalk comparison itself is Mathlib's
 `AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso`.
 
 `Stacks.DerivedIndexing.rightDerivedIso` is the comparison of the `ℕ`- and `ℤ`-indexed right

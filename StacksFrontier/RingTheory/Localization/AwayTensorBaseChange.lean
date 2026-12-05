@@ -96,7 +96,7 @@ theorem bijective_tensorBaseChangeMap :
     refine IsLocalizedModule.ext (Submonoid.powers r) (TensorProduct.mk R A T 1)
       (IsLocalizedModule.map_units f) ?_
     ext t
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       IsLocalizedModule.linearEquiv_apply, TensorProduct.mk_apply, tensorBaseChangeMap_tmul,
       map_one, one_mul]
     rfl

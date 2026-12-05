@@ -900,7 +900,7 @@ public noncomputable def infinitesimalAutomorphismsEquivTangentSpaceAtIdentity
   let m : Uε ≅ Vε := Under.isoMk mArt hmcomm
   let e0 : (restrictResidueAlgebra Λ k (residueFieldObject.{w, v, w} k k)).carrier ≃ₐ[Λ]
       (residueFieldObject.{u, v, w} Λ k).carrier :=
-    AlgEquiv.ofRingEquiv (R := Λ) (f := RingEquiv.refl _) (fun _ => rfl)
+    AlgEquiv.ofCommutes (R := Λ) (RingEquiv.refl _) (fun _ => rfl)
   have e0res (a : V₀.right) :
       (residueFieldObject.{u, v, w} Λ k).residueEquiv
           (IsLocalRing.residue _ (e0 a)) =

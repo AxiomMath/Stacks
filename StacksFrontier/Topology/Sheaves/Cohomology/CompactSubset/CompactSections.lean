@@ -80,9 +80,9 @@ theorem exists_opens_restrict_eq_of_locallyEqOn
   have hAV : (⨆ x : T, N x) ≤ V := iSup_le fun x => (iNV x).le
   refine ⟨⨆ x : T, N x, fun y hy => Opens.mem_iSup.2 ⟨⟨y, hy⟩, hxN ⟨y, hy⟩⟩,
     homOfLE hAU, homOfLE hAV, ?_⟩
-  refine F.eq_of_locally_eq' N _ (fun x => Opens.leSupr N x) le_rfl _ _ fun x => ?_
-  rw [map_op_comp_apply F.presheaf (Opens.leSupr N x) (homOfLE hAU) (iNU x),
-    map_op_comp_apply F.presheaf (Opens.leSupr N x) (homOfLE hAV) (iNV x)]
+  refine F.eq_of_locally_eq' N _ (fun x => Opens.leISup N x) le_rfl _ _ fun x => ?_
+  rw [map_op_comp_apply F.presheaf (Opens.leISup N x) (homOfLE hAU) (iNU x),
+    map_op_comp_apply F.presheaf (Opens.leISup N x) (homOfLE hAV) (iNV x)]
   exact heq x
 
 /-- **Gluing sections along a quasi-compact subset, separation assumed only along the subset.**
@@ -102,7 +102,7 @@ theorem exists_opens_glue_of_isCompact_of_pairwiseSeparated
         F.presheaf.map iNi.op (sec i) = F.presheaf.map iNj.op (sec j)) :
     ∃ (V : ι → Opens X) (iVW : ∀ i, V i ⟶ W i), K ⊆ (⨆ i, V i : Opens X).carrier ∧
       ∃ s : ToType (F.presheaf.obj (op (⨆ i, V i))),
-        ∀ i, F.presheaf.map (Opens.leSupr V i).op s = F.presheaf.map (iVW i).op (sec i) := by
+        ∀ i, F.presheaf.map (Opens.leISup V i).op s = F.presheaf.map (iVW i).op (sec i) := by
   classical
   choose A hTA iAi iAj heqA using fun i j : ι =>
     exists_opens_restrict_eq_of_locallyEqOn F (sec i) (sec j)
@@ -156,7 +156,7 @@ theorem exists_opens_glue_of_isCompact [T2Space X]
         F.presheaf.map iNi.op (sec i) = F.presheaf.map iNj.op (sec j)) :
     ∃ (V : ι → Opens X) (iVW : ∀ i, V i ⟶ W i), K ⊆ (⨆ i, V i : Opens X).carrier ∧
       ∃ s : ToType (F.presheaf.obj (op (⨆ i, V i))),
-        ∀ i, F.presheaf.map (Opens.leSupr V i).op s = F.presheaf.map (iVW i).op (sec i) :=
+        ∀ i, F.presheaf.map (Opens.leISup V i).op s = F.presheaf.map (iVW i).op (sec i) :=
   exists_opens_glue_of_isCompact_of_pairwiseSeparated F hK
     (fun _ _ _ _ hxy => t2_separation hxy) W sec hcover hloc
 
@@ -206,7 +206,7 @@ theorem exists_opens_germ_eq_of_isCompact_of_pairwiseSeparated
         ((hagree i x hx.1.1 hx.1.2).symm.trans (hagree j x hx.1.1 hx.2)))
   refine ⟨⨆ i, V i, hKV, s, fun x hx => ?_⟩
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (hKV hx)
-  rw [← F.presheaf.germ_res_apply (Opens.leSupr V i) x hi s, hs i,
+  rw [← F.presheaf.germ_res_apply (Opens.leISup V i) x hi s, hs i,
     F.presheaf.germ_res_apply (iVW i) x hi (sec i)]
   exact hagree i x hx ((iVW i).le hi)
 

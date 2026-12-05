@@ -5,11 +5,6 @@ import all StacksFrontier.RingTheory.Koszul.Concatenation.QuasiRegularAppend
 
 @[expose] public section
 
--- The comparison maps below are assembled from `ModuleCat` quotients, `total` complexes and
--- `extend`/`restriction` wrappers, and the `rw`/`erw`/`change` steps that identify their
--- components unfold those wrappers through reducible-transparency defeq.
-set_option backward.isDefEq.respectTransparency false
-
 /-! # Independence of the generators
 
 This part of `StacksFrontier.RingTheory.Koszul.Concatenation` contains the proof of Stacks Tag 066A
@@ -261,6 +256,7 @@ private theorem coefficients_mem_of_relation (g a : Fin c → R)
       simp [hji] at hv)
   simpa only [smul_eq_mul, Ideal.mul_top] using hm
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem exists_change_matrix (f g : Fin c → R) (h : Jid f ≤ Jid g) :
     ∃ A : Matrix (Fin c) (Fin c) R,
       (Koszul.seqDual g).comp (Matrix.toLin' A) = Koszul.seqDual f := by
@@ -271,7 +267,7 @@ private theorem exists_change_matrix (f g : Fin c → R) (h : Jid f ≤ Jid g) :
   refine ⟨fun i j => a j i, ?_⟩
   apply (Pi.basisFun R (Fin c)).ext
   intro j
-  simpa [Koszul.seqDual_apply, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+  simpa [Koszul.seqDual_apply, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct,
     Pi.basisFun_apply, Pi.single_apply, mul_ite, mul_comm] using ha j
 
 /-- `1 - t * s ∈ I` says exactly that `t * s` is `1` modulo `I`. -/
@@ -288,14 +284,16 @@ private theorem exists_change_matrix_det (f g : Fin c → R) (h : Jid f = Jid g)
   obtain ⟨A, hA⟩ := exists_change_matrix f g h.le
   obtain ⟨B, hB⟩ := exists_change_matrix g f h.ge
   have hab : (Koszul.seqDual g).comp (Matrix.toLin' (A * B - 1)) = 0 := by
-    rw [map_sub, Matrix.toLin'_mul, Matrix.toLin'_one, LinearMap.comp_sub,
+    rw [map_sub]
+    simp only [Matrix.toLin'_apply'] at hA hB ⊢
+    rw [Matrix.mulVecLin_mul, Matrix.mulVecLin_one, LinearMap.comp_sub,
       ← LinearMap.comp_assoc, hA, hB, LinearMap.comp_id, sub_self]
   have hcoeff : ∀ i j, (A * B - 1) i j ∈ Jid g := by
     intro i j
     have hc := coefficients_mem_of_relation g
       (Matrix.toLin' (A * B - 1) (Pi.single j 1)) hg
       (LinearMap.congr_fun hab (Pi.single j 1)) i
-    simpa [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.mul_apply,
+    simpa [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Matrix.mul_apply,
       Matrix.one_apply, Pi.single_apply, eq_comm] using hc
   let q := Ideal.Quotient.mk (Jid g)
   have hq : q.mapMatrix (A * B) = 1 := by
@@ -351,7 +349,7 @@ private theorem isZero_homology_iff (f : Fin c → R) (n : ℕ) :
     ShortComplex.moduleCat_exact_iff_ker_sub_range]
   change LinearMap.ker ((Koszul.seqComplex f).d (n + 1) n).hom ≤
     LinearMap.range ((Koszul.seqComplex f).d (n + 2) (n + 1)).hom ↔ _
-  simp only [Koszul.seqComplex_d, ModuleCat.hom_ofHom]
+  simp only [Koszul.seqComplex_d]
   rfl
 
 private theorem smul_cycle_mem_range (f : Fin c → R) (a : R) (ha : a ∈ Jid f)
@@ -392,10 +390,12 @@ private theorem homology_isZero_of_change_matrix
   let s := A.det
   have hab : a.comp b = s • LinearMap.id := by
     dsimp [a, b, s]
-    rw [← Matrix.toLin'_mul, Matrix.mul_adjugate, map_smul, Matrix.toLin'_one]
+    rw [← Matrix.mulVecLin_mul, Matrix.mul_adjugate, ← Matrix.mulVecLin_one]
+    exact map_smul (Matrix.mulVecBilin R R) A.det 1
   have hba : b.comp a = s • LinearMap.id := by
     dsimp [a, b, s]
-    rw [← Matrix.toLin'_mul, Matrix.adjugate_mul, map_smul, Matrix.toLin'_one]
+    rw [← Matrix.mulVecLin_mul, Matrix.adjugate_mul, ← Matrix.mulVecLin_one]
+    exact map_smul (Matrix.mulVecBilin R R) A.det 1
   have hB : (Koszul.seqDual f).comp b = s • Koszul.seqDual g := by
     rw [← hA, LinearMap.comp_assoc]
     change (Koszul.seqDual g).comp (a.comp b) = _

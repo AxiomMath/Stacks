@@ -375,6 +375,10 @@ private structure PureInjectiveExtension (M : ModuleCat.{v} A) where
   f_universallyInjective : UniversallyInjective f.hom
   I_pureInjective : Module.PureInjective A I
 
+-- Sealed: nothing needs the chosen extension's definition, and unfolding the `Classical.choose`
+-- costs hundreds of thousands of heartbeats whenever the unifier reaches it (for instance when
+-- `CochainComplex.of` meets `n + 1 + 1` spelled with the `AddRightCancelSemigroup ℕ` instance).
+@[irreducible]
 private noncomputable def pureInjectiveExtension (M : ModuleCat.{v} A) :
     PureInjectiveExtension (A := A) M := by
   choose I N hIadd hImod hNadd hNmod f g hf hg hex hui hpi using

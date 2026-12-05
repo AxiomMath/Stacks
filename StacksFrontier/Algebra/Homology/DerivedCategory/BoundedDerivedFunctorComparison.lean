@@ -32,7 +32,6 @@ computes the other; dually for `K⁻(A)` and left derived functors. "Defined at"
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -512,7 +511,7 @@ theorem overComparisonMinus_initial_nonempty (X : KMinus A)
     rw [hmap]
     exact MorphismProperty.comp_mem _ _ _ hgqis hs
   · -- the morphism `overCmp.obj c ⟶ d`
-    refine ObjectProperty.homMk (CostructuredArrow.homMk (f' := d.obj) g ?_)
+    refine ObjectProperty.homMk (CostructuredArrow.homMk (f := d.obj) g ?_)
     change g ≫ s = (KMinus.ι A).map (ObjectProperty.homMk (g ≫ s) : Yp ⟶ X)
     rfl
 

@@ -185,7 +185,8 @@ theorem exists_padicIntegerRing_model {m : ℕ} (σ : G →* GL (Fin m) E)
       A' * (σ g).val * A := by
     intro g
     rw [map_modelRep, ← basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix (b := v)
-      (b' := std) (c := v) (c' := std), LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+      (b' := std) (c := v) (c' := std), LinearMap.toMatrix_eq_toMatrix', Matrix.toLin'_apply',
+      Matrix.toMatrix'_mulVecLin]
   refine ⟨(GeneralLinearGroup.map ι).comp σ', T, fun g => ?_,
     isOpen_ker_map_padicIntegerRingMap_modelRep b L σ hσ⟩
   change ((σ' g).val.map ι).map (algebraMap (integralClosure ℤ_[ℓ] L) L) = A'.map f * _ * A.map f

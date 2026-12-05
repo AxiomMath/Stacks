@@ -3,6 +3,7 @@ module
 public import StacksFrontier.CategoryTheory.Sites.LocallyConstant.Defs
 public import StacksFrontier.CategoryTheory.Sites.Sheafification.LocalRepresentatives
 public import Mathlib.CategoryTheory.Sites.Equivalence
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 import StacksCore.Tactic.StacksAttribute
 

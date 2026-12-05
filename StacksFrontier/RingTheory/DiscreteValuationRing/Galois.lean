@@ -624,7 +624,7 @@ private theorem smul_sub_mem_pow_two_of_isSeparable
     have hzero := Ideal.Quotient.eq_zero_iff_mem.mpr h
     rw [quotient_mk_aeval P p, ← Polynomial.derivative_map, hq] at hzero
     exact (Algebra.IsSeparable.isSeparable (A ⧸ p) b').aeval_derivative_ne_zero hf hzero
-  obtain ⟨t, ht⟩ := (q.map (algebraMap A R)).binomExpansion b (g • b - b)
+  obtain ⟨t, ht⟩ := (q.map (algebraMap A R)).binom_expansion b (g • b - b)
   have hTaylor : q.aeval (g • b) = q.aeval b +
       q.derivative.aeval b * (g • b - b) + t * (g • b - b) ^ 2 := by
     simpa [Polynomial.eval_map_algebraMap, Polynomial.derivative_map] using ht
@@ -725,14 +725,11 @@ theorem exists_eq_pow_ramificationIdx_mul
     fun h ↦ hρ (FaithfulSMul.algebraMap_injective A R (by simpa using h))
   have hfin := FiniteMultiplicity.of_prime_left hprime hρR
   have he : P.ramificationIdx A = multiplicity π (algebraMap A R ρ) := by
-    have hp0 : p ≠ ⊥ := by simpa [hp, Ideal.span_singleton_eq_bot] using hρ
-    rw [← Ideal.ramificationIdx'_eq_ramificationIdx p P hp0]
-    apply Ideal.ramificationIdx'_spec
-    · simp [hp, Ideal.map_span, Set.image_singleton, hP, Ideal.span_singleton_pow,
-        Ideal.mem_span_singleton]
-    · simpa [hp, Ideal.map_span, Set.image_singleton, hP, Ideal.span_singleton_pow,
-        Ideal.span_singleton_le_span_singleton, Ideal.mem_span_singleton] using
-        hfin.not_pow_dvd_of_multiplicity_lt (Nat.lt_succ_self _)
+    have hpR : p.map (algebraMap A R) = Ideal.span {algebraMap A R ρ} := by
+      rw [hp, Ideal.map_span, Set.image_singleton]
+    rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity p P
+        (by rwa [hpR, ne_eq, Ideal.span_singleton_eq_bot]),
+      hpR, hP, Ideal.multiplicity_span_eq_multiplicity]
   obtain ⟨u, hu, hnu⟩ := hfin.exists_eq_pow_mul_and_not_dvd
   exact ⟨u, he ▸ hu, by simpa [hP, Ideal.mem_span_singleton] using hnu⟩
 

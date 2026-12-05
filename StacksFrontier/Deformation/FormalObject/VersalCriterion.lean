@@ -62,13 +62,8 @@ residue-field universe.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
--- These transparency options are what
--- lets the proofs identify morphisms of based categories through the non-reducible
--- `abbrev`s of Stacks 06GX/06GW/06H3; they are search-strategy options and cannot affect
--- the axioms used by any declaration here.
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
+set_option backward.isDefEq.respectTransparency false
 namespace Deformation
 
 universe u v w uF vF uG vG
@@ -266,6 +261,9 @@ private theorem infinitesimalMap_coordinate_algebraMap
   · apply Subtype.ext
     simp [infinitesimalDifference]
 
+-- The transparency options on this and the later declarations that carry one let their proofs
+-- identify morphisms of based categories through the non-reducible `abbrev`s of Stacks
+-- 06GX/06GW/06H3; they are search-strategy options and cannot affect the axioms used.
 private theorem infinitesimalMap_coordinate_mul
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
     {A₁ A₂ A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
@@ -733,7 +731,7 @@ private noncomputable def smallExtensionDualNumberIso
   let T := (squareZeroExtensionArtinian Λ k).obj V
   letI : Algebra Λ (TrivSqZeroExt k I) := T.algebra
   let eAlg : T.carrier ≃ₐ[Λ] S.target.carrier :=
-    AlgEquiv.ofRingEquiv (f := S.coordinateRingEquiv.symm) (by
+    AlgEquiv.ofCommutes S.coordinateRingEquiv.symm (by
       intro r
       have hc : S.coordinateRingEquiv
           (algebraMap Λ S.target.carrier r) = (algebraMap Λ k r, (0 : I)) :=
@@ -790,7 +788,7 @@ private noncomputable def smallExtensionInfinitesimalTargetIso
   let e₀ := S₀.coordinateRingEquiv
   let e₁ := infinitesimalMapTargetRingEquiv hsmall h hh pr₁ pr₂ hPB S
   let eAlg : S₀.target.carrier ≃ₐ[Λ] S.target.carrier :=
-    AlgEquiv.ofRingEquiv (f := e₀.trans e₁.symm) (by
+    AlgEquiv.ofCommutes (e₀.trans e₁.symm) (by
       intro r
       apply e₁.injective
       change e₁ (e₁.symm (e₀ (algebraMap Λ S₀.target.carrier r))) =
@@ -1252,10 +1250,7 @@ private theorem exists_section_with_second_map
       _ = σ ≫ p.map b := by simp [Category.assoc]
       _ = p.map sε := hσb
 
-set_option maxHeartbeats 4000000 in
--- Resource bound, not a logical one: the forward direction threads the chosen pushforwards
--- through every level of the formal object, and the composite `whnf` cost of the
--- quotient-level coherences exceeds the default budget.
+set_option backward.defeqAttrib.useBackward true in
 /-- Surjectivity on tangent spaces together with lifting the map of underlying
 complete local algebras across every small-extension triangle characterizes
 versality for a predeformation category satisfying (S1) and (S2). -/

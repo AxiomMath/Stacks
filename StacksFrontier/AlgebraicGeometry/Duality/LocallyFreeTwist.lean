@@ -246,7 +246,7 @@ def mapDerivedTwistQIso (L : CochainComplex (Mod X) ℤ) :
         (DerivedCategory.Q.obj
           ((HomologicalComplex.single (Mod X) (ComplexShape.up ℤ) 0).obj (dual E))) :=
   (twist X (dual E)).mapDerivedCategoryFactors.app L ≪≫
-    DerivedCategory.Q.mapIso (CochainComplex.KFlatBifunctor.totalSingleIso
+    (DerivedCategory.Q (C := Mod X)).mapIso (CochainComplex.KFlatBifunctor.totalSingleIso
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (R X)) L (dual E)).symm ≪≫
     ((Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace).comparisonRight L _
       (Stacks.SheafOfModules.KFlatResolution.kFlat_single_of_isFlat (R X) (dual E)

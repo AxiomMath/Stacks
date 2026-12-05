@@ -67,7 +67,7 @@ private theorem isNoetherianRing_iff_isNoetherianRing_sections_pullback
     let : Algebra U (k' ⊗[k] U) :=
       (Algebra.TensorProduct.includeRight (R := k) (A := k') (B := U)).toRingHom.toAlgebra
     let eU : (U ⊗[k] k') ≃ₐ[U] (k' ⊗[k] U) :=
-      AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm k U k').toRingEquiv)
+      AlgEquiv.ofCommutes (Algebra.TensorProduct.comm k U k').toRingEquiv
         fun _ => rfl
     have : Module.FaithfullyFlat U (k' ⊗[k] U) :=
       Module.FaithfullyFlat.of_linearEquiv U _ eU.symm.toLinearEquiv

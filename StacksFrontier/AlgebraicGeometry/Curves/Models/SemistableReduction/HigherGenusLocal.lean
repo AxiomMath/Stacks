@@ -126,8 +126,7 @@ private theorem finite_torsionBy_of_moduleFinite (H : Type*) [AddCommGroup H] [M
     {n : ℤ} (hn : n ≠ 0) : Finite (AddSubgroup.torsionBy H n) := by
   let P := AddSubgroup.torsionBy H n
   have hS : (AddSubgroup.toIntSubmodule P).FG := Submodule.FG.of_le_of_isNoetherian le_top
-  have : Module.Finite ℤ P := Module.Finite.iff_addGroup_fg.mpr
-    ((AddGroup.fg_iff_addSubgroup_fg P).2 (by simpa [P] using Submodule.fg_toAddSubgroup hS))
+  have : IsAddFG P := by simpa using Submodule.fg_toAddSubgroup hS
   exact Module.finite_of_fg_torsion P fun x =>
     ⟨⟨n, mem_nonZeroDivisors_iff_ne_zero.mpr hn⟩, Subtype.ext (by
       change n • (x : H) = 0

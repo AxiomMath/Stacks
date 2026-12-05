@@ -12,8 +12,6 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.C
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -301,6 +299,7 @@ theorem restrictScalars_preservesHomology {R S : Type uRing}
 
 omit [HasSheafify J𝒟 AddCommGrpCat] [J𝒟.WEqualsLocallyBijective AddCommGrpCat]
     [(SheafOfModules.pushforward φ).Additive] [(cohFunctor u O𝒞 O𝒟 φ).Additive] in
+set_option backward.isDefEq.respectTransparency false in
 /-- **Sub-lemma 4 (restriction of scalars commutes with right derived functors).**
 The functor `R := ModuleCat.restrictScalars (φ.hom.app (op V))` is exact, so it commutes with
 the right derived functor of the sections functor `Γ(u V, -) = SheafOfModules.evaluation O𝒞

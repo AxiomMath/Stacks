@@ -194,7 +194,7 @@ public theorem exteriorPower_leftDerivedColim_symmetricPowerDiagram
   refine ⟨e, (SignedTensorPower.toExteriorPower B _ k).comp e.symm.toLinearMap, hsurj, ?_, hker,
     ?_, ?_⟩
   · intro x
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, SignedTensorPower.toExteriorPower_mk_tprod]
   · intro ψ hψ
     have h1 : ψ.comp e.toLinearMap = SignedTensorPower.toExteriorPower B _ k :=

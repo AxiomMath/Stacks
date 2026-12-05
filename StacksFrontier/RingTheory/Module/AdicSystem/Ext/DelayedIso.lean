@@ -605,7 +605,7 @@ private def ext0Comparison (X : Type v) [AddCommGroup X] [Module A X] :
 private theorem ext0Comparison_mk (X : Type v) [AddCommGroup X] [Module A X] (h : X →ₗ[A] N) :
     ext0Comparison J N X (Submodule.Quotient.mk ((ext0Equiv X N).symm h)) =
       (ext0Equiv (R := A ⧸ J) (red J X) (red J N)).symm (redMap J h) := by
-  simp only [ext0Comparison, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [ext0Comparison, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     redEquiv_mk, LinearEquiv.apply_symm_apply, redHom_mk]
 
 variable [IsNoetherianRing A] [Module.Finite A N]

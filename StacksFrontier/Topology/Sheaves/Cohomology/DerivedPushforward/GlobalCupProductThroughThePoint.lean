@@ -100,8 +100,8 @@ theorem adjunctionBitensorMap_ofNatIsoRight (G G' : D) :
   · ext X
     simp only [Functor.comp_obj, Functor.prod_obj, Iso.refl_hom, Functor.whiskerLeft_id',
       Category.id_comp, NatTrans.comp_app, Functor.whiskerRight_app]
-    rw [show (NatTrans.prod (𝟙 L) (𝟙 L)).app X = 𝟙 ((L.prod L).obj X) from rfl]
-    simp
+    rw [show (NatTrans.prod (𝟙 L) (𝟙 L)).app X = 𝟙 (L.obj X.1, L.obj X.2) from rfl, B.map_id,
+      Category.comp_id]
 
 end TransportRight
 

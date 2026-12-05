@@ -96,7 +96,7 @@ private lemma isAlgebraic_iff_of_comp_eq {K : Type u} [Field K] {A B : CommRingC
   let _ := g.hom.toAlgebra
   have hcomm : ∀ x : K, e.commRingCatIsoToRingEquiv (algebraMap K A x) = algebraMap K B x :=
     fun x => congrArg (fun ψ : CommRingCat.of K ⟶ B => ψ.hom x) h
-  exact (AlgEquiv.ofRingEquiv hcomm).isAlgebraic_iff
+  exact (AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv hcomm).isAlgebraic_iff
 
 /-- The image of a closed point under an isomorphism of schemes is closed. -/
 private lemma isClosed_singleton_hom_apply {X Y : Scheme.{u}} (e : X ≅ Y) {x : X}

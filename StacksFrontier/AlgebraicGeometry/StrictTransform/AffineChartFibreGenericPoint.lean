@@ -127,7 +127,7 @@ public theorem Module.Flat.tensorProduct_right {R A T : Type u} [CommRing R] [Co
     Module.Flat T (A ⊗[R] T) := by
   let : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
   let e : (T ⊗[R] A) ≃ₐ[T] (A ⊗[R] T) :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R T A).toRingEquiv) fun _ ↦ rfl
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R T A).toRingEquiv fun _ ↦ rfl
   have : Module.Flat T (T ⊗[R] A) := Module.Flat.baseChange R T A
   exact Module.Flat.of_linearEquiv e.symm.toLinearEquiv
 

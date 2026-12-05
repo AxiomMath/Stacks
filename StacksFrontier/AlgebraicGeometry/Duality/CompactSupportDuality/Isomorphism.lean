@@ -120,7 +120,7 @@ theorem bijective_compPairing_compactificationTrace (N : BoundedCoherentDerived 
     funext g
     ext a
     simp only [Function.comp_apply, LinearEquiv.dualMap_apply, ProSeq.compPairing_apply_apply,
-      compactificationTrace, LinearMap.comp_apply, LinearEquiv.coe_coe, eN]
+      compactificationTrace, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, eN]
     rw [boundedCoherentHomLinearEquiv_apply, boundedCoherentHomLinearEquiv_apply,
       boundedCoherentHomLinearEquiv_apply, ObjectProperty.FullSubcategory.comp_hom]
   rw [hc]

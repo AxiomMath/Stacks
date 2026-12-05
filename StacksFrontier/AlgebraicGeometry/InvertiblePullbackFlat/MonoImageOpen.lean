@@ -33,7 +33,7 @@ compatibility of the chosen lifts and once to identify an arbitrary lift with th
 Restrictions are written with `PresheafOfModules.map` and the inclusions are left as arbitrary
 morphisms of opens wherever possible, since `Opens` morphisms are a subsingleton and a general
 morphism saves converting `TopologicalSpace.Opens.infLELeft` and
-`TopologicalSpace.Opens.leSupr` into `homOfLE` form inside the proof.
+`TopologicalSpace.Opens.leISup` into `homOfLE` form inside the proof.
 
 ## References
 

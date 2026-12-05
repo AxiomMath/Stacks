@@ -111,7 +111,6 @@ open CategoryTheory
 open scoped TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- Extension of scalars of an `R`-linear map into an `S`-module, as an `S`-linear map out of
 the base change.
 

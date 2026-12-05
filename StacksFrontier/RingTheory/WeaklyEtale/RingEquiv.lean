@@ -42,8 +42,8 @@ theorem of_ringEquiv {X Y X' Y' : Type*} [CommRing X] [CommRing Y] [CommRing X']
   let : Algebra X' Y := ((algebraMap X Y).comp σ.toRingHom).toAlgebra
   have : IsScalarTower X' X Y := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.Etale X' X :=
-    Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := σ) fun _ => rfl)
+    Algebra.Etale.of_equiv (AlgEquiv.ofCommutes σ fun _ => rfl)
   have : WeaklyEtale X' Y := WeaklyEtale.trans X' X Y
-  exact of_equiv (AlgEquiv.ofRingEquiv (f := ψ.symm) fun x => ψ.symm_apply_eq.mpr (h x).symm)
+  exact of_equiv (AlgEquiv.ofCommutes ψ.symm fun x => ψ.symm_apply_eq.mpr (h x).symm)
 
 end Algebra.WeaklyEtale

@@ -343,7 +343,7 @@ private theorem exists_tensorProduct_baseChangeRight_algEquiv
       (Algebra.TensorProduct.commRight A B k).symm).toRingEquiv.trans
       ((Algebra.TensorProduct.cancelBaseChange A B B T k).toRingEquiv.trans
         (Algebra.TensorProduct.comm A T k).toRingEquiv))
-  refine ⟨{ e with commutes' := fun z => ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes e fun z => ?_⟩
   change e ((z ⊗ₜ[A] 1) ⊗ₜ[B] 1) = z ⊗ₜ[A] 1
   change (Algebra.TensorProduct.comm A T k)
     ((Algebra.TensorProduct.cancelBaseChange A B B T k) (1 ⊗ₜ[B] (1 ⊗ₜ[A] z))) = _
@@ -527,7 +527,7 @@ private theorem formalFibersHaveAt_localization_maximal_of_ind_etale
   let : Algebra R T := ((algebraMap S T).comp (algebraMap R S)).toAlgebra
   have : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq' rfl
   have : IsScalarTower A R T := IsScalarTower.to₁₂₄ A R S T
-  let eT : AdicCompletion (maximalIdeal R) R ≃ₐ[R] T := { e with commutes' := he }
+  let eT : AdicCompletion (maximalIdeal R) R ≃ₐ[R] T := AlgEquiv.ofCommutes e he
   apply (formalFibersHaveAt_iff.{u, v, 0} P S).mpr
   intro q
   let r := q.asIdeal.under B
@@ -759,13 +759,12 @@ private lemma isLocalization_of_surjectiveOnStalks
   let eK : K ≃ₐ[K] Kp := IsLocalization.atUnits K (⊥ : Ideal K).primeCompl
     (fun x hx => (isUnit_iff_ne_zero.mpr hx : IsUnit x))
   let E : Ap ≃ₐ[A] K :=
-    { (RingEquiv.ofBijective f hf).trans eK.symm.toRingEquiv with
-      commutes' := fun a => by
-        apply eK.injective
-        change eK (eK.symm (f (algebraMap A Ap a))) = eK (algebraMap A K a)
-        rw [eK.apply_symm_apply]
-        change f (algebraMap A Ap a) = algebraMap K Kp (algebraMap A K a)
-        exact Localization.localRingHom_to_map p ⊥ (algebraMap A K) rfl a }
+    AlgEquiv.ofCommutes ((RingEquiv.ofBijective f hf).trans eK.symm.toRingEquiv) fun a => by
+      apply eK.injective
+      change eK (eK.symm (f (algebraMap A Ap a))) = eK (algebraMap A K a)
+      rw [eK.apply_symm_apply]
+      change f (algebraMap A Ap a) = algebraMap K Kp (algebraMap A K a)
+      exact Localization.localRingHom_to_map p ⊥ (algebraMap A K) rfl a
   exact IsLocalization.isLocalization_of_algEquiv p.primeCompl E
 
 private lemma exists_fiber_localization
@@ -1062,7 +1061,7 @@ private lemma formalFibersHave_henselizations
   let C := AdicCompletion (maximalIdeal H) H
   have : IsScalarTower R Rh B := inferInstance
   have : IsScalarTower R H C := inferInstance
-  let E : A ≃ₐ[R] B := { e with commutes' := he }
+  let E : A ≃ₐ[R] B := AlgEquiv.ofCommutes e he
   have hRB : ∀ p : PrimeSpectrum R,
       P.Holds.{u, u, w, 0} (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber B)) := fun p =>
     holds_of_equiv.{u, u, w, 0} P _ _ (RingEquiv.refl _)

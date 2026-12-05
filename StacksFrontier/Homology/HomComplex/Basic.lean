@@ -61,10 +61,6 @@ to a summand `K^r ⊗ L^s` of the total complex are general facts about the mono
 
 @[expose] public section
 
--- Needed by `postcomp_id` and `precomp_id`, whose proofs must see through the
--- `LinearMap` bundled by `ModuleCat.ofHom`.
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory MonoidalCategory CochainComplex.HomComplex HomologicalComplex
 
 namespace CochainComplex
@@ -167,11 +163,13 @@ private theorem hom_ext_apply {S : Type*} [Ring S] {A B : CochainComplex (Module
     {f g : A ⟶ B} (h : ∀ n (x : A.X n), (f.f n).hom x = (g.f n).hom x) : f = g :=
   HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext <| LinearMap.ext (h n)
 
+-- The closing `simp` of `postcomp_id` and `precomp_id` must see through the `LinearMap` bundled
+-- by `ModuleCat.ofHom`, hence the transparency option in their proofs.
 /-- Postcomposition by the identity is the identity. -/
 @[simp] lemma postcomp_id (L M : CochainComplex C ℤ) :
     postcomp R L M M (𝟙 M) = 𝟙 (CochainComplex.HomComplexR R L M) := by
   refine hom_ext_apply fun n z => ?_
-  simp
+  set_option backward.isDefEq.respectTransparency false in simp
 
 /-- Postcomposition by a composite is the composite of the postcompositions. -/
 @[simp] lemma postcomp_comp (L : CochainComplex C ℤ) {M M' M'' : CochainComplex C ℤ} (h : M ⟶ M')
@@ -204,7 +202,7 @@ noncomputable def precomp (L' L M : CochainComplex C ℤ) (g : L' ⟶ L) :
 @[simp] lemma precomp_id (L M : CochainComplex C ℤ) :
     precomp R L L M (𝟙 L) = 𝟙 (CochainComplex.HomComplexR R L M) := by
   refine hom_ext_apply fun n z => ?_
-  simp
+  set_option backward.isDefEq.respectTransparency false in simp
 
 /-- Precomposition by a composite is the composite of the precompositions, in the other order. -/
 @[simp] lemma precomp_comp {L'' L' L : CochainComplex C ℤ} (M : CochainComplex C ℤ) (g' : L'' ⟶ L')

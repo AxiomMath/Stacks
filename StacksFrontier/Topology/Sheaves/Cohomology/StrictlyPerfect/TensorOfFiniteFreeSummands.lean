@@ -51,8 +51,6 @@ differentials raising degree by one.
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe v u
@@ -166,6 +164,7 @@ The degree `j` term of `HomologicalComplex.tensorObj E F` is the coproduct of th
 `p ∉ [aE, bE]`, all summands with `p ∉ [aE, bE]` are zero objects, and this coproduct is
 isomorphic to the finite biproduct `⨁_{p ∈ [aE, bE]} E.X p ⊗ F.X (j - p)`. -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The degree-`j` term of `Tot(E ⊗ F)` is isomorphic to the finite biproduct of the
 summands `E^p ⊗ F^{j-p}` for `p` in the bounding range `[aE, bE]` of `E`.
 

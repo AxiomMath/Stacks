@@ -60,8 +60,7 @@ theorem formallySmooth_tensor_viaT (ht : @Algebra.Smooth B' _ C _ t.toAlgebra)
   let algCT : Algebra C T := Algebra.TensorProduct.rightAlgebra
   have hTC : FormallySmooth C T :=
     FormallySmooth.of_equiv
-      { (Algebra.TensorProduct.comm B' C M) with
-        commutes' := fun c => rfl }
+      (AlgEquiv.ofCommutes (Algebra.TensorProduct.comm B' C M).toRingEquiv fun c => rfl)
   let tT : Algebra B' T := ((Algebra.TensorProduct.includeRight.toRingHom).comp t).toAlgebra
   have htower : @IsScalarTower B' C T t.toAlgebra.toSMul algCT.toSMul tT.toSMul :=
     @IsScalarTower.of_algebraMap_eq B' C T _ _ _ t.toAlgebra algCT tT fun _ => rfl
@@ -185,7 +184,7 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     let : Algebra (B' ⧸ J) (((M ⧸ F') ⧸ JS) ⊗[B'] C) :=
       (tensorQuotientViaT J t hE0 _ (algebraMap_quotient_map_eq_zero J (M ⧸ F'))).toAlgebra
     have := hZ
-    refine FormallySmooth.of_equiv (AlgEquiv.ofRingEquiv (f := e₂.symm) fun x => ?_)
+    refine FormallySmooth.of_equiv (AlgEquiv.ofCommutes e₂.symm fun x => ?_)
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
     apply e₂.injective
     rw [RingEquiv.apply_symm_apply]
@@ -217,12 +216,13 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
   -- transport to `(M ⧸ F') ⊗ C`
   let tS : Algebra B' ((M ⧸ F') ⊗[B'] C) :=
     ((Algebra.TensorProduct.includeRight.toRingHom).comp t).toAlgebra
-  let E₁ : ((M ⊗[B'] C) ⧸ Ideal.span (Set.range f)) ≃ₐ[B'] (M ⧸ F') ⊗[B'] C :=
-    AlgEquiv.ofRingEquiv (f := e₁) fun b => rfl
+  -- `E₁ : (M ⊗[B'] C) ⧸ (f) ≃ₐ[B'] (M ⧸ F') ⊗[B'] C` for the structures through `t`; written
+  -- with `≃ₐ[B']`, the type would take the canonical `B'`-actions on the tensor products instead
+  let E₁ := AlgEquiv.ofCommutes (R := B') e₁ fun b => rfl
   have H : Submonoid.map E₁ 𝔷'.primeCompl = 𝔷.primeCompl := by
     ext x
-    refine ⟨by rintro ⟨y, hy, rfl⟩; exact hy, fun hx => ⟨E₁.symm x, ?_, by simp⟩⟩
-    change E₁ (E₁.symm x) ∉ 𝔷
+    refine ⟨by rintro ⟨y, hy, rfl⟩; exact hy, fun hx => ⟨e₁.symm x, ?_, e₁.apply_symm_apply x⟩⟩
+    change e₁ (e₁.symm x) ∉ 𝔷
     simpa using hx
   exact FormallySmooth.of_equiv (IsLocalization.algEquivOfAlgEquiv
     (Localization.AtPrime 𝔷') (Localization.AtPrime 𝔷) (h := E₁) H)

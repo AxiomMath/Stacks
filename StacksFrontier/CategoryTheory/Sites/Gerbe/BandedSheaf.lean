@@ -103,11 +103,7 @@ property applies to it verbatim.
 
 @[expose] public section
 
--- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
--- composites below agree only up to unfolding them, as in
--- `StacksFrontier.CategoryTheory.Sites.Stack.MorSeparated`.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory.Gerbe
 
 open CategoryTheory Opposite CategoryTheory.Functor

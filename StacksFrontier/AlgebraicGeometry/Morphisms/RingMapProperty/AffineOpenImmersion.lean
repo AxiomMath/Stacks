@@ -93,8 +93,8 @@ private theorem isOpenImmersion_of_postcomp_equiv
   let : Algebra R rLoc := ((algebraMap S rLoc).comp f).toAlgebra
   let : Algebra R tLoc := ((algebraMap T tLoc).comp ((e : S →+* T).comp f)).toAlgebra
   obtain ⟨E₀, hE₀⟩ := exists_ringEquiv_away_of_ringEquiv e (f r) rLoc tLoc
-  let E : rLoc ≃ₐ[R] tLoc := { E₀ with
-    commutes' := fun a => by simpa [RingHom.algebraMap_toAlgebra] using hE₀ (f a) }
+  let E : rLoc ≃ₐ[R] tLoc := .ofCommutes E₀ fun a => by
+    simpa [RingHom.algebraMap_toAlgebra] using hE₀ (f a)
   have : IsLocalization.Away r rLoc := hloc
   have hloc' : IsLocalization.Away r tLoc :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers r) E
@@ -125,32 +125,24 @@ private theorem isOpenImmersion_of_precomp_equiv
   have : IsLocalization.Away ((e : R →+* S) x) SX := by
     simpa [x] using (inferInstance : IsLocalization.Away s SX)
   obtain ⟨E₁₀, hE₁₀⟩ := exists_ringEquiv_away_of_ringEquiv e x RX SX
-  let E₁ : RX ≃ₐ[R] SX := { E₁₀ with
-    commutes' := fun a => by simpa [RingHom.algebraMap_toAlgebra] using hE₁₀ a }
+  let E₁ : RX ≃ₐ[R] SX := .ofCommutes E₁₀ fun a => by
+    simpa [RingHom.algebraMap_toAlgebra] using hE₁₀ a
   let E₂ : SX ≃ₐ[S] Cold := IsLocalization.algEquiv (Submonoid.powers s) SX Cold
-  let E₂' : SX ≃ₐ[S] C := {
-    toRingEquiv := E₂.toRingEquiv.trans E₃.toRingEquiv
-    commutes' := by
-      intro a
-      calc
-        _ = E₃ (E₂ (algebraMap S SX a)) := rfl
-        _ = E₃ (algebraMap S Cold a) := by rw [E₂.commutes]
-        _ = algebraMap T C (f a) := E₃.commutes _
-        _ = algebraMap S C a := by
-          simp [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
-  }
+  let E₂' : SX ≃ₐ[S] C := .ofCommutes (E₂.toRingEquiv.trans E₃.toRingEquiv) fun a => by
+    calc
+      _ = E₃ (E₂ (algebraMap S SX a)) := rfl
+      _ = E₃ (algebraMap S Cold a) := by rw [E₂.commutes]
+      _ = algebraMap T C (f a) := E₃.commutes _
+      _ = algebraMap S C a := by
+        simp [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
   let eR : RX ≃+* C := E₁.toRingEquiv.trans E₂'.toRingEquiv
-  let E : RX ≃ₐ[R] C := {
-    toRingEquiv := eR
-    commutes' := by
-      intro a
-      calc
-        eR (algebraMap R RX a) = E₂' (algebraMap S SX ((e : R →+* S) a)) := by
-          simp [eR, RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
-        _ = algebraMap S C ((e : R →+* S) a) := E₂'.commutes _
-        _ = algebraMap R C a := by
-          simp [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
-  }
+  let E : RX ≃ₐ[R] C := .ofCommutes eR fun a => by
+    calc
+      eR (algebraMap R RX a) = E₂' (algebraMap S SX ((e : R →+* S) a)) := by
+        simp [eR, RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
+      _ = algebraMap S C ((e : R →+* S) a) := E₂'.commutes _
+      _ = algebraMap R C a := by
+        simp [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
   exact ⟨x, by simpa [x] using hs,
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers x) E⟩
 

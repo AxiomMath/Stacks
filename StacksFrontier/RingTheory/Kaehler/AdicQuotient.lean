@@ -371,7 +371,7 @@ theorem kaehlerReductionMap_injective :
       = (e2fwd R S I n) ∘ₗ rTg ∘ₗ (e1 R S I n).toLinearMap := by
     apply TensorProduct.ext'
     intro ω q
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [kaehlerReductionMap_tmul]
     change _ = e2fwd R S I n (rTg (e1 R S I n (ω ⊗ₜ q)))
     have he1 : e1 R S I n (ω ⊗ₜ q) = ((1 : S ⧸ I^(n+1)) ⊗ₜ[S] ω) ⊗ₜ[S] q := by

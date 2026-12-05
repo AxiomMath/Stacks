@@ -222,16 +222,16 @@ public theorem exists_isGradedUpper_irreducible_blocks :
     have h2 := (hΦ₀ _).mp h1 i0 (by omega)
     simp at h2
   have hmin := (hVlt s₀ hVs₀ne).2
-  set Z := V s₀ ⊔ W'.map (Matrix.toLin' Pm) with hZ_def
+  set Z := V s₀ ⊔ W'.map Pm.mulVecLin with hZ_def
   have hmapZ : ∀ w ∈ W', Pm *ᵥ w ∈ Z := fun w hw =>
-    Submodule.mem_sup_right ⟨w, hw, by rw [Matrix.toLin'_apply]⟩
+    Submodule.mem_sup_right ⟨w, hw, by rw [Matrix.mulVecLin_apply]⟩
   have hZst : ∀ a, ∀ v ∈ Z, M a *ᵥ v ∈ Z := by
     intro a v hv
     obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp hv
     rw [Matrix.mulVec_add]
     refine Submodule.add_mem _ (Submodule.mem_sup_left (hVst s₀ a x hx)) ?_
     obtain ⟨w, hw, rfl⟩ := hy
-    rw [Matrix.toLin'_apply, hkey]
+    rw [Matrix.mulVecLin_apply, hkey]
     have hsplit :
         Tm a *ᵥ w = gradedDiag d (Tm a) *ᵥ w + (Tm a *ᵥ w - gradedDiag d (Tm a) *ᵥ w) := by
       abel
@@ -258,7 +258,7 @@ public theorem exists_isGradedUpper_irreducible_blocks :
   have hZle : Z ≤ V (s₀ + 1) := by
     refine sup_le (hVle s₀) ?_
     rintro _ ⟨w, hw, rfl⟩
-    rw [Matrix.toLin'_apply]
+    rw [Matrix.mulVecLin_apply]
     exact hblock w (hle hw)
   have hZeq : Z = V (s₀ + 1) := by
     by_contra h
@@ -267,7 +267,7 @@ public theorem exists_isGradedUpper_irreducible_blocks :
   have h1 : Pm *ᵥ c ∈ Z := hZeq ▸ hblock c hc
   obtain ⟨x, hx, y, hy, hxy⟩ := Submodule.mem_sup.mp h1
   obtain ⟨w, hw, rfl⟩ := hy
-  rw [Matrix.toLin'_apply] at hxy
+  rw [Matrix.mulVecLin_apply] at hxy
   have hx' : Pm *ᵥ (c - w) ∈ V s₀ := by
     rwa [Matrix.mulVec_sub, ← hxy, add_sub_cancel_right]
   have h2 := (hΦ₀ _).mp hx'

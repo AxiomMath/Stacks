@@ -108,7 +108,7 @@ public theorem δ_comp_cotangentEquivH1Cotangent
   refine LinearMap.ext fun x => ?_
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ x
   simpa only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, kerCotangentToTensor_toCotangent]
+    LinearEquiv.coe_toLinearMap, kerCotangentToTensor_toCotangent]
     using δ_cotangentEquivH1Cotangent_toCotangent (Λ := Λ) h x
 
 /-- The leftmost map `H₁(L_{k/Λ}) → 𝔪_A/𝔪_A²` of the four-term sequence of `Λ → A → k`: the

@@ -351,7 +351,7 @@ private theorem exists_geometricallyConnected_open_after_etale
   have hres : U.residueFieldMap.hom = raw.hom.comp c.hom.hom := by
     rfl
   let e' : U.scheme.residueField U.point ≃ₐ[k₁] E :=
-    AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (by
+    AlgEquiv.ofCommutes e.toRingEquiv (by
       intro a
       change e (raw.hom a) = (algebraMap k E) (c.inv.hom a)
       calc

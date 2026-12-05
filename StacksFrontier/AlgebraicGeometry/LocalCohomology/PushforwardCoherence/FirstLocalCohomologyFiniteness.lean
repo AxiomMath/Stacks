@@ -516,7 +516,7 @@ theorem one_le_ringKrullDim_quotient_adicCompletion_localization (A : Type u) [C
         (Localization.AtPrime z.asIdeal)) r) :
     1 ≤ ringKrullDim (AdicCompletion (maximalIdeal (Localization.AtPrime z.asIdeal))
       (Localization.AtPrime z.asIdeal) ⧸ r) := by
-  obtain ⟨a, haI, hap⟩ := IsConcreteLE.not_le_iff_exists.mp hpI
+  obtain ⟨a, haI, hap⟩ := not_le_iff_exists_mem_notMem.mp hpI
   let B := Localization.AtPrime z.asIdeal
   let b := Ideal.Quotient.mk p.asIdeal a
   have hbl : algebraMap (A ⧸ p.asIdeal) B b ≠ 0 := fun h =>

@@ -78,7 +78,7 @@ theorem mul_groupOverStar_left :
         prod.map (𝟙 Bo) μ[F ⋙ forget GrpCat] :=
   (congrArg (fun z : groupOverStar 𝒞 S hS Bo F ⊗ groupOverStar 𝒞 S hS Bo F ⟶
       groupOverStar 𝒞 S hS Bo F => z.left) (mul_groupOverStar 𝒞 S hS Bo F)).trans
-    (Over.comp_left _ _ _ _ _)
+    (Over.comp_left _ _)
 
 /-- **The group law of `B ×_S G`, read on the group presheaf.** A point of the source is a pair
 of points of `B ⨯ G` over the same point of `B`; the law multiplies their group components. -/

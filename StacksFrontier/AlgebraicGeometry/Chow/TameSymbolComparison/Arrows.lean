@@ -136,7 +136,7 @@ theorem milnorKTheoryZeroAddEquiv_stalkTameSymbol_zero (z : W)
   have hne : e.symm (f : K) ≠ 0 := (map_ne_zero e.symm).2 f.ne_zero
   rw [ord_eq_ordInt z (coheight_eq_one_of_oneDimPoint ⟨z, hdim⟩) _ hne]
   have hσ := e.apply_symm_apply (f : K)
-  rw [← ordInt_algEquiv (↥(W.presheaf.stalk z)) { e with commutes' := fun _ ↦ rfl } _ hne
+  rw [← ordInt_algEquiv (↥(W.presheaf.stalk z)) (AlgEquiv.ofCommutes e fun _ ↦ rfl) _ hne
     (hσ.trans_ne f.ne_zero)]
   exact ordInt_val_congr _ hσ.symm _ _
 

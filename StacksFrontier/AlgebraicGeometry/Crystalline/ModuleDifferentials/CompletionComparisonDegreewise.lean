@@ -75,8 +75,8 @@ def completedFormsFactor (i : ℕ) :
           (dividedPowerDifferentials (A := A)
             (DividedPowers.completedDividedPowers J delta p hp).val) :=
   (exteriorPower.map i (completionDifferentialsBaseChange (A := A) J delta p hp)).comp
-    (ExteriorAlgebra.exteriorPowerBaseChange B (AdicCompletion (pAdicIdeal (A := B) p) B)
-      (dividedPowerDifferentials (A := A) delta) i).toLinearMap
+    (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
+      (AdicCompletion (pAdicIdeal (A := B) p) B) i).toLinearMap
 
 /-- The degree-`i` comparison carries `1 ⊗ (ω₁ ∧ ⋯ ∧ ω_i)` to `ν ω₁ ∧ ⋯ ∧ ν ω_i`. -/
 theorem completedFormsFactor_one_tmul_ιMulti (i : ℕ)
@@ -87,11 +87,11 @@ theorem completedFormsFactor_one_tmul_ιMulti (i : ℕ)
       exteriorPower.ιMulti (AdicCompletion (pAdicIdeal (A := B) p) B) i
         (completionDifferentialsMap (A := A) J delta p hp ∘ v) := by
   change (exteriorPower.map i (completionDifferentialsBaseChange (A := A) J delta p hp))
-      (ExteriorAlgebra.exteriorPowerBaseChange B (AdicCompletion (pAdicIdeal (A := B) p) B)
-        (dividedPowerDifferentials (A := A) delta) i
+      (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
+        (AdicCompletion (pAdicIdeal (A := B) p) B) i
         ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B]
           exteriorPower.ιMulti B i v)) = _
-  rw [ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, one_smul,
+  rw [exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul,
     exteriorPower.map_apply_ιMulti]
   congr 1
   funext j
@@ -171,14 +171,14 @@ theorem bijective_reduceModIdeal_completedFormsFactor (i n : ℕ)
     (AdicCompletion (pAdicIdeal (A := B) p) B) (AdicCompletion (pAdicIdeal (A := B) p) B)
     ((exteriorPower.map i
         (completionDifferentialsBaseChange (A := A) J delta p hp)).toAddMonoidHom.comp
-      (ExteriorAlgebra.exteriorPowerBaseChange B (AdicCompletion (pAdicIdeal (A := B) p) B)
-        (dividedPowerDifferentials (A := A) delta) i).toLinearMap.toAddMonoidHom) n)
+      (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
+        (AdicCompletion (pAdicIdeal (A := B) p) B) i).toLinearMap.toAddMonoidHom) n)
   refine PAdicCompletion.bijective_levelMap_comp p
     (AdicCompletion (pAdicIdeal (A := B) p) B) (AdicCompletion (pAdicIdeal (A := B) p) B)
     (AdicCompletion (pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
   · exact PAdicCompletion.bijective_levelMap_of_bijective p _ _ _
-      (ExteriorAlgebra.exteriorPowerBaseChange B (AdicCompletion (pAdicIdeal (A := B) p) B)
-        (dividedPowerDifferentials (A := A) delta) i).bijective n
+      (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
+        (AdicCompletion (pAdicIdeal (A := B) p) B) i).bijective n
   · exact PAdicCompletion.bijective_levelMap_of_reduceModIdeal p
       (AdicCompletion (pAdicIdeal (A := B) p) B)
       (exteriorPower.map i (completionDifferentialsBaseChange (A := A) J delta p hp)) n

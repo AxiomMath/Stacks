@@ -195,7 +195,7 @@ private theorem integration_mul_dualBasis_aux {F : Type v} [Field F]
       intro a b
       rw [hpair_apply]
       simp only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply,
-        LinearMap.comp_apply, LinearEquiv.coe_coe]
+        LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       congr 1
       exact degreeCast_eq_degreeCast_of_heq _ _
         (ExternallyGradedAlgebra.mul_degreeCast_heq (A := A) (2 * (d : ℤ) - i) i

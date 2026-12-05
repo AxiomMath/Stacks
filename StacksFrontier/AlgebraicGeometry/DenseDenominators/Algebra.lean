@@ -414,7 +414,8 @@ lemma injective_toAmb [IsReduced Y] (hΩ : Dense (Ω : Set Y)) (W : Y.Opens)
     ((TensorProduct.rid Γ(Y, Ω) Γ(Y, W ⊓ Ω)).toLinearMap ∘ₗ
       TensorProduct.map (LinearMap.id : Γ(Y, W ⊓ Ω) →ₗ[Γ(Y, Ω)] Γ(Y, W ⊓ Ω)) φ) huv
   simpa only [LinearMap.coe_comp, Function.comp_apply, toAmb_apply, TensorProduct.map_tmul,
-    LinearMap.id_coe, id_eq, hφ, LinearEquiv.coe_coe, TensorProduct.rid_tmul, one_smul] using hmap
+    LinearMap.id_coe, id_eq, hφ, LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul,
+    one_smul] using hmap
 
 /-- The structure morphism into the algebra of denominators is injective, for `Ω` dense in a
 reduced `Y`. -/

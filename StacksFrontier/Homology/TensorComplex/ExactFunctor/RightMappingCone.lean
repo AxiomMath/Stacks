@@ -14,7 +14,6 @@ that `Tright G` sends distinguished triangles to distinguished triangles.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
   CategoryTheory.Pretriangulated
 

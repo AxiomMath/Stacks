@@ -291,7 +291,7 @@ lemma sq1 : d0' S ∘ₗ (bc S hI S).toLinearMap =
       LinearMap.rTensor S.obj (d0 (hR := hR) (I := I) (x := x) S) := by
   apply TensorProduct.ext'
   intro w s
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.rTensor_tmul, LinearMap.sub_apply, sub_tmul, map_sub, bc_natural]
 
 /-- The base change isomorphisms intertwine `d1 ⊗ S` with `d1'`. -/
@@ -300,7 +300,7 @@ lemma sq2 : d1' S ∘ₗ (bc S hI (L1 S)).toLinearMap =
       LinearMap.rTensor S.obj (d1 (hR := hR) (I := I) (x := x) S) := by
   apply TensorProduct.ext'
   intro w s
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.rTensor_tmul, LinearMap.sub_apply, LinearMap.add_apply, sub_tmul, add_tmul,
     map_sub, map_add, bc_natural]
 

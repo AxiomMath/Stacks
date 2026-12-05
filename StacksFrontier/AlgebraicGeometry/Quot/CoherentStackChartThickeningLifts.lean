@@ -96,7 +96,7 @@ theorem thickeningTestMap_comp_eqToHom :
     D.thickeningTestMap hY x hx T ≫ eqToHom (thickeningLift_T_eq hY y).symm =
       (thickeningLiftArrow y).base := by
   have hw := Under.w (eqToHom y.property)
-  rw [Under.eqToHom_right] at hw
+  rw [Under.eqToHom_right y.property.symm] at hw
   have hw' : (coherentCFG D).val.p.map y.val.hom ≫ eqToHom (congrArg (fun t => t.right)
       y.property) =
       eqToHom hx ≫ T.arrow := hw

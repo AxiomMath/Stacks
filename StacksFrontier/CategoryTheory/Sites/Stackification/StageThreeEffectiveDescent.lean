@@ -54,8 +54,6 @@ faithfulness.
 
 universe vb
 
--- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
--- semireducible, so the endpoints of the composites below agree only once they unfold.
 set_option backward.isDefEq.respectTransparency false
 universe v v₁ v₂ u₁ u₂ u₃
 

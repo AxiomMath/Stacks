@@ -192,7 +192,8 @@ theorem mem_baseChange_symAlgBaseChangeEquiv_symm {A B : Type u} [CommRing A] [C
         Submodule.baseChange B (SymPow.symmetricPower n A M) ↔
       y ∈ SymPow.symmetricPower n B (B ⊗[A] M) := by
   rw [← SymPow.map_symAlgBaseChangeEquiv_baseChange B M n]
-  exact (Submodule.mem_map_equiv (e := (SymPow.symAlgBaseChangeEquiv B M).toLinearEquiv) _).symm
+  exact (Submodule.mem_map_equiv
+    (e := (SymPow.symAlgBaseChangeEquiv (A := A) B M).toLinearEquiv) _).symm
 
 /-! ### The base change of the graded ring of sections -/
 

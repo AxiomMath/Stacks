@@ -521,7 +521,7 @@ private lemma h1Cotangent_delta_naturality_square
         Generators.H1Cotangent.δAux_monomial, Generators.self_val, id_eq,
         LinearMap.restrictScalars_comp, TensorProduct.map_tmul, AlgHom.toLinearMap_apply,
         IsScalarTower.coe_toAlgHom', LinearMap.id_coe, LinearMap.coe_comp,
-        LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, Function.comp_apply,
+        LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         AlgebraTensorModule.cancelBaseChange_symm_tmul, LinearMap.baseChange_tmul,
         mapBaseChange_tmul, map_D, one_smul, Q, g, t, P]
       congr 1
@@ -724,7 +724,8 @@ private lemma eq_zero_of_mapBaseChange_eq_zero_of_regular_tensorProduct
   have hcomm : d.comp e.toLinearMap = f.comp h := by
     ext x
     change d (e (1 ⊗ₜ[L] x)) = f (h (1 ⊗ₜ[L] x))
-    simp only [d, e, f, h, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+    simp only [d, e, f, h, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.trans_apply,
       AlgebraTensorModule.cancelBaseChange_symm_tmul, LinearEquiv.baseChange_tmul,
       LinearMap.baseChange_tmul]
     rw [heH, h1Cotangent_delta_naturality_square R k A L B]
@@ -1137,7 +1138,7 @@ private lemma cotangent_map_injective_of_h1Cotangent_map_injective
       intro c x
       change d (eR.toLinearMap.baseChange (ResidueField S) (c ⊗ₜ x)) = _
       simpa only [d, LinearMap.baseChange_tmul, LinearMap.liftBaseChange_tmul, map_smul,
-        LinearMap.comp_apply, LinearEquiv.coe_coe] using congrArg (c • ·) (hsquare x)
+        LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using congrArg (c • ·) (hsquare x)
     apply Function.Injective.of_comp_right (g := eR.toLinearMap.baseChange (ResidueField S))
       _ (LinearMap.baseChange_surjective _ eR.surjective)
     change Function.Injective (d ∘ₗ eR.toLinearMap.baseChange (ResidueField S))
@@ -1159,7 +1160,7 @@ private lemma cotangent_map_injective_of_h1Cotangent_map_injective
   change residueCotangentEquiv S
     (d (((residueCotangentEquiv R).symm.toLinearMap.baseChange (ResidueField S))
       (1 ⊗ₜ (maximalIdeal R).toCotangent x))) = _
-  simp only [LinearMap.baseChange_tmul, LinearEquiv.coe_coe, hx, d,
+  simp only [LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap, hx, d,
     LinearMap.liftBaseChange_tmul, one_smul, Algebra.Extension.Cotangent.map_mk]
   rfl
 

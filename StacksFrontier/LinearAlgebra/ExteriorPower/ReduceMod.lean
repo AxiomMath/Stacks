@@ -24,7 +24,7 @@ divisor, and the right-hand side is `Ω^n` of the divisor.
 ## Implementation notes
 
 Both halves already exist and this file only composes them, which is why it is short. The
-exterior power of a base change is `ExteriorAlgebra.exteriorPowerBaseChange`, which holds for an
+exterior power of a base change is `exteriorPower.baseChangeEquiv`, which holds for an
 arbitrary commutative algebra with no flatness hypothesis; the identification of `(R ⧸ I) ⊗_R N`
 with `N ⧸ I · N` is `TensorProduct.quotTensorEquivQuotSMul`.
 
@@ -54,7 +54,7 @@ noncomputable def quotSmulTopEquiv (I : Ideal R) (n : ℕ) :
     ((⋀[R]^n M) ⧸ (I • (⊤ : Submodule R (⋀[R]^n M)))) ≃ₗ[R]
       ⋀[R ⧸ I]^n ((R ⧸ I) ⊗[R] M) :=
   (TensorProduct.quotTensorEquivQuotSMul (⋀[R]^n M) I).symm.trans
-    ((ExteriorAlgebra.exteriorPowerBaseChange R (R ⧸ I) M n).restrictScalars R)
+    ((exteriorPower.baseChangeEquiv R M (R ⧸ I) n).restrictScalars R)
 
 end exteriorPower
 

@@ -100,7 +100,7 @@ theorem exists_algEquiv_extend_separableClosure {k Ω : Type u} [Field k] [Field
     have h1 : (a : Ω) = algebraMap P Ω (algebraMap (separableClosure k Ω) P a) := rfl
     rw [h1, IsAlgClosure.equivOfEquiv_algebraMap, he]
     rfl
-  refine ⟨AlgEquiv.ofRingEquiv (f := φ) fun c => ?_, hφ⟩
+  refine ⟨AlgEquiv.ofCommutes φ fun c => ?_, hφ⟩
   have h := hφ (algebraMap k (separableClosure k Ω) c)
   rw [AlgEquiv.commutes] at h
   exact h

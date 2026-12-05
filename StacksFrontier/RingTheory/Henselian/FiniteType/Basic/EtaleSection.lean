@@ -114,7 +114,7 @@ lemma idem_algEquiv_prod (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Al
     · rw [Ideal.quotientInfEquivQuotientProd_snd]; exact hfactor_alg _ r
   let crea : (S ⧸ (Ideal.span {1 - e} ⊓ Ideal.span {e})) ≃ₐ[R]
       ((S ⧸ Ideal.span {1 - e}) × (S ⧸ Ideal.span {e})) :=
-    AlgEquiv.ofRingEquiv hcre
+    AlgEquiv.ofCommutes cre hcre
   -- identify S ⧸ (inf) with S ⧸ ⊥, then with S
   let eq1 : S ≃ₐ[R] (S ⧸ (⊥ : Ideal S)) := (AlgEquiv.quotientBot R S).symm
   let eq2 : (S ⧸ (⊥ : Ideal S)) ≃ₐ[R] (S ⧸ (Ideal.span {1 - e} ⊓ Ideal.span {e})) :=

@@ -126,7 +126,7 @@ theorem indSmooth_of_ringEquiv (R S A B : Type u) [CommRing R] [CommRing S]
       inv := CommRingCat.ofHom eR.toRingHom
       hom_inv_id := by ext x; simp
       inv_hom_id := by ext x; simp }
-  let E := Under.mapIso baseIso
+  let E := Under.mapIso baseIso.symm
   have hTarget : E.functor.obj (Under.mk (CommRingCat.ofHom (algebraMap R A))) ≅
       Under.mk (CommRingCat.ofHom (algebraMap S B)) := by
     let eAi : CommRingCat.of A ≅ CommRingCat.of B :=

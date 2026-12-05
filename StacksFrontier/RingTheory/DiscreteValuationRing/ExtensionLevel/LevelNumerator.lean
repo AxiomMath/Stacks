@@ -619,7 +619,7 @@ ramified.**
 
 Given `d` with `0 < d` and `Module.finrank K L ≤ d`, if every maximal ideal `m` of
 `integralClosure A L` lying over the maximal ideal of `A` has
-`d ∣ Ideal.ramificationIdx' (𝔪 A) m`, then `L / K` is totally ramified with respect to `A`. -/
+`d ∣ m.ramificationIdx A`, then `L / K` is totally ramified with respect to `A`. -/
 theorem isTotallyRamified_of_dvd_ramificationIdx
     (A K L : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -628,8 +628,7 @@ theorem isTotallyRamified_of_dvd_ramificationIdx
     [Module.Finite K L] [Algebra.IsSeparable K L]
     (d : ℕ) (hd : 0 < d) (hdegree : Module.finrank K L ≤ d)
     (hdiv : ∀ m : Ideal (integralClosure A L), m.IsMaximal →
-      m.LiesOver (IsLocalRing.maximalIdeal A) →
-        d ∣ Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m) :
+      m.LiesOver (IsLocalRing.maximalIdeal A) → d ∣ m.ramificationIdx A) :
     IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K L := by
   classical
   let B := integralClosure A L
@@ -663,12 +662,7 @@ theorem isTotallyRamified_of_dvd_ramificationIdx
   obtain ⟨i₀, hi₀, -⟩ := (hmsiff m).mp hm
   have hepos' : 0 < m.ramificationIdx A := hi₀ ▸ hepos i₀
   have hfpos' : 0 < m.inertiaDeg A := hi₀ ▸ hfpos i₀
-  have hidx : Ideal.ramificationIdx' mA m = m.ramificationIdx A :=
-    Ideal.ramificationIdx'_eq_ramificationIdx mA m (IsDiscreteValuationRing.not_a_field A)
-  have hem : d ≤ m.ramificationIdx A := by
-    have hdvd := hdiv m hm hOver
-    rw [hidx] at hdvd
-    exact Nat.le_of_dvd hepos' hdvd
+  have hem : d ≤ m.ramificationIdx A := Nat.le_of_dvd hepos' (hdiv m hm hOver)
   have hsplit : (∑ i ∈ Finset.univ.erase i₀,
         (ms i).ramificationIdx A * (ms i).inertiaDeg A) +
         (ms i₀).ramificationIdx A * (ms i₀).inertiaDeg A =
@@ -743,8 +737,7 @@ private theorem exists_totallyRamified_adjoin_root_of_coprime_pole
     rw [(AdjoinRoot.powerBasis hg.ne_zero).finrank, AdjoinRoot.powerBasis_dim, ← hQdeg]
     exact Polynomial.natDegree_le_of_dvd hgQ hQne
   have hdiv : ∀ m : Ideal (integralClosure A E), m.IsMaximal →
-      m.LiesOver (IsLocalRing.maximalIdeal A) →
-        P.natDegree ∣ Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
+      m.LiesOver (IsLocalRing.maximalIdeal A) → P.natDegree ∣ m.ramificationIdx A := by
     intro m hm hmOver
     let := hmOver
     exact IsDiscreteValuationRing.natDegree_dvd_ramificationIdx_of_coprime_pole A K E
@@ -757,7 +750,7 @@ private theorem exists_totallyRamified_adjoin_root_of_coprime_pole
     let := hmOver
     have heq := IsDiscreteValuationRing.ramificationIdx_eq_finrank_of_totallyRamified A K E htot m
       hm hmOver
-    have hepos : 0 < Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
+    have hepos : 0 < m.ramificationIdx A := by
       rw [heq]
       exact Module.finrank_pos
     exact le_antisymm hdegree (heq ▸ Nat.le_of_dvd hepos (hdiv m hm hmOver))

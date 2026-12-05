@@ -89,7 +89,7 @@ noncomputable def polySegreHom [Module.Flat k₀ k] :
   haveI : IsScalarTower (MvPolynomial (Fin 3) k₀) (MvPolynomial (Fin 3) k) (segre k) :=
     IsScalarTower.of_algebraMap_eq' rfl
   Algebra.TensorProduct.lift (Algebra.ofId _ _)
-    { segreMap k₀ k with
+    { (segreMap k₀ k).toRingHom with
       commutes' := fun p ↦ segreMap_algebraMap k₀ k p } fun _ _ ↦ .all _ _
 
 /-- `polySegreHom` sends `p ⊗ g` to `p · segreMap k₀ k g`. -/

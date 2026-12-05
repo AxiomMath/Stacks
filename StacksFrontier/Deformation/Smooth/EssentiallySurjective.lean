@@ -124,8 +124,6 @@ section
 open CategoryTheory
 universe u v w uF vF uG vG
 
-set_option backward.isDefEq.respectTransparency.types false
-
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
 /-- A morphism of a category fibered in groupoids lying over an identity is an isomorphism:
@@ -272,6 +270,7 @@ private lemma completionLiftState_zero
   have : q₀.IsHomLift (𝟙 A) i.hom := ha
   exact ⟨⟨x, hx, i.inv, IsHomLift.lift_id_inv q₀ A i⟩⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- A smooth morphism, essentially surjective over the residue field, is
 essentially surjective after completion. -/
 @[stacks 06HN "completion_essentially_surjective"]

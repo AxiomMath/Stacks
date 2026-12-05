@@ -144,7 +144,7 @@ private theorem quotPowSMulEquivQuotPow_transitionMap
     quotPowSMulEquivQuotPow I m (AdicCompletion.transitionMap I S h x) =
       AdicCompletion.transitionMap (I.map (algebraMap R S)) S h
         (quotPowSMulEquivQuotPow I n x) := by
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | _ x =>
       simp only [AdicCompletion.transitionMap, Submodule.factorPow]
       change quotPowSMulEquivQuotPow I m (Submodule.Quotient.mk x) =
@@ -218,13 +218,13 @@ private noncomputable def adicCompletionRestrictEquivOverCompletion
   have hmul (y : S ⧸ (J ^ n • (⊤ : Submodule S S))) :
       (Submodule.Quotient.mk (algebraMap R S r) : S ⧸ (J ^ n • (⊤ : Submodule S S))) * y =
         r • y := by
-    induction y using Quotient.inductionOn' with
+    induction y using Quotient.inductionOn with
     | _ y =>
         change Submodule.Quotient.mk ((algebraMap R S r) * y) = _
         simp [Algebra.smul_def, Ideal.Quotient.mk_eq_mk, Submodule.Quotient.mk''_eq_mk]
   have hscalar :
       (Submodule.Quotient.mk r : R ⧸ (I ^ n • (⊤ : Submodule R R))) • x.val n = r • x.val n := by
-    induction x.val n using Quotient.inductionOn' with
+    induction x.val n using Quotient.inductionOn with
     | _ y => rfl
   have hex : (e x).val n = quotPowSMulEquivQuotPow I n (x.val n) := rfl
   rw [hmul, hex, hscalar]

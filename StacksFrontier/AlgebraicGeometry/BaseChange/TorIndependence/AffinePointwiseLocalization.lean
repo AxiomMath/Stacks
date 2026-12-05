@@ -269,8 +269,9 @@ theorem isLocalization_tensorLocalizationMap (U : Submonoid R) [IsLocalization U
         algebraMap (A ⊗[R] C) L ((algebraMap R A r) ⊗ₜ[R] (1 : C))
       rw [Algebra.TensorProduct.tmul_one_eq_one_tmul]
     exact RingHom.congr_fun this
-  let φ : A₁ ⊗[R₁] C₁ →+* L := (Algebra.TensorProduct.lift (⟨f₁, hf₁⟩ : A₁ →ₐ[R₁] L)
-    (⟨g₁, hg₁⟩ : C₁ →ₐ[R₁] L) (fun _ _ => Commute.all _ _)).toRingHom
+  let φ : A₁ ⊗[R₁] C₁ →+* L := (Algebra.TensorProduct.lift
+    ({ f₁ with commutes' := hf₁ } : A₁ →ₐ[R₁] L) ({ g₁ with commutes' := hg₁ } : C₁ →ₐ[R₁] L)
+    (fun _ _ => Commute.all _ _)).toRingHom
   have hφ : ∀ x, φ (tensorLocalizationMap R R₁ A A₁ C C₁ x) = algebraMap (A ⊗[R] C) L x := by
     intro x
     induction x using TensorProduct.inductionOn with

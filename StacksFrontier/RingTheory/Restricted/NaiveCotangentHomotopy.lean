@@ -1547,7 +1547,7 @@ public theorem completedSubstitutionMinusMap_comp
     obtain ⟨relation, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective element
     apply ULift.ext
     simp only [completedSubstitutionMinusMap, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, ULift.moduleEquiv_apply, ULift.moduleEquiv_symm_apply,
+      LinearEquiv.coe_toLinearMap, ULift.moduleEquiv_apply, ULift.moduleEquiv_symm_apply,
       Algebra.Extension.Cotangent.map_mk]
     rfl
 

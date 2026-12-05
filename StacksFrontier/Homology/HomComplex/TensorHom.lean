@@ -50,7 +50,6 @@ complexes is not available in Mathlib, so `Θ` is constructed explicitly from `c
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
 
 namespace Stacks.HomComplex.TensorHomComparison
@@ -263,8 +262,7 @@ theorem theta_apply (K L M : CochainComplex (ModuleCat R) ℤ) (n p q : ℤ) (h 
     rw [← ModuleCat.hom_ofHom (TensorProduct.lift (thetaBilin K L M p q)), ← key]
     rfl
   rw [key2]
-  simp only [TensorProduct.lift.tmul, thetaBilin, LinearMap.mk₂_apply, Cochain.mk_v,
-    ModuleCat.hom_ofHom]
+  simp only [TensorProduct.lift.tmul, thetaBilin, LinearMap.mk₂_apply]
   rfl
 
 /-- The differential of `Tot(K ⊗ L)` on the summand `K^p ⊗ L^s`, with `p + s = b`, is

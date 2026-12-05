@@ -86,7 +86,7 @@ theorem map_includeRight_map_rid (R T : Type*) [CommRing R] [CommRing T] [Algebr
 noncomputable def ridAlgEquiv (R T : Type*) [CommRing R] [CommRing T] [Algebra R T] (p : R[X]) :
     AdjoinRoot (p.map (Algebra.TensorProduct.includeRight (R := R) (A := T) (B := R)).toRingHom)
       ≃ₐ[T] AdjoinRoot (p.map (algebraMap R T)) :=
-  AlgEquiv.ofRingEquiv (f := AdjoinRoot.mapRingEquiv
+  AlgEquiv.ofCommutes (AdjoinRoot.mapRingEquiv
     (Algebra.TensorProduct.rid R T T).toRingEquiv _ _
     (map_includeRight_map_rid R T p ▸ Associated.refl _)) (fun x => by
       rw [AdjoinRoot.algebraMap_eq', AdjoinRoot.algebraMap_eq', RingHom.comp_apply,
@@ -135,7 +135,7 @@ theorem IsFractionRing.of_ringEquiv_ringEquiv {R S K L : Type*}
     IsFractionRing R L := by
   let : Algebra S L := ((f : K →+* L).comp (algebraMap S K)).toAlgebra
   have : IsFractionRing S L :=
-    IsFractionRing.of_algEquiv (AlgEquiv.ofRingEquiv (f := f) fun _ => rfl)
+    IsFractionRing.of_algEquiv (AlgEquiv.ofCommutes f fun _ => rfl)
   exact IsFractionRing.of_ringEquiv_left e h
 
 /-- If `B` is a local ring integral over a local ring `A`, then `algebraMap A B` is a local

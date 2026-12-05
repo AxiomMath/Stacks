@@ -72,9 +72,10 @@ instance : qcohFiniteLocallyFreeProperty.{u}.IsClosedUnderMapObj where
 
 /-- A quasi-coherent module isomorphic to a finite locally free one is finite locally free. -/
 instance : qcohFiniteLocallyFreeProperty.{u}.IsClosedUnderIsomorphisms where
-  isClosedUnderIsomorphisms _X :=
+  isClosedUnderIsomorphisms X :=
     { of_iso := fun {_M _N} e hM ↦
-        SheafOfModules.IsFiniteLocallyFree.of_iso ((ObjectProperty.ι _).mapIso e) (h := hM) }
+        SheafOfModules.IsFiniteLocallyFree.of_iso ((quasicoherentProperty.prop X).ι.mapIso e)
+          (h := hM) }
 
 /-- The comparison of `Vect(X)` with the finite locally free objects of the category of
 quasi-coherent modules: an isomorphism of categories. -/

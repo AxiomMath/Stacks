@@ -268,7 +268,7 @@ add_to_sga "3 VIIA 3.2" HopfAlgebra
 add_to_sga "3 VIIA 3.2.1" "partial" CategoryTheory.HopfObj.one_antipode
 add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.antipodeAlgHom
 add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.antipodeAlgHomOp
-add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.antipode_mul
+add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.antipode_mul_antidistrib
 add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.antipode_one
 add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.eq_antipode_of_convMul_id_eq_one
 add_to_sga "3 VIIA 3.2.1" "partial" HopfAlgebra.eq_antipode_of_id_convMul_eq_one
@@ -642,7 +642,6 @@ add_to_sga "3 VIIB 2.1" "special case" FormalGroup
 add_to_sga "3 VIIB 2.1" "special case" HopfAlgCat.Hom
 add_to_sga "3 VIIB 2.1" "(iii)" HopfAlgebra
 add_to_sga "3 VIIB 2.1" "(iii), special case" HopfAlgebra.antipodeAlgHom
-add_to_sga "3 VIIB 2.1" "(iii), special case" HopfAlgebra.antipode_mul
 add_to_sga "3 VIIB 2.1" "(iii), special case" HopfAlgebra.antipode_mul_antidistrib
 add_to_sga "3 VIIB 2.1" "(iii), special case" HopfAlgebra.antipode_mul_distrib
 add_to_sga "3 VIIB 2.1" "(iii), special case" HopfAlgebra.antipode_one

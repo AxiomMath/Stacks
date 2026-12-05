@@ -323,7 +323,7 @@ add_to_ega "I 2.4.2" "special case" AlgebraicGeometry.Scheme.stalkClosedPointTo_
 add_to_ega "I 2.4.2" AlgebraicGeometry.instCanonicallyOverSpecStalkCommRingCatPresheaf
 add_to_ega "I 2.4.2" "partial" AlgebraicGeometry.instIsPreimmersionFromSpecStalk
 add_to_ega "I 2.4.2" AlgebraicGeometry.instOverSpecStalkCommRingCatPresheaf
-add_to_ega "I 2.4.2" "special case" AlgebraicGeometry.isIso_SpecMap_stakMap_localization
+add_to_ega "I 2.4.2" "special case" AlgebraicGeometry.isIso_specMap_stalkMap_localization
 add_to_ega "I 2.4.4" "partial" AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk
 add_to_ega "I 2.4.4" "partial" AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk_assoc
 add_to_ega "I 2.4.4" "partial" AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo

@@ -117,7 +117,7 @@ theorem cechTermZeroEquivFree_naturality (g : M →ₗ[R] N) (x : Cech.cechTerm 
     refine DirectSum.linearMap_ext R fun s => LinearMap.ext fun y => ?_
     obtain rfl : s = default := Subsingleton.elim _ _
     rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.coe_coe, Cech.cechTermMap_lof,
+      LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, Cech.cechTermMap_lof,
       cechTermZeroEquivFree_lof, cechTermZeroEquivFree_lof]
     exact cechModEmptyEquivFree_naturality f g y
   exact LinearMap.congr_fun h x

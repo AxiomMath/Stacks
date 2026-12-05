@@ -481,8 +481,7 @@ theorem inverseRotatedAssociatedTriangle_iso_invRotate
       exact hFirst
     rw [he₁] at hp
     rw [hp]
-    simp only [Int.reduceNeg, Functor.id_obj, Functor.comp_obj, shiftEquiv'_unitIso,
-      Iso.symm_inv]
+    simp only [Int.reduceNeg, Functor.id_obj, shiftEquiv'_unitIso, Iso.symm_inv]
     exact (congrArg (fun q => -q) (Category.id_comp _)).trans (Category.id_comp _).symm
   refine ⟨Pretriangulated.Triangle.isoMk U T.invRotate e₁ (Iso.refl _) (Iso.refl _)
     ?_ ?_ ?_⟩

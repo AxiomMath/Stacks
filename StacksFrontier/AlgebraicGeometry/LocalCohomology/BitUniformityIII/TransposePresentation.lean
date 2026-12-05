@@ -221,13 +221,13 @@ theorem range_dualIncl : LinearMap.range P.dualIncl = LinearMap.ker P.transD := 
   · rintro ⟨lam, rfl⟩
     have : P.π.dualMap lam ∈ LinearMap.ker P.d.dualMap := hker ▸ ⟨lam, rfl⟩
     simp only [LinearMap.mem_ker, transD, dualIncl, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at this ⊢
+      LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at this ⊢
     rw [this, map_zero]
   · intro hv
     obtain ⟨lam, hlam⟩ : (finDualEquiv P.r₀).symm v ∈ LinearMap.range P.π.dualMap := by
       rw [← hker]
       simp only [LinearMap.mem_ker, transD, LinearMap.coe_comp, Function.comp_apply,
-        LinearEquiv.coe_coe] at hv ⊢
+        LinearEquiv.coe_toLinearMap] at hv ⊢
       exact (finDualEquiv P.r₁).map_eq_zero_iff.mp hv
     exact ⟨lam, by simp [dualIncl, hlam]⟩
 
@@ -307,7 +307,7 @@ theorem finTranspose_comp {r s t : ℕ} (g : (Fin s → R) →ₗ[R] (Fin t → 
     (g' : (Fin r → R) →ₗ[R] (Fin s → R)) :
     finTranspose (g ∘ₗ g') = finTranspose g' ∘ₗ finTranspose g := by
   refine LinearMap.ext fun w => ?_
-  simp only [finTranspose, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [finTranspose, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rfl
 

@@ -591,10 +591,10 @@ theorem exists_familyBaseChange {N : PresheafOfModules.{y} R} {T : C} {ιi : Typ
         N.restrictₛₗ (s₃ i j k).op (f i j ((b ⊗ₜ[A] c) ⊗ₜ[A] n)) =
           f₃ i j k ((b ⊗ₜ[A] (c ⊗ₜ[A] (1 : Bi k))) ⊗ₜ[A] n) := by
   let ψA : ∀ i j, Bi i ⊗[A] Bi j ≃ₐ[A] D i j := fun i j =>
-    AlgEquiv.ofRingEquiv (f := ψ i j) fun a => by
+    AlgEquiv.ofCommutes (ψ i j) fun a => by
       rw [Algebra.TensorProduct.algebraMap_apply, hψ, map_one, mul_one, AlgHom.commutes]
   let ψ₃A : ∀ i j k, Bi i ⊗[A] D j k ≃ₐ[A] E i j k := fun i j k =>
-    AlgEquiv.ofRingEquiv (f := ψ₃ i j k) fun a => by
+    AlgEquiv.ofCommutes (ψ₃ i j k) fun a => by
       rw [Algebra.TensorProduct.algebraMap_apply, hψ₃, map_one, mul_one, AlgHom.commutes]
   let Ψ : ∀ i j k, Bi i ⊗[A] (Bi j ⊗[A] Bi k) ≃ₐ[A] E i j k := fun i j k =>
     (Algebra.TensorProduct.congr (AlgEquiv.refl (R := A) (A₁ := Bi i)) (ψA j k)).trans

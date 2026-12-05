@@ -40,8 +40,6 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 variable {X : Scheme.{u}}
 
 attribute [local instance]

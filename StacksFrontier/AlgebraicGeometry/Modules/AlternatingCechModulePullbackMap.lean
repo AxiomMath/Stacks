@@ -89,7 +89,7 @@ def alternatingCechModuleComplexPullbackMap :
     (fun p ↦ by
       rw [alternatingCechModuleComplex_d, alternatingCechModuleComplex_d]
       ext s
-      exact Subtype.ext (cochainBaseChange_cechD g U U' (Equiv.refl I) F hU' p s.val))
+      exact Subtype.ext (cochainBaseChange_cechD g U U' (Equiv.refl I) F hU' p s.val).symm)
 
 /-- In degree `p`, the morphism `alternatingCechModuleComplexPullbackMap` sends a cochain `s` to
 the cochain whose underlying cochain is `cochainBaseChange` of the underlying cochain of `s`. -/

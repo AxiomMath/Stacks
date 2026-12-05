@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.PerfectRetract
 public import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.CompactLocal
 public import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.QcqsCompactGeneration

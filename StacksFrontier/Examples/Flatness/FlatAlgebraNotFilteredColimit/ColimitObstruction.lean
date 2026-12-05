@@ -399,7 +399,7 @@ lemma exists_stage_hom_of_finitePresentation {A : Type u} [CommRing A]
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
       Function.comp_apply, constAlgebraMap] at hr
     exact hr
-  exact ⟨i, ⟨CommAlgCat.ofHom ⟨g'.hom, h⟩⟩⟩
+  exact ⟨i, ⟨CommAlgCat.ofHom { g'.hom with commutes' := h }⟩⟩
 
 end Stacks.Examples.FlatAlgebraNotFilteredColimit
 

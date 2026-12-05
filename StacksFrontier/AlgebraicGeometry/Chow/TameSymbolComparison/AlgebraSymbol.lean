@@ -263,11 +263,10 @@ noncomputable def singletonQuotientEquivProd (a b : S) (h : IsCoprime a b) :
   let e := (Ideal.quotEquivOfEq (Ideal.span_singleton_mul_span_singleton a b).symm).trans
     (Ideal.quotientMulEquivQuotientProd (Ideal.span {a}) (Ideal.span {b})
       ((Ideal.isCoprime_span_singleton_iff a b).mpr h))
-  exact { e with
-    commutes' := fun r => by
-      apply Prod.ext <;>
-        simp [e, Ideal.quotientMulEquivQuotientProd_fst,
-          Ideal.quotientMulEquivQuotientProd_snd, ← Ideal.Quotient.mk_algebraMap] }
+  exact AlgEquiv.ofCommutes e fun r => by
+    apply Prod.ext <;>
+      simp [e, Ideal.quotientMulEquivQuotientProd_fst,
+        Ideal.quotientMulEquivQuotientProd_snd, ← Ideal.Quotient.mk_algebraMap]
 
 /-- The Chinese remainder isomorphism sends the class of `x` to the pair of its classes. -/
 theorem singletonQuotientEquivProd_mk (a b : S) (h : IsCoprime a b) (x : S) :
@@ -314,7 +313,7 @@ theorem finiteAlgebraSymbol_of_isCoprime [IsLocalRing R]
     apply LinearMap.ext
     intro x
     dsimp only [LinearMap.comp_apply, singletonQuotientMul, LinearMap.mulLeft_apply,
-      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_coe]
+      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_toLinearMap]
     rw [he_mul, hea]
     simp only [Prod.mul_def, zero_mul]
     rfl
@@ -324,7 +323,7 @@ theorem finiteAlgebraSymbol_of_isCoprime [IsLocalRing R]
     apply LinearMap.ext
     intro x
     dsimp only [LinearMap.comp_apply, singletonQuotientMul, LinearMap.mulLeft_apply,
-      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_coe]
+      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_toLinearMap]
     rw [he_mul, heb]
     simp only [Prod.mul_def]
     simp [ea, singletonQuotientMulEquiv_apply, singletonQuotientMul]
@@ -573,7 +572,7 @@ theorem singletonQuotientKerMulEquivOfEq_intertwine (d a b x : S)
   | _ y =>
     induction y using Submodule.Quotient.induction_on with
     | _ y =>
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hf]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hf]
       change singletonQuotientKerMulEquivOfEq (R := R) d a b hab hb
         (Submodule.Quotient.mk (Ideal.Quotient.mk _ (x * y))) = _
       rw [singletonQuotientKerMulEquivOfEq_mk]

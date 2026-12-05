@@ -70,7 +70,7 @@ def rescale : PoincarePairingSetup.{u, v, w} k F where
           (LinearEquiv.smulOfUnit (c ^ (S.dimension X : ℤ))).toLinearMap
           (LinearEquiv.refl F _).toLinearMap := by
       ext x y
-      simp only [LinearMap.smul_apply, LinearMap.compl₁₂_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.smul_apply, LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.refl_apply]
       change _ = ((S.H X).tracePairing (S.dimension X) (S.integration X) i)
         ((c ^ (S.dimension X : ℤ)) • x) y

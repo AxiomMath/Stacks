@@ -47,7 +47,6 @@ isomorphism `u₁ ≅ u₂` in `U`.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory.Limits.CategoricalPullback
 
 /-- The first components of the two directions of an isomorphism of a categorical pullback are

@@ -677,11 +677,7 @@ open CategoryTheory.Pretriangulated
 
 universe w
 
--- The witness diagram of quotients and the `Hom`-functor comparison maps below are
--- semireducible, and the `change`/`simp` steps acting on them close only under the pre-4.x
--- defeq transparency behaviour.
 set_option backward.isDefEq.respectTransparency false
-
 /-! ### Finiteness from injectivity of the Hom comparison map -/
 
 /-- For a finite subset `E` of a module `N`, the submodule of `N` it generates. -/

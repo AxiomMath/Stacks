@@ -59,10 +59,9 @@ theorem AlgEquiv.ker_restrictNormalHom_eq_image_restrictScalarsHom
     (AlgEquiv.restrictNormalHom K).ker =
       (AlgEquiv.restrictScalarsHom F (S := K) (A := L)).range := by
   refine Subgroup.ext fun σ ↦ ⟨fun hσ ↦ ?_, ?_⟩
-  · let σ' : Gal(L/K) :=
-    { __ := σ
-      commutes' x := by simpa using congr(algebraMap K L ($hσ x)) }
-    exact ⟨σ', by ext; simp [σ']⟩
+  · let σ' : Gal(L/K) := .ofCommutes σ.toRingEquiv fun x ↦ by
+      simpa using congr(algebraMap K L ($hσ x))
+    exact ⟨σ', by ext; simp [σ', AlgEquiv.ofCommutes_apply]⟩
   · rintro ⟨τ, rfl⟩
     exact restrictNormal_restrictScalars_aux τ
 

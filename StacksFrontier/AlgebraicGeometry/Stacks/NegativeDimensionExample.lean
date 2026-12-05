@@ -77,8 +77,7 @@ theorem smooth_additiveGroupBaseChange_hom (S : Scheme.{u}) :
 `ℤ[X] ⊗_ℤ k ≅ k[X]`, whose Krull dimension is `dim k + 1 = 1`. -/
 theorem topologicalKrullDim_additiveGroupBaseChange_field (k : Type u) [Field k] :
     topologicalKrullDim (additiveGroupBaseChange (Spec (.of k))) = 1 := by
-  let : Algebra (ULift.{u} ℤ) k :=
-    ((Int.castRingHom k).comp ULift.ringEquiv.toRingHom).toAlgebra
+  let : Algebra (ULift.{u} ℤ) k := ULift.algebra' ℤ k
   have h2 : specULiftZIsTerminal.from (Spec (.of k)) =
       Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) :=
     specULiftZIsTerminal.hom_ext _ _

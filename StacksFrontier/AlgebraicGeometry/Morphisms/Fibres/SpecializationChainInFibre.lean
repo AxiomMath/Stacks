@@ -220,7 +220,7 @@ theorem trdeg_fiberResidueField_eq_trdeg_residueField (f : X ⟶ S) (x : X) :
         (f.fiber (f x)).Γevaluation (f.asFiber x)) = _
     rw [Iso.hom_inv_id, Category.id_comp]
     rfl
-  exact AlgEquiv.trdeg_eq (R := k) <| AlgEquiv.ofRingEquiv (f := fiberResidueFieldEquiv f x) (by
+  exact AlgEquiv.trdeg_eq (R := k) <| AlgEquiv.ofCommutes (fiberResidueFieldEquiv f x) (by
       intro z
       have hh : CommRingCat.ofHom ((fiberResidueFieldEquiv f x).toRingHom.comp
           (algebraMap k ((f.fiber (f x)).residueField (f.asFiber x)))) =

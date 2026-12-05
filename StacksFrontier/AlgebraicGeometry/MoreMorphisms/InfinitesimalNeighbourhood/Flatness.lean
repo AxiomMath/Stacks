@@ -271,8 +271,7 @@ private theorem flat_quotient_of_flat_tensor
     Module.Flat (R ⧸ I) (S ⧸ (I • (⊤ : Submodule R S))) := by
   let e₀ := RingHom.quotientKerEquivOfSurjective (f := algebraMap R Q) hQ
   let eQring : (R ⧸ I) ≃+* Q := (Ideal.quotEquivOfEq hker.symm).trans e₀
-  let eQ : (R ⧸ I) ≃ₐ[R] Q :=
-    { eQring with commutes' := fun r => by simp [eQring, e₀] }
+  let eQ : (R ⧸ I) ≃ₐ[R] Q := AlgEquiv.ofCommutes eQring fun r => by simp [eQring, e₀]
   let T₀ := TensorProduct R S (R ⧸ I)
   let T := TensorProduct R S Q
   let eTensor : T₀ ≃ₐ[S] T :=

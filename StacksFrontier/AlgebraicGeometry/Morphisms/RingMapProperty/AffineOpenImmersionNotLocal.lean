@@ -208,10 +208,10 @@ private lemma not_isOpenImmersion_diag (k : Type u) [Field k] : ¬ (diag k).IsOp
   let : Algebra k (Localization.Away (diag k f)) :=
     ((algebraMap (k × k) (Localization.Away (diag k f))).comp (diag k)).toAlgebra
   have : IsLocalization.Away f (Localization.Away (diag k f)) := hloc
-  have e₁ : k ≃ₐ[k] Localization.Away (diag k f) := IsLocalization.atUnit k _ f hfu
+  have e₁ := IsLocalization.atUnit k (Localization.Away (diag k f)) f hfu
   have e₂ : (k × k) ≃ₐ[k × k] Localization.Away (diag k f) :=
     IsLocalization.atUnit (k × k) _ (diag k f) (hfu.map (diag k))
-  let E : k ≃+* k × k := e₁.toRingEquiv.trans e₂.toRingEquiv.symm
+  let E : k ≃+* k × k := (e₁ : k ≃+* _).trans e₂.toRingEquiv.symm
   have hidem : E.symm ((1 : k), (0 : k)) * E.symm ((1 : k), (0 : k))
       = E.symm ((1 : k), (0 : k)) := by
     rw [← map_mul]

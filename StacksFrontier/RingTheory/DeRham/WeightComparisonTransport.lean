@@ -116,10 +116,9 @@ private theorem injective_mapExteriorPower_of_algebraMap_eq {A' : Type u} [CommR
     (he : algebraMap A' B = e.toRingHom) (p : ℕ) :
     Function.Injective (mapExteriorPower R A' B p) := by
   let e' : A' ≃ₐ[R] B :=
-    { e with
-      commutes' := fun r ↦ by
-        change e.toRingHom _ = _
-        rw [← he, ← IsScalarTower.algebraMap_apply] }
+    AlgEquiv.ofCommutes e fun r ↦ by
+      change e.toRingHom _ = _
+      rw [← he, ← IsScalarTower.algebraMap_apply]
   have := isIso_deRhamComplexMap_of_algEquiv R e' he
   exact (ConcreteCategory.bijective_of_isIso ((deRhamComplexMap R A' B).f p)).1
 

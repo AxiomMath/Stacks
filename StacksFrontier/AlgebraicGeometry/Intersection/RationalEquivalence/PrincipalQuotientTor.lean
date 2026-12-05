@@ -134,7 +134,7 @@ noncomputable def kerRTensorSubtypeEquiv (ht : IsSMulRegular B t) :
     apply TensorProduct.ext'
     intro j m
     obtain ⟨b, rfl⟩ := (spanSingletonEquiv t ht).surjective j
-    simp only [e, LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_coe,
+    simp only [e, LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_toLinearMap,
       LinearEquiv.trans_apply, TensorProduct.congr_tmul, LinearEquiv.refl_apply,
       TensorProduct.lid_tmul, LinearEquiv.symm_apply_apply, Submodule.subtype_apply,
       spanSingletonEquiv_apply, LinearMap.lsmul_apply, mul_smul]

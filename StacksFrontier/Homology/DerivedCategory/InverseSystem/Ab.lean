@@ -177,10 +177,7 @@ namespace Construction
 
 open DerivedCategory
 
--- the definitional identifications of `liftDeg`/`liftCpx` with the chosen complexes `cpx`
--- are only reducible-transparency defeq
 set_option backward.isDefEq.respectTransparency false
-
 variable (K : ℕᵒᵖ ⥤ DerivedCategory Ab.{u})
 
 /-- The successor transition morphism `K(op (n+1)) ⟶ K(op n)` of the system. -/

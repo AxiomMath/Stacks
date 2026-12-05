@@ -139,6 +139,15 @@ def transPart (T : M.Family) (p : D.AffineIdx) (q : M.transIdx T) : Set Γ(M.F p
   M.castPart p ⟨(D.j q.1).2, q.2.2.1.val⟩
     {M.transitionSection q.1 q.2.1.val q.2.2.1.val.val q.2.2.1.property q.2.2.2.val}
 
+/-- The transition along `φ` of the section indexed by `q` lies in the part placed at the index
+of the target affine open. -/
+theorem transitionSection_mem_transPart (T : M.Family) (q : M.transIdx T) :
+    M.transitionSection q.1 q.2.1.val q.2.2.1.val.val q.2.2.1.property q.2.2.2.val ∈
+      M.transPart T ⟨(D.j q.1).2, q.2.2.1.val⟩ q :=
+  -- The singleton is stated over the sections at `(D.j q.1).2`: unifying in the other direction
+  -- puts the sigma-indexed section type on the left and costs seconds.
+  ⟨rfl, (Set.mem_singleton _ : _ ∈ ({_} : Set Γ(M.F (D.j q.1).2, q.2.2.1.val.val)))⟩
+
 /-- The chosen expression, as transitions along `φ`, of the section indexed by `q`, placed at the
 index of the source affine open. -/
 def transExprPart
@@ -281,10 +290,8 @@ theorem transitionSection_mem_saturation (φ : D.Φ) (U : (D.X (D.j φ).1).affin
     {a : Γ(M.F (D.j φ).1, U.val)} (ha : a ∈ M.saturation g gT S ⟨(D.j φ).1, U⟩) :
     M.transitionSection φ U.val V.val h a ∈ M.saturation g gT S ⟨(D.j φ).2, V⟩ := by
   obtain ⟨n, hn⟩ := Set.mem_iUnion.mp ha
-  refine M.mem_saturation_of_mem_step g gT S
-    (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨⟨φ, U, ⟨V, h⟩, ⟨a, hn⟩⟩, ?_⟩)))
-  rw [transPart, castPart_self]
-  rfl
+  exact M.mem_saturation_of_mem_step g gT S (Or.inl (Or.inr (Set.mem_iUnion.mpr
+    ⟨⟨φ, U, ⟨V, h⟩, ⟨a, hn⟩⟩, M.transitionSection_mem_transPart _ ⟨φ, U, ⟨V, h⟩, ⟨a, hn⟩⟩⟩)))
 
 /-- The closure contains the chosen expressions, as transitions, of each of its own sections. -/
 theorem transChoice_subset_saturation (φ : D.Φ) (U : (D.X (D.j φ).1).affineOpens)
@@ -293,8 +300,8 @@ theorem transChoice_subset_saturation (φ : D.Φ) (U : (D.X (D.j φ).1).affineOp
     gT φ U V m ⊆ M.saturation g gT S ⟨(D.j φ).1, U⟩ := by
   obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hm
   intro y hy
-  refine M.mem_saturation_of_mem_step g gT S (Or.inr (Set.mem_iUnion.mpr ⟨⟨φ, U, V, ⟨m, hn⟩⟩, ?_⟩))
-  rwa [transExprPart, castPart_self]
+  exact M.mem_saturation_of_mem_step g gT S
+    (Or.inr (Set.mem_iUnion.mpr ⟨⟨φ, U, V, ⟨m, hn⟩⟩, ⟨rfl, hy⟩⟩))
 
 /-! ### The two compatibility conditions -/
 

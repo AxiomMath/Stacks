@@ -207,7 +207,6 @@ public noncomputable def idealPowerSystem
 section IdealPowerProIso
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The Koszul differential with codomain restricted to an ideal containing the sequence. -/
 private noncomputable def koszulIdealDifferential
     {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A)
@@ -1969,7 +1968,6 @@ private lemma koszul_tensorRight_hasProInverse
 open CategoryTheory.MonoidalCategory HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
-
 omit [IsNoetherianRing A] in
 /-- Tensoring a complex with a module placed in degree `0` is, degreewise, tensoring with that
 module. -/
@@ -2672,8 +2670,6 @@ private lemma derivedReductionProjection_mk
   rw [reductionProjection_homologyMap_mk I K i x y hxy]
   rfl
 
-set_option maxHeartbeats 2000000 in
--- The concrete quotient systems in the Artin–Rees comparison have large dependent types.
 private lemma exists_reductionHomologyComparison
     (I : Ideal A) (K : CochainComplex (ModuleCat.{u} A) ℤ)
     (hK : ∀ i : ℤ, Module.Finite A (K.X i)) (i : ℤ) :
@@ -3440,11 +3436,11 @@ private def derivedToIdealPowerNatTrans
       idealPowerSystem M I (idealPowerComplexTransition M I) :=
   NatTrans.ofOpSequence (derivedToIdealPowerMap D symmetry M I)
     (fun n => by
-      convert Stacks.AdicSystem.IdealPowerTensorComparison.derivedToIdealPowerMap_naturality D
+      dsimp only [idealPowerSystem]
+      rw [Functor.ofOpSequence_map_homOfLE_succ]
+      exact Stacks.AdicSystem.IdealPowerTensorComparison.derivedToIdealPowerMap_naturality D
         symmetry M I n
-        (idealPowerComplexTransition M I n) (idealPowerComplexTransition_comp M I n)
-        using 1
-      simp [derivedTensorIdealSystem, idealPowerSystem])
+        (idealPowerComplexTransition M I n) (idealPowerComplexTransition_comp M I n))
 
 private lemma derivedToIdealPowerNatTrans_app
     (D : DerivedTensorData.DerivedTensorProduct A) (symmetry : D.tensor ≅ D.tensor.flip)

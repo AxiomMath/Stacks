@@ -109,7 +109,7 @@ theorem surjective_awayMapAdd
   have hfg : f * g ∈ 𝒜 2 := by simpa using SetLike.mul_mem_graded hf hg
   obtain ⟨k, a, ha, rfl⟩ := Away.mk_surjective 𝒜 hfg w
   obtain ⟨z, hz⟩ := exists_awayMapAdd_val_eq 𝒜 hf hg hspan (k • 2) a ha 0 0 k
-    (by simp [smul_eq_mul, mul_comm])
+    (by simp [mul_comm])
   refine ⟨z, val_injective _ ?_⟩
   rw [hz, Away.val_mk]
   simp

@@ -232,7 +232,7 @@ public theorem lid_mem_twistGrading {S : Type u} {σ : Type w} [CommRing S] [Set
   refine map_mem_of_mem_tensorGrading _ _ _ _ i (fun p q hpq m hm n hn => ?_) hz
   have h := mul_mem_integerGrading 𝒮 hm hn
   rw [show p + a + (q + b) = i + (a + b) from by omega] at h
-  simpa only [LinearEquiv.coe_coe, TensorProduct.lid_tmul, smul_eq_mul] using h
+  simpa only [LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul, smul_eq_mul] using h
 
 /-- The right unitor takes the graded tensor product of `M` and the `a`-th twist of the
 regular module into the shifted grading of `M(a)`. This is the degree-preservation statement
@@ -246,7 +246,7 @@ public theorem rid_mem_shiftedGrading {S : Type u} {σ : Type w} [CommRing S] [S
     (hz : z ∈ tensorGrading 𝒨 (twistGrading (S := S) 𝒮 a) i) :
     (TensorProduct.rid S M).toLinearMap z ∈ shiftedGrading 𝒨 a i := by
   refine map_mem_of_mem_tensorGrading _ _ _ _ i (fun p q hpq m hm n hn => ?_) hz
-  rw [LinearEquiv.coe_coe, TensorProduct.rid_tmul]
+  rw [LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul]
   obtain rfl | ⟨hq, hn'⟩ := eq_zero_or_mem_of_mem_integerGrading 𝒮 hn
   · simp
   have h := SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) hn' hm

@@ -291,10 +291,9 @@ theorem isWeakSolution_self
       Algebra.TensorProduct.includeLeft_apply] using
       (show eQ (eT.symm x) = Ideal.Quotient.mk _ (x ⊗ₜ[K] 1) from rfl)
   let eLB : L ≃ₐ[B] D.L₁ :=
-    { eL.toRingEquiv with
-      commutes' := fun b => by
-        change eL (algebraMap B L b) = algebraMap B D.L₁ b
-        rw [heL, ← IsScalarTower.algebraMap_apply B L D.L₁] }
+    AlgEquiv.ofCommutes eL.toRingEquiv fun b => by
+      change eL (algebraMap B L b) = algebraMap B D.L₁ b
+      rw [heL, ← IsScalarTower.algebraMap_apply B L D.L₁]
   let : IsIntegralClosure B B D.L₁ :=
     IsIntegralClosure.of_algEquiv B eLB (fun b => by
       change algebraMap B D.L₁ b = eL (algebraMap B L b)
@@ -449,10 +448,15 @@ theorem isWeaklyUnramified_of_extensionLevel_eq_zero
   let q := (IsLocalRing.maximalIdeal C).comap e.toRingHom
   have hq : q.IsMaximal := Ideal.comap_isMaximal_of_surjective e.toRingHom e.surjective
   obtain ⟨_, hqidx, _⟩ := hunram q hq
-  have hidx : (IsLocalRing.maximalIdeal B).ramificationIdx'
-      (IsLocalRing.maximalIdeal C) = 1 := by
-    rwa [← Ideal.ramificationIdx'_comap_eq (IsLocalRing.maximalIdeal B) e]
-  exact (Stacks.DiscreteValuationRing.Ramification.ramificationIdx_def B C).trans hidx
+  have hidx : (IsLocalRing.maximalIdeal C).ramificationIdx B = 1 := by
+    let : Algebra (integralClosure B M) C := e.toRingHom.toAlgebra
+    have : IsScalarTower B (integralClosure B M) C := IsScalarTower.of_algHom e.toAlgHom
+    have : Module.Flat (integralClosure B M) C := RingHom.Flat.of_bijective e.bijective
+    have : (IsLocalRing.maximalIdeal C).LiesOver q := ⟨rfl⟩
+    rw [Ideal.ramificationIdx_tower (R := B) q (IsLocalRing.maximalIdeal C), hqidx, one_mul]
+    exact ramificationIdx_eq_one_of_map_under_eq _ C _
+      (Ideal.map_comap_of_surjective _ e.surjective _)
+  exact (IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx B C).trans hidx
 
 /-- A finite extension of DVRs inherits completeness from its base.
 

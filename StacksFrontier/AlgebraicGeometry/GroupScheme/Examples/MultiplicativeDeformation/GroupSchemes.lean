@@ -406,8 +406,8 @@ through the group object it carries and through the pullback cone itself. Identi
 presentations is a matter of unfolding definitions, which the elaborator does only with the
 transparency check switched off; the same option is used for the same reason in Mathlib's own
 `AlgebraicGeometry.Limits` and `CategoryTheory.Comma.Over.Pullback`. -/
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 private noncomputable def constantComponentsIsColimit :
     IsColimit (Cofan.mk _ (fun j : Multiplicative (ZMod ℓ) =>
       (constantComponentOver (A := A) ℓ j).left)) := by

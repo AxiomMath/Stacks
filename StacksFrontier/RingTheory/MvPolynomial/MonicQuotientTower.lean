@@ -303,10 +303,11 @@ over the lower quotient by `MonicQuotientTower.bwd_algebraMap` and
 the adjoined root. -/
 private theorem fwd_comp_bwd (f : Fin (n + 1) → Polynomial R) :
     (fwd f).comp (bwd f) = AlgHom.id R (AdjoinRoot (stepPoly f)) := by
-  have hθ : (⟨((fwd f).comp (bwd f)).toRingHom, fun c => by
-        change fwd f (bwd f (algebraMap (MonicQuot fun i : Fin n => f i.succ)
-            (AdjoinRoot (stepPoly f)) c)) = _
-        rw [bwd_algebraMap, fwd_lowerHom]⟩ :
+  have hθ : ({ ((fwd f).comp (bwd f)).toRingHom with
+        commutes' := fun c => by
+          change fwd f (bwd f (algebraMap (MonicQuot fun i : Fin n => f i.succ)
+              (AdjoinRoot (stepPoly f)) c)) = _
+          rw [bwd_algebraMap, fwd_lowerHom] } :
       AdjoinRoot (stepPoly f) →ₐ[MonicQuot fun i : Fin n => f i.succ] AdjoinRoot (stepPoly f))
       = AlgHom.id _ _ := by
     refine AdjoinRoot.algHom_ext ?_

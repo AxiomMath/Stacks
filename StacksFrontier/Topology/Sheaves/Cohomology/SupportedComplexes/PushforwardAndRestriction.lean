@@ -202,12 +202,6 @@ lemma isZero_sheafOfModules_of_stalk_isZero
     IsZero M := by
   let f : M ⟶ (0 : SheafOfModules.{u} O) := 0
   have hf : IsIso f := isIso_of_stalk_isIso O f fun x => by
-    let : HasZeroMorphisms (TopCat.Presheaf AddCommGrpCat.{u} X) :=
-      inferInstanceAs (HasZeroMorphisms ((Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}))
-    have hpres : (toAb O).PreservesZeroMorphisms := by
-      change (SheafOfModules.forget O ⋙ PresheafOfModules.toPresheaf O.obj).PreservesZeroMorphisms
-      infer_instance
-    let := hpres
     apply (hM x).isIso
     exact Functor.map_isZero _ (Functor.map_isZero (toAb O) (isZero_zero _))
   exact (isZero_zero _).of_iso (asIso f)

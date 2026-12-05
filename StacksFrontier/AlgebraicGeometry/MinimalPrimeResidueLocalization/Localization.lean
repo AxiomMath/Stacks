@@ -72,7 +72,7 @@ public theorem isLocalization_minimalPrimeResidueFieldProduct (hA : (minimalPrim
   have : IsLocalization (Algebra.algebraMapSubmonoid (minimalPrimeResidueFieldProduct A) M)
       (disjointResidueFieldProduct A M) := isLocalization_disjointResidueFieldProduct A M hA
   exact IsLocalization.isLocalization_of_algEquiv _
-    (AlgEquiv.ofRingEquiv (f := (residueFieldProductRingEquivDisjoint A M Aₘ).symm) fun _ ↦ rfl)
+    (AlgEquiv.ofCommutes (residueFieldProductRingEquivDisjoint A M Aₘ).symm fun _ ↦ rfl)
 
 end Stacks.MinimalPrimeResidueLocalization
 

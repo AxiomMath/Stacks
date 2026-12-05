@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Product
+public import Mathlib.LinearAlgebra.ExteriorPower.BaseChange
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Crystalline.Differentials.BaseChange
 public import StacksFrontier.RingTheory.Flat.UniversallyInjective
@@ -255,11 +256,11 @@ variable (pi' : Ω[B'⁄A'] →ₗ[B'] Omega')
 noncomputable def formBaseInclusion (p : ℕ) :
     B' ⊗[B] (⋀[B]^p Omega) →ₗ[B'] (⋀[B']^p Omega') :=
   (exteriorPower.map p (baseFormInclusion pi' psi z dec)).comp
-    (exteriorScalarEquiv B B' Omega p).toLinearMap
+    (exteriorPower.baseChangeEquiv B Omega B' p).toLinearMap
 
 private noncomputable def formBaseProjection (p : ℕ) :
     (⋀[B']^p Omega') →ₗ[B'] B' ⊗[B] (⋀[B]^p Omega) :=
-  (exteriorScalarEquiv B B' Omega p).symm.toLinearMap.comp
+  (exteriorPower.baseChangeEquiv B Omega B' p).symm.toLinearMap.comp
     (exteriorPower.map p (baseFormProjection pi' psi z dec))
 
 omit [SMulCommClass A' B B'] in
@@ -275,7 +276,7 @@ private theorem formBaseInclusion_tmul_ιMulti (p : ℕ) (f : B') (v : Fin p →
     formBaseInclusion pi' psi z dec p (f ⊗ₜ[B] exteriorPower.ιMulti B p v) =
       f • exteriorPower.ιMulti B' p (psi ∘ v) := by
   simp only [formBaseInclusion, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-    exteriorScalarEquiv_tmul_ιMulti, map_smul, exteriorPower.map_apply_ιMulti]
+    exteriorPower.baseChangeEquiv_tmul_ιMulti, map_smul, exteriorPower.map_apply_ιMulti]
   congr 2
   funext i
   exact (dec.equiv_tmul 1 (v i)).trans (one_smul _ _)
@@ -311,7 +312,7 @@ theorem coefficientInclusion_tmul_ιMulti (p : ℕ) (f : B') (m : M)
 
 noncomputable def formRankOneProjection (p : ℕ) :
     (⋀[B']^(p + 1) Omega') →ₗ[B'] B' ⊗[B] (⋀[B]^p Omega) :=
-  (exteriorScalarEquiv B B' Omega p).symm.toLinearMap.comp
+  (exteriorPower.baseChangeEquiv B Omega B' p).symm.toLinearMap.comp
     ((((-1 : B') ^ p) • exteriorPower_extractRankOne B' (B' ⊗[B] Omega) p).comp
       (exteriorPower.map (p + 1) dec.equiv.symm.toLinearMap))
 
@@ -380,9 +381,9 @@ private theorem formRankOneProjection_ιMulti_cons_dz
   simp only [formRankOneProjection, LinearMap.comp_apply, exteriorPower.map_apply_ιMulti,
     heq, LinearMap.smul_apply, exteriorPower_extractRankOne_cons_inr_one]
   rw [smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
-  apply (exteriorScalarEquiv B B' Omega p).injective
+  apply (exteriorPower.baseChangeEquiv B Omega B' p).injective
   simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
-    exteriorScalarEquiv_tmul_ιMulti, one_smul]
+    exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul]
 
 omit [SMulCommClass A' B B'] in
 theorem coefficientRankOneProjection_base

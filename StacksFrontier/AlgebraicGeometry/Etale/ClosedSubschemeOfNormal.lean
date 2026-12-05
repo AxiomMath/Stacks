@@ -256,14 +256,12 @@ private theorem affine_lift_isPushout
   classical
   let e := affine_pushout_equiv_of_quotient_etale_lift R A B C hA ψ hψ hker
   let eA : (A ⊗[R] C) ≃ₐ[A] B :=
-    { toRingEquiv := e.toRingEquiv
-      commutes' := by
-        intro a
-        change (e.toRingEquiv.toRingHom.comp
-          (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] C).toRingHom) a =
-            algebraMap A B a
-        simpa only [e] using
-          DFunLike.congr_fun (affine_pushout_equiv_includeLeft R A B C hA ψ hψ hker) a }
+    AlgEquiv.ofCommutes e.toRingEquiv fun a => by
+      change (e.toRingEquiv.toRingHom.comp
+        (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] C).toRingHom) a =
+          algebraMap A B a
+      simpa only [e] using
+        DFunLike.congr_fun (affine_pushout_equiv_includeLeft R A B C hA ψ hψ hker) a
   let : Algebra C (A ⊗[R] C) := Algebra.TensorProduct.rightAlgebra
   let : IsScalarTower R C (A ⊗[R] C) := Algebra.TensorProduct.right_isScalarTower
   let : Algebra.IsPushout R A C (A ⊗[R] C) := TensorProduct.isPushout

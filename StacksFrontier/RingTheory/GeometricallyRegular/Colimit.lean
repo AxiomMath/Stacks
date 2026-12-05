@@ -105,10 +105,10 @@ theorem lift_bijective_of_basis {R k B K : Type*} [CommRing R] [CommRing k] [Com
         (fun _ _ ↦ Commute.all _ _) : k ⊗[R] B →ₐ[k] K) : (k ⊗[R] B) →ₗ[k] K)
       = ((Algebra.TensorProduct.basis k c).equiv b (Equiv.refl σ) : (k ⊗[R] B) →ₗ[k] K) :=
     (Algebra.TensorProduct.basis k c).ext fun s ↦ by
-      simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+      simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
       simp [Algebra.TensorProduct.basis_apply, hc]
   have hb := ((Algebra.TensorProduct.basis k c).equiv b (Equiv.refl σ)).bijective
-  rwa [← LinearEquiv.coe_coe, ← h] at hb
+  rwa [← LinearEquiv.coe_toLinearMap, ← h] at hb
 
 /-- If `K` is the base change `k ⊗[R] B` of an `R`-algebra `B` and `B ⊗[R] A` is a regular ring,
 then `K ⊗[k] A` is a regular ring. -/

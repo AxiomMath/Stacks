@@ -228,7 +228,7 @@ public theorem span_range_pullbackTildeΓUnit :
     | tmul a m => exact hbase a m
     | add y z hy hz => exact Submodule.add_mem _ hy hz
   refine eq_top_iff.2 fun x _ ↦ ?_
-  simpa only [hQ, Submodule.mem_comap, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  simpa only [hQ, Submodule.mem_comap, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     using hmem (pullbackTildeΓEquiv R S φ M x)
 
 /-- The affine pullback dictionary with the plain tensor product as its target: for an

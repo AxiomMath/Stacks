@@ -112,7 +112,7 @@ private theorem finite_isSeparable_residueField_of_isOpenImmersion {k : Type u} 
   let := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (m y)).hom.toAlgebra
   obtain ⟨_, hsep⟩ := h
   let e : X.residueField (m y) ≃ₐ[k] U.residueField y :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (m.residueFieldMap y).hom
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (m.residueFieldMap y).hom
       (ConcreteCategory.bijective_of_isIso (m.residueFieldMap y))) fun a =>
       (congrArg (fun q => q.hom a) (algebraMap_comp_residueFieldMap f m y)).symm
   exact ⟨Module.Finite.equiv e.symm.toLinearEquiv,

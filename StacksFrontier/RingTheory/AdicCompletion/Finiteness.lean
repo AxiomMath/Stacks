@@ -17,6 +17,7 @@ public import Mathlib.NumberTheory.Height.NumberField
 public import Mathlib.NumberTheory.Height.Projectivization
 public import Mathlib.NumberTheory.LucasLehmer
 public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.Radical.NatInt
 public import Mathlib.RingTheory.TotallySplit

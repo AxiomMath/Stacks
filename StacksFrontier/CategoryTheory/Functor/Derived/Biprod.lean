@@ -1112,7 +1112,6 @@ other in the opposite category.
 -/
 
 set_option backward.isDefEq.respectTransparency false
-
 @[expose] public section
 
 namespace DerivedFunctorBiprodComputes

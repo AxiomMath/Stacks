@@ -106,7 +106,7 @@ theorem isAlgebraic_of_commRingCatIso {K : Type u} [Field K] {E F : CommRingCat.
     [Algebra K E] [Algebra K F] (ρ : E ≅ F)
     (h : CommRingCat.ofHom (algebraMap K E) ≫ ρ.hom = CommRingCat.ofHom (algebraMap K F))
     [Algebra.IsAlgebraic K E] : Algebra.IsAlgebraic K F :=
-  (AlgEquiv.ofRingEquiv (f := ρ.commRingCatIsoToRingEquiv)
+  (AlgEquiv.ofCommutes ρ.commRingCatIsoToRingEquiv
     fun a => congrArg (fun φ : CommRingCat.of K ⟶ F => φ.hom a) h).isAlgebraic_iff.mp
     inferInstance
 

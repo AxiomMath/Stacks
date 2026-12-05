@@ -67,12 +67,23 @@ variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- The cancellations behind `exists_derivedForgetShiftedHom_comp_eq`, with every object and
-morphism a variable. -/
-theorem roof_paste {C : Type*} [Category* C] {P Q Q' R T : C} (a : P ⟶ Q) (e₁ : Q = Q')
-    (c : Q' ⟶ R) (c' : R ⟶ Q') (e₂ : Q' = Q) (q : Q ⟶ T) (hc : c ≫ c' = 𝟙 _) :
-    (a ≫ eqToHom e₁ ≫ c) ≫ c' ≫ eqToHom e₂ ≫ q = a ≫ q := by
-  simp only [Category.assoc]
-  rw [reassoc_of% hc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
+morphism a variable: let `α : T ⋙ F ≅ H`, let `f : P ⟶ P'` and `g : Z ⟶ P'`, and let `β` be an
+isomorphism with `β.hom = T.map g`. Then `φ = T.map f ≫ β.inv`, read through `α` at both ends,
+followed by a transport, by `c` and a retraction `c'` of `c`, by the transport back and by
+`H.map g`, is `H.map f`. -/
+theorem roof_paste {C D E : Type*} [Category* C] [Category* D] [Category* E] {T : C ⥤ D}
+    {F : D ⥤ E} {H : C ⥤ E} (α : T ⋙ F ≅ H) {P P' Z : C} (f : P ⟶ P') (g : Z ⟶ P')
+    (β : T.obj Z ≅ T.obj P') (hβ : β.hom = T.map g) (φ : T.obj P ⟶ T.obj Z)
+    (hφ : φ = T.map f ≫ β.inv) {V W : E} (e₁ : H.obj Z = V) (c : V ⟶ W) (c' : W ⟶ V)
+    (e₂ : V = H.obj Z) (hc : c ≫ c' = 𝟙 V) :
+    (α.inv.app P ≫ F.map φ ≫ α.hom.app Z ≫ eqToHom e₁ ≫ c) ≫ c' ≫ eqToHom e₂ ≫ H.map g =
+      H.map f := by
+  subst hφ e₁
+  simp only [Category.assoc, reassoc_of% hc, eqToHom_refl, Category.id_comp]
+  rw [← NatIso.naturality_1 α g, Functor.comp_map, ← hβ]
+  simp only [Iso.hom_inv_id_app_assoc, Functor.map_comp, Category.assoc,
+    Iso.inv_hom_id_map_assoc]
+  exact NatIso.naturality_1 α f
 
 /-- **A morphism `A ⟶ A[n]` of `D(A, d)` is a roof.** Its underlying morphism of `D(O)`, followed
 by the identification of `A[n]` with the complex of the translate `A[n]` of the regular module and
@@ -101,23 +112,14 @@ theorem exists_derivedForgetShiftedHom_comp_eq (n : ℤ)
       (toDerivedCategoryIso b hb).inv := by
     rw [hx, ← derivedHomEquivHomotopyHomOfKInjective_symm_apply hKI hGI hb]
     exact (e.symm_apply_apply g').symm
-  have hhom : ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).hom =
-      DerivedCategory.Q.map b.toHomologicalComplex := by
-    rw [Functor.mapIso_hom]
-    exact derivedForget_map_toDerivedCategory_map A _
-  have hF : (derivedForget A).map g' = DerivedCategory.Q.map x.toHomologicalComplex ≫
-      ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).inv := by
-    rw [hg', Functor.map_comp, derivedForget_map_toDerivedCategory_map,
-      homotopyForget_quotient_map A]
-    rfl
   unfold derivedForgetShiftedHom
-  refine (roof_paste (C := DerivedCategory (_root_.SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) _ _ _ _ _ _
-    (Iso.hom_inv_id_app (DerivedCategory.Q.commShiftIso n) (regularModule A).complex)).trans ?_
-  change (derivedForget A).map g' ≫ _ = _
-  rw [hF]
-  exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) ((congrArg (_ ≫ ·) hhom.symm).trans
-    (Iso.inv_hom_id _))).trans (Category.comp_id _))
+  exact roof_paste (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A)
+      (quasiIsomorphisms A) (homotopyForget A) (derivedForget A))
+    ((HomotopyCategory.quotient A).map x) ((HomotopyCategory.quotient A).map b)
+    (toDerivedCategoryIso b hb) rfl g' hg' _
+    ((DerivedCategory.Q.commShiftIso n).hom.app (regularModule A).complex)
+    ((DerivedCategory.Q.commShiftIso n).inv.app (regularModule A).complex) _
+    (Iso.hom_inv_id_app (DerivedCategory.Q.commShiftIso n) (regularModule A).complex)
 
 /-- A heterogeneous equality of biadditive maps with targets in two equal degrees of a graded
 family gives one of their values. -/

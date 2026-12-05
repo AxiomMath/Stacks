@@ -274,15 +274,15 @@ theorem isIso_globalSections_vanishingIdeal_of_isSeparable [IsSepClosed k] [IsPr
   have _ : IsIso (D.subschemeι.residueFieldMap z) :=
     residueFieldMap_isIso_of_isClosedImmersion D.subschemeι z
   let e : X.residueField (D.subschemeι z) ≃ₐ[k] D.subscheme.residueField z :=
-    { (asIso (D.subschemeι.residueFieldMap z)).commRingCatIsoToRingEquiv with
-      commutes' := fun c => by
+    AlgEquiv.ofCommutes (asIso (D.subschemeι.residueFieldMap z)).commRingCatIsoToRingEquiv
+      fun c => by
         change (D.subschemeι.residueFieldMap z).hom
             ((X.Γevaluation (D.subschemeι z)).hom (f.appTop.hom
               ((Scheme.ΓSpecIso (.of k)).inv.hom c))) =
           (D.subscheme.Γevaluation z).hom (((D.subschemeι ≫ f).appTop).hom
             ((Scheme.ΓSpecIso (.of k)).inv.hom c))
         rw [Scheme.Γevaluation_naturality_apply, Scheme.Hom.comp_appTop]
-        rfl }
+        rfl
   have _ : Algebra.IsSeparable k (D.subscheme.residueField z) :=
     AlgEquiv.Algebra.isSeparable e
   have hsurj : Function.Surjective (ev.comp φ) :=

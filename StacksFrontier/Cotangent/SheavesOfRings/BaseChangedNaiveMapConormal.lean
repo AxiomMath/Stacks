@@ -167,8 +167,6 @@ noncomputable def canonicalRelation (U : Cᵒᵖ)
       (Stacks.Sites.Conormal.hom_of_comp_eq
         (resolutionZeroIsoFreeAlgebra_hom_comp_canonicalPresentation J f)) U y.property⟩
 
-set_option maxHeartbeats 2000000 in
--- the proof unfolds the naive cotangent comparison maps on sections, which is expensive
 /-- **The comparison of Tag 08US on a pure differential**: in degree `-1` it sends `d x` to the
 conormal class of `d₀ x - d₁ x`, read in the canonical presentation. -/
 theorem canonicalNaiveComparison_negOne_apply (U : Cᵒᵖ)
@@ -259,8 +257,6 @@ theorem canonicalRelation_baseRelation (f : A ⟶ B) (U : Cᵒᵖ) (r : A.obj.ob
         (Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)).hom.app U).hom r :=
   congrArg (fun k => (k.hom.app U).hom r) (resolutionBase_comp_resolutionZeroIsoFreeAlgebra_hom J f)
 
-set_option maxHeartbeats 2000000 in
--- the proof unfolds the naive cotangent comparison maps on sections, which is expensive
 /-- **The map `NL_{B/A} ⊗_B D ⟶ NL_{D/A}` on the class of a relation coming from `A`.** For a
 local section `r` of `A` killed by `g`, the map carries the extended conormal class of the
 relation `r` of `A[B] ⟶ B` to the conormal class of the relation `r` of `A[D] ⟶ D`. -/

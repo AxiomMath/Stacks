@@ -551,8 +551,8 @@ noncomputable def homNatIsoOfTensorNatIso
       intro X Y φ
       let Z : (DerivedCategory (ModuleCat.{v₀} S))ᵒᵖ × DerivedCategory (ModuleCat.{v₀} S) :=
         (Y.1, X.2)
-      have hsplit : φ = ((φ.1, 𝟙 X.2) : X ⟶ Z) ≫ ((𝟙 Y.1, φ.2) : Z ⟶ Y) := by
-        refine Prod.ext ?_ ?_ <;> simp [Z]
+      have hsplit : φ = ((φ.1, 𝟙 X.2) : X ⟶ Z) ≫ ((𝟙 Y.1, φ.2) : Z ⟶ Y) :=
+        Prod.ext (Category.comp_id _).symm (Category.id_comp _).symm
       have hr := homIsoOfTensorIsoLeft_naturality_right d₁ d₂ Y.1.unop X.2 Y.2 φ.2
         (fun K => σ.app (K, Y.1.unop)) (tensorIsoLeft_naturality d₁ d₂ σ Y.1.unop)
       have hl := homIsoOfTensorIsoLeft_naturality_left d₁ d₂ σ X.1.unop Y.1.unop X.2 φ.1.unop

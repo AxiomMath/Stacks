@@ -301,7 +301,14 @@ theorem artinianLocalAlgOverIsoOfEq_hom
   cases e
   exact (artinianLocalAlgOverMap_id B S hS sMap A hA).symm
 
-alias bigFppfOver_post_injective := post_inclusion_obj_injective
+-- Not an `alias` of `post_inclusion_obj_injective`: a public `alias` needs its target in the
+-- public scope, and `StacksFrontier.Deformation.ArtinCriteria.TangentSpace` is imported privately
+-- so that it is not re-exported to the importers of this file.
+/-- The slice of the chosen big fppf site includes into the slice of all schemes over `S`
+injectively on objects: `post_inclusion_obj_injective`. -/
+theorem bigFppfOver_post_injective (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Function.Injective (Over.post (X := B.obj hS) B.inclusion).obj :=
+  post_inclusion_obj_injective B S hS
 
 attribute [local implicit_reducible] Functor.ChoiceOfPullbacks.pullbackFunctor fiberSquareData
 attribute [local implicit_reducible] pullbackStages

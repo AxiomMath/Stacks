@@ -57,7 +57,6 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
       HomologicalComplex.HasMapBifunctor K₁ K₂ (curriedTensor C) (ComplexShape.up ℤ)]
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- In degree `i`, the total tensor complex `N[0] ⊗ D` is the single summand `N ⊗ D^i`. -/
 public noncomputable def singleTensorTermIso (N : C) (D : CochainComplex C ℤ) (i : ℤ) :
     ((TleftCochain ((single C (ComplexShape.up ℤ) 0).obj N)).obj D).X i ≅ N ⊗ D.X i := by

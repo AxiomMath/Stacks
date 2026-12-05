@@ -135,7 +135,8 @@ theorem RingHom.FiniteType.add_one_ne {L M P : Type*} [Field L] [CharZero L] [Fi
   let := (ξb.comp φ).toAlgebra
   have : Algebra.FiniteType L M := hφ
   have : Algebra.IsAlgebraic L M := .of_finiteType
-  exact AlgHom.add_one_ne_of_isAlgebraic ⟨ξa, h⟩ ⟨ξb, fun _ ↦ rfl⟩ z
+  exact AlgHom.add_one_ne_of_isAlgebraic { ξa with commutes' := h }
+    { ξb with commutes' := fun _ ↦ rfl } z
 
 namespace AlgebraicGeometry
 

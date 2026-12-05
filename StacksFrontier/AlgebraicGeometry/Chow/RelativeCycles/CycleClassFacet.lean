@@ -437,12 +437,19 @@ section CoprodBase
 
 variable {X S T₁ T₂ : Scheme.{u}} (f : X ⟶ S) (g₁ : T₁ ⟶ S) (g₂ : T₂ ⟶ S)
 
+-- Not `alias`es of `Stacks.BlowupAmpleFamily.isClosedImmersion_inl` and `_inr`: a public `alias`
+-- needs its target in the public scope, and `BlowupAmpleFamily.Coproduct` is imported privately so
+-- that it is not re-exported to the importers of this file.
 /-- The first inclusion of a binary coproduct of schemes is a closed immersion: its range is the
 complement of the range of the second inclusion, which is open. -/
-alias isClosedImmersion_coprodInl := Stacks.BlowupAmpleFamily.isClosedImmersion_inl
+theorem isClosedImmersion_coprodInl (A B : Scheme.{u}) :
+    IsClosedImmersion (coprod.inl : A ⟶ A ⨿ B) :=
+  Stacks.BlowupAmpleFamily.isClosedImmersion_inl A B
 
 /-- The second inclusion of a binary coproduct of schemes is a closed immersion. -/
-alias isClosedImmersion_coprodInr := Stacks.BlowupAmpleFamily.isClosedImmersion_inr
+theorem isClosedImmersion_coprodInr (A B : Scheme.{u}) :
+    IsClosedImmersion (coprod.inr : B ⟶ A ⨿ B) :=
+  Stacks.BlowupAmpleFamily.isClosedImmersion_inr A B
 
 /-- The base change of `X` along the first summand `g₁`, viewed inside the base change along
 `coprod.desc g₁ g₂`. -/

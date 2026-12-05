@@ -457,13 +457,13 @@ private lemma exists_flat_baseChange_of_monotone
   have hfp (i : Finset S) : Algebra.FinitePresentation (D i) (E i) :=
     inferInstanceAs (Algebra.FinitePresentation (D i) (D i ⊗[A] B))
   let b (i j : Finset S) (h : i ≤ j) : E i →ₐ[B] E j :=
-    { Algebra.TensorProduct.map (a i j h) (AlgHom.id A B) with
+    { (Algebra.TensorProduct.map (a i j h) (AlgHom.id A B)).toRingHom with
       commutes' := fun z ↦ by
         change (Algebra.TensorProduct.map (a i j h) (AlgHom.id A B)) ((1 : D i) ⊗ₜ[A] z)
           = (1 : D j) ⊗ₜ[A] z
         simp }
   let σ (i : Finset S) : E i →ₐ[B] T :=
-    { Algebra.TensorProduct.map (IsScalarTower.toAlgHom A (D i) S) (AlgHom.id A B) with
+    { (Algebra.TensorProduct.map (IsScalarTower.toAlgHom A (D i) S) (AlgHom.id A B)).toRingHom with
       commutes' := fun z ↦ by
         change (Algebra.TensorProduct.map (IsScalarTower.toAlgHom A (D i) S) (AlgHom.id A B))
           ((1 : D i) ⊗ₜ[A] z) = (1 : S) ⊗ₜ[A] z

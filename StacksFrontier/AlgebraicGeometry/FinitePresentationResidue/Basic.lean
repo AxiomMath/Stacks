@@ -86,8 +86,6 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.Tag0817FinitePresentationResidue
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 variable {X : Scheme.{u}}
 
 /-- **[Stacks, Tag 086N] for algebra sheaves, with the index in the universe [Stacks, Tag 0817]

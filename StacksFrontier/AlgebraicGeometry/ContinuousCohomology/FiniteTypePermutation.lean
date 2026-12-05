@@ -64,7 +64,7 @@ def finiteTypeContinuousModuleIsoMk {M N : FiniteTypeContinuousModule.{u, v, w} 
   hom := ObjectProperty.homMk ((Stacks.GroupCohomology.homEquiv R G _ _).symm ⟨e.toLinearMap, he⟩)
   inv := ObjectProperty.homMk ((Stacks.GroupCohomology.homEquiv R G _ _).symm
     ⟨e.symm.toLinearMap, fun g y ↦ e.injective (by
-      simp only [LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, he])⟩)
+      simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, he])⟩)
   hom_inv_id := by
     apply ObjectProperty.hom_ext; apply ObjectProperty.hom_ext; apply ObjectProperty.hom_ext
     apply Action.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x

@@ -598,7 +598,7 @@ private theorem fiber_differential_ne_zero_of_formallyEtale
   apply hda
   have hzero := congrArg F hz
   simpa only [F, e, LinearMap.comp_apply, TensorProduct.map_tmul,
-    LinearMap.id_apply, LinearEquiv.coe_coe,
+    LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
     KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul, map_zero] using hzero
 

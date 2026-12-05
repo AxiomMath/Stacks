@@ -314,8 +314,9 @@ theorem derivedPullbackIsoOfIso_tensor_app_model (hθ : TotalTensorCompat g hmos
   rw [Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso_hom_app_model_eq f K L
       hK hL hflatK hflatL,
     derivedPullbackTensorIso_hom_app_model_eq g hmos K L hK hL hflatK hflatL]
-  exact app_comp_eq_of_models (derivedPullbackIsoOfIso g f θ).hom _ _ _ _ _ _ _ _ _ _ _
-    hA hB hM hβ hcmp
+  exact app_comp_eq_of_models
+    (TX := Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.O))
+    (derivedPullbackIsoOfIso g f θ).hom _ _ _ _ _ _ _ _ _ _ _ hA hB hM hβ hcmp
 
 variable {g f θ hmos} in
 /-- **`derivedPullbackIsoOfIso` carries Stacks 07A4 of the site-presented reading to that of the

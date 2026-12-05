@@ -138,7 +138,8 @@ private theorem exists_linearEquiv_dual_pair {W W' : Type u} [AddCommGroup W] [M
   obtain ⟨d', hd'⟩ := exists_basis_dual_pair k hW' hμ
   have key : ∀ i : Fin 2, ![μ₀, μ₁] i ∘ₗ (d.equiv d' (Equiv.refl _)).toLinearMap = ![ν₀, ν₁] i :=
     fun i => d.ext fun j => by
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply,
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply,
+        Equiv.refl_apply,
         hd' i j, hd i j]
   exact ⟨d.equiv d' (Equiv.refl _), key 0, key 1⟩
 

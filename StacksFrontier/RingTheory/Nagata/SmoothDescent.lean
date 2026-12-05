@@ -68,9 +68,9 @@ localization `S` of `R` that is compatible with `R → T` is injective as soon a
 statement is missing from Mathlib and would belong beside `IsLocalization.lift_injective_iff`.
 
 The `S`-algebra structure on `A ⊗_R S` is `Algebra.TensorProduct.rightAlgebra`, made a local
-instance, and `tensorRightComm` transports finiteness of type over `S` from `S ⊗_R A`, where it is
-an instance. Taking the tensor product in this order is what makes `Algebra.Smooth A (A ⊗_R S)`
-and `Module.FaithfullyFlat A (A ⊗_R S)` instances as well.
+instance, and `Algebra.TensorProduct.commRight` transports finiteness of type over `S` from
+`S ⊗_R A`, where it is an instance. Taking the tensor product in this order is what makes
+`Algebra.Smooth A (A ⊗_R S)` and `Module.FaithfullyFlat A (A ⊗_R S)` instances as well.
 
 ## References
 
@@ -178,8 +178,8 @@ private theorem isN1_of_faithfullyFlat_of_isN1 (A B : Type u) [CommRing A] [IsDo
     rw [IsScalarTower.algebraMap_apply A B (FractionRing B)]
     exact IsLocalization.map_units (FractionRing B) ⟨_, hnzd y⟩
   let ι : FractionRing A →ₐ[A] FractionRing B :=
-    AlgHom.mk (IsLocalization.lift (M := nonZeroDivisors A) hunit)
-      (IsLocalization.lift_eq hunit)
+    { IsLocalization.lift (M := nonZeroDivisors A) hunit with
+      commutes' := IsLocalization.lift_eq hunit }
   let ψ : B ⊗[A] FractionRing A →ₐ[B] FractionRing B :=
     Algebra.TensorProduct.lift (Algebra.ofId B (FractionRing B)) ι fun _ _ => Commute.all _ _
   have hψ : Function.Injective ψ :=
@@ -208,15 +208,6 @@ private theorem isN1_of_faithfullyFlat_of_isN1 (A B : Type u) [CommRing A] [IsDo
     Module.Finite.of_injective θ fun x y hxy => hν (hψ (Subtype.ext_iff.mp hxy))
   exact Module.Finite.of_finite_tensorProduct_of_faithfullyFlat (T := B) (M := ↥A')
 
-/-- `Algebra.TensorProduct.comm` as an `S`-algebra equivalence, for the right `S`-algebra
-structure on `A ⊗[R] S`. -/
-private noncomputable def tensorRightComm (R S A : Type u) [CommRing R] [CommRing S] [CommRing A]
-    [Algebra R S] [Algebra R A] : (A ⊗[R] S) ≃ₐ[S] (S ⊗[R] A) :=
-  { Algebra.TensorProduct.comm R A S with
-    commutes' := fun s => by
-      change (Algebra.TensorProduct.comm R A S) (1 ⊗ₜ s) = s ⊗ₜ 1
-      simp }
-
 /-- Under the hypotheses of Stacks 0354, every domain of finite type over `R` is N-1. -/
 private theorem isN1_of_smooth_of_isNagataRing {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] [IsNoetherianRing R] [Algebra.Smooth R S] [Module.FaithfullyFlat R S]
@@ -224,7 +215,7 @@ private theorem isN1_of_smooth_of_isNagataRing {R S : Type u} [CommRing R] [Comm
     (A : Type u) [CommRing A] [IsDomain A] [Algebra R A] [Algebra.FiniteType R A] : IsN1 A := by
   have hfin : Algebra.FiniteType S (A ⊗[R] S) :=
     Algebra.FiniteType.equiv (inferInstanceAs (Algebra.FiniteType S (S ⊗[R] A)))
-      (tensorRightComm R S A).symm
+      (Algebra.TensorProduct.commRight R S A)
   have hnag : ∀ (T : Type u) [CommRing T] [Algebra S T] [Algebra.FiniteType S T], IsNagataRing T :=
     (isNagataRing_tfae.out 1 2).mp hS
   have hB : IsNagataRing (A ⊗[R] S) := hnag (A ⊗[R] S)

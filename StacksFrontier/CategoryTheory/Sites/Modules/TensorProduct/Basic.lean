@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorStalkRingedSpace
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorSheafificationComparison
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorPreservesColimits

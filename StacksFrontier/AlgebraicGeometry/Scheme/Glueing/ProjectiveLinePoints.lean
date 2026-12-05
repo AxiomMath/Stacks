@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Scheme.Glueing.ProjectiveLineDimension
 

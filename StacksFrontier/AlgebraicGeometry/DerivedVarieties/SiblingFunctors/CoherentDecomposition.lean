@@ -341,7 +341,7 @@ instance isClosedUnderIsomorphisms_cohPiece (i : Option (Fin (Nat.card (isolated
     (cohPiece X i).IsClosedUnderIsomorphisms where
   of_iso {G G'} e hG := by
     have h : SheafOfModules.supp G.obj = SheafOfModules.supp G'.obj :=
-      supp_eq_of_iso (M := G.obj) (N := G'.obj) ((ObjectProperty.ι _).mapIso e)
+      supp_eq_of_iso (M := G.obj) (N := G'.obj) ((ObjectProperty.ι _).mapIso e : G.obj ≅ G'.obj)
     change SheafOfModules.supp G'.obj ⊆ _
     rw [← h]
     exact hG

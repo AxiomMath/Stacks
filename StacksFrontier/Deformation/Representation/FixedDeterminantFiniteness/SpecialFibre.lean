@@ -331,7 +331,7 @@ theorem finite_quotient_span_of_finite_image [IsTopologicalGroup π]
   obtain ⟨𝔮, ⟨h𝔮p, hP₀𝔮, h𝔮m⟩, hmax⟩ :=
     set_has_maximal_iff_noetherian.2 hnoeth _ hex
   have h𝔮le : 𝔮 ≤ maximalIdeal R := IsLocalRing.le_maximalIdeal h𝔮p.ne_top
-  obtain ⟨a, ham, ha𝔮⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne h𝔮le h𝔮m)
+  obtain ⟨a, ham, ha𝔮⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne h𝔮le h𝔮m)
   -- every prime strictly above `𝔮` is the maximal ideal
   have habove : ∀ Q : Ideal R, Q.IsPrime → 𝔮 ≤ Q → a ∈ Q → Q = maximalIdeal R := by
     intro Q hQ h𝔮Q haQ

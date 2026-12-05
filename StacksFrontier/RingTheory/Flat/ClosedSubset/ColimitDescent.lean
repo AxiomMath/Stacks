@@ -238,7 +238,7 @@ theorem Module.Flat.eventually_flat_tensorProduct_of_isDirectedColimit
         Algebra.IsPushout.equiv_tmul]
       rfl
     let e : (B' i ⊗[A i] A j) ≃ₐ[A j] B' j :=
-      AlgEquiv.ofRingEquiv (f := etens) (by
+      AlgEquiv.ofCommutes etens (by
         intro x
         change etens ((1 : B' i) ⊗ₜ[A i] x) = algebraMap (A j) (B' j) x
         rw [hetens]

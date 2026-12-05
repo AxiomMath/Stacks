@@ -384,7 +384,7 @@ theorem injective_torsorSections {Z : X.Etale} [IrreducibleSpace Z.left] (c : Z 
   ext m
   have h' := congrArg (fun k : monodromySet e ↦ trivSectionEquiv e c (k.val m)) h
   simp only [monodromyComparison, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h'
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h'
   simpa using h'
 
 variable [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)

@@ -90,8 +90,8 @@ def globalSectionsClosedPointObjEquiv :
     letI := residueFieldAlgebra y
     globalSections (closedPointObj hy hsep) ≃ₐ[k] Y.obj.left.residueField y :=
   letI := residueFieldAlgebra y
-  AlgEquiv.ofRingEquiv
-    (f := (Scheme.ΓSpecIso (.of (Y.obj.left.residueField y))).commRingCatIsoToRingEquiv)
+  AlgEquiv.ofCommutes
+    (Scheme.ΓSpecIso (.of (Y.obj.left.residueField y))).commRingCatIsoToRingEquiv
     fun c ↦ by
       change ((Scheme.ΓSpecIso (.of k)).inv ≫
         (Y.obj.left.fromSpecResidueField y ≫ Y.obj.hom).appTop ≫
@@ -183,7 +183,8 @@ variable {F : Type w} [Field F] (W : WeilData k F)
 theorem h0Pairing_one (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) (b : W.Tw X (2 * d) d) :
     W.h0Pairing X d hX 1 b = W.trace X d hX b := by
-  simp only [h0Pairing, LinearMap.compl₁₂_apply, LinearEquiv.coe_coe, LinearEquiv.refl_apply]
+  simp only [h0Pairing, LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.refl_apply]
   rw [pairingTw_apply, W.cupTw_eq_self_of_coe_twCoord_eq_one X _ _ _ _ _ _ _
     (by rw [twCoord_h0TwEquiv]; rfl)]
 

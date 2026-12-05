@@ -64,10 +64,10 @@ def prodDiagFunctor (G₁ : C₁ ⥤ S) (G₂ : C₂ ⥤ S) :
     have hw := f.w
     have hw1 : G₁.map f.fst.1 ≫ y.iso.hom.1 = x.iso.hom.1 ≫ f.snd := by
       have := congrArg (·.1) hw
-      simpa only [prod_comp_fst, prod_comp_snd, Functor.diag_map, Functor.prod] using this
+      simpa only [prod_comp, Functor.diag_map, Functor.prod] using this
     have hw2 : G₂.map f.fst.2 ≫ y.iso.hom.2 = x.iso.hom.2 ≫ f.snd := by
       have := congrArg (·.2) hw
-      simpa only [prod_comp_fst, prod_comp_snd, Functor.diag_map, Functor.prod] using this
+      simpa only [prod_comp, Functor.diag_map, Functor.prod] using this
     simpa only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Functor.mapIso_inv,
       CategoryTheory.Prod.fst_map, CategoryTheory.Prod.snd_map] using
       prodDiagAux ((CategoryTheory.Prod.fst S S).mapIso x.iso)
@@ -86,7 +86,7 @@ def prodDiagInverse (G₁ : C₁ ⥤ S) (G₂ : C₂ ⥤ S) :
   map {x y} f := ⟨((f.fst, f.snd) : (x.fst, x.snd) ⟶ (y.fst, y.snd)), G₂.map f.snd, by
     have hw := f.w
     apply Prod.ext
-    · simpa only [prod_comp_fst, Functor.diag_map, Functor.prod, Iso.prod_hom, prod_Hom] using hw
+    · simpa only [prod_comp, Functor.diag_map, Functor.prod, Iso.prod_hom, prod_Hom] using hw
     · simp [Functor.prod, Functor.diag, Iso.prod_hom]⟩
   map_id z := by apply CategoricalPullback.Hom.ext <;> simp
   map_comp f g := by apply CategoricalPullback.Hom.ext <;> simp
@@ -103,7 +103,7 @@ def prodDiagUnitIso (G₁ : C₁ ⥤ S) (G₂ : C₂ ⥤ S) :
       (by
         have h2 : x.iso.hom.2 ≫ x.iso.inv.2 = 𝟙 (G₂.obj x.fst.2) := by
           have := congrArg (·.2) x.iso.hom_inv_id
-          simp only [prod_comp_snd, prod_id_snd] at this
+          simp only [prod_comp, prod_id_snd] at this
           exact this
         apply Prod.ext
         · simp [prodDiagFunctor, prodDiagInverse, Functor.prod, Functor.diag, Iso.prod_hom]
@@ -115,14 +115,14 @@ def prodDiagUnitIso (G₁ : C₁ ⥤ S) (G₂ : C₂ ⥤ S) :
       · have hw := f.w
         have hw2 : G₂.map f.fst.2 ≫ y.iso.hom.2 = x.iso.hom.2 ≫ f.snd := by
           have := congrArg (·.2) hw
-          simpa only [prod_comp_fst, prod_comp_snd, Functor.diag_map, Functor.prod] using this
+          simpa only [prod_comp, Functor.diag_map, Functor.prod] using this
         have hyinv : y.iso.hom.2 ≫ y.iso.inv.2 = 𝟙 (G₂.obj y.fst.2) := by
           have := congrArg (·.2) y.iso.hom_inv_id
-          simp only [prod_comp_snd, prod_id_snd] at this
+          simp only [prod_comp, prod_id_snd] at this
           exact this
         have hxinv : x.iso.inv.2 ≫ x.iso.hom.2 = 𝟙 x.snd := by
           have := congrArg (·.2) x.iso.inv_hom_id
-          simp only [prod_comp_snd, prod_id_snd] at this
+          simp only [prod_comp, prod_id_snd] at this
           exact this
         simp only [prodDiagFunctor, prodDiagInverse, Functor.comp_obj, Functor.comp_map,
           Functor.id_map, CategoricalPullback.comp_snd, CategoricalPullback.mkIso,

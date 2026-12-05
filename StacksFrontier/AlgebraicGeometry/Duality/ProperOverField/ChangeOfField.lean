@@ -168,7 +168,7 @@ theorem nonempty_twistedInverseImage_specMap_structureSheaf_iso
     (derivedTilde (.of k')).mapIso
       (((Dualizing.AnyModel.coextendScalarsMapDerivedCategoryIsoDerivedHom φ.hom).app _).symm ≪≫
         ((ModuleCat.coextendScalars φ.hom).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-        (DerivedCategory.singleFunctor _ 0).mapIso eM.symm) ≪≫
+        (DerivedCategory.singleFunctor (ModuleCat.{u} (CommRingCat.of k')) 0).mapIso eM.symm) ≪≫
     (derivedStructureSheafIsoDerivedTilde (.of k')).symm⟩
 
 end SpecField

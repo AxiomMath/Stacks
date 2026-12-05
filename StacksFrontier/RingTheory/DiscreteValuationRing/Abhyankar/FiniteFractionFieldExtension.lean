@@ -193,7 +193,7 @@ private theorem reduced_quotient_algEquiv
       ∀ v : V, Ideal.Quotient.mk (nilradical U) (e v) = eRed v := by
   let : IsReduced U := hReduced
   let eRedL : V ≃ₐ[L] (U ⧸ nilradical U) :=
-    { eRed with commutes' := hleft }
+    AlgEquiv.ofCommutes eRed hleft
   let qeq : (U ⧸ nilradical U) ≃ₐ[L] U :=
     (Ideal.quotientEquivAlgOfEq L (nilradical_eq_bot_iff.mpr hReduced)).trans
       (AlgEquiv.quotientBot L U)

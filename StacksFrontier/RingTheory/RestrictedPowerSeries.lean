@@ -407,8 +407,8 @@ public theorem adicCompletionEquiv_polynomialRingHom (I : Ideal A) (σ : Type v)
 public noncomputable def adicCompletionAlgEquiv (I : Ideal A) (σ : Type v) :
     RestrictedPowerSeries I σ ≃ₐ[A]
       AdicCompletion (I.map (MvPolynomial.C : A →+* MvPolynomial σ A)) (MvPolynomial σ A) :=
-  { adicCompletionEquiv I σ with
-    commutes' := fun a ↦ adicCompletionEquiv_polynomialRingHom I σ (MvPolynomial.C a) }
+  AlgEquiv.ofCommutes (adicCompletionEquiv I σ) fun a ↦
+    adicCompletionEquiv_polynomialRingHom I σ (MvPolynomial.C a)
 
 /-- The inverse-limit topology on restricted power series, with every finite-level coefficient
 quotient discrete. -/

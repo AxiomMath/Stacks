@@ -3,6 +3,7 @@ module
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Interval.Basic

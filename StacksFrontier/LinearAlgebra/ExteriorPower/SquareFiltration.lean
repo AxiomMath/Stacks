@@ -280,7 +280,7 @@ variable {u : P' →ₗ[A] P} {v : P →ₗ[A] P''}
 theorem filtrationToTensor_comp_rangeRestrict :
     filtrationToTensor u v hr hvu ∘ₗ (wedgeLeft u).rangeRestrict = v.lTensor P' := by
   refine LinearMap.ext fun x => ?_
-  simp only [filtrationToTensor, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [filtrationToTensor, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show (wedgeLeft u).rangeRestrict x = ⟨wedgeLeft u x, LinearMap.mem_range_self _ x⟩ from rfl,
     LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply]
 

@@ -128,7 +128,7 @@ theorem baseChangeCone_π_comp_snd (j : Over i) :
     ((Over.forget R).mapCone ((Over.pullback r).mapCone ((limit.cone D).overPost i))).π.app j ≫
         stageBaseChangeSystemSnd B S hS D i r j = pullback.snd (limit.π D i) r := by
   dsimp [stageBaseChangeSystemSnd, Over.pullback, Over.post, Cone.overPost]
-  simp only [Over.homMk_left, pullback.lift_snd]
+  simp only [pullback.lift_snd]
 
 /-- **The charts of a system of base changes are charts of the original system.** A chart
 `D'_k ×_{D'_j} U₀` of the system `D' = stageBaseChangeSystem D i r` at a stage `j` and an affine

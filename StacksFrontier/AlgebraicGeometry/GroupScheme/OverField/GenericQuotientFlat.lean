@@ -77,7 +77,7 @@ theorem Flat.of_comp_faithfullyFlat {R S T : Type*} [CommRing R] [CommRing S] [C
     ext t n
     simp [eP, eN]
   rw [e]
-  simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap]
   exact (LinearEquiv.injective _).comp
     ((Module.Flat.lTensor_preserves_injective_linearMap φ hφ).comp (LinearEquiv.injective _))
 

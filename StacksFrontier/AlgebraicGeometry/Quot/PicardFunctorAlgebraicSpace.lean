@@ -86,14 +86,14 @@ abbrev OverTotal (U : BigFppfOver B S hS) : Type (u + 1) :=
 def overTotalMap {U V : BigFppfOver B S hS} (g : V ⟶ U) (a : OverTotal R U) : OverTotal R V :=
   ⟨(schemeSpaceFunctor B S hS).map g ≫ a.1,
     R.map (CostructuredArrow.homMk
-      (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ a.1))
-      (f' := CostructuredArrow.mk a.1) g rfl).op a.2⟩
+      (f' := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ a.1))
+      (f := CostructuredArrow.mk a.1) g rfl).op a.2⟩
 
 /-- The comparison from an element of the total presheaf of `R` lying over the test scheme `T`
 to the value of `R` at `T`. -/
 def overTotalToValue (T : SchemesOver Y) (a : OverTotal R T.left) (ha : a.1 = T.hom) :
     R.obj (op T) :=
-  R.map (CostructuredArrow.homMk (f := T) (f' := CostructuredArrow.mk a.1) (𝟙 T.left)
+  R.map (CostructuredArrow.homMk (f' := T) (f := CostructuredArrow.mk a.1) (𝟙 T.left)
     (by simp [ha])).op a.2
 
 /-- The comparison `overTotalToValue` only depends on the element of the total presheaf. -/
@@ -111,12 +111,12 @@ theorem overTotalToValue_injective (T : SchemesOver Y) {a a' : OverTotal R T.lef
   obtain ⟨b', r'⟩ := a'
   dsimp only at ha ha'
   subst ha ha'
-  have hk : IsIso (CostructuredArrow.homMk (f := T) (f' := CostructuredArrow.mk T.hom)
+  have hk : IsIso (CostructuredArrow.homMk (f' := T) (f := CostructuredArrow.mk T.hom)
       (𝟙 T.left) (by simp)) := by
     refine ⟨CostructuredArrow.homMk (𝟙 T.left) (by simp), ?_, ?_⟩ <;>
       ext <;> simp
-  have hinj := ((isIso_iff_bijective (R.map (CostructuredArrow.homMk (f := T)
-    (f' := CostructuredArrow.mk T.hom) (𝟙 T.left) (by simp)).op)).1 inferInstance).1
+  have hinj := ((isIso_iff_bijective (R.map (CostructuredArrow.homMk (f' := T)
+    (f := CostructuredArrow.mk T.hom) (𝟙 T.left) (by simp)).op)).1 inferInstance).1
   exact Sigma.ext rfl (heq_of_eq (hinj h))
 
 /-- The comparison from the total presheaf to the values of `R` commutes with restriction. -/
@@ -127,12 +127,12 @@ theorem overTotalToValue_overTotalMap {U T : SchemesOver Y} (g : U ⟶ T) (a : O
   obtain ⟨b, r⟩ := a
   dsimp only at ha
   subst ha
-  change R.map (CostructuredArrow.homMk (f := U)
-      (f' := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.left ≫ T.hom)) (𝟙 _) _).op
+  change R.map (CostructuredArrow.homMk (f' := U)
+      (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.left ≫ T.hom)) (𝟙 _) _).op
       (R.map (CostructuredArrow.homMk
-        (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.left ≫ T.hom))
-        (f' := CostructuredArrow.mk T.hom) g.left rfl).op r) =
-    R.map g.op (R.map (CostructuredArrow.homMk (f := T) (f' := CostructuredArrow.mk T.hom)
+        (f' := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.left ≫ T.hom))
+        (f := CostructuredArrow.mk T.hom) g.left rfl).op r) =
+    R.map g.op (R.map (CostructuredArrow.homMk (f' := T) (f := CostructuredArrow.mk T.hom)
       (𝟙 _) _).op r)
   rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp]
   exact congrArg (fun k ↦ R.map (Quiver.Hom.op k) r)
@@ -155,8 +155,8 @@ def modelToBase : F ⟶ Y.obj where
       Y.obj.map g (testPoint (CostructuredArrow.mk (e U.unop x).1))
     rw [he]
     exact (testPoint_naturality (CostructuredArrow.homMk
-      (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.unop ≫ (e U.unop x).1))
-      (f' := CostructuredArrow.mk (e U.unop x).1) g.unop rfl)).symm
+      (f' := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.unop ≫ (e U.unop x).1))
+      (f := CostructuredArrow.mk (e U.unop x).1) g.unop rfl)).symm
 
 /-- A morphism from the scheme underlying a test scheme `T` to `Y` with the same section of `Y`
 as `T` is the structure morphism of `T`. -/
@@ -193,15 +193,15 @@ theorem bijective_modelPointsToValue (hF : IsAlgebraicSpace B S hS F) (T : Schem
   refine ⟨fun x x' hx ↦ Subtype.ext ((e T.left).injective
     (overTotalToValue_injective R T _ _ hx)), fun r ↦ ?_⟩
   let a : OverTotal R T.left := ⟨T.hom, R.map (CostructuredArrow.homMk
-    (f := CostructuredArrow.mk T.hom) (f' := T) (𝟙 T.left) (by simp)).op r⟩
+    (f' := CostructuredArrow.mk T.hom) (f := T) (𝟙 T.left) (by simp)).op r⟩
   refine ⟨⟨(e T.left).symm a, ?_⟩, ?_⟩
   · change testPoint (CostructuredArrow.mk (e T.left ((e T.left).symm a)).1) = testPoint T
     rw [Equiv.apply_symm_apply]
     rfl
   · rw [modelPointsToValue, overTotalToValue_congr R T (Equiv.apply_symm_apply _ a)]
     simp only [overTotalToValue, a, ← Functor.map_comp_apply, ← op_comp]
-    rw [show CostructuredArrow.homMk (f := T) (f' := CostructuredArrow.mk T.hom) (𝟙 T.left)
-        (by simp) ≫ CostructuredArrow.homMk (f := CostructuredArrow.mk T.hom) (f' := T) (𝟙 T.left)
+    rw [show CostructuredArrow.homMk (f' := T) (f := CostructuredArrow.mk T.hom) (𝟙 T.left)
+        (by simp) ≫ CostructuredArrow.homMk (f' := CostructuredArrow.mk T.hom) (f := T) (𝟙 T.left)
         (by simp) = 𝟙 T from CostructuredArrow.hom_ext _ _ (Category.id_comp _), op_id,
       Functor.map_id_apply]
 
@@ -250,8 +250,8 @@ def kernelCoproductMap {U V : BigFppfOver B S hS} (g : V ⟶ U)
     (a : SectionKernelCoproduct σ hσ U) : SectionKernelCoproduct σ hσ V :=
   ⟨(schemeSpaceFunctor B S hS).map g ≫ a.1,
     ⟨s.picardMap (CostructuredArrow.homMk
-      (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ a.1))
-      (f' := CostructuredArrow.mk a.1) g rfl) a.2.val, by
+      (f' := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ a.1))
+      (f := CostructuredArrow.mk a.1) g rfl) a.2.val, by
       rw [sectionPicardPullback_picardMap, a.2.property, picardPullback_zero]⟩⟩
 
 /-- **The map from `∐ Ker(σ_U^*)` to the isomorphism classes of `Picardstack_{X/B, σ}` is

@@ -162,12 +162,12 @@ private def resolutionDesc (a : F ⟶ K.X 0) (ha : a ≫ K.d 0 1 = 0) :
       rw (transparency := .default) [← Category.assoc, hg₀, ha])
   have hg₁ : J.cocomplex.d 0 1 ≫ g₁ = g₀ ≫ K.d 0 1 :=
     J.exact₀.comp_descToInjective _ _
-  refine CochainComplex.mkHom _ _ g₀ g₁ hg₁.symm ?_
+  refine CochainComplex.mkHom _ _ g₀ g₁ hg₁ ?_
   rintro n ⟨g, g', hg⟩
   refine ⟨(J.exact_succ n).descToInjective (g' ≫ K.d (n + 1) (n + 2)) ?_, ?_⟩
   · dsimp
-    rw [← Category.assoc, ← hg, Category.assoc, K.d_comp_d, comp_zero]
-  · exact ((J.exact_succ n).comp_descToInjective _ _).symm
+    rw [← Category.assoc, hg, Category.assoc, K.d_comp_d, comp_zero]
+  · exact (J.exact_succ n).comp_descToInjective _ _
 
 /-- The map produced by `resolutionDesc` is compatible with the augmentations. -/
 private lemma resolutionDesc_zero (a : F ⟶ K.X 0) (ha : a ≫ K.d 0 1 = 0) :

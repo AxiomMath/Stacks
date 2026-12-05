@@ -88,9 +88,8 @@ theorem adjunctionCupProduct_baseChange_comp (E : T) {E' : T'} (u : Lg'.obj E �
   simp only [Functor.comp_obj, Functor.comp_map] at hbc
   have hinner : αg'.hom.app (E, E) ≫ B'.map (u.hom ×ₘ u.hom) ≫ B'.map (u.inv ×ₘ u.inv) ≫
       αg'.inv.app (E, E) ≫ Lg'.map w ≫ u.hom = Lg'.map w ≫ u.hom := by
-    have h2 : B'.map (u.hom ×ₘ u.hom) ≫ B'.map (u.inv ×ₘ u.inv) = 𝟙 _ := by
-      rw [← B'.map_comp, prod_comp]
-      simp
+    have h2 : B'.map (u.hom ×ₘ u.hom) ≫ B'.map (u.inv ×ₘ u.inv) = 𝟙 _ :=
+      (B'.mapIso (u.prod u)).hom_inv_id
     rw [reassoc_of% h2, Iso.hom_inv_id_app_assoc]
   rw [bifunctor_map_comp_both, Category.assoc, reassoc_of% hnat, reassoc_of% hcup,
     ← Rf'.map_comp_assoc, ← Rf'.map_comp, Category.assoc, hinner, Functor.map_comp,

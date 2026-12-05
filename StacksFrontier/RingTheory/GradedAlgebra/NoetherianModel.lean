@@ -3,6 +3,7 @@ module
 public import Mathlib.RingTheory.Adjoin.FG
 public import Mathlib.RingTheory.FinitePresentation
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
+public import Mathlib.RingTheory.MvPolynomial.Tower
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import StacksFrontier.AlgebraicGeometry.GradedQuotient

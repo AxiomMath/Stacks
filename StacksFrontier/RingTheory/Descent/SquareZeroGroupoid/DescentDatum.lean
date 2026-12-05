@@ -451,7 +451,7 @@ lemma exists_sub_mem_eqLocus [Module.FaithfullyFlat A₀ (B ⧸ J)] (e : C →+*
         obtain ⟨b₂, rfl⟩ := Ideal.Quotient.mk_surjective y₂
         rw [Module.Descent.amitsurDiff₁_tmul, map_add, map_sub, hL]
         simp only [Φ, AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-          LinearMap.restrictScalars_apply, LinearEquiv.coe_coe, LinearEquiv.lTensor_tmul]
+          LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.lTensor_tmul]
         rw [← map_one (Ideal.Quotient.mk J),
           hιf _ _ 1 (by rw [s₀_mk, map_one, map_one, map_one]), hL,
           hιf _ _ (s b₁) (s₀_mk s J hinv b₁).symm, hL, hιf _ _ (s b₁) (s₀_mk s J hinv b₁).symm,

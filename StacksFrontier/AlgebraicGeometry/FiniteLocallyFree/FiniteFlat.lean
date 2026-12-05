@@ -5,7 +5,7 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.FpqcDescent
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.LocalAtTarget
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.SpecTarget
-import StacksFrontier.AlgebraicGeometry.Limits.DescendingMorphisms.Finite
+public import StacksFrontier.AlgebraicGeometry.Limits.DescendingMorphisms.Finite
 public import StacksCore.Tactic.StacksAttribute
 
 /-!

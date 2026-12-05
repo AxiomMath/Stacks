@@ -554,8 +554,7 @@ theorem sectionsCocyclesIntoCoboundaries_of_model {A : Type u} [CommRing A]
     cocyclesIntoCoboundaries_modelSectionsFunctor X f ℱ a M S V ρ hρ ε hnm p h x hx
   exact ⟨w, hw⟩
 
-variable [HasWeakSheafify X.J AddCommGrpCat.{u}]
-  [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The downward Koszul transition induces the zero map on a cohomology sheaf as soon as the
 section-level property holds over a covering family of every object.** -/

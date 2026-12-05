@@ -68,7 +68,7 @@ public theorem bijective_presentationDifferential :
     (Algebra.Extension.exact_cotangentComplex_toKaehler y).mp (Subsingleton.elim _ _)
   have hd : (presentationDifferential G : G.toExtension.Cotangent →ₗ[B] (Fin n → B)) =
       G.cotangentSpaceBasis.equivFun.toLinearMap ∘ₗ G.toExtension.cotangentComplex := rfl
-  rw [hd, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  rw [hd, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact G.cotangentSpaceBasis.equivFun.bijective.comp ⟨hinj, hsurj⟩
 
 end Presentation

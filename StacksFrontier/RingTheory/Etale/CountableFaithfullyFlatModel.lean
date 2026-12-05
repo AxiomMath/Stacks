@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.Smooth.NoetherianDescent
+public import Mathlib.RingTheory.Extension.Presentation.Core
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.Algebra.Category.Ring.Constructions

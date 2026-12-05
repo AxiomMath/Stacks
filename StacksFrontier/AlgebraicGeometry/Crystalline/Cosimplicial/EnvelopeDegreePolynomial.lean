@@ -424,7 +424,8 @@ public theorem envelopeDegreePolynomialEquiv_algebraMap (b : ℕ) (a : s.A) :
 public def envelopeDegreePolynomialAlgEquiv (b : ℕ) :
     (envelopeDPAlgebra s f).carrier b ≃ₐ[s.A]
       setIndexedDividedPowerPolynomialAlgebra (tensorPowerEnvelope s f 0).object (ι × Fin b) :=
-  AlgEquiv.ofRingEquiv (envelopeDegreePolynomialEquiv_algebraMap s f b)
+  AlgEquiv.ofCommutes (envelopeDegreePolynomialEquiv s f b)
+    (envelopeDegreePolynomialEquiv_algebraMap s f b)
 
 /-- The algebra isomorphism has the ring isomorphism as its underlying function. -/
 @[simp] public theorem envelopeDegreePolynomialAlgEquiv_apply (b : ℕ)

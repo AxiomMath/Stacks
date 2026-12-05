@@ -148,7 +148,7 @@ theorem corrMapG_comp {X Y Z : (SmoothProjectiveScheme k).FullSubcategory}
     (f : WeilData.dz X ⟶ WeilData.dz Y) (g : WeilData.dz Y ⟶ WeilData.dz Z) (n : ℤ) :
     G.corrMapG (f ≫ g) n = G.corrMapG g n ∘ₗ G.corrMapG f n := by
   refine LinearMap.ext fun a ↦ ?_
-  simp only [corrMapG, pieceMap_comp, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [corrMapG, pieceMap_comp, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
 
 /-- `G(0) = 0` on `H^n`. -/
@@ -163,7 +163,7 @@ theorem corrMapG_add {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     G.corrMapG (f + g) n = G.corrMapG f n + G.corrMapG g n := by
   refine LinearMap.ext fun a ↦ ?_
   simp only [corrMapG, pieceMap_add, LinearMap.comp_apply, LinearMap.add_apply, map_add,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
 
 /-- In the total cohomology of `Y`, `G(c) x` is the degree-`n` component given by applying
 `pieceMap` to the piece of `x`. -/

@@ -282,7 +282,7 @@ local instance moduleUliftPRedQRed : Module (ULift.{u} PRed) (ULift.{u} QRed) :=
 def qLiftComparisonUlift :
     (ULift.{u} QRed ⊗[ULift.{u} QBase] ULift.{u} QLift) ≃ₗ[ULift.{u} QRed]
       (ULift.{u} QRed ⊗[ULift.{u} PRed] (ULift.{u} NC)) :=
-  tensorUliftCongr.{u} (qLiftComparison.trans ncTensorComparison).toLinearEquiv
+  tensorUliftCongr.{u} (qLiftComparison.toLinearEquiv.trans ncTensorComparison.toLinearEquiv)
 
 /-! ### The reduction `A' → A`, and the kernel identities -/
 

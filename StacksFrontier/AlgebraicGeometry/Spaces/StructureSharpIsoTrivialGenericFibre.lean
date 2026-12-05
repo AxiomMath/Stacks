@@ -188,9 +188,9 @@ theorem _root_.AlgebraicGeometry.Scheme.isFractionRing_fromSpecTotalFractionRing
     IsFractionRing Γ(T, ⊤) Γ(Spec (CommRingCat.of (FractionRing Γ(T, ⊤))), ⊤) := by
   let := T.fromSpecTotalFractionRing.appTop.hom.toAlgebra
   let e : FractionRing Γ(T, ⊤) ≃ₐ[Γ(T, ⊤)] Γ(Spec (CommRingCat.of (FractionRing Γ(T, ⊤))), ⊤) :=
-    AlgEquiv.ofRingEquiv
-      (f := (Scheme.ΓSpecIso
-        (CommRingCat.of (FractionRing Γ(T, ⊤)))).symm.commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes
+      (Scheme.ΓSpecIso
+        (CommRingCat.of (FractionRing Γ(T, ⊤)))).symm.commRingCatIsoToRingEquiv
       (fun a => by
         change (Scheme.ΓSpecIso _).inv _ = T.fromSpecTotalFractionRing.appTop a
         rw [← ΓSpecIso_hom_fromSpecTotalFractionRing_appTop]
@@ -263,11 +263,12 @@ private theorem exists_bijective_tensor_globalFunctions (hZ : B.Contains (⊤_ S
   have hcomm := globalFunctionsMap_comp_pullbackToGlobalFunctions q p r g
     (ObjectProperty.hom_ext _ hsq.w)
   let Φ := Algebra.TensorProduct.lift
-    (⟨ψ', fun _ => rfl⟩ : Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤)
+    ({ ψ' with commutes' := fun _ => rfl } : Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤)
       →ₐ[Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)] globalFunctions B S hS W'.obj)
-    (⟨globalFunctionsMap B S hS q, fun a => by
-        rw [hG]
-        exact (RingHom.congr_fun hcomm a).trans (congrArg ψ' (RingHom.congr_fun hT a).symm)⟩ :
+    ({ globalFunctionsMap B S hS q with
+        commutes' := fun a => by
+          rw [hG]
+          exact (RingHom.congr_fun hcomm a).trans (congrArg ψ' (RingHom.congr_fun hT a).symm) } :
       globalFunctions B S hS W.obj
         →ₐ[Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)] globalFunctions B S hS W'.obj)
     (fun _ _ => Commute.all _ _)

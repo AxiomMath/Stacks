@@ -66,7 +66,7 @@ private theorem iterated_localized_mk (M : Type*) [AddCommGroup M] [Module R M]
           (LocalizedModule.mkLinearMap (cechSub f t) _)) := by
     apply IsLocalizedModule.ext (cechSub f s) (LocalizedModule.mkLinearMap (cechSub f s) M) hu
     ext m
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, localizedMap_mk,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, localizedMap_mk,
       iterated_mk, cechModCongr_mk]
   exact LinearMap.congr_fun h x
 
@@ -110,7 +110,7 @@ private theorem local_transition_cocycle
           (X.alphaIJ i j (LocalizedModule.mkLinearMap (cechSub f {j}) _ m))) := by
   have hc := LinearMap.congr_fun (X.cocycle i j k)
     (LocalizedModule.mkLinearMap (cechSub f ({j} ∪ {k})) _ m)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, iterated_symm_mk,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, iterated_symm_mk,
     localizedMap_mk, cechModCongr_mk] at hc
   apply ((localizationComparisons f).iterated
     (restrictFromAway f k (X.localPiece k)) {j} {i}).injective
@@ -201,7 +201,7 @@ private theorem comparison_difference_torsion
       (TensorProduct.map LinearMap.id (LocalizedModule.mkLinearMap (cechSub f {j}) _)
         (genericComparison S f X i g)) = l (genericComparison S f X j g) at hc
     rw [hi, TensorProduct.map_tmul, TensorProduct.map_tmul,
-      LinearMap.id_apply, LinearEquiv.coe_coe, localSections_compatibility] at hc
+      LinearMap.id_apply, LinearEquiv.coe_toLinearMap, localSections_compatibility] at hc
     exact hc.symm
   obtain ⟨⟨a, n, hn⟩, ha⟩ := IsLocalizedModule.exists_of_eq (S := Submonoid.powers (f i)) h
   change (f i) ^ n = a at hn
@@ -325,7 +325,6 @@ namespace FormalGlueing
 universe u v x w
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory TensorProduct
 open scoped ChangeOfRings
 
@@ -749,7 +748,7 @@ private theorem pushoutTensorEquiv_naturality
   induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (· + ·) hz hz'
   | tmul b m =>
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.restrictScalars_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.restrictScalars_apply,
       pushoutTensorEquiv_symm_tmul, LinearMap.baseChange_tmul, pushoutTensorEquiv_tmul]
 
 private theorem localizationBaseChange_naturality
@@ -767,7 +766,7 @@ private theorem localizationBaseChange_naturality
     (IsLocalizedModule.map_units ((LocalizedModule.mkLinearMap T N).baseChange B))
   apply AlgebraTensorModule.ext
   intro b m
-  simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.baseChange_tmul, localizationBaseChange_mk]
   erw [LocalizedModule.map_mk]
   change localizationBaseChange B T N

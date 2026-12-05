@@ -281,7 +281,7 @@ private lemma purelyTranscendental_residueField_of_isPullback {P Y S' S : Scheme
   let : Algebra K L' := (β.hom.comp φold.hom).toAlgebra
   let : Algebra K' L' := φnew.hom.toAlgebra
   have hPTmid : PurelyTranscendental K L' :=
-    (AlgEquiv.ofRingEquiv (f := eTop) (fun a => rfl)).purelyTranscendental
+    (AlgEquiv.ofCommutes eTop (fun a => rfl)).purelyTranscendental
   have hpath : α ≫ φnew = φold ≫ β := residueFieldMap_comp_eq_of_comm H.w ht hgy hp' hpy
   have hcompat : ∀ a : K', algebraMap K' L' a = algebraMap K L' (eBase a) := by
     intro a

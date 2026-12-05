@@ -171,7 +171,6 @@ noncomputable section
 open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
 open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 /-- Extension of scalars along `f` is a left adjoint, with right adjoint restriction of scalars. -/
@@ -209,6 +208,7 @@ private def modelRestrictionHomIso (K : DerivedCategory (ModuleCat.{u} R)) :
       rw [F.map_id, op_id] at h
       exact h)
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma modelComparison_linear_on_injective
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
     (J : CochainComplex (ModuleCat.{u} A) ℤ) [J.IsKInjective] :

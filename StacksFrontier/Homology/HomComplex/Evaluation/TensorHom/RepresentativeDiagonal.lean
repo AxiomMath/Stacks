@@ -55,7 +55,6 @@ namespace StacksDraft.DerivedHom
 namespace DerivedInternalHom.Model
 
 set_option backward.isDefEq.respectTransparency false
-
 section Complexes
 
 open CochainComplex HomComplex

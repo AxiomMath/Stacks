@@ -36,12 +36,24 @@ add_to_stacks 03L5 "(1), the composition of two cocontinuous site functors is co
 add_to_sga "4 III 4.4" "Cocontinuity of u∘i" CategoryTheory.isCocontinuous_comp
 
 /-- The presheaf-level natural isomorphism `(u.op ⋙ v.op).ran ≅ u.op.ran ⋙ v.op.ran`, obtained
-from uniqueness of right adjoints applied to the right Kan extension adjunctions. -/
-noncomputable irreducible_def ranOpCompIso (u : C ⥤ D) (v : D ⥤ E) :
+from uniqueness of right adjoints applied to the right Kan extension adjunctions. Its body is not
+exported (`@[no_expose]`): importing modules reach it through `ranOpCompIso_def`. -/
+@[no_expose]
+noncomputable def ranOpCompIso (u : C ⥤ D) (v : D ⥤ E) :
     (u.op ⋙ v.op).ran (H := Type u) ≅ u.op.ran ⋙ v.op.ran :=
   Adjunction.rightAdjointUniq
     (Functor.ranAdjunction (u.op ⋙ v.op) (Type u))
     ((Functor.ranAdjunction v.op (Type u)).comp (Functor.ranAdjunction u.op (Type u)))
+
+/-- The defining equation of `ranOpCompIso`: uniqueness of right adjoints, applied to the right
+Kan extension adjunctions. -/
+theorem ranOpCompIso_def (u : C ⥤ D) (v : D ⥤ E) :
+    ranOpCompIso u v =
+      (Adjunction.rightAdjointUniq
+        (Functor.ranAdjunction (u.op ⋙ v.op) (Type u))
+        ((Functor.ranAdjunction v.op (Type u)).comp (Functor.ranAdjunction u.op (Type u))) :
+        (u.op ⋙ v.op).ran (H := Type u) ≅ u.op.ran ⋙ v.op.ran) :=
+  (rfl)
 
 /-- **Stacks 03L5**, second half. The canonical natural isomorphism between the direct image
 functor of the morphism of topoi attached to `u ⋙ v` and the composition of the direct image

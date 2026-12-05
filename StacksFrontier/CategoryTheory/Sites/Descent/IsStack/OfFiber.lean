@@ -27,10 +27,6 @@ isomorphisms that satisfies the cocycle condition only when `α` is the identity
 
 @[expose] public section
 
--- Needed throughout: the transfer lemmas below relate `p` and `P.ι ⋙ p`, and the instance
--- arguments of `IsHomLift` and `IsCartesian` are only found after unfolding the composite.
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite
@@ -45,6 +41,7 @@ namespace SieveDescentDatum
 
 variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U : 𝒮}
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The descent datum of an object `x` of the fibre over `U`: its chosen pullbacks, glued by the
 canonical comparisons of their iterated chosen pullbacks. -/
 @[stacks 026E "(1) and (2) are one construction, read at two sieves: the trivial descent datum

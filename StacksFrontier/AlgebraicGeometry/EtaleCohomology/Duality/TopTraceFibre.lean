@@ -197,7 +197,7 @@ theorem isSeparator_constantModuleSheaf :
   simp only [Adjunction.homEquiv_naturality_right, Equiv.apply_symm_apply] at hs
   simp only [Functor.flip_obj_obj, ObjectProperty.ι_obj, Functor.flip_obj_map,
     ObjectProperty.ι_map, ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, ULift.moduleEquiv_apply,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, ULift.moduleEquiv_apply,
     LinearMap.toSpanSingleton_apply, one_smul, s] at hs
   exact hs
 

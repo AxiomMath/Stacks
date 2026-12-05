@@ -274,8 +274,6 @@ private theorem ord_localization_comap_eq {A B : Type*} [CommRing A] [CommRing B
         (algebraMap C (Localization.AtPrime (m.comap (C.val : C →+* B))) y)
       = Ring.ord (Localization.AtPrime m) (algebraMap B (Localization.AtPrime m) (y : B)) := by
   have : (m.comap (C.val : C →+* B)).IsPrime := Ideal.comap_isPrime _ _
-  let algC : Algebra C (Localization.AtPrime m) :=
-    ((algebraMap B (Localization.AtPrime m)).comp (C.val : C →+* B)).toAlgebra
   have hmap : ∀ c : C, algebraMap C (Localization.AtPrime m) c
       = algebraMap B (Localization.AtPrime m) (c : B) := fun _ => rfl
   have hinj : Function.Injective (algebraMap B (Localization.AtPrime m)) :=
@@ -354,7 +352,7 @@ private theorem inertiaDeg_comap_eq {A B : Type*} [CommRing A] [CommRing B] [Alg
           * Ideal.Quotient.mk m b := by rw [mul_pow]; ring
       _ = Ideal.Quotient.mk m b := by rw [hGZ, one_pow, one_mul]
   have ea : (C ⧸ m.comap (C.val : C →+* B)) ≃ₐ[A ⧸ p] (B ⧸ m) :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective
         (Ideal.quotientMap m (C.val : C →+* B) le_rfl)
         ⟨Ideal.quotientMap_injective, hsurj⟩)
       (fun r => by obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective r; rfl)

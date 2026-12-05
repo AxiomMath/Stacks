@@ -173,8 +173,8 @@ theorem blowupAxiom (h : 𝔇'.BlowupAxiom) : 𝔇.BlowupAxiom := by
       (SmoothProjectiveScheme.blowupHom i))) := by
     rw [← hφ, 𝔇'.pull_comp, AlgHom.coe_comp] at h1
     exact h1.of_comp
-  apply injective_of_injective_baseChange F'
-    (𝔇.pull (SmoothProjectiveScheme.blowupHom i)).toLinearMap
+  refine (LinearMap.baseChange_injective_iff _ _ (A := F')
+    (f := (𝔇.pull (SmoothProjectiveScheme.blowupHom i)).toLinearMap)).1 ?_
   have h4 : Injective ((Φ.iso _).toLinearMap ∘ₗ
       (𝔇.pull (SmoothProjectiveScheme.blowupHom i)).toLinearMap.baseChange F') := by
     rw [Φ.iso_comp_baseChange_pull (SmoothProjectiveScheme.blowupHom i), LinearMap.coe_comp]

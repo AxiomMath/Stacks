@@ -39,7 +39,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 universe u
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Supports of sections of a sheaf of modules
 

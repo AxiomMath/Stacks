@@ -86,7 +86,7 @@ public theorem factorₐ_comp_componentOfMapPowLe (f : R →ₐ[A] S) (ha : (I ^
       (evalₐ I (a * n) x) = evalₐ I (a * m) x := factor_evalₐ I (Nat.mul_le_mul_left a hle) x
   simp only [componentOfMapPowLe_apply, AlgHom.comp_apply, Ideal.Quotient.factorₐ_apply]
   rw [← heval]
-  induction evalₐ I (a * n) x using Quotient.inductionOn' with
+  induction evalₐ I (a * n) x using Quotient.inductionOn with
   | _ z => rfl
 
 /-- The map of adic completions `R̂_I → Ŝ_J` induced by an `A`-algebra map `f : R → S`

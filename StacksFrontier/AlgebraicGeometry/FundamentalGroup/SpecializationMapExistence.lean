@@ -280,9 +280,9 @@ theorem exists_isSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConn
   let _ := hi
   let t : finiteEtaleFiberFunctor (x'.map i') ≅ finiteEtaleFiberFunctor (x.map i) :=
     (nonempty_finiteEtaleFiberFunctorIso (pullback f g) (x'.map i') (x.map i)).some
-  refine ⟨(ContinuousMonoidHom.toContinuousMonoidHom
+  refine ⟨(ContinuousMonoidHom.ofClass
       (etaleFundamentalGroupContinuousMulEquivOfIsEquivalence i x).symm).comp
-    ((ContinuousMonoidHom.toContinuousMonoidHom
+    ((ContinuousMonoidHom.ofClass
       (etaleFundamentalGroupContinuousMulEquiv t)).comp
         (etaleFundamentalGroupMap i' x')), ?_⟩
   simp only [IsSpecializationMap]

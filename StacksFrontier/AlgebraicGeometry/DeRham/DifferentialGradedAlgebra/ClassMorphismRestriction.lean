@@ -269,16 +269,22 @@ noncomputable def shiftedModuleOverHom (n : ℤ) :
       (regularModule (dgaOver U A)) n p q V x w y hx)
 
 /-- The forgetful computation behind `exists_derivedForgetShiftedHom_eq_restrictShiftedHom`, with
-every object and morphism a variable. -/
-theorem forget_roof_paste {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {P Q R S T : C}
-    {T' T'' : D} (a : P ⟶ Q) (b : Q ⟶ R) (c : R ⟶ S) (h : S ⟶ T) (i : T ⟶ S)
-    (a' : F.obj P ⟶ F.obj Q)
-    (c' : F.obj R ⟶ F.obj S) (k : F.obj S ⟶ T') (l : T' ⟶ T'') (hi : h ≫ i = 𝟙 _)
-    (ha : F.map a = a') (hc : F.map c = c') :
-    F.map ((a ≫ b ≫ c ≫ h) ≫ i) ≫ k ≫ l = a' ≫ F.map b ≫ c' ≫ k ≫ l := by
-  rw [Category.assoc, Category.assoc, Category.assoc, hi, Category.comp_id, F.map_comp, F.map_comp,
-    ha, hc]
-  simp only [Category.assoc]
+every object and morphism a variable: let `α : T ⋙ F ≅ H` and let `β`, `e` be isomorphisms with
+`β.hom = T.map g` and `e.hom = H.map g`. Then the image under `F` of `T.map a ≫ β⁻¹ ≫ T.map c`,
+followed by `h` and a retraction `i` of `h`, read through `α` at both ends, is
+`H.map a ≫ e⁻¹ ≫ H.map c`. -/
+theorem forget_roof_paste {C D E : Type*} [Category C] [Category D] [Category E] {T : C ⥤ D}
+    {F : D ⥤ E} {H : C ⥤ E} (α : T ⋙ F ≅ H) {P P' Z Y : C} {Y' : D} {V W : E} (a : P ⟶ P')
+    (g : Z ⟶ P') (c : Z ⟶ Y) (β : T.obj Z ≅ T.obj P') (hβ : β.hom = T.map g)
+    (e : H.obj Z ≅ H.obj P') (he : e.hom = H.map g) (h : T.obj Y ⟶ Y') (i : Y' ⟶ T.obj Y)
+    (hi : h ≫ i = 𝟙 _) (k : H.obj Y ⟶ V) (l : V ⟶ W) :
+    α.inv.app P ≫ F.map ((T.map a ≫ β.inv ≫ T.map c ≫ h) ≫ i) ≫ α.hom.app Y ≫ k ≫ l =
+      H.map a ≫ e.inv ≫ H.map c ≫ k ≫ l := by
+  have he' : e.inv = α.inv.app P' ≫ F.map β.inv ≫ α.hom.app Z := Iso.inv_ext (by
+    rw [he, ← NatIso.naturality_1 α g, Functor.comp_map, ← hβ]
+    simp)
+  rw [he', ← NatIso.naturality_1 α a, ← NatIso.naturality_1 α c]
+  simp [hi]
 
 /-- The cancellations behind `exists_derivedForgetShiftedHom_eq_restrictShiftedHom`, with every
 object and morphism a variable. -/
@@ -400,32 +406,31 @@ theorem exists_derivedForgetShiftedHom_eq_restrictShiftedHom (n : ℤ)
   refine Eq.trans (b := DerivedCategory.Q.map (((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
           (ComplexShape.up ℤ)).map x.toHomologicalComplex) ≫
-        ((derivedForget (dgaOver U A)).mapIso
-          (toDerivedCategoryIso (J := (X.over U).J) (overMap b U) hjb)).inv ≫
+        (asIso (DerivedCategory.Q.map (overMap b U).toHomologicalComplex)).inv ≫
         DerivedCategory.Q.map (shiftedModuleOverComplexHom U A n) ≫
         eqToHom (congrArg DerivedCategory.Q.obj (HomotopyCategory.shiftFunctor_obj_complex
           (dgaOver U A) n (regularModule (dgaOver U A)))) ≫
         (DerivedCategory.Q.commShiftIso n).hom.app (dgaOver U A).complex) ?_ ?_
   · unfold derivedForgetShiftedHom
-    exact forget_roof_paste (derivedForget (dgaOver U A)) _ _ _ _ _ _ _ _ _
-      (Iso.hom_inv_id_app _ _) (derivedForget_map_toDerivedCategory_map (dgaOver U A) _)
-      (derivedForget_map_toDerivedCategory_map (dgaOver U A) _)
+    exact forget_roof_paste (Localization.Lifting.iso (toDerivedCategory.{u, u, u} (dgaOver U A))
+        (quasiIsomorphisms (dgaOver U A)) (homotopyForget (dgaOver U A))
+        (derivedForget (dgaOver U A)))
+      ((HomotopyCategory.quotient (dgaOver U A)).map (overMap x U))
+      ((HomotopyCategory.quotient (dgaOver U A)).map (overMap b U))
+      ((HomotopyCategory.quotient (dgaOver U A)).map (shiftedModuleOverHom U A n))
+      (toDerivedCategoryIso (overMap b U) hjb) rfl
+      (asIso (DerivedCategory.Q.map (overMap b U).toHomologicalComplex) :) rfl _ _
+      (Iso.hom_inv_id_app ((toDerivedCategory.{u, u, u} (dgaOver U A)).commShiftIso n)
+        ((HomotopyCategory.quotient (dgaOver U A)).obj (regularModule (dgaOver U A)))) _ _
   have hF : derivedForgetShiftedHom A (regularModule A) n g =
-      ((derivedForget A).map (g ≫ ((toDerivedCategory.{u, u, u} A).commShiftIso n).inv.app
-        ((HomotopyCategory.quotient A).obj (regularModule A))) ≫
-        eqToHom (congrArg DerivedCategory.Q.obj hN)) ≫
-        (DerivedCategory.Q.commShiftIso n).hom.app (regularModule A).complex :=
-    (Category.assoc _ _ _).symm
+      (derivedForgetShiftedHom A (regularModule A) n g ≫
+        (DerivedCategory.Q.commShiftIso n).inv.app (regularModule A).complex) ≫
+        (DerivedCategory.Q.commShiftIso n).hom.app (regularModule A).complex := by
+    rw [Category.assoc, Iso.inv_hom_id_app]
+    exact (Category.comp_id _).symm
   have hDE := roof_split_paste _ _ _ _ _ _ hF (Iso.hom_inv_id_app _ _) hroof
   have hr := ((restrictHom_comp U _ _).trans (congrArg (_ ≫ ·) (restrictHom_comp U _ _))).symm.trans
     ((congrArg (restrictHom U) hDE).trans (restrictHom_Q_map U x.toHomologicalComplex))
-  have hb' : ((derivedForget (dgaOver U A)).mapIso
-      (toDerivedCategoryIso (J := (X.over U).J) (overMap b U) hjb)).hom =
-      DerivedCategory.Q.map (((SheafOfModules.overFunctor.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map b.toHomologicalComplex) := by
-    rw [Functor.mapIso_hom]
-    exact derivedForget_map_toDerivedCategory_map (dgaOver U A) _
   have hι : DerivedCategory.Q.map (shiftedModuleOverComplexHom U A n) =
       eqToHom (congrArg (fun K => DerivedCategory.Q.obj (((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
@@ -441,7 +446,7 @@ theorem exists_derivedForgetShiftedHom_eq_restrictShiftedHom (n : ℤ)
   refine Eq.trans ?_ (restrictShiftedHom_comp_commShiftIso U n _).symm
   refine Eq.trans (congrArg (fun t => _ ≫ _ ≫ t ≫ _ ≫ _) hι) ?_
   exact restrict_roof_paste _ _ _ _ _ _ _ _ _ _ (restrictHom_eqToHom U hN.symm)
-    ((restrictHom_Q_map U b.toHomologicalComplex).trans hb'.symm) hr
+    (restrictHom_Q_map U b.toHomologicalComplex) hr
 
 /-- **Remark 0FU7, property (4), for a sheaf of differential graded algebras.** Let
 `g : 𝒜 ⟶ 𝒜[n]` be a morphism of `D(𝒜, d)` with underlying morphism `ξ'` of `D(𝒪)`, and let `g'` be

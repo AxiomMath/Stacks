@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import StacksFrontier.Homology.HomComplex.RHom
 public import StacksFrontier.Homology.RelativelyPerfect.CochainBaseChange
 public import StacksFrontier.Homology.Tor.IndependenceFlatModule

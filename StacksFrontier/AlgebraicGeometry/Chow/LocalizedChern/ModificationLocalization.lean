@@ -879,12 +879,12 @@ theorem isModificationInfinityRestriction_bivariantProperPushforward (y : Y ⟶ 
         (pullback.fst (modificationProjectionAtInfinity f b) y) t =
       (modificationInfinityRestrictionIso y t).hom := by
     refine pullback.hom_ext (pullback.hom_ext ?_ ?_) ?_
-    · simp only [pullback.congrHom, asIso_hom, bivariantPushforwardBaseChange, Category.assoc,
+    · simp only [pullback.congrHom, bivariantPushforwardBaseChange, Category.assoc,
         pullback.map_fst, pullback.map_fst_assoc, Category.id_comp,
         modificationInfinityRestrictionMap_fst, pullbackLeftPullbackSndIso_inv_fst_snd,
         modificationInfinityRestrictionIso_hom_fst]
       rw [pullback.lift_fst]
-    · simp only [pullback.congrHom, asIso_hom, bivariantPushforwardBaseChange, Category.assoc,
+    · simp only [pullback.congrHom, bivariantPushforwardBaseChange, Category.assoc,
         pullback.map_fst, pullback.map_fst_assoc, Category.id_comp,
         modificationInfinityRestrictionMap_snd, pullbackLeftPullbackSndIso_inv_fst_assoc,
         modificationInfinityRestrictionIso_hom_fst]

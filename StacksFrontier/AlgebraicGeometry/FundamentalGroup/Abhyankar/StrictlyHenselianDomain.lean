@@ -99,14 +99,13 @@ private theorem exists_two_le_isUnit_natCast_of_dvd {k : Type*} [Field k] {e : �
 /-- For a tamely ramified finite separable extension `L/K` of the fraction field of a discrete
 valuation ring `A`, there is a common multiple `e₀ ≥ 1` of the ramification indices of the maximal
 ideals of the integral closure which is invertible in the residue field of `A`. -/
-private theorem exists_isUnit_forall_ramificationIdx'_dvd (A K L : Type*) [CommRing A] [IsDomain A]
+private theorem exists_isUnit_forall_ramificationIdx_dvd (A K L : Type*) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [Field K] [Field L] [Algebra A K] [IsFractionRing A K]
     [Algebra K L] [Algebra A L] [IsScalarTower A K L] [FiniteDimensional K L]
     [Algebra.IsSeparable K L]
     (htame : IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo A K L) :
     ∃ e₀ : ℕ, 1 ≤ e₀ ∧ IsUnit (e₀ : ResidueField A) ∧ ∀ m : Ideal (integralClosure A L),
-      m.IsMaximal → m.LiesOver (maximalIdeal A) →
-        Ideal.ramificationIdx' (maximalIdeal A) m ∣ e₀ := by
+      m.IsMaximal → m.LiesOver (maximalIdeal A) → m.ramificationIdx A ∣ e₀ := by
   classical
   let B := integralClosure A L
   have : IsDedekindDomain B := integralClosure.isDedekindDomain A K L
@@ -116,20 +115,18 @@ private theorem exists_isUnit_forall_ramificationIdx'_dvd (A K L : Type*) [CommR
     apply (algebraMap K L).injective
     simpa [IsScalarTower.algebraMap_apply A K L] using congrArg Subtype.val h
   have : Module.IsTorsionFree A B := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
-  have hpne : maximalIdeal A ≠ ⊥ := IsDiscreteValuationRing.not_a_field A
   let S : Set (Ideal B) := {m | m.IsMaximal ∧ m.LiesOver (maximalIdeal A)}
   have hS : S.Finite := (IsDedekindDomain.primesOver_finite (maximalIdeal A) B).subset
     fun m hm => ⟨hm.1.isPrime, hm.2⟩
-  refine ⟨∏ m ∈ hS.toFinset, Ideal.ramificationIdx' (maximalIdeal A) m, ?_, ?_, ?_⟩
+  refine ⟨∏ m ∈ hS.toFinset, m.ramificationIdx A, ?_, ?_, ?_⟩
   · refine Nat.one_le_iff_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun m hm => ?_)
-    obtain ⟨hmax, hlies⟩ := hS.mem_toFinset.mp hm
-    have := hmax.isPrime
-    exact Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m hpne
+    have := (hS.mem_toFinset.mp hm).1.isPrime
+    exact (m.ramificationIdx_pos A).ne'
   · rw [Nat.cast_prod, isUnit_iff_ne_zero]
     refine Finset.prod_ne_zero_iff.mpr fun m hm => ?_
     obtain ⟨hmax, hlies⟩ := hS.mem_toFinset.mp hm
     have := hmax.isPrime
-    have hne := Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m hpne
+    have hne := (m.ramificationIdx_pos A).ne'
     obtain ⟨-, hchar⟩ := htame m hmax hlies
     intro h0
     have hdvd := (ringChar.spec (ResidueField A) _).mp h0
@@ -307,7 +304,7 @@ theorem exists_ringEquiv_of_isDomain
   have hLtame : IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo O K L :=
     htame' inferInstance inferInstance K L hFF
   -- A common exponent `e ≥ 2`, invertible in `κ(ξ)`, for the ramification indices of `L`.
-  obtain ⟨e₀, he₀, hu₀, hdiv₀⟩ := exists_isUnit_forall_ramificationIdx'_dvd O K L hLtame
+  obtain ⟨e₀, he₀, hu₀, hdiv₀⟩ := exists_isUnit_forall_ramificationIdx_dvd O K L hLtame
   obtain ⟨e, he2, hue, hdive⟩ := exists_two_le_isUnit_natCast_of_dvd he₀ hu₀
   have : NeZero e := ⟨by omega⟩
   have hreg' : ∀ d : ℕ, 0 < d → IsRegularLocalRing (standardTamelyRamifiedAlgebra A φ d) :=
@@ -413,7 +410,7 @@ theorem exists_ringEquiv_of_isDomain
   have hdR : IsUnit (d : Localization.Away φ) := by
     let := (Localization.awayMap (algebraMap A (standardTamelyRamifiedAlgebra A φ d)) φ).toAlgebra
     let σA : Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A φ d) φ) ≃ₐ[
-        Localization.Away φ] B := { σ with commutes' := hσ }
+        Localization.Away φ] B := AlgEquiv.ofCommutes σ hσ
     exact isUnit_natCast_of_etale A φ d (Algebra.Etale.of_equiv σA.symm)
   exact ⟨d, hd0, isUnit_of_isUnit_algebraMap_away hp hφ0 (by rwa [map_natCast])
     (natCast_notMem_of_dvd_of_isUnit_residueField (O := O) _ hde hue), σ, hσ⟩

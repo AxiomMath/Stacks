@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.Data.Fin.Tuple.Sort
@@ -12,7 +13,6 @@ public import Mathlib.Topology.Sheaves.Presheaf
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -740,7 +740,7 @@ theorem cechD_mem_alternating (p : ℕ) (s : Cochain U ℱ p) (hs : IsAlternatin
         · rw [Equiv.swap_apply_of_ne_of_ne hja hjb,
             hzero j hja hjb, map_zero, smul_zero, add_zero]
     · intro j _ hfj
-      contrapose! hfj
+      contrapose hfj
       have hja : j ≠ a := by
         rintro rfl
         rw [Equiv.swap_apply_left] at hfj

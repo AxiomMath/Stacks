@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Prime
 public import Mathlib.Topology.Instances.ZMod
 public import StacksFrontier.NumberTheory.TraceFormula.CommutativeExampleInverse
 public import StacksFrontier.NumberTheory.TraceFormula.ProfiniteIntegersProcyclic

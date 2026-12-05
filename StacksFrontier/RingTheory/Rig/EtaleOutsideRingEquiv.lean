@@ -47,7 +47,7 @@ theorem IsEtaleOutside.of_ringEquiv {A : Type u} {A₁ : Type u₁} {B : Type v}
   let : Algebra A B₁ := ((algebraMap A₁ B₁).comp (α : A →+* A₁)).toAlgebra
   have : IsScalarTower A A₁ B₁ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : Algebra.FormallyEtale A A₁ :=
-    Algebra.FormallyEtale.of_equiv ({ α with commutes' := fun _ ↦ rfl } : A ≃ₐ[A] A₁)
+    Algebra.FormallyEtale.of_equiv (AlgEquiv.ofCommutes α (fun _ ↦ rfl) : A ≃ₐ[A] A₁)
   have : IsScalarTower A A₁ (Localization.AtPrime q₁) :=
     IsScalarTower.of_algebraMap_eq fun a ↦ by
       rw [IsScalarTower.algebraMap_apply A B₁ (Localization.AtPrime q₁),
@@ -56,7 +56,7 @@ theorem IsEtaleOutside.of_ringEquiv {A : Type u} {A₁ : Type u₁} {B : Type v}
   have : Algebra.FormallyEtale A₁ (Localization.AtPrime q₁) := h q₁ hq₁ hnot
   have : Algebra.FormallyEtale A (Localization.AtPrime q₁) :=
     Algebra.FormallyEtale.comp A A₁ (Localization.AtPrime q₁)
-  let βA : B ≃ₐ[A] B₁ := { β with commutes' := hcomm }
+  let βA : B ≃ₐ[A] B₁ := AlgEquiv.ofCommutes β hcomm
   have H : Submonoid.map βA q.primeCompl = q₁.primeCompl := by
     ext x
     simp only [Submonoid.mem_map, Ideal.primeCompl, Submonoid.mem_mk]

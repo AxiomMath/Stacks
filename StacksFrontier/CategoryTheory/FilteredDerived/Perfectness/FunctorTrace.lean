@@ -128,7 +128,7 @@ lemma projectiveModuleTrace_regularRightMul (r : R) :
   simp only [freeModuleTrace_apply, Finset.univ_unique, Finset.sum_singleton]
   congr 1
   simp only [LinearEquiv.trans_symm, LinearEquiv.symm_symm, standardBasisVector,
-    PUnit.default_eq_unit, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    PUnit.default_eq_unit, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.trans_apply, LinearEquiv.funUnique_apply, Function.eval, Pi.single_eq_same,
     ULift.moduleEquiv_symm_apply, ULift.moduleEquiv_apply, LinearEquiv.funUnique_symm_apply,
     AddEquiv.funUnique_symm_apply, e]
@@ -269,7 +269,7 @@ lemma functorTrace_pi (n : ℕ)
       by_cases hj : j = k
       · subst hj; simp [e, standardBasisVector]
       · simp [e, standardBasisVector, hj]; rfl
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hk]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hk]
     rfl
   rw [hS, hR, map_sum]
   rfl

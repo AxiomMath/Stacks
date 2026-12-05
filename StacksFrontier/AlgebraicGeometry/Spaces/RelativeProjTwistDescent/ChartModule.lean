@@ -165,7 +165,7 @@ theorem representedZariskiModuleQuasicoherentSchemeIso_naturality_iso {U : BigFp
           ((ObjectProperty.ι _).mapIso
             ((representedQuasicoherentSchemeEquivalence B S hS U).functor.mapIso φ))) =
       representedZariskiModuleQuasicoherentSchemeIso B S hS U M ≪≫
-        (ObjectProperty.ι _).mapIso φ ≪≫
+        (ObjectProperty.ι (SheafOfModules.isQuasicoherent _)).mapIso φ ≪≫
           (representedZariskiModuleQuasicoherentSchemeIso B S hS U N).symm :=
   Iso.ext ((Iso.inv_comp_eq _).1
     (representedZariskiModuleQuasicoherentSchemeIso_naturality B S hS φ.hom).symm)

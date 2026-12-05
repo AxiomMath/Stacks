@@ -5,6 +5,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.RingTheory.Etale.Finite
 public import Mathlib.RingTheory.RingHom.Etale
+public import Mathlib.RingTheory.TensorProduct.Pi
 public import Mathlib.RingTheory.TotallySplit
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.FiniteEtaleProper
 public import StacksFrontier.RingTheory.Henselian.FiniteEtale

@@ -169,7 +169,7 @@ private lemma localStageEquiv_transition (T : CountableVarLocalization)
     localStageEquiv T i (AdicCompletion.transitionMap T.n T.A hij x) =
       AdicCompletion.transitionMap T.m T.P hij (localStageEquiv T j x) := by
   obtain ⟨y, rfl⟩ := (localStageEquiv T j).symm.surjective x
-  refine Quotient.inductionOn' y fun p => ?_
+  refine Quotient.inductionOn y fun p => ?_
   change localStageEquiv T i
       (AdicCompletion.transitionMap T.n T.A hij
         ((localStageEquiv T j).symm (Ideal.Quotient.mk (T.m ^ j • ⊤) p))) =

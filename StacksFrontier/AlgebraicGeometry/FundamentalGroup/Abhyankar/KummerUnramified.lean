@@ -44,7 +44,7 @@ theorem isUnramifiedWithRespectTo_of_tensor
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (htame : IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo O K L) {e : ℕ} (he : 0 < e)
     (hdiv : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
-      Ideal.ramificationIdx' (maximalIdeal O) m ∣ e)
+      m.ramificationIdx O ∣ e)
     {O' K'' : Type u} [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] [Field K'']
     [Algebra O O'] [Algebra O' K''] [IsFractionRing O' K''] [Algebra K K''] [Algebra O K'']
     [IsScalarTower O O' K''] [IsScalarTower O K K'']
@@ -91,18 +91,9 @@ theorem isUnramifiedWithRespectTo_of_tensor
     rw [← map_ringEquiv_maximalIdeal ε, hϖ, Ideal.map_span,
       Set.image_singleton]
     rfl
-  have hϖ0 : f ϖ ≠ 0 := fun h ↦ IsDiscreteValuationRing.not_a_field A₁
-    (by rw [hϖ₁, h, Ideal.span_singleton_eq_bot.mpr rfl])
   have hπA : algebraMap O A₁ π = f ϖ ^ e := by rw [← hfO, hπϖ, map_pow]
   have hmap : (maximalIdeal O).map (algebraMap O A₁) = maximalIdeal A₁ ^ e := by
     rw [hπ, Ideal.map_span, Set.image_singleton, hπA, hϖ₁, Ideal.span_singleton_pow]
-  have : Module.IsTorsionFree O A₁ := by
-    apply Module.isTorsionFree_iff_algebraMap_injective.mpr
-    intro a b h
-    apply IsFractionRing.injective O K
-    apply (algebraMap K K'').injective
-    rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
-    exact congrArg Subtype.val h
   have : (maximalIdeal A₁).LiesOver (maximalIdeal O) := by
     constructor
     have hle : maximalIdeal O ≤ (maximalIdeal A₁).comap (algebraMap O A₁) := by
@@ -111,17 +102,10 @@ theorem isUnramifiedWithRespectTo_of_tensor
     exact (IsLocalRing.maximalIdeal.isMaximal O).eq_of_le
       (Ideal.comap_ne_top _ (IsLocalRing.maximalIdeal.isMaximal A₁).ne_top) hle
   have hram : (maximalIdeal A₁).ramificationIdx O = e := by
-    rw [← Ideal.ramificationIdx'_eq_ramificationIdx _ _ (IsDiscreteValuationRing.not_a_field O)]
-    apply Ideal.ramificationIdx'_spec
-    · rw [hmap]
-    · rw [hmap, hϖ₁, Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-        Ideal.span_singleton_le_span_singleton]
-      rintro ⟨c, hc⟩
-      have h1 : f ϖ ^ e * 1 = f ϖ ^ e * (f ϖ * c) := by rwa [mul_one, ← mul_assoc, ← pow_succ]
-      have h2 := mul_left_cancel₀ (pow_ne_zero e hϖ0) h1
-      exact (IsLocalRing.maximalIdeal.isMaximal A₁).ne_top (Ideal.eq_top_of_isUnit_mem _
-        (by rw [hϖ₁]; exact Ideal.mem_span_singleton_self _)
-        (IsUnit.of_mul_eq_one _ h2.symm))
+    have hm0 : maximalIdeal A₁ ≠ ⊥ := IsDiscreteValuationRing.not_a_field A₁
+    rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (maximalIdeal O) (maximalIdeal A₁)
+      (by rw [hmap]; exact pow_ne_zero e hm0), hmap]
+    exact multiplicity_pow_self_of_prime (Ideal.prime_of_isPrime hm0 inferInstance) e
   let : Algebra L L'' := (t.toRingHom.comp Algebra.TensorProduct.includeLeftRingHom).toAlgebra
   have htL : ∀ l : L, t (l ⊗ₜ 1) = algebraMap L L'' l := fun _ ↦ rfl
   have : IsScalarTower K L L'' := IsScalarTower.of_algebraMap_eq fun k ↦ by

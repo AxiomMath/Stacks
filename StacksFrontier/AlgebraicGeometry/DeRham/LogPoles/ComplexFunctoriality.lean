@@ -197,28 +197,28 @@ def logComplexTowerMap {t : R} {s : R'} (hs : s = algebraMap R R' t)
     | zero =>
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[R]^0 (Ω[R⁄A]), y = ω := ⟨ω, rfl⟩
-        change ((logComplex hs').d 0 1).hom ((logFormsTowerMap hs ht hs' 0).hom ω) =
-          (logFormsTowerMap hs ht hs' 1).hom (((logComplex ht).d 0 1).hom ω)
+        change (logFormsTowerMap hs ht hs' 1).hom (((logComplex ht).d 0 1).hom ω) =
+          ((logComplex hs').d 0 1).hom ((logFormsTowerMap hs ht hs' 0).hom ω)
         simp only [logComplex_d, logFormsTowerMap_zero_apply]
         refine congrArg (Submodule.Quotient.mk
           (p := Submodule.restrictScalars A (logRel A s 0))) ?_
         rw [logPairTowerMap_apply, Prod.mk.injEq]
-        exact ⟨(mapExteriorPower_deRhamDifferential A R R' 0 ω).symm, (map_zero _).symm⟩
+        exact ⟨mapExteriorPower_deRhamDifferential A R R' 0 ω, map_zero _⟩
     | succ q =>
         ext z
         obtain ⟨z, rfl⟩ : ∃ y : (⋀[R]^(q + 1) (Ω[R⁄A]) × ⋀[R]^q (Ω[R⁄A])) ⧸
             Submodule.restrictScalars A (logRel A t q), y = z := ⟨z, rfl⟩
         obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-        change ((logComplex hs').d (q + 1) (q + 1 + 1)).hom
-              ((logFormsTowerMap hs ht hs' (q + 1)).hom
-                (Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t q)) x)) =
-            (logFormsTowerMap hs ht hs' (q + 1 + 1)).hom
+        change (logFormsTowerMap hs ht hs' (q + 1 + 1)).hom
               (((logComplex ht).d (q + 1) (q + 1 + 1)).hom
+                (Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t q)) x)) =
+            ((logComplex hs').d (q + 1) (q + 1 + 1)).hom
+              ((logFormsTowerMap hs ht hs' (q + 1)).hom
                 (Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t q)) x))
         simp only [logComplex_d, logFormsTowerMap_succ_apply]
         exact congrArg (Submodule.Quotient.mk
           (p := Submodule.restrictScalars A (logRel A s (q + 1))))
-          (logPairTowerMap_logPairD q x).symm
+          (logPairTowerMap_logPairD q x)
 
 /-- In degree `p` the map of complexes of log poles is `Stacks.LogPoles.logFormsTowerMap`. -/
 @[simp]

@@ -162,7 +162,7 @@ private theorem quasiIso_coefficientBaseChangeKoszulChainMapULift
   let eAlgQ :
       (P ⧸ RingHom.ker q.toRingHom) ≃ₐ[P]
         ((P ⊗[A] B) ⧸ RingHom.ker ρ) :=
-    AlgEquiv.ofRingEquiv heQ
+    AlgEquiv.ofCommutes _ heQ
   let K := ((ModuleCat.uliftFunctor.{max v w, v} P).mapHomologicalComplex
     (ComplexShape.down ℕ)).obj (Koszul.seqComplex f)
   let L := ((ModuleCat.restrictScalars (algebraMap P (P ⊗[A] B))).mapHomologicalComplex

@@ -990,7 +990,7 @@ private noncomputable def complexMap {F G : X.Modules} (φ : F ⟶ G) :
     complex f F ⟶ complex f G :=
   CochainComplex.ofHom (termMap f φ) (fun degree => by
     rw [complex_d, complex_d]
-    exact termMap_comm f φ degree)
+    exact (termMap_comm f φ degree).symm)
 
 /-- **Stacks Project, Tag 0G7I.** The extended alternating Čech complex of a
 module with respect to finitely many global equations, including its canonical

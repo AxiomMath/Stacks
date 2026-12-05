@@ -25,8 +25,6 @@ universe w v u
 
 namespace CategoryTheory.ObjectProperty
 
-attribute [local instance] fact_isRegular_aleph0
-
 variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
 
 /-- If `X` is the colimit of a small filtered diagram of categorically compact objects

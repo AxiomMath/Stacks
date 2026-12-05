@@ -99,7 +99,7 @@ elements at most `a` contains every chain below such a point, so restricting to 
 chains. -/
 private lemma height_coe_Iic {α : Type*} [Preorder α] {a : α} (x : Set.Iic a) :
     Order.height (x : α) = Order.height x :=
-  (Order.height_eq_of_strictMono _ (Subtype.strictMono_coe _)
+  (Order.height_eq_of_strictMono _ (Subtype.val_strictMono _)
     (fun a' b hb => ⟨⟨b, hb.le.trans a'.property⟩, hb, rfl⟩) x).symm
 
 /-- A map that is strictly monotone on `Set.Iic a` does not decrease the height of `a`: only

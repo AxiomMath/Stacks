@@ -208,8 +208,9 @@ theorem exists_changeBigSite_iso_limit (hSize' : #I < B'.cutoff.ord.cof)
               (CostructuredArrow.mk (C.stageMap l))).hom) :=
           congrArg _ (changeBigSiteChart_w B B' h S hS (D.obj l.left)
             (CostructuredArrow.homMk
-              (f := CostructuredArrow.mk (yoneda.map (C.siteDiagram.map g) ≫ C.stageMap l))
-              (f' := CostructuredArrow.mk (C.stageMap l)) (C.siteDiagram.map g) rfl)).symm
+              (f' := CostructuredArrow.mk (yoneda.map (C.siteDiagram.map g) ≫ C.stageMap l))
+              (f := (CostructuredArrow.mk (C.stageMap l) :
+                CostructuredArrow yoneda (D.obj l.left).obj)) (C.siteDiagram.map g) rfl)).symm
         _ = _ := (Category.assoc _ _ _).symm
     · have hrg : C.siteDiagram.map g ≫ r l = r k := Yoneda.fullyFaithful.map_injective
         ((yoneda.map_comp _ _).trans ((congrArg (yoneda.map (C.siteDiagram.map g) ≫ ·) (hr l)).trans

@@ -159,7 +159,7 @@ theorem formallyEtale_respectsIso : RingHom.RespectsIso RingHom.FormallyEtale :=
   intro R S _ _ e
   let : Algebra R S := e.toRingHom.toAlgebra
   change Algebra.FormallyEtale R S
-  exact Algebra.FormallyEtale.of_equiv (A := R) (AlgEquiv.ofRingEquiv (f := e) fun _ ↦ rfl)
+  exact Algebra.FormallyEtale.of_equiv (A := R) (AlgEquiv.ofCommutes e fun _ ↦ rfl)
 
 /-- A localization map is formally étale. -/
 theorem formallyEtale_holdsForLocalization :

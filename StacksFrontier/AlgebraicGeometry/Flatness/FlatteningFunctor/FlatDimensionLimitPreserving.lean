@@ -552,7 +552,7 @@ private theorem exists_fiber_dimension_le_baseChange
     intro i
     rw [hc.fac]
     dsimp [p, cY, pullbackProjection]
-    simp only [Over.pullback_map_left, pullback.lift_fst]
+    simp only [pullback.lift_fst]
   let : ∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g) :=
     fun {_ _} g => inferInstanceAs (IsAffineHom (E.map g).left)
   let : ∀ i, CompactSpace (S.obj i) :=

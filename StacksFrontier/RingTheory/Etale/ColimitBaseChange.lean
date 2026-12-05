@@ -195,8 +195,8 @@ lemma isPushout_tensorProduct
       (Algebra.TensorProduct.map (AlgHom.id R S) (IsScalarTower.toAlgHom R B C)).toRingHom) :
     Algebra.IsPushout B (S ⊗[R] B) C (S ⊗[R] C) := by
   refine Algebra.IsPushout.of_equiv (R := B) (R' := S ⊗[R] B) (S := C)
-    (AlgEquiv.ofRingEquiv
-      (f := (Algebra.IsPushout.cancelBaseChangeAlg R S B (S ⊗[R] B) C).toRingEquiv) ?_) ?_
+    (AlgEquiv.ofCommutes
+      (Algebra.IsPushout.cancelBaseChangeAlg R S B (S ⊗[R] B) C).toRingEquiv ?_) ?_
   · intro x
     apply (Algebra.IsPushout.cancelBaseChangeAlg R S B (S ⊗[R] B) C).symm.injective
     simp only [AlgEquiv.coe_toRingEquiv, AlgEquiv.symm_apply_apply, hmap]

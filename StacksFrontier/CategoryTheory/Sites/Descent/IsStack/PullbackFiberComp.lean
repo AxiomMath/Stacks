@@ -28,10 +28,7 @@ be the chosen pullback along a morphism given by other means, with
 
 @[expose] public section
 
--- Needed throughout: the transfer lemmas below relate `p` and `P.ι ⋙ p`, and the instance
--- arguments of `IsHomLift` and `IsCartesian` are only found after unfolding the composite.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite
@@ -85,6 +82,7 @@ noncomputable def pullbackFiberCompIso' {T V Z : 𝒮} (y : p.Fiber T) (f : V �
     (IsPreFibered.pullbackMap y.property b) (isCartesian_pullbackMap_comp_pullbackMap y f ε b h)
     (IsPreFibered.pullbackMap.IsCartesian _ _)
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- `pullbackFiberCompIso'` is compatible with the lifts it compares: followed by the chosen
 cartesian lift of `b` it is the composite of the two chosen lifts of `ε` and `f`. -/
 @[reassoc (attr := simp)]
@@ -96,6 +94,7 @@ lemma pullbackFiberCompIso'_hom_fac {T V Z : 𝒮} (y : p.Fiber T) (f : V ⟶ T)
           f).property ε ≫ IsPreFibered.pullbackMap y.property f :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- The inverse of `pullbackFiberCompIso'`, followed by the composite of the chosen cartesian
 lifts of `ε` and `f`, is the chosen cartesian lift of `b`. -/
 @[reassoc (attr := simp)]
@@ -144,6 +143,7 @@ lemma pullbackFiberIdIso_hom_fac {T : 𝒮} (y : p.Fiber T) :
     (IsPreFibered.pullbackMap y.property (𝟙 T)) (𝟙 y.val)
     (IsPreFibered.pullbackMap.IsCartesian y.property (𝟙 T)) inferInstance)
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- The inverse of `pullbackFiberIdIso`, followed by the chosen cartesian lift of the identity, is
 the identity. -/
 @[reassoc (attr := simp)]
@@ -211,6 +211,7 @@ lemma pullbackFiberComparison_self {T : 𝒮} (y : p.Fiber T) {V Z : 𝒮} {f : 
     (heq : ε ≫ f = ε ≫ f) : (pullbackFiberComparison y ε ε heq).hom = 𝟙 _ :=
   fiberIsoOfCartesian_self _ _ _
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- `pullbackFiberCompIso` is compatible with the lifts it compares: followed by the chosen
 cartesian lift of `ε ≫ f` it is the composite of the two chosen lifts of `ε` and `f`. -/
 @[reassoc (attr := simp)]
@@ -221,6 +222,7 @@ lemma pullbackFiberCompIso_hom_fac {T V Z : 𝒮} (y : p.Fiber T) (f : V ⟶ T) 
           f).property ε ≫ IsPreFibered.pullbackMap y.property f :=
   pullbackFiberCompIso'_hom_fac _ _ _ _ _
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- The inverse of `pullbackFiberCompIso`, followed by the composite of the chosen cartesian lifts
 of `ε` and `f`, is the chosen cartesian lift of `ε ≫ f`. -/
 @[reassoc (attr := simp)]
@@ -243,6 +245,7 @@ lemma pullbackFiberHom_comp_base {T : 𝒮} {y y' : p.Fiber T} (α : y ⟶ y') {
       pullbackFiberHom_fac_assoc]
     rw [pullbackFiberHom_fac, pullbackFiberCompIso_inv_fac_assoc])).symm
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 /-- `pullbackFiberComparison` is compatible with the two composites of chosen cartesian lifts it
 compares. -/
 @[reassoc (attr := simp)]

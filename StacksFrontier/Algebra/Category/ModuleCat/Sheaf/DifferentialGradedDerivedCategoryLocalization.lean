@@ -119,9 +119,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 `D(A, d)`. Formally inverting arrows leaves the objects alone and the objects of the homotopy
 category are the right differential graded modules, so an object of `D(A, d)` *is* a module,
 and this reads it off. -/
-def derivedCategoryModule (X : derivedCategory.{t, a, m} A) :
+noncomputable def derivedCategoryModule (X : derivedCategory.{t, a, m} A) :
     DifferentialGradedModule.{t, a, m} A :=
-  X.as.obj.as
+  ((Localization.Construction.objEquiv _).symm X).as
 
 /-- An object of the derived category is the image of the module it represents, on the nose. -/
 @[simp]
@@ -129,13 +129,14 @@ theorem toDerivedCategory_obj_quotient_obj_derivedCategoryModule
     (X : derivedCategory.{t, a, m} A) :
     (toDerivedCategory.{t, a, m} A).obj
         ((HomotopyCategory.quotient A).obj (derivedCategoryModule A X)) = X :=
-  rfl
+  Localization.Construction.objEquiv_apply_symm_apply _ X
 
 /-- The module represented by the image of a module is that module. -/
 @[simp]
 theorem derivedCategoryModule_toDerivedCategory_obj (M : DifferentialGradedModule.{t, a, m} A) :
     derivedCategoryModule A
-        ((toDerivedCategory.{t, a, m} A).obj ((HomotopyCategory.quotient A).obj M)) = M :=
+        ((toDerivedCategory.{t, a, m} A).obj ((HomotopyCategory.quotient A).obj M)) = M := by
+  rw [derivedCategoryModule, ← Localization.Construction.objEquiv_apply, Equiv.symm_apply_apply]
   rfl
 
 /-- Every object of the derived category of `(A, d)` is the image of a right differential graded
@@ -145,7 +146,7 @@ differential graded modules. -/
 theorem exists_toDerivedCategory_obj_eq (X : derivedCategory.{t, a, m} A) :
     ∃ M : DifferentialGradedModule.{t, a, m} A,
       (toDerivedCategory.{t, a, m} A).obj ((HomotopyCategory.quotient A).obj M) = X :=
-  ⟨derivedCategoryModule A X, rfl⟩
+  ⟨derivedCategoryModule A X, toDerivedCategory_obj_quotient_obj_derivedCategoryModule A X⟩
 
 /-- A homomorphism of right differential graded `A`-modules is a quasi-isomorphism on the
 underlying complexes of sheaves of modules exactly when its cone is acyclic: the cone's complex

@@ -547,12 +547,11 @@ private theorem isTranscendentalSeparable_residueField_adicCompletion
   let er : IsLocalRing.ResidueField A ≃+* IsLocalRing.ResidueField C :=
     RingEquiv.ofBijective g hg
   let e : IsLocalRing.ResidueField A ≃ₐ[k] IsLocalRing.ResidueField C :=
-    { er with
-      commutes' := by
-        intro x
-        simp [er, g, IsScalarTower.algebraMap_apply k A (IsLocalRing.ResidueField A),
-          IsScalarTower.algebraMap_apply k C (IsLocalRing.ResidueField C),
-          IsScalarTower.algebraMap_apply k A C] }
+    AlgEquiv.ofCommutes er (by
+      intro x
+      simp [er, g, IsScalarTower.algebraMap_apply k A (IsLocalRing.ResidueField A),
+        IsScalarTower.algebraMap_apply k C (IsLocalRing.ResidueField C),
+        IsScalarTower.algebraMap_apply k A C])
   have : Algebra.FormallySmooth k (IsLocalRing.ResidueField A) :=
     (Algebra.FormallySmooth.iff_isTranscendentalSeparable k _).2 hsep
   have : Algebra.FormallySmooth k (IsLocalRing.ResidueField C) :=

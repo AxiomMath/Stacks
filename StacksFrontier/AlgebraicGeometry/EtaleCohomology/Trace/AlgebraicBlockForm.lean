@@ -84,7 +84,7 @@ public theorem mulVec_blockExtend {X : Matrix (Fin r) (Fin r) L}
   rw [h2, add_zero]
   by_cases hi : d i = t
   · simp only [blockExtend, LinearMap.coe_mk, AddHom.coe_mk, dite_eq_left hi, Matrix.mulVec,
-      dotProduct, Matrix.toSquareBlock_def, Matrix.of_apply]
+      dotProduct, Matrix.toSquareBlock_def, Matrix.toBlock_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [dite_eq_left j.property]
   · simp only [blockExtend, LinearMap.coe_mk, AddHom.coe_mk, dite_eq_right hi]

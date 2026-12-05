@@ -282,7 +282,7 @@ def totChainHom {A B : DoubleCx R} (Ψ : DCxHom A B) :
   comm n := by
     ext a m k
     simp only [Dtot, LinearMap.comp_apply, LinearMap.pi_apply, LinearMap.proj_apply,
-      LinearMap.add_apply, LinearMap.smul_apply, LinearEquiv.coe_coe, map_add, map_smul]
+      LinearMap.add_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, map_add, map_smul]
     have hd : ∀ y, Ψ.Φ (k : ℕ) (n - (k : ℕ)) (A.d (k : ℕ) (n - (k : ℕ)) y)
         = B.d (k : ℕ) (n - (k : ℕ)) (Ψ.Φ ((k : ℕ) + 1) (n - (k : ℕ)) y) := by
       intro y
@@ -427,7 +427,7 @@ theorem statement2 :
     ((cmpR A hrowA i).symm x)
   have hU := DFunLike.congr_fun (cmpU_natural hcolA hcolB Ψ i)
     ((cmpR A hrowA i).symm x)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply] at hR hU ⊢
   change (Ψ.UHomMap i) ((cmpR A hrowA i).symm.trans (cmpU A hcolA i) x) =
       (cmpR B hrowB i).symm.trans (cmpU B hcolB i) ((Ψ.RHomMap i) x)

@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Opposites
 public import Mathlib.CategoryTheory.Limits.Yoneda
+public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.RingTheory.Finiteness.Ideal
 public import StacksFrontier.RingTheory.LocalCohomology.ModulesSupportedIn
 
@@ -41,10 +42,10 @@ ideal.
 `ModuleCat A`. Evaluating it at `M` commutes with the colimit
 (`colimitObjIsoColimitCompEvaluation`), so the computation reduces to exhibiting the
 `I`-power-torsion submodule as the colimit of the modules `Hom(A / Iⁿ, M)`. The required
-degree-zero identification of `Ext` is `Functor.leftDerivedZeroIsoSelf` applied to
-`((linearYoneda A (ModuleCat A)).obj M).rightOp`; the two preservation instances it needs are
-supplied here, since `Hom(-, M)` preserves finite limits for the reason that it does so after
-composing with the forgetful functor to types.
+degree-zero identification of `Ext` is `CategoryTheory.Abelian.Ext.linearEquiv₀`, which is natural
+in the first argument because `CategoryTheory.Abelian.Ext.mk₀` turns composition of morphisms into
+composition of `Ext` classes. The file also records that `Hom(-, M)` preserves finite limits, for
+the reason that it does so after composing with the forgetful functor to types.
 
 The colimit cocone sends a homomorphism `A / Iⁿ ⟶ M` to its value on the class of `1`, which is
 killed by `Iⁿ`. The induced map out of the colimit is shown to be bijective rather than to be a
@@ -124,9 +125,13 @@ instance linearYonedaObjRightOp_preservesFiniteColimits (M : ModuleCat.{u} A) :
 
 /-- Degree-zero `Ext` into a fixed module is the module of homomorphisms into it. -/
 noncomputable def extZeroNatIso (M : ModuleCat.{u} A) :
-    Ext A (ModuleCat.{u} A) 0 ⋙ (evaluation (ModuleCat.{u} A) (ModuleCat.{u} A)).obj M ≅
+    Abelian.linearExtFunctor A (ModuleCat.{u} A) 0 ⋙
+        (evaluation (ModuleCat.{u} A) (ModuleCat.{u} A)).obj M ≅
       (linearYoneda A (ModuleCat.{u} A)).obj M :=
-  (natIsoLeftOp ((linearYoneda A (ModuleCat.{u} A)).obj M).rightOp.leftDerivedZeroIsoSelf).symm
+  NatIso.ofComponents (fun _ ↦ (Abelian.Ext.linearEquiv₀ (R := A)).toModuleIso) fun f ↦ by
+    ext x
+    apply (Abelian.Ext.mk₀_bijective _ _).injective
+    simp [← Abelian.Ext.mk₀_comp_mk₀]
 
 /-- The system of modules of homomorphisms out of the quotients by the powers of `I`, whose
 colimit is the degree-zero local cohomology with support in `V(I)`. -/

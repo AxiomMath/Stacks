@@ -67,7 +67,6 @@ independent of it.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory Limits TensorProduct
 
 universe u v r

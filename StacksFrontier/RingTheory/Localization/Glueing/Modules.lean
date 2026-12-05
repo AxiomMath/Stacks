@@ -355,7 +355,7 @@ private lemma localized_gluing_relation (D : ModuleGluingData ι f) (i a b : ι)
       (LocalizedModule.mkLinearMap (Submonoid.powers (f b)) (D.M i) y)) =
       LocalizedModule.mkLinearMap (Submonoid.powers (f i)) (D.M b) (x b) := (hx b).symm
   rw [hxa, hxb] at hcN
-  simpa only [map_mkLinearMap_apply, LinearEquiv.coe_coe] using hcN
+  simpa only [map_mkLinearMap_apply, LinearEquiv.coe_toLinearMap] using hcN
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- The diagonal transition map `ψ_{ii}` is the identity on elements of the form `y/1`. -/

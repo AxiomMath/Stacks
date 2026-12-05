@@ -6,7 +6,6 @@ public import Mathlib.LinearAlgebra.FreeProduct.Basic
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 

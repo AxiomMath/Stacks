@@ -532,16 +532,14 @@ theorem image_stabilizer_and_inertia_restrictNormalHom
     let θ₀ : (C ⧸ r) ≃+* (C ⧸ r) :=
       (Ideal.Quotient.stabilizerHom r (r.under ℤ) Gal(M/K) τr).toRingEquiv
     let θ : (C ⧸ r) ≃ₐ[B ⧸ q] (C ⧸ r) :=
-      { θ₀ with
-        commutes' := by
-          intro z
-          obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
-          apply Ideal.Quotient.eq.mpr
-          have hb := hσ b
-          rw [← hτres] at hb
-          change algebraMap B C (res τ • b - b) ∈ r at hb
-          rw [map_sub, hcompat] at hb
-          exact hb }
+      .ofCommutes θ₀ fun z ↦ by
+        obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
+        apply Ideal.Quotient.eq.mpr
+        have hb := hσ b
+        rw [← hτres] at hb
+        change algebraMap B C (res τ • b - b) ∈ r at hb
+        rw [map_sub, hcompat] at hb
+        exact hb
     let φ : Gal(l/k) := IsFractionRing.fieldEquivOfAlgEquiv k l l θ
     obtain ⟨κ, hκ⟩ := hrelative φ
     let κ' : Gal(M/K) := κ.val.restrictScalars K

@@ -370,7 +370,7 @@ private lemma isTranscendentalSeparable_residueField_comp_of_isImmersion
       (ConcreteCategory.bijective_of_isIso (j.residueFieldMap y))
   have hmap : eRing.toRingHom.comp (algebraMap k K) = algebraMap k L := rfl
   have : Algebra.IsTranscendentalSeparable k K := hsep
-  let e : K ≃ₐ[k] L := AlgEquiv.ofRingEquiv (f := eRing) (fun a => by
+  let e : K ≃ₐ[k] L := AlgEquiv.ofCommutes eRing (fun a => by
     simpa using congrArg (fun q : k →+* L => q a) hmap)
   exact isTranscendentalSeparable_of_algEquiv e
 

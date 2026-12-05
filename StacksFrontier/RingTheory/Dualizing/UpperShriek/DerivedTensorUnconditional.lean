@@ -115,7 +115,7 @@ theorem isPerfectModule_of_flat_of_finitePresentation {R A : Type u} [CommRing R
   let : Module p.Poly A := Module.compHom A p.toRingHom
   exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
     (Algebra.Perfect.exists_finite_projective_resolution
-      (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+      { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
 
 /-- **Stacks 0BZU, with no carried hypothesis.** Let `φ : R → A` be a ring homomorphism and `p` a
 polynomial presentation of it whose polynomial algebra makes `A` a perfect
@@ -171,7 +171,7 @@ theorem nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_perfect
     let : Module p.Poly A := Module.compHom A p.toRingHom
     exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective))
+        { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective))
 
 /-- **Stacks 0BZU with the isomorphism built, and no carried hypothesis.** Same hypotheses as
 `Dualizing.PolynomialPresentation.nonempty_upperShriekFunctor_iso_derivedTensorProduct`, but the

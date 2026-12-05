@@ -850,7 +850,7 @@ private lemma isSeparablyGenerated_of_ringEquiv {L L' E : Type*} [Field L] [Fiel
   let _ : Algebra L' L := (i.symm : L' →+* L).toAlgebra
   have hmap : (algebraMap L' L : L' → L) = i.symm := rfl
   have : IsScalarTower L' L E := IsScalarTower.of_algebraMap_eq fun x => by rw [hmap, hi]; simp
-  let i' : L ≃ₐ[L'] L' := { i with commutes' := fun r => i.apply_symm_apply r }
+  let i' : L ≃ₐ[L'] L' := AlgEquiv.ofCommutes i fun r => i.apply_symm_apply r
   refine ⟨s, ((hs.1.restrictScalars
     (hmap ▸ i.symm.injective)).isTranscendenceBasis_iff_isAlgebraic).mpr ?_, ?_⟩
   · have h0 : Algebra.IsAlgebraic

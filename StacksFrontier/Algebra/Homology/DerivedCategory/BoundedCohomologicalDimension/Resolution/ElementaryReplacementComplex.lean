@@ -17,7 +17,6 @@ public import StacksCore.LinearAlgebra.Matrix.CommSemiring
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Resolutions by objects of bounded cohomological dimension: the replacement complex
 

@@ -30,7 +30,7 @@ variable (R : Type*) [CommSemiring R] [Algebra R A] [Module R M] [IsScalarTower 
 base `R` acting on `M` through `A`. -/
 noncomputable def Module.Basis.endAlgEquivMatrixOpposite (b : Module.Basis ι A M) :
     Module.End A M ≃ₐ[R] Matrix ι ι Aᵐᵒᵖ :=
-  ((AlgEquiv.ofRingEquiv (f := b.equivFun.conjRingEquiv) fun r ↦ LinearMap.ext fun v ↦ by
+  ((AlgEquiv.ofCommutes b.equivFun.conjRingEquiv fun r ↦ LinearMap.ext fun v ↦ by
       simp only [Module.algebraMap_end_eq_smul_id]
       ext i
       have h : ∀ x, b.repr (r • b x) = r • Finsupp.single x 1 := fun x ↦ by

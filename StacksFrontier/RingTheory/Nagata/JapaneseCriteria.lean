@@ -483,7 +483,7 @@ private theorem isJapaneseRing_localizationAway_of_module_finite {R S : Type u} 
     RingHom.toAlgebra ((algebraMap S (Localization.Away (r : S))).comp S'.val.toRingHom)
   have : IsLocalization (Submonoid.powers r) (Localization.Away (r : S)) :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers r)
-      { RingEquiv.ofBijective _ hr with commutes' := fun x => awayMap_algebraMap S' r x }
+      (AlgEquiv.ofCommutes (RingEquiv.ofBijective _ hr) fun x => awayMap_algebraMap S' r x)
   exact (isN1_and_isJapaneseRing_of_isLocalization (Submonoid.powers r)
     (Localization.Away (r : S))).2 hS'
 

@@ -236,7 +236,7 @@ private theorem universallyInjective_schemeStalk_of_sections
       (LocalizedModule.mkLinearMap q.primeCompl Γ(G, U)) (germₗ F hx)
     apply LinearMap.ext
     intro m
-    simp only [LinearMap.comp_apply, LocalizedModule.mkLinearMap_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LocalizedModule.mkLinearMap_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.restrictScalars_apply]
     rw [LocalizedModule.map_mk, IsLocalizedModule.iso_mk_one, IsLocalizedModule.iso_mk_one]
     exact congrArg (fun t => t m) (germₗ_comp_schemeAppLinearMap α hx)

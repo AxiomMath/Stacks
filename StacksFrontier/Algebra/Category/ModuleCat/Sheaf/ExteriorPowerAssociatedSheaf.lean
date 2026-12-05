@@ -41,7 +41,7 @@ Section 17.21, and every `n`.
   `AlgebraicGeometry.specTildeExteriorPowerPresheafIso` is stated for an arbitrary
   `X : RingedSpace.{u, u}` and an arbitrary `α : R →+* Γ(X, 𝒪_X)`, despite its name — it says
   that `U ↦ 𝒪_X(U) ⊗_R ⋀ⁿ_R M` is the sectionwise degree-`n` exterior power of
-  `U ↦ 𝒪_X(U) ⊗_R M`, which is `ExteriorAlgebra.exteriorPowerBaseChange` read over each open;
+  `U ↦ 𝒪_X(U) ⊗_R M`, which is `exteriorPower.baseChangeEquiv` read over each open;
 * `SheafOfModules.presheafModelExteriorPowerIso` is stated for an arbitrary site and an
   arbitrary presheaf model, and says that `⋀ⁿ F` is the sheafification of the sectionwise
   exterior power of any presheaf whose sheafification is `F`.

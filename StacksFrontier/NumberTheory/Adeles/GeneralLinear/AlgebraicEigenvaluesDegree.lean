@@ -123,9 +123,9 @@ public theorem relIndex_translate {v : Place K} (g : GL (Fin n) v.completion)
     (translate g A).toAddSubgroup.relIndex (translate g B).toAddSubgroup =
       A.toAddSubgroup.relIndex B.toAddSubgroup := by
   have hinj : Function.Injective
-      ((Matrix.toLin' g.val).restrictScalars v.integers).toAddMonoidHom := by
+      (g.val.mulVecLin.restrictScalars v.integers).toAddMonoidHom := by
     intro x y hxy
-    simpa [Matrix.toLin'_apply, mulVec_inv_mulVec] using
+    simpa [mulVec_inv_mulVec] using
       congrArg (fun z => (g⁻¹ : GL (Fin n) v.completion).val *ᵥ z) hxy
   rw [translate, translate, Submodule.map_toAddSubgroup, Submodule.map_toAddSubgroup]
   exact AddSubgroup.relIndex_map_map_of_injective _ _ hinj

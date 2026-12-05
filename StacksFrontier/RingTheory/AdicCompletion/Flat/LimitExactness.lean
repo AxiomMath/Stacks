@@ -163,11 +163,11 @@ private noncomputable def idealQuotientTower {A : Type u} [CommRing A]
   map {i j} f := torProZeroTransition I (leOfHom f.unop)
   map_id i := by
     ext x
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | _ x => simp [torProZeroTransition, torProZeroQuot]
   map_comp f g := by
     ext x
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | _ x => simp [torProZeroTransition, torProZeroQuot]
 
 /-- The first Tor groups against ideal-power quotients form a tower. -/

@@ -1006,7 +1006,7 @@ private lemma tensorStalkMap_injective_iff
     apply hE
     have hfz := congrArg (fun f => f (TI z)) hfac
     have hfw := congrArg (fun f => f (TI w)) hfac
-    simp only [TI, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [TI, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply] at hfz hfw
     exact hfz.symm.trans (hzw.trans hfw)
 

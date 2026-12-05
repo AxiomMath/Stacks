@@ -93,7 +93,7 @@ private lemma isWeaklyRegular_away_iff {r : ℕ} (f : Fin r → B) (g : B) :
   · intro h k
     exact (key k).mp (by simpa using h.regular_mod_prev k.val (by simp))
   · intro h
-    refine (isWeaklyRegular_iff_Fin _ _).mpr fun i => ?_
+    refine (RingTheory.Sequence.isWeaklyRegular_iff_fin _ _).mpr fun i => ?_
     have hilt : i.val < r := by simpa using i.isLt
     simpa using (key ⟨i.val, hilt⟩).mpr (h ⟨i.val, hilt⟩)
 

@@ -83,11 +83,11 @@ the homology long exact sequence of a degreewise short exact sequence of complex
 horseshoe lemma are constructed in `TorShift` and `Horseshoe`.
 -/
 
--- `Tor_iso_Tor'.fromLeftDerivedZero_natTrans`, `Tor_iso_Tor'.zeroIso`,
--- `lesShift.phi_preservesZeroMorphisms` and `lesShift.comp_naturality` rewrite through
--- `ModuleCat`/`Functor.leftDerived` bundling, which only unfolds with relaxed defeq transparency.
-set_option backward.isDefEq.respectTransparency false
+-- The declarations below that rewrite through `ModuleCat`/`Functor.leftDerived` bundling, which
+-- only unfolds with relaxed defeq transparency, carry
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
 variable (R : Type u) [CommRing R]
@@ -796,6 +796,7 @@ noncomputable def Tor_iso_Tor'.oneIsoTK_η (M : ModuleCat.{u} R) :
       (tensoringLeft (ModuleCat.{u} R)).obj ((Tor_iso_Tor'.syzygySC R M).X₂) :=
   (tensoringLeft (ModuleCat.{u} R)).map (Limits.kernel.ι (Projective.π M))
 
+-- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
 /-- `e5` compatibility with `kernel.ι`. -/
 @[reassoc]
 theorem Tor_iso_Tor'.oneIsoTK_e5_hom_ι (M N : ModuleCat.{u} R) :

@@ -323,11 +323,10 @@ theorem formallySmoothNAdic_integralClosure_of_isSolution
   let := D.isIntegralClosureB₁
   let Q := (L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)
   let eT : D.L₁ ≃ₐ[B] Q :=
-    { D.eL₁.toRingEquiv with
-      commutes' := fun b => by
-        change D.eL₁ (algebraMap B D.L₁ b) = algebraMap B Q b
-        rw [IsScalarTower.algebraMap_apply B L D.L₁, D.eL₁_left]
-        rfl }
+    AlgEquiv.ofCommutes D.eL₁.toRingEquiv fun b => by
+      change D.eL₁ (algebraMap B D.L₁ b) = algebraMap B Q b
+      rw [IsScalarTower.algebraMap_apply B L D.L₁, D.eL₁_left]
+      rfl
   let eA := IsIntegralClosure.equiv A D.A₁ K₁ (integralClosure A K₁)
   let eB₀ := IsIntegralClosure.equiv B D.B₁ D.L₁ (integralClosure B D.L₁)
   let eB := eB₀.trans eT.mapIntegralClosure

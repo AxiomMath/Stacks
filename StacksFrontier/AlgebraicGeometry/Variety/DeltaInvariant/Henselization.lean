@@ -91,13 +91,13 @@ private theorem isGeometricallyReduced_ulift_iff
     ((algebraMap k S).comp eK.toRingHom).toAlgebra
   let : Algebra (ULift.{max u U} k) (ULift.{max u U} S) :=
     (RingHom.ulift.{max u U, max u U, u, u} (algebraMap k S)).toAlgebra
-  let eAlg : ULift.{max u U} S ≃ₐ[ULift.{max u U} k] S :=
-    AlgEquiv.ofRingEquiv (f := eS) (by intro x; rfl)
-  refine ⟨fun h => isGeometricallyReduced_of_algEquiv eAlg.symm
+  refine ⟨fun h => isGeometricallyReduced_of_algEquiv
+    (AlgEquiv.ofCommutes (R := ULift.{max u U} k) eS.symm fun _ => rfl)
     (isGeometricallyReduced_of_fieldEquiv eK h), fun h => ?_⟩
   exact (isGeometricallyReduced_toAlgebra_iff
     ((algebraMap (ULift.{max u U} k) S).comp eK.symm.toRingHom) fun _ => rfl).mp
-    (isGeometricallyReduced_of_fieldEquiv eK.symm (isGeometricallyReduced_of_algEquiv eAlg h))
+    (isGeometricallyReduced_of_fieldEquiv eK.symm (isGeometricallyReduced_of_algEquiv
+      (AlgEquiv.ofCommutes (R := ULift.{max u U} k) eS fun _ => rfl) h))
 
 /-! ### Geometric reducedness as a property of ring maps -/
 
@@ -112,7 +112,7 @@ private def geometricallyReducedMapProperty : RingMapProperty.{u, u} where
     · intro R S T _ _ _ f e h k _ ek
       let : Algebra k S := (f.comp ek.toRingHom).toAlgebra
       let : Algebra k T := (e.toRingHom.comp f).comp ek.toRingHom |>.toAlgebra
-      exact isGeometricallyReduced_of_algEquiv (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl)
+      exact isGeometricallyReduced_of_algEquiv (AlgEquiv.ofCommutes e fun _ => rfl)
         (h k ek)
     · intro R S T _ _ _ f e h k _ ek
       exact h k (ek.trans e)

@@ -131,7 +131,7 @@ theorem lTensor_injective_of_exact_of_projective {K' F' Q : Type*} [AddCommGroup
   obtain ⟨y, hy⟩ := (huvT w).1 hvw
   have hy0 : y = 0 := by
     have h2 := congrArg ((LinearMap.snd R K F').lTensor T) hy
-    rw [← LinearMap.lTensor_comp_apply, LinearMap.snd_prod, hw, ← LinearMap.lTensor_comp_apply,
+    rw [← LinearMap.lTensor_comp_apply, LinearMap.snd_comp_prod, hw, ← LinearMap.lTensor_comp_apply,
       LinearMap.snd_comp_inl, LinearMap.lTensor_zero, LinearMap.zero_apply,
       LinearMap.lTensor_neg, LinearMap.neg_apply, neg_eq_zero] at h2
     exact hT (h2.trans (map_zero _).symm)

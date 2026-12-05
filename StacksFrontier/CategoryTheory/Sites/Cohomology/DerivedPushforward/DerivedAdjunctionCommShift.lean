@@ -184,7 +184,8 @@ instance derivedAdjunction_unit_commShift (f : RingedToposHom X Y) :
     (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))
   exact ((Category.id_comp (obj := DY) _).trans ((Category.id_comp (obj := DY) _).trans
     (congrArg (_ ≫ ·) ((Category.id_comp (obj := DY) _).trans (congrArg (_ ≫ ·)
-      ((Category.id_comp (obj := DY) _).trans (Category.comp_id (obj := DY) _))))))).symm
+      ((Category.id_comp (obj := DY) _).trans ((congrArg (_ ≫ ·)
+        (Category.id_comp (obj := DY) _)).trans (Category.comp_id (obj := DY) _)))))))).symm
 
 /-- **The adjunction `Lf^* ⊣ Rf_*` of Stacks 07A6 is compatible with the shifts** of the two
 derived categories, for the shifts `Lf^*` and `Rf_*` carry as total derived functors. -/

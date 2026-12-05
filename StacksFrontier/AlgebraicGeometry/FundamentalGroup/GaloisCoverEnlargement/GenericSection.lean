@@ -47,8 +47,7 @@ theorem exists_section_of_genericPoint {S : Scheme.{u}} [IsIntegral S] [IsNormal
   have hres : Function.Bijective (S.residue (genericPoint S)).hom :=
     ⟨RingHom.injective _, IsLocalRing.residue_surjective⟩
   let eK : S.functionField ≃ₐ[R] K :=
-    { RingEquiv.ofBijective (S.residue (genericPoint S)).hom hres with
-      commutes' := fun _ ↦ rfl }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (S.residue (genericPoint S)).hom hres) fun _ ↦ rfl
   have : IsFractionRing R S.functionField := functionField_isFractionRing_of_isAffineOpen S V hV
   have : IsFractionRing R K := IsLocalization.isLocalization_of_algEquiv _ eK
   have : IsIntegrallyClosed Γ(V.toScheme, ⊤) := normal_globalSections V.toScheme

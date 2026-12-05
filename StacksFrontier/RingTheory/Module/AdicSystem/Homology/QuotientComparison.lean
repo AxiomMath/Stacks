@@ -141,8 +141,6 @@ private noncomputable def limitIsoOfProIso
     simpa only [tr, CategoryTheory.Category.id_comp] using
       limit.w Y ((homOfLE (le_trans (e.αle m) (e.βle (e.α m)))).op)
 
-set_option maxHeartbeats 500000 in
--- The proof elaborates a family of quotient maps and both inverse-system limits.
 set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 0EGU.** For a complex of finite modules over a Noetherian ring, homology after
 reduction modulo `I ^ n` and the quotients by `I ^ n` of the original homology are canonically

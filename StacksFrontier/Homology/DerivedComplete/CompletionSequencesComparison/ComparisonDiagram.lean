@@ -132,7 +132,6 @@ private theorem milnorConnecting_shift
   erw [Iso.inv_hom_id_app_assoc]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem coneHomologyBoundary_shift
     {A : Type u} [CommRing A] (f : A)
@@ -164,7 +163,8 @@ private theorem coneHomologyBoundary_shift
   rw [heq U a b hab, heq T a' b' (by omega)]
   simp only [Category.assoc]
   erw [(homologyFunctorFactors (ModuleCat.{v} A) a).hom.naturality_assoc]
-  erw [← (HC 0).shiftMap_comp'_assoc, hc]
+  erw [← (HC 0).shiftMap_comp'_assoc
+    (CochainComplex.mappingCone.shiftIso (f ^ (n + 1) • 𝟙 C) m).hom, hc]
   rw [shiftMap_negOnePow_smul]
   simp only [Linear.units_smul_comp, Linear.comp_units_smul]
   congr 1
@@ -235,7 +235,6 @@ private theorem homologyProductMap_epi
   infer_instance
 
 -- The product and shift comparisons require elaborating several large functor composites.
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem milnorConnecting_single_shift
     {A : Type u} [CommRing A] (f : A)
@@ -363,9 +362,7 @@ private theorem milnorConnecting_single_shift
     exact (milnorConnecting_shift f adj c s C (-p) (p - 1) p (-1) 0
       (by omega) (by omega) (by omega)).symm
 
-set_option maxHeartbeats 1000000 in
 -- The product and shift comparisons require elaborating several large functor composites.
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem milnorConnecting_truncation
     {A : Type u} [CommRing A]

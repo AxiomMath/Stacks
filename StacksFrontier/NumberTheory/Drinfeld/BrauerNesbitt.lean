@@ -316,8 +316,9 @@ of the matrix `ρ g`. -/
 theorem trace_matrixRepresentation (ρ : G →* Matrix.GeneralLinearGroup (Fin n) k) (g : G) :
     trace k (Fin n → k) (matrixRepresentation ρ g) =
       Matrix.trace (ρ g : Matrix (Fin n) (Fin n) k) := by
-  rw [matrixRepresentation_eq_toLin', LinearMap.trace_eq_matrix_trace k (Pi.basisFun k (Fin n)),
-    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+  rw [matrixRepresentation_eq_toLin', Matrix.toLin'_apply',
+    LinearMap.trace_eq_matrix_trace k (Pi.basisFun k (Fin n)), LinearMap.toMatrix_eq_toMatrix',
+    Matrix.toMatrix'_mulVecLin]
 
 omit [CharZero k] in
 /-- A homomorphism `G → GLₙ(k)` whose image spans all matrices (Burnside's criterion for
@@ -352,8 +353,7 @@ theorem isSemisimpleRepresentation_of_span_eq_top (ρ : G →* Matrix.GeneralLin
       let A : Matrix (Fin n) (Fin n) k := Matrix.vecMulVec v (Pi.single i (w i)⁻¹)
       have hA : Matrix.toLin' A w = v := by
         ext a
-        simp [A, Matrix.toLin'_apply, Matrix.mulVec, Matrix.vecMulVec, dotProduct,
-          Pi.single_apply, hi]
+        simp [A, Matrix.mulVec, Matrix.vecMulVec, dotProduct, Pi.single_apply, hi]
       rw [← hA]
       exact (hT ▸ Submodule.mem_top : A ∈ T) w hw
   exact ⟨fun W => (hW W).elim (fun hb => ⟨⊤, hb ▸ isCompl_bot_top⟩)
@@ -370,19 +370,19 @@ theorem exists_conj_of_trace_eq (ρ σ : G →* Matrix.GeneralLinearGroup (Fin n
   obtain ⟨e⟩ := nonempty_equiv_of_trace_eq (matrixRepresentation ρ) (matrixRepresentation σ)
     hρ hσ fun g => by rw [trace_matrixRepresentation, trace_matrixRepresentation, htr g]
   let L : (Fin n → k) ≃ₗ[k] (Fin n → k) := e.toLinearEquiv
-  have hL : ∀ g, L.toLinearMap ∘ₗ Matrix.toLin' (ρ g : Matrix (Fin n) (Fin n) k) =
-      Matrix.toLin' (σ g : Matrix (Fin n) (Fin n) k) ∘ₗ L.toLinearMap := fun g =>
+  have hL : ∀ g, L.toLinearMap ∘ₗ (ρ g : Matrix (Fin n) (Fin n) k).mulVecLin =
+      (σ g : Matrix (Fin n) (Fin n) k).mulVecLin ∘ₗ L.toLinearMap := fun g =>
     LinearMap.ext fun v => Representation.IntertwiningMap.isIntertwining _ _ e.toIntertwiningMap g v
   let P : Matrix.GeneralLinearGroup (Fin n) k :=
     ⟨LinearMap.toMatrix' L.toLinearMap, LinearMap.toMatrix' L.symm.toLinearMap,
       by rw [← LinearMap.toMatrix'_comp]; simp,
       by rw [← LinearMap.toMatrix'_comp]; simp⟩
-  refine ⟨P, fun g => Units.ext (Matrix.toLin'.injective ?_)⟩
-  change Matrix.toLin' (σ g : Matrix (Fin n) (Fin n) k) =
-    Matrix.toLin' (LinearMap.toMatrix' L.toLinearMap * (ρ g : Matrix (Fin n) (Fin n) k) *
-      LinearMap.toMatrix' L.symm.toLinearMap)
-  rw [Matrix.toLin'_mul, Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_toMatrix',
-    hL g]
+  refine ⟨P, fun g => Units.ext (Matrix.mulVecLin_injective ?_)⟩
+  change (σ g : Matrix (Fin n) (Fin n) k).mulVecLin =
+    (LinearMap.toMatrix' L.toLinearMap * (ρ g : Matrix (Fin n) (Fin n) k) *
+      LinearMap.toMatrix' L.symm.toLinearMap).mulVecLin
+  rw [Matrix.mulVecLin_mul, Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix',
+    LinearMap.mulVecLin_toMatrix', hL g]
   ext v
   simp
 

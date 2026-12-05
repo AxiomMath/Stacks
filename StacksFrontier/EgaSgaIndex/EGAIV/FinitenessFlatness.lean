@@ -220,7 +220,6 @@ add_to_ega "IV 1.3.1" "more general" Algebra.fg_trans'
 add_to_ega "IV 1.3.1" "partial" MvPolynomial.algebraTensorAlgEquiv
 add_to_ega "IV 1.3.1" "partial" MvPolynomial.quotientEquivQuotientMvPolynomial
 add_to_ega "IV 1.3.1" "partial" MvPolynomial.rTensorAlgEquiv
-add_to_ega "IV 1.3.1" "partial" MvPolynomial.rTensorAlgHom
 add_to_ega "IV 1.3.1" "partial" MvPolynomial.scalarRTensorAlgEquiv
 add_to_ega "IV 1.3.1" RingHom.FiniteType
 add_to_ega "IV 1.3.1" RingHom.FiniteType.comp

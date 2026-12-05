@@ -154,7 +154,7 @@ private lemma span_saturated_of_residue_kernel
     refine span_saturated_of_linearIndependent ρ π hker q (fun i => D (a i)) ?_ hπ
     have hh := (Module.Flat.linearIndependent_one_tmul (S := K) ha).map'
       e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
-    simpa only [Function.comp_def, LinearEquiv.coe_coe, he] using hh
+    simpa only [Function.comp_def, LinearEquiv.coe_toLinearMap, he] using hh
   apply saturated_of_le_sup_smul π (Submodule.span Λ (Set.range D)) G N ?_ ?_ hG
   · apply Submodule.span_le.mpr
     rintro _ ⟨x, rfl⟩
@@ -280,7 +280,7 @@ private lemma differentialBaseChangeMap_tmul
     (c : Λ) (x : Ω[B⁄R]) :
     differentialBaseChangeMap R B B' Λ (c ⊗ₜ[B] x) =
       c ⊗ₜ[B'] KaehlerDifferential.map R R B B' x := by
-  simp only [differentialBaseChangeMap, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [differentialBaseChangeMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,
     LinearMap.baseChange_tmul, KaehlerDifferential.mapBaseChange_tmul, one_smul]
 
@@ -542,7 +542,7 @@ private lemma conormalRange_map_cancelBaseChange
   congr 1
   funext x
   dsimp only [Function.comp_apply]
-  rw [ConormalSeq.conormalMap_toCotangent, LinearEquiv.coe_coe,
+  rw [ConormalSeq.conormalMap_toCotangent, LinearEquiv.coe_toLinearMap,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul]
 
 /-- If `x` maps to `π ^ n * y` in `B'`, then `u` sends the differential of `x` to `π ^ n` times

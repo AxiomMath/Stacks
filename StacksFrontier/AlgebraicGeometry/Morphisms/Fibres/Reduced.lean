@@ -426,13 +426,13 @@ private lemma spec_away_square_isPullback {R B : Type u} [CommRing R] [CommRing 
     IsLocalization.Away.tensorRight (R := B) (S := B) (algebraMap R B f) Sf
   have : IsLocalization.Away (algebraMap R B f) T :=
     IsLocalization.Away.tensor (R := R) (S := B) f Rf
-  let eBA : Bf ≃ₐ[B] T := IsLocalization.algEquiv (Submonoid.powers (algebraMap R B f)) Bf T
+  let eTB := IsLocalization.algEquiv (Submonoid.powers (algebraMap R B f)) T Bf
   let F : Spec (.of B) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R B))
   let jY : Spec (.of Rf) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R Rf))
   let jX : Spec (.of Bf) ⟶ Spec (.of B) := Spec.map (CommRingCat.ofHom (algebraMap B Bf))
   let F' : Spec (.of Bf) ⟶ Spec (.of Rf) := Spec.map (CommRingCat.ofHom (algebraMap Rf Bf))
   let e : Spec (.of Bf) ≅ pullback F jY :=
-    Scheme.Spec.mapIso eBA.toRingEquiv.symm.toCommRingCatIso.op ≪≫ (pullbackSpecIso R B Rf).symm
+    Scheme.Spec.mapIso (eTB : T ≃+* Bf).toCommRingCatIso.op ≪≫ (pullbackSpecIso R B Rf).symm
   have hbase (x : R) : algebraMap B Bf (algebraMap R B x) =
       algebraMap Rf Bf (algebraMap R Rf x) := by
     change Algebra.TensorProduct.includeRight (algebraMap R B x) = _
@@ -466,13 +466,13 @@ private lemma spec_away_square_isPullback {R B : Type u} [CommRing R] [CommRing 
     apply Quiver.Hom.unop_inj
     apply CommRingCat.hom_ext
   · ext b
-    exact eBA.symm.commutes b
+    exact eTB.commutes b
   · apply IsLocalization.ringHom_ext (Submonoid.powers f)
     ext x
-    change eBA.toRingEquiv.symm (algebraMap Rf T (algebraMap R Rf x)) =
+    change (eTB : T ≃+* Bf) (algebraMap Rf T (algebraMap R Rf x)) =
       algebraMap Rf Bf (algebraMap R Rf x)
     rw [← IsScalarTower.algebraMap_apply R Rf T, IsScalarTower.algebraMap_apply R B T]
-    exact (eBA.symm.commutes (algebraMap R B x)).trans (hbase x)
+    exact (eTB.commutes (algebraMap R B x)).trans (hbase x)
 
 private lemma isReduced_fiber_iff_of_isPullback {P X Y Z : Scheme.{u}}
     {i : P ⟶ X} {f' : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}

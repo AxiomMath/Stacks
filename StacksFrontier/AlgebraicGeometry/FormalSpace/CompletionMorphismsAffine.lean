@@ -642,9 +642,9 @@ theorem specAlgOverRingHom_eq {V : BigFppfOver B S hS}
     ((BigFppfOver.toScheme B S hS).map (x ≫ specAlgOverι B S hS Y
       (homOf (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)) hY')).appTop.hom.toAlgebra
   obtain ⟨-, huniq⟩ := existsUnique_algHom_of_etale_of_bijective_quotientMap J hbij hnil
-  have := huniq ⟨specAlgOverRingHom B S hS Y hY' x, fun c ↦
-      RingHom.congr_fun (specAlgOverRingHom_comp_algebraMap B S hS Y hY' x) c⟩
-    ⟨θ, fun c ↦ RingHom.congr_fun hθ c⟩
+  have := huniq { specAlgOverRingHom B S hS Y hY' x with
+      commutes' c := RingHom.congr_fun (specAlgOverRingHom_comp_algebraMap B S hS Y hY' x) c }
+    { θ with commutes' c := RingHom.congr_fun hθ c }
   exact congrArg AlgHom.toRingHom this
 
 include hbij in

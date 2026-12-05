@@ -69,8 +69,7 @@ ring isomorphism is the inverse of `Algebra.TensorProduct.uliftEquiv`. -/
 def Algebra.uliftTensorProductEquiv (R : Type u) [CommRing R] (A : Type u) [CommRing A]
     [Algebra R A] (B : Type u) [CommRing B] [Algebra R B] :
     ULift.{v} A ⊗[ULift.{v} R] ULift.{v} B ≃ₐ[ULift.{v} A] ULift.{v} (A ⊗[R] B) :=
-  AlgEquiv.ofRingEquiv
-    (f := (Algebra.TensorProduct.uliftEquiv.{v, v, v, v} R A A B).symm.toRingEquiv)
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.uliftEquiv.{v, v, v, v} R A A B).symm.toRingEquiv
     fun a => by
       change (Algebra.TensorProduct.uliftEquiv.{v, v, v, v} R A A B).symm
           (a ⊗ₜ[ULift.{v} R] (1 : ULift.{v} B)) =
@@ -110,9 +109,10 @@ def Algebra.uliftTensorProductEquiv' (R : Type u) [CommRing R] (A : Type u) [Com
     [iAT : Algebra (ULift.{v} A) (ULift.{v} (A ⊗[R] B))]
     (h : ∀ a : ULift.{v} A, algebraMap (ULift.{v} A) (ULift.{v} (A ⊗[R] B)) a =
       ULift.up (algebraMap A (A ⊗[R] B) a.down)) :
-    ULift.{v} A ⊗[ULift.{v} R] ULift.{v} B ≃ₐ[ULift.{v} A] ULift.{v} (A ⊗[R] B) :=
-  AlgEquiv.ofRingEquiv
-    (f := (Algebra.TensorProduct.uliftEquiv.{v, v, v, v} R A A B).symm.toRingEquiv)
+    -- the action of `iAT` on the target: `≃ₐ[ULift.{v} A]` would take `ULift.smulLeft`
+    @AlgEquiv (ULift.{v} A) (ULift.{v} A ⊗[ULift.{v} R] ULift.{v} B) (ULift.{v} (A ⊗[R] B))
+      _ _ _ _ _ iAT.toSMul :=
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.uliftEquiv.{v, v, v, v} R A A B).symm.toRingEquiv
     fun a => by
       rw [h]
       change (Algebra.TensorProduct.uliftEquiv.{v, v, v, v} R A A B).symm

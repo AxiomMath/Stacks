@@ -336,7 +336,8 @@ def restrictDualizingObjectIso :
       (shiftFunctor _ (n : ℤ)).mapIso
         (((Scheme.Modules.restrictFunctor (polyChart E hqc hV b)).mapDerivedCategorySingleFunctor
             0).app _ ≪≫
-          (DerivedCategory.singleFunctor _ 0).mapIso
+          (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj
+              (Stacks.ProjectiveCohomology.polyGrading Γ(S, V) n)).Modules 0).mapIso
             (restrictDualizingModuleIso E hqc D hV b eL)) ≪≫
       ((DerivedCategory.singleFunctors _).shiftIso (n : ℤ) (-(n : ℤ)) 0 (by omega)).app _
   (ObjectProperty.isoMk _ e₀).symm

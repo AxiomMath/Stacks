@@ -86,7 +86,7 @@ def eulerDerivMap : A[T;T⁻¹] →ₗ[A] A[T;T⁻¹] :=
 theorem eulerDerivMap_single (n : ℤ) (a : A) :
     eulerDerivMap A (.single n a) = n • (.single n a : A[T;T⁻¹]) := by
   rw [eulerDerivMap]
-  simp only [LinearMap.coe_comp, comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, comp_apply, LinearEquiv.coe_toLinearMap,
     AddMonoidAlgebra.coeffLinearEquiv_apply, AddMonoidAlgebra.coeff_single, Finsupp.lsum_single,
     LinearMap.smul_apply, AddMonoidAlgebra.lsingle_apply]
 
@@ -251,7 +251,7 @@ def coeffDerivationMap : A[T;T⁻¹] →ₗ[R] A[T;T⁻¹] ⊗[A] Ω[A⁄R] :=
 theorem coeffDerivationMap_single (n : ℤ) (a : A) :
     coeffDerivationMap R A (.single n a) = (T n : A[T;T⁻¹]) ⊗ₜ[A] D R A a := by
   rw [coeffDerivationMap]
-  simp only [LinearMap.coe_comp, comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, comp_apply, LinearEquiv.coe_toLinearMap,
     AddMonoidAlgebra.coeffLinearEquiv_apply, AddMonoidAlgebra.coeff_single, Finsupp.lsum_single,
     LinearMap.coe_restrictScalars, Derivation.coeFn_coe, TensorProduct.mk_apply]
 
@@ -506,8 +506,8 @@ def deRhamProdEquiv (p : ℕ) :
       (A[T;T⁻¹] ⊗[A] ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) × (A[T;T⁻¹] ⊗[A] ↥(⋀[A]^p (Ω[A⁄R]))) :=
   (exteriorPower.mapEquiv (kaehlerProdEquiv R A) (p + 1)).trans
     ((exteriorPower.prodRightEquiv A[T;T⁻¹] (A[T;T⁻¹] ⊗[A] Ω[A⁄R]) p).trans
-      ((ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) (p + 1)).symm.prodCongr
-        (ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) p).symm))
+      ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] (p + 1)).symm.prodCongr
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] p).symm))
 
 /-- In degree zero the splitting is `⋀^0 Ω[A[T;T⁻¹]⁄R] ≅ A[T;T⁻¹] ⊗_A ⋀^0 Ω[A⁄R]`: there is no
 `dlog T`-component. -/
@@ -515,16 +515,16 @@ def deRhamProdZeroEquiv :
     ⋀[A[T;T⁻¹]]^0 (Ω[A[T;T⁻¹]⁄R]) ≃ₗ[A[T;T⁻¹]] A[T;T⁻¹] ⊗[A] ↥(⋀[A]^0 (Ω[A⁄R])) :=
   (exteriorPower.mapEquiv (kaehlerProdEquiv R A) 0).trans
     ((exteriorPower.prodRightZeroEquiv A[T;T⁻¹] (A[T;T⁻¹] ⊗[A] Ω[A⁄R])).trans
-      (ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) 0).symm)
+      (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] 0).symm)
 
 /-- The splitting of the exterior powers sends a form to its coefficient part and the
 coefficient part of its `dlog T`-contraction. -/
 @[simp]
 theorem deRhamProdEquiv_apply (p : ℕ) (x : ↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R]))) :
     deRhamProdEquiv R A p x =
-      ((ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) (p + 1)).symm
+      ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] (p + 1)).symm
           (coeffProjPow R A (p + 1) x),
-        (ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) p).symm
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] p).symm
           (coeffProjPow R A p (exteriorPower.contraction (dlogProj R A) p x))) := by
   have h1 : exteriorPower.map (p + 1)
       (LinearMap.fst A[T;T⁻¹] (A[T;T⁻¹] ⊗[A] Ω[A⁄R]) A[T;T⁻¹])
@@ -548,9 +548,9 @@ theorem deRhamProdEquiv_symm_apply (p : ℕ)
     (ζ : A[T;T⁻¹] ⊗[A] ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) (η : A[T;T⁻¹] ⊗[A] ↥(⋀[A]^p (Ω[A⁄R]))) :
     (deRhamProdEquiv R A p).symm (ζ, η) =
       mapBaseChangePow R A (p + 1)
-          (ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) (p + 1) ζ) +
+          (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] (p + 1) ζ) +
         exteriorPower.wedgeLeft (dlogT R A) p (mapBaseChangePow R A p
-          (ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) p η)) := by
+          (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] p η)) := by
   have key (y : ↥(⋀[A[T;T⁻¹]]^(p + 1) (A[T;T⁻¹] ⊗[A] Ω[A⁄R])))
       (z : ↥(⋀[A[T;T⁻¹]]^p (A[T;T⁻¹] ⊗[A] Ω[A⁄R]))) :
       exteriorPower.map (p + 1) (kaehlerProdEquiv R A).symm.toLinearMap

@@ -23,10 +23,10 @@ is taken as hypotheses `hbV`, `hbU`.
 The sections of an inverse image of modules over the top chart of a represented object are, by
 definition, the global sections of its reading, but checking that by unfolding is expensive: the
 sections of an inverse image are those of a sealed sheafification. As in
-`StacksFrontier.AlgebraicGeometry.Spaces.ChartSectionsSchemeReading`, such sections are carried to the
-global sections of the reading only through `AlgebraicGeometry.Space.readingTopSectionsAddEquiv` and
-its characterisations, which make that identification once, for a variable module. The proofs pass
-the spelling of the chart with source the represented object
+`StacksFrontier.AlgebraicGeometry.Spaces.ChartSectionsSchemeReading`, such sections are carried to
+the global sections of the reading only through `AlgebraicGeometry.Space.readingTopSectionsAddEquiv`
+and its characterisations, which make that identification once, for a variable module. The proofs
+pass the spelling of the chart with source the represented object
 (`AlgebraicGeometry.Space.representedAlgebraicSpace`) explicitly to the lemmas about inverse
 images, so that it is never compared with the spelling with source
 `AlgebraicGeometry.Space.chartSpace` inside an inverse image, which would unfold the inverse

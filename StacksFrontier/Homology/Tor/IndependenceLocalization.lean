@@ -70,12 +70,12 @@ theorem isLocalizedModule_mkLinearMap_comp_tensorMk
     obtain ⟨⟨m, s⟩, hs⟩ := IsLocalizedModule.surj S (LocalizedModule.mkLinearMap S M) y
     obtain ⟨u, hu, x, hx⟩ := key (E.symm m)
     refine ⟨(x, ⟨u, hu⟩ * s), ?_⟩
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       TensorProduct.mk_apply] at hs ⊢
     rw [← hx, map_smul, LinearEquiv.apply_symm_apply, map_smul, ← hs, mul_smul]
     rfl
   · intro x₁ x₂ h
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       TensorProduct.mk_apply] at h
     obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := S)
       (f := LocalizedModule.mkLinearMap S M) h

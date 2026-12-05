@@ -163,7 +163,7 @@ public theorem birationalOver_iff_nonempty_functionFieldAlgEquiv (K : Type u) [F
   · rintro ⟨h, e, hcompat⟩
     have hring := (transport_stalk_comp_iff K h (sZ.stalkMap (genericPoint Z))
       (sY.stalkMap (genericPoint Y)) e.hom).mp hcompat
-    refine ⟨AlgEquiv.ofRingEquiv (f := e.commRingCatIsoToRingEquiv) fun a => ?_⟩
+    refine ⟨AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv fun a => ?_⟩
     rw [hstalk, hstalkY]
     exact congrArg (fun t : CommRingCat.of K ⟶ Y.functionField => t.hom a) hring
   · rintro ⟨e⟩

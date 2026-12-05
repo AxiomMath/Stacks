@@ -245,11 +245,11 @@ theorem exists_comp_eq_of_finite {J : Type*} [Category J] [IsCofiltered J] {ι :
   have hiO : i ∈ Os := Finset.mem_insert_self i _
   have hjO : ∀ f, jf f ∈ Os := fun f =>
     Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ f))
-  let Hs : Finset (Σ' (X Y : J) (_ : X ∈ Os) (_ : Y ∈ Os), X ⟶ Y) :=
-    Finset.univ.image fun f => ⟨jf f, i, hjO f, hiO, gf f⟩
+  let Hs : Finset (Σ' (X Y : J) (_ : X ∈ Os) (_ : Y ∈ Os), Y ⟶ X) :=
+    Finset.univ.image fun f => ⟨i, jf f, hiO, hjO f, gf f⟩
   obtain ⟨j, T, hT⟩ := IsCofiltered.inf_exists Os Hs
   exact ⟨j, T hiO, fun f => T (hjO f), fun f =>
-    hT (hjO f) hiO (Finset.mem_image_of_mem _ (Finset.mem_univ f))⟩
+    hT hiO (hjO f) (Finset.mem_image_of_mem _ (Finset.mem_univ f))⟩
 
 /-- **Two morphisms out of `Vᵢ ∖ Z` into a limit preserving fppf sheaf that agree on `V ∖ Z` agree
 at a later stage.** For a cofiltered limit `V = lim Vᵢ` of affine locally Noetherian schemes over

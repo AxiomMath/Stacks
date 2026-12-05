@@ -363,9 +363,9 @@ private noncomputable def hypersurfaceJacobianKernelDerivation {k : Type w} [Fie
   let Dbar : P →ₗ[k] P := I'.liftQ D.toLinearMap hI
   refine Derivation.mk' Dbar ?_
   intro x y
-  refine Quotient.inductionOn' x ?_
+  refine Quotient.inductionOn x ?_
   intro a
-  refine Quotient.inductionOn' y ?_
+  refine Quotient.inductionOn y ?_
   intro b
   change D (a * b) = (Ideal.Quotient.mk I a) * D b +
     (Ideal.Quotient.mk I b) * D a
@@ -420,7 +420,7 @@ private noncomputable def hypersurfaceJacobianKernelToDerivation {k : Type w} [F
   map_add' v w := by
     apply Derivation.ext
     intro x
-    refine Quotient.inductionOn' x ?_
+    refine Quotient.inductionOn x ?_
     intro g
     change hypersurfaceJacobianKernelDerivation n f (v + w)
         (Ideal.Quotient.mk (Ideal.span {f}) g) =
@@ -434,7 +434,7 @@ private noncomputable def hypersurfaceJacobianKernelToDerivation {k : Type w} [F
   map_smul' c v := by
     apply Derivation.ext
     intro x
-    refine Quotient.inductionOn' x ?_
+    refine Quotient.inductionOn x ?_
     intro g
     change hypersurfaceJacobianKernelDerivation n f (c • v)
         (Ideal.Quotient.mk (Ideal.span {f}) g) =
@@ -481,7 +481,7 @@ private theorem exists_maximalIdeal_not_mem_of_prime_not_maximal
     intro hm
     have heq : q = IsLocalRing.maximalIdeal P := le_antisymm hqle hm
     exact hq (heq ▸ IsLocalRing.maximalIdeal.isMaximal P)
-  exact IsConcreteLE.not_le_iff_exists.mp hnot
+  exact not_le_iff_exists_mem_notMem.mp hnot
 
 private theorem exists_vector_in_kernel_nonzero_at_prime
     (P : Type*) [CommRing P] (n : ℕ) (hn : 2 ≤ n) (a : Fin n → P)

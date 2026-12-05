@@ -185,7 +185,7 @@ theorem PerfectPairing.coord (hA : W.PerfectPairing)
   refine LinearMap.IsPerfPair.congr (p := W.pairingTw X d hX i j h 0 d (zero_add _))
     (W.twCoord X i 0).symm (W.twCoord X j d).symm _ ?_
   refine LinearMap.ext fun a ↦ LinearMap.ext fun b ↦ ?_
-  simp only [LinearMap.compl₁₂_apply, LinearMap.compr₂_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.compl₁₂_apply, LinearMap.compr₂_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_symm]
   exact (W.pairingTw_eq_traceCoord X d hX i j h 0 d _ a b).symm
 
@@ -338,7 +338,8 @@ theorem bijective_kunnethMap {X Y P : (SmoothProjective k).FullSubcategory} (p :
           ← W.pull_comp, ← W.pull_comp, SmoothProjective.isoProdOfIsPullback_hom_fst,
           SmoothProjective.isoProdOfIsPullback_hom_snd]
         rfl
-      simp only [g, dX, dY, dP, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simp only [g, dX, dY, dP, LinearMap.coe_comp, Function.comp_apply,
+        LinearEquiv.coe_toLinearMap,
         TensorProduct.congr_tmul, DirectSum.decomposeLinearEquiv_symm_apply,
         DirectSum.decomposeLinearEquiv_apply, DirectSum.lof_eq_of, DirectSum.decompose_symm_of,
         AlgHom.toLinearMap_apply]

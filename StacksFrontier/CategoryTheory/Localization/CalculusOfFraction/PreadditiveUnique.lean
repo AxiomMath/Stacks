@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Group.Ext
 public import Mathlib.CategoryTheory.Localization.CalculusOfFractions.Preadditive
 public import Mathlib.CategoryTheory.Localization.Opposite
 public import Mathlib.CategoryTheory.Preadditive.Opposite

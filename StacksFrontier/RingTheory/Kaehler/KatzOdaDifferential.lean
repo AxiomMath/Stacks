@@ -153,7 +153,7 @@ theorem gradedMulSigned_bijective [Algebra.FormallySmooth A B] {k m n : ℕ} (h 
 of `a` to `B`. -/
 theorem coe_map_tensorBaseChange_one_tmul (k : ℕ) (a : ⋀[A]^k (Ω[A⁄R])) :
     ExteriorAlgebra.map (mapBaseChange R A B)
-        ((exteriorPower.tensorBaseChange A B (Ω[A⁄R]) k (1 ⊗ₜ a) : ⋀[B]^k (B ⊗[A] Ω[A⁄R])) :
+        ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ a) : ⋀[B]^k (B ⊗[A] Ω[A⁄R])) :
           ExteriorAlgebra B (B ⊗[A] Ω[A⁄R])) =
       (mapExteriorPower R A B k a : ExteriorAlgebra B (Ω[B⁄R])) := by
   rw [← map_tensorBaseChange_one_tmul, exteriorPower.coe_map]
@@ -163,7 +163,7 @@ restriction to `B`. -/
 private theorem wedgeLeftMul_tensorBaseChange_eq_wedgeMul {k m : ℕ} (a : ⋀[A]^k (Ω[A⁄R]))
     (y : ⋀[B]^m (Ω[B⁄R])) :
     exteriorPower.wedgeLeftMul (mapBaseChange R A B) (rfl : k + m = k + m)
-        (exteriorPower.tensorBaseChange A B (Ω[A⁄R]) k (1 ⊗ₜ a)) y =
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ a)) y =
       exteriorPower.wedgeMul k m (mapExteriorPower R A B k a) y :=
   Subtype.ext (by
     rw [exteriorPower.coe_wedgeLeftMul, coe_map_tensorBaseChange_one_tmul,
@@ -178,7 +178,7 @@ theorem gradedD_gradedMulSigned {k m : ℕ} (a : ⋀[A]^k (Ω[A⁄R]))
         (a ⊗ₜ zeroGradedD R A B m q) := by
   induction q using Submodule.Quotient.induction_on with
   | H y =>
-    set ρ := exteriorPower.tensorBaseChange A B (Ω[A⁄R]) k (1 ⊗ₜ a)
+    set ρ := exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ a)
     have key : (Submodule.Quotient.mk (stepD R A B k (k + m)
         ⟨exteriorPower.wedgeLeftMul (mapBaseChange R A B) (rfl : k + m = k + m) ρ y,
           exteriorPower.wedgeLeftMul_mem_wedgeStep (mapBaseChange R A B) (rfl : k + m = k + m)
@@ -192,7 +192,7 @@ theorem gradedD_gradedMulSigned {k m : ℕ} (a : ⋀[A]^k (Ω[A⁄R]))
       rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.eq, Submodule.mem_comap]
       have hρ' := exteriorPower.wedgeLeftMul_mem_wedgeStep (mapBaseChange R A B)
         (by omega : (k + 1) + m = k + m + 1) le_rfl
-        (exteriorPower.tensorBaseChange A B (Ω[A⁄R]) (k + 1)
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B (k + 1)
           (1 ⊗ₜ deRhamDifferential (A := R) k a)) y
       convert hρ' using 1
       refine Subtype.ext ?_

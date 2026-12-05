@@ -48,10 +48,7 @@ namespace CochainComplex.KFlat
 
 universe u
 
--- The cell-attachment arguments compare `Finsupp`-valued maps with their `ModuleCat` packaging;
--- the default transparency setting rejects the defeq.
 set_option backward.isDefEq.respectTransparency false
-
 private theorem supported_free (R : Type*) [Ring R] (B : Type*) (s : Set B) :
     Module.Free R (Finsupp.supported R R s) :=
   Module.Free.of_equiv (Finsupp.supportedEquivFinsupp (M := R) (R := R) s).symm
@@ -527,7 +524,7 @@ private noncomputable def freeZeroComplexHomotopy {R : Type u} [Ring R]
       prevD_eq H (show (ComplexShape.up ℤ).Rel (n - 1) n by change (n - 1) + 1 = n; omega)]
     change f.f n = 0 ≫ H (n + 1) n + H n (n - 1) ≫ K.d (n - 1) n + 0
     simp only [Limits.zero_comp, zero_add, add_zero, H, dite_eq_left rfl,
-      HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.comp_id]
+      HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
     apply ModuleCat.hom_ext
     apply Finsupp.lhom_ext'
     intro b

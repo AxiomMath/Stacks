@@ -195,7 +195,7 @@ public theorem solution {R : CommRingCat.{u}} (S : Under R) :
     obtain ⟨l, σ, hσ⟩ := h3 Λ _ _ (isColimitUnderCoconeOfCompatible G f g hg hbij)
       (Under.homMk (𝟙 ↑S.right) (by ext x; rfl))
     have := hFP l
-    let σ' : ↑S.right →ₐ[↑R] G l := ⟨σ.right.hom, fun x ↦ congr($(Under.w σ).hom x)⟩
+    let σ' : ↑S.right →ₐ[↑R] G l := { σ.right.hom with commutes' x := congr($(Under.w σ).hom x) }
     exact RingHom.finitePresentation_algebraMap.mpr <|
       finitePresentation_of_retract σ' (g l) fun x ↦ congr($(hσ).right.hom x)
   tfae_finish
@@ -403,10 +403,6 @@ is an `Iff` rather than a two-item `List.TFAE`.
 -/
 
 open CategoryTheory Cardinal
-
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
-
 
 namespace Stacks.AlgebraCategory.IndFactorization
 

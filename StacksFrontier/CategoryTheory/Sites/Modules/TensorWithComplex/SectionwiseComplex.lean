@@ -957,12 +957,12 @@ private noncomputable def regularSectionwiseEvalHom
     intro y
     exact DFunLike.congr_fun (regularSectionwiseEval_natural.{u, v, w, t, s, o} X R K D f d) y
   · ext U y
-    change (((liftComplex.{u, v, w, t, s} X K).d d (d + 1)).val.app U).hom
-        ((regularSectionwiseEval.{u, v, w, t, s, o} X R K D U d) y) =
-      (regularSectionwiseEval.{u, v, w, t, s, o} X R K D U (d + 1))
+    change (regularSectionwiseEval.{u, v, w, t, s, o} X R K D U (d + 1))
         ((((D.sectionwise ((Rep.{u, v, w, t, s, o} X R K).functor.obj (liftComplex.{u, v, w, t, s} X
-            K))).d d (d + 1)).app U).hom y)
-    exact LinearMap.congr_fun (regularSectionwiseEval_d.{u, v, w, t, s, o} X R K D U d) y
+            K))).d d (d + 1)).app U).hom y) =
+      (((liftComplex.{u, v, w, t, s} X K).d d (d + 1)).val.app U).hom
+        ((regularSectionwiseEval.{u, v, w, t, s, o} X R K D U d) y)
+    exact (LinearMap.congr_fun (regularSectionwiseEval_d.{u, v, w, t, s, o} X R K D U d) y).symm
 
 end
 

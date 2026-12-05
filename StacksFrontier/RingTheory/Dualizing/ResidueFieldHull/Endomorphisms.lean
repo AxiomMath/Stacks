@@ -252,7 +252,7 @@ public def restrictEndToMaximalIdealPowTorsionOverQuotient
       map_add' := fun x y ↦ Subtype.ext (f.map_add x y)
       map_smul' := by
         intro q x
-        induction q using Quotient.inductionOn' with
+        induction q using Quotient.inductionOn with
         | _ r => exact Subtype.ext (f.map_smul r x) }
   map_one' := by ext x; rfl
   map_mul' f g := by ext x; rfl

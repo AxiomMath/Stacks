@@ -36,8 +36,6 @@ attribute [-instance] CochainComplex.DerivedTensor.instAdditiveModuleCatExtensio
 namespace ScalarDiagram
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Bicategory
 
 attribute [local instance] HasDerivedCategory.standard
@@ -84,6 +82,7 @@ structure Coherence where
     (unit Target).hom.app ((Extension ringMap).obj object) ≫
       (composition ringMap (RingHom.id Target)).hom.app object = 𝟙 _
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The pseudofunctor on commutative rings sending a ring to the derived category of its modules
 and a ring map to derived extension of scalars, with the coherence isomorphisms of `data`. -/
 def pseudofunctor (data : Coherence.{uRing, uModule}) :
@@ -157,9 +156,8 @@ end ScalarDiagram
 namespace Strictification
 
 open CategoryTheory.Bicategory
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
+set_option backward.isDefEq.respectTransparency false
 universe uIndex vIndex uObj vHom uTarget
 
 variable {Index : Type uIndex} [Category.{vIndex} Index]
@@ -246,6 +244,7 @@ lemma cone_composition_hom {source middle target : Index}
   rw [← cone.comp]
   simp [← Functor.map_comp_assoc]
 
+set_option backward.defeqAttrib.useBackward true in
 /-- `push diagram arrow` followed by `limitLeg` at the target is `limitLeg` at the source. -/
 lemma limitLeg_naturality {source target : Index} (arrow : source ⟶ target) :
     push diagram arrow ⋙ limitLeg diagram cone target = limitLeg diagram cone source := by
@@ -409,7 +408,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Nerve Opposite
 namespace Strictification
 
 set_option backward.isDefEq.respectTransparency false
-
 universe uIndex vIndex uCat
 
 variable {Index : Type uIndex} [Category.{vIndex} Index] [IsFiltered Index]
@@ -603,9 +601,6 @@ open CategoryTheory CategoryTheory.Bicategory
 
 universe w v u
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 /-- The pseudofunctor `Cat.{v, u} ⥤ᵖ Cat.{max w v u, max w v u}` sending a category to its
 `AsSmall` copy and a functor to its conjugate by `AsSmall.down` and `AsSmall.up`. -/
 def smallCatPseudofunctor : Cat.{v, u} ⥤ᵖ Cat.{max w v u, max w v u} where
@@ -625,16 +620,9 @@ def smallCatPseudofunctor : Cat.{v, u} ⥤ᵖ Cat.{max w v u, max w v u} where
     ext object
     rfl
   map₂_whisker_left := by
-    intro source middle target functor first second transformation
-    apply Cat.Hom₂.ext
-    ext object
-    apply ULift.ext
-    simp
-  map₂_whisker_right transformation functor := by
-    apply Cat.Hom₂.ext
-    ext object
-    apply ULift.ext
-    simp
+    intros
+    exact ((Category.id_comp _).trans (Category.comp_id _)).symm
+  map₂_whisker_right _ _ := ((Category.id_comp _).trans (Category.comp_id _)).symm
   map₂_associator first second third := by
     apply Cat.Hom₂.ext
     ext object
@@ -667,8 +655,6 @@ variable {Target : Type (max uIndex vIndex uObject)}
   [Category.{max uIndex vIndex uObject} Target] (cone : ConeData diagram Target)
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 /-- Morphisms between images under `limitLeg diagram cone` descend to finite stages. -/
 structure MorphismDescent where
   /-- Every morphism between images under `limitLeg` is the image of a morphism after pushing
@@ -707,6 +693,7 @@ structure HomDescent where
       (diagram.map arrow.toLoc).toFunctor.map first =
         (diagram.map arrow.toLoc).toFunctor.map second
 
+set_option backward.defeqAttrib.useBackward true in
 omit [IsFiltered Index] in
 /-- Descent of morphisms through the legs of `cone` implies descent of morphisms through
 `limitLeg diagram cone`. -/

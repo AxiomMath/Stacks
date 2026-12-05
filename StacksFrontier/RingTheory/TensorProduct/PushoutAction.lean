@@ -52,7 +52,7 @@ def leftActionAlgHom :
     letI := endAlgebra (A := A) (S := S) (M := M)
     S →ₐ[A] Module.End S M :=
   letI := endAlgebra (A := A) (S := S) (M := M)
-  AlgHom.mk (algebraMap S (Module.End S M)) fun _ => rfl
+  { algebraMap S (Module.End S M) with commutes' _ := rfl }
 
 include hρ in
 /-- The action `ρ` of `R` on `M`, as a map of `A`-algebras. -/
@@ -60,7 +60,7 @@ def rightActionAlgHom :
     letI := endAlgebra (A := A) (S := S) (M := M)
     R →ₐ[A] Module.End S M :=
   letI := endAlgebra (A := A) (S := S) (M := M)
-  AlgHom.mk ρ fun a => hρ a
+  { ρ with commutes' a := hρ a }
 
 include hρ in
 /-- The action of `T = S ⊗_A R` on `M` assembled from the action of `S` and the commuting action

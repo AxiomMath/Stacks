@@ -723,7 +723,7 @@ def completedDeRhamComparison :
     (fun i ↦ by
       rw [completedSourceDeRhamComplex_d, completedTargetDeRhamComplex_d]
       exact AddCommGrpCat.ext fun z ↦
-        completedTargetDifferential_completedModuleComparison A B W p nabla i z)
+        (completedTargetDifferential_completedModuleComparison A B W p nabla i z).symm)
 
 /-- The components of the comparison are `1_M ⊗ ψ̂`. -/
 theorem completedDeRhamComparison_f (i : ℕ) :
@@ -788,7 +788,7 @@ def completedDeRhamRetractionHom :
     (fun i ↦ by
       rw [completedSourceDeRhamComplex_d, completedTargetDeRhamComplex_d]
       exact AddCommGrpCat.ext fun w ↦
-        ((completedDeRhamRetraction_spec A B W p M nabla hint).2.1 i w).symm)
+        (completedDeRhamRetraction_spec A B W p M nabla hint).2.1 i w)
 
 /-- **The comparison `M ⊗̂_D Ω̂^*_D ⟶ M ⊗̂_D Ω̂^*_{D'}` is a homotopy equivalence**, with the
 retraction and the homotopy of

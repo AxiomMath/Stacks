@@ -121,10 +121,17 @@ public abbrev z (E : WeightedPolynomialSituation) : E.S := MvPolynomial.X 2
 public abbrev R (E : WeightedPolynomialSituation) :=
   HomogeneousLocalization.Away E.naturalGrading E.z
 
-/-- The canonical ground-field algebra structure on the degree-zero localization. -/
-public noncomputable instance algebraR (E : WeightedPolynomialSituation) : Algebra E.k E.R :=
-  ((algebraMap (E.naturalGrading 0) E.R).comp
-    (algebraMap E.k (E.naturalGrading 0))).toAlgebra
+/-- The canonical ground-field algebra structure on the degree-zero localization. The scalar
+multiplication is the one a homogeneous localization already carries, so that algebra
+equivalences, whose type records that action, agree with this structure. -/
+public noncomputable instance algebraR (E : WeightedPolynomialSituation) : Algebra E.k E.R where
+  algebraMap := (algebraMap (E.naturalGrading 0) E.R).comp (algebraMap E.k (E.naturalGrading 0))
+  commutes' _ _ := mul_comm _ _
+  smul_def' c y := by
+    apply HomogeneousLocalization.val_injective
+    rw [HomogeneousLocalization.val_smul, HomogeneousLocalization.val_mul, Algebra.smul_def,
+      IsScalarTower.algebraMap_apply E.k E.S, ← Localization.mk_one_eq_algebraMap]
+    rfl
 
 /-- The ordinary localization `S_z`. -/
 public abbrev ordinaryLocalization (E : WeightedPolynomialSituation) :=

@@ -132,12 +132,8 @@ private theorem map_two_nsmul_id {C D : Type*} [Category C] [Category D] [Preadd
 
 /-! ### `2` is a monomorphism on `𝒪_{Spec(ℤ)}` -/
 
-/-- The universe lift of `ℤ` is a domain. -/
-public theorem isDomain_uliftInt : IsDomain (ULift.{u} ℤ) := Equiv.isDomain Equiv.ulift
-
 /-- `Spec(ℤ)` is an integral scheme. -/
 public instance isIntegral_specInt : IsIntegral specInt.{u} := by
-  have := isDomain_uliftInt.{u}
   rw [specInt]
   infer_instance
 

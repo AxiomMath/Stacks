@@ -181,7 +181,7 @@ theorem Situation.quasiIso_sections_deRhamPushforward
     IsScalarTower.of_algebraMap_eq fun r =>
       (ConcreteCategory.congr_hom (Situation.appLE_comp_app_totalSpaceToBase e) r).symm
   let eT : Γ(D.X, U)[X] ≃ₐ[Γ(D.X, U)] Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ U) :=
-    AlgEquiv.ofRingEquiv (f := D.polynomialSectionsRingEquiv ⟨U, hU⟩ b)
+    AlgEquiv.ofCommutes (D.polynomialSectionsRingEquiv ⟨U, hU⟩ b)
       fun r => D.polynomialSectionsRingEquiv_C ⟨U, hU⟩ b r
   have := PolynomialDeRham.quasiIso_deRhamComplexMap_of_algEquiv Γ(D.S, V) Γ(D.X, U)
     Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ U) eT

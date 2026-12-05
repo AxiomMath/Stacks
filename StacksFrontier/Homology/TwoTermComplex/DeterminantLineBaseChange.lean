@@ -78,25 +78,25 @@ variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R 
 
 /-- The base-change comparison of exterior algebras is natural in the module. -/
 theorem exteriorAlgebraBaseChange_map (f : M →ₗ[R] N) (z : ExteriorAlgebra A (A ⊗[R] M)) :
-    exteriorAlgebraBaseChange R A N (ExteriorAlgebra.map (f.baseChange A) z) =
+    (ExteriorAlgebra.baseChangeEquiv R N A).symm (ExteriorAlgebra.map (f.baseChange A) z) =
       Algebra.TensorProduct.map (AlgHom.id A A) (ExteriorAlgebra.map f)
-        (exteriorAlgebraBaseChange R A M z) := by
-  have h : (exteriorAlgebraBaseChange R A N).toAlgHom.comp
+        ((ExteriorAlgebra.baseChangeEquiv R M A).symm z) := by
+  have h : (ExteriorAlgebra.baseChangeEquiv R N A).symm.toAlgHom.comp
         (ExteriorAlgebra.map (f.baseChange A)) =
       (Algebra.TensorProduct.map (AlgHom.id A A) (ExteriorAlgebra.map f)).comp
-        (exteriorAlgebraBaseChange R A M).toAlgHom := by
+        (ExteriorAlgebra.baseChangeEquiv R M A).symm.toAlgHom := by
     ext m
-    simp [exteriorAlgebraBaseChange_ι]
+    simp [ExteriorAlgebra.baseChangeEquiv_symm_apply]
   exact DFunLike.congr_fun h z
 
 /-- The inverse base-change comparison of exterior algebras is natural in the module, on pure
 tensors. -/
 theorem map_baseChange_exteriorAlgebraBaseChange_symm_tmul (f : M →ₗ[R] N) (a : A)
     (z : ExteriorAlgebra R M) :
-    ExteriorAlgebra.map (f.baseChange A) ((exteriorAlgebraBaseChange R A M).symm (a ⊗ₜ[R] z)) =
-      (exteriorAlgebraBaseChange R A N).symm (a ⊗ₜ[R] ExteriorAlgebra.map f z) := by
-  apply (exteriorAlgebraBaseChange R A N).injective
-  rw [exteriorAlgebraBaseChange_map, AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
+    ExteriorAlgebra.map (f.baseChange A) (ExteriorAlgebra.baseChangeEquiv R M A (a ⊗ₜ[R] z)) =
+      ExteriorAlgebra.baseChangeEquiv R N A (a ⊗ₜ[R] ExteriorAlgebra.map f z) := by
+  apply (ExteriorAlgebra.baseChangeEquiv R N A).symm.injective
+  rw [exteriorAlgebraBaseChange_map, AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
   rfl
 
 end
@@ -141,38 +141,32 @@ variable {R : Type*} [CommRing R] (A : Type*) [CommRing A] [Algebra R A]
   (A' : Type*) [CommRing A'] [Algebra A A'] [Algebra R A'] [IsScalarTower R A A']
 variable (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- The inverse base-change comparison of exterior algebras on degree-one generators. -/
-theorem exteriorAlgebraBaseChange_symm_one_tmul_ι (m : M) :
-    (exteriorAlgebraBaseChange R A M).symm (1 ⊗ₜ[R] ExteriorAlgebra.ι R m) =
-      ExteriorAlgebra.ι A (1 ⊗ₜ[R] m) := by
-  rw [AlgEquiv.symm_apply_eq, exteriorAlgebraBaseChange_ι]
-
 /-- The base-change comparisons of exterior algebras along a tower `R → A → A'` compose to the
 comparison along `R → A'`, read through `A' ⊗_A (A ⊗_R M) ≃ A' ⊗_R M`. -/
 theorem map_cancelBaseChange_exteriorAlgebraBaseChange_symm (a : A) (a' : A')
     (z : ExteriorAlgebra R M) :
     ExteriorAlgebra.map
         (TensorProduct.AlgebraTensorModule.cancelBaseChange R A A' A' M).toLinearMap
-        ((exteriorAlgebraBaseChange A A' (A ⊗[R] M)).symm
-          (a' ⊗ₜ[A] (exteriorAlgebraBaseChange R A M).symm (a ⊗ₜ[R] z))) =
-      (exteriorAlgebraBaseChange R A' M).symm ((a • a') ⊗ₜ[R] z) := by
+        (ExteriorAlgebra.baseChangeEquiv A (A ⊗[R] M) A'
+          (a' ⊗ₜ[A] ExteriorAlgebra.baseChangeEquiv R M A (a ⊗ₜ[R] z))) =
+      ExteriorAlgebra.baseChangeEquiv R M A' ((a • a') ⊗ₜ[R] z) := by
   let F₁ : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra A' (A' ⊗[R] M) :=
     (AlgHom.restrictScalars R (ExteriorAlgebra.map
         (TensorProduct.AlgebraTensorModule.cancelBaseChange R A A' A' M).toLinearMap)).comp <|
-      (((exteriorAlgebraBaseChange A A' (A ⊗[R] M)).symm.toAlgHom.restrictScalars R).comp <|
+      (((ExteriorAlgebra.baseChangeEquiv A (A ⊗[R] M) A').toAlgHom.restrictScalars R).comp <|
         (((Algebra.TensorProduct.includeRight :
           ExteriorAlgebra A (A ⊗[R] M) →ₐ[A] A' ⊗[A] ExteriorAlgebra A (A ⊗[R] M)).restrictScalars
             R).comp <|
-          (((exteriorAlgebraBaseChange R A M).symm.toAlgHom.restrictScalars R).comp
+          (((ExteriorAlgebra.baseChangeEquiv R M A).toAlgHom.restrictScalars R).comp
             Algebra.TensorProduct.includeRight)))
   let F₂ : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra A' (A' ⊗[R] M) :=
-    ((exteriorAlgebraBaseChange R A' M).symm.toAlgHom.restrictScalars R).comp
+    ((ExteriorAlgebra.baseChangeEquiv R M A').toAlgHom.restrictScalars R).comp
       Algebra.TensorProduct.includeRight
   have hF : F₁ = F₂ := by
     ext m
-    simp [F₁, F₂, exteriorAlgebraBaseChange_symm_one_tmul_ι]
-  have h₁ : a' ⊗ₜ[A] (exteriorAlgebraBaseChange R A M).symm (a ⊗ₜ[R] z) =
-      (a • a') • ((1 : A') ⊗ₜ[A] (exteriorAlgebraBaseChange R A M).symm (1 ⊗ₜ[R] z)) := by
+    simp [F₁, F₂, ExteriorAlgebra.baseChangeEquiv_apply]
+  have h₁ : a' ⊗ₜ[A] ExteriorAlgebra.baseChangeEquiv R M A (a ⊗ₜ[R] z) =
+      (a • a') • ((1 : A') ⊗ₜ[A] ExteriorAlgebra.baseChangeEquiv R M A (1 ⊗ₜ[R] z)) := by
     rw [TensorProduct.tmul_eq_smul_one_tmul a z, map_smul, ← TensorProduct.smul_tmul,
       TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   rw [h₁, TensorProduct.tmul_eq_smul_one_tmul (a • a') z, map_smul, map_smul, map_smul]
@@ -182,13 +176,13 @@ theorem map_cancelBaseChange_exteriorAlgebraBaseChange_symm (a : A) (a' : A')
 `R ⊗_R M ≃ M`. -/
 theorem map_lid_exteriorAlgebraBaseChange_symm (r : R) (z : ExteriorAlgebra R M) :
     ExteriorAlgebra.map (TensorProduct.lid R M).toLinearMap
-        ((exteriorAlgebraBaseChange R R M).symm (r ⊗ₜ[R] z)) = r • z := by
+        (ExteriorAlgebra.baseChangeEquiv R M R (r ⊗ₜ[R] z)) = r • z := by
   let F : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra R M :=
     (ExteriorAlgebra.map (TensorProduct.lid R M).toLinearMap).comp <|
-      (exteriorAlgebraBaseChange R R M).symm.toAlgHom.comp Algebra.TensorProduct.includeRight
+      (ExteriorAlgebra.baseChangeEquiv R M R).toAlgHom.comp Algebra.TensorProduct.includeRight
   have hF : F = AlgHom.id R _ := by
     ext m
-    simp [F, exteriorAlgebraBaseChange_symm_one_tmul_ι]
+    simp [F, ExteriorAlgebra.baseChangeEquiv_apply]
   rw [TensorProduct.tmul_eq_smul_one_tmul r z, map_smul, map_smul]
   exact congrArg (r • ·) (DFunLike.congr_fun hF z)
 
@@ -497,7 +491,7 @@ theorem kernelDeterminantEquiv_baseChange_tmul {M : Type v} {N : Type w}
       baseChangeEquiv ((a * b) ⊗ₜ[R] kernelDeterminantEquiv f hf (x ⊗ₜ[R] y)) := by
   obtain ⟨z, hz⟩ := (ExteriorAlgebra.map_surjective_iff.mpr hf) (y : ExteriorAlgebra R N)
   apply Subtype.ext
-  rw [coe_kernelDeterminantEquiv_tmul _ _ _ _ ((exteriorAlgebraBaseChange R A M).symm
+  rw [coe_kernelDeterminantEquiv_tmul _ _ _ _ (ExteriorAlgebra.baseChangeEquiv R M A
     (b ⊗ₜ[R] z)) (by
       rw [map_baseChange_exteriorAlgebraBaseChange_symm_tmul, hz]
       rfl),
@@ -506,7 +500,7 @@ theorem kernelDeterminantEquiv_baseChange_tmul {M : Type v} {N : Type w}
       (kernelBaseChangeEquiv A f hf).toLinearMap = (LinearMap.ker f).subtype.baseChange A := rfl
   change ExteriorAlgebra.map (LinearMap.ker (f.baseChange A)).subtype
       (ExteriorAlgebra.map (kernelBaseChangeEquiv A f hf).toLinearMap
-        ((exteriorAlgebraBaseChange R A (LinearMap.ker f)).symm
+        (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker f) A
           (a ⊗ₜ[R] (x : ExteriorAlgebra R (LinearMap.ker f))))) * _ = _
   rw [← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map, hsub,
     map_baseChange_exteriorAlgebraBaseChange_symm_tmul, ← map_mul,
@@ -737,10 +731,10 @@ theorem delta_kernelDifferential_baseChange (a : Hom K L) (ha : a.IsDegreewiseSu
   apply Subtype.ext
   change ExteriorAlgebra.map (a.baseChange A).kernelDifferential
       (ExteriorAlgebra.map (kernelBaseChangeEquiv A a.neg ha.1).toLinearMap
-        ((exteriorAlgebraBaseChange R A (LinearMap.ker a.neg)).symm
+        (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker a.neg) A
           (c ⊗ₜ[R] (x : ExteriorAlgebra R (LinearMap.ker a.neg))))) =
     ExteriorAlgebra.map (kernelBaseChangeEquiv A a.zero ha.2).toLinearMap
-      ((exteriorAlgebraBaseChange R A (LinearMap.ker a.zero)).symm
+      (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker a.zero) A
         (c ⊗ₜ[R] ExteriorAlgebra.map a.kernelDifferential
           (x : ExteriorAlgebra R (LinearMap.ker a.neg))))
   rw [← map_baseChange_exteriorAlgebraBaseChange_symm_tmul, ← AlgHom.comp_apply,

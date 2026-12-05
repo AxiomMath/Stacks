@@ -161,10 +161,6 @@ end QuotientSequence
 
 section ReductionComplex
 
--- Numerous `rw`/`change` steps below match objects of `ModuleCat` up to definitional, not
--- syntactic, equality; this restores the pre-bump `isDefEq` behaviour they rely on.
-set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R]
 
 /-- Reduction modulo an ideal, as an endofunctor `M ↦ M/IM` of the category of `R`-modules. -/
@@ -189,6 +185,7 @@ private theorem quotientFunctor_additive (I : Ideal R) : (quotientFunctor.{u, v}
 
 attribute [local instance] quotientFunctor_additive
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Extension of scalars to `R/I` followed by restriction of scalars back to `R` is reduction
 modulo `I`: this is `(R/I) ⊗_R M ≅ M/IM`. -/
 private noncomputable def extensionRestrictQuotientIso (I : Ideal R) :

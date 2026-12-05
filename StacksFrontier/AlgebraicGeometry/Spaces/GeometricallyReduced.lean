@@ -374,7 +374,7 @@ private theorem isGeometricallyReduced_iff_of_strictHenselizationEquiv
   have : IsScalarTower k A T.strictHenselization := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let : Algebra k L := ψ.toAlgebra
   exact (isGeometricallyReduced_strictHenselization_iff k A κsep T).trans
-    (isGeometricallyReduced_congr (AlgEquiv.ofRingEquiv (f := e) he))
+    (isGeometricallyReduced_congr (AlgEquiv.ofCommutes e he))
 
 end Henselization
 

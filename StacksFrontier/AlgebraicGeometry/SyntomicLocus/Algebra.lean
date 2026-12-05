@@ -79,7 +79,7 @@ theorem IsCompleteIntersection.of_ringEquiv {k l : Type u} [Field k] [Field l]
       ⟨ek x, by simp [Algebra.ofId, hlk]⟩
   have : Algebra.EssFiniteType l W := .comp l k W
   refine ⟨W, ‹_›, ‹_›, hreg, ‹_›, fs, hfs, ⟨?_⟩⟩
-  refine { __ := eD.symm.trans e.toRingEquiv, commutes' := fun a ↦ ?_ }
+  refine AlgEquiv.ofCommutes (eD.symm.trans e.toRingEquiv) fun a ↦ ?_
   change e (eD.symm (algebraMap l E a)) = _
   rw [ringEquiv_symm_algebraMap h, AlgEquiv.commutes,
     IsScalarTower.algebraMap_apply l k (W ⧸ Ideal.ofList fs) a, hlk]
@@ -95,15 +95,16 @@ variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     [IsLocalization.AtPrime Aq q] [Algebra Rp Aq] [IsScalarTower R Rp Aq]
 
 /-- The residue field of an abstract localization of `R` at `p`, as an `R`-algebra, is `κ(p)`. -/
-noncomputable def residueFieldAlgEquiv : ResidueField Rp ≃ₐ[R] p.ResidueField where
-  __ := ResidueField.mapEquiv
-    (IsLocalization.algEquiv p.primeCompl Rp (Localization.AtPrime p)).toRingEquiv
-  commutes' r := by
-    simp only [IsScalarTower.algebraMap_apply R Rp (ResidueField Rp),
-      IsScalarTower.algebraMap_apply R (Localization.AtPrime p) p.ResidueField,
-      IsLocalRing.ResidueField.algebraMap_eq]
-    exact congrArg (residue (Localization.AtPrime p))
-      ((IsLocalization.algEquiv p.primeCompl Rp (Localization.AtPrime p)).commutes r)
+noncomputable def residueFieldAlgEquiv : ResidueField Rp ≃ₐ[R] p.ResidueField :=
+  AlgEquiv.ofCommutes
+    (ResidueField.mapEquiv
+      (IsLocalization.algEquiv p.primeCompl Rp (Localization.AtPrime p)).toRingEquiv)
+    fun r ↦ by
+      simp only [IsScalarTower.algebraMap_apply R Rp (ResidueField Rp),
+        IsScalarTower.algebraMap_apply R (Localization.AtPrime p) p.ResidueField,
+        IsLocalRing.ResidueField.algebraMap_eq]
+      exact congrArg (residue (Localization.AtPrime p))
+        ((IsLocalization.algEquiv p.primeCompl Rp (Localization.AtPrime p)).commutes r)
 
 /-- The closed fibre `κ(Rp) ⊗_{Rp} Aq` of the local ring map `Rp → Aq`, compared with the fibre
 `κ(p) ⊗_R A_q` of `R → A` at `p` localized at `q`. -/

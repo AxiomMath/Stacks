@@ -61,7 +61,7 @@ indexed by the ringed *site*, while
 statement that tensoring on the left by anything preserves the support of the right factor — is
 about `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor`, the one indexed by the
 structure sheaf alone. The two are distinct terms, each from its own construction made opaque with
-`irreducible_def`, and `AlgebraicGeometry.RingedSite.derivedTensorFunctorIso` is the comparison.
+`@[no_expose]`, and `AlgebraicGeometry.RingedSite.derivedTensorFunctorIso` is the comparison.
 The supported factor is the *right* one because [Stacks, Tag 08EH] puts the Koszul stage on the
 left.
 

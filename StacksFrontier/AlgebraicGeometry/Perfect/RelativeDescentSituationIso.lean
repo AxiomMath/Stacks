@@ -336,7 +336,7 @@ theorem compactSpace_schemeAt (i : D.LaterIndex) : CompactSpace (D.schemeAt i) :
 /-- The limit `X` of a relative descent situation is quasi-compact. -/
 theorem compactSpace_limitScheme : CompactSpace D.limitScheme := by
   have : Nonempty I := ⟨D.descent.base⟩
-  have : IsFiltered I := isFiltered_of_directed_le_nonempty I
+  have : IsFiltered I := inferInstance
   have : ∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.descent.system.map f) :=
     fun f => D.descent.transition_affine f
   have : ∀ i : Iᵒᵖ, CompactSpace (D.descent.system.obj i) :=

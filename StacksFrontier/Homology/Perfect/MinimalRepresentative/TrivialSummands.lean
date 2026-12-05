@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import StacksFrontier.Homology.Perfect.MinimalRepresentative.ElementarySplitting
 import all StacksFrontier.Homology.Perfect.MinimalRepresentative.ElementarySplitting
 

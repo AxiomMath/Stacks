@@ -596,7 +596,7 @@ private lemma finiteFree_comp_ringEquiv
     Module.Free R D ∧ Module.Finite R D := by
   let := f.toAlgebra
   let := (e.toRingHom.comp f).toAlgebra
-  let a : A ≃ₐ[R] D := { __ := e, commutes' := fun r => rfl }
+  let a : A ≃ₐ[R] D := AlgEquiv.ofCommutes e fun r => rfl
   exact ⟨Module.Free.of_equiv a.toLinearEquiv, Module.Finite.equiv a.toLinearEquiv⟩
 
 private lemma exists_affine_finiteFree_restrict

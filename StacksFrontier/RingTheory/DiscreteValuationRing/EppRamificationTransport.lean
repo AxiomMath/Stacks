@@ -11,23 +11,21 @@ public import Mathlib.RingTheory.RamificationInertia.Ramification
 
 Let `R → S` and `R' → S'` be ring maps, given as `Algebra` structures, and let `e : R ≃+* R'` and
 `e' : S ≃+* S'` be ring isomorphisms with `algebraMap R' S' (e x) = e' (algebraMap R S x)`. This
-file shows that ramification indices are invariant under such a square, both for
-`Ideal.ramificationIdx'`, the supremum of the exponents `n` with `map (algebraMap R S) p ≤ P ^ n`,
-and for `Ideal.ramificationIdx`, the length of a quotient of the localization at the prime.
+file shows that the ramification index `Ideal.ramificationIdx`, the length of a quotient of the
+localization at the prime, is invariant under such a square.
 
 ## Main results
 
 * `Stacks.DiscreteValuationRing.EppLevelInduction.map_le_pow_iff_of_ringEquiv_square`: the
-  inequality defining the ramification index is invariant under the square.
-* `Stacks.DiscreteValuationRing.EppLevelInduction.ramificationIdx'_eq_of_ringEquiv_square`:
-  `Ideal.ramificationIdx'` is invariant under the square.
-* `ramificationIdx'_maximalIdeal_eq_of_ringEquiv_square`: the same for the maximal ideals of
-  local rings.
+  inequality `map (algebraMap R S) p ≤ P ^ n` between powers of ideals is invariant under the
+  square.
 * `Stacks.DiscreteValuationRing.EppLevelInduction.map_eq_comap_symm`, `isPrime_map`,
   `map_primeCompl`, `under_map`, `quotient_length_eq`: transports of `Ideal.map`, of primality, of
   the prime complement, of `Ideal.under` and of the length of a quotient along ring isomorphisms.
 * `Stacks.DiscreteValuationRing.EppLevelInduction.ramificationIdx_map`: `Ideal.ramificationIdx`
   is invariant under the square.
+* `ramificationIdx_maximalIdeal_eq_of_ringEquiv_square`: the same for the maximal ideals of local
+  rings.
 
 ## References
 
@@ -38,7 +36,7 @@ and for `Ideal.ramificationIdx`, the length of a quotient of the localization at
 
 namespace Stacks.DiscreteValuationRing.EppLevelInduction
 
-/-- **The inequality defining the ramification index is invariant under a square of ring
+/-- **The inequality `map (algebraMap R S) p ≤ P ^ n` is invariant under a square of ring
 isomorphisms.** If `e : R ≃+* R'` and `e' : S ≃+* S'` commute with the structure maps, then
 `Ideal.map (algebraMap R S) p ≤ P ^ n` holds if and only if it holds for the images of `p` and `P`
 under `e` and `e'`. -/
@@ -55,36 +53,7 @@ theorem map_le_pow_iff_of_ringEquiv_square
   rw [Ideal.map_map, hcomp, ← Ideal.map_map, ← Ideal.map_pow]
   exact e'.idealComapOrderIso.symm.le_iff_le
 
-/-- **The ramification index is invariant under a square of ring isomorphisms.** If
-`e : R ≃+* R'` and `e' : S ≃+* S'` commute with the structure maps, then
-`Ideal.ramificationIdx' p P` equals the ramification index of the images of `p` and `P`. -/
-theorem ramificationIdx'_eq_of_ringEquiv_square
-    {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
-    [Algebra R S] [Algebra R' S']
-    (e : R ≃+* R') (e' : S ≃+* S')
-    (hsq : ∀ x : R, algebraMap R' S' (e x) = e' (algebraMap R S x))
-    (p : Ideal R) (P : Ideal S) :
-    Ideal.ramificationIdx' p P
-      = Ideal.ramificationIdx' (p.map (e : R →+* R')) (P.map (e' : S →+* S')) := by
-  simp only [Ideal.ramificationIdx', map_le_pow_iff_of_ringEquiv_square e e' hsq]
-
-/-- **The ramification index of local rings is invariant under a square of ring isomorphisms.**
-If `e : A ≃+* A'` and `e' : B ≃+* B'` are isomorphisms of local rings commuting with the structure
-maps, then the ramification index `Ideal.ramificationIdx'` of the maximal ideals of `A` and `B`
-equals that of the maximal ideals of `A'` and `B'`. -/
-theorem ramificationIdx'_maximalIdeal_eq_of_ringEquiv_square
-    {A B A' B' : Type*} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
-    [IsLocalRing A] [IsLocalRing B] [IsLocalRing A'] [IsLocalRing B']
-    [Algebra A B] [Algebra A' B']
-    (e : A ≃+* A') (e' : B ≃+* B')
-    (hsq : ∀ x : A, algebraMap A' B' (e x) = e' (algebraMap A B x)) :
-    Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal B)
-      = Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A') (IsLocalRing.maximalIdeal B') := by
-  rw [← IsLocalRing.map_maximalIdeal_of_surjective (e : A →+* A') e.surjective,
-    ← IsLocalRing.map_maximalIdeal_of_surjective (e' : B →+* B') e'.surjective]
-  exact ramificationIdx'_eq_of_ringEquiv_square e e' hsq _ _
-
-/-! ### The same square for `Ideal.ramificationIdx` -/
+/-! ### The square for `Ideal.ramificationIdx` -/
 
 section RamificationIdx
 
@@ -168,6 +137,21 @@ theorem ramificationIdx_map [Algebra R S] [Algebra R' S'] (e : R ≃+* R') (e' :
     exact congrArg (fun g => Ideal.map g (q.under R)) (RingHom.ext fun r => (hfcomp r).symm)
   rw [Ideal.ramificationIdx_def, Ideal.ramificationIdx_def,
     quotient_length_eq Sq Sq' f _ _ hideal]
+
+/-- **The ramification index of the maximal ideal of a local ring is invariant under a square of
+ring isomorphisms.** If `B` and `B'` are local rings and the ring isomorphisms `e : A ≃+* A'` and
+`e' : B ≃+* B'` commute with the structure maps, then the ramification index of the maximal ideal
+of `B` over `A` equals that of the maximal ideal of `B'` over `A'`. -/
+theorem ramificationIdx_maximalIdeal_eq_of_ringEquiv_square
+    {A B A' B' : Type*} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
+    [IsLocalRing B] [IsLocalRing B']
+    [Algebra A B] [Algebra A' B']
+    (e : A ≃+* A') (e' : B ≃+* B')
+    (hsq : ∀ x : A, algebraMap A' B' (e x) = e' (algebraMap A B x)) :
+    (IsLocalRing.maximalIdeal B).ramificationIdx A
+      = (IsLocalRing.maximalIdeal B').ramificationIdx A' := by
+  rw [ramificationIdx_map e e' hsq,
+    IsLocalRing.map_maximalIdeal_of_surjective (e' : B →+* B') e'.surjective]
 
 end RamificationIdx
 

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Extension.Presentation.Core
 public import StacksFrontier.AlgebraicGeometry.Different.NoetherDifferent.JacobianDualizingModule
 public import StacksFrontier.AlgebraicGeometry.Discriminant.DualizingComposition.Factorizations
 public import StacksFrontier.AlgebraicGeometry.Discriminant.FinitePresentationFactorization

@@ -66,9 +66,6 @@ private lemma pullbackObjEquiv_snd {C : Type u} [Category.{v} C]
   exact congrArg (fun h => h x)
     (PreservesPullback.iso_hom_snd ((evaluation C (Type w)).obj T) f g)
 
-
--- Needed for the instance syntheses of `IsStronglyCartesian` in `isoClassMapOfCompEq` and of
--- `IsHomLift` in `pairClassFiberEquiv_map`.
 set_option backward.isDefEq.respectTransparency false
 private noncomputable def isoClassMapOfCompEq
     {C : Type u₁} [Category.{v₁, u₁} C]

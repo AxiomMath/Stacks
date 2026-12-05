@@ -437,8 +437,8 @@ theorem levelRingEquivPow_factorPow {m n : ℕ} (hmn : m ≤ n)
 /-- The level-`n` comparison as an `R`-algebra equivalence. -/
 def levelAlgEquivPow (n : ℕ) :
     (Rp ⧸ (J.map (algebraMap R Rp)) ^ n) ≃ₐ[R] (Rq ⧸ (J.map (algebraMap R Rq)) ^ n) :=
-  { levelRingEquivPow J hJ hJp Rp Rq n with
-    commutes' := levelRingEquivPow_algebraMap J hJ hJp Rp Rq n }
+  AlgEquiv.ofCommutes (levelRingEquivPow J hJ hJp Rp Rq n)
+    (levelRingEquivPow_algebraMap J hJ hJp Rp Rq n)
 
 /-- The algebra equivalence `levelAlgEquivPow` acts as the ring equivalence
 `levelRingEquivPow`. -/

@@ -87,7 +87,7 @@ noncomputable def oppositeHom {B C : DifferentialGradedAlgebra R} (OB : Opposite
       | @homogeneous m b =>
         apply OC.equiv.injective
         rw [OC.map_mul_of_mem n m _ _ (hgrade n a a.property) (hgrade m b b.property)]
-        simp only [l, LinearMap.comp_apply, LinearEquiv.coe_coe, AlgHom.toLinearMap_apply,
+        simp only [l, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, AlgHom.toLinearMap_apply,
           LinearEquiv.apply_symm_apply,
           OB.map_mul_of_mem n m a b a.property b.property, Units.smul_def, map_zsmul, map_mul]
   refine { toAlgebraHom := AlgHom.ofLinearMap l hone hmul, map_grading := hgrade, map_d := ?_ }

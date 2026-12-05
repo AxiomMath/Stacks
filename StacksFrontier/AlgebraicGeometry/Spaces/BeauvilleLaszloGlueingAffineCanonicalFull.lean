@@ -178,13 +178,14 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] (f : R)
 /-- The map `R_f → R'_{f}` induced by `R → R'`, as a homomorphism of `R`-algebras. -/
 private noncomputable def awayAlgHom :
     Localization.Away f →ₐ[R] Localization.Away (algebraMap R R' f) :=
-  AlgHom.mk (Localization.awayMap (algebraMap R R') f) (by
-    intro r
-    change Localization.awayMap (algebraMap R R') f (algebraMap R (Localization.Away f) r) =
-      algebraMap R (Localization.Away (algebraMap R R' f)) r
-    rw [Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
-    exact (IsScalarTower.algebraMap_apply R R'
-      (Localization.Away (algebraMap R R' f)) r).symm)
+  { Localization.awayMap (algebraMap R R') f with
+    commutes' := by
+      intro r
+      change Localization.awayMap (algebraMap R R') f (algebraMap R (Localization.Away f) r) =
+        algebraMap R (Localization.Away (algebraMap R R' f)) r
+      rw [Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
+      exact (IsScalarTower.algebraMap_apply R R'
+        (Localization.Away (algebraMap R R' f)) r).symm }
 
 variable (A : Type u) [CommRing A] [Algebra R A]
 
@@ -521,7 +522,7 @@ theorem isGlueableFor_of_isGlueableGlobalSections
       CommRingCat.ofHom (algebraMap R A) := by
     rw [Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
   exact BeauvilleLaszlo.isGlueableFor_of_linearEquiv
-    (AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv)
+    (AlgEquiv.ofCommutes (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
       (ConcreteCategory.congr_hom key)).toLinearEquiv f h
 
 end Glueability
@@ -874,10 +875,14 @@ private theorem map_surjective_specOver
   · ext x
     simp
   · intro vv uu huu hvv hcp
-    let uA : C →ₐ[R] A ⊗[R] (Localization.Away f) := AlgHom.mk uu.hom fun r =>
-      (ConcreteCategory.congr_hom huu r).trans (Algebra.TensorProduct.includeRight.commutes r)
-    let vA : C →ₐ[R] A ⊗[R] R' := AlgHom.mk vv.hom fun r =>
-      (ConcreteCategory.congr_hom hvv r).trans (Algebra.TensorProduct.includeRight.commutes r)
+    let uA : C →ₐ[R] A ⊗[R] (Localization.Away f) :=
+      { uu.hom with
+        commutes' r :=
+          (ConcreteCategory.congr_hom huu r).trans (Algebra.TensorProduct.includeRight.commutes r) }
+    let vA : C →ₐ[R] A ⊗[R] R' :=
+      { vv.hom with
+        commutes' r :=
+          (ConcreteCategory.congr_hom hvv r).trans (Algebra.TensorProduct.includeRight.commutes r) }
     have hcompat : ∀ c : C, BeauvilleLaszlo.baseChangeToAway (S := R') A f (vA c) =
         BeauvilleLaszlo.localizedBaseChangeToAway (S := R') A f (uA c) := by
       intro c

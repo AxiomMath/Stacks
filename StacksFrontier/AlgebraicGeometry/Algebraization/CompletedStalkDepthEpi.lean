@@ -149,7 +149,7 @@ theorem limit_π_formalStalkMap (n : ℕ) (m : formalStalk F y) :
       ((modulesStalkFunctor X y).map (φ.hom.app (op n))).hom
         ((limit.π (F.obj ⋙ modulesStalkFunctor X y) (op n)).hom
           (formalStalkEquivModuleStalkLimit F y m)) := by
-  simp only [formalStalkMap, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [formalStalkMap, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.apply_symm_apply]
   exact congrArg (fun g => g.hom (formalStalkEquivModuleStalkLimit F y m))
     (limMap_π (Functor.whiskerRight φ.hom (modulesStalkFunctor X y)) (op n))

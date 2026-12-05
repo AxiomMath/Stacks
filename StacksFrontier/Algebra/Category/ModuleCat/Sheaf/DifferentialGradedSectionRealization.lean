@@ -810,8 +810,8 @@ def realizeMap (f : X ⟶ Y) : X.realize ⟶ Y.realize where
     apply SheafOfModules.hom_ext
     ext U x
     refine Subtype.ext ?_
-    exact (congrArg (fun g => g ((X.cElt x : (X.obj U).grading n) : (X.obj U).M))
-      (f.app U).map_d).symm)
+    exact congrArg (fun g => g ((X.cElt x : (X.obj U).grading n) : (X.obj U).M))
+      (f.app U).map_d)
   map_mul n i U x p := Subtype.ext ((f.app U).map_smul _ _)
 
 /-- On sections over `U`, the realization of `f` is the homomorphism `f.app U`. -/

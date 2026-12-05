@@ -152,7 +152,7 @@ theorem flat_directLimit
     induction z using Module.DirectLimit.induction_on with
     | _ i x =>
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul,
-        Submodule.subtype_apply, LinearEquiv.coe_coe]
+        Submodule.subtype_apply, LinearEquiv.coe_toLinearMap]
       rw [hLR, TensorProduct.directLimitRight_tmul_of, hLI, TensorProduct.directLimitRight_tmul_of,
         Module.DirectLimit.map_apply_of, hg_def]
       simp only [LinearMap.rTensor_tmul, Submodule.subtype_apply]
@@ -162,7 +162,7 @@ theorem flat_directLimit
     ext w
     simp
   rw [hfac]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact LR.symm.injective.comp ((flat_directLimit.map_inj_aux g hgnat hginj).comp LI.injective)
 
 /-! ### The colimit ring and its structure maps -/
@@ -573,7 +573,7 @@ theorem directLimit_flat
     intro n x
     induction x using Module.DirectLimit.induction_on with
     | _ i y =>
-      simp only [LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_coe]
+      simp only [LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_toLinearMap]
       rw [heN, TensorProduct.directLimitRight_tmul_of, Module.DirectLimit.map_apply_of, heP,
         show g i (n ⊗ₜ y) = (N.subtype n) ⊗ₜ y from by simp [hg],
         ← TensorProduct.directLimitRight_tmul_of f P (N.subtype n) y]
@@ -796,7 +796,7 @@ theorem colimit_flat_of_flat
     refine nx.inductionOn (fun n x ↦ ?_) (fun a b ha hb ↦ ?_)
     · have hgix : g i (n ⊗ₜ[R] x) = p n ⊗ₜ[R] x := by
         simp only [hgdef, LinearMap.rTensor_tmul]
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, he, he',
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, he, he',
         TensorProduct.directLimitRight_symm_of_tmul, LinearMap.rTensor_tmul,
         Module.DirectLimit.map_apply_of, hgix]
     · simp only [map_add, LinearMap.comp_apply] at *
@@ -807,4 +807,4 @@ theorem colimit_flat_of_flat
     exact e'.symm.injective.comp hDinj
   intro a b hab
   refine e.injective (hcomp ?_)
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, e.symm_apply_apply] using hab
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, e.symm_apply_apply] using hab

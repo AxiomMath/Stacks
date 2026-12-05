@@ -174,7 +174,7 @@ public theorem flat_localization_atPrime_of_surjective {A R C : Type*} [CommRing
     IsLocalization.ringEquivOfRingEquiv_eq hM (Ideal.Quotient.mk K r)
   let E' : (Localization.AtPrime Q ⧸ K.map (algebraMap R (Localization.AtPrime Q))) ≃ₐ[A]
       Localization.AtPrime 𝔔 :=
-    AlgEquiv.ofRingEquiv (f := E) fun a ↦ by
+    AlgEquiv.ofCommutes E fun a ↦ by
       rw [IsScalarTower.algebraMap_apply A (Localization.AtPrime Q),
         IsScalarTower.algebraMap_apply A R (Localization.AtPrime Q), Ideal.Quotient.algebraMap_eq,
         hE, AlgHom.commutes, ← IsScalarTower.algebraMap_apply]

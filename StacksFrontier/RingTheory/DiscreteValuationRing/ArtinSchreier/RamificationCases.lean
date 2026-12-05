@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.CharP.Quotient
 public import StacksFrontier.RingTheory.DiscreteValuationRing.ArtinSchreier.GaloisDegree
 import all StacksFrontier.RingTheory.DiscreteValuationRing.ArtinSchreier.GaloisDegree
 
@@ -184,7 +185,7 @@ private theorem unramified_or_trivial_of_integral_artin_schreier
       (Module.finrank K L = p ∧
         ∀ m : Ideal (integralClosure A L), m.IsMaximal →
           ∃ _ : m.LiesOver (IsLocalRing.maximalIdeal A),
-            Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable
                 (A ⧸ IsLocalRing.maximalIdeal A)
                 ((integralClosure A L) ⧸ m) _ _
@@ -236,9 +237,7 @@ private theorem unramified_or_trivial_of_integral_artin_schreier
     have hunr : Algebra.IsUnramifiedAt A m :=
       unramified_of_separable_minpoly A K L B m hm0 z hint hgen hsepmin
     refine ⟨hOver, ?_, ?_⟩
-    · rw [Ideal.ramificationIdx'_eq_ramificationIdx mA m
-        (IsDiscreteValuationRing.not_a_field A)]
-      exact m.ramificationIdx_eq_one A
+    · exact m.ramificationIdx_eq_one A
     · let : Algebra (Localization.AtPrime mA) (Localization.AtPrime m) :=
         Localization.AtPrime.algebraOfLiesOver mA m
       exact (Algebra.isSeparable_residueField_iff).mp inferInstance
@@ -434,7 +433,7 @@ private theorem residually_inseparable_of_divisible_pole
       letI := hDVR
       let mB := IsLocalRing.maximalIdeal B
       ∃ _ : mB.LiesOver mA,
-        Ideal.ramificationIdx' mA mB = 1 ∧
+        mB.ramificationIdx A = 1 ∧
           letI := Ideal.Quotient.algebraOfLiesOver mB mA
           IsPurelyInseparable (A ⧸ mA) (B ⧸ mB) ∧
             Module.finrank (A ⧸ mA) (B ⧸ mB) = p := by
@@ -559,7 +558,7 @@ theorem natDegree_dvd_ramificationIdx_of_coprime_pole
     (hξ : ξ = (algebraMap A K π)⁻¹ ^ n * algebraMap A K a)
     (m : Ideal (integralClosure A L)) (hm : m.IsMaximal)
     [hOver : m.LiesOver (IsLocalRing.maximalIdeal A)] :
-    p ∣ Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
+    p ∣ m.ramificationIdx A := by
   let B := integralClosure A L
   let mA := IsLocalRing.maximalIdeal A
   let : m.IsPrime := hm.isPrime
@@ -588,23 +587,20 @@ theorem natDegree_dvd_ramificationIdx_of_coprime_pole
       ← WithZero.exp_nsmul]
     simp
   have hvξB : vB.valuation L (algebraMap K L ξ) =
-      WithZero.exp ((n * mA.ramificationIdx' m : ℕ) : ℤ) := by
+      WithZero.exp ((n * m.ramificationIdx A : ℕ) : ℤ) := by
     rw [← IsDedekindDomain.HeightOneSpectrum.valuation_liesOver L vA vB ξ,
       hvξ, ← WithZero.exp_nsmul]
     congr 1
     simp only [Nat.cast_mul, vB]
-    rw [Ideal.ramificationIdx'_eq_ramificationIdx mA m (IsDiscreteValuationRing.not_a_field A)]
     simp [mul_comm]
-  have he : 0 < mA.ramificationIdx' m :=
-    Nat.pos_iff_ne_zero.mpr
-      (Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m
-        (IsDiscreteValuationRing.not_a_field A))
+  have he : 0 < m.ramificationIdx A :=
+    Ideal.ramificationIdx_pos_of_isDedekindDomain' m (IsDiscreteValuationRing.not_a_field A)
   have hcoeff : ∀ a : A, vB.valuation L (algebraMap A L a) ≤ 1 := by
     intro a
     rw [IsScalarTower.algebraMap_apply A B L,
       IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
     exact vB.intValuation_le_one _
-  have hmul : p ∣ n * mA.ramificationIdx' m := by
+  have hmul : p ∣ n * m.ramificationIdx A := by
     rw [← hPd]
     apply natDegree_dvd_of_valuation_aeval_eq_exp (vB.valuation L) hcoeff P hPm z _
       (Nat.mul_pos hn he)
@@ -631,7 +627,7 @@ theorem totally_ramified_of_coprime_pole
     Stacks.KummerExtension.IsTotallyRamified A K L ∧
       ∀ m : Ideal (integralClosure A L), m.IsMaximal →
         m.LiesOver (IsLocalRing.maximalIdeal A) →
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m = p := by
+        m.ramificationIdx A = p := by
   let B := integralClosure A L
   let mA := IsLocalRing.maximalIdeal A
   let : Module.Finite A B := IsIntegralClosure.finite A K L B
@@ -649,15 +645,10 @@ theorem totally_ramified_of_coprime_pole
   let : m.LiesOver mA := hOver
   have hdvd := natDegree_dvd_ramificationIdx_of_coprime_pole
     A K L p n hn hcop π a hπ ha P hPm hPd ξ z hz hξ m hm
-  have he : 0 < mA.ramificationIdx' m :=
-    Nat.pos_iff_ne_zero.mpr
-      (Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m
-        (IsDiscreteValuationRing.not_a_field A))
+  have he : 0 < m.ramificationIdx A :=
+    Ideal.ramificationIdx_pos_of_isDedekindDomain' m (IsDiscreteValuationRing.not_a_field A)
   have hge : p ≤ Module.finrank K L :=
-    (Nat.le_of_dvd he hdvd).trans
-      ((Ideal.ramificationIdx'_eq_ramificationIdx mA m
-          (IsDiscreteValuationRing.not_a_field A)) ▸
-        (ramificationIdx_and_inertiaDeg_le_finrank A K L m hm).1)
+    (Nat.le_of_dvd he hdvd).trans (ramificationIdx_and_inertiaDeg_le_finrank A K L m hm).1
   rcases ramification_cases_of_isGalois_of_finrank_dvd_prime
       A K L p hp hdegree with htriv | hunram | htotal | hres
   · exact ((not_le.mpr hp.one_lt)
@@ -705,19 +696,19 @@ theorem isGalois_and_ramification_cases_of_adjoin_root_artinSchreier
       let unramified : Prop :=
         Module.finrank K L = p ∧
           ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-            Ideal.ramificationIdx' mA m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
                 (Ideal.Quotient.algebraOfLiesOver m mA)
       let totallyRamified : Prop :=
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
           ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-            Ideal.ramificationIdx' mA m = p
+            m.ramificationIdx A = p
       let residuallyInseparable : Prop :=
         ∃ hDVR : IsDiscreteValuationRing B,
           letI := hDVR
           let mB := IsLocalRing.maximalIdeal B
           ∃ _ : mB.LiesOver mA,
-            Ideal.ramificationIdx' mA mB = 1 ∧
+            mB.ramificationIdx A = 1 ∧
               letI := Ideal.Quotient.algebraOfLiesOver mB mA
               IsPurelyInseparable (A ⧸ mA) (B ⧸ mB) ∧
                 Module.finrank (A ⧸ mA) (B ⧸ mB) = p

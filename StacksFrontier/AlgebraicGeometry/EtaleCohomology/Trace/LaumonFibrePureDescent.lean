@@ -141,8 +141,9 @@ public theorem isRoot_charpoly_of_linearEquiv_pow (e : M₁ ≃ₗ[E] M₂) {A�
     rw [← e.charpoly_conj]
     congr 1
     refine LinearMap.ext fun w => ?_
-    rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-      LinearEquiv.coe_coe, h, LinearEquiv.apply_symm_apply]
+    rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
+      LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap, h, LinearEquiv.apply_symm_apply]
   rw [hcp]
   exact isRoot_charpoly_map_pow ι hz r
 

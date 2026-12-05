@@ -171,7 +171,6 @@ attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
 
 set_option backward.isDefEq.respectTransparency false
-
 /-! ### K-flat resolutions compute Tor -/
 
 /-- **Contracting a resolution inside a total tensor complex against a K-flat factor.** If `K`

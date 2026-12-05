@@ -51,11 +51,12 @@ public def compoundMonoidHom :
   toFun A := LinearMap.toMatrix ((Pi.basisFun R (Fin n)).exteriorPower k)
     ((Pi.basisFun R (Fin n)).exteriorPower k) (exteriorPower.map k (Matrix.toLin' A))
   map_one' := by
-    rw [Matrix.toLin'_one]
+    rw [Matrix.toLin'_apply', Matrix.mulVecLin_one]
     exact (congrArg _ exteriorPower.map_id).trans
       (LinearMap.toMatrix_id ((Pi.basisFun R (Fin n)).exteriorPower k))
   map_mul' A B := by
-    rw [Matrix.toLin'_mul, exteriorPower.map_comp]
+    rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.mulVecLin_mul,
+      exteriorPower.map_comp]
     exact LinearMap.toMatrix_comp ((Pi.basisFun R (Fin n)).exteriorPower k)
       ((Pi.basisFun R (Fin n)).exteriorPower k) ((Pi.basisFun R (Fin n)).exteriorPower k) _ _
 
@@ -65,7 +66,8 @@ public theorem compoundMonoidHom_apply_apply (A : Matrix (Fin n) (Fin n) R)
     compoundMonoidHom k A T S =
       (A.submatrix (ofFinEmbEquiv.symm T) (ofFinEmbEquiv.symm S)).det := by
   change LinearMap.toMatrix _ _ _ T S = _
-  rw [toMatrix_exteriorPower_map, LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+  rw [toMatrix_exteriorPower_map, LinearMap.toMatrix_eq_toMatrix', Matrix.toLin'_apply',
+    Matrix.toMatrix'_mulVecLin]
 
 /-- Over a topological ring, the compound matrix `A ↦ ⋀ᵏ A` is continuous. -/
 public theorem continuous_compoundMonoidHom [TopologicalSpace R] [IsTopologicalRing R] :
@@ -119,7 +121,8 @@ public theorem charpoly_compoundMonoidHom_map {L : Type*} [Field L] [IsAlgClosed
       (((A.charpoly.map ι).roots.powersetCard k).map
         fun s => Polynomial.X - Polynomial.C s.prod).prod := by
   change (LinearMap.toMatrix _ _ _).charpoly.map ι = _
-  rw [LinearMap.charpoly_toMatrix, charpoly_exteriorPower_map_map, Matrix.charpoly_toLin']
+  rw [LinearMap.charpoly_toMatrix, charpoly_exteriorPower_map_map, Matrix.toLin'_apply',
+    Matrix.charpoly_mulVecLin]
 
 variable {Γ : Type*} [Group Γ]
 

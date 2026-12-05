@@ -184,8 +184,8 @@ noncomputable def descFSucc (n : ℕ) (g : K.X n ⟶ J.cocomplex.X n)
 
 /-- **The comparison of the resolution with an injective resolution of the same object.** -/
 noncomputable def desc : K ⟶ J.cocomplex :=
-  CochainComplex.mkHom _ _ (descFZero ι J) (descFOne ι J) (d_comp_descFOne ι J).symm
-    fun n ⟨g, g', w⟩ => ⟨(descFSucc ι J n g g' w.symm).1, (descFSucc ι J n g g' w.symm).2.symm⟩
+  CochainComplex.mkHom _ _ (descFZero ι J) (descFOne ι J) (d_comp_descFOne ι J)
+    fun n ⟨g, g', w⟩ => descFSucc ι J n g g' w
 
 /-- The degree-zero component of `desc ι J` is `descFZero ι J`. -/
 @[simp]

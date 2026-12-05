@@ -123,7 +123,7 @@ theorem isRigEtale_of_ringEquiv_adicCompletionObj
     (h : Rig.IsRigEtale (Rig.adicCompletionObj I (B := C₀))) :
     IsRigEtale φ := by
   let : Algebra A C := φ.toAlgebra
-  exact isRigEtale_of_algEquiv_adicCompletionObj φ hft I hI { e with commutes' := he } h
+  exact isRigEtale_of_algEquiv_adicCompletionObj φ hft I hI (.ofCommutes e he) h
 
 include hft hI in
 /-- **Condition (8) of Stacks 0AKG makes the arrow rig-étale.** If the target of `φ : A → C`

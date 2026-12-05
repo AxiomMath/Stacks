@@ -164,19 +164,18 @@ include hg halg in
 from `A` is forced by `Deformation.Artin.specMap_presentationResidueEquiv`, both sides being
 the spectrum of a map of affine schemes. -/
 public def presentationResidueAlgEquiv : u₀.asIdeal.ResidueField ≃ₐ[A] ResidueField R :=
-  { presentationResidueEquiv u₀ e with
-    commutes' := by
-      have key : Spec.map (CommRingCat.ofHom
-            ((presentationResidueEquiv u₀ e).toRingHom.comp
-              (algebraMap A u₀.asIdeal.ResidueField))) =
-          Spec.map (CommRingCat.ofHom ((residue R).comp (ringHom_of_schemeMap g))) := by
-        rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp,
-          specMap_ringHom_of_schemeMap]
-        exact specMap_presentationResidueEquiv u₀ e g hg
-      have hring := congrArg CommRingCat.Hom.hom (Spec.map_injective key)
-      intro r
-      rw [halg]
-      exact DFunLike.congr_fun hring r }
+  AlgEquiv.ofCommutes (presentationResidueEquiv u₀ e) <| by
+    have key : Spec.map (CommRingCat.ofHom
+          ((presentationResidueEquiv u₀ e).toRingHom.comp
+            (algebraMap A u₀.asIdeal.ResidueField))) =
+        Spec.map (CommRingCat.ofHom ((residue R).comp (ringHom_of_schemeMap g))) := by
+      rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp,
+        specMap_ringHom_of_schemeMap]
+      exact specMap_presentationResidueEquiv u₀ e g hg
+    have hring := congrArg CommRingCat.Hom.hom (Spec.map_injective key)
+    intro r
+    rw [halg]
+    exact DFunLike.congr_fun hring r
 
 end ResidueComparison
 

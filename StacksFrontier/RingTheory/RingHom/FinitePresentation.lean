@@ -104,7 +104,7 @@ private theorem fp_transfer {R : Type*} [CommRing R] {R' : Type*} [CommRing R']
     simp
   have : Algebra.FinitePresentation R S := hf
   have : Algebra.FinitePresentation R S' :=
-    Algebra.FinitePresentation.equiv (AlgEquiv.ofRingEquiv (f := eS) key)
+    Algebra.FinitePresentation.equiv (AlgEquiv.ofCommutes eS key)
   have : Algebra.FiniteType R R' := by
     have : Algebra.FiniteType R R := Module.Finite.finiteType R
     exact Algebra.FiniteType.of_surjective (Algebra.ofId R R') eR.surjective
@@ -293,7 +293,7 @@ noncomputable def aux_kcomm (R : Type*) [CommRing R] (S : Type*) [CommRing S] [A
     letI := Algebra.TensorProduct.rightAlgebra (R := R) (A := S) (B := κ)
     (TensorProduct R S κ) ≃ₐ[κ] (TensorProduct R κ S) :=
   letI := Algebra.TensorProduct.rightAlgebra (R := R) (A := S) (B := κ)
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R S κ).toRingEquiv) (by
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R S κ).toRingEquiv (by
     intro c
     change (Algebra.TensorProduct.comm R S κ) ((1 : S) ⊗ₜ[R] c) = c ⊗ₜ[R] (1 : S)
     rw [Algebra.TensorProduct.comm_tmul])

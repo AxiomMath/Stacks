@@ -33,8 +33,6 @@ universe v' v u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- Let `X` be a quasi-compact quasi-separated scheme, let `Λ` be a
 Noetherian ring, and let `F = colim_{i ∈ I} F_i` be a filtered colimit of sheaves of `Λ`-modules
 on `X_étale`. If `F` and all the `F_i` are constructible, then the ind-object `F_i` is essentially

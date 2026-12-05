@@ -32,9 +32,6 @@ universe u
 
 namespace Stacks.ProjectiveLineCover
 
-private instance : IsDomain (ULift.{u} ℤ) :=
-  MulEquiv.isDomain ℤ (ULift.ringEquiv (R := ℤ)).toMulEquiv
-
 variable (n : ℕ)
 
 /-- Any two ring homomorphisms out of `ULift ℤ` agree. -/

@@ -349,7 +349,7 @@ private def quotSMulTopEquivQuotSpan {R : Type*} [CommRing R] (r : R) :
     map_smul' := by
       rintro c x
       obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective c
-      induction x using Quotient.inductionOn' with
+      induction x using Quotient.inductionOn with
       | _ x =>
         simp only [RingHom.id_apply]; rfl }
 

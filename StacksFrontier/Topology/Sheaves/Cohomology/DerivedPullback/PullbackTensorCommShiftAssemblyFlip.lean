@@ -270,8 +270,12 @@ theorem leftComparisonPinnedFlipApp_commShift (h : DerivedToTensorCommShift₂ Y
 (leftComparison f)`, conjugated by the flips of the two pinning isomorphisms.**  The mirror of
 `leftComparisonPinnedApp_eq_curryApp`, with the same content: both sides are
 `Lf^*((derivedToTensorNatTrans Y).app (K, L)) ≫ (derivedPullbackNatTrans f).app (Tot(K ⊗ L))` with
-identities interleaved, and the one step that is not definitional is that the chain applies `Lf^*`
-to the identity-wrapped composite where the curried comparison applies it to the bare component.
+identities interleaved, and the steps that are not definitional are that the chain applies `Lf^*`
+to the identity-wrapped composite where the curried comparison applies it to the bare component,
+and that the component of the flipped source pinning isomorphism, a composite of two isomorphisms
+with `CategoryTheory.Iso.refl` components, is `𝟙 ≫ 𝟙`, which is not definitionally `𝟙` in the
+derived category, whose composition is not exposed.  So it is pasted by `id_id_paste`, as in the
+second variable.
 
 This is a step of the proof of `LeftComparisonCommShift₂`, not a clause of any tag, so it carries
 no tag attribute. -/
@@ -281,7 +285,7 @@ theorem leftComparisonPinnedFlipApp_eq_curryFlipApp :
         (Functor.curry.map (leftComparison f)).flipApp L ≫
           ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L).inv := by
   ext K
-  exact id_paste
+  exact id_id_paste
     ((derivedPullbackNatTrans f).app (((tensorComplexBifunctor (Y := Y)).flip.obj L).obj K))
     (congrArg (fun v => (derivedPullback f).map v) (derivedToTensorPinnedFlipApp_app Y L K))
 

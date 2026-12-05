@@ -980,7 +980,6 @@ public theorem properSupportOpenCoverCocone_isColimit
     rw [fShriekSubsheaf_eq_zero_of_isEmpty B f F V.unop s]
     exact (map_zero _).trans (map_zero _).symm
   | inr hi =>
-    have : IsFiltered ι := isFiltered_of_directed_le_nonempty ι
     exact ⟨isColimit_of_locally_lifting_of_univLE
       (properSupportOpenCoverDiagram B f F U j hopen)
       (properSupportOpenCoverCocone B f F U j hopen)

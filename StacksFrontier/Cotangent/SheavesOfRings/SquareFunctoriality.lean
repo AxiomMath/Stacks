@@ -673,7 +673,7 @@ instance isIso_standardResolutionComonadSquareHom_app (a : A ⟶ A') [IsIso a] (
     IsIso ((standardResolutionComonadSquareHom.{u, v, w} J a).app Z) :=
   Adjunction.isIso_comonadSquareHom_app (F := freeAlgebraSheaf.{v, u, w} J A)
     (U := forgetAlgebraSheaf.{v, u, w} J A) (F' := freeAlgebraSheaf.{v, u, w} J A')
-    (U' := forgetAlgebraSheaf.{v, u, w} J A') (Under.mapIso (asIso a))
+    (U' := forgetAlgebraSheaf.{v, u, w} J A') (Under.mapIso (asIso a).symm)
     (freeAlgebraSheafAdjunction.{v, u, w} J A) (freeAlgebraSheafAdjunction.{v, u, w} J A')
     (Iso.refl _) Z
 

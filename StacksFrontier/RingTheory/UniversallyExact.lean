@@ -156,7 +156,7 @@ private lemma mem_range_mulVecModule_iff {n m : ℕ} (a : Fin n → Fin m → R)
   · rintro ⟨w, hw⟩
     refine ⟨(TensorProduct.piScalarRight R R N (Fin m)) w, ?_⟩
     have := LinearMap.congr_fun hsq w
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at this
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at this
     rw [← this, hw]
     simp
 

@@ -104,7 +104,7 @@ theorem cechSectionsEquiv_comp_moduleSectionsMap (g : M ⟶ N) (t : Finset (Fin 
     (fun x => Cech.isUnit_algebraMap f (N : Type _) (le_refl t)
       (LocalizedModule.mkLinearMap (Cech.cechSub f t) (N : Type _)) x) ?_
   refine LinearMap.ext fun m => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show moduleSectionsMap g (cechBasicOpen f t) (moduleSectionsMk M (cechBasicOpen f t) m) =
       moduleSectionsMk N (cechBasicOpen f t) (g m) from
     LinearMap.congr_fun (moduleSectionsMap_comp_moduleSectionsMk g (cechBasicOpen f t)) m]

@@ -334,7 +334,6 @@ lemma fg_isFinitelyPresentable (M : ModuleCat.{v} A) [IsNoetherianRing A]
     exact ModuleCat.finitePresentation_isFinitelyPresentable A _
       (Module.FinitePresentation.of_equiv (ULift.moduleEquiv.{u, v}.symm : M ≃ₗ[A] ULift.{u, v} M))
   have : PreservesFilteredColimitsOfSize.{v, v} U := ulift_preserves_filtered A
-  have : Fact (Cardinal.aleph0 : Cardinal.{v}).IsRegular := Cardinal.fact_isRegular_aleph0
   refine IsCardinalPresentable.mk (κ := Cardinal.aleph0) fun J _ _ D c hc => ?_
   have : IsFiltered J := isFiltered_of_isCardinalFiltered J Cardinal.aleph0
   let e : ULift.{max u v, v} J ≌ J := liftedEquiv J
@@ -349,8 +348,6 @@ lemma fg_isFinitelyPresentable (M : ModuleCat.{v} A) [IsNoetherianRing A]
   · have hleg : c'.ι.app ⟨j⟩ = U.map (c.ι.app j) := rfl
     have hfU : U.map f₁ ≫ c'.ι.app ⟨j⟩ = U.map f₂ ≫ c'.ι.app ⟨j⟩ := by
       simpa [hleg] using congrArg U.map hf
-    have : Fact (Cardinal.aleph0 : Cardinal.{max u v}).IsRegular :=
-      Cardinal.fact_isRegular_aleph0
     have : IsCardinalFiltered (ULift.{max u v, v} J) Cardinal.aleph0 :=
       (isCardinalFiltered_aleph0_iff _).2 inferInstance
     obtain ⟨⟨k⟩, a, ha⟩ := IsCardinalPresentable.exists_eq_of_isColimit'.{max u v}

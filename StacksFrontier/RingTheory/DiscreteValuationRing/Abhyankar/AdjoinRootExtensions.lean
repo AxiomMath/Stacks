@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Smooth.Pi
 public import StacksFrontier.RingTheory.DiscreteValuationRing.Abhyankar.FiniteFractionFieldExtension
 
 /-!

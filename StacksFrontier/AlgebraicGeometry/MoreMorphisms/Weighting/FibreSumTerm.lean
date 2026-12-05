@@ -80,20 +80,20 @@ private lemma finSepDegree_eq_of_baseEquiv
       algebraMap E (AlgebraicClosure E) (algebraMap G E (e a))
     exact congrArg (algebraMap E (AlgebraicClosure E)) (h a)
   let forward (φ : Field.Emb F E) : Field.Emb G E :=
-    AlgHom.mk φ.toRingHom (by
-      intro b
-      let a := e.symm b
-      calc
-        φ (algebraMap G E b) = φ (algebraMap F E a) := by rw [h a, e.apply_symm_apply]
-        _ = algebraMap F (AlgebraicClosure E) a := φ.commutes' a
-        _ = algebraMap G (AlgebraicClosure E) b := by rw [hcl a, e.apply_symm_apply])
+    { φ.toRingHom with
+      commutes' b := by
+        let a := e.symm b
+        calc
+          φ (algebraMap G E b) = φ (algebraMap F E a) := by rw [h a, e.apply_symm_apply]
+          _ = algebraMap F (AlgebraicClosure E) a := φ.commutes' a
+          _ = algebraMap G (AlgebraicClosure E) b := by rw [hcl a, e.apply_symm_apply] }
   let backward (ψ : Field.Emb G E) : Field.Emb F E :=
-    AlgHom.mk ψ.toRingHom (by
-      intro a
-      calc
-        ψ (algebraMap F E a) = ψ (algebraMap G E (e a)) := by rw [h a]
-        _ = algebraMap G (AlgebraicClosure E) (e a) := ψ.commutes' (e a)
-        _ = algebraMap F (AlgebraicClosure E) a := by rw [hcl a])
+    { ψ.toRingHom with
+      commutes' a := by
+        calc
+          ψ (algebraMap F E a) = ψ (algebraMap G E (e a)) := by rw [h a]
+          _ = algebraMap G (AlgebraicClosure E) (e a) := ψ.commutes' (e a)
+          _ = algebraMap F (AlgebraicClosure E) a := by rw [hcl a] }
   let equiv : Field.Emb F E ≃ Field.Emb G E :=
     { toFun := forward
       invFun := backward
@@ -111,7 +111,7 @@ private lemma finSepDegree_eq_of_compatible_fieldEquiv
     Field.finSepDegree F E = Field.finSepDegree G K := by
   let : Algebra F K := ((algebraMap G K).comp eF.toRingHom).toAlgebra
   have hcompat' : ∀ a : F, eE (algebraMap F E a) = algebraMap F K a := hcompat
-  exact (Field.finSepDegree_eq_of_equiv F E K (AlgEquiv.ofRingEquiv (f := eE) hcompat')).trans
+  exact (Field.finSepDegree_eq_of_equiv F E K (AlgEquiv.ofCommutes eE hcompat')).trans
     (finSepDegree_eq_of_baseEquiv F G K eF fun _ => rfl)
 
 /-- Precomposing with a preimmersion does not change the separable degree of the

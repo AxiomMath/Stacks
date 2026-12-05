@@ -279,7 +279,7 @@ private noncomputable def localized_subalgebra_algHom {A B : Type u}
     simp [f, g, fmain, localized_subalgebra_ringMap, localized_base_map,
       IsLocalization.map_eq]
   have hcomp : f.comp g = fmain := IsLocalization.ringHom_ext S hbase
-  exact ⟨f, fun r => DFunLike.congr_fun hcomp r⟩
+  exact { f with commutes' r := DFunLike.congr_fun hcomp r }
 
 private theorem localized_subalgebra_range_eq_adjoin {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B] (S : Submonoid A)

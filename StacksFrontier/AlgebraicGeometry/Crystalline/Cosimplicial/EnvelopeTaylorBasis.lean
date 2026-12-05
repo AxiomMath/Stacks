@@ -484,7 +484,7 @@ theorem bijective_envelopeTaylorMonomial₂ :
     simp only [τ, DividedPowerAlgebra.mapEquiv_apply, DividedPowerAlgebra.map_apply_dp]
     simp only [sumFinTwoEquiv, Equiv.coe_fn_mk, Function.comp_def, Sum.elim_inl, Sum.elim_inr]
     congr 1 <;> refine Finsupp.prod_congr fun i _ ↦ ?_ <;>
-      rw [LinearEquiv.coe_coe, shiftEquiv_single] <;> simp <;> rfl
+      rw [LinearEquiv.coe_toLinearMap, shiftEquiv_single] <;> simp <;> rfl
 
 /-- `ξ^{[0]} = 1`. -/
 theorem envelopeTaylorMonomial_zero : envelopeTaylorMonomial s f (0 : ι →₀ ℕ) = 1 := by

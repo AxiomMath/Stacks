@@ -154,7 +154,7 @@ lemma extendLeft_eq_extendRight_comp (φ : Dm'.M →ₗ[A] N) :
   induction x using TensorProduct.inductionOn with
   | add x y hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
   | tmul a m =>
-    rw [extendLeft_ι₁, frameMap_e_tmul, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    rw [extendLeft_ι₁, frameMap_e_tmul, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change _ = extendRight R _ (transition R Φ hC₂ hpt hE₁ hE₂
       ((show restrictModule A B (frameModuleCat (A' := A') R B) from Dm'.e (a ⊗ₜ[A] m)) ⊗ₜ[A]
         (1 : B)))

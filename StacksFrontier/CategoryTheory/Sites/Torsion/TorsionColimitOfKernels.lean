@@ -4,6 +4,7 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Filtered.Basic
+public import Mathlib.CategoryTheory.Filtered.Connected
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.Algebra.Category.Grp.EpiMono
 public import Mathlib.Algebra.Category.Grp.Abelian

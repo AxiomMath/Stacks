@@ -272,7 +272,7 @@ theorem rationalPairing_tmul (β : M →ₗ[ℤ_[p]] M' →ₗ[ℤ_[p]] ℤ_[p])
   simp only [rationalPairing, TensorProduct.AlgebraTensorModule.lift_tmul,
     LinearMap.toSpanSingleton_apply, LinearMap.smul_apply, rationalPairingAux,
     LinearMap.coe_mk, AddHom.coe_mk, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.baseChange_tmul, LinearEquiv.coe_coe,
+    LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul, Algebra.smul_def]
   ring
 

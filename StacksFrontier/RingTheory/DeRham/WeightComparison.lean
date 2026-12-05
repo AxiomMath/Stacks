@@ -739,7 +739,7 @@ def inclWeightZero : deRhamComplex R A ⟶ deRhamComplexWeightZero R A :=
       ext ω
       simp only [deRhamComplex_d, deRhamComplexWeightZero_d]
       refine Subtype.ext ?_
-      exact (mapExteriorPower_deRhamDifferential R A A[X] p ω).symm
+      exact mapExteriorPower_deRhamDifferential R A A[X] p ω
 
 /-- The comparison map is the pullback of forms in every degree. -/
 @[simp]

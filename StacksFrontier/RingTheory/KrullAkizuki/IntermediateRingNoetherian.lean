@@ -211,7 +211,7 @@ lemma length_le_of_forall_fg_submodule_le
     intro p
     have hstep : ∀ i : Fin p.length, p (i.castSucc) < p (i.succ) := fun i => p.step i
     have hw : ∀ i : Fin p.length, ∃ x ∈ p (i.succ), x ∉ p (i.castSucc) :=
-      fun i => IsConcreteLE.exists_of_lt (hstep i)
+      fun i => exists_mem_notMem_of_lt (hstep i)
     choose w hwmem hwnmem using hw
     set N : Submodule R M := Submodule.span R (Set.range w) with hN
     have hNfg : N.FG := Submodule.fg_span (Set.finite_range w)
@@ -487,7 +487,7 @@ lemma length_quot_xtop_eq_of_quot_finite
       = Submodule.comap xT.subtype xN := by
     ext y
     simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     constructor
     · rintro ⟨n, hn, rfl⟩
       rw [hcoe, hxN]

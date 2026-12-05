@@ -46,10 +46,10 @@ by the monoidality of derived pullback (Tag 079U), and the evaluation
 
 *Two derived tensor products.*  This repository carries two independent derived tensor products
 on `D(𝒪_Z)`: `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct`, the construction
-`derivedTensorProductConstruction` made opaque with `irreducible_def`, at which the monoidality of
+`derivedTensorProductConstruction` made opaque with `@[no_expose]`, at which the monoidality of
 derived pullback (Tag 079U, `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso`)
 is stated, and `Stacks.SheafOfModules.canonicalDerivedTensorProduct` of the associated ringed
-site, the construction `derivedTensorProductOfExact` made opaque with `irreducible_def`, at which
+site, the construction `derivedTensorProductOfExact` made opaque with `@[no_expose]`, at which
 the whole derived-internal-hom cluster — in particular the tensor–internal-hom bijection of
 Tag 08DI, `Stacks.SheafOfModules.derivedSheafHomTensorEquiv` — is stated.  They are not equal,
 and the two halves of the construction of Tag 08I3 are stated at different ones.

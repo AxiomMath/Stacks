@@ -150,7 +150,7 @@ theorem GeometricPoint.exists_algEquiv_of_specMap_comp_hom {S : Scheme.{u}} (t :
     apply Spec.map_injective
     rw [← cancel_mono (S.fromSpecResidueField (t.hom default)), Spec.map_comp, Category.assoc, h,
       hτ]
-  exact ⟨{ τ with commutes' := fun a => congrArg (fun g => g.hom a) key }, rfl⟩
+  exact ⟨.ofCommutes τ fun a => congrArg (fun g => g.hom a) key, rfl⟩
 
 end AlgebraicGeometry
 

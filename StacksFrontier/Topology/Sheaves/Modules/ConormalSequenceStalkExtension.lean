@@ -64,7 +64,7 @@ def stalkQuotientAlgEquiv :
     letI := algebraStalk φ x
     (ToType (A.stalk x) ⧸ stalkKernelIdeal φ x) ≃ₐ[ToType (A.stalk x)] ToType (B.stalk x) :=
   letI := algebraStalk φ x
-  { stalkQuotientRingEquiv φ x with commutes' := fun _ ↦ rfl }
+  AlgEquiv.ofCommutes (stalkQuotientRingEquiv φ x) fun _ ↦ rfl
 
 /-- The identification `Aₓ/Iₓ ≅ Bₓ`, as an `Aₓ`-linear equivalence. -/
 def stalkQuotientLinearEquiv :

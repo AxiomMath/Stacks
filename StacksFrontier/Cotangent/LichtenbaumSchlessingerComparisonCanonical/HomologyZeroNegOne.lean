@@ -104,7 +104,7 @@ theorem freeTensorToCotangent_one_tmul (u : T →₀ P.Ring) :
     congr 1
     exact Subtype.ext (map_add _ _ _).symm
   | single t c =>
-    rw [freeTensorToCotangent, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [freeTensorToCotangent, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       TensorProduct.finsuppScalarRight_apply_tmul, Finsupp.sum_single_index (by simp),
       Finsupp.linearCombination_single, Algebra.smul_def, mul_one, relationCotangent]
     refine (P.algebraMap_smul_cotangent_mk c _ (P.relation_mem_ker t)).trans ?_

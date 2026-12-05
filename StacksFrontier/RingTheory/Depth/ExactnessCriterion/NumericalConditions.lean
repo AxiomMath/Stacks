@@ -77,7 +77,7 @@ ideal of maximal minors has depth at least one. -/
 lemma numerical_zero_iff (n : ℕ → ℕ)
     (φ : ∀ i, (Fin (n (i + 1)) → R) →ₗ[R] (Fin (n i) → R)) :
     Function.Injective (φ 0) ↔ Numerical 0 n φ 0 := by
-  have hmv : (LinearMap.toMatrix' (φ 0)).mulVecLin = φ 0 := Matrix.toLin'_toMatrix' (φ 0)
+  have hmv : (LinearMap.toMatrix' (φ 0)).mulVecLin = φ 0 := LinearMap.mulVecLin_toMatrix' (φ 0)
   have h00MX := injective_iff_rank_eq_and_contains_nonZeroDivisor (LinearMap.toMatrix' (φ 0))
   rw [hmv] at h00MX
   rw [Numerical, sum_range_one_eq, h00MX,
@@ -102,7 +102,7 @@ private lemma rank_eq_and_minorIdeal_eq_top_localization (p : Ideal R) [p.IsPrim
       ∧ StacksComplex.minorIdeal ((LinearMap.toMatrix' (φ k)).map
           (algebraMap R (Localization.AtPrime p))) = ⊤ := by
   have hmv : ∀ i, (LinearMap.toMatrix' (φ i)).mulVecLin = φ i :=
-    fun i => Matrix.toLin'_toMatrix' (φ i)
+    fun i => LinearMap.mulVecLin_toMatrix' (φ i)
   refine rank_eq_and_minorIdeal_eq_top_of_injective_of_exact_of_depthZero hdepth e n
     (fun i => (LinearMap.toMatrix' (φ i)).map (algebraMap R (Localization.AtPrime p)))
     (fun k hk => ?_) ?_ (fun k hk => ?_)
@@ -235,7 +235,7 @@ private lemma le_depth_detIdeal_of_exact_aux :
       rw [← LinearMap.toMatrix'_comp, hφ i hi]
       simp
     have hmv : ∀ i, (LinearMap.toMatrix' (φ i)).mulVecLin = φ i :=
-      fun i => Matrix.toLin'_toMatrix' (φ i)
+      fun i => LinearMap.mulVecLin_toMatrix' (φ i)
     have hAex : ∀ i < e + 1, LinearMap.ker (LinearMap.toMatrix' (φ i)).mulVecLin
         = LinearMap.range (LinearMap.toMatrix' (φ (i + 1))).mulVecLin := by
       intro i hi
@@ -303,7 +303,7 @@ private lemma le_depth_detIdeal_of_exact_aux :
               = (LinearMap.toMatrix' (φ (i + 1))).map (Ideal.Quotient.mk (Ideal.span {x})) :=
       ⟨fun i => ((LinearMap.toMatrix' (φ (i + 1))).map
           (Ideal.Quotient.mk (Ideal.span {x}))).mulVecLin,
-        fun _ => rfl, fun _ => LinearMap.toMatrix'_toLin' _⟩
+        fun _ => rfl, fun _ => Matrix.toMatrix'_mulVecLin _⟩
     have hψφ : ∀ jj < e, ψ jj ∘ₗ ψ (jj + 1) = 0 := by
       intro jj hjj
       rw [hψ jj, hψ (jj + 1), ← Matrix.mulVecLin_mul, ← Matrix.map_mul,
@@ -420,7 +420,7 @@ private lemma le_depth_map_algebraMap_atPrime (I : Ideal R) (p : Ideal R) [p.IsP
     · intro r hr
       obtain ⟨r', hr', rfl⟩ := List.mem_map.mp hr
       exact Ideal.mem_map_of_mem _ (hrsI r' hr')
-  · obtain ⟨x, hxI, hxp⟩ := IsConcreteLE.not_le_iff_exists.mp hIp
+  · obtain ⟨x, hxI, hxp⟩ := not_le_iff_exists_mem_notMem.mp hIp
     have htop : I.map (algebraMap R (Localization.AtPrime p)) = ⊤ :=
       Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hxI)
         (IsLocalization.map_units (Localization.AtPrime p) ⟨x, hxp⟩ (M := p.primeCompl))

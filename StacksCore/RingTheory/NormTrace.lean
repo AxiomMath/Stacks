@@ -241,7 +241,7 @@ noncomputable def tensorEquiv (R S : Type*) [CommSemiring R] [Semiring S] [Algeb
     R[X] ⊗[R] S ≃ₐ[R[X]] S[X] :=
   .ofAlgHom (lift (ofId _ _) CAlgHom
       (by simp [commute_iff_eq, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, commutes]))
-    { __ := eval₂AlgHom includeRight (X ⊗ₜ 1) (by simp [commute_iff_eq])
+    { __ := (eval₂AlgHom includeRight (X ⊗ₜ 1) (by simp [commute_iff_eq])).toRingHom
       commutes' p := by
         rw [p.as_sum_support]
         simp [C_mul_X_pow_eq_monomial] }
@@ -419,6 +419,7 @@ agrees with the characteristic polynomial of left multiplication by `s`. -/
     fun ⟨_, ⟨b⟩⟩ ↦ H ⟨.of_basis b, .of_basis b⟩
   rw [Algebra.norm_eq_one_of_not_exists_basis R hS, map_one]
   let _ := Polynomial.algebra R S
+  let g : S[X] ≃ₗ[R[X]] R[X] ⊗[R] S := (tensorEquiv R S).symm.toLinearEquiv
   let _ : Algebra R[X] R := (evalRingHom 0).toAlgebra
   have : IsScalarTower R R[X] R :=
     .of_algebraMap_eq fun r ↦ by simp [RingHom.algebraMap_toAlgebra]
@@ -427,7 +428,7 @@ agrees with the characteristic polynomial of left multiplication by `s`. -/
   rintro ⟨t, ⟨b⟩⟩
   refine H ?_
   let e : R ⊗[R[X]] S[X] ≃ₗ[R] S :=
-    AlgebraTensorModule.congr (.refl R R) (tensorEquiv R S).symm.toLinearEquiv ≪≫ₗ
+    AlgebraTensorModule.congr (.refl R R) g ≪≫ₗ
       AlgebraTensorModule.cancelBaseChange R R[X] R R S ≪≫ₗ TensorProduct.lid R S
   let b' := (Algebra.TensorProduct.basis R b).map e
   exact ⟨.of_basis b', .of_basis b'⟩

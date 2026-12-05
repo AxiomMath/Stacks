@@ -179,7 +179,7 @@ theorem milnorKTwoTameSymbol_pureSymbol (hdim : ringKrullDim A = 1) (f g : Kˣ) 
       (milnorKTheoryOneAddEquiv (IsLocalRing.ResidueField A)).symm
         (Additive.ofMul (tameSymbol (K := K) hdim f g)) := by
   simp only [milnorKTwoTameSymbol, milnorKTwoPureSymbol, AddMonoidHom.coe_comp,
-    Function.comp_apply, LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_coe,
+    Function.comp_apply, LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, AddEquiv.coe_toAddMonoidHom, Submodule.liftQ_apply,
     tameSymbolTensor_tmul]
 

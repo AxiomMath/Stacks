@@ -352,20 +352,16 @@ def symSectionAlgEquiv [E.IsQuasicoherent] :
     (schemeSheafGradedAlgebra E hqc).sectionRing V ≃ₐ[Γ(X, V)]
       SymmetricAlgebra Γ(X, V) Γ(E, V) :=
   letI := sectionAlgebra E hqc (V := V)
-  { symSectionRingEquiv E hV hqc with
-    commutes' := fun r => by
-      have hone : r • (schemeSheafGradedAlgebra E hqc).one V =
-          pieceSectionsEquiv E hV ((0 : ℕ) : ℤ) (r • oneG Γ(E, V)) :=
-        pieceSectionsEquiv_smul E hV hqc 0 r (oneG Γ(E, V))
-          ((schemeSheafGradedAlgebra E hqc).one V) (pieceSectionsEquiv_one E hV hqc)
-      change symSectionRingEquiv E hV hqc
-          (algebraMap Γ(X, V) ((schemeSheafGradedAlgebra E hqc).sectionRing V) r) =
-        algebraMap Γ(X, V) _ r
-      rw [algebraMap_sectionRingAlgebra (schemeSheafGradedAlgebra E hqc) V r]
-      rw [SheafGradedAlgebra.strHom_apply, symSectionRingEquiv_of, hone,
-        AddEquiv.symm_apply_apply]
-      change r • (1 : SymmetricAlgebra Γ(X, V) Γ(E, V)) = algebraMap Γ(X, V) _ r
-      rw [Algebra.algebraMap_eq_smul_one] }
+  AlgEquiv.ofCommutes (symSectionRingEquiv E hV hqc) fun r => by
+    have hone : r • (schemeSheafGradedAlgebra E hqc).one V =
+        pieceSectionsEquiv E hV ((0 : ℕ) : ℤ) (r • oneG Γ(E, V)) :=
+      pieceSectionsEquiv_smul E hV hqc 0 r (oneG Γ(E, V))
+        ((schemeSheafGradedAlgebra E hqc).one V) (pieceSectionsEquiv_one E hV hqc)
+    rw [algebraMap_sectionRingAlgebra (schemeSheafGradedAlgebra E hqc) V r]
+    rw [SheafGradedAlgebra.strHom_apply, symSectionRingEquiv_of, hone,
+      AddEquiv.symm_apply_apply]
+    change r • (1 : SymmetricAlgebra Γ(X, V) Γ(E, V)) = algebraMap Γ(X, V) _ r
+    rw [Algebra.algebraMap_eq_smul_one]
 
 end Stacks.SymGraded.AffinePieces
 

@@ -103,7 +103,7 @@ theorem stageMap_comp_map (C : AffineChartSystem B S hS i₀ D U₀ f₀) {j k :
         stageBaseChangeFst B S hS i₀ D U₀ f₀ k =
       stageBaseChangeFst B S hS i₀ D U₀ f₀ j ≫ D.map e.left := by
     dsimp [stageBaseChangeFst, Over.pullback, Over.post]
-    simp only [Over.homMk_left, pullback.lift_fst]
+    simp only [pullback.lift_fst]
   simp only [stageMap]
   rw [← Category.assoc, iso_hom_app_naturality C e, Category.assoc, hfst, Category.assoc]
 
@@ -113,7 +113,7 @@ theorem map_baseMap (C : AffineChartSystem B S hS i₀ D U₀ f₀) {j k : Over 
   have hsnd : (stageBaseChangeDiagram B S hS i₀ D U₀ f₀).map e ≫
         stageBaseChangeSnd B S hS i₀ D U₀ f₀ k = stageBaseChangeSnd B S hS i₀ D U₀ f₀ j := by
     dsimp [stageBaseChangeSnd, Over.pullback, Over.post]
-    simp only [Over.homMk_left, pullback.lift_snd]
+    simp only [pullback.lift_snd]
   simp only [baseMap]
   rw [← Category.assoc, iso_hom_app_naturality C e, Category.assoc, hsnd]
 

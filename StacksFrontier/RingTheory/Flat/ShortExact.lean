@@ -150,7 +150,7 @@ private theorem tensor_inf_exact {R : Type*} [CommRing R] (I J : Ideal R)
     ext z <;> simp [e, g, LinearMap.rTensor_tmul, TensorProduct.prodLeft, LinearMap.sub_apply]
   set z := e.symm (u, v) with hz
   have hez : e.toLinearMap z = (u, v) := by
-    simp only [LinearEquiv.coe_coe, hz, LinearEquiv.apply_symm_apply]
+    simp only [LinearEquiv.coe_toLinearMap, hz, LinearEquiv.apply_symm_apply]
   have hker : LinearMap.rTensor M g z = 0 := by
     rw [hg]
     simp only [LinearMap.sub_apply, LinearMap.comp_apply, hez,

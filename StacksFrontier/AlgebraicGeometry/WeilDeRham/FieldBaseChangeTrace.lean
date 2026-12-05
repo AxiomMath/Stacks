@@ -147,7 +147,7 @@ theorem traceContractOfIsPullback_pullTw {Q : (SmoothProjectiveScheme k).FullSub
     | tmul a b =>
       rw [kunnethEquivOfIsPullback_tmul, kunnethEquivOfIsPullback_tmul, map_mul,
         ← AlgHom.comp_apply, ← AlgHom.comp_apply, ← 𝔇.pull_comp, ← 𝔇.pull_comp, hp, hq]
-  simp only [traceContractOfIsPullback, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [traceContractOfIsPullback, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [FirstChernClassData.κ_pullTw]
   congr 1
   rw [LinearEquiv.symm_apply_eq, hK, LinearEquiv.apply_symm_apply]

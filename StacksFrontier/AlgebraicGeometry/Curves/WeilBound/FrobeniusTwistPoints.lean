@@ -49,10 +49,9 @@ variable {k : Type u} [Field k] [Fintype k] (Ω : Type u) [Field Ω] [Algebra k 
 
 /-- The `q`-Frobenius `a ↦ a ^ q` of `Ω`, `q = #k = p ^ e`, as a `k`-algebra automorphism. -/
 def frobeniusAlgEquiv : Ω ≃ₐ[k] Ω :=
-  { iterateFrobeniusEquiv Ω p e with
-    commutes' := fun c => by
-      change iterateFrobenius Ω p e (algebraMap k Ω c) = algebraMap k Ω c
-      rw [iterateFrobenius_def, ← map_pow, ← hq, FiniteField.pow_card] }
+  .ofCommutes (iterateFrobeniusEquiv Ω p e) fun c => by
+    change iterateFrobenius Ω p e (algebraMap k Ω c) = algebraMap k Ω c
+    rw [iterateFrobenius_def, ← map_pow, ← hq, FiniteField.pow_card]
 
 /-- The Frobenius `σ` sends `a` to `a ^ p ^ e`. -/
 theorem frobeniusAlgEquiv_apply (a : Ω) : frobeniusAlgEquiv Ω p e hq a = a ^ p ^ e := rfl

@@ -195,7 +195,7 @@ theorem exists_hom_app_top_eq {F G : X.Modules} [F.IsQuasicoherent]
   refine ⟨χ, fun a => ?_⟩
   have hnat := affineSectionsIso_naturality χ (isAffineOpen_top X) (eF.symm a)
   rw [hχ, hψ] at hnat
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at hnat
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at hnat
   rw [← affineSectionsLinearEquiv_apply, ← affineSectionsLinearEquiv_apply, ← heF, ← heG,
     LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply] at hnat
   exact hnat.symm

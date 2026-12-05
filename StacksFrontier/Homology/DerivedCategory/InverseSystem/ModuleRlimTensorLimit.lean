@@ -847,8 +847,6 @@ public def constantComplexEvaluationIso (A : Type u) [Ring A]
     (by intros; ext i x; rfl)
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1200000 in
--- Elaborating the tensor products of complexes of module systems here is expensive.
 /-- The evaluation diagram of the total tensor product of a constant system on `P` with `M` is the
 evaluation diagram of `M` tensored with `P`. -/
 public def constantTensorComplexDiagramIso (A : Type u) [CommRing A]

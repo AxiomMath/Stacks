@@ -33,7 +33,6 @@ depends only on the homotopy class of the homomorphism.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace Stacks.DifferentialGradedDual
 
 universe u

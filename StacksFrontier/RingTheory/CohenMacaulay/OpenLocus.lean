@@ -466,7 +466,7 @@ theorem flat_localization_iff [Module.Flat R T] [Algebra.FinitePresentation R T]
     rw [he]
     simp [ψ]
   let g : T →ₐ[MvPolynomial σ R] p.Fiber T :=
-    { (includeRight : T →ₐ[R] p.Fiber T) with commutes' := fun a ↦ (hψ a).symm }
+    { (includeRight : T →ₐ[R] p.Fiber T).toRingHom with commutes' := fun a ↦ (hψ a).symm }
   let F : MvPolynomial σ p.ResidueField ⊗[MvPolynomial σ R] T →ₐ[MvPolynomial σ p.ResidueField]
       p.Fiber T := Algebra.TensorProduct.lift (Algebra.ofId _ _) g fun _ _ ↦ .all _ _
   have hF : Function.Surjective F := by

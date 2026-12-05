@@ -277,8 +277,8 @@ instance isFractionRing_stalk_genericResidueField [IsIntegral X] (x : X) :
     IsFractionRing (X.presheaf.stalk x) (X.residueField (genericPoint X)) := by
   have := isIso_residue_genericPoint X
   let e : X.functionField ≃ₐ[X.presheaf.stalk x] X.residueField (genericPoint X) :=
-    { (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv with
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv
+      fun _ => rfl
   exact IsLocalization.isLocalization_of_algEquiv _ e
 
 /-! ### The kernels of the maps to the local rings -/
@@ -503,8 +503,8 @@ theorem isFractionRing_sections_genericResidueField (U : X.Opens) (hU : IsAffine
   have := isIso_residue_genericPoint X
   have := functionField_isFractionRing_of_isAffineOpen X U hU
   let e : X.functionField ≃ₐ[Γ(X, U)] X.residueField (genericPoint X) :=
-    { (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv with
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv
+      fun _ => rfl
   exact IsLocalization.isLocalization_of_algEquiv _ e
 
 /-- The sections of a normal scheme on an affine open form an integrally closed domain. -/
@@ -792,10 +792,9 @@ theorem isFinite_etale_fromNormalization_of_inertiaGenerators_subset
     let := IsIntegralClosure.MulSemiringAction Γ(X, U)
       (X.residueField (genericPoint X)) (F : Type u) (integralClosure Γ(X, U) (F : Type u))
     let σK : Gal((F : Type u) / X.residueField (genericPoint X)) :=
-      { σ.toRingEquiv with
-        commutes' := fun a => by
-          obtain ⟨b, rfl⟩ := (functionFieldEquivGenericResidueField X).surjective a
-          exact σ.commutes b }
+      AlgEquiv.ofCommutes σ.toRingEquiv fun a => by
+        obtain ⟨b, rfl⟩ := (functionFieldEquivGenericResidueField X).surjective a
+        exact σ.commutes b
     have hσK : σK ∈ q.inertia Gal((F : Type u) / X.residueField (genericPoint X)) := by
       rw [Ideal.mem_inertia]
       intro y

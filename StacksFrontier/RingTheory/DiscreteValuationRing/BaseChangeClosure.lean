@@ -452,8 +452,7 @@ private theorem integralClosures_isDedekindDomain_and_finiteness
   classical
   let T := L ⊗[K] K₁
   let Q := T ⧸ nilradical T
-  let e : L₁ ≃ₐ[L] Q :=
-    { eL₁.toRingEquiv with commutes' := eL₁_left }
+  let e : L₁ ≃ₐ[L] Q := AlgEquiv.ofCommutes eL₁.toRingEquiv eL₁_left
   have : Nontrivial T := inferInstance
   have : Nontrivial Q := Ideal.Quotient.nontrivial_iff.mpr (by
     simp [nilradical, Ideal.radical_eq_top])
@@ -966,7 +965,7 @@ theorem integralClosures_after_finite_fraction_field_extension
   have : IsReduced ((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) :=
     (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical _)
   have : IsReduced L₁ := isReduced_of_injective eL₁ eL₁.injective
-  let eL : L₁ ≃ₐ[L] (U ⧸ nilradical U) := { eL₁.toRingEquiv with commutes' := eL₁_left }
+  let eL : L₁ ≃ₐ[L] (U ⧸ nilradical U) := AlgEquiv.ofCommutes eL₁.toRingEquiv eL₁_left
   have : Module.Finite L L₁ := Module.Finite.equiv eL.symm.toLinearEquiv
   have : Finite (PrimeSpectrum B₁) := finite_primeSpectrum_integralClosure B L L₁ B₁ eB₁
   have : Finite (MaximalSpectrum B₁) := Finite.of_injective MaximalSpectrum.toPrimeSpectrum

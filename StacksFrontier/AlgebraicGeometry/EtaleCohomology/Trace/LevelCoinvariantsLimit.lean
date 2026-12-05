@@ -629,7 +629,8 @@ theorem exists_iso_padicQuotientTower_of_levels [Module.Finite ℤ_[ℓ] M] (ψ 
           (hkerQ n _).1 hy
         have hx' := Submodule.smul_top_le_comap_smul_top (padicIdeal ℓ ^ (n + 1))
           e.val.symm.toLinearMap hx
-        rw [Submodule.mem_comap, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, ← hker] at hx'
+        rw [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
+          ← hker] at hx'
         exact (LinearMap.mem_ker.1 hx').symm ▸ Submodule.zero_mem _
       · intro z
         obtain ⟨w, rfl⟩ := hsurjQ n z

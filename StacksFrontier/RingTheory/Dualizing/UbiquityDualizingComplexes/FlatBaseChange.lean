@@ -754,12 +754,8 @@ private theorem isZero_of_isZero_extendScalars_of_faithfullyFlat
     ModuleCat.isZero_iff_subsingleton.mp hM
   let : Subsingleton (TensorProduct A B M) :=
     Equiv.subsingleton (TensorProduct.congr eLeft (LinearEquiv.refl A M)).symm.toEquiv
-  let z : M →ₗ[A] M := 0
-  have hz : Function.Bijective (z.lTensor B) :=
-    ⟨fun _ _ _ => Subsingleton.elim _ _, fun _ => ⟨0, Subsingleton.elim _ _⟩⟩
-  have hz' : Function.Bijective z :=
-    (Module.FaithfullyFlat.lTensor_bijective_iff_bijective (R := A) (M := B) (f := z)).1 hz
-  exact ModuleCat.isZero_iff_subsingleton.mpr ⟨fun x y => hz'.1 (show z x = z y from rfl)⟩
+  exact ModuleCat.isZero_iff_subsingleton.mpr
+    (Module.FaithfullyFlat.lTensor_reflects_triviality A B M)
 
 /-- For a faithfully flat extension of scalars, a nonzero morphism group out of a
 pseudo-coherent object stays nonzero after base change. -/

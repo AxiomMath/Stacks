@@ -474,7 +474,7 @@ private def dualizingModuleMapTargetEquiv
       dualizingModule (factorizationMapTarget F e) := by
   letI : Algebra F.middle B' := (e.toRingHom.comp (algebraMap F.middle B)).toAlgebra
   letI := algebraDualModule A F.middle
-  let eB : B ≃ₐ[F.middle] B' := { e.toRingEquiv with commutes' := fun _ => rfl }
+  let eB : B ≃ₐ[F.middle] B' := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   let eT : Module.Dual A F.middle ⊗[F.middle] B ≃ₗ[F.middle]
       Module.Dual A F.middle ⊗[F.middle] B' :=
     TensorProduct.congr (LinearEquiv.refl F.middle (Module.Dual A F.middle)) eB.toLinearEquiv
@@ -515,10 +515,9 @@ private theorem dualizingModule_invertible_iff_baseChange_of_isPushout
   let : Algebra B (K ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
   let e := Algebra.IsPushout.equiv A K B T
   let eB : K ⊗[A] B ≃ₐ[B] T :=
-    { e.toRingEquiv with
-      commutes' := fun b => by
-        change e (1 ⊗ₜ[A] b) = _
-        simp [e, Algebra.IsPushout.equiv_tmul] }
+    AlgEquiv.ofCommutes e.toRingEquiv fun b => by
+      change e (1 ⊗ₜ[A] b) = _
+      simp [e, Algebra.IsPushout.equiv_tmul]
   let H := FiniteOpenFactorization.baseChange F K
   let J := factorizationMapTarget H e
   rw [invertible_iff_of_linearEquiv (dualizingModuleEquiv G J),
@@ -700,20 +699,19 @@ noncomputable def algEquivFiberSections (U : X.affineOpens) (V : Y.affineOpens)
   have : Algebra.IsPushout Γ(X, U.val) Γ(Spec (X.residueField x), K.val) Γ(Y, V.val)
       Γ(f.fiber x, W.val) := CommRingCat.isPushout_iff_isPushout.mp hpush.flip
   let eK : p.asIdeal.ResidueField ≃ₐ[Γ(X, U.val)] Γ(Spec (X.residueField x), K.val) :=
-    { (affineResidueFieldIso U.property p).commRingCatIsoToRingEquiv with
-      commutes' := fun r => congrArg (fun φ : Γ(X, U.val) ⟶
-        Γ(Spec (X.residueField x), K.val) => φ r) (affineResidueFieldIso_comp U.property p hKU) }
+    AlgEquiv.ofCommutes (affineResidueFieldIso U.property p).commRingCatIsoToRingEquiv
+      fun r => congrArg (fun φ : Γ(X, U.val) ⟶
+        Γ(Spec (X.residueField x), K.val) => φ r) (affineResidueFieldIso_comp U.property p hKU)
   let eT := (Algebra.TensorProduct.congr eK
     (AlgEquiv.refl (R := Γ(X, U.val)) (A₁ := Γ(Y, V.val)))).trans
     ((Algebra.IsPushout.equiv Γ(X, U.val) Γ(Spec (X.residueField x), K.val)
       Γ(Y, V.val) Γ(f.fiber x, W.val)).restrictScalars Γ(X, U.val))
   let : Algebra Γ(Y, V.val) (p.asIdeal.Fiber Γ(Y, V.val)) := Algebra.TensorProduct.rightAlgebra
   exact
-    { eT.toRingEquiv with
-      commutes' := fun r => by
-        change eT (1 ⊗ₜ[Γ(X, U.val)] r) = _
-        simp [eT, Algebra.TensorProduct.congr_apply, Algebra.IsPushout.equiv_tmul]
-        rfl }
+    AlgEquiv.ofCommutes eT.toRingEquiv fun r => by
+      change eT (1 ⊗ₜ[Γ(X, U.val)] r) = _
+      simp [eT, Algebra.TensorProduct.congr_apply, Algebra.IsPushout.equiv_tmul]
+      rfl
 
 /-- **A morphism whose fibres all have invertible relative dualizing module has invertible
 relative dualizing module.** -/

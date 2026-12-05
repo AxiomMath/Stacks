@@ -492,7 +492,7 @@ theorem Situation.residueF_comm (n : ℕ) :
 def Situation.residueMap : D.weightZeroComplex ⟶ Scheme.Hom.deRhamShiftAbComplex D.f :=
   CochainComplex.ofHom D.residueF fun n => by
     rw [Scheme.Hom.deRhamShiftAbComplex_d, D.weightZeroComplex_d]
-    exact D.residueF_comm n
+    exact (D.residueF_comm n).symm
 
 /-- The residue of the pullback of a form along `π` vanishes. -/
 theorem Situation.inclusionMap_comp_residueMap : D.inclusionMap ≫ D.residueMap = 0 := by

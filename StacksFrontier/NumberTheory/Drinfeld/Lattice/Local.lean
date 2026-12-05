@@ -86,7 +86,7 @@ public theorem isFullLattice_stdLattice : (stdLattice v n).IsFullLattice v.compl
 public def translate (g : GL (Fin n) v.completion)
     (Λ : Submodule v.integers (Fin n → v.completion)) :
     Submodule v.integers (Fin n → v.completion) :=
-  Λ.map ((Matrix.toLin' (g : Matrix (Fin n) (Fin n) v.completion)).restrictScalars v.integers)
+  Λ.map ((g : Matrix (Fin n) (Fin n) v.completion).mulVecLin.restrictScalars v.integers)
 
 public theorem mulVec_inv_mulVec (g : GL (Fin n) v.completion) (x : Fin n → v.completion) :
     (g⁻¹ : GL (Fin n) v.completion).val *ᵥ (g.val *ᵥ x) = x := by
@@ -99,7 +99,7 @@ public theorem mulVec_mulVec_inv (g : GL (Fin n) v.completion) (x : Fin n → v.
 public theorem mem_translate {g : GL (Fin n) v.completion}
     {Λ : Submodule v.integers (Fin n → v.completion)} {x : Fin n → v.completion} :
     x ∈ translate g Λ ↔ (g⁻¹ : GL (Fin n) v.completion).val *ᵥ x ∈ Λ := by
-  simp only [translate, Submodule.mem_map, LinearMap.coe_restrictScalars, Matrix.toLin'_apply]
+  simp only [translate, Submodule.mem_map, LinearMap.coe_restrictScalars, Matrix.mulVecLin_apply]
   constructor
   · rintro ⟨y, hy, rfl⟩
     rwa [mulVec_inv_mulVec]
@@ -150,7 +150,7 @@ public theorem isFullLattice_translate (g : GL (Fin n) v.completion)
     rw [translate, Submodule.map_coe, LinearMap.coe_restrictScalars, Submodule.span_image,
       hΛ.span_eq_top, Submodule.map_top, LinearMap.range_eq_top]
     exact fun y => ⟨(g⁻¹ : GL (Fin n) v.completion).val *ᵥ y, by
-      rw [Matrix.toLin'_apply, mulVec_mulVec_inv]⟩
+      rw [Matrix.mulVecLin_apply, mulVec_mulVec_inv]⟩
 
 /-- `g O_v^n ⊆ O_v^n` exactly when `g` has entries in `O_v`. -/
 public theorem translate_stdLattice_le_iff (g : GL (Fin n) v.completion) :
@@ -161,7 +161,7 @@ public theorem translate_stdLattice_le_iff (g : GL (Fin n) v.completion) :
     rwa [mulVec_single_one] at this
   · rintro h _ ⟨y, hy, rfl⟩
     refine mem_stdLattice.2 fun i => ?_
-    simp only [LinearMap.coe_restrictScalars, Matrix.toLin'_apply, mulVec, dotProduct]
+    simp only [LinearMap.coe_restrictScalars, Matrix.mulVecLin_apply, mulVec, dotProduct]
     exact sum_mem fun j _ => mul_mem (h i j) (mem_stdLattice.1 hy j)
 
 /-- **The stabiliser of `O_v^n` is `GL_n(O_v)`**: `g O_v^n = O_v^n` exactly when `g` and `g⁻¹`
@@ -245,11 +245,11 @@ public theorem exists_eq_translate_stdLattice (hv : v.IsDiscrete)
   · intro hx
     refine ⟨fun j => (b.repr ⟨x, hx⟩ j : v.completion),
       mem_stdLattice.2 fun j => (b.repr ⟨x, hx⟩ j).property, ?_⟩
-    simp only [LinearMap.coe_restrictScalars, Matrix.toLin'_apply]
+    simp only [LinearMap.coe_restrictScalars, Matrix.mulVecLin_apply]
     change M *ᵥ _ = x
     rw [key, b.sum_repr]
   · rintro ⟨y, hy, rfl⟩
-    simp only [LinearMap.coe_restrictScalars, Matrix.toLin'_apply]
+    simp only [LinearMap.coe_restrictScalars, Matrix.mulVecLin_apply]
     change M *ᵥ y ∈ Λ
     have hy' : y = fun j => ((⟨y j, mem_stdLattice.1 hy j⟩ : v.integers) : v.completion) := rfl
     rw [hy', key]

@@ -109,8 +109,6 @@ universe u v
 
 attribute [local instance] HasDerivedCategory.standard
 
-set_option backward.isDefEq.respectTransparency false
-
 @[expose] public section
 
 /-! ### Tor amplitude against a certified derived tensor bifunctor -/

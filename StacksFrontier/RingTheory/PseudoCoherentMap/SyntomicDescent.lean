@@ -281,7 +281,7 @@ private theorem _root_.Algebra.PseudoCoherent.localizationAway_quotient
       rw [← IsScalarTower.algebraMap_apply R P Pf]
       rfl
   refine hquot.equiv
-    (AlgEquiv.ofRingEquiv (f := (quotientMapAwayAlgEquiv I f Pf).toRingEquiv) fun r => ?_)
+    (AlgEquiv.ofCommutes (quotientMapAwayAlgEquiv I f Pf).toRingEquiv fun r => ?_)
   rw [IsScalarTower.algebraMap_apply R (P ⧸ I) (Pf ⧸ I.map (algebraMap P Pf)),
     IsScalarTower.algebraMap_apply R (P ⧸ I) (Localization.Away (Ideal.Quotient.mk I f))]
   exact (quotientMapAwayAlgEquiv I f Pf).commutes _
@@ -336,7 +336,7 @@ theorem _root_.Algebra.PseudoCoherent.of_syntomic_faithfullyFlat
     exact isScalarTower_of_tower_of_tower (S := P ⧸ I)
   -- `A'` is syntomic over `P ⧸ I`, since `P ⧸ I ≃ A`.
   have : Algebra.Smooth (P ⧸ I) A := Algebra.Smooth.of_equiv
-    (show (P ⧸ I) ≃ₐ[P ⧸ I] A from { e.toRingEquiv with commutes' := fun _ => rfl })
+    (show (P ⧸ I) ≃ₐ[P ⧸ I] A from AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl))
   have : Algebra.Syntomic (P ⧸ I) A := Algebra.Smooth.syntomic _ _
   have : Algebra.Syntomic (P ⧸ I) A' := Algebra.Syntomic.comp (P ⧸ I) A A'
   obtain ⟨s, hs, hgs⟩ :=
@@ -393,7 +393,7 @@ theorem _root_.Algebra.PseudoCoherent.of_syntomic_faithfullyFlat
     have hTq : Algebra.PseudoCoherent R (T ⧸ I.map (algebraMap P T)) := by
       refine Algebra.PseudoCoherent.equiv
         (h.trans (Algebra.PseudoCoherent.of_isLocalizationAway (Localization.Away g) g))
-        (AlgEquiv.ofRingEquiv (f := ε.toRingEquiv.symm) fun r => ?_)
+        (AlgEquiv.ofCommutes ε.toRingEquiv.symm fun r => ?_)
       rw [IsScalarTower.algebraMap_apply R P (Localization.Away g),
         IsScalarTower.algebraMap_apply R P (T ⧸ I.map (algebraMap P T))]
       exact ε.symm.commutes _

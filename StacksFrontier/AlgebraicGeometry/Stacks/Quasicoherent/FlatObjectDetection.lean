@@ -172,7 +172,7 @@ theorem bijective_app_of_bijective_app
   have key : ψY.comp eT.toLinearMap =
       eP.toLinearMap.comp (ex.baseChange A A' _ _).toLinearMap := by
     refine TensorProduct.AlgebraTensorModule.ext fun c t => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     exact (map_smul ψY c _).trans (congrArg (c • ·)
       (PresheafOfModules.naturality_apply ψ.val n.op t))
   have hbij : Function.Bijective (ψY.comp eT.toLinearMap) := by

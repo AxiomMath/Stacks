@@ -3631,8 +3631,8 @@ private theorem kFlat_single_of_flat {R : Type u} [CommRing R]
 end TensorSingle
 
 section PrincipalFiberTower
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 private def principalConeTower (A : Type u) [CommRing A] (f : A) :
     ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{u} A) ℤ :=
   Functor.ofOpSequence (X := fun n ↦ ProTorsion.Kcx A f (n + 1))

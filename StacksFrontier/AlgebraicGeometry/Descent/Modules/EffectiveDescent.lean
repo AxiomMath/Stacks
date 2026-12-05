@@ -91,7 +91,7 @@ private theorem baseExtension_map_moduleMapFromScalar_eq_zero
   cases r with
   | up r =>
     simp only [LinearMap.baseChange_tmul, moduleMapFromScalarLift, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, ULift.moduleEquiv_apply, ULift.moduleEquiv_symm_apply,
+      LinearEquiv.coe_toLinearMap, ULift.moduleEquiv_apply, ULift.moduleEquiv_symm_apply,
       moduleMapFromScalar, LinearMap.coe_mk, AddHom.coe_mk]
     have hqLift' : (1 : A) ⊗ₜ[R] ULift.up q = 0 := by
       simpa using hqLift

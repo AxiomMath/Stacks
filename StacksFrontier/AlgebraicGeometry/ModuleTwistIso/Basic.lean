@@ -135,7 +135,7 @@ lemma map_rid_tensorLocalization (P : Submonoid S) (u : LocalizedModule P M)
     induction v using LocalizedModule.induction_on with
     | h y t =>
       rw [tensorLocalizationEquivOverLocalization_mk, LocalizedModule.map_mk,
-        LinearEquiv.coe_coe, TensorProduct.rid_tmul, mul_comm s t]
+        LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul, mul_comm s t]
       exact (LocalizedModule.mk_smul_mk y x t s).symm
 
 /-- The comparison map `M̃ ⊗ 𝒪(a) → M(a)~` sends the image of a pure tensor of honest sections

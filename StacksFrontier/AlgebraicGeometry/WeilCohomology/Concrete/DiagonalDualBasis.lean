@@ -399,7 +399,7 @@ theorem bidegreeEquiv_tmul_of_mem {p q : ℤ} {u v : W.H X} (hu : u ∈ W.grade 
 theorem bidegreeComponent_tmul_self {p q : ℤ} {u v : W.H X} (hu : u ∈ W.grade X p)
     (hv : v ∈ W.grade X q) :
     bidegreeComponent X p q (u ⊗ₜ v) = ⟨u, hu⟩ ⊗ₜ ⟨v, hv⟩ := by
-  rw [bidegreeComponent, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [bidegreeComponent, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     bidegreeEquiv_tmul_of_mem X hu hv, DirectSum.component.lof_self]
 
 /-- For `u ∈ H^{p'}(X)` and `v ∈ H^{q'}(X)` with `(p', q') ≠ (p, q)`, the component of bidegree
@@ -407,7 +407,7 @@ theorem bidegreeComponent_tmul_self {p q : ℤ} {u v : W.H X} (hu : u ∈ W.grad
 theorem bidegreeComponent_tmul_of_ne {p q p' q' : ℤ} {u v : W.H X} (hu : u ∈ W.grade X p')
     (hv : v ∈ W.grade X q') (h : (p', q') ≠ (p, q)) :
     bidegreeComponent X p q (u ⊗ₜ v) = 0 := by
-  rw [bidegreeComponent, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [bidegreeComponent, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     bidegreeEquiv_tmul_of_mem X hu hv, DirectSum.component.of, dite_eq_right h]
 
 variable (hBa : W.KunnethIsomorphism)
@@ -448,7 +448,7 @@ private theorem map_twCoord_assoc (i j m : ℤ) (t : W.grade X i ⊗[F] W.grade 
   induction t using TensorProduct.inductionOn with
   | tmul u v =>
     rw [TensorProduct.assoc_tmul, TensorProduct.map_tmul, LinearMap.id_apply,
-      LinearEquiv.coe_coe, twCoord, tateTwistCoordinates_tmul, TensorProduct.tmul_smul]
+      LinearEquiv.coe_toLinearMap, twCoord, tateTwistCoordinates_tmul, TensorProduct.tmul_smul]
   | add t t' ht ht' => rw [TensorProduct.add_tmul, map_add, map_add, ht, ht', smul_add]
 
 /-- In coordinates on the twists, the twisted Künneth component is the Künneth component. -/
@@ -461,7 +461,7 @@ theorem map_twCoord_kunnethComponentTw (n m i j : ℤ)
   induction z using TensorProduct.inductionOn with
   | tmul x l =>
     rw [kunnethComponentTw, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.id_apply,
-      LinearEquiv.coe_coe, map_twCoord_assoc, twCoord, tateTwistCoordinates_tmul,
+      LinearEquiv.coe_toLinearMap, map_twCoord_assoc, twCoord, tateTwistCoordinates_tmul,
       Submodule.coe_smul, map_smul]
     rfl
   | add z z' hz hz' => rw [map_add, map_add, hz, hz', map_add, Submodule.coe_add, map_add]

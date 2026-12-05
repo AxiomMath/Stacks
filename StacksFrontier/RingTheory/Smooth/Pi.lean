@@ -102,7 +102,7 @@ namespace Stacks.Smooth.BinaryProduct
 `AlgEquiv`. -/
 private def prodComm (R : Type u) [CommRing R] (A : Type v) (B : Type w) [CommRing A] [Algebra R A]
     [CommRing B] [Algebra R B] : (A × B) ≃ₐ[R] B × A :=
-  .ofRingEquiv (f := RingEquiv.prodComm) fun _ ↦ rfl
+  .ofCommutes RingEquiv.prodComm fun _ ↦ rfl
 
 /-- **A factor of a smooth product is smooth.** The projection `A × B → A` makes `A` the
 localization of `A × B` away from the idempotent `(1, 0)`, so it is smooth, and smoothness is
@@ -142,7 +142,7 @@ private def pairFamilyPiAlgEquiv (R : Type v) (A B : Type u) [CommRing R] [CommR
   right_inv p := rfl
   map_mul' f g := rfl
   map_add' f g := rfl
-  commutes' r := rfl
+  map_smul' r f := rfl
 
 /-- **A product of two smooth algebras in the same universe is smooth**, being the dependent
 product of `pairFamily`, for which Mathlib has both halves of smoothness. -/
@@ -167,7 +167,8 @@ public theorem solution (R : Type u) [CommRing R] (S' : Type v) [CommRing S']
     have : Algebra.Smooth R (ULift.{w} S') := .of_equiv ULift.algEquiv.symm
     have : Algebra.Smooth R (ULift.{v} S'') := .of_equiv ULift.algEquiv.symm
     have := smooth_prod R (ULift.{w} S') (ULift.{v} S'')
-    exact .of_equiv (AlgEquiv.prodCongr ULift.algEquiv ULift.algEquiv)
+    exact .of_equiv (A := ULift.{w} S' × ULift.{v} S'')
+      (AlgEquiv.prodCongr ULift.algEquiv ULift.algEquiv)
 
 end Stacks.Smooth.BinaryProduct
 

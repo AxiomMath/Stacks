@@ -273,8 +273,8 @@ public theorem map_trace_pow_eq_sum_roots_map_pow (ι : K →+* ℂ) (f : Module
   have hA : (A.map ι).charpoly = f.charpoly.map ι := by
     rw [Matrix.charpoly_map, LinearMap.charpoly_toMatrix]
   rw [LinearMap.trace_eq_matrix_trace K b, ← LinearMap.toMatrix_pow, AddMonoidHom.map_trace,
-    ← RingHom.mapMatrix_apply, map_pow, RingHom.mapMatrix_apply, ← Matrix.trace_toLin'_eq,
-    Matrix.toLin'_pow, trace_pow_eq_sum_roots_pow, Matrix.charpoly_toLin', hA]
+    ← RingHom.mapMatrix_apply, map_pow, RingHom.mapMatrix_apply, ← Matrix.trace_mulVecLin_eq,
+    Matrix.mulVecLin_pow, trace_pow_eq_sum_roots_pow, Matrix.charpoly_mulVecLin, hA]
 
 /-- **Weights from the growth of traces.**  Let `f` and `g` be endomorphisms of
 finite-dimensional vector spaces over `K`, read in `ℂ` along `ι : K →+* ℂ`, and let `0 ≤ R`.  If
@@ -300,8 +300,8 @@ public theorem norm_map_trace_pow_le_of_norm_roots_eq_one {n : Type*} [Fintype n
     [DecidableEq n] (ι : K →+* ℂ) (A : Matrix n n K)
     (hA : ∀ z : ℂ, (A.charpoly.map ι).IsRoot z → ‖z‖ = 1) (m : ℕ) :
     ‖ι (A ^ m).trace‖ ≤ Fintype.card n := by
-  rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_pow, map_trace_pow_eq_sum_roots_map_pow,
-    Matrix.charpoly_toLin']
+  rw [← Matrix.trace_mulVecLin_eq, Matrix.mulVecLin_pow, map_trace_pow_eq_sum_roots_map_pow,
+    Matrix.charpoly_mulVecLin]
   refine (norm_multiset_sum_le _).trans ?_
   rw [Multiset.map_map]
   calc ((A.charpoly.map ι).roots.map ((‖·‖) ∘ (· ^ m))).sum

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import
   StacksFrontier.AlgebraicGeometry.Intersection.ReductionToTheDiagonal.ExteriorTensorBaseChange

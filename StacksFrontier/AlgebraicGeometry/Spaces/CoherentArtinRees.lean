@@ -54,7 +54,7 @@ theorem ArtinReesBaseChange.baseChange_ideal_smul {A B M : Type*} [CommRing A] [
       = (Ideal.map (algebraMap A B) J) • Submodule.baseChange B X := by
   have h1 : J • X = Submodule.map X.subtype (J • (⊤ : Submodule A X)) := by
     rw [Submodule.map_smul'', Submodule.map_top, Submodule.range_subtype]
-  rw [h1, ← ArtinReesBaseChange.map_baseChange, ← ArtinReesBaseChange.ideal_smul_top,
+  rw [h1, Submodule.baseChange_map, ← ArtinReesBaseChange.ideal_smul_top,
     Submodule.map_smul'', Submodule.map_top, ArtinReesBaseChange.range_subtype_baseChange]
 
 /-- An Artin-Rees identity survives flat base change: if the identity

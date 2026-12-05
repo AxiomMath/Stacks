@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 
 universe u v v' w
 
-instance ULift.isDomain {R : Type u} [Ring R] [IsDomain R] : IsDomain (ULift.{v, u} R) :=
-  ULift.ringEquiv.toMulEquiv.isDomain
-
 instance :
     Nontrivial (TensorProduct (ULift.{u, 0} ℤ) (ULift.{v', 0} ℤ) (ULift.{w, 0} (ZMod 2))) :=
   (TensorProduct.congr (ULift.moduleEquiv.trans ULift.moduleEquiv.symm)

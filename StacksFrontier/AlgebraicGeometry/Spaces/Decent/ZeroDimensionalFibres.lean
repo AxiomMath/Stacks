@@ -251,11 +251,10 @@ private theorem trdeg_residueField_eq_of_base_field (k : Type u) [Field k] {X : 
     rw [h]
     rfl
   let eK : k ≃ₐ[k] K :=
-    { toRingEquiv := e
-      commutes' := by
-        intro z
-        change e.toRingHom z = α z
-        exact congrArg (fun g : k →+* K => g z) he }
+    AlgEquiv.ofCommutes e <| by
+      intro z
+      change e.toRingHom z = α z
+      exact congrArg (fun g : k →+* K => g z) he
   have hmap (z : k) : Algebra.linearMap k K z = eK z := by
     change algebraMap k K z = eK z
     simp

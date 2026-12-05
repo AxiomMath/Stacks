@@ -497,7 +497,7 @@ public theorem exists_degreeZero_maps (P Q : CompletedPolynomialPresentation I B
     refine ⟨((KP.degreeNegOneIso.inv ≫ e.hom.f (-1) ≫ KQ.degreeNegOneIso.hom).hom
       (ULift.up x)).down, ?_⟩
     have h' := congrArg ULift.down h
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, a,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, a,
       ModuleCat.hom_comp, ULift.moduleEquiv_symm_apply, ULift.moduleEquiv_apply]
     exact h'
   · intro w

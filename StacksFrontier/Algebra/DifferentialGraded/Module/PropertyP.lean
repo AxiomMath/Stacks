@@ -419,7 +419,7 @@ theorem isAdmissibleShortExact_incl_quotientMap (i : ℕ) :
     refine ⟨(LinearMap.ker (F.quotientMap i).toFun).liftQ
         (LinearMap.id - (F.incl i).toFun ∘ₗ r.toFun) hker ∘ₗ
       ((F.quotientMap i).toFun.quotKerEquivOfSurjective hsurj).symm.toLinearMap, fun x => ?_⟩
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
     simp only [LinearMap.sub_apply, LinearMap.id_coe, id_eq, LinearMap.comp_apply]
   have hzero : ∀ x : (F.F (i + 1)).M,

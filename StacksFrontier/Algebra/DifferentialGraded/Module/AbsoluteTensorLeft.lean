@@ -251,7 +251,7 @@ theorem absLeftGradingEquiv_symm_eq_coe :
     (absLeftGradingEquiv C M).symm.toLinearMap =
       DirectSum.coeLinearMap (absLeftGrading C M) := by
   ext n x
-  simp only [LinearEquiv.coe_coe, LinearMap.coe_comp, Function.comp_apply]
+  simp only [LinearEquiv.coe_toLinearMap, LinearMap.coe_comp, Function.comp_apply]
   rw [DirectSum.coeLinearMap_lof]
   exact (LinearEquiv.symm_apply_eq _).mpr (absLeftGradingEquiv_coe C M n x).symm
 
@@ -445,7 +445,7 @@ theorem absLeftTwist_tmul_of_mem (p q : ℤ) (a : A.grading p) (c : C.grading q)
     absLeftTwist A C ((a : A.A) ⊗ₜ[R] (c : C.A)) =
       (((p * q).negOnePow : ℤ)) • ((c : C.A) ⊗ₜ[R] (a : A.A)) := by
   rw [absLeftTwist]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     absLeftBidegree_tmul, DirectSum.toModule_lof, LinearMap.smul_apply, TensorProduct.map_tmul,
     Submodule.coe_subtype, TensorProduct.comm_tmul]
 
@@ -508,7 +508,7 @@ theorem absLeftUnbalance_tmul_of_mem (N : Bimodule A B) (p q : ℤ) (a : A.gradi
       (((a : A.A) ᵍ⊗ₜ[R] (c : C.A) : A.grading ᵍ⊗[R] C.grading)) =
       ((a : A.A) ⊗ₜ[R] (c : C.A)) := rfl
   rw [absLeftUnbalance]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, hof,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, hof,
     TensorProduct.curry_apply, absLeftUnbalanceLinear, TensorProduct.map_tmul,
     LinearMap.id_apply, absLeftTwist_tmul_of_mem]
   simp only [← Int.cast_smul_eq_zsmul R, TensorProduct.smul_tmul', map_smul,

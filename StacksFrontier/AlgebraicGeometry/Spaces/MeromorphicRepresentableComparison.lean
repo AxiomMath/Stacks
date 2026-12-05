@@ -263,7 +263,7 @@ private theorem isLocalization_of_commRingCatIso {R A K : CommRingCat.{u}} (φ :
   let := φ.hom.toAlgebra
   let := ψ.hom.toAlgebra
   exact IsLocalization.isLocalization_of_algEquiv M
-    (AlgEquiv.ofRingEquiv (f := j.commRingCatIsoToRingEquiv) fun r => by subst h; rfl : A ≃ₐ[R] K)
+    (AlgEquiv.ofCommutes j.commRingCatIsoToRingEquiv fun r => by subst h; rfl : A ≃ₐ[R] K)
 
 /-- **Sheafification preserves being localized on the affine charts.**  A presheaf of algebras
 localized on the affine charts is a sheaf there, so the map into its sheafification is an

@@ -6,7 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationI
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.ClosedImmersionModuleBaseChange
 public import StacksFrontier.CategoryTheory.Adjunction.LeftAdjointUniqPasting
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.FrobeniusRestrictionCoherence
-import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.IntegralModuleBaseChange
+public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.IntegralModuleBaseChange
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!

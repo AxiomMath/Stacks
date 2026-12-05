@@ -296,7 +296,7 @@ theorem awayBaseChange_algebraMap (s : S) :
 `Stacks.ProjBaseChange.awayBaseChangeEquiv`, as an isomorphism of `S`-algebras. -/
 def awayBaseChangeAlgEquivBase (ha : a ∈ 𝒜 d) :
     S ⊗[R] Away 𝒜 a ≃ₐ[S] Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) :=
-  AlgEquiv.ofRingEquiv (f := awayBaseChangeEquiv 𝒜 S ha) (awayBaseChange_algebraMap 𝒜 S)
+  AlgEquiv.ofCommutes (awayBaseChangeEquiv 𝒜 S ha) (awayBaseChange_algebraMap 𝒜 S)
 
 /-- The chart-level base-change homomorphism on a pure tensor with trivial scalar. -/
 theorem awayBaseChange_one_tmul (z : Away 𝒜 a) :

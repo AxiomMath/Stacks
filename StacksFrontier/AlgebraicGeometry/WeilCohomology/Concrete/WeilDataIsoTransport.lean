@@ -149,7 +149,8 @@ theorem tateCup_tateTwistCongr (hL : Module.finrank F L = 1) (hL' : Module.finra
   set c' := tateLineCoordinate hL'
   rw [tateCup_eq_with hL (e.trans c'), tateCup_eq_with hL' c']
   apply (tateTwistCoordinates c' k).injective
-  simp only [tateCupWith, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply, LinearEquiv.coe_coe,
+  simp only [tateCupWith, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
+    LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   rw [tateTwistCoordinates_tateTwistCongr, tateTwistCoordinates_tateTwistCongr,
     tateTwistCoordinates_tateTwistCongr, LinearEquiv.apply_symm_apply, hcup]
@@ -214,7 +215,7 @@ theorem twEquiv_pushforward (htr : e.PreservesTrace) (hA : W.PerfectPairing)
     intro b a
     obtain ⟨b, rfl⟩ := (e.twEquiv Y (2 * d - j) (d - t)).surjective b
     obtain ⟨a, rfl⟩ := (e.twEquiv X j t).surjective a
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     rw [← twEquiv_pullTw, pairingTw_twEquiv e htr, pairingTw_twEquiv e htr]
     exact W.pushforward_trace hA f hX hY j t j' t' hj ht b a
   rw [← key]

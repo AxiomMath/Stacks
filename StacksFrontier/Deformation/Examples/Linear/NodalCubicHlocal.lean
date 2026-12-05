@@ -158,8 +158,8 @@ theorem ker_algebraMap_PRed_NC :
 `hlocal` consumes; layer five's presentation of `M` as `NC` is what makes its flatness and
 finiteness free, and the two are reconciled here. -/
 def ncAlgEquivQuotXRed : (PRed ⧸ Ideal.span {xRed}) ≃ₐ[PRed] NC :=
-  AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective
+  AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective
       (Ideal.Quotient.lift (Ideal.span {xRed})
         (algebraMap PRed NC : PRed →+* NC) (by
           intro y hy

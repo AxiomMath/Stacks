@@ -38,8 +38,6 @@ degree.
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory Cech
 
 namespace Stacks.CechContractible
@@ -135,7 +133,7 @@ theorem cechι_bijective_of_isUnit
       (fun x => IsLocalizedModule.map_units
         (LocalizedModule.mkLinearMap (cechSub f S) M) x) ?_
     refine LinearMap.ext fun m => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, cechι_mk,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, cechι_mk,
       IsLocalizedModule.linearEquiv_apply]
   rw [key]
   exact (IsLocalizedModule.linearEquiv _ _ _).bijective
@@ -233,7 +231,7 @@ theorem cechHomotopyHom_lof
   by_cases hiS : i ∈ S.val
   · rw [dite_eq_left hiS, dite_eq_left hiS]
     simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
   · rw [dite_eq_right hiS, dite_eq_right hiS]; rfl
 
 /-- The `U`-component of `cechHomotopyHom` applied to a generator `lof S y`. -/
@@ -652,15 +650,16 @@ theorem cechHomotopyHom_comm
     rw [prevD_eq_zero _ 0 (by intro h; exact Nat.succ_ne_zero _ h), add_zero,
       HomologicalComplex.id_f]
     apply ModuleCat.hom_ext
-    simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
+    simp only [ModuleCat.hom_id]
     exact cechHomotopyHom_comm_zero f M hiu
   | succ q =>
     rw [prevD_eq _ (show (ComplexShape.up ℕ).Rel q (q+1) from rfl)]
     rw [hd, HomologicalComplex.id_f]
     apply ModuleCat.hom_ext
-    simp only [ModuleCat.hom_add, ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
+    simp only [ModuleCat.hom_add, ModuleCat.hom_id]
     exact cechHomotopyHom_comm_succ f M hiu q
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The contracting homotopy of `Cech.cechComplex f M` attached to a unit `f i`: it deletes the
 index `i` from a summand indexed by a set containing `i`, with the Čech sign. -/
 def contractingHomotopy {i : Fin r} (hiu : IsUnit (f i)) :

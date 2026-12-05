@@ -222,7 +222,7 @@ theorem absModGradingEquiv_symm_eq_coe :
     (absModGradingEquiv L N).symm.toLinearMap =
       DirectSum.coeLinearMap (absModGrading L N) := by
   ext n x
-  simp only [LinearEquiv.coe_coe, LinearMap.coe_comp, Function.comp_apply]
+  simp only [LinearEquiv.coe_toLinearMap, LinearMap.coe_comp, Function.comp_apply]
   rw [DirectSum.coeLinearMap_lof]
   exact (LinearEquiv.symm_apply_eq _).mpr (absModGradingEquiv_coe L N n x).symm
 

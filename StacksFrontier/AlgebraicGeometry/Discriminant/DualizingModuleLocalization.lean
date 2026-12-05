@@ -144,7 +144,7 @@ noncomputable def dualizingModule_retargetEquiv
       )
   letI : Module D (dualizingModule F) := dualizingModule.instModule F
   letI : Module B (dualizingModule F) := Module.compHom _ (algebraMap B D)
-  let eC : D ≃ₐ[C] B := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (fun _ => rfl)
+  let eC : D ≃ₐ[C] B := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   let M := Module.Dual A C
   letI : Module C M := algebraDualModule A C
   letI : AddCommGroup (M ⊗[C] D) := by
@@ -375,7 +375,7 @@ noncomputable def baseChangeTargetEquiv
   let eSwapRing : (Af ⊗[A] B) ≃+* (B ⊗[A] Af) :=
     (Algebra.TensorProduct.comm A Af B).toRingEquiv
   let eSwap : Af ⊗[A] B ≃ₐ[B] B ⊗[A] Af :=
-    AlgEquiv.ofRingEquiv (f := eSwapRing) (by
+    AlgEquiv.ofCommutes eSwapRing (by
       intro b
       change Algebra.TensorProduct.comm A Af B (1 ⊗ₜ[A] b) = b ⊗ₜ[A] 1
       simp)

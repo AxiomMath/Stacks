@@ -98,7 +98,7 @@ private theorem isLocalizedModule_comp_linearEquiv {P P₀ N : Type*} [AddCommGr
     obtain ⟨⟨x, t⟩, hx⟩ := IsLocalizedModule.surj T g y
     exact ⟨⟨e.symm x, t⟩, by simpa using hx⟩
   exists_of_eq {x₁ x₂} h := by
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply] at h
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply] at h
     obtain ⟨t, ht⟩ := IsLocalizedModule.exists_of_eq (S := T) (f := g) h
     refine ⟨t, e.injective ?_⟩
     simpa only [Submonoid.smul_def, map_smul] using ht

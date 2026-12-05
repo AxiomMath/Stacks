@@ -99,14 +99,6 @@ attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-/- Mathlib's `Sheaf.H'` is elaborated with `sheafIsAbelian`. Since `TopCat.Sheaf` became an abbrev
-(Mathlib #34094), the wrappers `TopCat.Sheaf.instAbelian` and
-`TopCat.Sheaf.instIsGrothendieckAbelian` of `Mathlib.Topology.Sheaves.Abelian` also answer
-`Abelian (Sheaf (Opens.grothendieckTopology X) _)`, and the kernel then compares both abelian
-structures at every `Sheaf.H'` in this file. Mathlib removes the wrappers in mathlib4#46591
-(merged 2026-11-27): delete this line at the bump that brings it. -/
-attribute [-instance] TopCat.Sheaf.instAbelian TopCat.Sheaf.instIsGrothendieckAbelian
-
 @[expose] public noncomputable section
 
 open CategoryTheory Limits Opposite TopologicalSpace AlgebraicGeometry
@@ -191,14 +183,14 @@ def descToComplex {C : Type u} [Category.{v} C] [Abelian C] {G : C}
     (I : InjectiveResolution G) (T : CochainComplex C ℕ) (hT : ∀ n, Injective (T.X n))
     (g : G ⟶ T.X 0) (hg : g ≫ T.d 0 1 = 0) : I.cocomplex ⟶ T :=
   CochainComplex.mkHom _ _ (descToComplexZero I T hT g) (descToComplexOne I T hT g hg)
-    (descToComplexOne_comm I T hT g hg)
+    (descToComplexOne_comm I T hT g hg).symm
     (fun n p =>
       letI := hT (n + 2)
       have hp : I.cocomplex.d n (n + 1) ≫ p.2.1 ≫ T.d (n + 1) (n + 2) = 0 := by
-        rw [← Category.assoc, ← p.2.2, Category.assoc, HomologicalComplex.d_comp_d,
+        rw [← Category.assoc, p.2.2, Category.assoc, HomologicalComplex.d_comp_d,
           Limits.comp_zero]
       ⟨(I.exact_succ n).descToInjective (p.2.1 ≫ T.d (n + 1) (n + 2)) hp,
-        ((I.exact_succ n).comp_descToInjective _ hp).symm⟩)
+        (I.exact_succ n).comp_descToInjective _ hp⟩)
 
 /-- The lift of `g` out of an injective resolution extends `g`. -/
 @[reassoc]

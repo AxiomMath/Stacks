@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Limits.Comma
 public import StacksFrontier.Algebra.Category.CommAlgCat.SectionsLimit
 public import StacksFrontier.Deformation.RingThickening.SquareZeroKernelModule
 

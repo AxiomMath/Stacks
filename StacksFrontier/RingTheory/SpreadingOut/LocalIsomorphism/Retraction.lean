@@ -254,7 +254,7 @@ theorem exists_notMem_mul_ker_eq_zero (R S : Type) [CommRing R] [CommRing S] [Al
   have hsupp : (⟨Q, hQp⟩ : PrimeSpectrum Sf) ∉ Module.support Sf (RingHom.ker σ) :=
     notMem_support_ker_of_bijective R S p q hpq hiso f hf θf cf hcompat σ hσ Q hQdef hQp
   rw [Module.mem_support_iff_of_finite] at hsupp
-  obtain ⟨s, hs, hsQ⟩ := IsConcreteLE.not_le_iff_exists.mp hsupp
+  obtain ⟨s, hs, hsQ⟩ := not_le_iff_exists_mem_notMem.mp hsupp
   have hann : ∀ x ∈ RingHom.ker σ, s * x = 0 := by
     intro x hx
     have := Module.mem_annihilator.mp hs ⟨x, hx⟩

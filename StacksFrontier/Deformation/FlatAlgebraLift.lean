@@ -193,7 +193,7 @@ theorem quotKerSMulTopEquivBaseChange_mk (hsurjP : Function.Surjective (algebraM
     (TensorProduct.quotTensorEquivQuotSMul_comp_mkQ_rTensor
       (R := P') (M := N) (RingHom.ker (algebraMap P' P))) ((1 : P') ⊗ₜ[P'] n)
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul,
-    Submodule.mkQ_apply, LinearEquiv.coe_coe, TensorProduct.lid_tmul, one_smul] at h
+    Submodule.mkQ_apply, LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul, one_smul] at h
   have h2 : (TensorProduct.quotTensorEquivQuotSMul N (RingHom.ker (algebraMap P' P))).symm
       (Submodule.Quotient.mk n) = (Submodule.Quotient.mk (1 : P')) ⊗ₜ[P'] n := by
     rw [← h, LinearEquiv.symm_apply_apply]
@@ -225,10 +225,12 @@ theorem exists_flatModuleLift_of_algebraLift
   set β₀ : B' →ₐ[A'] B :=
     ((eB.restrictScalars A').toAlgHom).comp Algebra.TensorProduct.includeRight with hβ₀def
   have hβ₀ : ∀ b : B', β₀ b = eB (1 ⊗ₜ[A'] b) := fun _ => rfl
-  set βₐ : B' →ₐ[P'] B := ⟨β₀.toRingHom, fun x => by
-    change β₀ (g x) = algebraMap P' B x
-    rw [hβ₀]
-    exact hg x⟩ with hβdef
+  set βₐ : B' →ₐ[P'] B :=
+    { β₀.toRingHom with
+      commutes' x := by
+        change β₀ (g x) = algebraMap P' B x
+        rw [hβ₀]
+        exact hg x } with hβdef
   have hβ : ∀ b : B', βₐ b = eB (1 ⊗ₜ[A'] b) := fun _ => rfl
   -- the kernel of the reduction `B' → B` is `I · B'`
   have hβker : RingHom.ker βₐ = I.map (algebraMap A' B') :=

@@ -110,8 +110,8 @@ theorem exists_etaleNeighborhood_residueField_algEquiv_and_isAffine
       map_point := by simpa [hz] using hy }
   refine ⟨U, ?_, inferInstance⟩
   let := U.residueFieldMap.hom.toAlgebra
-  refine ⟨AlgEquiv.ofRingEquiv (f :=
-    (Scheme.Spec.residueFieldIso (CommRingCat.of T) z).commRingCatIsoToRingEquiv.trans e)
+  refine ⟨AlgEquiv.ofCommutes
+    ((Scheme.Spec.residueFieldIso (CommRingCat.of T) z).commRingCatIsoToRingEquiv.trans e)
       fun a => ?_⟩
   change e ((Scheme.Spec.residueFieldIso (CommRingCat.of T) z).hom
     (U.residueFieldMap.hom a)) = algebraMap (S.residueField s) k a

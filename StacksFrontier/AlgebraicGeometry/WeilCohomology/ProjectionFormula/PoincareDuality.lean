@@ -302,7 +302,7 @@ theorem tateCupWith_eq (c c' : L ≃ₗ[F] F)
   refine LinearMap.ext₂ fun u v => (tateTwistCoordinates c' k).injective ?_
   rw [tateTwistCoordinates_change c c' r hr]
   simp only [tateCupWith, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [tateTwistCoordinates_change c c' r hr, tateTwistCoordinates_change c c' r hr]
   simp only [map_smul, LinearMap.smul_apply, smul_smul]
   congr 1
@@ -418,7 +418,7 @@ theorem tateCup_transport (hL : Module.finrank F L = 1)
         (tateTwistChange (tateLineCoordinate hL) n d v) := by
   apply (tateTwistCoordinates (tateLineCoordinate hL) d).injective
   simp only [tateCup, tateCupWith, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, tateCupLeft, LinearMap.mk₂_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, tateCupLeft, LinearMap.mk₂_apply]
   rw [tateTwistCoordinates_map]
   simp [tateTwistChange]
 
@@ -518,7 +518,7 @@ theorem tateTwistedPoincareDualPushforward_transport :
     hL d e q n cupX cupY integrationX integrationY pullback _).2
   intro b a
   rw [tateCup_transport, tateCup_transport, tateTwistCoordinates_map]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   exact poincareDualPushforward_pairing
     ((tateCupLeft cupX d).compr₂ integrationX)
     ((tateCupLeft cupY e).compr₂ integrationY) pullback _ _
@@ -537,7 +537,7 @@ theorem tateTwistedPoincareDualPushforward_tensor :
   rw [tateTwistedPoincareDualPushforward_transport]
   refine LinearMap.ext fun a => ?_
   apply (tateTwistCoordinates (tateLineCoordinate hL) (n + (e : ℤ) - d)).injective
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [tateTwistCoordinates_add, tateTwistCoordinates_map]
   simp only [tateTwistChange, LinearEquiv.symm_trans_apply,
     LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]

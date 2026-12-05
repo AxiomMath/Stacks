@@ -540,7 +540,7 @@ private theorem exists_quasiFinite_localization_of_relativeDimension
     norm_cast
   obtain ⟨g, hg, φ, hcomm, hft, hqf⟩ :=
     quasiFinite_over_polynomial_of_relativeDimension R S qS pS.asIdeal qbar hqbar n hdim
-  exact ⟨g, hg, ⟨φ, fun r ↦ DFunLike.congr_fun hcomm r⟩, hft, hqf⟩
+  exact ⟨g, hg, { φ with commutes' := DFunLike.congr_fun hcomm }, hft, hqf⟩
 
 private theorem exists_quasiFinite_mvPolynomial_of_le
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {n d : ℕ}
@@ -626,8 +626,8 @@ private theorem fiberDimension_le_of_quasiFinite_mvPolynomial
     simp [Algebra.TensorProduct.algebraMap_apply, P]
   let eP : (P ⊗[R] p.asIdeal.ResidueField) ≃ₐ[P]
       MvPolynomial (Fin d) p.asIdeal.ResidueField :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R P p.asIdeal.ResidueField).toRingEquiv.trans
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm R P p.asIdeal.ResidueField).toRingEquiv.trans
         (MvPolynomial.algebraTensorAlgEquiv R p.asIdeal.ResidueField).toRingEquiv) hmap
   let eBC := (Algebra.TensorProduct.cancelBaseChange R P P S p.asIdeal.ResidueField).symm
   let e : p.asIdeal.Fiber S ≃+*
@@ -673,8 +673,7 @@ private theorem exists_quasiFinite_mvPolynomial_tensorProduct
       commutes' r := by
         change f (1 ⊗ₜ[R₀] r) = 1 ⊗ₜ[R₀] r
         simp [f] }
-  let e₀ : P ⊗[R₀] R ≃ₐ[R] R ⊗[R₀] P :=
-    { Algebra.TensorProduct.comm R₀ P R with commutes' := fun r ↦ rfl }
+  let e₀ : P ⊗[R₀] R ≃ₐ[R] R ⊗[R₀] P := (Algebra.TensorProduct.commRight R₀ R P).symm
   let e := e₀.trans (MvPolynomial.algebraTensorAlgEquiv R₀ R)
   exact ⟨fR.comp e.symm.toAlgHom,
     hqf.comp (quasiFinite_of_surjective e.symm.surjective)⟩

@@ -4,7 +4,8 @@ public import StacksCore.LinearAlgebra.Matrix.CommSemiring
 public import StacksCore.Tactic.StacksAttribute
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.Linear
-public import Mathlib.CategoryTheory.Abelian.Ext
+public import Mathlib.Algebra.Homology.LinearYonedaObj
+public import Mathlib.CategoryTheory.Abelian.LeftDerived
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
@@ -34,16 +35,13 @@ $R$-module $\operatorname{Ext}^i_R(M, N)$ is a finite $R$-module.
 3. Ext modules: $\operatorname{Ext}^i_R(M, N)$ is the $i$-th right derived functor of
    $\operatorname{Hom}_R(-, N)$ applied to $M$. In Mathlib, working in the abelian
    $R$-linear category `ModuleCat R` (which has enough projectives), the bifunctor
-   `CategoryTheory.Ext R (ModuleCat R) i : (ModuleCat R)ᵒᵖ ⥤ (ModuleCat R) ⥤ ModuleCat R`
-   sends `(M, N)` to an object of `ModuleCat R`, i.e. an $R$-module, namely
-   $\operatorname{Ext}^i_R(M, N)$.
+   `CategoryTheory.Abelian.linearExtFunctor R (ModuleCat R) i :
+   (ModuleCat R)ᵒᵖ ⥤ (ModuleCat R) ⥤ ModuleCat R` sends `(M, N)` to the $R$-module
+   `CategoryTheory.Abelian.Ext M N i`, namely $\operatorname{Ext}^i_R(M, N)$. A projective
+   resolution of $M$ computes it (`ProjectiveResolution.extIsoHomologyLinearYonedaObj`).
 -/
 
 @[expose] public section
--- needed file-wide: `dlin_dlin`, `cplx_d`, `dlin_exact` and `quasiIsoAt_piAug_zero` all
--- reason through `ModuleCat.of`/`ModuleCat.ofHom` around the free modules `Fin n → R`, and
--- their `rw`/`simp` steps only fire when defeq unfolds that bundling.
-set_option backward.isDefEq.respectTransparency false
 
 -- ## Implementation notes
 --
@@ -64,6 +62,7 @@ set_option backward.isDefEq.respectTransparency false
 -- is a subquotient of $N^{\oplus n_i}$; over a Noetherian ring, submodules and quotients
 -- of finite modules are finite.
 
+set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
 /-!
@@ -76,7 +75,7 @@ open CategoryTheory
 * `ext_finite_of_noetherian`: the combination of the two.
 -/
 
-/-! ## Finiteness transfer through `isoExt` -/
+/-! ## Finiteness transfer through `extIsoHomologyLinearYonedaObj` -/
 
 /-- If `N` is finite and the degree-`j` term of a chain complex `P` is finite and free,
 then the degree-`j` term of the `Hom(P, N)` cochain complex is a finite `R`-module. -/
@@ -110,12 +109,13 @@ theorem ext_finite_of_finiteFree_resolution (R : Type) [CommRing R] [IsNoetheria
     {M : ModuleCat.{0} R} (N : ModuleCat.{0} R) [Module.Finite R N]
     (P : ProjectiveResolution M) (i : ℕ)
     [Module.Finite R (P.complex.X i)] [Module.Free R (P.complex.X i)] :
-    Module.Finite R (((Ext R (ModuleCat R) i).obj (Opposite.op M)).obj N) := by
+    Module.Finite R
+      (((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).obj N) := by
   have hX : Module.Finite R ((P.complex.linearYonedaObj R N).X i) :=
     degterm_finite R N P.complex i
   have hH : Module.Finite R ((P.complex.linearYonedaObj R N).homology i) :=
     homology_finite R (P.complex.linearYonedaObj R N) i
-  exact Module.Finite.equiv (P.isoExt i N).symm.toLinearEquiv
+  exact Module.Finite.equiv (P.extIsoHomologyLinearYonedaObj (R := R) N i).symm.toLinearEquiv
 
 /-! ## Existence of a finite free resolution -/
 
@@ -187,8 +187,7 @@ noncomputable def cplx : ChainComplex (ModuleCat.{0} R) ℕ :=
   ChainComplex.of (fun n => freeTerm R M n) (fun n => ModuleCat.ofHom (dlin R M n))
     (fun n => by
       ext y
-      simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
-        ModuleCat.hom_zero, LinearMap.zero_apply]
+      simp only [ModuleCat.hom_zero, LinearMap.zero_apply]
       exact dlin_dlin R M n y)
 
 /-- The differential of `cplx` in degree `n + 1` is `dlin n`. -/
@@ -233,7 +232,7 @@ theorem cplx_exactAt_succ (n : ℕ) : (cplx R M).ExactAt (n+1) := by
   have hf : ((cplx R M).sc' (n+2) (n+1) n).f = ModuleCat.ofHom (dlin R M (n+1)) :=
     cplx_d R M (n+1)
   rw [hg] at hx₂
-  simp only [ModuleCat.hom_ofHom] at hx₂
+  simp only at hx₂
   obtain ⟨y, hy⟩ := dlin_exact R M n x₂ hx₂
   exact ⟨y, by rw [hf]; exact hy⟩
 
@@ -244,8 +243,7 @@ noncomputable def augMap : (cplx R M).X 0 ⟶ M := ModuleCat.ofHom (pmap R M 0)
 theorem augMap_cond : (cplx R M).d 1 0 ≫ augMap R M = 0 := by
   rw [cplx_d]
   ext x
-  simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
-    ModuleCat.hom_zero, LinearMap.zero_apply, augMap]
+  simp only [ModuleCat.hom_zero, LinearMap.zero_apply, augMap]
   exact pmap_dlin R M 0 x
 
 /-- The augmentation as a map of chain complexes into `M` placed in degree `0`. -/
@@ -314,7 +312,8 @@ finite `R`-module. -/
 @[stacks 08YR, ega "III 4.5.1" "special case", sga "6 I 3.7" "Clause b), special case"]
 theorem ext_finite_of_noetherian (R : Type) [CommRing R] [IsNoetherianRing R]
     (M N : ModuleCat.{0} R) [Module.Finite R M] [Module.Finite R N] (i : ℕ) :
-    Module.Finite R (((Ext R (ModuleCat R) i).obj (Opposite.op M)).obj N) := by
+    Module.Finite R
+      (((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).obj N) := by
   obtain ⟨P, hfin, hfree⟩ := exists_finiteFree_resolution R M
   exact ext_finite_of_finiteFree_resolution R N P i
 
@@ -343,10 +342,11 @@ index Ext by $i \in \mathbb{N}$ (the nonnegative degrees) without loss.
 
 ## Implementation notes
 
-Mathlib's `Ext R C i : Cᵒᵖ ⥤ C ⥤ ModuleCat R` is the $R$-linear Ext functor on an
-$R$-linear abelian category $C$ with enough projectives. Taking `C = ModuleCat R` realizes
-the module Ext groups together with their canonical $R$-module structure. The hypothesis
-$xN = 0$ is stated as `x ∈ Module.annihilator R N`.
+Mathlib's `Abelian.linearExtFunctor R C i : Cᵒᵖ ⥤ C ⥤ ModuleCat R` is the $R$-linear Ext
+functor on an $R$-linear abelian category $C$ with `Ext` groups: it sends `(M, N)` to
+`Abelian.Ext M N i` with its $R$-module structure. Taking `C = ModuleCat R` realizes the module
+Ext groups together with their canonical $R$-module structure. The hypothesis $xN = 0$ is
+stated as `x ∈ Module.annihilator R N`.
 -/
 
 @[expose] public section
@@ -361,11 +361,11 @@ universe u u₁ v₁ u₂ v₂
 the $R$-linear `Ext` functor on the category of $R$-modules. -/
 noncomputable def extModule {R : Type u} [CommRing R] (M N : ModuleCat.{u} R) (i : ℕ) :
     ModuleCat.{u} R :=
-  ((Ext R (ModuleCat R) i).obj (Opposite.op M)).obj N
+  ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).obj N
 
 /-- `extModule M N i` is the value of the `Ext` functor at `(M, N)`. -/
 theorem extModule_def {R : Type u} [CommRing R] (M N : ModuleCat.{u} R) (i : ℕ) :
-    extModule M N i = ((Ext R (ModuleCat R) i).obj (Opposite.op M)).obj N :=
+    extModule M N i = ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).obj N :=
   rfl
 
 variable {R : Type u} [CommRing R]
@@ -409,8 +409,9 @@ theorem leftDerived_isoLeftDerivedObj_app
 
 /-- Let `Ψ` be the endomorphism of the complex `F(P_•)`, with `F = Hom_R(-, N)ᵒᵖ`,
 corresponding to an endomorphism `f` of `Hom_R(P_•, N)`. Then the `unop` of the
-`isoLeftDerivedObj`-conjugated homology map of `Ψ` is the `isoExt`-conjugated homology map
-of `f`. -/
+`isoLeftDerivedObj`-conjugated homology map of `Ψ` is the homology map of `f` conjugated by
+the comparison of `(F.leftDerived i).obj M` with the homology of `Hom_R(P_•, N)` (through
+`isoLeftDerivedObj` and `HomologicalComplex.homologyUnop`). -/
 theorem isoExt_unop_conj_bridge {M : ModuleCat.{u} R} (N : ModuleCat.{u} R) (i : ℕ)
     (P : ProjectiveResolution M)
     (f : P.complex.linearYonedaObj R N ⟶ P.complex.linearYonedaObj R N)
@@ -422,8 +423,10 @@ theorem isoExt_unop_conj_bridge {M : ModuleCat.{u} R} (N : ModuleCat.{u} R) (i :
     ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).hom
           ≫ HomologicalComplex.homologyMap Ψ i
           ≫ (P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).inv).unop
-      = (P.isoExt i N).hom ≫ HomologicalComplex.homologyMap f i ≫ (P.isoExt i N).inv := by
-  rw [ProjectiveResolution.isoExt]
+      = ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).unop.symm ≪≫
+            (HomologicalComplex.homologyUnop _ i).symm).hom ≫ HomologicalComplex.homologyMap f i ≫
+          ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).unop.symm ≪≫
+            (HomologicalComplex.homologyUnop _ i).symm).inv := by
   simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv]
   rw [unop_comp, unop_comp, Iso.unop_hom, Iso.unop_inv, Category.assoc]
   let Φ := (((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
@@ -444,81 +447,37 @@ theorem isoExt_unop_conj_bridge {M : ModuleCat.{u} R} (N : ModuleCat.{u} R) (i :
   simp only [Category.assoc]
   rfl
 
-/-- Naturality of the comparison isomorphism `isoExt` with respect to multiplication by a
-scalar `r` on the second argument. -/
+/-- Naturality of the comparison isomorphism `extIsoHomologyLinearYonedaObj` with respect to
+multiplication by a scalar `r` on the second argument. -/
 theorem isoExt_smul_id_naturality {M : ModuleCat.{u} R} (N : ModuleCat.{u} R)
     (i : ℕ) (r : R) (P : ProjectiveResolution M) :
-    ((Ext R (ModuleCat R) i).obj (Opposite.op M)).map (r • 𝟙 N)
-      = (P.isoExt i N).hom
+    ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).map (r • 𝟙 N)
+      = (P.extIsoHomologyLinearYonedaObj (R := R) N i).hom
           ≫ HomologicalComplex.homologyMap (r • 𝟙 (P.complex.linearYonedaObj R N)) i
-          ≫ (P.isoExt i N).inv := by
-  have hExt : ((Ext R (ModuleCat R) i).obj (Opposite.op M)).map (r • 𝟙 N)
-      = ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).hom
-          ≫ HomologicalComplex.homologyMap
-              ((NatTrans.mapHomologicalComplex
-                (NatTrans.rightOp ((linearYoneda R (ModuleCat R)).map (r • 𝟙 N)))
-                (ComplexShape.down ℕ)).app P.complex) i
-          ≫ (P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).inv).unop := by
-    have e1 : ((Ext R (ModuleCat R) i).obj (Opposite.op M)).map (r • 𝟙 N)
-        = ((NatTrans.leftDerived
-            (NatTrans.rightOp ((linearYoneda R (ModuleCat R)).map (r • 𝟙 N))) i).app M).unop := rfl
-    rw [e1, leftDerived_isoLeftDerivedObj_app
-      (NatTrans.rightOp ((linearYoneda R (ModuleCat R)).map (r • 𝟙 N))) i P]
-  rw [hExt, isoExt_unop_conj_bridge N i P (r • 𝟙 (P.complex.linearYonedaObj R N))
-    ((NatTrans.mapHomologicalComplex
-      (NatTrans.rightOp ((linearYoneda R (ModuleCat R)).map (r • 𝟙 N)))
-      (ComplexShape.down ℕ)).app P.complex) (by ext n : 1; rfl)]
+          ≫ (P.extIsoHomologyLinearYonedaObj (R := R) N i).inv := by
+  rw [homologyMap_smul_id N i r P, Linear.smul_comp, Category.id_comp, Linear.comp_smul,
+    Iso.hom_inv_id]
+  ext ξ
+  exact (Abelian.Ext.smul_eq_comp_mk₀ ξ r).symm
 
 /-- `Ext^i_R(M, -)` is an `R`-linear functor. -/
 instance ext_obj_op_linear (M : ModuleCat.{u} R) (i : ℕ) :
-    Functor.Linear R ((Ext R (ModuleCat R) i).obj (Opposite.op M)) := by
+    Functor.Linear R ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)) := by
   rw [Functor.linear_iff]
   intro N r
   let P := ProjectiveResolution.of M
   rw [isoExt_smul_id_naturality N i r P, homologyMap_smul_id N i r P,
     Linear.smul_comp, Category.id_comp, Linear.comp_smul, Iso.hom_inv_id]
+  rfl
 
 /-- The endomorphism of `extModule M N i` induced by `x • 𝟙 M` in the contravariant slot of
 `Ext` is multiplication by `x`. It is stated with `(x • 𝟙 M).op`, since there is no
 `Linear R (ModuleCat R)ᵒᵖ` instance. -/
 theorem ext_map_op_smul_app (M N : ModuleCat.{u} R) (x : R) (i : ℕ) :
-    ((Ext R (ModuleCat R) i).map ((x • 𝟙 M).op)).app N = x • 𝟙 (extModule M N i) := by
-  let P := ProjectiveResolution.of M
-  have hExt : ((Ext R (ModuleCat R) i).map ((x • 𝟙 M).op)).app N
-      = ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).hom
-          ≫ ((((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
-              (ComplexShape.down ℕ)) ⋙
-              HomologicalComplex.homologyFunctor (ModuleCat R)ᵒᵖ (ComplexShape.down ℕ) i).map
-                (x • 𝟙 P.complex)
-          ≫ (P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).inv).unop := by
-    have e1 : ((Ext R (ModuleCat R) i).map ((x • 𝟙 M).op)).app N
-        = (((((linearYoneda R (ModuleCat R)).obj N).rightOp.leftDerived i)).map (x • 𝟙 M)).unop :=
-            rfl
-    rw [e1]
-    congr 1
-    have hnat := ProjectiveResolution.isoLeftDerivedObj_hom_naturality
-      (x • 𝟙 M) P P (x • 𝟙 P.complex) (by simp [Linear.smul_comp, Linear.comp_smul])
-      (((linearYoneda R (ModuleCat R)).obj N).rightOp) i
-    rw [← Category.assoc, ← hnat, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  set Θ := ((((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
-      (ComplexShape.down ℕ))).map (x • 𝟙 P.complex)
-  have hmid : ((((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
-      (ComplexShape.down ℕ)) ⋙
-        HomologicalComplex.homologyFunctor (ModuleCat R)ᵒᵖ (ComplexShape.down ℕ) i).map
-          (x • 𝟙 P.complex) = HomologicalComplex.homologyMap Θ i := rfl
-  have hΘeq : (HomologicalComplex.opFunctor (ModuleCat R) (ComplexShape.down ℕ).symm).map
-      ((x • 𝟙 (P.complex.linearYonedaObj R N)).op) = Θ := by
-    ext n : 2
-    simp only [HomologicalComplex.opFunctor_map_f, Quiver.Hom.unop_op]
-    change (x • 𝟙 ((P.complex.linearYonedaObj R N).X n)) = ((linearYoneda R (ModuleCat R)).obj
-        N).map ((x • 𝟙 (P.complex.X n)).op)
-    simp only [linearYoneda]
-    ext f
-    simp [Linear.leftComp]
-    rfl
-  rw [hExt, hmid, isoExt_unop_conj_bridge N i P _ Θ hΘeq, homologyMap_smul_id N i x P,
-    Linear.smul_comp, Category.id_comp, Linear.comp_smul, Iso.hom_inv_id]
-  rfl
+    ((Abelian.linearExtFunctor R (ModuleCat R) i).map ((x • 𝟙 M).op)).app N =
+      x • 𝟙 (extModule M N i) := by
+  ext ξ
+  simp [extModule, Abelian.Ext.mk₀_smul]
 
 /-- **Stacks 00LV**.
 If `x` annihilates `N` or `x` annihilates `M`, then `x` annihilates every Ext group
@@ -531,7 +490,7 @@ theorem ext_annihilated (M N : ModuleCat.{u} R) (x : R)
   change (x • 𝟙 (extModule M N i)).hom ξ = 0
   suffices hP : x • 𝟙 (extModule M N i) = 0 by rw [hP]; rfl
   have hmap : x • 𝟙 (extModule M N i)
-      = ((Ext R (ModuleCat R) i).obj (Opposite.op M)).map (x • 𝟙 N) := by
+      = ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).map (x • 𝟙 N) := by
     rw [Functor.map_smul, CategoryTheory.Functor.map_id]; rfl
   rcases h with hN | hM
   · rw [hmap, smul_id_eq_zero hN]

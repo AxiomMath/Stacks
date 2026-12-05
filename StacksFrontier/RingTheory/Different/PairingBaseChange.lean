@@ -204,7 +204,7 @@ theorem baseChange_baseChange_bijective_iff
     Function.Bijective ((f.baseChange S).baseChange T) ↔
       Function.Bijective (f.baseChange T) := by
   rw [LinearMap.baseChange_baseChange]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, EquivLike.bijective_comp,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.bijective_comp,
     EquivLike.comp_bijective]
 
 /-- Two maps identified by linear equivalences on source and target have simultaneously
@@ -290,9 +290,7 @@ theorem localizedMap_bijective_of_flat_baseChange
   have : Module.FaithfullyFlat (Localization.AtPrime p) (Localization.AtPrime q) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   apply (localizedMap_bijective_iff_baseChange p.primeCompl f).mpr
-  apply (Module.FaithfullyFlat.lTensor_bijective_iff_bijective
-    (Localization.AtPrime p) (Localization.AtPrime q)
-    (f.baseChange (Localization.AtPrime p))).mp
+  apply (LinearMap.baseChange_bijective_iff _ _ (A := Localization.AtPrime q)).mp
   apply (baseChange_baseChange_bijective_iff f).mpr
   apply (baseChange_baseChange_bijective_iff (S := S) f).mp
   exact baseChange_bijective_of_bijective (f.baseChange S) h
@@ -345,7 +343,7 @@ theorem bijective_of_isBaseChange_of_faithfullyFlat
     (hi : IsBaseChange S i) (hj : IsBaseChange S j)
     (hcomm : ∀ m, g (i m) = j (f m)) (hg : Function.Bijective g) :
     Function.Bijective f :=
-  (Module.FaithfullyFlat.lTensor_bijective_iff_bijective R S f).mp
+  (LinearMap.baseChange_bijective_iff _ _).mp
     ((baseChange_bijective_iff_of_isBaseChange f g i j hi hj hcomm).mpr hg)
 
 /-- Bijectivity of the map induced by a pairing descends along a faithfully flat base

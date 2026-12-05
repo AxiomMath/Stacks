@@ -162,7 +162,8 @@ theorem range_presentationHomPi {ψ : (Fin n → R) →ₗ[R] M} {a : (Fin m →
   ext v
   have h1 : presentationRelPi a X v = 0 ↔
       LinearMap.lcomp R X a (Module.piEquiv (Fin n) R X v) = 0 := by
-    simp only [presentationRelPi, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [presentationRelPi, LinearMap.coe_comp, Function.comp_apply,
+      LinearEquiv.coe_toLinearMap]
     exact (Module.piEquiv (Fin m) R X).symm.map_eq_zero_iff
   have h2 : (∃ g, presentationHomPi ψ X g = v) ↔
       ∃ g, LinearMap.lcomp R X ψ g = Module.piEquiv (Fin n) R X v := by

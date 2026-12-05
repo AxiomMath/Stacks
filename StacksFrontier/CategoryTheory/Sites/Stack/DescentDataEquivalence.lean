@@ -71,9 +71,10 @@ a chosen cartesian lift.
 @[expose] public section
 
 -- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
--- composites below agree only once they unfold.
-set_option backward.isDefEq.respectTransparency false
+-- composites below agree only once they unfold; each declaration below that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory.Functor
 
 open Opposite IsFibered Pseudofunctor

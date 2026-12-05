@@ -405,7 +405,7 @@ theorem formChart_kernel_mem {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
       (coneFormsRestriction R m n (a : ℤ))), U)) :
     formChart a hj (Stacks.ConeKernelSections.restrictedKernelHom (coneProjection R m n)
       (coneFormsRestriction R m n (a : ℤ)) U i x) ∈ posPart R m n a t := by
-  rw [mem_posPart_iff a hj, formChart, LinearEquiv.apply_symm_apply]
+  rw [mem_posPart_iff a hj, formChart_eq_of_chartForms_eq a hj rfl, LinearEquiv.apply_symm_apply]
   exact (posForms_eq a hj).le <| PolynomialDeRham.Chart.mem_posForms
     (restrictAlg_comp_polyAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
       (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj))

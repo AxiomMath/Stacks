@@ -3,6 +3,7 @@ module
 public import StacksCore.Algebra.BrauerGroup.Basic
 public import StacksCore.Algebra.Central.Matrix
 public import StacksCore.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.LinearAlgebra.Matrix.Unique
 import StacksCore.Tactic.StacksAttribute
 
 /-!
@@ -90,16 +91,10 @@ theorem exists_divisionRing_unique (A : CSA.{u, v} k) :
   have : IsArtinianRing A := .of_finite k A
   obtain ⟨n, hn, D, _, _, _, ⟨e⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
   have : Algebra.IsCentral k D := .of_matrix (Fin n) (h := .of_algEquiv k _ _ e)
-  let e₁ (E : Type v) [DivisionRing E] [Algebra k E] : E ≃ₐ[k] Matrix (Fin 1) (Fin 1) E :=
-    { toFun := Matrix.scalar (Fin 1)
-      invFun M := M 0 0
-      left_inv x := by simp
-      right_inv M := by ext i j; fin_cases i; fin_cases j; simp
-      map_mul' := map_mul _
-      map_add' := map_add _
-      commutes' r := by ext i j; fin_cases i; fin_cases j; simp [Matrix.algebraMap_matrix_apply] }
   refine ⟨D, _, _, this, inferInstance, ?_, fun D' _ _ _ _ h => ?_⟩
-  · exact (iff_nonempty_algEquiv_of_algEquiv_matrix (B := ⟨.of k D⟩) e (e₁ D)).2 ⟨AlgEquiv.refl⟩
-  · exact (iff_nonempty_algEquiv_of_algEquiv_matrix (B := ⟨.of k D'⟩) e (e₁ D')).1 h
+  · exact (iff_nonempty_algEquiv_of_algEquiv_matrix (B := ⟨.of k D⟩) e
+      (Matrix.uniqueAlgEquiv (m := Fin 1)).symm).2 ⟨AlgEquiv.refl⟩
+  · exact (iff_nonempty_algEquiv_of_algEquiv_matrix (B := ⟨.of k D'⟩) e
+      (Matrix.uniqueAlgEquiv (m := Fin 1)).symm).1 h
 
 end IsBrauerEquivalent

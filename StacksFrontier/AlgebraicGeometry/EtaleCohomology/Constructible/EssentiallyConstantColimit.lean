@@ -67,8 +67,6 @@ universe v' v u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- A filtered colimit of finitely presentable objects with finitely presentable colimit is
 essentially constant with value the colimit. -/
 private theorem exists_isEssentiallyConstantWith_of_isFinitelyPresentable

@@ -198,15 +198,14 @@ theorem exists_algHom_perfectClosureTensor (M : Type u) [Field M] [Algebra k M]
         γ.comp ((Algebra.TensorProduct.includeRight
           (R := perfectClosure k Ω) (A := Ω) (B := Ω)).restrictScalars k) = β := by
   let F := perfectClosure k Ω
-  let : Algebra F M := ((α : Ω →+* M).comp (algebraMap F Ω)).toAlgebra
+  let : Algebra F M := (α.domRestrict F).toRingHom.toAlgebra
   have : IsScalarTower k F M := IsScalarTower.of_algebraMap_eq fun x => by
     change algebraMap k M x = α (algebraMap F Ω (algebraMap k F x))
     rw [← IsScalarTower.algebraMap_apply, α.commutes]
   have hβF : ∀ x : F, β x = algebraMap F M x :=
-    DFunLike.congr_fun (Subsingleton.elim (β.comp (IsScalarTower.toAlgHom k F Ω))
-      (α.comp (IsScalarTower.toAlgHom k F Ω)))
-  let α' : Ω →ₐ[F] M := { α with commutes' := fun _ => rfl }
-  let β' : Ω →ₐ[F] M := { β with commutes' := hβF }
+    DFunLike.congr_fun (Subsingleton.elim (β.domRestrict F) (α.domRestrict F))
+  let α' : Ω →ₐ[F] M := α.extendScalars F
+  let β' : Ω →ₐ[F] M := { β.toRingHom with commutes' := hβF }
   refine ⟨(Algebra.TensorProduct.lift α' β' (fun _ _ => Commute.all _ _)).restrictScalars k,
     ?_, ?_⟩
   all_goals

@@ -105,7 +105,7 @@ theorem awayToLocalization_coordinate (hu : u ∈ 𝒜 1) (hgd : g ∈ 𝒜 (d +
 /-- The degree-zero fraction `x / gⁿ` of `A`, carried by `ψ` into `C`, is `x⁽ⁿ⁽ᵈ⁺¹⁾⁾ / (ψ g)ⁿ`. -/
 theorem awayMap_psi_mk (hgd : g ∈ 𝒜 (d + 1)) (n : ℕ) (x : A) (hx : x ∈ 𝒜 (n • (d + 1))) :
     Away.map (psi 𝒜) g (Away.mk 𝒜 hgd n x hx) =
-      awayElt 𝒜 (d + 1) hgd n x (mem_truncation_of_mem 𝒜 (by simp [smul_eq_mul]) hx) := by
+      awayElt 𝒜 (d + 1) hgd n x (mem_truncation_of_mem 𝒜 (by simp) hx) := by
   rw [Away.map_mk]
   refine congrArg HomogeneousLocalization.mk
     (HomogeneousLocalization.NumDenSameDeg.ext _ (smul_eq_mul n (d + 1)) ?_ ?_)
@@ -309,9 +309,8 @@ theorem restrictAlg_apply (hgd : g ∈ 𝒜 (d + 1)) (c : Away (grading 𝒜) (p
 
 /-- **The Laurent identification `A₍g₎[T;T⁻¹] ≅ A[1/g]`**, as an isomorphism of `R`-algebras. -/
 def laurentAlgEquiv (hu : u ∈ 𝒜 1) (hh : h ∈ 𝒜 d) (hg : u * h = g) :
-    (Away 𝒜 g)[T;T⁻¹] ≃ₐ[R] Localization.Away g where
-  __ := Stacks.GradedLaurent.laurentDivisorEquiv 𝒜 hu hh hg
-  commutes' r := by
+    (Away 𝒜 g)[T;T⁻¹] ≃ₐ[R] Localization.Away g :=
+  AlgEquiv.ofCommutes (Stacks.GradedLaurent.laurentDivisorEquiv 𝒜 hu hh hg) fun r => by
     change Stacks.GradedLaurent.laurentDivisorHom 𝒜 hg _ = _
     rw [LaurentPolynomial.algebraMap_apply, Stacks.GradedLaurent.laurentDivisorHom_C,
       val_algebraMap_away]

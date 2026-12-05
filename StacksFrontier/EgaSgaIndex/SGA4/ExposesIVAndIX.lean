@@ -1,4 +1,7 @@
 module  -- shake: keep-all
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
@@ -212,7 +215,6 @@ add_to_sga "4 IV 4.3" "necessity" CategoryTheory.Limits.IsTerminal.isTerminalObj
 add_to_sga "4 IV 4.3" CategoryTheory.Limits.PreservesColimits
 add_to_sga "4 IV 4.3" CategoryTheory.Limits.PreservesFiniteLimits
 add_to_sga "4 IV 4.3" CategoryTheory.Limits.sigmaConst
-add_to_sga "4 IV 4.3" CategoryTheory.Limits.sigmaFunctor
 add_to_sga "4 IV 4.3" "special case" CategoryTheory.constantPresheafAdj
 add_to_sga "4 IV 4.3" "special case" CategoryTheory.constantSheafAdj
 add_to_sga "4 IV 4.3.4" "special case" Condensed.IsDiscrete
@@ -652,7 +654,6 @@ add_to_sga "4 IV 11.1.2" "special case" PresheafOfModules.instAddCommGroupHom
 add_to_sga "4 IV 11.1.2" SheafOfModules.instAddCommGroupHom
 add_to_sga "4 IV 11.1.2" "more general" SheafOfModules.instPreadditive
 add_to_sga "4 IV 11.1.2" SheafOfModules.mk
-add_to_sga "4 IV 11.1.2" "special case" TopCat.Sheaf.instAbelian
 add_to_sga "4 IV 11.1.2" "special case" instAbelianCondensedMod
 add_to_sga "4 IV 11.1.3" "special case" AlgEquiv.moduleEndSelf
 add_to_sga "4 IV 11.1.3" "special case" AlgEquiv.moduleEndSelfOp

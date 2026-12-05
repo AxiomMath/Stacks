@@ -333,7 +333,7 @@ theorem determinantTransport_baseChange
   have hr := fun y => LinearMap.congr_fun
     (isoSurjectiveDeterminant_baseChange φ hφ s.middle Q s.right s.right_surjective) y
   refine LinearMap.ext fun x => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   have hsurj : Function.Surjective (LinearMap.baseChange A
       (isoSurjectiveDeterminant s.middle P s.left s.left_surjective).toLinearMap) :=
     LinearMap.baseChange_surjective A

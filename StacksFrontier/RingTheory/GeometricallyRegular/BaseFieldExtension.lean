@@ -79,8 +79,8 @@ private theorem etale_productMap (R : Type u) (S : Type v) (A : Type w) [CommRin
   let _algRight : Algebra A (S ⊗[R] A) := Algebra.TensorProduct.rightAlgebra
   let _algMul : Algebra (S ⊗[R] A) A := mul.toRingHom.toAlgebra
   have : Algebra.Etale A (S ⊗[R] A) :=
-    Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R A S).toRingEquiv)
+    Algebra.Etale.of_equiv (AlgEquiv.ofCommutes
+      (Algebra.TensorProduct.comm R A S).toRingEquiv
       (fun a ↦ by change (Algebra.TensorProduct.comm R A S) (a ⊗ₜ 1) = 1 ⊗ₜ a; simp))
   have : IsScalarTower A (S ⊗[R] A) A := by
     refine IsScalarTower.of_algebraMap_eq fun x ↦ ?_
@@ -256,8 +256,8 @@ public lemma exists_tensorProduct_ringEquiv
   let : Algebra R L := ((algebraMap S L).comp e.toRingHom).toAlgebra
   have : IsScalarTower R S B := IsScalarTower.of_algebraMap_eq' rfl
   have : IsScalarTower R S L := IsScalarTower.of_algebraMap_eq' rfl
-  let F : A ≃ₐ[R] B := { f with commutes' := hf }
-  let G : K ≃ₐ[R] L := { g with commutes' := hg }
+  let F : A ≃ₐ[R] B := AlgEquiv.ofCommutes f hf
+  let G : K ≃ₐ[R] L := AlgEquiv.ofCommutes g hg
   let : TensorProduct.CompatibleSMul R S B L := by
     constructor
     intro s b l

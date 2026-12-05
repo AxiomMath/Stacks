@@ -175,7 +175,7 @@ theorem residueDegree_relativeFrobenius_genericPoint_dvd
     ((InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp pX η).mpr
       ⟨⊤, trivial, MorphismProperty.comp_mem (W := @Smooth) _ _ inferInstance inferInstance⟩)
   let e : X.functionField ≃ₐ[k] X.residueField η :=
-    AlgEquiv.ofRingEquiv (f := genericResidueEquiv X) (fun _ => rfl)
+    AlgEquiv.ofCommutes (genericResidueEquiv X) (fun _ => rfl)
   have _ : Algebra.EssFiniteType k (X.residueField η) :=
     (Algebra.EssFiniteType.iff_of_algEquiv e).mp inferInstance
   have _ : Algebra.FormallySmooth k (X.residueField η) := Algebra.FormallySmooth.of_equiv e

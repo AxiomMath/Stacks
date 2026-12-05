@@ -246,10 +246,9 @@ private theorem isomorphic_of_isLocalizedExtension
   let eR : Y.B' ≃ₐ[X.B'] Z.B' := IsLocalization.algEquiv T Y.B' Z.B'
   have hef (c : X.B') : eR (f c) = g c := eR.commutes c
   let e : Y.B' ≃ₐ[k] Z.B' :=
-    { eR.toRingEquiv with
-      commutes' a := by
-        change eR (algebraMap k Y.B' a) = algebraMap k Z.B' a
-        rw [← f.commutes, hef, g.commutes] }
+    AlgEquiv.ofCommutes eR.toRingEquiv fun a => by
+      change eR (algebraMap k Y.B' a) = algebraMap k Z.B' a
+      rw [← f.commutes, hef, g.commutes]
   have heq : Z.toB.comp e.toAlgHom = Y.toB := by
     apply AlgHom.toRingHom_injective
     apply IsLocalization.ringHom_ext T

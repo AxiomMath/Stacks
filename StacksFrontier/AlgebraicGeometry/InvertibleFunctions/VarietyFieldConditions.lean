@@ -216,7 +216,7 @@ private theorem separableClosure_functionField_eq_bot_of_residueField
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
   let e : X.functionField ≃ₐ[k] X.residueField (genericPoint X) :=
-    AlgEquiv.ofRingEquiv (f := genericResidueEquiv X) (fun a => rfl)
+    AlgEquiv.ofCommutes (genericResidueEquiv X) (fun a => rfl)
   rw [← separableClosure.map_eq_of_algEquiv e.symm, h, IntermediateField.map_bot]
 
 /-- **Stacks Project, Tag 04L8, condition (3) implies condition (1).** Let `k` be a field and let

@@ -437,7 +437,7 @@ private theorem traceFromPresentation_apply_snoc [CharP R p]
         (Fin.snoc η (KaehlerDifferential.D Λ R a)) := by
   simp only [traceFromPresentation, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
     rootExteriorComponent_apply_snoc, TensorProduct.map_tmul, LinearMap.id_apply,
-    LinearEquiv.coe_coe, exteriorPower.oneEquiv_ιMulti,
+    LinearEquiv.coe_toLinearMap, exteriorPower.oneEquiv_ιMulti,
     TensorProduct.rid_tmul, map_smul, exteriorPower.map_apply_ιMulti]
   have ht : (tensorQuotientSpanEquiv (R := R) (S := S) (KaehlerDifferential.D Λ R a)) ∘
       (fun j : Fin t => (Submodule.span S {((1 : S) ⊗ₜ[R]

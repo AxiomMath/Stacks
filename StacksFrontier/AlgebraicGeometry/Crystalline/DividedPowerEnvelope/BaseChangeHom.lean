@@ -489,7 +489,7 @@ theorem bijective_envelopeBaseChangeHom_model :
   have hΦl : Φl = ((b.baseChange A₁).equiv b₁ (Equiv.refl _)).toLinearMap := by
     apply (b.baseChange A₁).ext
     intro n
-    rw [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Module.Basis.baseChange_apply,
+    rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Module.Basis.baseChange_apply,
       Equiv.refl_apply, DividedPowers.dividedPowerPolynomialMonomialBasis_apply]
     refine (envelopeBaseChangeHom_tmul φ hφ _ E E₁ 1 (b n)).trans ?_
     rw [map_one, one_mul, show b n = dividedPowerPolynomialMonomial A n from

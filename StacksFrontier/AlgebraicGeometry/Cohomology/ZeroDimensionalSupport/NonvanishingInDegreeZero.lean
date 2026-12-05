@@ -36,7 +36,7 @@ stalk.
 
 The nonzero global section is produced from flasqueness rather than from global generation. A
 point of the support carries a nonzero germ; the germ comes from a section over some open
-neighbourhood (`TopCat.Presheaf.germ_exist`), and
+neighbourhood (`TopCat.Presheaf.exists_germ_eq`), and
 `AlgebraicGeometry.exists_restrict_eq_of_support_dim_le_zero` extends that section to all of `X`
 without changing its germ, so the extension is nonzero.
 

@@ -149,7 +149,7 @@ theorem exists_eq_algebraMap_point (hBa : W.KunnethIsomorphism) (hCd : W.CycleCl
   have h := congrArg ((TensorProduct.rid F (W.H (point k))).toLinearMap ∘ₗ
     (LinearMap.lTensor (W.H (point k)) φ)) htensor
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul,
-    LinearEquiv.coe_coe, TensorProduct.rid_tmul] at h
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul] at h
   rw [Algebra.algebraMap_eq_smul_one, div_eq_mul_inv, mul_comm, mul_smul, ← h, smul_smul,
     inv_mul_cancel₀ hφ, one_smul]
 

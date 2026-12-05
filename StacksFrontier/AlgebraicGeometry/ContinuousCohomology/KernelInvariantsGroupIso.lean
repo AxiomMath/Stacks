@@ -56,7 +56,7 @@ def continuousModuleResEquivalence :
     Stacks.Injectives.ContinuousModule.{0, v, v} R H ≌
       Stacks.Injectives.ContinuousModule.{0, v, v} R G :=
   CategoryTheory.Equivalence.mk (continuousModuleRes.{0, v, v} R φ₀)
-    (continuousModuleRes.{0, v, v} R (ContinuousMonoidHom.toContinuousMonoidHom φ.symm))
+    (continuousModuleRes.{0, v, v} R (ContinuousMonoidHom.ofClass φ.symm))
     (NatIso.ofComponents (fun M ↦ ObjectProperty.isoMk _ (ObjectProperty.isoMk _
       (Action.mkIso (Iso.refl _) fun h ↦ by
         simp only [Iso.refl_hom]
@@ -157,7 +157,7 @@ include φ hφ hcomp in
 def kernelInvariantsFunctorResIso :
     continuousModuleRes.{0, u + 1, u + 1} R φ₀ ⋙
         kernelInvariantsFunctor.{0, u + 1, u, u + 1} R π' hπ' ⋙
-        continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.toContinuousMonoidHom ψ) ≅
+        continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ) ≅
       kernelInvariantsFunctor.{0, u + 1, u, u + 1} R π hπ :=
   NatIso.ofComponents (fun M ↦ ObjectProperty.isoMk _ (ObjectProperty.isoMk _
     (Action.mkIso
@@ -186,7 +186,7 @@ def derivedKernelInvariantsResIso :
       (continuousModuleRes.{0, u + 1, u + 1} R φ₀).mapDerivedCategoryPlus ⋙
         derivedKernelInvariants.{0, u + 1, u, 0} R π' hπ' ⋙
         (continuousModuleRes.{0, u, u + 1} R
-          (ContinuousMonoidHom.toContinuousMonoidHom ψ)).mapDerivedCategoryPlus :=
+          (ContinuousMonoidHom.ofClass ψ)).mapDerivedCategoryPlus :=
   haveI := Stacks.ContinuousCohomology.enoughInjectives.{0, u + 1, 0} R Γ
   haveI := Stacks.ContinuousCohomology.enoughInjectives.{0, u + 1, 0} R Γ'
   haveI := Stacks.ContinuousCohomology.enoughInjectives.{0, u, u + 1} R Q'
@@ -196,7 +196,7 @@ def derivedKernelInvariantsResIso :
     Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
       (continuousModuleRes.{0, u + 1, u + 1} R φ₀)
       (kernelInvariantsFunctor.{0, u + 1, u, u + 1} R π' hπ' ⋙
-        continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.toContinuousMonoidHom ψ))
+        continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ))
       (fun I hI ↦ by
         have : (continuousModuleRes.{0, u + 1, u + 1} R φ₀).PreservesInjectiveObjects :=
           Functor.preservesInjectiveObjects_of_isEquivalence
@@ -210,12 +210,12 @@ def derivedKernelInvariantsResIso :
     Functor.isoWhiskerLeft _
       (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
           (kernelInvariantsFunctor.{0, u + 1, u, u + 1} R π' hπ')
-          (continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.toContinuousMonoidHom ψ))
+          (continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ))
           (fun _ _ ↦ (continuousModuleRes.{0, u, u + 1} R
-            (ContinuousMonoidHom.toContinuousMonoidHom ψ)).rightAcyclic_of_exact _) ≪≫
+            (ContinuousMonoidHom.ofClass ψ)).rightAcyclic_of_exact _) ≪≫
         Functor.isoWhiskerLeft _
           (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
-            (continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.toContinuousMonoidHom ψ))))
+            (continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ))))
 
 end Kernel
 

@@ -86,11 +86,11 @@ theorem isIso_of_isIso_geometricModuleStalk_quasicoherent
     {M N : QuasicoherentSheaves.{u, u} B S hS X hX} (φ : M ⟶ N)
     (hφ : ∀ x : GeometricPoint B S hS X,
       IsIso ((geometricModuleStalkFunctor B S hS X hX (structureRingSheafOfSite B S hS X hX) x).map
-        ((ObjectProperty.ι _).map φ))) :
+        ((ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite _)).map φ))) :
     IsIso φ :=
   have : IsIso ((ObjectProperty.ι _).map φ) :=
-    isIso_of_isIso_geometricModuleStalk B S hS X hX
-      (structureRingSheafOfSite B S hS X hX) ((ObjectProperty.ι _).map φ) hφ
+    isIso_of_isIso_geometricModuleStalk B S hS X hX (structureRingSheafOfSite B S hS X hX)
+      ((ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite _)).map φ) hφ
   isIso_of_reflects_iso φ (ObjectProperty.ι _)
 
 /-- **The geometric module stalk of a kernel is the kernel of the geometric module stalks.**

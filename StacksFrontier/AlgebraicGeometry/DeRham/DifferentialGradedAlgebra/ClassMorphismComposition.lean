@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGraded
 public import StacksFrontier.AlgebraicGeometry.DeRham.LerayHirsch.GlobalCohomology
 public import StacksFrontier.AlgebraicGeometry.DeRham.CupProduct.CupProductOnCohomology
 public import StacksFrontier.CategoryTheory.Shift.ShiftedHomIterate
+import StacksFrontier.CategoryTheory.Shift.ShiftedHomConj
 import StacksCore.Tactic.StacksAttribute
 
 /-!
@@ -94,22 +95,50 @@ end Stacks.Cohomology.RealizationShift
 
 namespace SheafOfModules.DifferentialGradedModule
 
+/-- If `c = F(t) ≫ r₁ ≫ r₂ ≫ r₃ ≫ S(a)` and `a ≫ b = 𝟙`, then `a ≫ F(g ≫ t) ≫ r₁ ≫ r₂ ≫ r₃` is
+`a ≫ (F(g) ≫ c) ≫ S(b)`. -/
+private theorem comp_map_comp_eq {D E : Type*} [Category* D] [Category* E] (F : D ⥤ E)
+    (S : E ⥤ E) {P Q R : D} {U V W : E} (a : U ⟶ F.obj P) (b : F.obj P ⟶ U) (g : P ⟶ Q)
+    (t : Q ⟶ R) (r₁ : F.obj R ⟶ V) (r₂ : V ⟶ W) (r₃ : W ⟶ S.obj U)
+    (c : F.obj Q ⟶ S.obj (F.obj P)) (hc : c = F.map t ≫ r₁ ≫ r₂ ≫ r₃ ≫ S.map a)
+    (hab : a ≫ b = 𝟙 U) :
+    a ≫ F.map (g ≫ t) ≫ r₁ ≫ r₂ ≫ r₃ = a ≫ (F.map g ≫ c) ≫ S.map b := by
+  rw [hc, Functor.map_comp]
+  simp only [Category.assoc, ← S.map_comp, hab, S.map_id, Category.comp_id]
+
+/-- If `f' = e⁻¹ ≫ f ≫ S(e)`, then `f = e ≫ f' ≫ S(e⁻¹)`. -/
+private theorem eq_hom_comp_comp_map_inv {C : Type*} [Category* C] (S : C ⥤ C) {P Q : C}
+    (e : P ≅ Q) (f : P ⟶ S.obj P) (f' : Q ⟶ S.obj Q) (hf : f' = e.inv ≫ f ≫ S.map e.hom) :
+    f = e.hom ≫ f' ≫ S.map e.inv := by
+  simp [hf]
+
+/-- Conjugating the identity in degree zero by an isomorphism gives the identity. -/
+private theorem inv_comp_mk₀_comp_map_hom {C : Type*} [Category* C] [HasShift C ℤ] {P Q : C}
+    (e : P ≅ Q) (m₀ : ℤ) (hm₀ : m₀ = 0) {f : P ⟶ P} (hf : f = 𝟙 P) :
+    e.inv ≫ ShiftedHom.mk₀ m₀ hm₀ f ≫ e.hom⟦m₀⟧' = ShiftedHom.mk₀ m₀ hm₀ (𝟙 Q) := by
+  simp [hf, ShiftedHom.mk₀, ← NatTrans.naturality]
+
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   (M : DifferentialGradedModule.{u, u, u} A)
 
 /-- **Forgetting the action on a morphism `M ⟶ M[n]` of `D(A, d)` is applying the forgetful
-functor and its commutation with the translation.** -/
+functor and its commutation with the translation** (`CategoryTheory.ShiftedHom.map`), read through
+the identification `Localization.Lifting.iso` of `toDerivedCategory A ⋙ derivedForget A` with
+`homotopyForget A` at both ends. -/
 theorem derivedForgetShiftedHom_eq (n : ℤ)
     (g : (toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M) ⟶
         ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦n⟧) :
     derivedForgetShiftedHom A M n g =
-      (derivedForget.{u + 1, u, u, u} A).map g ≫
-        ((derivedForget.{u + 1, u, u, u} A).commShiftIso n).hom.app
-          ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M)) := by
-  rw [derivedForget_commShiftIso_hom_app_quotient]
-  exact (congrArg (· ≫ _) ((derivedForget.{u + 1, u, u, u} A).map_comp _ _)).trans
-    (Category.assoc _ _ _)
+      (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
+          (homotopyForget.{u + 1, u, u, u} A) (derivedForget.{u + 1, u, u, u} A)).inv.app
+          ((HomotopyCategory.quotient A).obj M) ≫
+        ShiftedHom.map g (derivedForget.{u + 1, u, u, u} A) ≫
+        ((Localization.Lifting.iso (toDerivedCategory.{u, u, u} A)
+          (quasiIsomorphisms.{u, u, u} A) (homotopyForget.{u + 1, u, u, u} A)
+          (derivedForget.{u + 1, u, u, u} A)).hom.app ((HomotopyCategory.quotient A).obj M))⟦n⟧' :=
+  comp_map_comp_eq (derivedForget.{u + 1, u, u, u} A) (shiftFunctor _ n) _ _ g _ _ _ _ _
+    (derivedForget_commShiftIso_hom_app_quotient A n M) (Iso.inv_hom_id_app _ _)
 
 /-- **Forgetting the action is compatible with the composition of shifted morphisms.** -/
 theorem derivedForgetShiftedHom_comp {n m k : ℤ}
@@ -120,16 +149,22 @@ theorem derivedForgetShiftedHom_comp {n m k : ℤ}
     (h : m + n = k) :
     derivedForgetShiftedHom A M k (ShiftedHom.comp g₁ g₂ h) =
       ShiftedHom.comp (derivedForgetShiftedHom A M n g₁) (derivedForgetShiftedHom A M m g₂) h := by
-  rw [derivedForgetShiftedHom_eq, derivedForgetShiftedHom_eq, derivedForgetShiftedHom_eq]
-  exact ShiftedHom.map_comp g₁ g₂ h (derivedForget.{u + 1, u, u, u} A)
+  rw [derivedForgetShiftedHom_eq, derivedForgetShiftedHom_eq A M n g₁]
+  refine ShiftedHom.conj_map_comp (derivedForget.{u + 1, u, u, u} A)
+    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _)
+    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _)
+    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _) g₁ g₂ _
+    (eq_hom_comp_comp_map_inv _ _ _ _ ?_) h
+  exact derivedForgetShiftedHom_eq A M m g₂
 
 /-- **Forgetting the action of the identity in degree zero gives the identity.** -/
 theorem derivedForgetShiftedHom_mk₀_id (m₀ : ℤ) (hm₀ : m₀ = 0) :
     derivedForgetShiftedHom A M m₀ (ShiftedHom.mk₀ m₀ hm₀ (𝟙 _)) =
       ShiftedHom.mk₀ m₀ hm₀ (𝟙 _) := by
-  rw [derivedForgetShiftedHom_eq]
-  exact (ShiftedHom.map_mk₀ m₀ hm₀ (𝟙 _) (derivedForget.{u + 1, u, u, u} A)).trans
-    (congrArg (ShiftedHom.mk₀ m₀ hm₀) ((derivedForget.{u + 1, u, u, u} A).map_id _))
+  rw [derivedForgetShiftedHom_eq, ShiftedHom.map_mk₀]
+  exact inv_comp_mk₀_comp_map_hom
+    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _) m₀ hm₀
+    ((derivedForget.{u + 1, u, u, u} A).map_id _)
 
 end SheafOfModules.DifferentialGradedModule
 

@@ -266,8 +266,7 @@ theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : 
     (DerivedCategory.Plus.truncGELTIsoHomologyFunctorCompSingleFunctor 1).app X
   have : IsIso ((etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) i).unit.app A₃) := by
     have hN : IsUnit ((ℓ : ℤ) : Γ(Xbar, ⊤)) := by
-      have := Purity.isUnit_natCast_globalSections_of_over (k := k) (ℓ := ℓ) (fbar ≫ q) hℓ
-      simpa using this
+      exact_mod_cast Purity.isUnit_natCast_globalSections_of_over (k := k) (ℓ := ℓ) (fbar ≫ q) hℓ
     have hu1 := Purity.isIso_unit_rightDerived_directImage_of_isOpenImmersion (NeZero.pos ℓ) hN j
       i hj ((etaleModuleRestriction.{u, 0} (ZMod ℓ) j).obj H) 1 one_pos
     let e := (Stacks.DerivedIndexing.rightDerivedIso

@@ -150,7 +150,7 @@ theorem Presentation.coe_cotangentDeterminantBasis_apply
           ExteriorAlgebra B P.toExtension.CotangentSpace) =
       ExteriorAlgebra.ιMulti B n P.cotangentSpaceBasis := by
   rw [Presentation.cotangentDeterminantBasis, ProjectiveDeterminant.basisHom_apply,
-    LinearEquiv.coe_coe, ProjectiveDeterminant.coe_basisEquiv_apply, hx,
+    LinearEquiv.coe_toLinearMap, ProjectiveDeterminant.coe_basisEquiv_apply, hx,
     ExteriorAlgebra.map_apply_ιMulti]
   congr 1
   funext j

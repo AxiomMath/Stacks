@@ -211,7 +211,7 @@ theorem exists_radical_of_separating_witness (hfin : Module.Finite R S)
       ⟨hQp, ⟨hQcomap.symm⟩⟩
     have hQne : Q ≠ q := fun hQeq => hy₀ (hQeq ▸ hQge hy₀Ann)
     exact hsep Q hQF hQne (hQp.mem_of_pow_mem t (hQge hxtAnn))
-  rw [IsConcreteLE.not_le_iff_exists] at hclaim
+  rw [not_le_iff_exists_mem_notMem] at hclaim
   obtain ⟨s', hs'Ann, hs'p⟩ := hclaim
   rw [Ideal.mem_comap] at hs'Ann hs'p
   refine ⟨s', hs'p, n₀, ?_⟩

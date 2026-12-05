@@ -76,7 +76,7 @@ lemma descent_image_mod_jacobson_le
       e.toRingEquiv.toRingHom e.toRingEquiv.surjective
   have htor : Module.IsTorsionBySet S (P ⧸ Q) (↑J) := by
     intro q j
-    refine Quotient.inductionOn' q fun p => ?_
+    refine Quotient.inductionOn q fun p => ?_
     change (j : S) • (Submodule.Quotient.mk p : P ⧸ Q) = 0
     rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
     exact Submodule.smul_mem_smul j.property trivial

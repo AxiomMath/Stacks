@@ -103,7 +103,7 @@ def chartPullbackTwistedInverseImageIso
     ObjectProperty.isoMk _
       (((Scheme.Modules.restrictFunctor (chartι A n)).mapDerivedCategorySingleFunctor
           (-(n : ℤ))).app (twist A n (-(n : ℤ) - 1)) ≪≫
-        (DerivedCategory.singleFunctor _ (-(n : ℤ))).mapIso
+        (DerivedCategory.singleFunctor (chartOpen A n).toScheme.Modules (-(n : ℤ))).mapIso
           (twistRestrictChartIsoUnit A n (-(n : ℤ) - 1)) ≪≫
         (((DerivedCategory.singleFunctors _).shiftIso (n : ℤ) (-(n : ℤ)) 0 (by omega)).app
           _).symm ≪≫

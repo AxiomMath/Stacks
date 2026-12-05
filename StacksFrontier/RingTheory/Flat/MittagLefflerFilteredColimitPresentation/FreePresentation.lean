@@ -406,7 +406,7 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
   let hstAA'S : IsScalarTower A A' S := IsScalarTower.of_compHom A A' S
   have : Module.Free A' S := hfreeA'
   let eAA : A' ≃ₐ[A] A :=
-    { eA.symm with commutes' := fun a => eA.symm_apply_apply a }
+    AlgEquiv.ofCommutes eA.symm fun a => eA.symm_apply_apply a
   have hfreeA : Module.Free A S :=
     @free_of_henselian_scalar_equiv A A' _ _ _ _ _ instModAS _ hstAA'S eAA hfreeA'
   let : Algebra A Γ(Z, ⊤) := ((α ≫ ψ).hom.comp eA.toRingHom).toAlgebra

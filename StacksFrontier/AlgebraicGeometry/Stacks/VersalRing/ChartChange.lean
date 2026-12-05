@@ -609,7 +609,7 @@ noncomputable def completeOpenRebaseHom
     completeOpenRebase iΛ iΛ' hiΛ' hclosed A ⟶
       completeOpenRebase iΛ iΛ' hiΛ' hclosed B := by
   letI := hiΛ'
-  refine ⟨AlgHom.mk f.hom.toRingHom ?_, f.isLocal, f.residue_comm⟩
+  refine ⟨{ f.hom.toRingHom with commutes' := ?_ }, f.isLocal, f.residue_comm⟩
   have h := ringHom_comp_eq_of_spec_over iΛ'
     (algebraMap Λ' (completeOpenRebase iΛ iΛ' hiΛ' hclosed A))
     (algebraMap Λ' (completeOpenRebase iΛ iΛ' hiΛ' hclosed B)) f.hom.toRingHom ?_

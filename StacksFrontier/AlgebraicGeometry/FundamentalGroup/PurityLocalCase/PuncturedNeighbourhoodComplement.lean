@@ -210,7 +210,7 @@ theorem eq_of_le_of_notMem_principalIdeal {W : S.X.Opens} (hW : S.IsNeighbourhoo
       ((IsLocalRing.maximalIdeal S.A).map (Ideal.Quotient.mk p.asIdeal)).height ≤ 1 :=
     Ideal.map_height_le_one_of_mem_minimalPrimes (S.closedPoint_mem_minimalPrimes hW hpW)
   have hqne : q.asIdeal.map (Ideal.Quotient.mk p.asIdeal) ≠ ⊥ := by
-    obtain ⟨a, haq, hap⟩ := IsConcreteLE.exists_of_lt hlt
+    obtain ⟨a, haq, hap⟩ := exists_mem_notMem_of_lt hlt
     intro hbot
     exact hap ((Ideal.Quotient.eq_zero_iff_mem).1
       (by simpa [hbot] using Ideal.mem_map_of_mem (Ideal.Quotient.mk p.asIdeal) haq))

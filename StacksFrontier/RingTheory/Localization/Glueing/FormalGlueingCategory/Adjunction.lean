@@ -208,7 +208,6 @@ open CategoryTheory
 public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace FormalGlueing
 
 universe u v w
@@ -358,7 +357,7 @@ private theorem constructionCanonicalAlpha_mk
     (TensorProduct.map LinearMap.id e.toLinearMap) _
   rw [C.canonicalAlpha N i n s]
   simp only [TensorProduct.map_tmul, LinearMap.id_coe, id_eq,
-    LinearEquiv.coe_coe, he]
+    LinearEquiv.coe_toLinearMap, he]
 
 private theorem constructionCanonicalAlphaIJ_mk
     (C : ModuleGlueingConstruction.{u, v, w} S f)
@@ -382,7 +381,7 @@ private theorem constructionCanonicalAlphaIJ_mk
   apply (LocalizedModule.map_injective (cechSub f {i}) e.toLinearMap e.injective)
   change (localizedMap f {i} e.toLinearMap) _ =
     (localizedMap f {i} e.toLinearMap) _
-  rw [C.canonicalAlphaIJ N i j n, localizedMap_mk, LinearEquiv.coe_coe, he]
+  rw [C.canonicalAlphaIJ N i j n, localizedMap_mk, LinearEquiv.coe_toLinearMap, he]
 
 private theorem tensor_ext {A B M L P : Type*} [CommRing A] [CommRing B]
     [Algebra A B] [AddCommGroup M] [Module A M]
@@ -408,7 +407,7 @@ private theorem localized_ext {A M L P : Type*} [CommRing A]
   have hh : g.comp e.symm.toLinearMap = h.comp e.symm.toLinearMap :=
     IsLocalizedModule.ext T (LocalizedModule.mkLinearMap T M) hu (LinearMap.ext he)
   ext l
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     using DFunLike.congr_fun hh (e l)
 
 private noncomputable def glueMapOfSection
@@ -431,7 +430,7 @@ private noncomputable def glueMapOfSection
             (LocalizedModule.mkLinearMap (Submonoid.powers (algebraMap R S (f i))) _)) := by
       apply tensor_ext (C.canonicalGeneric N)
       intro n
-      dsimp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      dsimp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       rw [genericOfSection_apply, constructionCanonicalAlpha_mk]
       change X.alpha i _ = (1 : S) ⊗ₜ[R] (localOfSection S f C N X h i _)
       rw [localOfSection_apply]

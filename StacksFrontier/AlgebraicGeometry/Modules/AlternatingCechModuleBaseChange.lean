@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import StacksFrontier.AlgebraicGeometry.Modules.AlternatingCechModuleBaseRing
 public import StacksFrontier.AlgebraicGeometry.Modules.AlternatingCechModuleFlat
 public import StacksFrontier.AlgebraicGeometry.Modules.AlternatingCechModuleSectionsBaseChange

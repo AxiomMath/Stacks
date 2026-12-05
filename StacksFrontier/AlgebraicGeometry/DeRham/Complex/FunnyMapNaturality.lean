@@ -186,7 +186,7 @@ theorem funnyMap_naturality
       _root_.sum_apply, _root_.sum_apply, map_sum]
     apply Finset.sum_congr rfl
     intro σ _
-    induction σ using Quotient.inductionOn' with
+    induction σ using Quotient.inductionOn with
     | _ σ =>
         rw [AlternatingMap.domCoprod.summand_mk'',
           AlternatingMap.domCoprod.summand_mk'']

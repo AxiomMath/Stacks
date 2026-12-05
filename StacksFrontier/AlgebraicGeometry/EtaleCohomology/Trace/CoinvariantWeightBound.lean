@@ -71,10 +71,11 @@ public theorem norm_le_pow_of_isRoot_charpoly_kronPowMatrix [IsAlgClosed K] (ι 
   | succ j ih =>
     change (Matrix.reindex finProdFinEquiv finProdFinEquiv
       (kronPowMatrix A j ⊗ₖ A)).charpoly.IsRoot c at hc
-    rw [Matrix.charpoly_reindex, ← Matrix.charpoly_toLin',
+    rw [Matrix.charpoly_reindex, ← Matrix.charpoly_mulVecLin, ← Matrix.toLin'_apply',
       ← Module.End.hasEigenvalue_iff_isRoot_charpoly] at hc
     obtain ⟨μ, ν, hμ, hν, rfl⟩ := exists_eq_mul_of_hasEigenvalue_kronecker hc
-    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_toLin'] at hμ hν
+    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.toLin'_apply',
+      Matrix.charpoly_mulVecLin] at hμ hν
     rw [map_mul, norm_mul, pow_succ]
     exact mul_le_mul (ih μ hμ) (hA ν hν) (norm_nonneg _) (pow_nonneg hT j)
 
@@ -290,10 +291,10 @@ public theorem norm_pow_le_of_isRoot_coinvariantsFrobenius (ι : K →+* ℂ) (H
     refine (vecMul_eq_inv_smul_of_vecMul_mul_eq hw0 ?_ hzw).2
     rw [← map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, map_one, Matrix.vecMul_one]
   have heig : (X (z : Matrix _ _ K)).charpoly.IsRoot (((μ⁻¹ ^ κ) ^ ℓ ^ N)⁻¹) := by
-    rw [← Matrix.charpoly_transpose, ← Matrix.charpoly_toLin',
+    rw [← Matrix.charpoly_transpose, ← Matrix.charpoly_mulVecLin,
       ← Module.End.hasEigenvalue_iff_isRoot_charpoly]
     refine Module.End.hasEigenvalue_of_hasEigenvector (x := w) ⟨?_, hw0⟩
-    rwa [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply, Matrix.mulVec_transpose]
+    rwa [Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply, Matrix.mulVec_transpose]
   have hbound := norm_le_pow_of_isRoot_charpoly_kronPowMatrix ι hT hTz i _ heig
   have hval : ((μ⁻¹ ^ κ) ^ ℓ ^ N)⁻¹ = μ ^ (κ * ℓ ^ N) := by
     rw [← pow_mul, inv_pow, inv_inv]

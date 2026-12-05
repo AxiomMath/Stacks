@@ -149,38 +149,37 @@ private theorem surjective_linearCombination_tmul_relation {T : Type*} [CommRing
 
 /-- If `ψ ∘ J` is multiplication by `a` and `a` becomes a unit in `T`, then the matrix `J`
 becomes injective over `T`. -/
-private theorem injective_toLin'_map_of_comp_eq_lsmul {B T : Type*} [CommRing B] [CommRing T]
-    [Algebra B T] {m n : Type*} [Fintype m] [Finite n] [DecidableEq m]
+private theorem injective_mulVecLin_map_of_comp_eq_lsmul {B T : Type*} [CommRing B] [CommRing T]
+    [Algebra B T] {m n : Type*} [Fintype m] [Finite n]
     {J : Matrix n m B} {ψ : (n → B) →ₗ[B] (m → B)} {a : B}
-    (hψ : ψ ∘ₗ Matrix.toLin' J = LinearMap.lsmul B (m → B) a)
+    (hψ : ψ ∘ₗ J.mulVecLin = LinearMap.lsmul B (m → B) a)
     (ha : IsUnit (algebraMap B T a)) :
-    Function.Injective (Matrix.toLin' (J.map (algebraMap B T))) := by
+    Function.Injective (J.map (algebraMap B T)).mulVecLin := by
   classical
   have := Fintype.ofFinite n
   let JU := Pi.basisFun B m
   let JV := Pi.basisFun B n
   let ψT := (LinearMap.toMatrix JV JU ψ).map (algebraMap B T)
-  have hJ : LinearMap.toMatrix JU JV (Matrix.toLin' J) = J := by
+  have hJ : LinearMap.toMatrix JU JV J.mulVecLin = J := by
     ext i j
-    simp [JU, JV, Matrix.toLin'_apply, Matrix.mulVec_single]
+    simp [JU, JV, Matrix.mulVec_single]
   have hψJ : LinearMap.toMatrix JV JU ψ * J = Matrix.diagonal fun _ => a := by
-    have hmat := LinearMap.toMatrix_comp JU JV JU ψ (Matrix.toLin' J)
+    have hmat := LinearMap.toMatrix_comp JU JV JU ψ J.mulVecLin
     rw [hJ, hψ] at hmat
     have hdiag : LinearMap.toMatrix JU JU (LinearMap.lsmul B (m → B) a) =
         Matrix.diagonal fun _ => a := by
       ext i j
       simp [JU, LinearMap.lsmul_apply, Matrix.diagonal_apply, Pi.single_apply]
     exact hmat.symm.trans hdiag
-  have hcomp : Matrix.toLin' ψT ∘ₗ Matrix.toLin' (J.map (algebraMap B T)) =
+  have hcomp : ψT.mulVecLin ∘ₗ (J.map (algebraMap B T)).mulVecLin =
       LinearMap.lsmul T (m → T) (algebraMap B T a) := by
-    rw [← Matrix.toLin'_mul, ← Matrix.map_mul, hψJ, Matrix.diagonal_map (map_zero _)]
+    rw [← Matrix.mulVecLin_mul, ← Matrix.map_mul, hψJ, Matrix.diagonal_map (map_zero _)]
     ext x i
-    simp [Matrix.toLin'_apply, Matrix.mulVec, Matrix.diagonal_apply,
-      LinearMap.lsmul_apply, dotProduct]
+    simp [Matrix.mulVec, Matrix.diagonal_apply, LinearMap.lsmul_apply, dotProduct]
   intro x y hxy
-  have h : (Matrix.toLin' ψT ∘ₗ Matrix.toLin' (J.map (algebraMap B T))) x =
-      (Matrix.toLin' ψT ∘ₗ Matrix.toLin' (J.map (algebraMap B T))) y :=
-    congrArg (Matrix.toLin' ψT) hxy
+  have h : (ψT.mulVecLin ∘ₗ (J.map (algebraMap B T)).mulVecLin) x =
+      (ψT.mulVecLin ∘ₗ (J.map (algebraMap B T)).mulVecLin) y :=
+    congrArg ψT.mulVecLin hxy
   rw [hcomp] at h
   exact ha.smul_left_cancel.mp h
 
@@ -194,7 +193,7 @@ private theorem equivFun_comp_cotangentComplex_comp_linearCombination (P : Prese
           Algebra.Extension.Cotangent.mk
             (P := (toAlgebraPresentation P).toGenerators.toExtension)
             ⟨P.f (Fin.castLE hcm j), (toAlgebraPresentation P).relation_mem_ker _⟩)) =
-      Matrix.toLin' ((jacobianMatrix P c hcm).map (algebraMap A T)) := by
+      ((jacobianMatrix P c hcm).map (algebraMap A T)).mulVecLin := by
   classical
   let Q := toAlgebraPresentation P
   let E := Q.toGenerators.toExtension
@@ -217,7 +216,7 @@ private theorem equivFun_comp_cotangentComplex_comp_linearCombination (P : Prese
       (1 : T) ⊗ₜ[A] Algebra.Extension.Cotangent.mk (P := E)
         ⟨P.f (Fin.castLE hcm j), Q.relation_mem_ker _⟩) (Pi.basisFun T (Fin c) j))) i = _
   rw [Pi.basisFun_apply, Fintype.linearCombination_apply_single, one_smul, hcol]
-  simp [Matrix.toLin'_apply, Matrix.mulVec_single, jacobianMatrix]
+  simp [Matrix.mulVec_single, jacobianMatrix]
 
 /-- The localized cotangent module of a presentation realizing the strict
 standardness of `a` is free on the first `c` relations, and the localized cotangent
@@ -263,7 +262,7 @@ private theorem localized_cotangent_free (S : SixStandardnessConditions)
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (hrel j)
   -- The strictly standard equation makes the Jacobian injective after inverting `a`.
   obtain ⟨ψ, hψ⟩ := exists_comp_eq_lsmul_of_eq_sum_jacobianMinor P S.a c hcm hstrict.1
-  have hHinj := injective_toLin'_map_of_comp_eq_lsmul (T := T) hψ haunit
+  have hHinj := injective_mulVecLin_map_of_comp_eq_lsmul (T := T) hψ haunit
   have hFcoord := equivFun_comp_cotangentComplex_comp_linearCombination P c hcm T
   let f := E.cotangentComplex.baseChange T
   let B := (Q.toGenerators.cotangentSpaceBasis.baseChange T).equivFun

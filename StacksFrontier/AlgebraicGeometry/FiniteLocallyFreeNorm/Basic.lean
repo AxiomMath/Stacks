@@ -455,10 +455,10 @@ private lemma finiteProjectiveAlgebraNorm_pushout
   let := l.hom.toAlgebra
   intro _ _ _ _ a
   let e := ((CommRingCat.isPushout_tensorProduct R S A).isoIsPushout S A h.flip)
-  let e' : S ⊗[R] A ≃ₐ[S] B := {
-    __ := e.commRingCatIsoToRingEquiv
-    commutes' s := congr($( (CommRingCat.isPushout_tensorProduct R S A).inl_isoIsPushout_hom
-      S A h.flip) s) }
+  let e' : S ⊗[R] A ≃ₐ[S] B :=
+    AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv fun s =>
+      congr($( (CommRingCat.isPushout_tensorProduct R S A).inl_isoIsPushout_hom
+        S A h.flip) s)
   have hea : e' (1 ⊗ₜ[R] a) = k a :=
     congr($( (CommRingCat.isPushout_tensorProduct R S A).inr_isoIsPushout_hom
       S A h.flip) a)

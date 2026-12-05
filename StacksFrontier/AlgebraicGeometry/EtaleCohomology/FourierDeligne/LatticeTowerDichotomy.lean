@@ -50,14 +50,14 @@ theorem eq_bot_or_exists_pow_smul_mem_of_irreducible {ℓ : O}
     Submodule.span E ((fun v : ι → O => algebraMap O E ∘ v) '' N)
   have hW : ∀ M ∈ S₀, ∀ v ∈ W, M.map (algebraMap O E) *ᵥ v ∈ W := by
     intro M hM v hv
-    have hle : W ≤ W.comap (Matrix.toLin' (M.map (algebraMap O E))) := by
+    have hle : W ≤ W.comap (M.map (algebraMap O E)).mulVecLin := by
       refine Submodule.span_le.2 ?_
       rintro _ ⟨w, hw, rfl⟩
       refine Submodule.subset_span ⟨M *ᵥ w, hN M hM w hw, ?_⟩
       ext i
-      simp only [Function.comp_apply, Matrix.toLin'_apply]
+      simp only [Function.comp_apply, Matrix.mulVecLin_apply]
       exact RingHom.map_mulVec _ _ _ i
-    simpa [Matrix.toLin'_apply] using hle hv
+    simpa [Matrix.mulVecLin_apply] using hle hv
   rcases hirr W hW with h | h
   · left
     refine (Submodule.eq_bot_iff _).2 fun v hv => funext fun i => ?_

@@ -76,8 +76,8 @@ arbitrary `HasExt` universe would have to be transported along
 assumptions are not restrictions: `isGrothendieckAbelian_sheafOnSpace` and
 `isGrothendieckAbelian_sheafOnSlice` discharge both, since a Grothendieck abelian category has
 enough injectives and `Ext`-groups in its morphism universe. They are kept as assumptions
-because `HasExt` is a `Prop`-valued abbreviation and so cannot be found by instance search from
-those theorems.
+because `HasExt` is a `Prop`-valued reducible definition and so cannot be found by instance
+search from those theorems.
 
 Stacks 0DCU numbers seven clauses, the last of which the source splits into (7a) and (7b).
 `zariskiCohomologyComparisonIso` below is clause (1) and carries the tag for it. The remaining

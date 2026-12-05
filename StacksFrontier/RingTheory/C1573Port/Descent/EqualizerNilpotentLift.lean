@@ -819,7 +819,7 @@ def r (k : ℕ) : ↥(E.K ^ k) →+ B ⊗[A] E.P₁ k :=
 theorem r_ε {k : ℕ} (z : D' ⊗[C'] ↥(E.I ^ k)) (hw : E.ε k z ∈ E.K ^ k) :
     E.r k ⟨E.ε k z, hw⟩ = E.r₀ k z := by
   simp only [r, AddMonoidHom.coe_comp, LinearMap.toAddMonoidHom_coe, Function.comp_apply,
-    LinearMap.coe_comp, LinearEquiv.coe_coe]
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   congr 1
   rw [LinearEquiv.symm_apply_eq]
   rfl
@@ -828,7 +828,7 @@ theorem r_ε {k : ℕ} (z : D' ⊗[C'] ↥(E.I ^ k)) (hw : E.ε k z ∈ E.K ^ k)
 theorem r_smul {k : ℕ} (d : D') (w : ↥(E.K ^ k)) :
     E.r k (d • w) = E.act k (E.τ (E.σ d)) (E.r k w) := by
   simp only [r, AddMonoidHom.coe_comp, LinearMap.toAddMonoidHom_coe, Function.comp_apply,
-    LinearMap.coe_comp, LinearEquiv.coe_coe, map_smul]
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, map_smul]
   exact E.r₀_smul d _
 
 /-- The map `r` vanishes on `JD'^{k+1}`. -/

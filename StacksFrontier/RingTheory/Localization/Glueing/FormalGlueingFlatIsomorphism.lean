@@ -628,7 +628,7 @@ private theorem exists_factor_of_ker_le
   refine ⟨((LinearMap.ker f).liftQ g hfg).comp
     (f.quotKerEquivOfSurjective hf).symm.toLinearMap, ?_⟩
   ext a
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
 
 /-- A map from a power of the ideal descends, modulo a map extending to the ring. -/

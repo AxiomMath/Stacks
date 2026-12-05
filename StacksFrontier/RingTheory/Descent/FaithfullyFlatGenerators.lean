@@ -49,14 +49,14 @@ theorem exists_finsupp_surjective_of_span_tensorProduct_eq_top {s : Set (T ⊗[R
   let f₀ : ((Σ i : s, Fin (k i)) →₀ R) →ₗ[R] M :=
     Finsupp.linearCombination R fun p : Σ i : s, Fin (k i) ↦ m p.1 p.2
   refine ⟨Σ i : s, Fin (k i), f₀, ?_, ?_⟩
-  · have hsurj : Function.Surjective (AlgebraTensorModule.lTensor T T f₀) := by
+  · have hsurj : Function.Surjective (f₀.baseChange T) := by
       rw [← LinearMap.range_eq_top, eq_top_iff, ← hs, Submodule.span_le]
       intro x hx
       refine ⟨∑ j : Fin (k ⟨x, hx⟩), t ⟨x, hx⟩ j ⊗ₜ Finsupp.single ⟨⟨x, hx⟩, j⟩ 1, ?_⟩
-      simp only [map_sum, AlgebraTensorModule.lTensor_tmul, f₀, Finsupp.linearCombination_single,
+      simp only [map_sum, LinearMap.baseChange_tmul, f₀, Finsupp.linearCombination_single,
         one_smul]
       exact (h ⟨x, hx⟩).symm
-    rwa [← Module.FaithfullyFlat.lTensor_surjective_iff_surjective _ T]
+    exact (LinearMap.baseChange_surjective_iff _ _).mp hsurj
   · rw [mk_sigma]
     refine (sum_le_sum _ (fun _ ↦ ℵ₀) fun _ ↦ by simp).trans ?_
     rw [sum_const, lift_aleph0, lift_uzero]

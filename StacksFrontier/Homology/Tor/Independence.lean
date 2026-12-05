@@ -281,12 +281,12 @@ public theorem isIso_torExtensionMap_of_flat_sameUniverse
   let a : A →ₐ[R] A₁ := Algebra.TensorProduct.includeRight
   let b : B →ₐ[R] B₁ := Algebra.TensorProduct.includeRight
   let a' : A₁ →ₐ[R'] A' :=
-    { __ := Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R R' A') fA
-        (fun _ _ ↦ Commute.all _ _)
+    { __ := (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R R' A') fA
+        (fun _ _ ↦ Commute.all _ _)).toRingHom
       commutes' r := by simp [A₁] }
   let b' : B₁ →ₐ[R'] B' :=
-    { __ := Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R R' B') fB
-        (fun _ _ ↦ Commute.all _ _)
+    { __ := (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R R' B') fB
+        (fun _ _ ↦ Commute.all _ _)).toRingHom
       commutes' r := by simp [B₁] }
   have ha' : a'.toRingHom.Flat := flat_lift_swap fA _ hA'
   have hb' : b'.toRingHom.Flat := hB'

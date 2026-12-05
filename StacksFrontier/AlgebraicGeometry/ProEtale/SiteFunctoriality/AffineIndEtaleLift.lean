@@ -868,9 +868,6 @@ private lemma quotientLiftCounit_spec_isPullback
   exact isPullback_SpecMap_of_isPushout
     C.obj.hom b t V.obj.hom (quotientLiftCounit_isPushout I adj V)
 
-set_option maxHeartbeats 1000000 in
--- the components are built from pushout and adjunction data whose elaboration
--- exceeds the default heartbeat limit
 set_option backward.isDefEq.respectTransparency false in
 /-- The natural map from an affine ind-étale object over `Z` into its lift over `X`. -/
 public noncomputable def closedFiberInclusion (i : Z ⟶ X)
@@ -926,8 +923,6 @@ public noncomputable def closedFiberInclusion (i : Z ⟶ X)
       rw [hbounded]
       dsimp [affineIndEtaleLiftRawOver, affineIndEtaleLiftRawOverSpec, affineIndEtaleLiftAlgebra,
         specIndEtaleOver, g, f₀, f₁, affineIndEtaleGlobalSections, rebaseIndEtaleAlongIso]
-      apply Spec.homEquiv.injective
-      rfl
     change fS ≫ SW.isoSpec.hom ≫ Scheme.Spec.map tW.op =
       SV.isoSpec.hom ≫ Scheme.Spec.map tV.op ≫
         (affineIndEtaleLift B i ⋙ AffineIndEtaleProetale.inclusion B X ⋙
@@ -948,7 +943,6 @@ public noncomputable def closedFiberInclusion (i : Z ⟶ X)
             have hSpec := congrArg (fun k => Scheme.Spec.map k.op) h.symm
             have hf : Under.Hom.right f₁.hom = fS.appTop := by
               dsimp [f₁, f₀, fS, affineIndEtaleGlobalSections, rebaseIndEtaleAlongIso]
-              rfl
             have hg : Under.Hom.right g.hom = g.hom.right := rfl
             have hSpec' := congrArg (fun q => SV.isoSpec.hom ≫ q) hSpec
             rw [hf, hg] at hSpec'
@@ -1442,8 +1436,7 @@ public noncomputable def rebaseIndEtaleAlongIso_fullyFaithful
     dsimp [b]
     infer_instance
   have hsrc : Psrc.ι.FullyFaithful := Psrc.fullyFaithfulι
-  have hmap : (Under.map b).FullyFaithful :=
-    (Under.mapIso (asIso b)).fullyFaithfulFunctor
+  have hmap : (Under.map b).FullyFaithful := (Under.mapIso e.symm).fullyFaithfulFunctor
   haveI : (Psrc.ι ⋙ Under.map b).FullyFaithful := hsrc.comp hmap
   haveI : Ptar.ι.Faithful := Ptar.faithful_ι
   have hGincl : (G ⋙ Ptar.ι).FullyFaithful := by
@@ -1489,8 +1482,6 @@ private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
       rw [hbounded]
       dsimp [affineIndEtaleLiftRawOver, affineIndEtaleLiftRawOverSpec, affineIndEtaleLiftAlgebra,
         specIndEtaleOver, g, f₀, f₁, affineIndEtaleGlobalSections, rebaseIndEtaleAlongIso]
-      apply Spec.homEquiv.injective
-      rfl
     have htop := congrArg Scheme.Hom.appTop hmap
     simp only [Functor.comp_map, Functor.op_map,
       CategoryTheory.unop_comp, ObjectProperty.FullSubcategory.comp_hom,
@@ -1509,9 +1500,6 @@ private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
       (Scheme.ΓSpecIso_naturality g.hom.right)).symm
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 10000000 in
--- the naturality proof unfolds the quotient base change through pullbacks of affine
--- schemes, which exceeds the default heartbeat limit
 private noncomputable def affineIndEtaleBaseChangeSiteRingCommutingIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
     [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
@@ -1688,9 +1676,6 @@ private def homEquivPostcomposeIso {C : Type*} [Category C]
   left_inv f := by simp
   right_inv f := by simp
 
-set_option maxHeartbeats 1000000 in
--- assembling the adjunction from the ring-level adjunction unfolds large `let`-bound
--- functor composites, which exceeds the default heartbeat limit
 /-- The lift is left adjoint to base change. -/
 @[stacks 09BK]
 public theorem affineIndEtaleLift_adj_baseChange :

@@ -89,7 +89,7 @@ theorem ord_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S)
     Ring.ord S (e x) = Ring.ord R x := by
   let : Algebra R S := e.toRingHom.toAlgebra
   have hE : (R ⧸ Ideal.span {x}) ≃ₐ[R] (S ⧸ Ideal.span {e x}) :=
-    Ideal.quotientEquivAlg _ _ { e with commutes' := fun _ => rfl }
+    Ideal.quotientEquivAlg _ _ (AlgEquiv.ofCommutes e fun _ => rfl)
       (by
         simp only [Ideal.map_span, Set.image_singleton]
         rfl)
@@ -185,7 +185,7 @@ ring of the semilocalization of `C` at `𝔮` at the maximal ideal `v`. -/
 noncomputable def fibreLocalizationAlgEquiv :
     Localization.AtPrime (v.asIdeal.under C) ≃ₐ[Localization.AtPrime q.asIdeal]
       Localization.AtPrime v.asIdeal :=
-  AlgEquiv.ofRingEquiv (f := (localizationAtPrimeUnderAlgEquiv B C q v).toRingEquiv) <| by
+  AlgEquiv.ofCommutes (localizationAtPrimeUnderAlgEquiv B C q v).toRingEquiv <| by
     refine DFunLike.congr_fun (IsLocalization.ringHom_ext (S := Localization.AtPrime q.asIdeal)
       q.asIdeal.primeCompl
       (j := (localizationAtPrimeUnderAlgEquiv B C q v).toAlgHom.toRingHom.comp

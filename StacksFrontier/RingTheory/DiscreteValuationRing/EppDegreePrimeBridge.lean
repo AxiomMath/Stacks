@@ -124,7 +124,7 @@ noncomputable def reducedTensorPiEquivOfRight
   letI : Algebra K₁ (L ⊗[K] K₁) := Algebra.TensorProduct.rightAlgebra
   letI : Algebra K₁ (ReducedTensorTower.Reduction (L ⊗[K] K₁)) :=
     Ideal.Quotient.algebra K₁
-  refine { __ := decomp.toRingEquiv, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes decomp.toRingEquiv ?_
   intro a
   ext i
   have h := hright i a

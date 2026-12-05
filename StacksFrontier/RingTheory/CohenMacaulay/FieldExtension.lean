@@ -5,6 +5,7 @@ import Mathlib.Tactic.Polynomial.Basic
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.FieldTheory.FinTrdeg
+import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 import Mathlib.Tactic.ENatToNat
 import Std.Tactic.BVDecide.Normalize.Prop
 
@@ -51,7 +52,7 @@ they are true.
   Of the two alternatives offered by 00R5 it is the *second*, `dim B_𝔮 ≤ dim G_𝔭`, that is
   available: `B_𝔮` need not be finite over `G_𝔭`, even though `B` is finite over `G`. That
   inequality is an inequality of heights, and it holds because `Spec B → Spec G` is strictly
-  monotone for an integral algebra (`Ideal.IsIntegral.comap_lt_comap`).
+  monotone for an integral algebra (`Ideal.IsIntegral.under_lt_under`).
 
 ## Main results
 
@@ -196,7 +197,16 @@ private lemma cancelBaseChange_comp_includeRight {k K : Type*} [Field k] [Field 
         ((Algebra.TensorProduct.includeRight (R := ↥F) (A := K)
           (B := ↥F ⊗[k] L)).restrictScalars k)
       = Algebra.TensorProduct.map F.val (AlgHom.id k L) := by
-  ext f <;> simp [Algebra.smul_def]
+  ext f
+  · simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply,
+      Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply]
+    exact (AlgEquiv.toAlgHom_apply _ _).trans <|
+      (Algebra.TensorProduct.cancelBaseChange_tmul k F F K L 1 f 1).trans
+        (by simp [Algebra.smul_def])
+  · simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply,
+      Algebra.TensorProduct.includeRight_apply]
+    exact (AlgEquiv.toAlgHom_apply _ _).trans <|
+      (Algebra.TensorProduct.cancelBaseChange_tmul k F F K L 1 1 f).trans (by simp)
 
 /-- **Cohen–Macaulayness of `K ⊗[k] L` at each prime, given a subfield over which `K` is
 finite.** If `k ⊆ F ⊆ K` with `K` finite over `F`, then `K ⊗[k] L` is finite and flat over
@@ -219,7 +229,7 @@ private theorem isMaximalCohenMacaulay_localizationAtPrime_of_intermediateField
   let η₁ := Algebra.TensorProduct.comm (↥F) (↥F ⊗[k] L) K
   let η₂ := Algebra.TensorProduct.cancelBaseChange k (↥F) (↥F) K L
   let Θ : ((↥F ⊗[k] L) ⊗[↥F] K) ≃ₐ[↥F ⊗[k] L] B :=
-    AlgEquiv.ofRingEquiv (f := (η₁.trans η₂).toRingEquiv.trans e.symm) fun g => by
+    AlgEquiv.ofCommutes ((η₁.trans η₂).toRingEquiv.trans e.symm) fun g => by
       change e.symm (η₂ (η₁ (algebraMap (↥F ⊗[k] L) ((↥F ⊗[k] L) ⊗[↥F] K) g))) = _
       rw [show algebraMap (↥F ⊗[k] L) ((↥F ⊗[k] L) ⊗[↥F] K) g = g ⊗ₜ[↥F] 1 from rfl,
         show η₁ (g ⊗ₜ[↥F] (1 : K)) = Algebra.TensorProduct.includeRight g from

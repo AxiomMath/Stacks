@@ -520,10 +520,7 @@ section Bridge
 
 universe vb v v₄ v' u₁ u₂ u₃ u₄
 
--- The chosen pullbacks, the fibre inclusion and the induced functor on fibres are semireducible,
--- so the endpoints of the composites below agree only once they unfold.
 set_option backward.isDefEq.respectTransparency false
-
 variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒮 : Type u₂} [Category.{v} 𝒮] {𝒮' : Type u₃}
   [Category.{v} 𝒮'] {𝒳 : Type u₄} [Category.{v₄} 𝒳] {J : GrothendieckTopology 𝒞}
   {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳}

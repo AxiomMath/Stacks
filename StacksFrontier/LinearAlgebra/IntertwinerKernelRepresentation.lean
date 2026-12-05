@@ -44,13 +44,13 @@ theorem exists_mul_eq_one_and_mul_eq_of_mul_self_eq {a : ℕ} (E : Matrix (Fin a
     ∃ (c : ℕ) (P : Matrix (Fin a) (Fin c) K) (Q : Matrix (Fin c) (Fin a) K),
       Q * P = 1 ∧ P * Q = E := by
   classical
-  set e := Matrix.toLin' E
+  set e := E.mulVecLin
   set W := LinearMap.range e
   let b := Module.finBasis K W
   have hfix : ∀ v : W, e v = v := by
     rintro ⟨v, u, rfl⟩
-    change Matrix.toLin' E (Matrix.toLin' E u) = Matrix.toLin' E u
-    rw [← LinearMap.comp_apply, ← Matrix.toLin'_mul, hE]
+    change E.mulVecLin (E.mulVecLin u) = E.mulVecLin u
+    rw [← LinearMap.comp_apply, ← Matrix.mulVecLin_mul, hE]
   refine ⟨Module.finrank K W, LinearMap.toMatrix' (W.subtype ∘ₗ b.equivFun.symm.toLinearMap),
     LinearMap.toMatrix' (b.equivFun.toLinearMap ∘ₗ e.rangeRestrict), ?_, ?_⟩
   · rw [← LinearMap.toMatrix'_comp, ← LinearMap.toMatrix'_id]
@@ -59,14 +59,14 @@ theorem exists_mul_eq_one_and_mul_eq_of_mul_self_eq {a : ℕ} (E : Matrix (Fin a
     intro w
     have h : e.rangeRestrict (W.subtype (b.equivFun.symm w)) = b.equivFun.symm w :=
       Subtype.ext (hfix _)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h, LinearEquiv.apply_symm_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h, LinearEquiv.apply_symm_apply,
       LinearMap.id_apply]
   · rw [← LinearMap.toMatrix'_comp]
-    conv_rhs => rw [← LinearMap.toMatrix'_toLin' E]
+    conv_rhs => rw [← Matrix.toMatrix'_mulVecLin E]
     congr 1
     apply LinearMap.ext
     intro v
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
       Submodule.coe_subtype, LinearMap.codRestrict_apply]
     rfl
 
@@ -93,11 +93,11 @@ theorem exists_kernelRepresentation_trace_pow_eq_add [TopologicalSpace G] [Topol
     ∃ (c : ℕ) (κ : G →* GL (Fin c) K), Continuous κ ∧ ∀ (g : G) (n : ℕ),
       ((ρ₁ g).val ^ n).trace = ((ρ₂ g).val ^ n).trace + ((κ g).val ^ n).trace := by
   classical
-  obtain ⟨s, hs⟩ := (Matrix.toLin' T).exists_rightInverse_of_surjective
-    (LinearMap.range_eq_top.2 fun w => (hsurj w).imp fun _ hv => by rwa [Matrix.toLin'_apply])
+  obtain ⟨s, hs⟩ := T.mulVecLin.exists_rightInverse_of_surjective
+    (LinearMap.range_eq_top.2 fun w => (hsurj w).imp fun _ hv => by rwa [Matrix.mulVecLin_apply])
   set S := LinearMap.toMatrix' s
   have hTS : T * S = 1 := by
-    rw [← LinearMap.toMatrix'_toLin' T, ← LinearMap.toMatrix'_comp, hs,
+    rw [← Matrix.toMatrix'_mulVecLin T, ← LinearMap.toMatrix'_comp, hs,
       LinearMap.toMatrix'_id]
   set E : Matrix (Fin a) (Fin a) K := 1 - S * T
   have hE : E * E = E := by

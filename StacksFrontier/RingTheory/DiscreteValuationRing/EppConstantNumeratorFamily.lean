@@ -322,13 +322,13 @@ theorem trivial_or_unramified_or_totallyRamified_of_combination
       let unramified : Prop :=
         Module.finrank K L = p ∧
           ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-            Ideal.ramificationIdx' mA m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
                 (Ideal.Quotient.algebraOfLiesOver m mA)
       let totallyRamified : Prop :=
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
           ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-            Ideal.ramificationIdx' mA m = p
+            m.ramificationIdx A = p
       trivial ∨ unramified ∨ totallyRamified := by
   let _ : Fact p.Prime := ⟨hp⟩
   obtain ⟨β, hβ⟩ := exists_frobeniusNumerator_of_combination p π hπ s c nBound N hN α b ξ hξ

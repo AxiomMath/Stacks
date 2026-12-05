@@ -583,6 +583,8 @@ theorem restrictMap_eq (d : KoszulPresentation Y J) :
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -620,6 +622,8 @@ theorem derivedSheafExtMapIso_comm {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingC
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -669,6 +673,8 @@ def restrictExtQuotientIso (d : KoszulPresentation Y J) (n : ℤ) :
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -719,6 +725,8 @@ instance quasiIso_presentation_augmentation (d : KoszulPresentation Y J) :
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -739,6 +747,8 @@ theorem isZero_restrict_extInto_of_ne (d : KoszulPresentation Y J) (n : ℤ) (hn
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -752,6 +762,8 @@ theorem isZero_jStar_extInto_of_ne (d : KoszulPresentation Y J) (n : ℤ) (hn : 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -777,6 +789,8 @@ theorem isIso_restrict_extQuotientMap (d : KoszulPresentation Y J) :
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
+  [∀ V : Opens Y.carrier,
+    ((Opens.grothendieckTopology Y.carrier).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in

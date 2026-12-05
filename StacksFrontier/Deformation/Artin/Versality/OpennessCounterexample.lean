@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Division
 public import StacksFrontier.Deformation.Artin.Versality.Openness
 public import StacksFrontier.Deformation.Artin.Obstruction.NaiveVersalityFieldVersalLift
 

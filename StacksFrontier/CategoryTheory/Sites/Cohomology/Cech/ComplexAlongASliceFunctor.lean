@@ -277,7 +277,7 @@ slice Čech complexes from the Čech complex of the image family with coefficien
 public noncomputable def sliceCechComplexMapOfSliceFunctor (P : (Over V)ᵒᵖ ⥤ A) :
     sliceCechComplex (sliceImageFamily E v) P ⟶ sliceCechComplex E (v.op ⋙ P) :=
   CochainComplex.ofHom (fun n ↦ sliceCechComplexMapOfSliceFunctorDegree E v P n)
-    (sliceCechComplexMapOfSliceFunctorDegree_comm E v P)
+    (fun n ↦ (sliceCechComplexMapOfSliceFunctorDegree_comm E v P n).symm)
 
 /-- If `v` preserves the iterated fibre products of the family — condition (2) of
 [Stacks, Tag 00WV] — then the comparison morphism of slice Čech complexes is an

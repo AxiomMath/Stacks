@@ -114,12 +114,12 @@ public theorem laumonFibreTwistPurityInput : LaumonFibreTwistPurityInput.{u} := 
   change ((((σ (etaleFundamentalGroupMap g x' (geometricFrobeniusFamily f' x' y)) :
     GL (Fin m) E) : Matrix (Fin m) (Fin m) E).charpoly.map ι').IsRoot w) at hw
   rw [hh, map_mul, map_mul, map_inv, charpoly_conj_val, map_pow, Units.val_pow_eq_pow_val,
-    ← Matrix.charpoly_toLin', Matrix.toLin'_pow] at hw
+    ← Matrix.charpoly_mulVecLin, Matrix.mulVecLin_pow] at hw
   have := finite_residueField f' y.val y.property
   have := finite_residueField f (g.base y.val) hy
   obtain ⟨v, hv, rfl⟩ := exists_isRoot_charpoly_map_pow_eq ι' _
     (residueFieldMapDegree_ne_zero g y) hw
-  rw [Matrix.charpoly_toLin'] at hv
+  rw [Matrix.charpoly_mulVecLin] at hv
   have hvn := hpure ⟨g.base y.val, hy⟩ v hv
   have key : ∀ Q D r : ℕ, (((Q : ℕ) : ℝ) ^ (((D : ℤ) * β : ℝ) / 2)) ^ r =
       (((Q ^ (D * r) : ℕ)) : ℝ) ^ ((β : ℝ) / 2) := by

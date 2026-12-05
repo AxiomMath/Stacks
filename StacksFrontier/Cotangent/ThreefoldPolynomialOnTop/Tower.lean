@@ -167,7 +167,7 @@ polynomial algebra over `P_n` and the composite `P_n → P_n[E] → C` is `P_n �
 lemma isPolynomialTower_towerCommaOfResolution (hP : ∀ m, IsPolynomialAlgebra A (P.obj m))
     (m : SimplexCategoryᵒᵖ) :
     IsPolynomialTower A B C (towerCommaOfResolution ε eqv hP m) := by
-  refine ⟨⟨E, ⟨AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) fun _ => rfl⟩⟩, ?_⟩
+  refine ⟨⟨E, ⟨AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl⟩⟩, ?_⟩
   apply CommAlgCat.hom_ext
   refine AlgHom.ext fun q => ?_
   change towerVariablesAugmentation ε eqv m (MvPolynomial.C q) = _
@@ -216,7 +216,7 @@ def towerRightAlgebraEquivOfResolution (m : SimplexCategoryᵒᵖ) :
     MvPolynomial E ↑(towerLeftAlgebra (towerCommaOfResolution ε eqv hP m))
       ≃ₐ[↑(towerLeftAlgebra (towerCommaOfResolution ε eqv hP m))]
         ↑(towerRightAlgebra (towerCommaOfResolution ε eqv hP m)) :=
-  AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) fun _ => rfl
+  AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl
 
 /-- The base change `B ⊗_{P_n} P_n[E]` of the tower of a degree of a resolution is `B[E]`. -/
 def towerBaseChangeMvPolynomialEquiv (m : SimplexCategoryᵒᵖ) :

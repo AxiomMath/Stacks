@@ -94,12 +94,12 @@ public def permRep : Representation B (Equiv.Perm (Fin k)) (⨂[B]^k M) where
   toFun σ := (PiTensorProduct.reindex B (fun _ : Fin k => M) σ).toLinearMap
   map_one' := by
     ext x
-    simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap,
       PiTensorProduct.reindex_tprod, one_apply_eq_self]
     rfl
   map_mul' σ τ := by
     ext x
-    simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap,
       PiTensorProduct.reindex_tprod, mul_apply_eq_comp]
     rfl
 

@@ -424,7 +424,7 @@ public theorem smoothAt_iff_isVersalAt
           (ConcreteCategory.isIso_iff_bijective _).mp hresIso
         exact eSpec.bijective.comp hαbij
       let eB : K ≃ₐ[R] IsLocalRing.ResidueField B :=
-        AlgEquiv.ofRingEquiv (f := eB_ring) (by
+        AlgEquiv.ofCommutes eB_ring (by
           intro r
           rw [hAK]
           change eB_ring (IsLocalRing.residue (U.presheaf.stalk (α.base cp))

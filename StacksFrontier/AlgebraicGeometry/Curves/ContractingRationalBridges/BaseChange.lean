@@ -431,7 +431,7 @@ private noncomputable def globalSectionsTensorProductEquiv
   have ht : IsPushout f₀ g₀ c.inl c.inr :=
     IsPushout.of_isColimit (CommRingCat.pushoutCoconeIsColimit k Γ(X, ⊤) K)
   let e := IsPushout.isoIsPushout _ _ ht hs₀
-  refine AlgEquiv.ofRingEquiv (f := e.commRingCatIsoToRingEquiv) fun x ↦ ?_
+  refine AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv fun x ↦ ?_
   have hβ : c.inr ≫ e.hom = β := IsPushout.inr_isoIsPushout_hom _ _ ht hs₀
   rw [show c.inr = CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight : K →ₐ[k] Γ(X, ⊤) ⊗[k] K).toRingHom from

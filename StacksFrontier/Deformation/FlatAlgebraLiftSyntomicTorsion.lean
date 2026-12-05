@@ -284,7 +284,7 @@ theorem syntomic_of_flat_of_surjective {Λ A B B₀ : Type u} [CommRing Λ] [Com
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hβ)
   have heB₀ : ∀ x : B, eB₀ (Ideal.Quotient.mk _ x) = β x := fun _ => rfl
   let eB : B₀ ≃ₐ[Λ ⧸ 𝔫] (B ⧸ 𝔫.map (algebraMap Λ B)) :=
-    AlgEquiv.ofRingEquiv (f := eB₀.symm) (fun x => by
+    AlgEquiv.ofCommutes eB₀.symm (fun x => by
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
       rw [RingEquiv.symm_apply_eq, Ideal.Quotient.algebraMap_quotient_map_quotient, heB₀,
         AlgHom.commutes]

@@ -51,14 +51,13 @@ private theorem trdeg_residueField_comp_isOpenImmersion {X Y Z : Scheme.{u}} (j 
   let _ : Algebra (Y.residueField (f (j z))) (Z.residueField z) :=
     ((j ≫ f).residueFieldMap z).hom.toAlgebra
   let e : Z.residueField z ≃ₐ[Y.residueField (f (j z))] X.residueField (j z) :=
-    { toRingEquiv := (asIso (j.residueFieldMap z)).commRingCatIsoToRingEquiv.symm
-      commutes' := fun k ↦ by
-        have h : (j.residueFieldMap z).hom ((f.residueFieldMap (j z)).hom k) =
-            ((j ≫ f).residueFieldMap z).hom k :=
-          congrArg (fun m : CommRingCat.Hom _ _ ↦ m.hom k)
-            (Scheme.residueFieldMap_comp j f z).symm
-        exact h ▸ (asIso (j.residueFieldMap z)).commRingCatIsoToRingEquiv.symm_apply_apply
-          ((f.residueFieldMap (j z)).hom k) }
+    AlgEquiv.ofCommutes (asIso (j.residueFieldMap z)).commRingCatIsoToRingEquiv.symm fun k ↦ by
+      have h : (j.residueFieldMap z).hom ((f.residueFieldMap (j z)).hom k) =
+          ((j ≫ f).residueFieldMap z).hom k :=
+        congrArg (fun m : CommRingCat.Hom _ _ ↦ m.hom k)
+          (Scheme.residueFieldMap_comp j f z).symm
+      exact h ▸ (asIso (j.residueFieldMap z)).commRingCatIsoToRingEquiv.symm_apply_apply
+        ((f.residueFieldMap (j z)).hom k)
   exact e.trdeg_eq
 
 /-- **Stacks 04NK for the germ of a morphism of schemes.** The germ morphism induced by `f` at

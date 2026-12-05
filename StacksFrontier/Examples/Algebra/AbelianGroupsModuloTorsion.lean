@@ -98,7 +98,7 @@ public instance extendScalarsRat_isLocalization :
       (localizationTorsionModuleProperty (R := ℤ)
         (nonZeroDivisors ℤ) : ObjectProperty (ModuleCat.{v} ℤ)).isoModSerre := by
   let S : Submonoid ℤ := nonZeroDivisors ℤ
-  let e : ℚ ≃ₐ[ℤ] Localization S := IsLocalization.algEquiv S ℚ (Localization S)
+  let e := IsLocalization.algEquiv S ℚ (Localization S)
   let : (ModuleCat.localizedModuleFunctor.{v} S).IsLocalization
       (localizationTorsionModuleProperty (R := ℤ) S :
         ObjectProperty (ModuleCat.{v} ℤ)).isoModSerre :=
@@ -108,7 +108,7 @@ public instance extendScalarsRat_isLocalization :
     (localizationTorsionModuleProperty (R := ℤ) S :
       ObjectProperty (ModuleCat.{v} ℤ)).isoModSerre
     (ModuleCat.extendScalars.{0, 0, v} (algebraMap ℤ ℚ))
-    (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e.toRingEquiv)
+    (ModuleCat.restrictScalarsEquivalenceOfRingEquiv (e : ℚ ≃+* Localization S))
     (rationalizationIsoLocalizedModuleFunctor.{0, v} (R := ℤ) (Q := ℚ) S e).symm
 
 end Stacks.Examples

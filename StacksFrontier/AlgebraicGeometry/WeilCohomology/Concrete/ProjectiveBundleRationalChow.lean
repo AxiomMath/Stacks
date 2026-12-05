@@ -332,7 +332,7 @@ theorem rationalPush_smoothChowEquiv_of {X Y : (SmoothProjectiveScheme k).FullSu
       smoothChowEquiv Y.obj.hom (DirectSum.of (fun _ : ℤ => ℚ ⊗[ℤ] _) j
         (r ⊗ₜ properChowPushforward (fieldChowSituation k) X.obj.hom Y.obj.hom f.hom.left
           (Over.w f.hom) j (properPushforwardDescends _ _ _ _ _ _) z) : CHQ(Y.obj.hom)) := by
-  simp only [rationalPush, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [rationalPush, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.symm_apply_apply]
   exact congrArg _ (rationalProperChowPushforward_of_tmul _ _ _ _ j r z)
 

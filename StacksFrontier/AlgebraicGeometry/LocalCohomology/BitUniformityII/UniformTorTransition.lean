@@ -266,7 +266,7 @@ private theorem ideal_smul_top_eq_bot_iff
     {A : Type u} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M] (J : Ideal A) :
     J • (⊤ : Submodule A M) = ⊥ ↔ ∀ a ∈ J, ∀ x : M, a • x = 0 := by
   rw [← Submodule.le_annihilator_iff, Submodule.annihilator_top]
-  simp [IsConcreteLE.le_iff, Module.mem_annihilator]
+  simp [IsMemLE.le_iff_mem_imp_mem, Module.mem_annihilator]
 
 /-- Multiplication by a module element, as a map out of the ring. -/
 private noncomputable def boundedTorsionCyclicMap

@@ -89,7 +89,6 @@ universe w w' u₁ u₂ u₃ u₄ u₅
 open Algebra TensorProduct MvPolynomial
 
 set_option backward.isDefEq.respectTransparency false
-
 noncomputable section
 
 /-! ### Conormal modules along a flat map of presentations -/
@@ -159,7 +158,7 @@ private theorem cotangentMap_liftBaseChange_injective_of_flat
     | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
     | tmul t x =>
       dsimp only [I] at *
-      simp only [eP, eQ, eI, g, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [eP, eQ, eI, g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.trans_apply, AlgebraTensorModule.cancelBaseChange_symm_tmul,
         LinearEquiv.baseChange_tmul, Extension.cotangentEquiv_tmul,
         one_smul, LinearMap.liftBaseChange_tmul, Extension.Cotangent.map_mk,
@@ -183,10 +182,9 @@ private theorem flat_rename_inr {R : Type*} [CommRing R] (ι κ : Type*) :
     Module.Flat (MvPolynomial κ R) (MvPolynomial (ι ⊕ κ) R) := by
   let := (MvPolynomial.rename (R := R) (Sum.inr : κ → ι ⊕ κ)).toAlgebra
   let e : MvPolynomial (ι ⊕ κ) R ≃ₐ[MvPolynomial κ R] MvPolynomial ι (MvPolynomial κ R) :=
-    { __ := (MvPolynomial.sumAlgEquiv R ι κ).toRingEquiv
-      commutes' := fun x ↦ congrArg (fun g : MvPolynomial κ R →ₐ[R]
-          MvPolynomial ι (MvPolynomial κ R) ↦ g x)
-        (MvPolynomial.sumAlgEquiv_comp_rename_inr R ι κ) }
+    AlgEquiv.ofCommutes (MvPolynomial.sumAlgEquiv R ι κ).toRingEquiv fun x ↦
+      congrArg (fun g : MvPolynomial κ R →ₐ[R] MvPolynomial ι (MvPolynomial κ R) ↦ g x)
+        (MvPolynomial.sumAlgEquiv_comp_rename_inr R ι κ)
   exact Module.Flat.of_linearEquiv e.toLinearEquiv
 
 private theorem inf_sq_eq_mul_of_surjective

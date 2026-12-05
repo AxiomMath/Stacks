@@ -425,11 +425,8 @@ private noncomputable def uliftAwayBaseChange {R : Type u} {S : Type v}
   haveI : IsLocalization.Away (algebraMap A T (ULift.up f)) L := by
     convert uliftAway (algebraMap R S f) using 1
     rfl
-  let e₁ := IsLocalization.Away.tensorEquiv (R := A) (S := T)
-    (r := ULift.up f) (A := Localization.Away (ULift.up f))
-  let e₂ := IsLocalization.algEquiv
-    (Submonoid.powers (algebraMap A T (ULift.up f)))
-    (Localization.Away (algebraMap A T (ULift.up f))) L
+  let eLoc := IsLocalization.algEquiv (Submonoid.powers (algebraMap A T (ULift.up f)))
+    (TensorProduct A T (Localization.Away (ULift.up f))) L
   let eT : @LinearEquiv A A _ _ (RingHom.id A) (RingHom.id A) _ _ T T _ _
       ULift.module Algebra.toModule := {
     toEquiv := Equiv.refl T
@@ -442,7 +439,7 @@ private noncomputable def uliftAwayBaseChange {R : Type u} {S : Type v}
     map_add' := by intro x y; rfl
     map_smul' := by intro a x; rfl
   }
-  let e := (e₁.trans e₂).restrictScalars A |>.toLinearEquiv
+  let e := eLoc.restrictScalars A |>.toLinearEquiv
   exact (TensorProduct.congr eT (LinearEquiv.refl A _)).trans (e.trans eL)
 
 private lemma general_criteria :

@@ -449,7 +449,7 @@ theorem exists_isDiscreteValuationRing_subring_of_specializes_of_isImmersion
   let K₀ := Z.functionField
   let _ : Algebra A L := (e.toRingHom.comp (algebraMap A K₀)).toAlgebra
   have _ : IsFractionRing A L :=
-    IsFractionRing.of_algEquiv (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl : K₀ ≃ₐ[A] L)
+    IsFractionRing.of_algEquiv (AlgEquiv.ofCommutes e fun _ => rfl : K₀ ≃ₐ[A] L)
   let B : Subring L := A.toSubring.map e.toRingHom
   let eAB : A ≃+* B := Subring.equivMapOfInjective A.toSubring e.toRingHom e.injective
   have hBdvr : IsDiscreteValuationRing B :=

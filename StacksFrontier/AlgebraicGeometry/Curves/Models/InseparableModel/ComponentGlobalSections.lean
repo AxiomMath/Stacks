@@ -59,7 +59,7 @@ theorem globalSections_of_eq_ker_jE {I : XR.IdealSheafData} (hI : I = jE.ker)
       (i.hom.appTop (algebraMap k Γ(jE.ker.subscheme, ⊤) c)) = _
     rw [RingEquiv.symm_apply_eq]
     exact congrArg (fun f : CommRingCat.of k ⟶ Γ(P1 κ, ⊤) => f.hom c) key
-  let ψ' : Γ(jE.ker.subscheme, ⊤) ≃ₐ[k] κ := AlgEquiv.ofRingEquiv hψ
+  let ψ' : Γ(jE.ker.subscheme, ⊤) ≃ₐ[k] κ := AlgEquiv.ofCommutes _ hψ
   exact ⟨MulEquiv.isField (Field.toIsField κ) ψ.toMulEquiv,
     ψ'.toLinearEquiv.finrank_eq.trans finrank_κ,
     fun _ => not_isSeparable (AlgEquiv.Algebra.isSeparable ψ')⟩

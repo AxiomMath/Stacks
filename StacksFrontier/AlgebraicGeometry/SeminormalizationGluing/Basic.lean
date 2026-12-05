@@ -188,7 +188,7 @@ private theorem snAffineDiagramMap_coequifibered (X : Scheme.{u}) :
     rw [he, hφ]
   let _ : Algebra N N' :=
     ((snAffineDiagram X).map (homOfLE (U.basicOpen_le r)).op).hom.toAlgebra
-  let eAlg : (B ⊗[A] N) ≃ₐ[N] N' := AlgEquiv.ofRingEquiv (R := N) (f := e)
+  let eAlg : (B ⊗[A] N) ≃ₐ[N] N' := AlgEquiv.ofCommutes (R := N) e
     fun n => congrArg (fun f : N →+* N' => f n) he'
   let _ : IsLocalization.Away (algebraMap A N (r : A)) (B ⊗[A] N) := inferInstance
   change IsLocalization.Away (algebraMap A N (r : A)) N'

@@ -209,7 +209,7 @@ public theorem sectionsEquiv_restrict {T T' : Finset (Fin c)} (h : T ⊆ T')
       change F.presheaf.map _ (F.presheaf.map _ m) = F.presheaf.map _ m
       rw [← CategoryTheory.comp_apply, ← Functor.map_comp, ← op_comp]
       exact congrArg (fun g => F.presheaf.map (Opposite.op g) m) (Subsingleton.elim _ _)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hL,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hL,
       IsLocalizedModule.linearEquiv_apply]
     exact (Cech.cechι_mk (eqn f V) Γ(F, V) h m).symm
   exact LinearMap.congr_fun key x

@@ -77,8 +77,7 @@ private theorem exists_nonzero_linearMap_to_quotient
   -- Choose a finite presentation and its relation matrix.
   obtain ⟨n, m, f, g, hf, hgf⟩ := Module.FinitePresentation.exists_fin' R M
   let A : Matrix (Fin n) (Fin m) R := LinearMap.toMatrix' g
-  have hg : g = A.mulVecLin := by
-    simpa [A, Matrix.toLin'_apply'] using (Matrix.toLin'_toMatrix' g).symm
+  have hg : g = A.mulVecLin := (LinearMap.mulVecLin_toMatrix' g).symm
   have hrange : LinearMap.range g = LinearMap.ker f := (LinearMap.exact_iff.mp hgf).symm
   have hspan : Submodule.span R (Set.range fun j : Fin m => fun i : Fin n => A i j) =
       LinearMap.ker f := by
@@ -118,7 +117,7 @@ private theorem exists_nonzero_linearMap_to_quotient
     intro hprev'
     have hmin := Nat.find_min' hpow hprev'
     omega
-  obtain ⟨a, haF, haI⟩ := IsConcreteLE.not_le_iff_exists.mp hprev
+  obtain ⟨a, haF, haI⟩ := not_le_iff_exists_mem_notMem.mp hprev
   have hqa : q a ∈ (Ideal.map q F).annihilator := by
     rw [Submodule.mem_annihilator]
     intro y hy

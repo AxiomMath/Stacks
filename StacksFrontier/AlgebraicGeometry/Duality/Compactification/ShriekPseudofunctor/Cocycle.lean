@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Convex.Cone.Extension
 public import StacksFrontier.AlgebraicGeometry.Duality.Compactification.ShriekPseudofunctor.TripleCompactification
 
 /-!

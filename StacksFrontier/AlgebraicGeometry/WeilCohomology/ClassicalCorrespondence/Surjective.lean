@@ -66,7 +66,7 @@ theorem traceCoord_eq (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     rw [← tateTwistCoordinates_smulOfUnit, ← tateLineCoordinate_eq]
     exact (LinearEquiv.apply_symm_apply _ a).symm
   change T.extTrace X d hX x = _
-  rw [extTrace, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, hx,
+  rw [extTrace, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hx,
     Submodule.coe_smul, map_smul, smul_eq_mul, ← mul_assoc, ← Units.val_mul, ← mul_zpow,
     inv_mul_cancel, one_zpow, Units.val_one, one_mul]
   rfl

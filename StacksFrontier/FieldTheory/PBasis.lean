@@ -54,8 +54,6 @@ that `K` has a `p`-basis over `k`, and that `{x_i}` is a `p`-basis if and only i
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-- The exponent functions for monomials: finitely supported `E : I → ℕ` with all values
 `< p`, modelling functions `I → {0, …, p-1}` of finite support. -/
 def BoundedExp (I : Type*) (p : ℕ) : Type _ := {E : I →₀ ℕ // ∀ i, E i < p}
@@ -552,6 +550,7 @@ theorem pIndependent_of_linearIndependent_differentials
 
 /-! ### Partial derivatives along a `p`-basis -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Division with remainder on exponents: `x^F = (x^q)^p · x^r` with `r` bounded by `p`. -/
 private theorem exists_monomialPow_eq_smul {I : Type*} (x : I → K) (p : ℕ) (hp : 0 < p)
     (F : I →₀ ℕ) : ∃ (q : I →₀ ℕ) (r : BoundedExp I p), F = p • q + r.val ∧
@@ -583,7 +582,6 @@ private theorem monomialPow_pow_mul_sub_single {I : Type*} (x : I → K) (p : �
       = monomialPow x ((p • q + r) - Finsupp.single i₀ 1) := by
   rw [← monomialPow_nsmul]; exact monomialPow_mul_sub_single x (p • q) r i₀ hri
 
-set_option backward.isDefEq.respectTransparency true in
 /-- For a `p`-basis `{x_i}` and an index `i₀`, the `kK^p`-linear map sending each basis monomial
 `x^E` to `E(i₀) · x^{E - 1_{i₀}}` sends every monomial `x^G` to `G(i₀) · x^{G - 1_{i₀}}`. -/
 private theorem constr_apply_monomialPow {I : Type*} (x : I → K) (p : ℕ)
@@ -619,7 +617,6 @@ private theorem constr_apply_monomialPow {I : Type*} (x : I → K) (p : ℕ)
           = (r i₀ : K) * ((monomialPow x q) ^ p * monomialPow x (r - Finsupp.single i₀ 1)) by ring]
     rw [monomialPow_pow_mul_sub_single x p q r i₀ hpos, ← hdecomp]
 
-set_option backward.isDefEq.respectTransparency true in
 /-- If `{x_i}` is a `p`-basis of `K` over `k`, then the differentials `{d x_i}` are `K`-linearly
 independent. -/
 private theorem linearIndependent_differentials_of_pBasis {I : Type*} (x : I → K) (p : ℕ)
@@ -988,7 +985,6 @@ theorem exists_subfield_eq_span_monomials {I : Type*} (x : I → K) (p : ℕ)
   intro z
   rfl
 
-set_option backward.isDefEq.respectTransparency true in
 /-- For subfields `R ≤ Mf` of `K`, if `b` is an `R`-linearly independent family in `Mf` and `c` is
 an `Mf`-linearly independent family in `K`, then the products `b i * c j` are `R`-linearly
 independent. -/

@@ -398,7 +398,7 @@ theorem bijective_psiTermMap_of_square (r : A) {M N M' N' : Type u}
     LinearMap.ext fun z => by
       have h1 : d' (eM (eM.symm z)) = eN (d (eM.symm z)) := LinearMap.congr_fun hcomm (eM.symm z)
       rw [eM.apply_symm_apply] at h1
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       rw [h1, eN.symm_apply_apply]
   have hfwd : ∀ x : Loc r M, x ∈ fetaTerm r d i → fLoc r eM.toLinearMap x ∈ fetaTerm r d' i :=
     fun _ hx => fLoc_mem_fetaTerm_of_square r d d' eM.toLinearMap eN.toLinearMap hcomm i hx

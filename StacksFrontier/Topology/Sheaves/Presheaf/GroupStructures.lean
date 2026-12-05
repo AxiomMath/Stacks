@@ -2,6 +2,7 @@ module
 
 
 public import StacksFrontier.Topology.Sheaves.Presheaf.Terminal
+import Mathlib.Algebra.Group.Ext
 import Mathlib.Algebra.Group.MinimalAxioms
 import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib.RingTheory.WittVector.IsPoly

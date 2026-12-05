@@ -66,7 +66,7 @@ universe u v
 private lemma smooth_of_ringEquiv {R : Type*} [CommRing R] (A B : Type*) [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] [Algebra.Smooth R A] (e : A ≃+* B)
     (he : ∀ r : R, e (algebraMap R A r) = algebraMap R B r) : Algebra.Smooth R B :=
-  Algebra.Smooth.of_equiv (AlgEquiv.ofRingEquiv (f := e) he)
+  Algebra.Smooth.of_equiv (AlgEquiv.ofCommutes e he)
 
 /-- Two localizations of `B` away from the same element are isomorphic over any base of `B`, so
 smoothness over that base transfers between them. -/
@@ -131,7 +131,7 @@ theorem smooth_mvPolynomial_map (k K : Type*) [CommRing k] [CommRing K] [Algebra
       refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_) <;>
         simp [e0, Algebra.TensorProduct.algebraMap_apply]
     exact fun p => (RingHom.congr_fun key p).trans (halg p).symm
-  exact Algebra.Smooth.of_equiv (AlgEquiv.ofRingEquiv (f := e0.toRingEquiv) hcomm)
+  exact Algebra.Smooth.of_equiv (AlgEquiv.ofCommutes e0.toRingEquiv hcomm)
 
 /-! ### Eliminating the variables `z_{i j₀}` when `c j₀` is invertible -/
 
@@ -373,7 +373,7 @@ theorem smooth_parameterPowerAlgebra_of_isUnit (k : Type u) (K : Type v) [CommRi
       simp [MvPolynomial.algebraMap_eq]
     exact fun p => congrArg (fun f => f p) key
   exact Algebra.Smooth.of_equiv
-    (AlgEquiv.ofRingEquiv (f := E₁.toRingEquiv) hcomm).symm
+    (AlgEquiv.ofCommutes E₁.toRingEquiv hcomm).symm
 
 /-- **Step 2 of the proof of Stacks 07FQ.** If `a_{j₀}` lies in the singular ideal of `A` over
 `k`, then `A_{a_{j₀}}` is smooth over `k`, and `B_{a_{j₀}}` — which is a polynomial algebra over

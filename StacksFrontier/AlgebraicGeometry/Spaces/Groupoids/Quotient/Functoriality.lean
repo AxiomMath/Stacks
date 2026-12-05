@@ -298,7 +298,6 @@ noncomputable def quotientStackMap_commutes {G H : GroupoidInAlgebraicSpaces C S
     dsimp [φ]
     have hobj : x = e.inverse.obj (e.functor.obj x) := by
       dsimp [e, quotientPrestackEquivalence, ULiftHom.equiv]
-      rfl
     have hunitEq : e.unitIso.hom.app x = eqToHom hobj := by
       dsimp [e, quotientPrestackEquivalence, ULiftHom.equiv, hobj]
       rfl

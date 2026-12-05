@@ -149,7 +149,7 @@ theorem specialFiberNormalizedDegree_componentPicardHom
   funext j
   rw [componentPicardHom_apply, map_sum, Finset.sum_apply]
   change _ = (Matrix.toLin' (picardRelationMatrix T) (a ∘ e)) j
-  rw [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, ← Equiv.sum_comp e]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, ← Equiv.sum_comp e]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_zsmul, Pi.smul_apply, specialFiberNormalizedDegree_apply, hO, smul_eq_mul,
     Function.comp_apply, picardRelationMatrix, hint, hw,

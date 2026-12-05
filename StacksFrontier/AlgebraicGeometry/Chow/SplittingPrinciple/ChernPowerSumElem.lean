@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import StacksFrontier.AlgebraicGeometry.Chow.SplittingPrinciple.ChernRootsTotal
 public import StacksFrontier.AlgebraicGeometry.Chow.SplittingPrinciple.ChernRootPowerSums
 public import Mathlib.Algebra.BigOperators.Ring.Finset

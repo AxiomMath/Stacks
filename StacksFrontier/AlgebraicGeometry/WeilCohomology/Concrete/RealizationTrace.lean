@@ -194,7 +194,7 @@ theorem traceProj_traceDual_mul (hA : W.PerfectPairing)
     ((W.twCoord Y (2 * e - i) e).toLinearMap.dualMap φ)
   have h' := LinearMap.congr_fun h ((W.twCoord Y (2 * e - i) e).symm b)
   rw [pairing_eq_traceProj, LinearEquiv.apply_symm_apply] at h'
-  rw [traceDual, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [traceDual, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   simpa using h'
 
 /-- **Axiom (A)(b): a class of `H^i(Y)` is determined by its pairings with `H^{2e-i}(Y)`.** -/

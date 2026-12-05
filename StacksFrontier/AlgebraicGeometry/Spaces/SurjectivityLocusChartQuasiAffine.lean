@@ -74,7 +74,7 @@ def unitModuleIsoChartSchemeSource {Z : AlgebraicSpaces B S hS} {U : BigFppfOver
     Stacks.Ample.unitModule ((BigFppfOver.toScheme B S hS).obj U) ≅
       chartSchemeSource (𝓖 := SheafOfModules.unit _)
         (h𝓖 := SheafOfModules.isQuasicoherentOnSite_unit _) w :=
-  chartSchemeUnitIso U ≪≫ (ObjectProperty.ι _).mapIso
+  chartSchemeUnitIso U ≪≫ (ObjectProperty.ι (SheafOfModules.isQuasicoherent _)).mapIso
     ((representedQuasicoherentSchemeEquivalence B S hS U).inverse.mapIso
       (ObjectProperty.isoMk _ (X := chartUnitQcoh U)
         (Y := @chartPullbackQcoh B S hS Z U w (SheafOfModules.unit _)

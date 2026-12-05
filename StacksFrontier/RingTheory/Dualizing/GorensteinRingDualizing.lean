@@ -171,7 +171,7 @@ private theorem isDualizingComplex_derivedExtensionScalars_ringEquiv
   let : Algebra R S := e.toRingHom.toAlgebra
   have : IsLocalization (IsUnit.submonoid R) R := IsLocalization.self le_rfl
   have : IsLocalization (IsUnit.submonoid R) S :=
-    IsLocalization.isLocalization_of_algEquiv _ (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl))
+    IsLocalization.isLocalization_of_algEquiv _ (AlgEquiv.ofCommutes e (fun _ => rfl))
   exact isDualizingComplex_localization (IsUnit.submonoid R) K hK
 
 /-- **Stacks Project, Tag 0DW9 (2).** A Noetherian Gorenstein ring has a dualizing complex if and

@@ -271,7 +271,7 @@ private theorem generic_mem_range {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoet
     intro x y
     apply generic_germ_injective F hF (show genericPoint X ∈ V x ⊓ V y from ⟨hηV x, hηV y⟩)
     rw [F.presheaf.germ_res_apply, F.presheaf.germ_res_apply, hs, hs]
-  have hcov : U ≤ iSup V := fun x hx => (Opens.leSupr V ⟨x, hx⟩).le (hxV ⟨x, hx⟩)
+  have hcov : U ≤ iSup V := fun x hx => (Opens.leISup V ⟨x, hx⟩).le (hxV ⟨x, hx⟩)
   obtain ⟨t, ht, -⟩ :=
     (show TopCat.Sheaf Ab X.toTopCat from ⟨F.presheaf, F.isSheaf⟩).existsUnique_gluing'
       V U (fun x => homOfLE (hVU x)) hcov s hc

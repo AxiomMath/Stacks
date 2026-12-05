@@ -74,8 +74,8 @@ private def quotientNilradicalAutHom {K T G : Type*} [CommRing K] [CommRing T]
 private def tensorAut {K L E : Type*} [Field K] [Field L] [Field E]
     [Algebra K L] [Algebra K E] (g : E ≃ₐ[K] E) :
     (L ⊗[K] E) ≃ₐ[L] (L ⊗[K] E) :=
-  AlgEquiv.ofRingEquiv
-    (f := (Algebra.TensorProduct.congr (AlgEquiv.refl (R := K) (A₁ := L)) g).toRingEquiv)
+  AlgEquiv.ofCommutes
+    (Algebra.TensorProduct.congr (AlgEquiv.refl (R := K) (A₁ := L)) g).toRingEquiv
     (by
       intro l
       rw [Algebra.TensorProduct.algebraMap_apply]
@@ -153,7 +153,7 @@ private def reductionEquivOverL
     (h : ∀ l : L, e (algebraMap L M l) = Ideal.Quotient.mk _
       ((Algebra.TensorProduct.includeLeft : L →ₐ[K] L ⊗[K] E) l)) :
     M ≃ₐ[L] ((L ⊗[K] E) ⧸ nilradical (L ⊗[K] E)) :=
-  AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (by
+  AlgEquiv.ofCommutes e.toRingEquiv (by
     intro l
     calc
       e (algebraMap L M l) = Ideal.Quotient.mk _

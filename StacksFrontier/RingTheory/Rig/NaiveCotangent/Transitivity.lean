@@ -113,7 +113,7 @@ public theorem isScalarTower_reduction_over :
     IsScalarTower (A ⧸ I) (B.carrier ⧸ B.adicIdeal) (C.carrier ⧸ C.adicIdeal) := by
   let _ := reductionAlgebra (B := B) (C := C)
   refine IsScalarTower.of_algebraMap_eq fun x => ?_
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | h a =>
     exact congrArg (Ideal.Quotient.mk C.adicIdeal)
       (IsScalarTower.algebraMap_apply A B.carrier C.carrier a)

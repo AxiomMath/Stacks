@@ -458,7 +458,7 @@ private theorem nonempty_algEquiv_right_of_isPullback_left_id
     (hg : ∀ c : k, g (algebraMap k A c) = (c, algebraMap k R c)) :
     Nonempty (A ≃ₐ[k] R) := by
   let e := ringEquiv_right_of_isPullback_left_id f g ρ h
-  refine ⟨{ e with commutes' := ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes e ?_⟩
   intro c
   exact congrArg Prod.snd (hg c)
 
@@ -478,7 +478,7 @@ private theorem nonempty_algEquiv_multicross_of_isPullback
   let : Algebra k (Stacks.Curves.multicross k (m + n)) := Stacks.Curves.multicrossAlgebra k (m + n)
   let e₀ := ringEquivEqLocusOfIsPullback f g (multicrossResidue i) (multicrossResidue j) h
   let e := e₀.trans (multicrossEqLocusRingEquiv i j)
-  refine ⟨{ e with commutes' := ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes e ?_⟩
   intro a
   have he : e₀ (algebraMap k A a) =
       ⟨(⟨fun _ => PowerSeries.C a, by simp [Stacks.Curves.mem_multicross]⟩,
@@ -1764,13 +1764,11 @@ private theorem hasMulticrossOrFieldCompletion_of_isIso_stalkMap
   let : Algebra k R := (completionScalarMap (X' ↘ AlgebraicGeometry.Spec (.of k)) y).toAlgebra
   let : Algebra k S := (completionScalarMap (X ↘ AlgebraicGeometry.Spec (.of k)) (f y)).toAlgebra
   let e : R ≃ₐ[k] S :=
-    { completedLocalRing_ringEquiv_of_isIso_stalkMap f y with
-      commutes' := by
-        intro c
-        have hc := completedLocalRing_ringEquiv_scalar f
-          (X ↘ AlgebraicGeometry.Spec (.of k)) y rfl c
-        rw [hf.comp_over] at hc
-        exact hc }
+    AlgEquiv.ofCommutes (completedLocalRing_ringEquiv_of_isIso_stalkMap f y) fun c => by
+      have hc := completedLocalRing_ringEquiv_scalar f
+        (X ↘ AlgebraicGeometry.Spec (.of k)) y rfl c
+      rw [hf.comp_over] at hc
+      exact hc
   exact IsMulticrossOrField.of_algEquiv e.symm h
 
 private theorem hasMulticrossOrFieldCompletion_of_isGlueingTwoPoints
@@ -1863,18 +1861,16 @@ private theorem hasMulticrossCompletion_one_of_regular
   let : Algebra k (Stacks.Curves.multicross k 1) :=
     Stacks.Curves.multicrossAlgebra k 1
   let eAlg : Ahat ≃ₐ[k] Stacks.Curves.multicross k 1 :=
-    { e with
-      commutes' := by
-        intro c
-        have hc := congrArg
-          (fun φ : k →+* Stacks.Curves.multicross k 1 => φ c) he
-        change e (algebraMap k Ahat c) =
-          ((RingHom.pi fun _ : Fin 1 ↦ PowerSeries.C).codRestrict
-            (Stacks.Curves.multicross k 1) (by
-              intro b
-              rw [Stacks.Curves.mem_multicross]
-              simp)) c
-        exact hc }
+    AlgEquiv.ofCommutes e fun c => by
+      have hc := congrArg
+        (fun φ : k →+* Stacks.Curves.multicross k 1 => φ c) he
+      change e (algebraMap k Ahat c) =
+        ((RingHom.pi fun _ : Fin 1 ↦ PowerSeries.C).codRestrict
+          (Stacks.Curves.multicross k 1) (by
+            intro b
+            rw [Stacks.Curves.mem_multicross]
+            simp)) c
+      exact hc
   exact (Stacks.Curves.hasMulticrossCompletion_iff k X x 1).2 ⟨eAlg⟩
 
 private theorem exists_completedLocalRing_ringEquiv_base_of_fieldStalk
@@ -1948,7 +1944,7 @@ private theorem hasMulticrossOrFieldCompletion_of_regular
     let : Algebra k (AlgebraicGeometry.Scheme.completedLocalRing X (a (closedPoint k))) :=
       (completionScalarMap (X ↘ AlgebraicGeometry.Spec (.of k)) (a (closedPoint k))).toAlgebra
     have hcompletion : HasMulticrossOrFieldCompletion k X (a (closedPoint k)) :=
-      Or.inl ⟨AlgEquiv.ofRingEquiv (f := e) he⟩
+      Or.inl ⟨AlgEquiv.ofCommutes e he⟩
     rwa [hax] at hcompletion
   · have hNagata := AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_field k
       (X ↘ AlgebraicGeometry.Spec (.of k))

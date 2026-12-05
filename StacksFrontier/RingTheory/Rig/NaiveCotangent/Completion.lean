@@ -486,7 +486,7 @@ omit [IsNoetherianRing A] [Algebra.FiniteType A B] in
 @[simp] public theorem presentationDifferential_mk (g : G.toExtension.ker) (i : Fin n) :
     presentationDifferential G (Algebra.Extension.Cotangent.mk g) i =
       algebraMap G.Ring B (MvPolynomial.pderiv i g.val) := by
-  rw [presentationDifferential, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [presentationDifferential, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     Module.Basis.equivFun_apply, Algebra.Extension.cotangentComplex_mk,
     Algebra.Generators.cotangentSpaceBasis_repr_one_tmul, G.algebraMap_apply]
 

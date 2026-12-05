@@ -82,12 +82,11 @@ private theorem isIso_app_of_isIntegralHom_of_isBirational_of_isNormal
     let : IsFractionRing A KY :=
       isFractionRing_stalk_of_eq_genericPoint Y U.val U.property _ hfxU heq
     let e : KY ≃ₐ[A] KX :=
-      { (asIso (f.stalkMap (genericPoint X))).commRingCatIsoToRingEquiv with
-        commutes' := fun a ↦ by
-          change f.stalkMap (genericPoint X)
-              (Y.presheaf.germ U.val (f (genericPoint X)) hfxU a) =
-            X.germToFunctionField (f ⁻¹ᵁ U.val) (f.app U.val a)
-          exact f.germ_stalkMap_apply U.val (genericPoint X) hfxU a }
+      .ofCommutes (asIso (f.stalkMap (genericPoint X))).commRingCatIsoToRingEquiv fun a ↦ by
+        change f.stalkMap (genericPoint X)
+            (Y.presheaf.germ U.val (f (genericPoint X)) hfxU a) =
+          X.germToFunctionField (f ⁻¹ᵁ U.val) (f.app U.val a)
+        exact f.germ_stalkMap_apply U.val (genericPoint X) hfxU a
     let : IsFractionRing A KX := IsFractionRing.of_algEquiv e
     let : IsScalarTower A B KX := IsScalarTower.of_algebraMap_eq' rfl
     have hb : _root_.IsIntegral A b := f.isIntegral_app U.val U.property b

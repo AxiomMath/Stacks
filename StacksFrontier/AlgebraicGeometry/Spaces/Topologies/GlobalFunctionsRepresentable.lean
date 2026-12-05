@@ -80,8 +80,8 @@ schemes is pullback of global sections. -/
 lemma chartPresheaf_map_homMk {V W : BigFppfOver B S hS} (g : V ⟶ W) :
     (chartPresheaf B S hS (yoneda.obj W)).map
         (CostructuredArrow.homMk (S := yoneda) (T := yoneda.obj W)
-          (f := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
-          (f' := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op =
+          (f' := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
+          (f := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op =
       Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op := rfl
 
 /-- **Precomposition of chart functions along the morphism of represented presheaves induced by a
@@ -91,12 +91,12 @@ theorem chartFunctionsYonedaEquiv_map {V W : BigFppfOver B S hS} (g : V ⟶ W)
     chartFunctionsYonedaEquiv B S hS V (chartFunctionsMap B S hS (yoneda.map g) t) =
       (chartPresheaf B S hS (yoneda.obj W)).map
         (CostructuredArrow.homMk (S := yoneda) (T := yoneda.obj W)
-          (f := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
-          (f' := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op
+          (f' := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
+          (f := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op
         (chartFunctionsYonedaEquiv B S hS W t) :=
   (t.property (CostructuredArrow.homMk (S := yoneda) (T := yoneda.obj W)
-    (f := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
-    (f' := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op).symm
+    (f' := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
+    (f := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op).symm
 
 end AlgebraicGeometry.Space
 

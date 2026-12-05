@@ -182,7 +182,7 @@ theorem exists_ringEquiv_stalk_normalizationScheme_pullback_localizationAtPrime
   obtain ⟨ψ, -, -, hψloc⟩ := exists_isLocalization_atPrime_stalk_tensorProduct A B X f w
   let ea : O ≃ₐ[A] X.presheaf.stalk
       (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) :=
-    AlgEquiv.ofRingEquiv (f := e) he
+    AlgEquiv.ofCommutes e he
   let t := Algebra.TensorProduct.congr ea (AlgEquiv.refl : B ≃ₐ[A] B)
   let : Algebra (X.presheaf.stalk
       (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) ⊗[A] B)

@@ -142,7 +142,7 @@ def Situation.polynomialChartAlgEquiv {U : D.X.Opens} (hU : IsAffineOpen U)
     Γ(D.X, U)[X] ≃ₐ[Γ(D.X, U)] Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ U) :=
   letI : Algebra Γ(D.X, U) Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ U) :=
     (D.totalSpaceToBase.app U).hom.toAlgebra
-  AlgEquiv.ofRingEquiv (f := D.polynomialSectionsRingEquiv ⟨U, hU⟩ b)
+  AlgEquiv.ofCommutes (D.polynomialSectionsRingEquiv ⟨U, hU⟩ b)
     fun r => D.polynomialSectionsRingEquiv_C ⟨U, hU⟩ b r
 
 section Chart

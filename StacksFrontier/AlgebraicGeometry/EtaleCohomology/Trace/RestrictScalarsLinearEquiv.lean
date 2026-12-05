@@ -85,12 +85,12 @@ public theorem charpoly_eq_of_restrictScalarsMatrix {V : Type*} [AddCommGroup V]
         funext i
         rw [Matrix.mulVec_diagonal]
         rfl }
-  have hconj : Φ.conj T = Matrix.toLin' N := LinearMap.ext fun w => by
+  have hconj : Φ.conj T = N.mulVecLin := LinearMap.ext fun w => by
     obtain ⟨v, rfl⟩ := Φ.surjective w
-    rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply, Matrix.toLin'_apply]
+    rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply, Matrix.mulVecLin_apply]
     change restrictScalarsEquiv b m (Ψ (T v)) = N *ᵥ restrictScalarsEquiv b m (Ψ v)
     rw [hT, restrictScalarsEquiv_mulVec]
-  rw [← LinearEquiv.charpoly_conj Φ T, hconj, Matrix.charpoly_toLin']
+  rw [← LinearEquiv.charpoly_conj Φ T, hconj, Matrix.charpoly_mulVecLin]
 
 end Stacks.EtaleCohomology
 

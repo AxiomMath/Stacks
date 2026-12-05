@@ -21,10 +21,6 @@ where `u` is the universe of `R` and `S`.
 
 @[expose] public section
 
--- Needed by the `simpa ... using h2` step of `extendScalars_preservesKernel_of_flat`, which
--- unfolds `LinearMap.codRestrict` up to reducible transparency.
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory
 
 universe u v uR uS uM
@@ -41,6 +37,9 @@ instance extendScalars_additive {R : Type uR} {S : Type uS} [CommRing R] [CommRi
     LinearMap.baseChange S a.hom + LinearMap.baseChange S b.hom
   exact LinearMap.baseChange_add a.hom b.hom
 
+-- Needed by the `simpa ... using h2` step, which unfolds `LinearMap.codRestrict` up to reducible
+-- transparency.
+set_option backward.isDefEq.respectTransparency false in
 /-- Extension of scalars along a flat ring map preserves the kernel of every morphism, in
 *every* module-size universe `max v u`: the universe-polymorphic left-exactness of the base
 change `- ⊗_R S`.

@@ -163,7 +163,7 @@ private theorem isLocalization_algebraMapSubmonoid_baseChange
   let e : (S' ⊗[B] (S ⊗[R] B)) ≃+* (S ⊗[R] S') :=
     e₁.toRingEquiv.trans (e₂.toRingEquiv.trans e₃.toRingEquiv)
   refine IsLocalization.isLocalization_of_algEquiv (S := S' ⊗[B] (S ⊗[R] B)) _
-    (AlgEquiv.ofRingEquiv (f := e) ?_)
+    (AlgEquiv.ofCommutes e ?_)
   intro x
   induction x with
   | add a b ha hb => simp only [map_add, ha, hb]

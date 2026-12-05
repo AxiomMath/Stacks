@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.GenerationStep
 public import StacksCore.Tactic.StacksAttribute
 

@@ -124,7 +124,7 @@ theorem extPowStalkEquiv_naturality (n : ℕ) (φ : F ⟶ F')
       (funext fun i => (stalkMapL_germ x φ W hW (s i)).symm.trans
         (congrArg (stalkMapL x φ) (hgerm i)))
   have h := LinearMap.congr_fun key (extPowStalkEquiv F x n t)
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply] at h
   exact h
 

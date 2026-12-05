@@ -189,7 +189,7 @@ public theorem returnMap_eq_conj :
   refine LinearMap.ext fun v => ?_
   obtain ⟨u, rfl⟩ := (baseLiftStalkMap_bijective B f Λ G y hres x).2 v
   rw [LinearEquiv.conj_apply]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [LinearEquiv.ofBijective_symm_apply_apply]
   exact LinearMap.congr_fun h u
 

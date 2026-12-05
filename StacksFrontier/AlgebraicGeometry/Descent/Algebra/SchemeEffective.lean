@@ -535,7 +535,7 @@ lemma trivialTransition_cocycle :
   | tmul b a =>
     simp only [Stacks.AlgebraDescent.cocycle01, Stacks.AlgebraDescent.cocycle12,
       Stacks.AlgebraDescent.cocycle02, LinearMap.comp_apply, LinearMap.rTensor_tmul,
-      LinearMap.lTensor_tmul, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_coe,
+      LinearMap.lTensor_tmul, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_toLinearMap,
       TensorProduct.assoc_tmul, TensorProduct.assoc_symm_tmul, TensorProduct.rightComm_tmul,
       trivialTransition_tmul]
     rw [show ((1 : R) ⊗ₜ[R] a : R ⊗[R] R) = a • ((1 : R) ⊗ₜ[R] (1 : R)) by

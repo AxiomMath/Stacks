@@ -284,7 +284,7 @@ public theorem completedDividedPowerWedge_eq_wedgeMul (i : ℕ)
   intro n z w omega eta hz hw
   rw [AdicCompletion.map_val_apply,
     completedDividedPowerWedgeMul_val p A hJ 1 i n w z eta omega hw hz,
-    LinearMap.reduceModIdeal_apply, LinearEquiv.coe_coe,
+    LinearMap.reduceModIdeal_apply, LinearEquiv.coe_toLinearMap,
     dividedPowerWedge_eq_wedgeMul hJ i omega eta]
 
 /-- **The de Rham differential `Ω^i_D → Ω^{i+1}_D`** of the completed forms.  It is additive and

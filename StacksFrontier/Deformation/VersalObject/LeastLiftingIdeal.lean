@@ -76,7 +76,7 @@ private theorem exists_extension_with_sup_eq_of_product_bot
   have hMmem : L ⊔ Ideal.span {x} ∈ S :=
     ⟨hL.1.trans le_sup_left, sup_le hL.2.1 (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hxI)),
       hMK.trans hL.2.2⟩
-  exact hmax _ hMmem (IsConcreteLE.lt_iff_le_and_exists.mpr ⟨le_sup_left, x,
+  exact hmax _ hMmem (lt_iff_le_and_exists_mem_notMem.mpr ⟨le_sup_left, x,
     Ideal.mem_sup_right (Ideal.mem_span_singleton_self x), fun h => hxnot (Ideal.mem_sup_left h)⟩)
 
 /-- In a category cofibered in groupoids, a morphism lying over `g` factors through the

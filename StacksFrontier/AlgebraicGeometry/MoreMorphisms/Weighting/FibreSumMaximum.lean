@@ -188,7 +188,7 @@ private noncomputable def residueFieldAlgEquivOfIsoOverSpec
     rw [CommRingCat.ofHom_comp, htarget, hsource]
     change _ ≫ e.hom.residueFieldMap z = _
     exact hmap
-  exact AlgEquiv.ofRingEquiv (f := r) fun a ↦
+  exact AlgEquiv.ofCommutes r fun a ↦
     DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hr) a
 
 /-- The isomorphism exchanging the two orders of the fibre product defining a fibre, read as an
@@ -235,8 +235,8 @@ private lemma residueDegree_fiberι_eq
         (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
     let a : (X.residueField x : Type u) ≃ₐ[Y.residueField (f x)]
         ((f.fiber (f x)).residueField (f.asFiber x) : Type u) :=
-      AlgEquiv.ofRingEquiv
-        (f := RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
+      AlgEquiv.ofCommutes
+        (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
           (f.bijective_fiberResidueFieldHom x)) fun b ↦ by
         have hb := DFunLike.congr_fun
           (congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)) b

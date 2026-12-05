@@ -49,7 +49,7 @@ variable {C₀ C₁ C₂ D₀ D₁ : Type u} [AddCommGroup C₀] [AddCommGroup C
 `R`-algebra. -/
 noncomputable def quotEquivLocalization (m : Ideal R) [m.IsMaximal] :
     (R ⧸ m) ≃ₐ[R] (Localization.AtPrime m ⧸ maximalIdeal (Localization.AtPrime m)) :=
-  AlgEquiv.ofRingEquiv (f := IsLocalization.AtPrime.equivQuotMaximalIdeal m
+  AlgEquiv.ofCommutes (IsLocalization.AtPrime.equivQuotMaximalIdeal m
     (Localization.AtPrime m)) fun _ => rfl
 
 /-- The map `M ⟶ R_𝔪 ⊗ M` is a localization. -/

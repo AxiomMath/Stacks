@@ -632,7 +632,7 @@ public theorem binaryCoproductWithTensorProductQuotient
     let e : (D.ring ⧸ D.ring.ideal) ≃ₐ[S.C]
         (X.ring ⧸ X.ring.ideal) ⊗[S.C]
           (Y.ring ⧸ Y.ring.ideal) := by
-      exact { eR with commutes' := tensorEnvelopeQuotientEquiv_toQuotient X Y }
+      exact .ofCommutes eR (tensorEnvelopeQuotientEquiv_toQuotient X Y)
     refine ⟨e, ?_, ?_⟩
     · exact fun x => congrArg (fun k : (X.ring ⧸ X.ring.ideal) →+*
         ((X.ring ⧸ X.ring.ideal) ⊗[S.C] (Y.ring ⧸ Y.ring.ideal)) => k x)

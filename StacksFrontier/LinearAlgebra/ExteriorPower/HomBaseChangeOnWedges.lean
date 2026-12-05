@@ -30,10 +30,10 @@ delivers and a computation over `S` consumes.
 **Each of the three factors is inverted, and each inversion is `LinearEquiv.symm_apply_eq` applied
 to the factor's own forward formula.** `exteriorPower.homFreeBaseChangeEquiv` postcomposes with two
 `LinearEquiv.arrowCongr`s whose first arguments therefore appear inverted, so what is needed is the
-value of `(exteriorPowerCongr n e).symm` and of `(exteriorPowerBaseChange R S M n).symm` on a
-wedge. Neither needs a `symm` lemma of its own: `LinearEquiv.symm_apply_eq` turns each into the
+value of `(exteriorPowerCongr n e).symm` and of `(exteriorPower.baseChangeEquiv R M S n).symm` on
+a wedge. Neither needs a `symm` lemma of its own: `LinearEquiv.symm_apply_eq` turns each into the
 forward statement, which is `Stacks.exteriorPowerCongr_ιMulti` and
-`ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti` respectively. The same remark disposes of the
+`exteriorPower.baseChangeEquiv_tmul_ιMulti` respectively. The same remark disposes of the
 inverse of `Algebra.TensorProduct.piScalarRight`, whose forward value on a tensor is
 `Algebra.TensorProduct.piScalarRight_tmul`.
 
@@ -73,11 +73,11 @@ theorem homFreeBaseChangeEquiv_apply_ιMulti_baseChange
       exteriorPower.ιMulti S n fun k => (1 : S) ⊗ₜ[R] v k := by
     rw [LinearEquiv.symm_apply_eq, Stacks.exteriorPowerCongr_ιMulti]
     rfl
-  have hbc : (ExteriorAlgebra.exteriorPowerBaseChange R S (ι → R) n).symm
+  have hbc : (exteriorPower.baseChangeEquiv R (ι → R) S n).symm
         (exteriorPower.ιMulti S n fun k => (1 : S) ⊗ₜ[R] v k) =
       (1 : S) ⊗ₜ[R] exteriorPower.ιMulti R n v := by
     rw [LinearEquiv.symm_apply_eq,
-      ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, one_smul]
+      exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul]
   rw [homFreeBaseChangeEquiv]
   simp only [LinearEquiv.trans_apply, LinearEquiv.arrowCongr_apply, LinearEquiv.refl_apply]
   rw [hcongr, hbc]

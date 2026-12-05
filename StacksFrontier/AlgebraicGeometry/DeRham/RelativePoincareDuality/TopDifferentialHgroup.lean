@@ -74,7 +74,7 @@ theorem abelianHgroupMap_eq_zero_iff (X : RingedSpace.{u, u}) (n : ℕ) {A B : R
       Preadditive.IsIso.comp_right_eq_zero]
   have hnat := E.hom.naturality ψ
   simp only [Functor.comp_map] at hnat
-  rw [h1, h2, ← Preadditive.IsIso.comp_right_eq_zero (g := E.hom.app ((forgetModules X).obj B)),
+  rw [h1, h2, ← Preadditive.IsIso.comp_right_eq_zero (f := E.hom.app ((forgetModules X).obj B)),
     hnat, Preadditive.IsIso.comp_left_eq_zero]
 
 end Stacks.DeRham.GysinCohomologyDeRham

@@ -280,23 +280,25 @@ private theorem ramificationIdx_eq_one_of_uniformizer
     [Algebra A B]
     (π : A) (hπ : Irreducible π)
     (hπB : Irreducible (algebraMap A B π)) :
-    Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
-      (IsLocalRing.maximalIdeal B) = 1 := by
+    (IsLocalRing.maximalIdeal B).ramificationIdx A = 1 := by
   have hπspan := (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
   have hπBspan :=
     (IsDiscreteValuationRing.irreducible_iff_uniformizer (algebraMap A B π)).mp hπB
   have hmap : Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) =
       IsLocalRing.maximalIdeal B := by
     rw [hπspan, Ideal.map_span, Set.image_singleton, ← hπBspan]
-  have htop : Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) ≠ ⊤ := by
-    rw [hmap]
-    exact (IsLocalRing.maximalIdeal.isMaximal B).ne_top
   have hbot : Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) ≠ ⊥ := by
     rw [hmap, hπBspan]
     intro h
     exact hπB.ne_zero (Ideal.span_singleton_eq_bot.mp h)
-  rw [← hmap]
-  exact Ideal.ramificationIdx'_map_self_eq_one htop hbot
+  have : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
+    ⟨(IsLocalRing.maximalIdeal.isMaximal A).eq_of_le
+      (Ideal.comap_ne_top _ (IsLocalRing.maximalIdeal.isMaximal B).ne_top)
+      (Ideal.map_le_iff_le_comap.mp hmap.le)⟩
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal A)
+    (IsLocalRing.maximalIdeal B) hbot, hmap]
+  exact (Ideal.prime_of_isPrime (IsDiscreteValuationRing.not_a_field B)
+    inferInstance).irreducible.multiplicity_self
 
 private theorem adjoin_closed_fibre_finrank
     (A K L : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -370,7 +372,7 @@ private theorem residue_extension_of_irreducible_reduction
       letI := hDVR
       let mB := IsLocalRing.maximalIdeal (integralClosure A L)
       ∃ _ : mB.LiesOver (IsLocalRing.maximalIdeal A),
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) mB = 1 ∧
+        mB.ramificationIdx A = 1 ∧
           letI := Ideal.Quotient.algebraOfLiesOver mB (IsLocalRing.maximalIdeal A)
           IsPurelyInseparable (A ⧸ IsLocalRing.maximalIdeal A) ((integralClosure A L) ⧸ mB) ∧
             Module.finrank (A ⧸ IsLocalRing.maximalIdeal A) ((integralClosure A L) ⧸ mB) = p := by
@@ -384,7 +386,7 @@ private theorem residue_extension_of_irreducible_reduction
       let := hDVR
       let mB := IsLocalRing.maximalIdeal ↥S
       ∃ _ : mB.LiesOver (IsLocalRing.maximalIdeal A),
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) mB = 1 ∧
+        mB.ramificationIdx A = 1 ∧
           let := Ideal.Quotient.algebraOfLiesOver mB (IsLocalRing.maximalIdeal A)
           IsPurelyInseparable (A ⧸ IsLocalRing.maximalIdeal A) (↥S ⧸ mB) ∧
             Module.finrank (A ⧸ IsLocalRing.maximalIdeal A) (↥S ⧸ mB) = p
@@ -408,10 +410,9 @@ private theorem residue_extension_of_irreducible_reduction
   · exact ramificationIdx_eq_one_of_uniformizer A ↥S π hπ
       (adjoin_uniformizer_of_closed_fibre_field A L y hdvr hfield π hπ)
   let e : (↥S ⧸ J) ≃ₐ[A ⧸ (IsLocalRing.maximalIdeal A)] (↥S ⧸ mS) :=
-    { __ := Ideal.quotEquivOfEq hJ
-      commutes' := by
-        rintro ⟨x⟩
-        rfl }
+    AlgEquiv.ofCommutes (Ideal.quotEquivOfEq hJ) <| by
+      rintro ⟨x⟩
+      rfl
   have htors : Module.IsTorsionFree A L :=
     Module.isTorsionFree_iff_algebraMap_injective.2 (algebraMap_injective_of_tower A K L)
   let pb : PowerBasis A ↥S := Algebra.adjoin.powerBasis' hint
@@ -431,10 +432,9 @@ private theorem residue_extension_of_irreducible_reduction
       (Polynomial (A ⧸ IsLocalRing.maximalIdeal A) ⧸
         Ideal.span {Polynomial.X ^ p -
           Polynomial.C (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) a)}) :=
-    { __ := epb.toRingEquiv
-      commutes' := by
-        rintro ⟨x⟩
-        exact epb.commutes x }
+    AlgEquiv.ofCommutes epb.toRingEquiv <| by
+      rintro ⟨x⟩
+      exact epb.commutes x
   have hpure : IsPurelyInseparable (A ⧸ IsLocalRing.maximalIdeal A) (↥S ⧸ J) :=
     epb'.symm.isPurelyInseparable
   refine ⟨e.isPurelyInseparable, ?_⟩
@@ -526,19 +526,19 @@ theorem isGalois_and_ramification_cases_of_adjoin_root_cyclotomic_quotient
       let unramified : Prop :=
         Module.finrank K L = p ∧
           ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-            Ideal.ramificationIdx' mA m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
                 (Ideal.Quotient.algebraOfLiesOver m mA)
       let totallyRamified : Prop :=
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
           ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-            Ideal.ramificationIdx' mA m = p
+            m.ramificationIdx A = p
       let residuallyInseparable : Prop :=
         ∃ hDVR : IsDiscreteValuationRing B,
           letI := hDVR
           let mB := IsLocalRing.maximalIdeal B
           ∃ _ : mB.LiesOver mA,
-            Ideal.ramificationIdx' mA mB = 1 ∧
+            mB.ramificationIdx A = 1 ∧
               letI := Ideal.Quotient.algebraOfLiesOver mB mA
               IsPurelyInseparable (A ⧸ mA) (B ⧸ mB) ∧
                 Module.finrank (A ⧸ mA) (B ⧸ mB) = p

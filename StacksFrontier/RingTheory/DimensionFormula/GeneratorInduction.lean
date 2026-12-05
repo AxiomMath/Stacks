@@ -593,8 +593,8 @@ theorem polyquot_trdeg_eq {A : Type u} [CommRing A] [IsDomain A]
       DoubleQuot.quotQuotEquivQuotOfLE_quotQuotMk]
   let φalg : (Polynomial (A ⧸ P) ⧸ Ideal.comap (e : Polynomial (A ⧸ P) →+* _) F) ≃ₐ[A ⧸ P]
       (Polynomial A ⧸ Q) :=
-    AlgEquiv.ofRingEquiv
-      (f := (Ideal.quotientEquiv _ F e hFeq).trans
+    AlgEquiv.ofCommutes
+      ((Ideal.quotientEquiv _ F e hFeq).trans
           ((Ideal.quotEquivOfEq hF).trans (DoubleQuot.quotQuotEquivQuotOfLE hPtilde_le)))
       (fun x => by
         obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.PNat.Prime
 public import StacksCore.Algebra.Homology.SpectralSequence.Tower
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.GlobalSectionsClosed.InverseImage
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.SmallEtaleModuleDerivedFunctors

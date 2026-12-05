@@ -126,7 +126,7 @@ theorem cechSectionsEquiv_restrict {s t : Finset (Fin r)} (h : s ⊆ t) :
     (fun x => Cech.isUnit_algebraMap f (M : Type _) h
       (LocalizedModule.mkLinearMap (Cech.cechSub f t) (M : Type _)) x) ?_
   refine LinearMap.ext fun m => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show moduleSectionsRestrict M (cechBasicOpen_le_of_subset f h)
       (moduleSectionsMk M (cechBasicOpen f s) m) = moduleSectionsMk M (cechBasicOpen f t) m from
     LinearMap.congr_fun

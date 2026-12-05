@@ -106,7 +106,7 @@ noncomputable def reducedTensorFactorsEquiv
   letI : Algebra K₁ (L ⊗[K] K₁) := Algebra.TensorProduct.rightAlgebra
   letI : Algebra K₁ (ReducedTensorTower.Reduction (L ⊗[K] K₁)) :=
     Ideal.Quotient.algebra K₁
-  refine { __ := e₀.symm.toRingEquiv.trans e.toRingEquiv, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes (e₀.symm.toRingEquiv.trans e.toRingEquiv) ?_
   intro x
   ext i
   change e (e₀.symm (Ideal.Quotient.mk _ ((1 : L) ⊗ₜ[K] x))) i = _
@@ -598,8 +598,8 @@ theorem exists_isWeakSolution_of_integral_ring_extension
       rw [hB, ← IsScalarTower.algebraMap_apply S L D.L₁]) hD
   obtain ⟨D'⟩ := nonempty_integralClosureBaseChange A B K L E
   let e : D'.L₁ ≃ₐ[L] D.L₁ :=
-    { __ := (D'.eL₁.trans D.eL₁.symm).toRingEquiv
-      commutes' x := D.eL₁.symm_apply_eq.mpr ((D'.eL₁_left x).trans (D.eL₁_left x).symm) }
+    AlgEquiv.ofCommutes (D'.eL₁.trans D.eL₁.symm).toRingEquiv fun x =>
+      D.eL₁.symm_apply_eq.mpr ((D'.eL₁_left x).trans (D.eL₁_left x).symm)
   exact ⟨D', (isWeakSolution_iff_of_reducedCompositum_equiv A B K L E D.L₁ D' e
     fun x => D.eL₁.symm_apply_eq.mpr ((D'.eL₁_right x).trans (D.eL₁_right x).symm)).mpr hindices⟩
 

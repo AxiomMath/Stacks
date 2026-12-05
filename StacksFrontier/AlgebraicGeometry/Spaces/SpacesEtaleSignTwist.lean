@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Sites.Monoidal
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.LocalOnCover.Quasicoherence

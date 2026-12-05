@@ -40,17 +40,16 @@ def algEquivOfRingEquivKummerAway {A : Type u} [CommRing A] {φ : A} {n : ℕ} {
     (hσ : ∀ r, σ (fun i ↦ Localization.awayMap
       (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i))) φ r) = algebraMap _ C r) :
     (∀ i, Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i)) φ)) ≃ₐ[A] C :=
-  { σ with
-    commutes' := fun a ↦ by
-      have : (algebraMap A (∀ i, Localization.Away
-          (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i)) φ)) a) =
-          fun i ↦ Localization.awayMap
-            (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i))) φ (algebraMap A _ a) := by
-        funext i
-        exact (IsScalarTower.algebraMap_apply A (standardTamelyRamifiedAlgebra A φ (e i)) _ a).trans
-          (IsLocalization.map_eq _ _).symm
-      change σ _ = _
-      rw [this, hσ, ← IsScalarTower.algebraMap_apply] }
+  AlgEquiv.ofCommutes σ fun a ↦ by
+    have : (algebraMap A (∀ i, Localization.Away
+        (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i)) φ)) a) =
+        fun i ↦ Localization.awayMap
+          (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i))) φ (algebraMap A _ a) := by
+      funext i
+      exact (IsScalarTower.algebraMap_apply A (standardTamelyRamifiedAlgebra A φ (e i)) _ a).trans
+        (IsLocalization.map_eq _ _).symm
+    change σ _ = _
+    rw [this, hσ, ← IsScalarTower.algebraMap_apply]
 
 -- suggested change: make the private
 -- `isRegularLocalRing_iff_and_ringKrullDim_eq_of_isHenselization` and its quotient version in

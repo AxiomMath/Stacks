@@ -53,11 +53,7 @@ summand comes first, as in the prescribed components of `Θ`.
 
 @[expose] public section
 
--- The cone objects `coneX` are `ModuleCat.of R (B.X (n+1) × A.X n)`, so recognizing an
--- element of `coneX … (n+1)` as a pair requires unfolding `coneX` and `ModuleCat.of`;
--- the `rw`/`simpa` steps in the `thetaLin` bijectivity proofs rely on that unfolding.
 set_option backward.isDefEq.respectTransparency false
-
 open scoped ExteriorAlgebra
 open CategoryTheory
 
@@ -676,7 +672,7 @@ theorem seqDual_comp_snocLinearEquiv {R : Type u} [CommRing R] {r : ℕ}
       Stacks.MappingCone.NatIndexed.phiPrime (Koszul.seqDual f) a := by
   apply LinearMap.ext
   rintro ⟨x, b⟩
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Koszul.seqDual_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Koszul.seqDual_apply,
     Stacks.MappingCone.NatIndexed.phiPrime_apply]
   rw [Fin.sum_univ_castSucc]
   simp [snocLinearEquiv, mul_comm]

@@ -559,7 +559,7 @@ theorem not_geometricallyIntegral_conic {k : Type u} [Field k] (hk : ∀ c : k, 
     rw [Ideal.quotEquivOfEq_mk,
       Stacks.ProjectiveChart.chartQuotientEquiv_mk iZ j (conicForm k) hFhom hI]
     exact Stacks.ProjectiveChart.chartPresentation_C iZ j r
-  let eA : conicChartRing k (conicChartC k j) ≃ₐ[k] Γ(Z, V) := { e with commutes' := hek }
+  let eA : conicChartRing k (conicChartC k j) ≃ₐ[k] Γ(Z, V) := AlgEquiv.ofCommutes e hek
   refine not_isDomain_tensor_conicChartRing hk K i hi (conicChartC k j)
     (conicEval_conicChartC i j) (conicEval_conicChartC (-i) j) ?_
   have hdom : IsDomain (Γ(Z, V) ⊗[k] K) :=

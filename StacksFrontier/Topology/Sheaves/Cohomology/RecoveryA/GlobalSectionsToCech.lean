@@ -45,10 +45,8 @@ The Čech construction itself is not redefined here: `cechComplexFunctorInt`,
 from `StacksFrontier.Topology.Sheaves.Cohomology.Cech.TotalComplexRefinement`, where they are
 available for an arbitrary category with finite products; the present file instantiates them at
 `TopologicalSpace.Opens X`. Consequently a complex of abelian presheaves is written out as a
-complex in `(Opens X)ᵒᵖ ⥤ AddCommGrpCat`, which is also what `TopCat.Presheaf Ab X` denotes:
-spelling it through `TopCat.Presheaf` would introduce a second, parallel `Preadditive`
-instance on the same category and every identification across it would then have to be made
-by hand.
+complex in `(Opens X)ᵒᵖ ⥤ AddCommGrpCat`, of which `TopCat.Presheaf Ab X` is an
+abbreviation.
 
 The space and the coefficient universes are independent, and the index type of the family
 lies in the coefficient universe, as the Čech product API requires.

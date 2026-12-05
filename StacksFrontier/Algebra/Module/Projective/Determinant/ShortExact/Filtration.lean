@@ -85,8 +85,6 @@ private theorem exteriorAlgebra_map_map {R A B C : Type*} [CommRing R] [AddCommG
   rw [← ExteriorAlgebra.map_comp_map]
   rfl
 
-set_option maxHeartbeats 800000 in
--- Elaborating the nested determinant-line submodules requires additional heartbeats.
 /-- For finite projective successive quotients of a filtration `K ≤ L ≤ M`, combining the canonical
 determinant equivalences first across `K ≤ L` or first across the induced sequence
 `L / K → M / K → M / L` gives the same equivalence to the determinant line of `M`. -/

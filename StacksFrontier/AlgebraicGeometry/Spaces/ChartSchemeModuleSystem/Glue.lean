@@ -197,8 +197,9 @@ private theorem chartTransition_naturality {W V U : SmallEtale B S hS X.obj} (f 
     (g : W ⟶ V) :
     (modulePullback B S hS
         (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map g))).mapIso
-        ((ObjectProperty.ι _).mapIso ((representedQuasicoherentSchemeEquivalence B S hS
-          (chartFppfObject B S hS X V)).functor.mapIso (𝓜.qcohTransition f))) ≪≫
+        ((ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite _)).mapIso
+          ((representedQuasicoherentSchemeEquivalence B S hS
+            (chartFppfObject B S hS X V)).functor.mapIso (𝓜.qcohTransition f))) ≪≫
         modulePullbackRepresentedQuasicoherentIso B S hS ((SmallEtale.toOver B S hS X.obj).map g)
           (𝓜.qcohObj V) =
       modulePullbackRepresentedQuasicoherentIso B S hS ((SmallEtale.toOver B S hS X.obj).map g)

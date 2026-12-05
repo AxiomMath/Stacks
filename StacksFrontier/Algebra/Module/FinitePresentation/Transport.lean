@@ -77,7 +77,7 @@ private theorem fg_ker_linearCombination_of_smul_eq {A B N : Type*} [Ring A] [Ri
       LinearMap.ker (Finsupp.linearCombination B (Subtype.val : s → N)) := by
     apply le_antisymm
     · rintro _ ⟨c, hc, rfl⟩
-      simp only [LinearMap.mem_ker, LinearEquiv.coe_coe] at hc ⊢
+      simp only [LinearMap.mem_ker, LinearEquiv.coe_toLinearMap] at hc ⊢
       rwa [hcomm]
     · intro y hy
       refine ⟨FE.symm y, ?_, by simp⟩

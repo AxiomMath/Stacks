@@ -48,7 +48,6 @@ and the pair of the object `D.obj f`, over the identity of `V`.
 universe vb
 
 set_option backward.isDefEq.respectTransparency false
-
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor

@@ -73,7 +73,7 @@ instance : Nonempty (nbhdIndex a₀) := ⟨⊥⟩
 
 /-- The inclusion of the neighbourhoods above the chosen one. -/
 def nbhdIncl : nbhdIndex a₀ ⥤ α :=
-  (Subtype.mono_coe (fun a : α => a₀ ≤ a)).functor
+  (Subtype.val_monotone (fun a : α => a₀ ≤ a)).functor
 
 /-- The inclusion `nbhdIncl a₀` is a final functor. -/
 instance : (nbhdIncl a₀).Final := by

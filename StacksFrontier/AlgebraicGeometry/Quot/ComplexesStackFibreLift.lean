@@ -150,7 +150,7 @@ theorem fibreLiftSection_conj (y : FibreLift D iΛ x₀ hx₀ hk M) :
         eqToHom (fibreLiftScheme_left_eq y) =
       squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M := by
   have h := Under.w (eqToHom y.property)
-  simp only [Under.eqToHom_right] at h
+  rw [Under.eqToHom_right y.property.symm] at h
   exact eqToHom_conj_of_comp_eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk)
     y.val.right.hx (congrArg Under.right y.property) _ _ _ (TwoFibreProductOver.Hom.hbase_eq
         y.val.hom) h

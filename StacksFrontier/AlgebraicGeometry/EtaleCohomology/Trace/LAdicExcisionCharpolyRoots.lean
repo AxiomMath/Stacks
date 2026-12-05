@@ -78,7 +78,7 @@ theorem charpoly_rationalLimMap_eq_of_iso {A A' : ℕᵒᵖ ⥤ ModuleCat.{v} �
     refine LinearMap.ext fun v => ?_
     obtain ⟨w, rfl⟩ := L.surjective v
     rw [LinearEquiv.conj_apply]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     exact (hcomm w).symm
   rw [hconj, LinearEquiv.charpoly_conj]
 

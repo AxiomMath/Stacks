@@ -27,9 +27,10 @@ and compatible with iterated chosen pullbacks.
 @[expose] public section
 
 -- The declarations below relate `p` and `𝒴.p` through `BasedFunctor.comp`, whose instance
--- arguments are only found after unfolding the composite.
-set_option backward.isDefEq.respectTransparency false
+-- arguments are only found after unfolding the composite; each of them that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory
 
 open Limits Opposite

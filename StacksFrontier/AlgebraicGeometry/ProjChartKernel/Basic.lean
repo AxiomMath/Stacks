@@ -113,7 +113,7 @@ abbrev twistingSheafModule (m : ℤ) : (Proj 𝒮).Modules := twistingSheaf 𝒮
 
 /-- The degree of `f ^ n` for `f` of degree `d`, as an integer: `n • d` and `n * d` agree. -/
 theorem natCast_nsmul_eq_mul (n d : ℕ) : ((n • d : ℕ) : ℤ) = (n : ℤ) * (d : ℤ) := by
-  simp [smul_eq_mul]
+  simp
 
 /-- **The trivialization of `𝒪(n d)` over `D₊(f)`**, in the form
 `AlgebraicGeometry.zeroScheme_ideal_of_trivialization` consumes: a linear equivalence of the

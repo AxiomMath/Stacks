@@ -14,8 +14,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -253,6 +251,7 @@ coproduct structure (`HomologicalComplex₂.totalAux`/`ιTotal`/`isColimitCofan`
 API).  Not yet packaged in Mathlib for `HomologicalComplex₂.totalFunctor`; this is
 THE hard subgoal of the decomposition. -/
 
+set_option backward.isDefEq.respectTransparency false in
 omit [Abelian (ModO R)] [CategoryWithHomology (ModO R)] in
 /-- **Per–total–degree colimit preservation (the hard core of Tag 06YR).**
 

@@ -517,7 +517,7 @@ def stageCone (i : I)
     Cone (D.stageDiagram Dg i g) where
   pt := A
   π :=
-    { app j := CostructuredArrow.homMk (f := A) (f' := (D.stageDiagram Dg i g).obj j)
+    { app j := CostructuredArrow.homMk (f' := A) (f := (D.stageDiagram Dg i g).obj j)
         (eqToHom hA ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app j.left)) (by
           change (schemeSpaceFunctor B S hS).map
               (eqToHom hA ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app j.left)) ≫

@@ -151,8 +151,8 @@ private lemma small_quotient_inf {A : Type u} [CommRing A]
   apply small_of_injective (f := fun x : A ⧸ I ⊓ J ↦
     (Ideal.Quotient.factor inf_le_left x, Ideal.Quotient.factor inf_le_right x))
   intro x y h
-  induction x using Quotient.inductionOn' with | h x =>
-    induction y using Quotient.inductionOn' with | h y =>
+  induction x using Quotient.inductionOn with | h x =>
+    induction y using Quotient.inductionOn with | h y =>
       apply Ideal.Quotient.eq.2
       exact ⟨Ideal.Quotient.eq.1 (congrArg Prod.fst h),
         Ideal.Quotient.eq.1 (congrArg Prod.snd h)⟩

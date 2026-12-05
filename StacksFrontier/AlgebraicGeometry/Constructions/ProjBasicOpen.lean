@@ -339,7 +339,7 @@ private theorem isLocalizationElem_eq_mk_pow {f h : A} {d n : ℕ} (hf : f ∈ �
   apply HomogeneousLocalization.val_injective
   rw [HomogeneousLocalization.val_pow, Away.val_mk, Away.val_mk, Localization.mk_pow,
     Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  exact ⟨1, by simp [← pow_mul, smul_eq_mul, mul_comm]⟩
+  exact ⟨1, by simp [← pow_mul, mul_comm]⟩
 
 /-- Multiplying the numerator and the denominator of a degree-zero fraction by `f` does not
 change it. -/

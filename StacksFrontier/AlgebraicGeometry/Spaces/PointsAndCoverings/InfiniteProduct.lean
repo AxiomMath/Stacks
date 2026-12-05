@@ -177,7 +177,7 @@ theorem pow_card_eq_self (x : productRing K) : x ^ Nat.card K = x := by
 /-- The power identity passes to the quotient by a prime of the product. -/
 private theorem quotient_pow_card_eq_self (p : PrimeSpectrum (productRing K))
     (x : productRing K ⧸ p.asIdeal) : x ^ Nat.card K = x := by
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | _ x => exact congrArg (Ideal.Quotient.mk p.asIdeal) (pow_card_eq_self K x)
 
 /-- An integral domain in which `x ^ q = x` holds identically, for some `q > 1`, is finite

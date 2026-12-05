@@ -80,10 +80,19 @@ theorem adjoinedGen_mem_one :
 abbrev prodChartRing : Type (max u v) :=
   HomogeneousLocalization.Away (fun n : ℕ => SymPow.symmetricPower n R (M × R)) (adjoinedGen R M)
 
-/-- The coefficient ring acts on the chart through the degree-zero part of the grading. -/
-instance algebraProdChartRing : Algebra R (prodChartRing R M) :=
-  ((algebraMap (SymPow.symmetricPower 0 R (M × R)) (prodChartRing R M)).comp
-    (algebraMap R (SymPow.symmetricPower 0 R (M × R)))).toAlgebra
+/-- The coefficient ring acts on the chart through the degree-zero part of the grading. The
+scalar multiplication is the one a homogeneous localization already carries, so that algebra
+equivalences, whose type records that action, agree with this structure. -/
+instance algebraProdChartRing : Algebra R (prodChartRing R M) where
+  algebraMap := (algebraMap (SymPow.symmetricPower 0 R (M × R)) (prodChartRing R M)).comp
+    (algebraMap R (SymPow.symmetricPower 0 R (M × R)))
+  commutes' _ _ := mul_comm _ _
+  smul_def' r z := by
+    apply HomogeneousLocalization.val_injective
+    rw [HomogeneousLocalization.val_smul, HomogeneousLocalization.val_mul, Algebra.smul_def,
+      IsScalarTower.algebraMap_apply R (SymmetricAlgebra R (M × R)),
+      ← Localization.mk_one_eq_algebraMap]
+    rfl
 
 /-! ### Inverting the generator in the ordinary localization -/
 
@@ -167,11 +176,8 @@ def genToChart : M × R →ₗ[R] prodChartRing R M where
       map_add, add_mul]
   map_smul' r x := by
     apply HomogeneousLocalization.val_injective
-    change (mkChart R M 1 (ι R (M × R) (r • x)) _).val =
-      (algebraMap R (prodChartRing R M) r *
-        mkChart R M 1 (ι R (M × R) x) (ι_mem_symmetricPower_one x)).val
-    rw [HomogeneousLocalization.val_mul, val_mkChart, val_mkChart,
-      val_algebraMap_prodChartRing, map_smul, Algebra.smul_def, map_mul, mul_assoc]
+    rw [RingHom.id_apply, Algebra.smul_def, HomogeneousLocalization.val_mul, val_mkChart,
+      val_mkChart, val_algebraMap_prodChartRing, map_smul, Algebra.smul_def, map_mul, mul_assoc]
 
 /-- The comparison map on all of `Sym_R(M ⊕ R)`: the generator at `(m, r)` goes to
 `ι (m, r) / T`, so that the adjoined generator goes to `1`. -/

@@ -69,7 +69,6 @@ open CochainComplex CochainComplex.HomComplex
 open scoped TensorProduct ChangeOfRings
 
 set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
 
 /-- Extension of scalars along `f` is an additive functor. -/
@@ -192,7 +191,6 @@ open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
 open scoped TensorProduct ChangeOfRings
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The scalar-extension comparison of Hom complexes is the tensor--Hom diagonal
 under the termwise projection formula. -/
 private lemma homComplexBaseChange_projection
@@ -318,7 +316,6 @@ open CochainComplex HomComplex CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
-
 private abbrev chainTranspose {R : Type u} [CommRing R]
     {K L I : CochainComplex (ModuleCat.{u} R) ℤ} (h : K ⊗ L ⟶ I) :=
   Stacks.HomComplex.TensorHomMap.Phi R K L ≫ Stacks.HomComplex.TensorHomMap.postcomp R L (K ⊗ L) I h

@@ -76,10 +76,10 @@ open scoped ChangeOfRings
 -- functors that assemble them. Making those unfoldings visible is what lets the assumed
 -- products be found, and the rewrites below stay type-correct, for every spelling of the
 -- index type that occurs; without it the comparison of the two sites needs
--- `backward.isDefEq.respectTransparency`.
+-- `backward.isDefEq.respectTransparency`. Mathlib already makes `ULiftHom.up` and
+-- `ULiftHom.down` implicit-reducible.
 attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map
   cechFormalCoproduct cechFormalCoproductMap
-  CategoryTheory.ULiftHom.up CategoryTheory.ULiftHom.down
   CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
   CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
   CategoryTheory.Limits.FormalCoproduct.evalOp
@@ -561,10 +561,10 @@ open scoped ChangeOfRings
 -- functors that assemble them. Making those unfoldings visible is what lets the assumed
 -- products be found, and the rewrites below stay type-correct, for every spelling of the
 -- index type that occurs; without it the comparison of the two sites needs
--- `backward.isDefEq.respectTransparency`.
+-- `backward.isDefEq.respectTransparency`. Mathlib already makes `ULiftHom.up` and
+-- `ULiftHom.down` implicit-reducible.
 attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map
   cechFormalCoproduct cechFormalCoproductMap
-  CategoryTheory.ULiftHom.up CategoryTheory.ULiftHom.down
   CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
   CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
   CategoryTheory.Limits.FormalCoproduct.evalOp

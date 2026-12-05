@@ -61,17 +61,7 @@ of the representable presheaf of the base.
 
 @[expose] public section
 
--- Retained deliberately. Without it 28 proof steps in this file fail: the
--- unifier then refuses to see through the non-reducible definitions the argument is phrased
--- with -- `CategoryTheory.OverShriek.fiber`, `CategoryTheory.Over.iteratedSliceBackward`,
--- `CategoryTheory.Functor.pullbackFiberCompIso'` and `Functor.morPresheaf` -- so `change`,
--- `rw` and instance search all lose their targets. Making this file's own private defs
--- `@[reducible]` removes only 4 of the 28, because the definitions that need
--- unfolding are the imported ones, not these. Removing it therefore means restating a dozen
--- blocks of the argument against explicit unfolding lemmas that the library does not yet
--- provide; that belongs with those definitions, not here.
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry

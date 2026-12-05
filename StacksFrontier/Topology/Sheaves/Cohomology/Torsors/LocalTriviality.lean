@@ -238,8 +238,7 @@ lemma resolution_kernel_preimage (H : TopCat.Sheaf AddCommGrpCat.{max u v} X)
             cases i <;> cases j <;> cases f
             all_goals first
               | (simp [D, E, P]; done)
-              | simpa [D, E, P] using hq.symm
-              | (ext n; simp) } }
+              | simpa [D, E, P] using hq.symm } }
   let l := hk.lift C
   have hqfac : l ≫ P.map (E.map (J.ι.f 0)) = q := hk.fac C WalkingParallelPair.zero
   refine ⟨l (ULift.up 1), ?_⟩

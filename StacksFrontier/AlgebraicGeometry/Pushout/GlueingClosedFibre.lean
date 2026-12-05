@@ -305,7 +305,7 @@ noncomputable def algEquivPullbackOfIsPullback
       rfl
   have he : ∀ r : R, er (algebraMap R (↥(f.pullback g)) r) = algebraMap R P r := fun r =>
     congrArg (fun h : R →+* P => h r) (congrArg CommRingCat.Hom.hom hmaps)
-  exact AlgEquiv.ofRingEquiv (f := er) he
+  exact AlgEquiv.ofCommutes er he
 
 /-- The apex of a cartesian square of rings is integral over the base as soon as the two
 algebras it maps to are: it is the fibre product, and
@@ -424,18 +424,18 @@ theorem pushoutToBase_isIntegralHom [IsIntegralHom s.pX] [IsIntegralHom s.pY] :
         simpa only [s.i_over] using appLE_trans_eqToHom s.pZ U hZxbase hZbase he
   have hgcomp : gRing.comp β = γ :=
     congrArg CommRingCat.Hom.hom (appLE_comp_appLE_of_comp_eq _ _ _ s.j_over _ _ _ _ _ _)
-  let fAlg : A →ₐ[R] Cring := AlgHom.mk fRing (fun r =>
-    congrArg (fun m : R →+* Cring ↦ m r) hfcomp)
-  let gAlg : Bring →ₐ[R] Cring := AlgHom.mk gRing (fun r =>
-    congrArg (fun m : R →+* Cring ↦ m r) hgcomp)
+  let fAlg : A →ₐ[R] Cring :=
+    { fRing with commutes' r := congrArg (fun m : R →+* Cring ↦ m r) hfcomp }
+  let gAlg : Bring →ₐ[R] Cring :=
+    { gRing with commutes' r := congrArg (fun m : R →+* Cring ↦ m r) hgcomp }
   have hδα : pARing.comp δ = α :=
     congrArg CommRingCat.Hom.hom (appLE_comp_appLE_of_comp_eq _ _ _ hcompX _ _ _ _ _ _)
   have hδβ : pBRing.comp δ = β :=
     congrArg CommRingCat.Hom.hom (appLE_comp_appLE_of_comp_eq _ _ _ hcompY _ _ _ _ _ _)
-  let pAAlg : Pring →ₐ[R] A := AlgHom.mk pARing (fun r =>
-    congrArg (fun m : R →+* A ↦ m r) hδα)
-  let pBAlg : Pring →ₐ[R] Bring := AlgHom.mk pBRing (fun r =>
-    congrArg (fun m : R →+* Bring ↦ m r) hδβ)
+  let pAAlg : Pring →ₐ[R] A :=
+    { pARing with commutes' r := congrArg (fun m : R →+* A ↦ m r) hδα }
+  let pBAlg : Pring →ₐ[R] Bring :=
+    { pBRing with commutes' r := congrArg (fun m : R →+* Bring ↦ m r) hδβ }
   have hPB : IsPullback (CommRingCat.ofHom pAAlg.toRingHom) (CommRingCat.ofHom pBAlg.toRingHom)
       (CommRingCat.ofHom fAlg.toRingHom) (CommRingCat.ofHom gAlg.toRingHom) := by
     have hPB' := (pushoutStructureSheaf_isPullback s V).flip

@@ -203,7 +203,7 @@ theorem localized_descent {R S M N : Type*} [CommRing R] [IsNoetherianRing R] [C
     | tmul c x =>
       induction x using LocalizedModule.induction_on with
       | h x t =>
-        simp only [localizedTensorEquiv, LinearMap.coe_comp, LinearEquiv.coe_coe,
+        simp only [localizedTensorEquiv, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
           Function.comp_apply, LinearEquiv.trans_apply, LinearEquiv.baseChange_tmul,
           LocalizedModule.equivTensorProduct_apply_mk,
           TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
@@ -315,7 +315,7 @@ theorem localized_inner_of_localized_outer (P : CompletedPolynomialPresentation 
     hnegC
   obtain ⟨δ, -, -, hexδ, hex0, hsurj⟩ := P.exists_sixTerm_exact_combined s ψ hψ KB KC F hFc hFp
   obtain ⟨n, hann⟩ := P.exists_pow_adicIdeal_le_annihilator_ker_onH₁_chainMapInl s ψ hψ KB KC hBC
-  obtain ⟨x, hxI, hxp⟩ := IsConcreteLE.not_le_iff_exists.mp hp
+  obtain ⟨x, hxI, hxp⟩ := not_le_iff_exists_mem_notMem.mp hp
   have hneg' : Subsingleton (LocalizedModule p.primeCompl
       (NaiveCotangent.H₁ (NaiveCotangent.TwoTerm.ofFree (outerDifferential s ψ hψ F)))) :=
     hneg

@@ -169,7 +169,7 @@ theorem range_map_eq_map_span (b : Module.Basis (Fin n) R M)
         (Ideal.span {(LinearMap.toMatrix b b' f).det}) := by
   rw [LinearMap.range_eq_map, ← span_ιMulti_eq_top b, Submodule.map_span, Submodule.map_span,
     Set.image_singleton, Set.image_singleton, map_ιMulti_eq_det_smul b b' f,
-    LinearEquiv.coe_coe, topEquiv_apply]
+    LinearEquiv.coe_toLinearMap, topEquiv_apply]
 
 /-- **The cokernel of the top exterior power of a map of free modules of rank `n` is the
 quotient of the ring by the determinant.** -/

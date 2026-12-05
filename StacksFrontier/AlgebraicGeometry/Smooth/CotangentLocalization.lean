@@ -117,9 +117,9 @@ omit [Algebra R S] [IsScalarTower R S S'] [IsScalarTower R S N] in
 /-- A derivation of a localization vanishing on the image of the base vanishes. -/
 theorem derivation_eq_zero_of_apply_algebraMap_eq_zero (p : Submonoid S) [IsLocalization p S']
     (d : Derivation R S' N) (h : ∀ b : S, d (algebraMap S S' b) = 0) : d = 0 :=
-  Derivation.ext fun y ↦
-    (eq_zero_of_leibniz_of_apply_algebraMap_eq_zero S' p d d.leibniz h y).trans
-      (zero_apply y).symm
+  Derivation.ext fun y ↦ by
+    rw [zero_apply]
+    exact eq_zero_of_leibniz_of_apply_algebraMap_eq_zero S' p d d.leibniz h y
 
 omit [Algebra R S] [IsScalarTower R S S'] [IsScalarTower R S N] in
 /-- Two derivations of a localization agreeing on the image of the base agree. -/

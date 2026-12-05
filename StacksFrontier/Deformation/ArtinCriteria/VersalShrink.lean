@@ -364,7 +364,7 @@ private def residueFieldAlgEquivOfOpenImmersion
   letI := canonicalResidueAlgebra f (j v)
   letI : Algebra (S.presheaf.stalk (f (j v))) (V.residueField v) :=
       canonicalResidueAlgebra (j ≫ f) v
-  refine { (asIso (j.residueFieldMap v)).commRingCatIsoToRingEquiv with commutes' := ?_ }
+  refine AlgEquiv.ofCommutes (asIso (j.residueFieldMap v)).commRingCatIsoToRingEquiv ?_
   intro a
   have h : (f.stalkMap (j v) ≫ U.residue (j v)) ≫ j.residueFieldMap v =
       (j ≫ f).stalkMap v ≫ V.residue v := by

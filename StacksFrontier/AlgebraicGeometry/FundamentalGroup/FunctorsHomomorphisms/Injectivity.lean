@@ -82,9 +82,9 @@ private theorem quotientMapOfComap_injective
     (V : Subgroup K) (W : Subgroup G) (hW : W = V.comap f) :
     Function.Injective (quotientMapOfComap f V W hW.le) := by
   intro x y h
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | h a =>
-    induction y using Quotient.inductionOn' with
+    induction y using Quotient.inductionOn with
     | h b =>
       apply Quotient.sound
       apply QuotientGroup.leftRel_apply.mpr
@@ -99,7 +99,7 @@ private theorem quotientMapOfComap_smul
     (V : Subgroup K) (W : Subgroup G) (hW : W ≤ V.comap f)
     (g : G) (x : G ⧸ W) :
     quotientMapOfComap f V W hW (g • x) = f g • quotientMapOfComap f V W hW x := by
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | h x => simp [quotientMapOfComap]
 
 private def quotientMapToAction
@@ -117,7 +117,7 @@ private theorem quotientMapToAction_smul
     (W : Subgroup G) (x : X) (hW : W ≤ MulAction.stabilizer G x)
     (g : G) (y : G ⧸ W) :
     quotientMapToAction W x hW (g • y) = g • quotientMapToAction W x hW y := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h y => simp [quotientMapToAction, mul_smul]
 
 private theorem quotientMapToAction_surjective

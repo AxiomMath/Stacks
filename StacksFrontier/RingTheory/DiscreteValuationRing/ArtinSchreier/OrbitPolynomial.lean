@@ -27,20 +27,6 @@ namespace IsDiscreteValuationRing
 
 /-! ### Eliminating degree-prime ramification in equal characteristic -/
 
-/-- Over a discrete valuation ring, the length-theoretic ramification index of a maximal ideal
-of an integral Dedekind extension equals its ideal-power ramification index over the maximal
-ideal. -/
-private theorem ramificationIdx_eq_ramificationIdx'_maximalIdeal
-    {R S : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [CommRing S] [IsDedekindDomain S] [Algebra R S] [Module.IsTorsionFree R S]
-    [Algebra.IsIntegral R S] (q : Ideal S) [q.IsMaximal] :
-    q.ramificationIdx R = (IsLocalRing.maximalIdeal R).ramificationIdx' q := by
-  have : q.LiesOver (IsLocalRing.maximalIdeal R) :=
-    ⟨((IsLocalRing.isMaximal_iff R).mp
-      (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) q)).symm⟩
-  exact (Ideal.ramificationIdx'_eq_ramificationIdx _ q
-    (IsDiscreteValuationRing.not_a_field R)).symm
-
 private theorem isIntegral_map_of_comp_eq {A K₁ B L₁ : Type*} [CommRing A] [CommRing K₁]
     [CommRing B] [CommRing L₁] [Algebra A K₁] [Algebra B L₁]
     (g : A →+* B) (f : K₁ →+* L₁)
@@ -405,15 +391,15 @@ private theorem isTotallyRamified_self (A K : Type*) [CommRing A] [IsDomain A]
   simpa [Ideal.inertiaDeg_eq_of_isMaximal (maximalIdeal A)] using hone
 
 
-/-- In a Dedekind domain, if the extension of `p` lies in `P ^ n` for a nonzero prime `P`, then
-the ramification index of `P` over `p` is at least `n`. -/
-private theorem le_ramificationIdx'_of_map_le_pow {R S : Type*} [CommRing R] [CommRing S]
+/-- In a Dedekind domain, if the extension of `p` lies in `P ^ n` for a nonzero prime `P` over
+`p`, then the ramification index of `P` is at least `n`. -/
+private theorem le_ramificationIdx_of_map_le_pow {R S : Type*} [CommRing R] [CommRing S]
     [IsDedekindDomain S] [Algebra R S] {p : Ideal R} {P : Ideal S} [hP : P.IsPrime]
-    (hp0 : Ideal.map (algebraMap R S) p ≠ ⊥) (hP0 : P ≠ ⊥) {n : ℕ}
-    (hle : Ideal.map (algebraMap R S) p ≤ P ^ n) : n ≤ Ideal.ramificationIdx' p P := by
+    [P.LiesOver p] (hp0 : Ideal.map (algebraMap R S) p ≠ ⊥) (hP0 : P ≠ ⊥) {n : ℕ}
+    (hle : Ideal.map (algebraMap R S) p ≤ P ^ n) : n ≤ P.ramificationIdx R := by
   classical
   have hPirr := (Ideal.prime_of_isPrime hP0 hP).irreducible
-  rw [Ideal.IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hp0 hP hP0,
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count p P hp0,
     Multiset.le_count_iff_replicate_le]
   have hdvd : P ^ n ∣ Ideal.map (algebraMap R S) p := Ideal.dvd_iff_le.mpr hle
   rw [UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors
@@ -468,10 +454,8 @@ theorem isTotallyRamified_of_map_le_pow_finrank
     simpa [h, Ideal.bot_pow hd.ne'] using hle))
   have hlies : P.LiesOver mA := ⟨((IsLocalRing.isMaximal_iff A).mp
     (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) P)).symm⟩
-  have heP : Module.finrank K L ≤ Ideal.ramificationIdx' mA P :=
-    le_ramificationIdx'_of_map_le_pow hmapne hP0 hle
-  have heP' : Module.finrank K L ≤ P.ramificationIdx A := by
-    rwa [Ideal.ramificationIdx'_eq_ramificationIdx mA P hpne] at heP
+  have heP : Module.finrank K L ≤ P.ramificationIdx A :=
+    le_ramificationIdx_of_map_le_pow hmapne hP0 hle
   obtain ⟨-, -, -, -, n, ms, hmsmax, hmsiff, -, -, hsum, -, -⟩ :=
     integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia A K L
   have hepos : ∀ i, 0 < (ms i).ramificationIdx A := fun i => by
@@ -490,7 +474,7 @@ theorem isTotallyRamified_of_map_le_pow_finrank
   have hPterm : Module.finrank K L ≤
       (ms i₀).ramificationIdx A * (ms i₀).inertiaDeg A := by
     rw [hi₀]
-    exact (Nat.le_mul_of_pos_right _ hfP).trans (Nat.mul_le_mul_right _ heP')
+    exact (Nat.le_mul_of_pos_right _ hfP).trans (Nat.mul_le_mul_right _ heP)
   have hrest : ∑ i ∈ Finset.univ.erase i₀,
       (ms i).ramificationIdx A * (ms i).inertiaDeg A = 0 := by omega
   have hef : P.ramificationIdx A * P.inertiaDeg A = Module.finrank K L := by
@@ -498,7 +482,7 @@ theorem isTotallyRamified_of_map_le_pow_finrank
     omega
   have hf1 : P.inertiaDeg A = 1 := by
     have h1 : Module.finrank K L * P.inertiaDeg A ≤
-        P.ramificationIdx A * P.inertiaDeg A := Nat.mul_le_mul_right _ heP'
+        P.ramificationIdx A * P.inertiaDeg A := Nat.mul_le_mul_right _ heP
     have h2 : Module.finrank K L * P.inertiaDeg A ≤ Module.finrank K L * 1 := by
       rw [mul_one]
       exact h1.trans_eq hef

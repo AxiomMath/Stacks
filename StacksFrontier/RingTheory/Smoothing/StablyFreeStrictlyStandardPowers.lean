@@ -142,14 +142,13 @@ theorem isStrictlyStandard_pow_of_mem_maximalMinorsIdeal (a : A) (P : Presentati
       Matrix.diagonal (fun _ : Fin c => a ^ N) := by
     ext i j
     simp [Matrix.one_apply, Matrix.diagonal_apply]
-  have hψ : (Matrix.toLin' B).comp (Matrix.toLin' (jacobianMatrix P c hcm)) =
+  have hψ : B.mulVecLin.comp (jacobianMatrix P c hcm).mulVecLin =
       LinearMap.lsmul A (Fin c → A) (a ^ N) := by
-    rw [← Matrix.toLin'_mul, hB, hdiag]
+    rw [← Matrix.mulVecLin_mul, hB, hdiag]
     ext x i
-    simp [Matrix.toLin'_apply, Matrix.mulVec, Matrix.diagonal_apply, LinearMap.lsmul_apply,
-      dotProduct]
+    simp [Matrix.mulVec, Matrix.diagonal_apply, LinearMap.lsmul_apply, dotProduct]
   obtain ⟨aI, haI⟩ :=
-    exists_pow_eq_sum_jacobianMinor_of_comp_eq_lsmul P (a ^ N) c hcm (Matrix.toLin' B) hψ
+    exists_pow_eq_sum_jacobianMinor_of_comp_eq_lsmul P (a ^ N) c hcm B.mulVecLin hψ
   refine ⟨P, c, hcn, hcm, ⟨⟨fun s => a ^ (e - c * N) * aI s, ?_⟩, ?_⟩⟩
   · have hsplit : a ^ e = a ^ (e - c * N) * (a ^ N) ^ c := by
       rw [← pow_mul, ← pow_add, mul_comm N c]
@@ -228,18 +227,18 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
   obtain ⟨k, l, δ, hkl⟩ := exists_prod_fin_linearEquiv T (T ⊗[A] Ω[A⁄R])
   obtain ⟨eS, hrange⟩ := exists_split_jacobian T (P := P₀) a
   have htoLin : ∀ {p q : ℕ} (M : Matrix (Fin p) (Fin q) T) (x : Fin q → T) (i : Fin p),
-      Matrix.toLin' M x i = ∑ j, M i j * x j := by
+      M.mulVecLin x i = ∑ j, M i j * x j := by
     intro p q M x i
-    simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct]
+    simp [Matrix.mulVec, dotProduct]
   have htoLinCols : ∀ {p q : ℕ} (M : Matrix (Fin p) (Fin q) T) (x : Fin q → T),
-      Matrix.toLin' M x = ∑ j, x j • fun z => M z j := by
+      M.mulVecLin x = ∑ j, x j • fun z => M z j := by
     intro p q M x
     funext z
     rw [htoLin]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   have htoLinSingle : ∀ {p q : ℕ} (M : Matrix (Fin p) (Fin q) T) (j : Fin q),
-      Matrix.toLin' M (Pi.single j 1) = fun i => M i j := by
+      M.mulVecLin (Pi.single j 1) = fun i => M i j := by
     intro p q M j
     funext i
     rw [htoLin]
@@ -286,11 +285,11 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
     exact Finset.sum_congr rfl fun κ _ => map_smul _ _ _
   -- Coordinates of the columns of `Θ`, cleared of denominators.
   have hu : ∀ κ : Fin (P₀.n + k), ∃ ut : Fin P₀.m → T,
-      Matrix.toLin' ((jacobianMatrixFull P₀).map (algebraMap A T)) ut =
+      ((jacobianMatrixFull P₀).map (algebraMap A T)).mulVecLin ut =
         f (Ξ (Pi.single κ 1)).1 := by
     intro κ
     have hmem : f (Ξ (Pi.single κ 1)).1 ∈
-        LinearMap.range (Matrix.toLin' ((jacobianMatrixFull P₀).map (algebraMap A T))) := by
+        LinearMap.range ((jacobianMatrixFull P₀).map (algebraMap A T)).mulVecLin := by
       rw [hrange]
       exact ⟨(Ξ (Pi.single κ 1)).1, rfl⟩
     exact hmem
@@ -380,7 +379,7 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
     · change algebraMap A T (jacobianMatrix P (P₀.n + k) hcm (Fin.natAdd P₀.n i) κ) = _
       rw [hJacR, hΘ, Pi.smul_apply, Fin.append_right, hv' κ i, Algebra.smul_def, hbb,
         smul_eq_mul]
-  have hJacT : ∀ x, Matrix.toLin' MT x = (algebraMap A T (a ^ N₁)) • Θ x := by
+  have hJacT : ∀ x, MT.mulVecLin x = (algebraMap A T (a ^ N₁)) • Θ x := by
     intro x
     rw [htoLinCols, hΘsum, Finset.smul_sum]
     exact Finset.sum_congr rfl fun κ _ => by
@@ -390,13 +389,13 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
     exact (IsLocalization.Away.algebraMap_isUnit a).pow N₁
   have hΛT : (LinearMap.toMatrix' Λ) * MT =
       (algebraMap A T (a ^ N₁)) • (1 : Matrix (Fin (P₀.n + k)) (Fin (P₀.n + k)) T) := by
-    have h1 : Λ ∘ₗ Matrix.toLin' MT =
+    have h1 : Λ ∘ₗ MT.mulVecLin =
         LinearMap.lsmul T (Fin (P₀.n + k) → T) (algebraMap A T (a ^ N₁)) := by
       refine LinearMap.ext fun x => ?_
-      change Λ (Matrix.toLin' MT x) = _
+      change Λ (MT.mulVecLin x) = _
       rw [hJacT, map_smul, hΛΘ]
       rfl
-    rw [← LinearMap.toMatrix'_toLin' MT, ← LinearMap.toMatrix'_comp, h1]
+    rw [← Matrix.toMatrix'_mulVecLin MT, ← LinearMap.toMatrix'_comp, h1]
     ext i j
     simp [LinearMap.toMatrix'_apply, LinearMap.lsmul_apply, Pi.single_apply, Matrix.one_apply]
   have hminT : (algebraMap A T (a ^ N₁)) ^ (P₀.n + k) ∈ maximalMinorsIdeal MT :=
@@ -427,7 +426,7 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
     exact ((toAlgebraPresentation P).toGenerators.cotangentSpaceBasis.baseChange
       T).equivFun.injective hxy
   have hkeyapp : ∀ x, ι' (Fall x) =
-      Matrix.toLin' ((jacobianMatrixFull P).map (algebraMap A T)) x := fun x =>
+      ((jacobianMatrixFull P).map (algebraMap A T)).mulVecLin x := fun x =>
     LinearMap.congr_fun (cotangentSpaceBasis_comp_cotangentComplex_comp_relationClasses T) x
   -- Every column of the full Jacobian of `P` lies in the image of `Θ`.
   have hcol1 : ∀ κ : Fin (P₀.n + k),
@@ -443,8 +442,8 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
         LinearMap.range Θ := by
     intro j
     obtain ⟨x, hx⟩ : ∃ x : C, f x =
-        Matrix.toLin' ((jacobianMatrixFull P₀).map (algebraMap A T)) (Pi.single j 1) := by
-      have hmem : Matrix.toLin' ((jacobianMatrixFull P₀).map (algebraMap A T))
+        ((jacobianMatrixFull P₀).map (algebraMap A T)).mulVecLin (Pi.single j 1) := by
+      have hmem : ((jacobianMatrixFull P₀).map (algebraMap A T)).mulVecLin
           (Pi.single j 1) ∈ LinearMap.range (eS.symm.toLinearMap ∘ₗ LinearMap.inl T C W) := by
         rw [← hrange]
         exact ⟨Pi.single j 1, rfl⟩
@@ -506,7 +505,7 @@ private theorem exists_presentation_of_isStablyFree [Algebra.FinitePresentation 
     · rcases fin_eq_castAdd_or_natAdd (n := P₀.m) (r := l) jj' with ⟨j, rfl⟩ | ⟨i', rfl⟩
       · exact hcol2 j
       · exact hcol3 i'
-  have hrangeΦ : ∀ x, Matrix.toLin' ((jacobianMatrixFull P).map (algebraMap A T)) x ∈
+  have hrangeΦ : ∀ x, ((jacobianMatrixFull P).map (algebraMap A T)).mulVecLin x ∈
       LinearMap.range Θ := by
     intro x
     rw [htoLinCols]

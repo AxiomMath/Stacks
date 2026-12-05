@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.CategoryTheory.Sites.Modules.TensorProduct.Basic
 import StacksCore.Tactic.EgaSgaAttribute
 

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import StacksFrontier.Algebra.Module.Projective.Determinant.Basic.Invertible
 
 /-!

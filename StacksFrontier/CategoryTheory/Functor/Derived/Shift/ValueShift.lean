@@ -55,9 +55,6 @@ section
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency.types false
-set_option backward.defeqAttrib.useBackward true
-
 /-
 # Problem Description
 
@@ -202,6 +199,7 @@ def leftFractionCatToOver (X : D) : LeftFractionCat S X ⥤ S.Over ⊤ X where
   obj A := MorphismProperty.Over.mk ⊤ A.obj.hom A.property
   map f := MorphismProperty.Over.homMk f.hom.left (Over.w f.hom)
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The two presentations of `S/X` are equivalent. -/
 noncomputable def leftFractionCatEquiv (X : D) : LeftFractionCat S X ≌ S.Over ⊤ X :=
   letI : (leftFractionCatToOver S X).IsEquivalence :=
@@ -429,13 +427,13 @@ theorem isRightDerivedValueAt_shiftCocone (X : D) (n : ℤ)
 
 /-- **Reindexing equivalence of fraction categories along an arbitrary iso of the base.**
 An isomorphism `φ : X' ≅ X` in `D` induces an equivalence `Under X' ≌ Under X`
-(`Under.mapIso φ.symm`), which restricts to the `S`-full subcategories because `S`
+(`Under.mapIso φ`), which restricts to the `S`-full subcategories because `S`
 respects isomorphisms (it is saturated), giving `(X'/S) ≌ (X/S)`.  This is the analogue
 of `rightFractionCat_shiftEquiv` for a general iso instead of a shift. -/
 noncomputable def rightFractionCat_isoEquiv {X' X : D} (φ : X' ≅ X) :
     RightFractionCat S X' ≌ RightFractionCat S X := by
   haveI : S.RespectsIso := isSaturated_respectsIso hSsat
-  let e : Under X' ≌ Under X := Under.mapIso (id φ.symm)
+  let e : Under X' ≌ Under X := Under.mapIso φ
   let P₁ : ObjectProperty (Under X') := fun f => S f.hom
   let P₂ : ObjectProperty (Under X) := fun f => S f.hom
   have hF : ∀ A : ObjectProperty.FullSubcategory P₁, P₂ (e.functor.obj A.obj) := by

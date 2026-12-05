@@ -76,118 +76,13 @@ public noncomputable def residueFieldProductHom (A : Type*) [CommRing A] :
     letI : p.val.IsPrime := p.property.1.1
     algebraMap A p.val.ResidueField
 
-private noncomputable def reductionEquiv (A : Type*) [CommRing A] :
-    minimalPrimes (A ⧸ nilradical A) ≃ minimalPrimes A := by
-  classical
-  let f := Ideal.Quotient.mk (nilradical A)
-  have hset : minimalPrimes A = Ideal.comap f '' minimalPrimes (A ⧸ nilradical A) := by
-    rw [← Ideal.minimalPrimes_eq_comap]
-    simp [nilradical, Ideal.radical_minimalPrimes, minimalPrimes]
-  let g : minimalPrimes (A ⧸ nilradical A) → minimalPrimes A := fun q =>
-    ⟨Ideal.comap f q.val, by
-      rw [hset]
-      exact ⟨q, q.property, rfl⟩⟩
-  have hinj : Function.Injective g := by
-    intro q q' h
-    exact Subtype.ext ((Ideal.comap_injective_of_surjective f Ideal.Quotient.mk_surjective)
-      (congrArg Subtype.val h))
-  have hsurj : Function.Surjective g := by
-    intro p
-    obtain ⟨q, hq, hp⟩ : (p : Ideal A) ∈ Ideal.comap f '' minimalPrimes (A ⧸ nilradical A) :=
-      hset ▸ p.property
-    exact ⟨⟨q, hq⟩, Subtype.ext hp⟩
-  exact Equiv.ofBijective g ⟨hinj, hsurj⟩
-
 /-- The total fraction ring of a ring's reduction, written as the product of the residue
 fields at the ring's minimal primes. -/
 @[no_expose] public noncomputable def reductionFractionRingAlgEquivResidueFieldProduct
     (A : Type*) [CommRing A] (hA : (minimalPrimes A).Finite) :
     letI (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-    FractionRing (A ⧸ nilradical A) ≃ₐ[A] residueFieldProduct A := by
-  classical
-  let R := A ⧸ nilradical A
-  let f : A →+* R := Ideal.Quotient.mk (nilradical A)
-  let : Algebra A R := f.toAlgebra
-  let : IsScalarTower A R (FractionRing R) := .of_algebraMap_eq' rfl
-  let : IsReduced R :=
-    (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical _)
-  have hR : (minimalPrimes R).Finite :=
-    finite_minimalPrimes_quotient_nilradical A hA
-  let : Finite (minimalPrimes R) := hR
-  let (q : minimalPrimes R) : q.val.IsPrime := q.property.1.1
-  let (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-  let (q : minimalPrimes R) : Algebra R (FractionRing (R ⧸ (q : Ideal R))) :=
-    ((algebraMap (R ⧸ (q : Ideal R)) (FractionRing (R ⧸ (q : Ideal R)))).comp
-      (Ideal.Quotient.mk (q : Ideal R))).toAlgebra
-  let eIndex : minimalPrimes R ≃ minimalPrimes A := reductionEquiv A
-  let eTotal := Classical.choice <|
-    minimalPrimes.totalFractionRing_algEquiv_pi_fractionRing_quotient
-      (A := A ⧸ nilradical A) hR
-  let eFracFields : (∀ q : minimalPrimes R, FractionRing (R ⧸ (q : Ideal R))) ≃ₐ[R]
-      (∀ q : minimalPrimes R, q.val.ResidueField) :=
-    AlgEquiv.piCongrRight fun q => by
-      let : IsFractionRing (R ⧸ (q : Ideal R)) q.val.ResidueField := inferInstance
-      let er : FractionRing (R ⧸ (q : Ideal R)) ≃+* q.val.ResidueField :=
-        IsFractionRing.ringEquivOfRingEquiv (RingEquiv.refl (R ⧸ (q : Ideal R)))
-      exact AlgEquiv.ofRingEquiv (f := er) fun r => by
-        change er (algebraMap (R ⧸ (q : Ideal R)) (FractionRing (R ⧸ (q : Ideal R)))
-          (Ideal.Quotient.mk (q : Ideal R) r)) =
-          algebraMap (R ⧸ (q : Ideal R)) q.val.ResidueField (Ideal.Quotient.mk (q : Ideal R) r)
-        rw [IsFractionRing.ringEquivOfRingEquiv_algebraMap]
-        rfl
-  let eResidue : (q : minimalPrimes R) →
-      q.val.ResidueField ≃+* (eIndex q).val.ResidueField := by
-    intro q
-    let p := eIndex q
-    let : p.val.IsPrime := p.property.1.1
-    let : q.val.IsPrime := q.property.1.1
-    have hp : p.val = q.val.comap f := rfl
-    let hmap := Ideal.ResidueField.map p.val q.val f hp
-    have hmapBij : Function.Bijective hmap :=
-      (RingHom.surjectiveOnStalks_of_surjective Ideal.Quotient.mk_surjective)
-        |>.residueFieldMap_bijective p.val q.val hp
-    exact (RingEquiv.ofBijective hmap hmapBij).symm
-  let : Algebra A (∀ q : minimalPrimes R, q.val.ResidueField) :=
-    ((algebraMap R (∀ q : minimalPrimes R, q.val.ResidueField)).comp f).toAlgebra
-  let eComponents : (∀ q : minimalPrimes R, q.val.ResidueField) ≃ₐ[A]
-      (∀ q : minimalPrimes R, (eIndex q).val.ResidueField) := by
-    let er : (∀ q : minimalPrimes R, q.val.ResidueField) ≃+*
-        (∀ q : minimalPrimes R, (eIndex q).val.ResidueField) :=
-      RingEquiv.piCongrRight eResidue
-    exact AlgEquiv.ofRingEquiv (f := er) fun a => by
-      funext q
-      let p := eIndex q
-      let : p.val.IsPrime := p.property.1.1
-      let : q.val.IsPrime := q.property.1.1
-      let : Algebra A q.val.ResidueField :=
-        ((algebraMap R q.val.ResidueField).comp f).toAlgebra
-      let : Algebra A p.val.ResidueField := (algebraMap A p.val.ResidueField).toAlgebra
-      have hp : p.val = q.val.comap f := rfl
-      let hmap := Ideal.ResidueField.map p.val q.val f hp
-      have hmapBij : Function.Bijective hmap :=
-        (RingHom.surjectiveOnStalks_of_surjective Ideal.Quotient.mk_surjective)
-          |>.residueFieldMap_bijective p.val q.val hp
-      let erq : p.val.ResidueField ≃+* q.val.ResidueField :=
-        RingEquiv.ofBijective hmap hmapBij
-      change erq.symm (algebraMap R q.val.ResidueField (f a)) =
-        algebraMap A p.val.ResidueField a
-      rw [← Ideal.ResidueField.map_algebraMap p.val q.val f hp a]
-      change erq.symm (erq (algebraMap A p.val.ResidueField a)) = _
-      exact erq.symm_apply_apply _
-  let eReindex : (∀ q : minimalPrimes R, (eIndex q).val.ResidueField) ≃ₐ[A]
-      residueFieldProduct A :=
-    AlgEquiv.piCongrLeft (R := A) (A₁ := fun p : minimalPrimes A => p.val.ResidueField) eIndex
-  let : Algebra A (∀ q : minimalPrimes R, FractionRing (R ⧸ (q : Ideal R))) :=
-    ((algebraMap R (∀ q : minimalPrimes R, FractionRing (R ⧸ (q : Ideal R)))).comp f).toAlgebra
-  let eTotalA : FractionRing R ≃ₐ[A]
-      (∀ q : minimalPrimes R, FractionRing (R ⧸ (q : Ideal R))) :=
-    AlgEquiv.ofRingEquiv (f := eTotal.toRingEquiv) fun a =>
-      funext fun q => congrFun (eTotal.commutes (f a)) q
-  let eFracFieldsA : (∀ q : minimalPrimes R, FractionRing (R ⧸ (q : Ideal R))) ≃ₐ[A]
-      (∀ q : minimalPrimes R, q.val.ResidueField) :=
-    AlgEquiv.ofRingEquiv (f := eFracFields.toRingEquiv) fun a =>
-      funext fun q => congrFun (eFracFields.commutes (f a)) q
-  exact eTotalA.trans (eFracFieldsA.trans (eComponents.trans eReindex))
+    FractionRing (A ⧸ nilradical A) ≃ₐ[A] residueFieldProduct A :=
+  Stacks.NormalizationStalkAmbient.fractionRingReductionAlgEquivMinimalPrimeResidueFields A hA
 
 end minimalPrimes
 
@@ -389,16 +284,16 @@ private noncomputable def genericPreimageSectionsAlgEquivReductionFractionRing
   let (η : I) : Algebra A (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
   let eG : S ≃ₐ[A] (∀ η : I, X.residueField η.val.val) :=
-    AlgEquiv.ofRingEquiv
-      (f := genericPreimageSectionsRingEquiv X U)
+    AlgEquiv.ofCommutes
+      (genericPreimageSectionsRingEquiv X U)
       (fun a => funext fun η => congrArg (fun g => g.hom a)
         (genericPreimageSectionsRingEquiv_comp_app X U η))
   let eIndex := genericPointsInOpenEquivMinimalPrimes hU
   let (q : minimalPrimes A) : q.val.IsPrime := q.property.1.1
   let eFields : (∀ η : I, X.residueField η.val.val) ≃ₐ[A]
       (∀ η : I, (eIndex η).val.ResidueField) :=
-    AlgEquiv.piCongrRight fun η => AlgEquiv.ofRingEquiv
-      (f := genericPointResidueFieldEquivMinimalPrime X U hU η)
+    AlgEquiv.piCongrRight fun η => AlgEquiv.ofCommutes
+      (genericPointResidueFieldEquivMinimalPrime X U hU η)
       (genericPointResidueFieldEquivMinimalPrime_evaluation X U hU η)
   let eReindex : (∀ η : I, (eIndex η).val.ResidueField) ≃ₐ[A]
       minimalPrimes.residueFieldProduct A :=
@@ -567,7 +462,7 @@ the localization at the image of `M` of the total ring of fractions of the reduc
     change algebraMap A₀ L (algebraMap R₀ A₀ (Ideal.Quotient.mk _ r)) = _
     rw [← IsScalarTower.algebraMap_apply R₀ A₀ L]
     rfl
-  exact AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun a => by
+  exact AlgEquiv.ofCommutes e.toRingEquiv fun a => by
     change e (algebraMap A L a) = _
     rw [← DFunLike.congr_fun ht a, RingHom.comp_apply, e.commutes]
     rfl
@@ -603,7 +498,7 @@ localizations at `M` of `R` and of `S`, then `C` is the integral closure of `A` 
   let e' : C ≃ₐ[R] integralClosure A L :=
     IsLocalization.algEquivOfAlgEquiv C (integralClosure A L) e
       (Algebra.algebraMapSubmonoid_map_eq M e.toAlgHom)
-  apply AlgEquiv.ofRingEquiv (f := e'.toRingEquiv)
+  apply AlgEquiv.ofCommutes e'.toRingEquiv
   have h : e'.toRingHom.comp (algebraMap A C) = algebraMap A (integralClosure A L) := by
     apply IsLocalization.ringHom_ext M
     ext r
@@ -668,8 +563,8 @@ public noncomputable def
       (genericPointsInOpenEquivMinimalPrimes hU).symm
   let eS := genericPreimageSectionsAlgEquivReductionFractionRing X U hU hmin
   let eT : T ≃ₐ[R] integralClosure R S :=
-    (AlgEquiv.ofRingEquiv
-      (f := (f.normalizationObjIso hU).commRingCatIsoToRingEquiv) (fun r => by
+    (AlgEquiv.ofCommutes
+      (f.normalizationObjIso hU).commRingCatIsoToRingEquiv (fun r => by
         change (f.normalizationObjIso hU).hom (ν.app U r) = _
         have he := congrArg (fun g => g r) (f.fromNormalization_app hU)
         rw [he]
@@ -688,9 +583,7 @@ public noncomputable def
     eL.commutes a
   let : Algebra A (FractionRing (A ⧸ _root_.nilradical A)) :=
     (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A).toAlgebra
-  let eL' : L ≃ₐ[A] FractionRing (A ⧸ _root_.nilradical A) :=
-    AlgEquiv.ofRingEquiv (f := eLRing) heL
-  exact ⟨eC.trans eL'.mapIntegralClosure⟩)
+  exact ⟨eC.trans (AlgEquiv.ofCommutes (R := A) eLRing heL).mapIntegralClosure⟩)
 
 /-- The stalk of the pushforward of the structure sheaf of the normalization is canonically
 isomorphic, as an `𝒪_{X,x}`-algebra, to the integral closure of `𝒪_{X,x}` in the product of the
@@ -723,10 +616,8 @@ public noncomputable def
     (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A).toAlgebra
   let : Algebra A (minimalPrimes.residueFieldProduct A) :=
     (minimalPrimes.residueFieldProductHom A).toAlgebra
-  let e : FractionRing (A ⧸ _root_.nilradical A) ≃ₐ[A] minimalPrimes.residueFieldProduct A :=
-    AlgEquiv.ofRingEquiv (f := e₀Ring) he₀
   exact
     ⟨(normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing X hX x).trans
-      e.mapIntegralClosure⟩)
+      (AlgEquiv.ofCommutes (R := A) e₀Ring he₀).mapIntegralClosure⟩)
 
 end AlgebraicGeometry.Scheme

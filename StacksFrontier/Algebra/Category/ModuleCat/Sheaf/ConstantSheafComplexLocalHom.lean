@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.Sites.Adjunction
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.CategoryTheory.Sites.Over
+import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import Mathlib.RingTheory.Finiteness.Projective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FiniteTypeKernel
 import StacksCore.Tactic.StacksAttribute

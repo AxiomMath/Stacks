@@ -128,7 +128,7 @@ theorem bijective_baseChange_linearCombination {B : Type u} [CommRing B] {N : Ty
   have key : LinearMap.baseChange K (Finsupp.linearCombination B x) =
       (sb.equiv b (Equiv.refl _)).toLinearMap := by
     refine sb.ext fun i => ?_
-    simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply, ← hx]
+    simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply, ← hx]
     simp [sb]
   exact key ▸ (sb.equiv b (Equiv.refl _)).bijective
 

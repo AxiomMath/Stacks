@@ -135,7 +135,7 @@ private noncomputable def innerCommAux (T : Type*) [CommRing T] [Algebra k T] :
     letI : Algebra R (T ⊗[k] R) := Algebra.TensorProduct.rightAlgebra
     (T ⊗[k] R) ≃ₐ[R] (R ⊗[k] T) :=
   letI : Algebra R (T ⊗[k] R) := Algebra.TensorProduct.rightAlgebra
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm k T R).toRingEquiv)
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.comm k T R).toRingEquiv
     (fun r ↦ by
       simp only [RingEquiv.coe_mk, AlgEquiv.toEquiv_eq_coe, EquivLike.coe_coe,
         Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
@@ -166,7 +166,7 @@ private theorem bigEquivAux_one_tmul (T : Type*) [CommRing T] [Algebra k T]
     simp only [bigEquivAux, innerCommAux, RingEquiv.coe_trans, RingEquiv.coe_mk,
       AlgEquiv.toEquiv_eq_coe, EquivLike.coe_coe, Function.comp_apply,
       Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom, Algebra.TensorProduct.map_tmul,
-      AlgHom.coe_id, id_eq, AlgEquiv.coe_toAlgHom, AlgEquiv.ofRingEquiv_apply,
+      AlgHom.coe_id, id_eq, AlgEquiv.coe_toAlgHom, AlgEquiv.ofCommutes_apply,
       Algebra.TensorProduct.comm_tmul, Algebra.TensorProduct.cancelBaseChange_tmul, toResidueTensor,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, IsScalarTower.coe_toAlgHom']
     rw [Algebra.smul_def, mul_one]

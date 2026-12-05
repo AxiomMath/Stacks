@@ -50,7 +50,6 @@ variable (diagram : LocallyDiscrete (WithTerminal Index) ⥤ᵖ Cat.{vMorphism, 
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-
 /-- The restriction to `Index` of a pseudofunctor on `WithTerminal Index`. -/
 abbrev terminalRestriction : LocallyDiscrete Index ⥤ᵖ Cat.{vMorphism, uObject} :=
   (WithTerminal.incl : Index ⥤ WithTerminal Index).toPseudofunctor.comp diagram
@@ -102,7 +101,6 @@ variable {Source : Type uSource} [Category.{vSource} Source]
 variable {Target : Type uTarget} [Category.{vTarget} Target]
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The unit of `equivalence.trans AsSmall.equiv.symm` is the unit of `equivalence`. -/
 lemma transAsSmall_unit (equivalence : Source ≌ AsSmall.{w} Target) (object : Source) :
     (equivalence.trans AsSmall.equiv.symm).unitIso.hom.app object =
@@ -132,7 +130,6 @@ variable {Index : Type uIndex} [Category.{vIndex} Index]
 variable (diagram : LocallyDiscrete Index ⥤ᵖ Cat.{uObject, uObject})
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- On underlying objects, the inverse unit isomorphism of `diagram.comp smallCatPseudofunctor`
 is that of `diagram`. -/
 lemma small_mapId_inv_app (stage : Index) (object : diagram.obj ⟨stage⟩) :
@@ -172,7 +169,6 @@ variable (original : LocallyDiscrete (WithTerminal Index) ⥤ᵖ Cat.{uObject, u
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-
 /-- The restriction to `Index` of the composite of `original` with `smallCatPseudofunctor`. -/
 abbrev smallTerminalDiagram :=
   terminalRestriction (original.comp smallCatPseudofunctor.{max uIndex vIndex, uObject, uObject})
@@ -318,15 +314,11 @@ lemma smallTerminalTransition_comp {source middle target : Index}
   have projected := congrArg ULift.down coherence
   simp only [smallTerminal_down_comp, smallTerminal_mapComp_inv_app,
     smallTerminal_down_map] at projected
-  simp only [Functor.toPseudofunctor_obj, Pseudofunctor.comp_toPrelaxFunctor,
-    PrelaxFunctor.comp_toPrelaxFunctorStruct, PrelaxFunctorStruct.comp_toPrefunctor,
-    Prefunctor.comp_obj, Prefunctor.comp_map, Functor.toPseudofunctor_map, Functor.comp_obj,
-    eqToIso.hom, eqToHom_app, Cat.Hom.comp_toFunctor, Quiver.Hom.comp_toLoc,
-    smallTerminalStageEquivalence, Equivalence.trans_functor, Equivalence.symm_functor,
-    AsSmall.equiv_inverse, AsSmall.down, Equivalence.trans_inverse, Equivalence.symm_inverse,
-    AsSmall.equiv_functor, AsSmall.up, Functor.comp_map, smallTerminalTransitionIso,
-    Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
-    Functor.whiskerRight_app] at projected ⊢
+  simp only [Functor.comp_obj, eqToIso.hom, eqToHom_app, Cat.Hom.comp_toFunctor,
+    Quiver.Hom.comp_toLoc, smallTerminalStageEquivalence, Equivalence.trans_functor,
+    Equivalence.symm_functor, AsSmall.down, Equivalence.trans_inverse, Equivalence.symm_inverse,
+    AsSmall.up, Functor.comp_map, smallTerminalTransitionIso, Functor.isoWhiskerLeft_hom,
+    Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app, Functor.whiskerRight_app] at projected ⊢
   exact projected
 
 /-- The cocone `terminalConeData` of the composite of `original` with `smallCatPseudofunctor`. -/
@@ -425,16 +417,13 @@ lemma smallTerminalLeg_compatibility {source target : Index} (arrow : source ⟶
   have projected := congrArg ULift.down coherence
   simp only [smallTerminalLimit_down_comp, smallTerminalLeg_down_map,
     smallTerminalComparison_hom] at projected
-  simp only [Pseudofunctor.comp_toPrelaxFunctor, PrelaxFunctor.comp_toPrelaxFunctorStruct,
-    PrelaxFunctorStruct.comp_toPrefunctor, Prefunctor.comp_obj, Functor.const_obj_obj,
-    Functor.toPseudofunctor_obj, Functor.comp_obj, inducedFunctor_obj, eqToIso.hom, eqToHom_app,
-    eqToHom_refl, inducedFunctor_map, Functor.id_obj, Functor.comp_map, Prefunctor.comp_map,
-    Functor.toPseudofunctor_map, WithTerminal.homFrom.eq_1, Cat.Hom.comp_toFunctor,
-    smallTerminalEvaluation, AsSmall.down, smallTerminalStageEquivalence, Equivalence.trans_inverse,
-    Equivalence.symm_inverse, AsSmall.equiv_functor, AsSmall.up, smallTerminalLegIso,
+  simp only [Functor.const_obj_obj, Functor.comp_obj, inducedFunctor_obj, eqToIso.hom, eqToHom_app,
+    eqToHom_refl, inducedFunctor_map, Functor.id_obj, Functor.comp_map, WithTerminal.homFrom.eq_1,
+    Cat.Hom.comp_toFunctor, smallTerminalEvaluation, AsSmall.down, smallTerminalStageEquivalence,
+    Equivalence.trans_inverse, Equivalence.symm_inverse, AsSmall.up, smallTerminalLegIso,
     Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Equivalence.trans_functor, Equivalence.symm_functor,
-    AsSmall.equiv_inverse, smallTerminalTransitionIso] at projected ⊢
+    smallTerminalTransitionIso] at projected ⊢
   exact projected
 
 end Strictification

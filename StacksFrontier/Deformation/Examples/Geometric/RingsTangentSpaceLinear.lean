@@ -103,13 +103,13 @@ public lemma conormalCokernelPush_eq (c : M →ₗ[B] N) :
 public lemma conormalCokernelPush_add (c d : M →ₗ[B] N) (y : extOneCokernel A B M) :
     conormalCokernelPush A B (c + d) y
       = conormalCokernelPush A B c y + conormalCokernelPush A B d y := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h δ => rfl
 
 /-- Postcomposition on conormal cokernels is `B`-linear in the coefficient map. -/
 public lemma conormalCokernelPush_smul (b : B) (c : M →ₗ[B] N) (y : extOneCokernel A B M) :
     conormalCokernelPush A B (b • c) y = b • conormalCokernelPush A B c y := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h δ => rfl
 
 /-- **The map induced on first Ext is additive in the coefficient map.** -/

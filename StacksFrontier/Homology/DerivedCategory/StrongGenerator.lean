@@ -387,10 +387,8 @@ private theorem ghostComposite_of_mem_iter : ∀ (m : ℕ)
             rfl
           rw [hHhom]
           simp only [Category.assoc]
-          rfl
         change (p ≫ h) ≫ (G.map' 1 2 ≫ G.map' 2 (m + 2)) = 0
         rw [hEq, hH0, comp_zero]
-        rfl
       have hF0 : r.r ≫ F.hom = 0 := by
         change r.r ≫ F.map' 0 (m + 2) = 0
         rw [F.map'_comp 0 1 (m + 2)]

@@ -164,7 +164,7 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
     (asIso σ).commRingCatIsoToRingEquiv
   let eA : Γ(Zx, ⊤) ≃ₐ[Γ(T, ⊤)]
       Carrier (map xpt.appTop.hom (universalStructure.{u} d)) :=
-    AlgEquiv.ofRingEquiv (f := ρ.symm) (by
+    AlgEquiv.ofCommutes ρ.symm (by
       intro r
       refine ρ.injective ?_
       rw [ρ.apply_symm_apply]

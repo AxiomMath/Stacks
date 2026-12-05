@@ -53,7 +53,7 @@ theorem continuousModuleLevelDichotomy_of_matrix (S₀ : Set (Matrix ι ι O))
     obtain ⟨h, c, hc⟩ := hS₀ a ha
     have : a.map (algebraMap O Λ) *ᵥ e x' = (c⁻¹ : Λˣ) • e ((M.obj.obj.obj.ρ h).asHom.hom x') := by
       rw [hc, smul_smul, inv_mul_cancel, one_smul]
-    rw [LinearEquiv.coe_coe, this]
+    rw [LinearEquiv.coe_toLinearMap, this]
     exact S.smul_mem _ ⟨_, hW h x' hx', rfl⟩
   have hSN : ∃ v ∈ S, ℓ ^ N • v ≠ 0 := by
     refine ⟨e x, ⟨x, hx, rfl⟩, ?_⟩
@@ -62,7 +62,7 @@ theorem continuousModuleLevelDichotomy_of_matrix (S₀ : Set (Matrix ι ι O))
   have hmem := hD S hS hSN (e y)
   rw [hpow] at hmem
   obtain ⟨y', hy', hy'e⟩ := hmem
-  rw [LinearEquiv.coe_coe] at hy'e
+  rw [LinearEquiv.coe_toLinearMap] at hy'e
   rwa [← e.injective hy'e]
 
 end Stacks.EtaleCohomology

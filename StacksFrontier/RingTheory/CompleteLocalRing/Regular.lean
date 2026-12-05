@@ -155,7 +155,7 @@ private theorem nonempty_algEquiv_mvPowerSeries (R : Type u) [CommRing R] [IsReg
   have hinj : Function.Injective F :=
     injective_of_ringKrullDim_le F hFsurj (ringKrullDim_mvPowerSeries_le k d)
       (by rw [← hd]; exact ((IsRegularLocalRing.iff_finrank_cotangentSpace R).1 ‹_›).le)
-  refine ⟨(AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective F ⟨hinj, hFsurj⟩) ?_).symm⟩
+  refine ⟨(AlgEquiv.ofCommutes (RingEquiv.ofBijective F ⟨hinj, hFsurj⟩) ?_).symm⟩
   intro c
   change F (algebraMap k (MvPowerSeries (Fin d) k) c) = algebraMap k R c
   simpa [MvPowerSeries.algebraMap_apply] using hFC c

@@ -136,17 +136,16 @@ theorem span_range_eq_top_of_isBaseChange {φ : M →ₗ[R] N} (h : IsBaseChange
 of the base-change comparison applied to `1 ⊗ -`. -/
 theorem exteriorMap_mk_one (y : ExteriorAlgebra R M) :
     exteriorMap (S := S) (TensorProduct.mk R S M 1) y =
-      (exteriorAlgebraBaseChange R S M).symm ((1 : S) ⊗ₜ[R] y) := by
+      ExteriorAlgebra.baseChangeEquiv R M S ((1 : S) ⊗ₜ[R] y) := by
   let F : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra S (S ⊗[R] M) :=
-    ((exteriorAlgebraBaseChange R S M).symm.toAlgHom.restrictScalars R).comp
+    ((ExteriorAlgebra.baseChangeEquiv R M S).toAlgHom.restrictScalars R).comp
       Algebra.TensorProduct.includeRight
   have h : exteriorMap (S := S) (TensorProduct.mk R S M 1) = F := by
     refine ExteriorAlgebra.hom_ext (LinearMap.ext fun m => ?_)
     simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, exteriorMap_ι,
       TensorProduct.mk_apply, F, AlgHom.comp_apply, Algebra.TensorProduct.includeRight_apply,
       AlgHom.restrictScalars_apply]
-    rw [← exteriorAlgebraBaseChange_ι R S M m]
-    exact ((exteriorAlgebraBaseChange R S M).symm_apply_apply _).symm
+    exact (ExteriorAlgebra.baseChangeEquiv_apply R M S 1 m).symm
   rw [h]
   rfl
 

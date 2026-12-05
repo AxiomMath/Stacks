@@ -89,9 +89,12 @@ theorem bijective_derivedHom_map_of_finiteCohomology (ω K X : DerivedCategory (
   have hbij : ∀ (L M W : DerivedCategory (ModuleCat.{u} A)),
       Function.Bijective (fun g : W ⟶ d.hom.obj (Opposite.op L, M) =>
         (T.map g).app L ≫ d.evaluation L M) := fun L M W => by
+    -- spell the codomain as `d.homEquiv W L M` does, so that `convert` leaves no type goal
+    change Function.Bijective (fun g : W ⟶ d.hom.obj (Opposite.op L, M) =>
+      d.tensor.map (show (W, L) ⟶ (d.hom.obj (Opposite.op L, M), L) from (g, 𝟙 L)) ≫
+        d.evaluation L M)
     convert (d.homEquiv W L M).bijective using 1
     funext g
-    change d.tensor.map (g, 𝟙 L) ≫ d.evaluation L M = d.homEquiv W L M g
     rw [DerivedHomAdjunction.evaluation, ← d.homEquiv_naturality_left, Category.comp_id]
   have hspec : (T.map (bidualityMor d ω K)).app (d.hom.obj (Opposite.op K, ω)) ≫
       d.evaluation (d.hom.obj (Opposite.op K, ω)) ω =

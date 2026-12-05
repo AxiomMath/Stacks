@@ -74,7 +74,8 @@ theorem untwistTrace_point_one
   have hk : (𝔇.kunnethEquiv hA5 (point k) (point k)).symm 1 = (1 : 𝔇.H (point k)) ⊗ₜ 1 := by
     rw [LinearEquiv.symm_apply_eq]
     simp [kunnethEquiv]
-  simp only [traceContract, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at hlam
+  simp only [traceContract, LinearMap.coe_comp, Function.comp_apply,
+    LinearEquiv.coe_toLinearMap] at hlam
   rw [show 𝔇.κ (prod (point k) (point k)) ((0 : ℕ) : ℤ) (𝔇.unitTw _) = 1 from 𝔇.κ_unitTw _,
     hk, DiagonalExpansion.contractRight_tmul] at hlam
   refine hA5.1.1 ?_

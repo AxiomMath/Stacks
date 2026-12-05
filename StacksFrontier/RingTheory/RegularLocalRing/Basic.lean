@@ -637,7 +637,7 @@ private theorem srcCoeff_srcMono {c : ℕ} (f : Fin c → R) (e e' : Fin c →�
     srcCoeff f e' (srcMono f e x) =
       if e = e' then (Submodule.Quotient.mk x : qrMbar M f) else 0 := by
   simp only [srcCoeff, srcMono, LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul,
-    LinearEquiv.coe_coe, TensorProduct.lid_tmul, Module.Basis.coord_apply]
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul, Module.Basis.coord_apply]
   rw [show (MvPolynomial.monomial e (1 : qrRbar f))
       = (MvPolynomial.basisMonomials (Fin c) (qrRbar f)) e from rfl, Module.Basis.repr_self,
     Finsupp.single_apply]
@@ -1273,7 +1273,7 @@ public lemma eq_of_le_of_ringKrullDim_quotient_eq {R : Type*} [CommRing R] {J I 
     (hJI : J ≤ I) [IsDomain (R ⧸ J)] {n : ℕ} (hJ : ringKrullDim (R ⧸ J) = n)
     (hI : ringKrullDim (R ⧸ I) = n) : J = I := by
   by_contra hne
-  obtain ⟨a, haI, haJ⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hJI hne)
+  obtain ⟨a, haI, haJ⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hJI hne)
   have hkill : ringKrullDim (R ⧸ I) + 1 ≤ ringKrullDim (R ⧸ J) :=
     ringKrullDim_succ_le_of_surjective (Ideal.Quotient.factor hJI)
       (Ideal.Quotient.factor_surjective hJI)

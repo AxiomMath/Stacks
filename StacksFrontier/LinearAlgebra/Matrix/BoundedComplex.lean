@@ -6,7 +6,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
 
@@ -122,6 +121,7 @@ noncomputable def BoundedComplex.baseChange {A B : Type*} [CommRing A] [CommRing
 
 -- Main Statement(s)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks Tag 0GSU (Lemma 15.98.3).** Let `φ : A → B` be a ring map, `f` a
 nonzerodivisor in `A`, `C = M^•` a bounded complex of finite free `A`-modules,
 and assume `g = φ(f)` is a nonzerodivisor in `B`. Then for every `i ∈ ℤ`, the

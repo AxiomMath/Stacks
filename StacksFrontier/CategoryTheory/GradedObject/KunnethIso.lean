@@ -103,7 +103,7 @@ theorem kunnethSplit_tmul_of_mem {p : ℤ} (a : M) (ha : a ∈ 𝒜 p) (b : N) (
     kunnethSplit 𝒜 ℬ n (a ⊗ₜ b) =
       (ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p (n - p) n (add_sub_cancel p n)).hom
         (⟨a, ha⟩ ⊗ₜ DirectSum.decompose ℬ b (n - p)) := by
-  simp only [kunnethSplit, TensorProduct.lift.tmul, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [kunnethSplit, TensorProduct.lift.tmul, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, DirectSum.decomposeLinearEquiv_apply]
   rw [DirectSum.decompose_of_mem 𝒜 ha, ← DirectSum.lof_eq_of R, DirectSum.toModule_lof]
   rfl
@@ -140,7 +140,7 @@ theorem kunnethHom_comp_kunnethSplit (n : ℤ) :
     | zero => simp
     | add b b' hb hb' => simp only [TensorProduct.tmul_add, map_add, hb, hb']
     | @homogeneous q b =>
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
         DirectSum.decomposeLinearEquiv_apply]
       have hc := hκ p q a b a.property b.property
       rw [kunnethSplit_tmul_of_mem 𝒜 ℬ (a : M) a.property, DirectSum.decompose_of_mem 𝒞 hc]
@@ -168,7 +168,7 @@ theorem kunnethHom_kunnethInv (n : ℤ) :
   refine ModuleCat.hom_ext (LinearMap.ext fun c ↦ ?_)
   have h := LinearMap.congr_fun (kunnethHom_comp_kunnethSplit 𝒜 ℬ 𝒞 κ hκ n)
     ((LinearEquiv.ofBijective κ hbij).symm c)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     DirectSum.decomposeLinearEquiv_apply] at h
   have hκc : κ ((LinearEquiv.ofBijective κ hbij).symm c) = c :=
     (LinearEquiv.ofBijective κ hbij).apply_symm_apply c

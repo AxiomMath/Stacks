@@ -119,10 +119,10 @@ theorem isSheaf_eqPresheaf :
   have hsmem : s ∈ eqSubring φ ψ (op (iSup U)) := by
     rw [mem_eqSubring_iff]
     refine B.right.eq_of_locally_eq U _ _ fun i ↦ ?_
-    rw [← secMap_naturality φ (Opens.leSupr U i).op s,
-      ← secMap_naturality ψ (Opens.leSupr U i).op s]
-    show (φ.right.hom.app (op (U i))).hom ((A.right.obj.map (Opens.leSupr U i).op).hom s) =
-      (ψ.right.hom.app (op (U i))).hom ((A.right.obj.map (Opens.leSupr U i).op).hom s)
+    rw [← secMap_naturality φ (Opens.leISup U i).op s,
+      ← secMap_naturality ψ (Opens.leISup U i).op s]
+    show (φ.right.hom.app (op (U i))).hom ((A.right.obj.map (Opens.leISup U i).op).hom s) =
+      (ψ.right.hom.app (op (U i))).hom ((A.right.obj.map (Opens.leISup U i).op).hom s)
     rw [hs i]
     exact (sf i).property
   refine ⟨⟨s, hsmem⟩, fun i ↦ Subtype.ext (hs i), fun t ht ↦ Subtype.ext ?_⟩

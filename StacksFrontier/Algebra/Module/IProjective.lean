@@ -112,7 +112,7 @@ theorem FactorsThroughFree.of_comp_finsupp
   refine ⟨Shrink.{max u v w} s, e.toLinearMap ∘ₗ σ',
     τ ∘ₗ (Finsupp.supported R R s).subtype ∘ₗ e.symm.toLinearMap, ?_⟩
   ext m
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   rfl
 
 /-- The `R`-linear maps `M →ₗ[R] N` which factor through a projective `R`-module form an
@@ -380,6 +380,6 @@ theorem Module.IsIProjective.dual (R : Type u) [CommRing R] (I : Ideal R) (M : T
     ext φ x
     simp [LinearMap.lsmul_apply, LinearMap.dualMap_apply]
   refine (LinearMap.ext fun φ => ?_).symm
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [c.apply_symm_apply, e.symm_apply_apply]
   simpa only [LinearMap.coe_comp, Function.comp_apply] using LinearMap.congr_fun hdual φ

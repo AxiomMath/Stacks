@@ -716,7 +716,7 @@ ideal. -/
 private lemma exists_mem_maximalIdeal_pow_notMem {A : Type*} [CommRing A] [IsLocalRing A]
     (p : Ideal A) (hp : p.IsPrime) (hne : p ≠ IsLocalRing.maximalIdeal A) (c : ℕ) :
     ∃ a ∈ IsLocalRing.maximalIdeal A ^ c, a ∉ p := by
-  obtain ⟨a, ham, hap⟩ := IsConcreteLE.not_le_iff_exists.mp fun h =>
+  obtain ⟨a, ham, hap⟩ := not_le_iff_exists_mem_notMem.mp fun h =>
     hne (le_antisymm (IsLocalRing.le_maximalIdeal hp.ne_top) h)
   exact ⟨a ^ c, Ideal.pow_mem_pow ham _, fun h => hap (hp.mem_of_pow_mem _ h)⟩
 

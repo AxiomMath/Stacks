@@ -193,7 +193,6 @@ private noncomputable def homotopyOfDerivedMapEq
 noncomputable section Descent
 
 set_option backward.isDefEq.respectTransparency false
-
 universe u
 
 open CategoryTheory.Functor
@@ -659,8 +658,8 @@ end Descent
 
 noncomputable section ScalarTransport
 open CategoryTheory.Functor
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 /-- An isomorphism between exact composites induces the corresponding derived comparison. -/
 private def derivedFunctorCompIso
     {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C₂] [Category* C₃]

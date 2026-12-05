@@ -152,7 +152,7 @@ def untwistedIso :
       (((G.cohAlg X.as).gradeEquiv n).symm v)
     have hv : (G.cohAlg X.as).gradeEquiv n (((G.cohAlg X.as).gradeEquiv n).symm v) = v :=
       LinearEquiv.apply_symm_apply _ _
-    simp only [corrMapG, LinearMap.comp_apply, LinearEquiv.coe_coe] at h
+    simp only [corrMapG, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h
     rw [hv] at h
     refine Eq.trans ?_ h
     rw [Functor.comp_map, TwistedKaroubi.untwistedOfObj_map]

@@ -87,7 +87,8 @@ public def underFiberHomOfRight {z : D} {T : Under (p.obj z)} {s t : (Under.post
   apply Under.UnderMorphism.ext
   change p.map m = _
   have := hm
-  simp only [Under.comp_right, Under.eqToHom_right, Under.id_right]
+  simp only [Under.comp_right, Under.id_right]
+  rw [Under.eqToHom_right s.property.symm, Under.eqToHom_right t.property]
   exact IsHomLift.fac' p (𝟙 T.right) m
 
 /-- The underlying arrow of `Deformation.Artin.underFiberHomOfRight`. -/

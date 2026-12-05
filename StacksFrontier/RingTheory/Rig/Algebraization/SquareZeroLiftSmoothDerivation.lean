@@ -71,7 +71,7 @@ theorem isLocalizedModule_llcomp :
       ((L'.toLinearMap ∘ₗ E.toLinearMap) ∘ₗ IsLocalizedModule.map p fΩ g) ∘ₗ
         L.symm.toLinearMap := by
     refine LinearMap.ext fun D ↦ Derivation.ext fun x ↦ ?_
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     change g (D x) = L' (E (IsLocalizedModule.map p fΩ g (L.symm D))) x
     simp only [L', E, L, LinearEquiv.ofBijective_apply, LinearMap.lcomp_apply,
       linearMapEquivDerivation_apply_apply]
@@ -123,7 +123,7 @@ theorem bijective_derivationBaseChange [Module.Flat S S'] [Module.FinitePresenta
     e1.trans (e3.trans (e4.trans (e5.trans L')))
   have he : (e : Derivation R S P ⊗[S] S' →ₗ[S] _) = derivationBaseChange R S S' P := by
     refine TensorProduct.ext' fun D x ↦ Derivation.ext fun v ↦ ?_
-    simp only [e, e1, e3, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+    simp only [e, e1, e3, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
       LinearEquiv.rTensor_tmul, TensorProduct.comm_tmul, LinearEquiv.restrictScalars_apply,
       IsBaseChange.equiv_tmul]
     change (TensorProduct.comm S S' P) ((x • (LinearMap.liftBaseChangeEquiv S').symm
@@ -175,7 +175,7 @@ private theorem surjective_compAlgebraMap_of_isLocalization :
     (tensorKaehlerEquivOfFormallyEtale R S T).symm.toLinearMap
   refine ⟨linearMapEquivDerivation R T ψ, Derivation.ext fun a ↦ ?_⟩
   change ψ (KaehlerDifferential.D R T (algebraMap S T a)) = δ a
-  simp only [ψ, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [ψ, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap, LinearMap.liftBaseChange_tmul, one_smul]
   exact Derivation.liftKaehlerDifferential_comp_D δ a
 

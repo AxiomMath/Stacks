@@ -513,7 +513,7 @@ private theorem polynomialFormsMap_reduce_bijective (e n : ℕ) :
     apply LinearMap.ext
     intro x
     apply F.val.injective
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
       using LinearMap.congr_fun hg x
   change Function.Bijective g
   rw [hg']

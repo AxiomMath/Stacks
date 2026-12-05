@@ -21,7 +21,6 @@ noncomputable section
 open HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace TorCrossProduct
 
 /-- Lifting scalars along `ULift A ≃+* A` is an equivalence. -/

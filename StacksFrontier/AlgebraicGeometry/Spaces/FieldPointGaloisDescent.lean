@@ -132,7 +132,8 @@ theorem exists_algEquiv_specMap_eq (K L M : Type u) [Field K] [Field L] [Field M
           Spec.map (CommRingCat.ofHom (algebraMap K L) ≫ q) by
         simpa only [Spec.map_comp] using h))
   obtain ⟨σ, hσ⟩ := AlgHom.exists_algEquiv_comp_eq_of_normal K L M
-    ⟨p.hom, fun x => congrArg (fun f : K →+* M => f x) hp⟩ ⟨q.hom, fun _ => rfl⟩
+    { p.hom with commutes' x := congrArg (fun f : K →+* M => f x) hp }
+    { q.hom with commutes' _ := rfl }
   refine ⟨σ, ?_⟩
   rw [← Spec.map_comp]
   exact congrArg Spec.map (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hσ).symm)
@@ -239,8 +240,7 @@ theorem Etale.exists_finiteSeparable_point (K : Type u) [Field K] {X : Scheme.{u
   let : Algebra K (L i) := ((algebraMap K₀ (L i)).comp eK.toRingHom).toAlgebra
   have : IsScalarTower K K₀ (L i) := IsScalarTower.of_algebraMap_eq' rfl
   have : Module.Finite K K₀ :=
-    Module.Finite.equiv ({ toRingEquiv := eK, commutes' := fun _ => rfl } :
-      K ≃ₐ[K] K₀).toLinearEquiv
+    Module.Finite.equiv (AlgEquiv.ofCommutes eK fun _ => rfl : K ≃ₐ[K] K₀).toLinearEquiv
   have : Module.Finite K₀ (L i) := hFinite i
   have : Module.Finite K (L i) := Module.Finite.trans K₀ (L i)
   have : Algebra.IsSeparable K (L i) :=

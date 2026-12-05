@@ -43,9 +43,9 @@ search, and the rest is short:
 * `Algebra (ULift A) (ULift B)` — instance search, via `ULift.algebra'` composed with the global
   `ULift.algebra`. Both structure maps are `ULift.up ∘ · ∘ ULift.down`, which is why the scalar
   towers below reduce to associativity in the ring downstairs.
-* `IsDomain`, `IsDiscreteValuationRing` — `MulEquiv.isDomain` and
-  `IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing` along `ULift.ringEquiv`.
-* `Field (ULift K)` — already an instance in Mathlib.
+* `IsDomain (ULift A)`, `Field (ULift K)` — already instances in Mathlib.
+* `IsDiscreteValuationRing` — `IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing`
+  along `ULift.ringEquiv`.
 * `IsScalarTower` — one line, as above.
 * `IsFractionRing` — the only one with no transport lemma available, because in this toolchain
   `IsLocalization` is stated through `Submonoid.IsLocalizationMap` and the submonoid
@@ -54,9 +54,8 @@ search, and the rest is short:
 
 ## Main results
 
-* `Stacks.EppTheorem.isDomain_ulift`, `Stacks.EppTheorem.isDiscreteValuationRing_ulift` — the
-  ring-theoretic
-  classes on a lifted discrete valuation ring.
+* `Stacks.EppTheorem.isDiscreteValuationRing_ulift` — a lifted discrete valuation ring is a
+  discrete valuation ring.
 * `Stacks.EppTheorem.isScalarTower_ulift` — a scalar tower lifts.
 * `Stacks.EppTheorem.isFractionRing_ulift` — a fraction field lifts.
 * `Stacks.EppTheorem.isExtension_ulift` — an extension of discrete valuation rings lifts.
@@ -91,16 +90,10 @@ universe uA uB uK uL v
 
 attribute [local instance] ULift.algebra'
 
-/-- A lifted domain is a domain. -/
-theorem isDomain_ulift (A : Type uA) [CommRing A] [IsDomain A] : IsDomain (ULift.{v} A) :=
-  MulEquiv.isDomain A (ULift.ringEquiv : ULift.{v} A ≃+* A).toMulEquiv
-
 /-- A lifted discrete valuation ring is a discrete valuation ring. -/
 theorem isDiscreteValuationRing_ulift (A : Type uA) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] :
-    letI := isDomain_ulift.{uA, v} A
     IsDiscreteValuationRing (ULift.{v} A) :=
-  let := isDomain_ulift.{uA, v} A
   IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
     (ULift.ringEquiv : ULift.{v} A ≃+* A).symm
 
@@ -128,9 +121,7 @@ denominator to be a non-zero-divisor and hence needs `IsDomain (ULift A)`; and `
 injectivity of `algebraMap A K`, with `c = 1`. -/
 theorem isFractionRing_ulift (A : Type uA) (K : Type uK)
     [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] :
-    letI := isDomain_ulift.{uA, v} A
     IsFractionRing (ULift.{v} A) (ULift.{v} K) := by
-  let := isDomain_ulift.{uA, v} A
   have hmap : ∀ x : ULift.{v} A,
       algebraMap (ULift.{v} A) (ULift.{v} K) x = ULift.up (algebraMap A K x.down) := fun _ => rfl
   have hinjA : Function.Injective (algebraMap A K) := IsFractionRing.injective A K
@@ -161,13 +152,9 @@ theorem isExtension_ulift (A : Type uA) (B : Type uB)
     [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B] [Algebra A B]
     [IsDiscreteValuationRing.IsExtension A B] :
-    letI := isDomain_ulift.{uA, v} A
-    letI := isDomain_ulift.{uB, v} B
     letI := isDiscreteValuationRing_ulift.{uA, v} A
     letI := isDiscreteValuationRing_ulift.{uB, v} B
     IsDiscreteValuationRing.IsExtension (ULift.{v} A) (ULift.{v} B) := by
-  let := isDomain_ulift.{uA, v} A
-  let := isDomain_ulift.{uB, v} B
   let := isDiscreteValuationRing_ulift.{uA, v} A
   let := isDiscreteValuationRing_ulift.{uB, v} B
   have hmap : ∀ x : ULift.{v} A,

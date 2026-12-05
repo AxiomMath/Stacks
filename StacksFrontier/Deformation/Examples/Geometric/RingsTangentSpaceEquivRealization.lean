@@ -184,7 +184,7 @@ local instance isScalarTowerQuotBase : IsScalarTower (TrivSqZeroExt k V ⧸ kerI
 local instance isScalarTowerQuot :
     IsScalarTower (TrivSqZeroExt k V) (TrivSqZeroExt k V ⧸ kerIdeal k V) P :=
   ⟨fun x y z ↦ by
-    induction y using Quotient.inductionOn' with
+    induction y using Quotient.inductionOn with
     | h a =>
         change algebraMap k P ((x * a).fst) * z
           = algebraMap k P x.fst * (algebraMap k P a.fst * z)
@@ -682,7 +682,7 @@ public def isoRealizationOfEq (π : E.B' →ₐ[k] P) (hπ : Function.Surjective
     SquareZeroExtensionProblem.CompatibleExtension.Iso
       (firstOrderExtension (V := V) π hπ hπa hker) E :=
   letI := flat_realization E hstr
-  { toAlgEquiv := AlgEquiv.ofRingEquiv (f := RingEquiv.refl E.B') fun c ↦
+  { toAlgEquiv := AlgEquiv.ofCommutes (RingEquiv.refl E.B') fun c ↦
       (algebraMap_eq_realizationHom_inl E hstr c).trans (realizationHom_inl E c)
     toB_comm := AlgHom.ext fun z ↦ (hπeq z).symm
     kernelEquiv_comm := fun n ↦

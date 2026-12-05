@@ -111,7 +111,7 @@ public def completionResidueAlgEquiv [Mono iΛ]
         Spec.map_comp]
       exact (Category.assoc _ _ _).symm
     exact congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono iΛ).mp h))
-  { __ := E, commutes' := DFunLike.congr_fun hc }
+  AlgEquiv.ofCommutes E (DFunLike.congr_fun hc)
 
 include e hg in
 /-- **The lifting property at the residue point of `u₀` is the lifting property at the residue

@@ -315,7 +315,7 @@ lemma combine_isolating_idempotents
       apply Prod.ext
       · rw [Ideal.quotientInfEquivQuotientProd_fst]; exact hfactor_alg _ r
       · rw [Ideal.quotientInfEquivQuotientProd_snd]; exact hfactor_alg _ r
-    exact Module.Finite.equiv (AlgEquiv.ofRingEquiv (f := e) hefwd).symm.toLinearEquiv
+    exact Module.Finite.equiv (AlgEquiv.ofCommutes e hefwd).symm.toLinearEquiv
   -- induction over the finite locus
   suffices H : ∀ (T : Set (Ideal S)), T.Finite → T ⊆ Q →
       ∃ f : S, IsIdempotentElem f ∧ Module.Finite R (S ⧸ Ideal.span {1 - f}) ∧
@@ -445,7 +445,7 @@ lemma complement_not_qf_of_mem
     rw [Localization.localRingHom_to_map]
     rw [IsScalarTower.algebraMap_apply R (S ⧸ Ideal.span {f}) (Localization.AtPrime 𝔭)]
     congr 1
-  let ea : Localization.AtPrime 𝔮 ≃ₐ[R] Localization.AtPrime 𝔭 := AlgEquiv.ofRingEquiv hcompat
+  let ea : Localization.AtPrime 𝔮 ≃ₐ[R] Localization.AtPrime 𝔭 := AlgEquiv.ofCommutes _ hcompat
   -- transfer quasi-finiteness along the iso
   have hqf𝔮 : Algebra.QuasiFinite R (Localization.AtPrime 𝔮) :=
     (Algebra.QuasiFinite.iff_of_algEquiv ea).mpr hqf

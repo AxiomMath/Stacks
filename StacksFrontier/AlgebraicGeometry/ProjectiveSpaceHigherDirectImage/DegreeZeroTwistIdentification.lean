@@ -99,9 +99,7 @@ public theorem not_isZero_degreeZeroTwist_of_nonneg (R : Type u) [CommRing R] [N
     simpa using (MvPolynomial.isHomogeneous_X R (0 : Fin (m + 1 + 1))).pow d.toNat
   have he : (⟨(MvPolynomial.X 0 : MvPolynomial (Fin (m + 1 + 1)) R) ^ d.toNat, hmem⟩ :
       ↥(MvPolynomial.homogeneousSubmodule (Fin (m + 1 + 1)) R d.toNat)) = 0 := hs.elim _ _
-  have hz : (MvPolynomial.X 0 : MvPolynomial (Fin (m + 1 + 1)) R) ^ d.toNat = 0 := by
-    simp at he
-  simp [MvPolynomial.X_pow_eq_monomial, MvPolynomial.monomial_eq_zero] at hz
+  exact (MvPolynomial.isRegular_X_pow d.toNat).ne_zero ((Submodule.mk_eq_zero _ hmem).mp he)
 
 end
 

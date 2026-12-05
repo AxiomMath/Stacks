@@ -59,8 +59,8 @@ def quotientSpanRangeAlgEquiv [IsClosedImmersion j] {W : S.Opens} {U : Y.Opens}
     (halg' : ∀ t : Γ(S, W), algebraMap Γ(S, W) Γ(Z, j ⁻¹ᵁ U) t =
       ((j ≫ g).appLE W (j ⁻¹ᵁ U) (fun _ hz => hUW hz)).hom t) :
     (Γ(Y, U) ⧸ Ideal.span (Set.range b)) ≃ₐ[Γ(S, W)] Γ(Z, j ⁻¹ᵁ U) := by
-  refine AlgEquiv.ofRingEquiv
-    (f := (Ideal.quotEquivOfEq (ker_app_eq_span_range j hU b hgen).symm).trans
+  refine AlgEquiv.ofCommutes
+    ((Ideal.quotEquivOfEq (ker_app_eq_span_range j hU b hgen).symm).trans
       (quotientDefiningIdealEquiv j hU)) fun t => ?_
   have hcomp : (j ≫ g).appLE W (j ⁻¹ᵁ U) (fun _ hz => hUW hz) =
       g.appLE W U hUW ≫ j.app U := by

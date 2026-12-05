@@ -141,7 +141,6 @@ theorem isAlgebraic_of_indEtale (R K B : Type u) [CommRing R] [IsDomain R] [Fiel
   obtain ⟨J, _, _, pres, hstage⟩ := h
   let P : CommAlgCat R := CommAlgCat.of R (Polynomial R)
   let a : P ⟶ CommAlgCat.of R B := CommAlgCat.ofHom (Polynomial.aeval b)
-  let _reg : Fact (Cardinal.aleph0.{u}).IsRegular := Cardinal.fact_isRegular_aleph0
   have : IsFinitelyPresentable.{u} P := by
     refine (isCardinalPresentable_iff_of_isEquivalence P Cardinal.aleph0
       (commAlgCatEquivUnder (CommRingCat.of R)).functor).mp ?_
@@ -295,7 +294,7 @@ def algEquivOfSpecIso (S T : Type u) [CommRing S] [CommRing T] [Algebra R S] [Al
   let eR : CommRingCat.of T ≅ CommRingCat.of S := (Spec.fullyFaithful.preimageIso e).unop
   have h : CommRingCat.ofHom (algebraMap R T) ≫ eR.hom = CommRingCat.ofHom (algebraMap R S) :=
     Spec.map_injective (by simpa [Spec.map_comp, eR] using he)
-  exact AlgEquiv.ofRingEquiv (f := eR.commRingCatIsoToRingEquiv)
+  exact AlgEquiv.ofCommutes eR.commRingCatIsoToRingEquiv
     fun r ↦ congrArg (fun f : CommRingCat.of R ⟶ CommRingCat.of S ↦ f r) h
 
 /-- **A finite étale cover of `Spec R` which is a finite coproduct of copies of the base has a

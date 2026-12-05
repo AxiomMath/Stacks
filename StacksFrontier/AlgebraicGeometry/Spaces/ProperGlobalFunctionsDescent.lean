@@ -265,8 +265,8 @@ theorem bijective_baseToGlobalFunctions_of_finite (hf : IsProper B (Spec (.of k)
       Algebra k (componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
   let e₀ : globalFunctions B (Spec (.of k)) hS X ≃ₐ[k]
       componentFunctions B (Spec (.of k)) hS X default :=
-    fac.equivalence.trans (AlgEquiv.ofRingEquiv
-      (f := RingEquiv.piUnique fun c => componentFunctions B (Spec (.of k)) hS X c)
+    fac.equivalence.trans (AlgEquiv.ofCommutes
+      (RingEquiv.piUnique fun c => componentFunctions B (Spec (.of k)) hS X c)
       (fun _ => rfl))
   -- the factor is a finite separable field extension, and so are the global functions
   obtain ⟨hfield, -, hsep⟩ :=
@@ -282,7 +282,7 @@ theorem bijective_baseToGlobalFunctions_of_finite (hf : IsProper B (Spec (.of k)
   let eA : Shrink.{u} (globalFunctions B (Spec (.of k)) hS X) ≃ₐ[k]
       globalFunctions B (Spec (.of k)) hS X :=
     Shrink.algEquiv k (globalFunctions B (Spec (.of k)) hS X)
-  have := Module.Finite.equiv (R := k) eA.symm.toLinearEquiv
+  have := Module.Finite.of_surjective eA.symm.toAlgHom.toLinearMap eA.symm.surjective
   have : Algebra.IsSeparable k (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) :=
     AlgEquiv.Algebra.isSeparable eA.symm
   have hA' : B.Contains (Spec (.of (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)))) :=

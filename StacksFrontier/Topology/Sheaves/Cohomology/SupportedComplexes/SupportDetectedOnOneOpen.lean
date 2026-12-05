@@ -115,10 +115,7 @@ model the assembly of [Stacks, Tag 08EK] runs in.
 
 Going through the triangle is what makes this free. The direct route — the stalk of a biproduct
 of sheaves of modules is the biproduct of the stalks — needs the composite
-`Hⁱ ⋙ toAb ⋙ stalk` to be additive, and `TopCat.Presheaf AddCommGrpCat X` carries neither
-`Preadditive` nor the additivity of `ExtensionByZeroModules.toAb` as an instance; supplying both
-by `inferInstanceAs` against `(Opens X)ᵒᵖ ⥤ AddCommGrpCat` works for `toAb` but leaves the stalk
-functor's additivity still owed. None of that is needed. -/
+`Hⁱ ⋙ toAb ⋙ stalk` to be additive. -/
 theorem cohomologySupportedOn_biprod (T : Set X)
     (E F : DerivedCategory (SheafOfModules.{u} O))
     (hE : CohomologySupportedOn O T E) (hF : CohomologySupportedOn O T F) :

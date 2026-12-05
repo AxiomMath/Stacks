@@ -156,7 +156,7 @@ private lemma ker_rTensor_pushoutInl (f : M →ₗ[R] N) (g : M →ₗ[R] M') (Q
       (rTensor_exact Q (exact_prod_mkQ f g) (pushoutRel f g).mkQ_surjective _).mp hu'
     have hfst := congrArg ((LinearMap.fst R M' N).rTensor Q) hz
     have hsnd := congrArg ((LinearMap.snd R M' N).rTensor Q) hz
-    simp only [← LinearMap.rTensor_comp_apply, LinearMap.fst_prod, LinearMap.snd_prod,
+    simp only [← LinearMap.rTensor_comp_apply, LinearMap.fst_comp_prod, LinearMap.snd_comp_prod,
       LinearMap.fst_comp_inl, LinearMap.snd_comp_inl, LinearMap.rTensor_id, LinearMap.id_coe,
       id_eq, LinearMap.rTensor_zero, LinearMap.zero_apply, LinearMap.rTensor_neg,
       LinearMap.neg_apply, neg_eq_zero] at hfst hsnd

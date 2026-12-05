@@ -96,7 +96,7 @@ public theorem exists_blockDiagonal'_conj_irreducible (X : A → Matrix (Fin m) 
             ((Q⁻¹ : GL (Σ i, Fin (ms i)) K) : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) K)) i *ᵥ
               v ∈ W) → W = ⊥ ∨ W = ⊤ := by
   classical
-  set S : Set (Module.End K (Fin m → K)) := Set.range fun a => Matrix.toLin' (X a)
+  set S : Set (Module.End K (Fin m → K)) := Set.range fun a => (X a).mulVecLin
   have hstab : ∀ W : Submodule K (Fin m → K),
       IsStableUnder S W ↔ ∀ a, ∀ v ∈ W, X a *ᵥ v ∈ W := fun W =>
     ⟨fun h a _ hv => h _ ⟨a, rfl⟩ hv, by rintro h _ ⟨a, rfl⟩ v hv; exact h a v hv⟩
@@ -126,21 +126,21 @@ public theorem exists_blockDiagonal'_conj_irreducible (X : A → Matrix (Fin m) 
   let Q : GL (Σ i, Fin (ms i)) K :=
     ⟨cb.toMatrix std, std.toMatrix cb, Basis.toMatrix_mul_toMatrix_flip _ _,
       Basis.toMatrix_mul_toMatrix_flip _ _⟩
-  have hstd : ∀ a, LinearMap.toMatrix std std (Matrix.toLin' (X a)) = reindex eqv eqv (X a) := by
+  have hstd : ∀ a, LinearMap.toMatrix std std (X a).mulVecLin = reindex eqv eqv (X a) := by
     intro a
     ext i j
-    simp [std, LinearMap.toMatrix_apply, Matrix.toLin'_apply, Matrix.reindex_apply]
-  have hmaps : ∀ a i, Set.MapsTo (Matrix.toLin' (X a)) (Y i) (Y i) := fun a i v hv =>
+    simp [std, LinearMap.toMatrix_apply, Matrix.reindex_apply]
+  have hmaps : ∀ a i, Set.MapsTo (X a).mulVecLin (Y i) (Y i) := fun a i v hv =>
     (hYirr i).2.1 _ ⟨a, rfl⟩ hv
   have hconj : ∀ a, (Q : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) K) * reindex eqv eqv (X a) *
       ((Q⁻¹ : GL (Σ i, Fin (ms i)) K) : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) K) =
       blockDiagonal' fun i => LinearMap.toMatrix (b i) (b i)
-        ((Matrix.toLin' (X a)).restrict (hmaps a i)) := by
+        ((X a).mulVecLin.restrict (hmaps a i)) := by
     intro a
     have h1 := LinearMap.toMatrix_directSum_collectedBasis_eq_blockDiagonal' (ι := Fin r) (R := K)
       (κ₁ := fun i => Fin (ms i)) (κ₂ := fun i => Fin (ms i)) hint hint b b (hmaps a)
     have h2 := basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix (b := cb) (b' := std)
-      (c := cb) (c' := std) (Matrix.toLin' (X a))
+      (c := cb) (c' := std) (X a).mulVecLin
     rw [← h1, ← h2, hstd a]
     rfl
   refine ⟨r, ms, eqv, Q, fun a => ?_, fun i W hW => ?_⟩
@@ -151,17 +151,17 @@ public theorem exists_blockDiagonal'_conj_irreducible (X : A → Matrix (Fin m) 
   have hW₂le : W₂ ≤ Y i := Submodule.map_subtype_le _ _
   have hW₂st : IsStableUnder S W₂ := by
     rintro _ ⟨a, rfl⟩ _ ⟨_, ⟨c, hc, rfl⟩, rfl⟩
-    have key : (b i).equivFun ((Matrix.toLin' (X a)).restrict (hmaps a i)
+    have key : (b i).equivFun ((X a).mulVecLin.restrict (hmaps a i)
         ((b i).equivFun.symm c)) = LinearMap.toMatrix (b i) (b i)
-          ((Matrix.toLin' (X a)).restrict (hmaps a i)) *ᵥ c := by
+          ((X a).mulVecLin.restrict (hmaps a i)) *ᵥ c := by
       have h := LinearMap.toMatrix_mulVec_repr (b i) (b i)
-        ((Matrix.toLin' (X a)).restrict (hmaps a i)) ((b i).equivFun.symm c)
+        ((X a).mulVecLin.restrict (hmaps a i)) ((b i).equivFun.symm c)
       rw [Basis.equivFun_apply, ← h, ← Basis.equivFun_apply, LinearEquiv.apply_symm_apply]
     rw [Submodule.mem_comap]
-    refine ⟨(Matrix.toLin' (X a)).restrict (hmaps a i) ((b i).equivFun.symm c), ⟨_, hW a c hc, ?_⟩,
+    refine ⟨(X a).mulVecLin.restrict (hmaps a i) ((b i).equivFun.symm c), ⟨_, hW a c hc, ?_⟩,
       rfl⟩
     apply (b i).equivFun.injective
-    rw [LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, key]
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, key]
   rcases (hYirr i).2.2 W₂ hW₂le hW₂st with h | h
   · left
     rw [eq_bot_iff]

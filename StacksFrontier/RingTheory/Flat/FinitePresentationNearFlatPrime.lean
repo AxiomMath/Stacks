@@ -212,7 +212,7 @@ theorem existsAwayFlatFinitePresentationOfFlatAtPrime_of_finitePresentation_atPr
       ¬ p.asIdeal ≤ q.asIdeal}.Finite := hFfin.subset fun _ hp => hp.1
   choose! x hx1 hx2 using fun (p : PrimeSpectrum S) (hp : p ∈ {p ∈ {p ∈ weakAss S M' |
       p ∈ Set.range (localizationComap (Submonoid.powers g₁))} | ¬ p.asIdeal ≤ q.asIdeal}) =>
-    IsConcreteLE.not_le_iff_exists.mp hp.2
+    not_le_iff_exists_mem_notMem.mp hp.2
   set g₂ : S := ∏ p ∈ hBfin.toFinset, x p with hg₂def
   have hg₂q : g₂ ∉ q.asIdeal :=
     q.asIdeal.primeCompl.prod_mem fun p hp => hx2 p (hBfin.mem_toFinset.mp hp)

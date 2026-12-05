@@ -185,7 +185,7 @@ theorem injective_and_range_eq_ker_of_wedgeLeft (a : P →ₗ[R] M) (g : M →�
   have hΘwedge : ∀ y, Θ (wedgeLeft e (k + 1) y) = (0, map (k + 1) g y) := by
     intro y
     change prodRightEquiv R Q (k + 1) (map (k + 2) Ψ.toLinearMap (wedgeLeft e (k + 1) y)) = _
-    rw [map_wedgeLeft, LinearEquiv.coe_coe, hΨe, prodRightEquiv_wedgeLeft,
+    rw [map_wedgeLeft, LinearEquiv.coe_toLinearMap, hΨe, prodRightEquiv_wedgeLeft,
       ← LinearMap.comp_apply, ← map_comp, hΨ1]
   -- `P ⊗ ⋀ᵏ⁺¹ Q` is `⋀ᵏ⁺¹ Q`, through `b 0`
   have hgσ : ∀ z : ⋀[R]^(k + 1) Q, map (k + 1) g (map (k + 1) σ z) = z := by

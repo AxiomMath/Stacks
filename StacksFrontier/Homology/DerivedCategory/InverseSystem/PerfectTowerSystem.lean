@@ -198,7 +198,7 @@ public theorem alternating_trace_rational_limit_of_iso {S : ℤ → ℕᵒᵖ �
       E.toLinearMap := by
     ext x
     apply E.injective
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.apply_symm_apply]
     exact congrArg (fun g => g.hom x)
       (limMap_comp_limitIsoLimitCohomology_hom T i (e i) (σ i) (hσ i))

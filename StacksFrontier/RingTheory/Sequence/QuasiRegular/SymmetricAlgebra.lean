@@ -414,7 +414,7 @@ theorem symmetricAlgebraEquivTarget_ι (f : Fin c → R)
       = DirectSum.lof (qrRbar f) ℕ (fun n => Tcomp R f n) 1 := by
     refine (basisGeneratorClass f h.injective).ext fun i => ?_
     simp only [LinearMap.coe_comp, Function.comp_apply, basisGeneratorClass_apply]
-    rw [LinearEquiv.coe_coe, symmetricAlgebraEquivTarget_apply,
+    rw [LinearEquiv.coe_toLinearMap, symmetricAlgebraEquivTarget_apply,
       equivMvPolynomial_ι_generatorClass, associatedGradedMap_X_eq]
   exact LinearMap.congr_fun key x
 

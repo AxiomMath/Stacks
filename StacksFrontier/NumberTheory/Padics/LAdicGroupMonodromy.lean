@@ -370,7 +370,7 @@ private theorem det_restrict_eq_of_injective {M M' : Type*} [AddCommGroup M] [Mo
     refine LinearMap.ext fun y => ?_
     obtain ⟨x, rfl⟩ := e.surjective y
     apply Subtype.ext
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     exact (hf x).symm
   rw [key, LinearMap.det_conj]
 
@@ -543,29 +543,28 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ]
 
 omit [CharZero K] [IsUltrametricDist K] [CompleteSpace K] in
-/-- A subspace `X` of `K^n` is stable under `Matrix.toLin' M` if and only if `M` lies in
+/-- A subspace `X` of `K^n` is stable under `M.mulVecLin` if and only if `M` lies in
 `stabilizerSubalgebra X`. -/
 theorem le_comap_toLin'_iff {M : Matrix n n K} {X : Submodule K (n → K)} :
-    X ≤ X.comap (Matrix.toLin' M) ↔ M ∈ stabilizerSubalgebra X :=
-  ⟨fun h w hw => by simpa [Matrix.toLin'_apply] using h hw,
-    fun h w hw => by simpa [Matrix.toLin'_apply] using h w hw⟩
+    X ≤ X.comap M.mulVecLin ↔ M ∈ stabilizerSubalgebra X :=
+  ⟨fun h w hw => by simpa using h hw, fun h w hw => by simpa using h w hw⟩
 
-omit [CharZero K] [IsUltrametricDist K] [CompleteSpace K] in
-/-- Commuting matrices give commuting linear endomorphisms of `K^n` under `Matrix.toLin'`. -/
-theorem commute_toLin' {M M' : Matrix n n K} (h : Commute M M') :
-    Commute (Matrix.toLin' M) (Matrix.toLin' M') := by
+omit [CharZero K] [IsUltrametricDist K] [CompleteSpace K] [DecidableEq n] in
+/-- Commuting matrices give commuting linear endomorphisms of `K^n` under `Matrix.mulVecLin`. -/
+theorem commute_mulVecLin {M M' : Matrix n n K} (h : Commute M M') :
+    Commute M.mulVecLin M'.mulVecLin := by
   unfold Commute SemiconjBy
-  rw [Module.End.mul_eq_comp, Module.End.mul_eq_comp, ← Matrix.toLin'_mul, ← Matrix.toLin'_mul,
-    h.eq]
+  rw [Module.End.mul_eq_comp, Module.End.mul_eq_comp, ← Matrix.mulVecLin_mul,
+    ← Matrix.mulVecLin_mul, h.eq]
 
 omit [CharZero K] [IsUltrametricDist K] [CompleteSpace K] in
-/-- The endomorphism underlying `unitsToEnd g` is `Matrix.toLin' g`. -/
+/-- The endomorphism underlying `unitsToEnd g` is `Matrix.mulVecLin g`. -/
 theorem coe_unitsToEnd (g : (Matrix n n K)ˣ) :
     ((unitsToEnd g : (Module.End K (n → K))ˣ) : Module.End K (n → K)) =
-      Matrix.toLin' (g : Matrix n n K) :=
+      (g : Matrix n n K).mulVecLin :=
   LinearMap.ext fun v => by
     change Matrix.toLinAlgEquiv' (g : Matrix n n K) v = _
-    rw [Matrix.toLinAlgEquiv'_apply, Matrix.toLin'_apply]
+    rw [Matrix.toLinAlgEquiv'_apply, Matrix.mulVecLin_apply]
 
 omit [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ] in
 /-- In an arithmetic group with abelian quotient `Γ / H`, conjugation moves an element of `H ⊓ U`
@@ -614,7 +613,7 @@ theorem exists_forall_hasEigenvalue_norm_eq_of_irreducible [IsAlgClosed K] (ι :
     · exact hc.2
     · exact hk
     · exact hc₀U
-  set S : Set (Module.End K (n → K)) := (fun c => Matrix.toLin' (ρ c : Matrix n n K)) '' T
+  set S : Set (Module.End K (n → K)) := (fun c => (ρ c : Matrix n n K).mulVecLin) '' T
   -- `S`-stable subspaces are the subspaces stable under `G` and `u`
   have hSiff : ∀ X : Submodule K (n → K), (∀ s ∈ S, X ≤ X.comap s) ↔
       (∀ g ∈ G, (g : Matrix n n K) ∈ stabilizerSubalgebra X) ∧
@@ -643,7 +642,7 @@ theorem exists_forall_hasEigenvalue_norm_eq_of_irreducible [IsAlgClosed K] (ι :
       (fun a ha => hXG _ ⟨a, ha, rfl⟩) hXu hh
   -- `exp B` preserves `S`-stable subspaces and has the determinants of `u ^ ℓ ^ N` there
   have hzst : ∀ X : Submodule K (n → K), (∀ s ∈ S, X ≤ X.comap s) →
-      X ≤ X.comap (Matrix.toLin' (exp B)) ∧
+      X ≤ X.comap (exp B).mulVecLin ∧
         ∃ hz : exp B ∈ stabilizerSubalgebra X,
           ∃ hu' : (ρ (φ ^ k) : Matrix n n K) ^ (ℓ ^ N) ∈ stabilizerSubalgebra X,
             LinearMap.det (stabRestrict _ hu') = LinearMap.det (stabRestrict (exp B) hz) := by
@@ -657,9 +656,9 @@ theorem exists_forall_hasEigenvalue_norm_eq_of_irreducible [IsAlgClosed K] (ι :
   -- conjugating an element of `T` by `a` multiplies it by an element of `H ⊓ U`
   have hconjT : ∀ c ∈ T, ∀ a : Γ, ∃ h ∈ H ⊓ U, a⁻¹ * c * a = c * h := fun c hc a =>
     ⟨c⁻¹ * (a⁻¹ * c * a), inv_mul_conj_mem hcomm (hTU c hc) a, by group⟩
-  have hρmul : ∀ a b : Γ, Matrix.toLin' (ρ (a * b) : Matrix n n K) =
-      Matrix.toLin' (ρ a : Matrix n n K) * Matrix.toLin' (ρ b : Matrix n n K) := fun a b => by
-    rw [map_mul, Units.val_mul, Matrix.toLin'_mul]
+  have hρmul : ∀ a b : Γ, (ρ (a * b) : Matrix n n K).mulVecLin =
+      (ρ a : Matrix n n K).mulVecLin * (ρ b : Matrix n n K).mulVecLin := fun a b => by
+    rw [map_mul, Units.val_mul, Matrix.mulVecLin_mul]
     rfl
   have hnormal : ∀ γ ∈ Γe, ∀ X : Submodule K (n → K), (∀ s ∈ S, X ≤ X.comap s) →
       ∀ s ∈ S, X.map (γ : Module.End K (n → K)) ≤
@@ -667,39 +666,39 @@ theorem exists_forall_hasEigenvalue_norm_eq_of_irreducible [IsAlgClosed K] (ι :
     rintro _ ⟨a, rfl⟩ X hX _ ⟨c, hc, rfl⟩
     obtain ⟨h, hh, hah⟩ := hconjT c hc a
     rintro _ ⟨x, hx, rfl⟩
-    have hxh : Matrix.toLin' (ρ h : Matrix n n K) x ∈ X := hX _ ⟨h, Or.inl hh, rfl⟩ hx
+    have hxh : (ρ h : Matrix n n K).mulVecLin x ∈ X := hX _ ⟨h, Or.inl hh, rfl⟩ hx
     have hxc := hX _ ⟨c, hc, rfl⟩ hxh
     refine ⟨_, hxc, ?_⟩
     simp only [MonoidHom.comp_apply, coe_unitsToEnd]
     have e : a * (c * h) = c * a := by rw [← hah]; group
-    have := congrArg (fun g => Matrix.toLin' (ρ g : Matrix n n K) x) e
+    have := congrArg (fun g => (ρ g : Matrix n n K).mulVecLin x) e
     simpa only [hρmul, mul_apply_eq_comp] using this
   have hconj : ∀ γ ∈ Γe, ∀ (X : Submodule K (n → K)) (hX : ∀ s ∈ S, X ≤ X.comap s)
       (hX' : ∀ s ∈ S, X.map (γ : Module.End K (n → K)) ≤
         (X.map (γ : Module.End K (n → K))).comap s),
-      ‖ι (LinearMap.det ((Matrix.toLin' (ρ c₀ : Matrix n n K)).restrict
+      ‖ι (LinearMap.det ((ρ c₀ : Matrix n n K).mulVecLin.restrict
         (hX' _ ⟨c₀, Or.inr (Or.inr rfl), rfl⟩)))‖ =
-      ‖ι (LinearMap.det ((Matrix.toLin' (ρ c₀ : Matrix n n K)).restrict
+      ‖ι (LinearMap.det ((ρ c₀ : Matrix n n K).mulVecLin.restrict
         (hX _ ⟨c₀, Or.inr (Or.inr rfl), rfl⟩)))‖ := by
     rintro _ ⟨a, rfl⟩ X hX hX'
     obtain ⟨h, hh, hah⟩ := hconjT c₀ (Or.inr (Or.inr rfl)) a
     have hXh := hX _ ⟨h, Or.inl hh, rfl⟩
     have hXc := hX _ ⟨c₀, Or.inr (Or.inr rfl), rfl⟩
-    have hXch : X ≤ X.comap (Matrix.toLin' (ρ (c₀ * h) : Matrix n n K)) := by
+    have hXch : X ≤ X.comap (ρ (c₀ * h) : Matrix n n K).mulVecLin := by
       rw [hρmul]
       intro x hx
       exact hXc (hXh hx)
-    rw [det_restrict_map_unit (f' := Matrix.toLin' (ρ (c₀ * h) : Matrix n n K)) ?_ hXch]
-    · have e : (Matrix.toLin' (ρ (c₀ * h) : Matrix n n K)).restrict hXch =
-          (Matrix.toLin' (ρ c₀ : Matrix n n K)).restrict hXc *
-            (Matrix.toLin' (ρ h : Matrix n n K)).restrict hXh :=
+    rw [det_restrict_map_unit (f' := (ρ (c₀ * h) : Matrix n n K).mulVecLin) ?_ hXch]
+    · have e : (ρ (c₀ * h) : Matrix n n K).mulVecLin.restrict hXch =
+          (ρ c₀ : Matrix n n K).mulVecLin.restrict hXc *
+            (ρ h : Matrix n n K).mulVecLin.restrict hXh :=
         LinearMap.ext fun x => Subtype.ext (by
-          change Matrix.toLin' (ρ (c₀ * h) : Matrix n n K) x = _
+          change (ρ (c₀ * h) : Matrix n n K).mulVecLin x = _
           rw [hρmul]
           rfl)
       rw [e, map_mul, map_mul, norm_mul]
       obtain ⟨m, hm, hdm⟩ := hdetfin X hX _ ⟨h, hh, rfl⟩
-      have h1 : ‖ι (LinearMap.det ((Matrix.toLin' (ρ h : Matrix n n K)).restrict hXh))‖ = 1 :=
+      have h1 : ‖ι (LinearMap.det ((ρ h : Matrix n n K).mulVecLin.restrict hXh))‖ = 1 :=
         Complex.norm_eq_one_of_pow_eq_one (by
           rw [← map_pow]
           exact (congrArg ι (hdm (le_comap_toLin'_iff.mp hXh))).trans (map_one ι)) hm.ne'
@@ -720,18 +719,18 @@ theorem exists_forall_hasEigenvalue_norm_eq_of_irreducible [IsAlgClosed K] (ι :
     have := hst _ ⟨g, rfl⟩
     simpa only [MonoidHom.comp_apply, coe_unitsToEnd] using this
   have hdetS : ∀ (X : Submodule K (n → K)) (hX : ∀ s ∈ S, X ≤ X.comap s),
-      LinearMap.det ((Matrix.toLin' (ρ c₀ : Matrix n n K)).restrict
+      LinearMap.det ((ρ c₀ : Matrix n n K).mulVecLin.restrict
         (hX _ ⟨c₀, Or.inr (Or.inr rfl), rfl⟩)) =
-      LinearMap.det ((Matrix.toLin' (exp B)).restrict ((hzst X hX).1)) := by
+      LinearMap.det ((exp B).mulVecLin.restrict ((hzst X hX).1)) := by
     intro X hX
     obtain ⟨-, hz, hu', hdet⟩ := hzst X hX
-    have e1 : (Matrix.toLin' (ρ c₀ : Matrix n n K)).restrict
+    have e1 : (ρ c₀ : Matrix n n K).mulVecLin.restrict
         (hX _ ⟨c₀, Or.inr (Or.inr rfl), rfl⟩) = stabRestrict _ hu' :=
       LinearMap.ext fun x => Subtype.ext (by
-        rw [stabRestrict_apply, LinearMap.coe_restrict_apply, Matrix.toLin'_apply, hc₀])
+        rw [stabRestrict_apply, LinearMap.coe_restrict_apply, Matrix.mulVecLin_apply, hc₀])
     rw [e1, hdet]
     rfl
-  have hzS : ∀ s ∈ S, Commute (Matrix.toLin' (exp B)) s := by
+  have hzS : ∀ s ∈ S, Commute (exp B).mulVecLin s := by
     rintro _ ⟨c, hc, rfl⟩
     have hBc : Commute B (ρ c : Matrix n n K) := by
       rcases hc with hc | rfl | rfl
@@ -739,9 +738,9 @@ theorem exists_forall_hasEigenvalue_norm_eq_of_irreducible [IsAlgClosed K] (ι :
       · exact hBu
       · rw [hc₀]
         exact hBu.pow_right _
-    exact commute_toLin' hBc.exp_left
+    exact commute_mulVecLin hBc.exp_left
   obtain ⟨r, hr⟩ := exists_forall_hasEigenvalue_restrict_norm_eq ι S Γe
-    (U := Matrix.toLin' (ρ c₀ : Matrix n n K)) (z := Matrix.toLin' (exp B))
+    (U := (ρ c₀ : Matrix n n K).mulVecLin) (z := (exp B).mulVecLin)
     ⟨c₀, Or.inr (Or.inr rfl), rfl⟩ hzS (fun X hX => (hzst X hX).1) hdetS hnormal hconj hWS
     hWΓe hirr'
   obtain ⟨-, hz, hu', hdet⟩ := hzst W hWS
@@ -809,7 +808,7 @@ theorem eigenNormIn_of_forall_irreducible (ι : K →+* ℂ) (ρ : Γ →* (Matr
       ∃ hz : Z ∈ stabilizerSubalgebra W, ∀ μ,
         Module.End.HasEigenvalue (stabRestrict Z hz) μ → a ≤ ‖ι μ‖ ∧ ‖ι μ‖ ≤ b) :
     EigenNormIn ι Z a b := by
-  set S : Set (Module.End K (n → K)) := Set.range fun g => Matrix.toLin' (ρ g : Matrix n n K)
+  set S : Set (Module.End K (n → K)) := Set.range fun g => (ρ g : Matrix n n K).mulVecLin
   have hSiff : ∀ X : Submodule K (n → K), Stacks.EtaleCohomology.IsStableUnder S X ↔
       ∀ g, (ρ g : Matrix n n K) ∈ stabilizerSubalgebra X := by
     intro X

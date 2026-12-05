@@ -195,7 +195,7 @@ theorem rightComm_transport (c b : B) (w : B ⊗[R] ModuleCat.restrictModule R B
       cocycleActHom R B N c b
         ((TensorProduct.rightComm R B (ModuleCat.restrictModule R B N) B) (w ⊗ₜ[R] (1 : B))) :=
   transport_of_tmul R B N (TensorProduct.rightComm R B _ B).toLinearMap c b b c (fun x n ↦ by
-    rw [ModuleCat.targetTensor_smul_tmul, one_mul, LinearEquiv.coe_coe,
+    rw [ModuleCat.targetTensor_smul_tmul, one_mul, LinearEquiv.coe_toLinearMap,
       TensorProduct.rightComm_tmul, TensorProduct.rightComm_tmul, cocycleActHom_tmul, mul_one]) w
 
 /-- **The cocycle condition of `ModuleCat.DescentData` follows from its values at the elements
@@ -252,7 +252,8 @@ def invTripleLin : (B ⊗[R] (B ⊗[R] B)) →ₗ[R]
 theorem invTripleLin_apply (b₀ b₁ b₂ : B) (n : ModuleCat.restrictModule R B N) :
     invTripleLin R B N (b₀ ⊗ₜ[R] (b₁ ⊗ₜ[R] b₂)) n =
       (b₀ ⊗ₜ[R] b₁) ⊗ₜ[R] ModuleCat.restrictedScalarAction R B N b₂ n := by
-  rw [invTripleLin, LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.assoc_symm_tmul,
+  rw [invTripleLin, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    TensorProduct.assoc_symm_tmul,
     TensorProduct.lift.tmul]
   rfl
 

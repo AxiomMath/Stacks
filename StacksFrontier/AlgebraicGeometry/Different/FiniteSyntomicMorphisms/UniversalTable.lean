@@ -531,7 +531,7 @@ noncomputable def tensorRightBaseChangeBasis
     change (Algebra.TensorProduct.comm R A B) (1 ⊗ₜ[R] x) = x ⊗ₜ[R] 1
     rw [Algebra.TensorProduct.comm_tmul]
   let e : A ⊗[R] B ≃ₐ[B] B ⊗[R] A :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R A B).toRingEquiv) hc
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R A B).toRingEquiv hc
   exact (b.baseChange B).map e.toLinearEquiv.symm
 
 /-- The base-change basis consists of the tensors of the original basis vectors with `1`. -/
@@ -576,7 +576,7 @@ noncomputable def universalTotalGammaBasis (d : ℕ) [NeZero d] :
     (ULift.{u} (UniversalFiniteFreeModule d)))).commRingCatIsoToRingEquiv).trans ULift.ringEquiv
   let e : Γ(Y, ⊤) ≃ₐ[Γ(scheme.{u} d, ⊤)]
       UniversalFiniteFreeModule d :=
-    AlgEquiv.ofRingEquiv (f := eY) (by
+    AlgEquiv.ofCommutes eY (by
       intro a
       have hn := congrArg CommRingCat.Hom.hom
         (Scheme.ΓSpecIso_naturality
@@ -718,7 +718,7 @@ noncomputable def affinePullbackGammaBasis
   let e := affinePullbackΓTensorEquiv f g
   let eAlg : Γ(pullback f g, ⊤) ≃ₐ[Γ(Y, ⊤)]
       (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(Y, ⊤)) :=
-    AlgEquiv.ofRingEquiv (f := e) (by
+    AlgEquiv.ofCommutes e (by
       intro y
       change e ((pullback.snd f g).appTop.hom y) = _
       rw [affinePullbackΓTensorEquiv_snd]
@@ -775,7 +775,7 @@ theorem affinePullbackGammaBasis_structure_of_map
   let ePT := affinePullbackΓTensorEquiv F f
   let ePTAlg : Γ(P, ⊤) ≃ₐ[Γ(T, ⊤)]
       (Γ(Y, ⊤) ⊗[Γ(scheme.{u} d, ⊤)] Γ(T, ⊤)) :=
-    AlgEquiv.ofRingEquiv (f := ePT) (by
+    AlgEquiv.ofCommutes ePT (by
       intro t
       change ePT ((pullback.snd F f).appTop.hom t) = _
       rw [affinePullbackΓTensorEquiv_snd]

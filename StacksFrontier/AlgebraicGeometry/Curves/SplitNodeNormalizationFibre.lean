@@ -252,6 +252,13 @@ public theorem bijective_fieldToResidue_normalization_of_isNodalAlgebra
   let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
   have hred : IsReduced (X.presheaf.stalk x) := hnodal.2.1
   let : IsReduced (X.presheaf.stalk x) := hred
+  -- `fractionRingReductionAlgEquiv` commutes with the algebra map of the local instance below,
+  -- stated with that map so that `AlgEquiv.ofCommutes` rebuilds it over the local instance
+  have hFrac (r : X.presheaf.stalk x) :
+      fractionRingReductionAlgEquiv (X.presheaf.stalk x) hred
+          (reductionFractionRingHom (X.presheaf.stalk x) r) =
+        algebraMap (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x)) r :=
+    (fractionRingReductionAlgEquiv (X.presheaf.stalk x) hred).commutes r
   -- the pushforward stalk of the normalization, and its description as the integral closure
   let : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
@@ -261,7 +268,9 @@ public theorem bijective_fieldToResidue_normalization_of_isNodalAlgebra
   let eS : normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       ↥(integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x))) :=
     (normalizationStalkAlgEquivIntegralClosureFractionRing X hX x).trans
-      (fractionRingReductionAlgEquiv (X.presheaf.stalk x) hred).mapIntegralClosure
+      (AlgEquiv.ofCommutes (fractionRingReductionAlgEquiv (X.presheaf.stalk x) hred :
+        FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x)) ≃+*
+          FractionRing (X.presheaf.stalk x)) hFrac).mapIntegralClosure
   obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x
   let y : {z : Scheme.normalizationScheme X hX // Scheme.normalization X hX z = x} := ⟨x', rfl⟩
   obtain ⟨e, -, he2⟩ := fiberResidue y

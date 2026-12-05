@@ -177,7 +177,7 @@ private lemma factB_Jkilled_aux
     apply TensorProduct.ext'
     intro n a
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul,
-      LinearEquiv.coe_coe, LinearMap.restrictScalars_apply, ΨA, ΨB, ΦA, ΦB,
+      LinearEquiv.coe_toLinearMap, LinearMap.restrictScalars_apply, ΨA, ΨB, ΦA, ΦB,
       LinearEquiv.trans_apply, TensorProduct.comm_tmul, TensorProduct.congr_tmul,
       LinearEquiv.refl_apply, LinearEquiv.restrictScalars_apply,
       LinearEquiv.restrictScalars_symm_apply,
@@ -423,7 +423,7 @@ theorem tor_smul_top_free_rTensor_inj
       = up.comp (φ.symm : ↥(J • (⊤ : Submodule S (Q →₀ S))) →ₗ[S] (Q →₀ J)) := by
     rw [← hfactor]
     ext x
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
   -- Reduce to injectivity of `rTensor N up`.
   suffices h : Function.Injective (LinearMap.rTensor N up) by
@@ -442,12 +442,12 @@ theorem tor_smul_top_free_rTensor_inj
     apply TensorProduct.ext'
     intro f n
     ext q
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.rTensor_tmul, hup, Finsupp.mapRange.linearMap_apply]
     rw [Finsupp.mapRange_apply, he2, TensorProduct.finsuppScalarLeft_apply_tmul_apply,
       Finsupp.mapRange_apply, he1, TensorProduct.finsuppLeft_apply_tmul_apply, hμ]
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul,
-      LinearEquiv.coe_coe, TensorProduct.lid_tmul, Submodule.coe_subtype]
+      LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul, Submodule.coe_subtype]
   -- `⊕_q μ` injective (μ injective), `e1` an iso ⟹ RHS injective ⟹ `up ⊗ N` injective.
   have hRHSinj : Function.Injective ((Finsupp.mapRange.linearMap μ).comp e1.toLinearMap) :=
     (Finsupp.mapRange_injective _ (by simp) hμinj).comp e1.injective

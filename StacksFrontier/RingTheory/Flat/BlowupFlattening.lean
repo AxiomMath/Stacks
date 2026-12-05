@@ -91,7 +91,7 @@ public theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis
     intro p hp
     let _ : Algebra p.ResidueField (S ⊗[R] p.ResidueField) := Algebra.TensorProduct.rightAlgebra
     refine Algebra.IsGeometricallyIntegral.of_algEquiv
-      (AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R p.ResidueField S).toRingEquiv)
+      (AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R p.ResidueField S).toRingEquiv
         (fun x ↦ by
           simp [Algebra.TensorProduct.comm_tmul,
             Algebra.TensorProduct.right_algebraMap_apply])) (hfibre p hp)

@@ -272,7 +272,7 @@ theorem logResidueF_comm (n : ℕ) :
 def logResidueMap : logDeRhamComplex f I hI hlog ⟶ divisorShiftComplex f I :=
   CochainComplex.ofHom (logResidueF f I hI hlog) fun n => by
     rw [divisorShiftComplex_d, logDeRhamComplex_d]
-    exact logResidueF_comm f I hI hlog n
+    exact (logResidueF_comm f I hI hlog n).symm
 
 /-- The residue of a form with no pole vanishes: `logInclusionMap ≫ logResidueMap = 0`. -/
 theorem logInclusionMap_comp_logResidueMap :

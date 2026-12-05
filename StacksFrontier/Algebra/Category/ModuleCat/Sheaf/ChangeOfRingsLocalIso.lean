@@ -106,9 +106,10 @@ sectionwise complexes of `StacksFrontier.Cotangent.SheavesOfRings.SectionwiseTow
 whereas extension of scalars ends in the sealed one. The comparison is built from neither
 sheafification: it is the comparison of two left adjoints of one functor, forgetting that a sheaf
 of modules is a sheaf followed by restriction of scalars along `θ`. It is sealed with
-`irreducible_def`, because the comparison of two left adjoints is built from
-`CategoryTheory.conjugateEquiv` and unfolding it brings in the units and counits of both
-adjunctions, Mathlib's sheafification among them; it is used through its characterisation
+`@[no_expose]` (importing modules see a constant without a value), because the comparison of two
+left adjoints is built from `CategoryTheory.conjugateEquiv` and unfolding it brings in the units
+and counits of both adjunctions, Mathlib's sheafification among them; it is used through its
+characterisation
 `Stacks.Sheaves.RingedToposModules.homEquiv_changeOfRingsCompSheafificationIso_hom_app_comp`.
 
 `Stacks.SheafOfModules.Tensor.ringSheaf ⟨A, _⟩` and
@@ -358,9 +359,11 @@ the change-of-rings adjunction followed by the sheafification adjunction, the se
 `sheafificationExtendScalarsAdjunction`. This is the comparison of the two left adjoints,
 `CategoryTheory.Adjunction.leftAdjointUniq`.
 
-It is sealed with `irreducible_def` and is used through the characterisation
-`homEquiv_changeOfRingsCompSheafificationIso_hom_app_comp` instead of its body. -/
-noncomputable irreducible_def changeOfRingsCompSheafificationIso :
+It is sealed with `@[no_expose]` (importing modules see a constant without a value) and is used
+through the characterisation `homEquiv_changeOfRingsCompSheafificationIso_hom_app_comp` instead
+of its body. -/
+@[no_expose]
+noncomputable def changeOfRingsCompSheafificationIso :
     Stacks.PresheafOfModules.ChangeOfRings.changeOfRings θ ⋙
         PresheafOfModules.sheafification (R := commRingSheaf J A₂ h₂) (𝟙 _) ≅
       PresheafOfModules.sheafification (R := commRingSheaf J A₁ h₁) (𝟙 _) ⋙
@@ -369,6 +372,20 @@ noncomputable irreducible_def changeOfRingsCompSheafificationIso :
     ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRingsAdjunction θ).comp
       (PresheafOfModules.sheafificationAdjunction (R := commRingSheaf J A₂ h₂) (𝟙 _)))
     (sheafificationExtendScalarsAdjunction θ h₁ h₂)
+
+/-- The defining equation of `changeOfRingsCompSheafificationIso`: the comparison of the two left
+adjoints. -/
+theorem changeOfRingsCompSheafificationIso_def :
+    changeOfRingsCompSheafificationIso θ h₁ h₂ =
+      (Adjunction.leftAdjointUniq
+        ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRingsAdjunction θ).comp
+          (PresheafOfModules.sheafificationAdjunction (R := commRingSheaf J A₂ h₂) (𝟙 _)))
+        (sheafificationExtendScalarsAdjunction θ h₁ h₂) :
+        Stacks.PresheafOfModules.ChangeOfRings.changeOfRings θ ⋙
+            PresheafOfModules.sheafification (R := commRingSheaf J A₂ h₂) (𝟙 _) ≅
+          PresheafOfModules.sheafification (R := commRingSheaf J A₁ h₁) (𝟙 _) ⋙
+            extendScalars J θ h₁ h₂) :=
+  (rfl)
 
 /-- **The transposes through `changeOfRingsCompSheafificationIso`.** A map `ψ` out of the
 extension of scalars of the sheafification of `P`, precomposed with

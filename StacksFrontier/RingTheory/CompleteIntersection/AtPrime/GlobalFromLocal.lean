@@ -13,7 +13,7 @@ public import StacksFrontier.RingTheory.CompleteIntersection.Basic
 public import StacksFrontier.RingTheory.NaiveCotangent.Localization
 public import StacksFrontier.RingTheory.RegularRing.Defs
 public import StacksFrontier.RingTheory.Spectrum.Prime.Codimension
-import StacksFrontier.RingTheory.KrullDimension.BaseChange
+public import StacksFrontier.RingTheory.KrullDimension.BaseChange
 import StacksCore.Tactic.EgaSgaAttribute
 public import StacksFrontier.RingTheory.CompleteIntersection.AtPrime.LocalCriterion
 

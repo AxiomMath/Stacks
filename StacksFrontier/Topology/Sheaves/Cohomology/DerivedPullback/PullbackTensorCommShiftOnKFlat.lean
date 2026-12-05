@@ -35,7 +35,7 @@ comparisons of [Stacks, Tag 079U] share.  This file proves it.
 
 **The one equation the whole file rests on.**  On a pair of K-flat complexes the component of
 `derivedToTensorNatTrans Z` is the `toTensor` field of the canonical derived tensor product of
-[Stacks, Tag 06YU], which is made opaque with `irreducible_def` (defining equation
+[Stacks, Tag 06YU], which is made opaque with `@[no_expose]` (defining equation
 `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct_def`).
 `derivedToTensorNatTrans_app_eq_comparison` identifies it with the K-flat comparison of
 `CochainComplex.KFlatBifunctor`: the structure's own `toTensor_eq_comparison` field turns
@@ -47,7 +47,7 @@ in term mode throughout: a `rw` re-checks the goal at `implicit` transparency, w
 type-correct, and `CategoryTheory.Category.assoc` is then rejected for want of an occurrence of
 `(f ≫ g) ≫ h` that is plainly there.
 
-**The `irreducible_def` opacity is crossed by an isomorphism, not by an equality, and the shift
+**The `@[no_expose]` opacity is crossed by an isomorphism, not by an equality, and the shift
 data on the two sides of it already agree.**  The commutation datum every statement in the Tag
 079U chain reads on `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor` is
 `Stacks.Cohomology.DerivedPullbackTensor.derivedTensorCommShift₂Int`, which *is*

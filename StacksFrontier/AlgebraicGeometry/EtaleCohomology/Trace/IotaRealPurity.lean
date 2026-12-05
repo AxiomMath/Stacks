@@ -109,40 +109,32 @@ variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
 of those of the diagonal blocks. -/
 public theorem charpoly_eq_mul_toSquareBlockProp (M : Matrix n n K) (p : n → Prop)
     [DecidablePred p] (h : ∀ i, ¬ p i → ∀ j, p j → M i j = 0) :
-    M.charpoly = (M.toSquareBlockProp p).charpoly *
-      (M.toSquareBlockProp fun i => ¬ p i).charpoly := by
-  have hc : ∀ (q : n → Prop) [DecidablePred q],
-      M.charmatrix.toSquareBlockProp q = (M.toSquareBlockProp q).charmatrix := by
-    intro q _
-    ext ⟨i, hi⟩ ⟨j, hj⟩
-    by_cases hij : i = j
-    · subst hij
-      simp [Matrix.toSquareBlockProp_def, Matrix.charmatrix_apply]
-    · have hij' : (⟨i, hi⟩ : {a // q a}) ≠ ⟨j, hj⟩ := fun e => hij (congrArg Subtype.val e)
-      rw [Matrix.charmatrix_apply_ne _ _ _ hij', Matrix.toSquareBlockProp_def, Matrix.of_apply,
-        Matrix.charmatrix_apply_ne _ _ _ hij]
-      rfl
-  rw [Matrix.charpoly, Matrix.twoBlockTriangular_det M.charmatrix p, hc, hc, Matrix.charpoly,
-    Matrix.charpoly]
+    M.charpoly = (M.toBlock p p).charpoly *
+      (M.toBlock (fun i => ¬ p i) fun i => ¬ p i).charpoly := by
+  rw [Matrix.charpoly, Matrix.twoBlockTriangular_det M.charmatrix p, Matrix.charpoly,
+    Matrix.charpoly, Matrix.charmatrix_submatrix _ Subtype.val_injective,
+    Matrix.charmatrix_submatrix _ Subtype.val_injective]
   intro i hi j hj
   have hij : i ≠ j := fun e => hi (e ▸ hj)
   rw [Matrix.charmatrix_apply_ne _ _ _ hij, h i hi j hj, map_zero, neg_zero]
 
-/-- A root of the characteristic polynomial of a diagonal block `M.toSquareBlockProp p` of a
+/-- A root of the characteristic polynomial of a diagonal block `M.toBlock p p` of a
 matrix with no entries from `p` to `¬ p` is an eigenvalue of `M` with an eigenvector in the
 coordinate subspace of `p`. -/
 public theorem exists_mulVec_eq_of_isRoot_toSquareBlockProp {M : Matrix n n K} {p : n → Prop}
     [DecidablePred p] (hM : ∀ i j, p j → ¬ p i → M i j = 0) {c : K}
-    (hc : (M.toSquareBlockProp p).charpoly.IsRoot c) :
+    (hc : (M.toBlock p p).charpoly.IsRoot c) :
     ∃ v : n → K, v ≠ 0 ∧ v ∈ coordSubspace (K := K) p ∧ M *ᵥ v = c • v := by
   have hM' : ∀ v ∈ coordSubspace (K := K) p, Matrix.toLin' M v ∈ coordSubspace (K := K) p :=
-    fun v hv => by rw [Matrix.toLin'_apply]; exact mulVec_mem_coordSubspace hM hv
+    fun v hv => by
+      rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply]
+      exact mulVec_mem_coordSubspace hM hv
   rw [← charpoly_restrict_coordSubspace hM', ← Module.End.hasEigenvalue_iff_isRoot_charpoly] at hc
   obtain ⟨x, hx⟩ := hc.exists_hasEigenvector
   rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff] at hx
   refine ⟨x, fun h => hx.2 (Subtype.ext h), x.property, ?_⟩
   have := congrArg Subtype.val hx.1
-  rwa [LinearMap.coe_restrict_apply, Matrix.toLin'_apply] at this
+  rwa [LinearMap.coe_restrict_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply] at this
 
 /-- The norm along `ι` of a product. -/
 public theorem norm_map_multiset_prod (ι : K →+* ℂ) (s : Multiset K) :
@@ -164,7 +156,7 @@ public theorem exists_norm_eq_of_isRoot_toSquareBlockProp (ι : K →+* ℂ) {M 
     (hrr : ∀ (t : ℤ) (μ : K) (v : n → K), v ≠ 0 → (∀ i, d i ≠ t → v i = 0) → M *ᵥ v = μ • v →
       ‖ι μ‖ = rr t)
     (P : ℤ → Prop) [DecidablePred P] {c : K}
-    (hc : (M.toSquareBlockProp fun i => P (d i)).charpoly.IsRoot c) :
+    (hc : (M.toBlock (fun i => P (d i)) fun i => P (d i)).charpoly.IsRoot c) :
     ∃ i, P (d i) ∧ ‖ι c‖ = rr (d i) := by
   obtain ⟨v, hv0, hvP, hMv⟩ := exists_mulVec_eq_of_isRoot_toSquareBlockProp
     (p := fun i => P (d i)) (fun i j hj hi => hM i j fun e => hi (e ▸ hj)) hc
@@ -197,7 +189,7 @@ public theorem exists_norm_eq_of_isRoot_toSquareBlockProp (ι : K →+* ℂ) {M 
 entries from `p` to `¬ p` is nonzero. -/
 public theorem ne_zero_of_isRoot_toSquareBlockProp {M : Matrix n n K} (hMu : IsUnit M)
     {p : n → Prop} [DecidablePred p] (hM : ∀ i j, p j → ¬ p i → M i j = 0) {c : K}
-    (hc : (M.toSquareBlockProp p).charpoly.IsRoot c) : c ≠ 0 := by
+    (hc : (M.toBlock p p).charpoly.IsRoot c) : c ≠ 0 := by
   rintro rfl
   obtain ⟨v, hv0, -, hMv⟩ := exists_mulVec_eq_of_isRoot_toSquareBlockProp hM hc
   obtain ⟨u, rfl⟩ := hMu
@@ -415,7 +407,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
   set β := rr t with hβ_def
   have hβ : 0 < β := by
     have : Nonempty {i // d i = t} := ⟨⟨i₀, hi₀⟩⟩
-    have hdeg0 : ((exp B).toSquareBlockProp fun i => d i = t).charpoly.degree ≠ 0 := by
+    have hdeg0 : ((exp B).toBlock (fun i => d i = t) fun i => d i = t).charpoly.degree ≠ 0 := by
       rw [Polynomial.degree_eq_natDegree (Matrix.charpoly_monic _).ne_zero,
         Matrix.charpoly_natDegree_eq_dim]
       exact_mod_cast Fintype.card_ne_zero
@@ -428,7 +420,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
     rw [hβ_def, ← hni]
     exact norm_pos_iff.mpr ((map_ne_zero ι).mpr h0)
   have hroot : ∀ (P : ℤ → Prop) [DecidablePred P] (x : K),
-      x ∈ ((exp B).toSquareBlockProp fun i => P (d i)).charpoly.roots →
+      x ∈ ((exp B).toBlock (fun i => P (d i)) fun i => P (d i)).charpoly.roots →
         ∃ i, P (d i) ∧ ‖ι x‖ = rr (d i) := fun P _ x hx =>
     exists_norm_eq_of_isRoot_toSquareBlockProp ι hzbd hrr P
       ((Polynomial.mem_roots (Matrix.charpoly_monic _).ne_zero).mp hx)
@@ -436,8 +428,8 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
   set W := coordSubspace (K := K) p with hW_def
   set N' := Fintype.card {i // p i} with hN'_def
   set k := N' + 1 with hk_def
-  set Zp := (exp B).toSquareBlockProp p with hZp_def
-  set Zq := (exp B).toSquareBlockProp fun i => ¬ p i with hZq_def
+  set Zp := (exp B).toBlock p p with hZp_def
+  set Zq := (exp B).toBlock (fun i => ¬ p i) fun i => ¬ p i with hZq_def
   have hzc : (exp B).charpoly = Zp.charpoly * Zq.charpoly :=
     charpoly_eq_mul_toSquareBlockProp _ p fun i hi j hj =>
       hzbd i j fun e => hi (by change β < rr (d i); rw [e]; exact hj)
@@ -512,16 +504,17 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
     convert h using 2
     ring
   have hdetQ : ∀ (Q : ℤ → Prop) [DecidablePred Q] (y : Y),
-      ‖ι (((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toSquareBlockProp fun i => Q (d i)).det)‖ ^ e =
-        ‖ι (((exp B).toSquareBlockProp fun i => Q (d i)).det)‖ ^ deg y := by
+      ‖ι (((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toBlock (fun i => Q (d i))
+          fun i => Q (d i)).det)‖ ^ e =
+        ‖ι (((exp B).toBlock (fun i => Q (d i)) fun i => Q (d i)).det)‖ ^ deg y := by
     intro Q _ y
     obtain ⟨hz, h⟩ := norm_det_pow_eq_of_stable ι σ' hσc H φ hH U.index hGH hG hu hA hAn hBn hBG
       hAB hsum (W := coordSubspace (K := K) fun i => Q (d i)) (fun g => hstab Q g) (hFr y)
     rwa [show LinearMap.det (stabRestrict (σ' (Fr y) : Matrix (Fin r) (Fin r) K)
         (hstab Q (Fr y))) = _ from det_restrict_coordSubspace _,
       show LinearMap.det (stabRestrict (exp B) hz) = _ from det_restrict_coordSubspace _] at h
-  have hle : ∀ (y : Y) (μ : K), ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toSquareBlockProp
-      fun i => d i = t).charpoly.IsRoot μ → ‖ι μ‖ ^ e ≤ β ^ deg y := by
+  have hle : ∀ (y : Y) (μ : K), ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toBlock
+      (fun i => d i = t) fun i => d i = t).charpoly.IsRoot μ → ‖ι μ‖ ^ e ≤ β ^ deg y := by
     intro y μ hμ
     obtain ⟨v, hv0, hvt, hgv⟩ := exists_mulVec_eq_of_isRoot_toSquareBlockProp
       (p := fun i => d i = t) (fun i j hj hi => hσbd (Fr y) i j fun e => hi (e ▸ hj)) hμ
@@ -537,17 +530,17 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
       change β < rr (d i) at hpi
       rw [hdi] at hpi
       exact lt_irrefl _ hpi
-    set f := Matrix.toLin' (σ' (Fr y) : Matrix (Fin r) (Fin r) K) with hf_def
+    set f := (σ' (Fr y) : Matrix (Fin r) (Fin r) K).mulVecLin with hf_def
     have hWf : ∀ v ∈ W, f v ∈ W := fun v hv => by
-      rw [Matrix.toLin'_apply]
+      rw [Matrix.mulVecLin_apply]
       exact hstab (fun s => β < rr s) (Fr y) v hv
     have hE := hasEigenvalue_exteriorPower_map_mul_det f W hWf hvW
-      (by rw [Matrix.toLin'_apply]; exact hgv)
+      (by rw [Matrix.mulVecLin_apply]; exact hgv)
     have hfr : Module.finrank K W = N' := by
       rw [LinearEquiv.finrank_eq (coordSubspaceEquiv p), Module.finrank_fintype_fun_eq_card]
     rw [hfr, Module.End.hasEigenvalue_iff_isRoot_charpoly] at hE
     have hcp := charpoly_exteriorPower_map_map (RingHom.id K) f k
-    rw [Polynomial.map_id, Polynomial.map_id, hf_def, Matrix.charpoly_toLin'] at hcp
+    rw [Polynomial.map_id, Polynomial.map_id, hf_def, Matrix.charpoly_mulVecLin] at hcp
     rw [hcp] at hE
     have hρc : (σ' (Fr y) : Matrix (Fin r) (Fin r) K).charpoly =
         (ρ (Fr y) : Matrix (Fin r) (Fin r) ℚ_[ℓ]).charpoly.map (algebraMap ℚ_[ℓ] K) := by
@@ -557,7 +550,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
     have hα := hrank y (ι (μ * LinearMap.det (f.restrict hWf)))
       (by rw [← Polynomial.map_map]; exact Polynomial.IsRoot.map _ hE)
     have e1 : LinearMap.det (f.restrict hWf) =
-        ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toSquareBlockProp p).det :=
+        ((σ' (Fr y) : Matrix (Fin r) (Fin r) K).toBlock p p).det :=
       det_restrict_coordSubspace _
     rw [e1, map_mul, norm_mul, mul_pow, hdetQ (fun s => β < rr s) y, hD, mul_pow,
       mul_comm (D ^ deg y)] at hα
@@ -583,14 +576,15 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) hR0 he.ne').mp h1
   · rw [hroots', ← map_multiset_prod, ← Matrix.det_eq_prod_roots_charpoly, Multiset.card_map,
       IsAlgClosed.card_roots_eq_natDegree, Matrix.charpoly_natDegree_eq_dim]
-    have hdetV : ‖ι Mt.det‖ ^ e = ‖ι (((exp B).toSquareBlockProp fun i => d i = t).det)‖ ^
-        deg y := hdetQ (· = t) y
-    have hzt : ∀ x ∈ ((exp B).toSquareBlockProp fun i => d i = t).charpoly.roots,
+    have hdetV : ‖ι Mt.det‖ ^ e =
+        ‖ι (((exp B).toBlock (fun i => d i = t) fun i => d i = t).det)‖ ^ deg y :=
+      hdetQ (· = t) y
+    have hzt : ∀ x ∈ ((exp B).toBlock (fun i => d i = t) fun i => d i = t).charpoly.roots,
         ‖ι x‖ = β := by
       intro x hx
       obtain ⟨i, hi, hn⟩ := hroot (· = t) x hx
       rw [hn, show d i = t from hi]
-    rw [Matrix.det_eq_prod_roots_charpoly ((exp B).toSquareBlockProp _),
+    rw [Matrix.det_eq_prod_roots_charpoly ((exp B).toBlock _ _),
       norm_map_multiset_prod, Multiset.map_congr rfl hzt, Multiset.map_const',
       Multiset.prod_replicate, IsAlgClosed.card_roots_eq_natDegree,
       Matrix.charpoly_natDegree_eq_dim] at hdetV
@@ -604,7 +598,7 @@ public theorem toSquareBlock_gradedDiag {R : Type*} [CommRing R] (d : Fin r → 
     (T : Matrix (Fin r) (Fin r) R) (t : ℤ) :
     (gradedDiag d T).toSquareBlock d t = T.toSquareBlock d t := by
   ext i j
-  simp [Matrix.toSquareBlock_def, gradedDiag, i.property, j.property]
+  simp [gradedDiag, i.property, j.property]
 
 /-- **The constituents of an `ι`-real representation are `ι`-pure** (Weil II 1.5.1; Kedlaya,
 Theorem 6.5.2), for a block triangular form: if `P₀⁻¹ ρ P₀` is block upper triangular along `d`

@@ -183,7 +183,7 @@ private theorem finite_fractionRing_of_finiteType_of_isAlgebraic {A B K L : Type
     obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective (A := B) z
     exact div_mem (hmemB x) (hmemB y)
   rw [htop] at hfd
-  exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  exact (IntermediateField.topEquiv (F := K) (E := L)).toLinearEquiv.finiteDimensional
 
 /-- Transporting a stalk map along an equality of its target point is composition with the
 comparison of stalks along the corresponding specialization. -/

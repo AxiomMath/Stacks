@@ -257,7 +257,8 @@ theorem geometricSmoothModelTrivialTrace_comp_naturality
     (isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₁ hρ₁)
     (finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₁ hρ₁)).toLinearMap :=
       LinearMap.ext fun z => by
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap]
     exact curveExtensionByZeroRestrictionTrace_naturality (geometricSmoothModel f j kbar).q Λ hn hζ
       (geometricSmoothModel f j kbar).j (geometricSmoothModel f j kbar).finite_compl
       (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ
@@ -375,7 +376,7 @@ theorem compactSupportTrivialTrace_naturality
                 (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom x) =
       w.hom.hom.hom.hom.hom (compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ x) := by
   let := connectedSpace_of_isCurve B X f
-  rw [← LinearEquiv.coe_coe, ← LinearEquiv.coe_coe
+  rw [← LinearEquiv.coe_toLinearMap, ← LinearEquiv.coe_toLinearMap
     (compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ),
     ← LinearMap.comp_apply, ← LinearMap.comp_apply,
     compactSupportTrivialTrace_comp_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ hζ]

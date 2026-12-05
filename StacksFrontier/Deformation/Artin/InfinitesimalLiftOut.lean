@@ -175,7 +175,8 @@ public def liftOutHomMk (p : X ⥤ C) {U U' : C} (a : U ⟶ U')
   have := hf
   have hfac := IsHomLift.fac' p (𝟙 U') f
   rw [hfac]
-  simp only [Under.eqToHom_right, Under.comp_right, Under.id_right]
+  simp only [Under.eqToHom_right s.property.symm, Under.eqToHom_right t.property,
+    Under.comp_right, Under.id_right]
   congr 1
 
 /-- The arrow underlying `Deformation.Artin.liftOutHomMk`. -/

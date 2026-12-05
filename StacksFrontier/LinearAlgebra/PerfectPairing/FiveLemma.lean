@@ -46,7 +46,7 @@ theorem exists_comp_eq_of_exact {B₀ B₁ B₂ : Type*} [AddCommGroup B₀] [Mo
     (((LinearMap.ker g).liftQ l hker).comp g.quotKerEquivRange.symm.toLinearMap)
   refine ⟨m, LinearMap.ext fun y => ?_⟩
   have := LinearMap.congr_fun hm ⟨g y, LinearMap.mem_range_self g y⟩
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe] at this
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap] at this
   rw [LinearMap.comp_apply, this, LinearMap.quotKerEquivRange_symm_apply_image]
   rfl
 

@@ -23,7 +23,7 @@ being the Krull dimension of the same subset. Both facts are used wherever a sta
 
 ## Implementation notes
 
-Mathlib's `Module.support_of_noZeroSMulDivisors` and `Module.support_of_isTorsionFree` need a
+Mathlib's `Module.support_of_isTorsionFree` and `Module.support_of_isTorsionFree` need a
 domain or a nonzero module; the statement here needs neither, and over the zero ring both sides
 are empty.
 -/
@@ -32,7 +32,7 @@ are empty.
 
 /-- **The support of a commutative ring as a module over itself is its whole prime spectrum**:
 `R` acts faithfully on itself, so `Ann(R) = ⊥` and `Supp(R) = V(⊥) = Spec(R)`. Unlike
-`Module.support_of_noZeroSMulDivisors` this needs neither a domain nor a nonzero module; over the
+`Module.support_of_isTorsionFree` this needs neither a domain nor a nonzero module; over the
 zero ring both sides are empty. -/
 public theorem Module.support_self (R : Type*) [CommRing R] : Module.support R R = Set.univ := by
   rw [Module.support_eq_zeroLocus, Module.annihilator_eq_bot.2 (inferInstance : FaithfulSMul R R),

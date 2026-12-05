@@ -243,7 +243,7 @@ theorem isLocalization_stalk_toScheme {Z : Scheme.{u}} {W : Z.Opens} (hW : IsAff
   have := hW.isLocalization_stalk z
   let e := (W.stalkIso z).symm.commRingCatIsoToRingEquiv
   refine IsLocalization.isLocalization_of_algEquiv (hW.primeIdealOf z).asIdeal.primeCompl
-    { e with commutes' := fun a => ?_ }
+    (AlgEquiv.ofCommutes e fun a => ?_)
   change (W.stalkIso z).inv.hom (Z.presheaf.germ W z.val z.property a) =
     ((W : Scheme.{u}).presheaf.germ ⊤ z trivial).hom (W.topIso.inv.hom a)
   rw [← Scheme.Opens.germ_stalkIso_inv W ⊤ z trivial]

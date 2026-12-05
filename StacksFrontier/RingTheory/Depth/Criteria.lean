@@ -2,6 +2,7 @@ module
 
 
 public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import StacksFrontier.RingTheory.Depth.Defs.Defs
 import Mathlib.RingTheory.Regular.Category
@@ -82,7 +83,7 @@ private theorem isRegular_iff_isWeaklyRegular_of_smul_top_ne_top {I : Ideal R}
 `M/(f₁, …, f_{i-1})M` is zero, and every element is a nonzerodivisor on the zero module. -/
 private theorem isWeaklyRegular_of_subsingleton [Subsingleton M] (rs : List R) :
     IsWeaklyRegular M rs :=
-  (isWeaklyRegular_iff_Fin M rs).mpr fun _ _ _ _ => Subsingleton.elim _ _
+  (RingTheory.Sequence.isWeaklyRegular_iff_fin M rs).mpr fun _ _ _ _ => Subsingleton.elim _ _
 
 /-- An element `a` acting on `M` as the identity may be prefixed to an arbitrary sequence to
 give a weakly `M`-regular one: `a` is a nonzerodivisor on `M`, and `M/aM = 0` so the rest of

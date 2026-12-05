@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.RingTheory.FinitePresentation
@@ -51,29 +52,11 @@ universe u
 
 namespace Stacks.Examples
 
-private instance : NoZeroDivisors (ULift.{u} ℚ) where
-  eq_zero_or_eq_zero_of_mul_eq_zero := by
-    intro a b hab
-    have h : a.down * b.down = 0 := congrArg ULift.down hab
-    rcases mul_eq_zero.mp h with ha | hb
-    · exact Or.inl (ULift.down_injective ha)
-    · exact Or.inr (ULift.down_injective hb)
-
-private instance : IsDomain (ULift.{u} ℚ) := by
-  let : IsCancelMulZero (ULift.{u} ℚ) :=
-    (isCancelMulZero_iff_noZeroDivisors).2 inferInstance
-  exact IsDomain.mk
-
 /-- The base ring `ℚ[x₀, y₀, x₁, y₁, …]` of the counterexample. -/
 abbrev ChevalleyBaseRing : Type u := MvPolynomial (ℕ × Bool) (ULift.{u} ℚ)
 
 /-- The coordinate ring `ℚ[x₀, y₀, …][T]` of the source of the counterexample. -/
 abbrev ChevalleyTotalRing : Type u := Polynomial ChevalleyBaseRing
-
-private instance : IsDomain ChevalleyBaseRing := by
-  let : IsCancelMulZero ChevalleyBaseRing :=
-    (isCancelMulZero_iff_noZeroDivisors).2 inferInstance
-  exact IsDomain.mk
 
 private def xCoord (i : ℕ) : ChevalleyBaseRing := MvPolynomial.X (i, false)
 

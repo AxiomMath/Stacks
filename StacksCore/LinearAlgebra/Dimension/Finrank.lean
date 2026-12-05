@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.Finiteness.Attr

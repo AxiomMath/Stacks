@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.Topology.Sheaves.Abelian

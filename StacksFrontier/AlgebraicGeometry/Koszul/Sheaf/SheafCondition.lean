@@ -98,7 +98,7 @@ theorem isSheaf_of_basis (X : RingedSpace.{u, u})
   have key : ∀ ⦃ι : Type u⦄ (V : ι → Opens X) (sf : ∀ i : ι, M.obj (op (V i))),
       (∀ i j : ι, M.map ((V i).infLELeft (V j)).op (sf i) =
         M.map ((V i).infLERight (V j)).op (sf j)) →
-      ∃! s : M.obj (op (iSup V)), ∀ i : ι, M.map (Opens.leSupr V i).op s = sf i := by
+      ∃! s : M.obj (op (iSup V)), ∀ i : ι, M.map (Opens.leISup V i).op s = sf i := by
     intro ι V sf hsf
     have hcompat : ∀ t : T, TopCat.Presheaf.IsCompatible X.presheaf V
         (fun i => (β (op (V i))).repr (sf i) t) := by
@@ -108,7 +108,7 @@ theorem isSheaf_of_basis (X : RingedSpace.{u, u})
       X.IsSheaf.isSheafUniqueGluing V (fun i => (β (op (V i))).repr (sf i) t) (hcompat t)
     refine ⟨∑ t : T, d t • β (op (iSup V)) t, ?_, ?_⟩
     · intro i
-      change M.restrictₛₗ (Opens.leSupr V i).op _ = sf i
+      change M.restrictₛₗ (Opens.leISup V i).op _ = sf i
       rw [map_sum]
       conv_rhs => rw [← (β (op (V i))).sum_repr (sf i)]
       refine Finset.sum_congr rfl fun t _ => ?_

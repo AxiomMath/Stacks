@@ -150,10 +150,10 @@ lemma sheaf_unique_gluing (F : TopCat.Sheaf (Type u) X) :
 private lemma sheaf_eq_of_locally_eq (F : TopCat.Sheaf (Type u) X)
     {ι : Type u} (V : ι → Opens X)
     (a b : F.obj.obj (op (⨆ i, V i)))
-    (h : ∀ i, F.obj.map (Opens.leSupr V i).op a = F.obj.map (Opens.leSupr V i).op b) :
+    (h : ∀ i, F.obj.map (Opens.leISup V i).op a = F.obj.map (Opens.leISup V i).op b) :
     a = b := by
   have hsheaf := sheaf_unique_gluing F
-  let sf : (i : ι) → F.obj.obj (op (V i)) := fun i => F.obj.map (Opens.leSupr V i).op a
+  let sf : (i : ι) → F.obj.obj (op (V i)) := fun i => F.obj.map (Opens.leISup V i).op a
   have hcompat_sf : TopCat.Presheaf.IsCompatible F.obj V sf := by
     intro i' j'
     rw [← Functor.map_comp_apply, ← Functor.map_comp_apply]
@@ -242,7 +242,7 @@ private lemma isSheafOnBasis_restrict_glue (hB : Opens.IsBasis B) (F : TopCat.Sh
   refine ⟨F.obj.map (eqToHom (congrArg op heq)) t, fun i => ?_⟩
   rw [restrictOfSheaf_restrictMap]
   rw [← Functor.map_comp_apply]
-  exact (map_congr_of_hom_eq F.obj _ (Opens.leSupr U' i).op t).trans (ht i)
+  exact (map_congr_of_hom_eq F.obj _ (Opens.leISup U' i).op t).trans (ht i)
 
 /-- Restricting a sheaf on `X` along the inclusion of the basis `B` gives a
 sheaf on `B`. -/
@@ -424,9 +424,9 @@ private lemma restrictFunctor_full (hB : Opens.IsBasis B) :
     have lhs_eq : G.obj.map (hZp.trans (le_iSup Vf p)).hom.op t =
         η.app (op ⟨Zf r, hZfB r⟩) (F.obj.map hZU.hom.op s) := by
       have factored : G.obj.map (hZp.trans (le_iSup Vf p)).hom.op t =
-          G.obj.map hZp.hom.op (G.obj.map (Opens.leSupr Vf p).op t) := by
+          G.obj.map hZp.hom.op (G.obj.map (Opens.leISup Vf p).op t) := by
         rw [← Functor.map_comp_apply]; congr 1
-      rw [factored, show G.obj.map (Opens.leSupr Vf p).op t = sf p from ht p]
+      rw [factored, show G.obj.map (Opens.leISup Vf p).op t = sf p from ht p]
       rw [show (ConcreteCategory.hom (G.obj.map hZp.hom.op))
             (η.app (op ⟨Vf p, hVfB p⟩) (F.obj.map (hVfle p).hom.op s)) =
           η.app (op ⟨Zf r, hZfB r⟩) (F.obj.map hZp.hom.op (F.obj.map (hVfle p).hom.op s)) from

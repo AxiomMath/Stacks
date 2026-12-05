@@ -62,9 +62,9 @@ private lemma exists_common_cone_of_finite_arrows
   have hi : i ∈ insert i (Finset.image j Finset.univ) := by simp
   have hj : ∀ t, j t ∈ insert i (Finset.image j Finset.univ) := fun t => by simp
   obtain ⟨k, q, hq⟩ := IsCofiltered.inf_exists _
-    (Finset.image (fun t => ⟨j t, i, hj t, hi, f t⟩) Finset.univ)
+    (Finset.image (fun t => ⟨i, j t, hi, hj t, f t⟩) Finset.univ)
   exact ⟨k, q hi, fun t => q (hj t), fun t =>
-    hq (hj t) hi (Finset.mem_image_of_mem _ (Finset.mem_univ t))⟩
+    hq hi (hj t) (Finset.mem_image_of_mem _ (Finset.mem_univ t))⟩
 
 /-- An affine scheme flat and of finite presentation over `T` is of finite presentation. -/
 theorem IsAffineFlatOfFinitePresentation.finitePresentation {T : Scheme.{u}} {X : Over T}

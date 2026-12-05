@@ -78,10 +78,6 @@ shared with the K-injective route of the last section.
 
 @[expose] public section
 
--- Works around the isDefEq-transparency change in this Lean bump: numerous `rw`/`calc`/
--- `simp` steps over category composition rely on defeq (not syntactic) object matching.
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory Limits
 
 /-- `A` *has exact countable direct sums* if countable coproducts exist in `A` and, for every
@@ -718,6 +714,7 @@ def coconeOfAdj {J : Type*} [Category J] {C : Type*} [Category C] {L : (J ⥤ C)
   pt := L.obj F
   ι := adj.unit.app F
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Dual of `Limits.isLimitConeOfAdj`. -/
 @[sga "4 V 2.3.6" "more general"]
 def isColimitCoconeOfAdj {J : Type*} [Category J] {C : Type*} [Category C] {L : (J ⥤ C) ⥤ C}

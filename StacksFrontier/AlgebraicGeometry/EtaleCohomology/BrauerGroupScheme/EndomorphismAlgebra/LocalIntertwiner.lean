@@ -233,7 +233,7 @@ private noncomputable def sheafEndSectionAlgEquiv
     {X : TopCat.{u}} {Rc : TopCat.Sheaf CommRingCat.{u} X}
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G) (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
+    (_hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
       (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) = 𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -256,27 +256,21 @@ private noncomputable def sheafEndSectionAlgEquiv
     change ((HFF.sectionsEquiv U ((HFF.sectionsEquiv U).symm _)).val.app _).hom = _
     rw [(HFF.sectionsEquiv U).apply_symm_apply]
     rfl
-  refine AlgEquiv.ofLinearEquiv d ?_ ?_
-  · have ha1 : a ((HFF.sectionsEquiv U).symm (𝟙 (F.over U))) = 1 := (ha _).trans rfl
-    change b (c (a.symm 1)) = 1
-    rw [← ha1, a.symm_apply_apply]
-    exact congrArg (fun f : G.over U ⟶ G.over U =>
-      (f.val.app (op (Over.mk (𝟙 U)))).hom) (hα_one U)
-  · intro f g
-    let sf := a.symm f
-    let sg := a.symm g
-    have ha2 : a ((HFF.sectionsEquiv U).symm
-        (HFF.sectionsEquiv U sg ≫ HFF.sectionsEquiv U sf)) = f * g := by
-      rw [ha]
-      change a sf ∘ₗ a sg = f * g
-      simp [sf, sg, Module.End.mul_eq_comp]
-    change b (c (a.symm (f * g))) = b (c (a.symm f)) * b (c (a.symm g))
-    rw [← ha2, a.symm_apply_apply]
-    have h := congrArg (fun t : G.over U ⟶ G.over U =>
-      (t.val.app (op (Over.mk (𝟙 U)))).hom)
-      (hα_comp U (HFF.sectionsEquiv U sg) (HFF.sectionsEquiv U sf))
-    simp only [AddEquiv.symm_apply_apply] at h
-    exact LinearMap.ext fun x => congrArg (fun t => t x) h
+  refine AlgEquiv.ofLinearEquiv d fun f g => ?_
+  let sf := a.symm f
+  let sg := a.symm g
+  have ha2 : a ((HFF.sectionsEquiv U).symm
+      (HFF.sectionsEquiv U sg ≫ HFF.sectionsEquiv U sf)) = f * g := by
+    rw [ha]
+    change a sf ∘ₗ a sg = f * g
+    simp [sf, sg, Module.End.mul_eq_comp]
+  change b (c (a.symm (f * g))) = b (c (a.symm f)) * b (c (a.symm g))
+  rw [← ha2, a.symm_apply_apply]
+  have h := congrArg (fun t : G.over U ⟶ G.over U =>
+    (t.val.app (op (Over.mk (𝟙 U)))).hom)
+    (hα_comp U (HFF.sectionsEquiv U sg) (HFF.sectionsEquiv U sf))
+  simp only [AddEquiv.symm_apply_apply] at h
+  exact LinearMap.ext fun x => congrArg (fun t => t x) h
 end
 
 section

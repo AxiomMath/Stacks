@@ -450,8 +450,9 @@ public theorem laumonFamilyFibreLinearInput : LaumonFamilyFibreLinearInput.{u} :
     rw [← eY.charpoly_conj]
     congr 1
     refine LinearMap.ext fun w => ?_
-    rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-      LinearEquiv.coe_coe, heY, LinearEquiv.apply_symm_apply]
+    rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
+      LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap, heY, LinearEquiv.apply_symm_apply]
   set_option maxRecDepth 4000 in
   exact hC hX' x' hx' p₀' hτ j' hV hcp
 

@@ -346,11 +346,10 @@ theorem isLocalization_affineGermRingHom :
   have : IsLocalization.AtPrime ((Spec Γ(X, U)).presheaf.stalk y) y.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk _ y
   let e : (Spec Γ(X, U)).presheaf.stalk y ≃ₐ[Γ(X, U)] X.presheaf.stalk x :=
-    { (affineStalkRingEquiv hU x hx).symm with
-      commutes' := fun a => by
-        change (affineStalkRingEquiv hU x hx).symm (algebraMap _ _ a) =
-          (affineStalkRingEquiv hU x hx).symm (specGermRingHom Γ(X, U) y a)
-        exact congrArg _ (DFunLike.congr_fun (specGermRingHom_eq Γ(X, U) y) a).symm }
+    AlgEquiv.ofCommutes (affineStalkRingEquiv hU x hx).symm fun a => by
+      change (affineStalkRingEquiv hU x hx).symm (algebraMap _ _ a) =
+        (affineStalkRingEquiv hU x hx).symm (specGermRingHom Γ(X, U) y a)
+      exact congrArg _ (DFunLike.congr_fun (specGermRingHom_eq Γ(X, U) y) a).symm
   exact IsLocalization.isLocalization_of_algEquiv y.asIdeal.primeCompl e
 
 /-- **The stalk at `x` of the sheaf on `U` associated to a `Γ(X, U)`-module `M` is

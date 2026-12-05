@@ -124,8 +124,10 @@ theorem partBUnit_comp_transition (n : ℕ) :
 /-- **Each unit identifies `Hom(Lₙ, N)` with `Hom(Eₙ, Φ N)`** for `N ∈ D_QCoh(𝒪_S)`. -/
 theorem bijective_partBUnit_comp (n : ℕ) (N : DStd S) (hN : qcohDerived S N) :
     Function.Bijective (fun ψ : partBL D n ⟶ N ↦ partBUnit D hG n ≫ (partBΦ hG).map ψ) := by
-  have h := ((perfectStageDualEquiv g.toLRSHom.toShHom hG (D.sys.obj n) (D.perfect n)
-    (qcohDerived S) (D.projFormula n) (D.stageKPerfect n)).equiv N hN).bijective
+  have h : Function.Bijective (α := partBL D n ⟶ N)
+      ((perfectStageDualEquiv g.toLRSHom.toShHom hG (D.sys.obj n) (D.perfect n)
+        (qcohDerived S) (D.projFormula n) (D.stageKPerfect n)).equiv N hN) :=
+    Equiv.bijective _
   convert h using 1
   funext ψ
   exact (perfectStageDualEquiv_apply g.toLRSHom.toShHom hG (D.sys.obj n) (D.perfect n)

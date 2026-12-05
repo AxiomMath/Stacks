@@ -230,7 +230,7 @@ theorem isIso_of_isIso_right
   · calc
       D.hom ≫ inv f.right = (C.hom ≫ f.right) ≫ inv f.right := by
         rw [← MorphismProperty.Under.w f]
-      _ = C.hom := by simp [Category.assoc]
+      _ = C.hom := by simp
   · apply MorphismProperty.Under.Hom.ext
     ext x
     change (f.right ≫ inv f.right) x = x
@@ -398,10 +398,10 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
   let sourceOpen : (pullback g j).Opens := q ⁻¹ᵁ targetOpen
   have hqFst : q ≫ pullback.fst w j = pullback.fst g j ≫ c := by
     dsimp [q]
-    simp [Over.pullback]
+    simp
   have hqSnd : q ≫ pullback.snd w j = pullback.snd g j := by
     dsimp [q]
-    simp [Over.pullback]
+    simp
   have hTargetEq : targetOpen =
       (pullback.fst w j) ⁻¹ᵁ U ⊓ (pullback.snd w j) ⁻¹ᵁ VZ :=
     (le_inf le_rfl (preimage_fst_le_preimage_snd w j hUV)).antisymm inf_le_left

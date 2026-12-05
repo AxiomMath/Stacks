@@ -54,10 +54,7 @@ The domain of `G` is written as the Grothendieck construction
 
 @[expose] public section
 
--- The proofs below rewrite in `𝒮` under two spellings of its category structure, the ambient one
--- and the one carried by `BasedCategory.ofFunctor p`, which agree only at default transparency.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄

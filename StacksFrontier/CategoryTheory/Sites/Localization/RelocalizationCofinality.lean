@@ -142,8 +142,8 @@ object `W` of `Over V'`, the comparison functor
 `CostructuredArrow (Over.map b) W ⥤ CostructuredArrow (Over.map c) ((Over.map d).obj W)` is
 final. -/
 theorem final_costructuredArrow_map₂_overMap (hsq : IsPullback a b c d) (W : Over V') :
-    (CostructuredArrow.map₂ (S := Over.map b) (T := W) (U := Over.map c)
-        (V := (Over.map d).obj W) (F := Over.map a) (G := Over.map d)
+    (CostructuredArrow.map₂ (R := Over.map b) (L := W) (R' := Over.map c)
+        (L' := (Over.map d).obj W) (F := Over.map a) (G := Over.map d)
         (eqToHom (overMapSquareEq hsq.toCommSq).symm)
         (𝟙 ((Over.map d).obj W))).Final :=
   have := guitartExact_overMapSquare hsq

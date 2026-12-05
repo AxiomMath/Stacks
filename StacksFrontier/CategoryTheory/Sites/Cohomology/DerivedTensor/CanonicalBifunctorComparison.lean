@@ -11,7 +11,7 @@ this development: as `Stacks.SheafOfModules.DerivedTensorProduct`, indexed by th
 and as `Stacks.DerivedTensor.RingedSite.DerivedTensorProduct`, indexed by the structure sheaf
 alone. The two carry the same sixteen fields, but the structure-sheaf one hands its consumers
 the construction `derivedTensorProductConstruction` and the site one the construction
-`derivedTensorProductOfExact`, each opaque to the kernel (`irreducible_def`), so their
+`derivedTensorProductOfExact`, each opaque to the kernel (`@[no_expose]`), so their
 bifunctors are distinct terms. This file identifies them.
 
 ## Main definitions

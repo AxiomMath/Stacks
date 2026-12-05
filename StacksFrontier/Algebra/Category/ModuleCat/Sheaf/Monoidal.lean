@@ -373,11 +373,13 @@ noncomputable def sheafifyTensorIso
 /-- The tensor product of two sheaves of modules is the tensor product sheaf of Tag 01CA: the
 sheafification of their objectwise tensor product.
 
-It is sealed with `irreducible_def`: the strict monoidal structure conjugates its structure maps by
-this isomorphism, and a transparent body makes the elaborator unfold every such conjugate down to
-the localized structure maps whenever two spellings of a section meet under one of them. The body
-is `tensorObjIso_def`; `tensorObjIso_hom_eq` and `tensorObjIso_inv_eq` characterise it. -/
-noncomputable irreducible_def tensorObjIso
+It is sealed with `@[no_expose]`, so that importing modules see a constant without a value: the
+strict monoidal structure conjugates its structure maps by this isomorphism, and a transparent
+body makes the elaborator unfold every such conjugate down to the localized structure maps
+whenever two spellings of a section meet under one of them. The body is `tensorObjIso_def`;
+`tensorObjIso_hom_eq` and `tensorObjIso_inv_eq` characterise it. -/
+@[no_expose]
+noncomputable def tensorObjIso
     (F G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     F ⊗ G ≅ ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).obj F).obj G :=
@@ -385,6 +387,21 @@ noncomputable irreducible_def tensorObjIso
     sheafifyTensorIso 𝒪 h𝒪 F.val G.val ≪≫
       (Stacks.SheafOfModules.Tensor.sheafificationIso
         ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).app _
+
+omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
+/-- The defining equation of `tensorObjIso`: the tensor product of the inverses of
+`sheafifyValIso`, followed by `sheafifyTensorIso` and
+`Stacks.SheafOfModules.Tensor.sheafificationIso`. -/
+theorem tensorObjIso_def
+    (F G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
+    tensorObjIso 𝒪 h𝒪 F G =
+      (((sheafifyValIso 𝒪 h𝒪 F).symm ⊗ᵢ (sheafifyValIso 𝒪 h𝒪 G).symm) ≪≫
+        sheafifyTensorIso 𝒪 h𝒪 F.val G.val ≪≫
+          (Stacks.SheafOfModules.Tensor.sheafificationIso
+            ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).app _ :
+        F ⊗ G ≅ ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪,
+          Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).obj F).obj G) :=
+  (rfl)
 
 /-- The braiding on sheaves of modules, transported from the braiding of presheaves of
 modules. -/

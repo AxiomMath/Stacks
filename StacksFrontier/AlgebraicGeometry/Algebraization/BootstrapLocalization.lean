@@ -83,7 +83,7 @@ private noncomputable def adicCompletion_ringEquiv {R S : Type*} [CommRing R] [C
         (qn m).toRingHom.comp (Ideal.Quotient.factorPow I hle) := by
       apply RingHom.ext
       intro x
-      induction x using Quotient.inductionOn' with
+      induction x using Quotient.inductionOn with
       | h a => rfl
     ext x
     dsimp only [f]
@@ -104,7 +104,7 @@ private noncomputable def adicCompletion_ringEquiv {R S : Type*} [CommRing R] [C
         (qn' m).toRingHom.comp (Ideal.Quotient.factorPow J hle) := by
       apply RingHom.ext
       intro x
-      induction x using Quotient.inductionOn' with
+      induction x using Quotient.inductionOn with
       | h a => rfl
     ext x
     dsimp only [g]
@@ -380,7 +380,7 @@ private noncomputable def localizedModuleSemilinearEquiv
         (Localization J.primeCompl) e hS).toRingHom]
       LocalizedModule J.primeCompl N := by
   letI : Algebra R S := RingHom.toAlgebra e.toRingHom
-  let h : R ≃ₐ[R] S := AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)
+  let h : R ≃ₐ[R] S := AlgEquiv.ofCommutes e (fun _ => rfl)
   let hL : Localization I.primeCompl ≃ₐ[R] Localization J.primeCompl :=
     IsLocalization.algEquivOfAlgEquiv (Localization I.primeCompl)
       (Localization J.primeCompl) h hS

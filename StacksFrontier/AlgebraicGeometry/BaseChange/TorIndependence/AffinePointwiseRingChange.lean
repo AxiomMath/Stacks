@@ -332,7 +332,7 @@ theorem exists_isLocalization_of_bijective (hτ : Function.Bijective (algebraMap
   have hk : ∀ x, eτ (algebraMap (A ⊗[R] R') A' x) = algebraMap (A ⊗[R] R') A'₂ x := fun x =>
     (RingHom.congr_fun (baseChangeTensorRingMap_comp_algebraMap (R := R) (A := A) (R' := R')
       (A' := A') A'₂) x).symm
-  exact IsLocalization.isLocalization_of_algEquiv S (AlgEquiv.ofRingEquiv (f := eτ) hk)
+  exact IsLocalization.isLocalization_of_algEquiv S (AlgEquiv.ofCommutes eτ hk)
 
 /-- **The map of Stacks 0DJ7 under an isomorphism of the corner `A'`.**  For `A' → A'₂` bijective
 and `A'` a localization of `A ⊗_R R'`, if the map of Stacks 0DJ7 at `φ : K ⊗ᴸ_A A' ⟶ K'` is

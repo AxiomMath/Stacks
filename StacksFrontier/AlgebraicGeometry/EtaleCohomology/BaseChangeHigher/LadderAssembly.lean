@@ -80,7 +80,7 @@ property of the inverse image is needed to use it; the two are equivalent becaus
 image is additive, which is how
 `Stacks.EtaleCohomology.isZero_higherBaseChangeSource_toSheaf_succ` proves it.
 
-The instance `CategoryTheory.Abelian.HasExt` needed by the acyclicity of an injective sheaf of
+The instance `CategoryTheory.HasExt` needed by the acyclicity of an injective sheaf of
 modules has a universe that its type does not determine, so it is introduced by an explicit
 `have` rather than left to instance search; the two instances on sheaves of modules over the
 small étale site are likewise introduced locally, their module universe being a `max` which does

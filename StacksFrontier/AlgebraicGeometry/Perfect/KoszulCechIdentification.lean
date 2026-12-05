@@ -221,13 +221,6 @@ def alternatingCechIntersectionsNatIso :
     exact Subtype.ext <| funext fun i ↦
       ConcreteCategory.congr_hom (a.naturality (e p i).hom.op).symm (s.val i))
 
-/-- Presheaves of abelian groups on `X` form a preadditive category. -/
-local instance : Preadditive (TopCat.Presheaf AddCommGrpCat.{t} X) :=
-  inferInstanceAs (Preadditive ((Opens X)ᵒᵖ ⥤ AddCommGrpCat.{t}))
-/-- Presheaves of abelian groups on `Y` form a preadditive category. -/
-local instance : Preadditive (TopCat.Presheaf AddCommGrpCat.{t} Y) :=
-  inferInstanceAs (Preadditive ((Opens Y)ᵒᵖ ⥤ AddCommGrpCat.{t}))
-
 /-- **The total alternating Čech complexes agree**, naturally in the complex of coefficient
 presheaves. -/
 def alternatingCechTotalIntersectionsNatIso :
@@ -296,10 +289,6 @@ def alternatingCechUliftNatIso :
     intro F G a
     ext p s
     rfl)
-
-/-- Presheaves of abelian groups on `X` form a preadditive category. -/
-local instance : Preadditive (TopCat.Presheaf AddCommGrpCat.{t} X) :=
-  inferInstanceAs (Preadditive ((Opens X)ᵒᵖ ⥤ AddCommGrpCat.{t}))
 
 /-- **The total alternating Čech complex is unchanged by lifting the index type.** -/
 def alternatingCechTotalUliftNatIso :

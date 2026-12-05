@@ -407,8 +407,8 @@ above a fixed one is a universal colimit. -/
 theorem isUniversalColimit_whisker_subtype_le {Λ : Type (u + 1)} [Preorder Λ]
     [IsDirected Λ (· ≤ ·)] {G : Λ ⥤ FppfSheaf B S hS} {t : Cocone G} (ht : IsColimit t)
     (l₀ : Λ) :
-    IsUniversalColimit (t.whisker (Subtype.mono_coe (fun x : Λ ↦ l₀ ≤ x)).functor) := by
-  let incl : {μ : Λ // l₀ ≤ μ} ⥤ Λ := (Subtype.mono_coe (fun x : Λ ↦ l₀ ≤ x)).functor
+    IsUniversalColimit (t.whisker (Subtype.val_monotone (fun x : Λ ↦ l₀ ≤ x)).functor) := by
+  let incl : {μ : Λ // l₀ ≤ μ} ⥤ Λ := (Subtype.val_monotone (fun x : Λ ↦ l₀ ≤ x)).functor
   have : Nonempty {μ : Λ // l₀ ≤ μ} := ⟨⟨l₀, le_refl l₀⟩⟩
   have := isDirected_subtype_le l₀
   have : incl.Final := by
@@ -481,7 +481,7 @@ private theorem isAffineFormalAlgebraicSpace_of_isPullback_stage
   let Λ' := {μ : Λ // l₀ ≤ μ}
   have : Nonempty Λ' := ⟨⟨l₀, le_refl l₀⟩⟩
   have : IsDirected Λ' (· ≤ ·) := isDirected_subtype_le l₀
-  let incl : Λ' ⥤ Λ := (Subtype.mono_coe (fun x : Λ ↦ l₀ ≤ x)).functor
+  let incl : Λ' ⥤ Λ := (Subtype.val_monotone (fun x : Λ ↦ l₀ ≤ x)).functor
   let cY₀ : Cocone G :=
     { pt := Y, ι := { app := gi, naturality := fun μ ν g ↦ by simpa using hgi g } }
   have hcY₀ : IsColimit cY₀ :=

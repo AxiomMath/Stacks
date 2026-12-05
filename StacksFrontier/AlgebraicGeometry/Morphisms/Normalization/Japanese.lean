@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import StacksFrontier.AlgebraicGeometry.Nagata
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Affine

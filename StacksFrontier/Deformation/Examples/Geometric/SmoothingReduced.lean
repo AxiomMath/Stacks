@@ -202,8 +202,8 @@ theorem isLocalCompleteIntersectionOverField_of_isOpenImmersion {X : Scheme.{u}}
     have hx := h3 x
     let := stalkAlgebra k p x
     let := stalkAlgebra k q (j.base x)
-    refine hx.of_algEquiv (AlgEquiv.ofRingEquiv
-      (f := (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv.symm) fun a => ?_)
+    refine hx.of_algEquiv (AlgEquiv.ofCommutes
+      (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv.symm fun a => ?_)
     apply (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv.injective
     rw [RingEquiv.apply_symm_apply]
     change _ = (j.stalkMap x).hom (((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫

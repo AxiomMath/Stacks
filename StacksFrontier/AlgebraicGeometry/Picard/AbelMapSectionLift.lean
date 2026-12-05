@@ -273,7 +273,7 @@ theorem exists_pullbackSections_eq (hφ : Function.Surjective φ)
   have hy : (cechD f U F).baseChange A' (e₀.symm c₀) = 0 := by
     apply e₁.injective
     have h := LinearMap.congr_fun (baseChangeEquiv_comm φ f f' g hsq U F hUaff) (e₀.symm c₀)
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h
     rw [h, map_zero]
     change cechD f' U' F' (e₀ (e₀.symm c₀)) = 0
     rwa [LinearEquiv.apply_symm_apply]

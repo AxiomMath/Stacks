@@ -136,7 +136,7 @@ private theorem exists_algEquiv_quotient_ker {R κ : Type*} [CommRing R] [Field 
     [Algebra F R] [Algebra F κ] (θ : R →+* κ)
     (hθc : ∀ c : F, θ (algebraMap F R c) = algebraMap F κ c) (hθs : Function.Surjective θ) :
     ∃ eF : (R ⧸ RingHom.ker θ) ≃ₐ[F] κ, ∀ a, eF (Ideal.Quotient.mk _ a) = θ a :=
-  ⟨AlgEquiv.ofRingEquiv (f := RingHom.quotientKerEquivOfSurjective hθs) fun c => by
+  ⟨AlgEquiv.ofCommutes (RingHom.quotientKerEquivOfSurjective hθs) fun c => by
       change RingHom.quotientKerEquivOfSurjective hθs (Ideal.Quotient.mk _ (algebraMap F R c)) = _
       rw [RingHom.quotientKerEquivOfSurjective_apply_mk, hθc],
     fun _ => RingHom.quotientKerEquivOfSurjective_apply_mk hθs _⟩

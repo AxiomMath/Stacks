@@ -207,7 +207,7 @@ theorem isSoft_sheafRestrictionUnivLE_of_isFlasque [TopCat.Sheaf.IsFlasque F]
   -- the two sections agree on each `i^{-1}(V z) ⊓ W₀`, which cover the open above
   refine TopCat.Sheaf.eq_of_locally_eq' (sheafRestrictionUnivLE.{t} F Z)
     (fun z : K ↦ (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) ⊓ W₀) _
-    (fun _ ↦ homOfLE (inf_le_inf_right _ (fun y hy ↦ (Opens.leSupr V _).le hy)))
+    (fun _ ↦ homOfLE (inf_le_inf_right _ (fun y hy ↦ (Opens.leISup V _).le hy)))
     (fun y hy ↦ ?_) _ _ fun z ↦ ?_
   · obtain ⟨z, hz⟩ := Opens.mem_iSup.1 hy.1
     exact Opens.mem_iSup.2 ⟨z, hz, hy.2⟩
@@ -215,7 +215,7 @@ theorem isSoft_sheafRestrictionUnivLE_of_isFlasque [TopCat.Sheaf.IsFlasque F]
         (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) := inf_le_left
     have hQsup : (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) ⊓ W₀ ≤
         (Opens.map (Stacks.subsetInclusion X Z)).obj (⨆ z : K, V z) :=
-      fun y hy ↦ (Opens.leSupr V z).le hy.1
+      fun y hy ↦ (Opens.leISup V z).le hy.1
     have hQM : (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) ⊓ W₀ ≤
         (Opens.map (Stacks.subsetInclusion X Z)).obj (M z) :=
       fun y hy ↦ (iVM z).le hy.1
@@ -240,7 +240,7 @@ theorem isSoft_sheafRestrictionUnivLE_of_isFlasque [TopCat.Sheaf.IsFlasque F]
         ((preAmbientSectionUnivLE_map_apply.{t} F Z
             (homOfLE (le_top : (⨆ z : K, V z) ≤ ⊤)) hQsup hQtop g).symm.trans
           ((congrArg (preAmbientSectionUnivLE.{t} F Z hQsup) hg).trans
-            ((preAmbientSectionUnivLE_map_apply.{t} F Z (Opens.leSupr V z) hQVz hQsup b).symm.trans
+            ((preAmbientSectionUnivLE_map_apply.{t} F Z (Opens.leISup V z) hQVz hQsup b).symm.trans
               ((congrArg (preAmbientSectionUnivLE.{t} F Z hQVz) (hb z)).trans
                 (preAmbientSectionUnivLE_map_apply.{t} F Z (iVM z) hQVz hQM (a z))))))
     have hLHS := (congrArg (fun x ↦ ConcreteCategory.hom
@@ -253,14 +253,14 @@ theorem isSoft_sheafRestrictionUnivLE_of_isFlasque [TopCat.Sheaf.IsFlasque F]
           (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) ⊓ W₀ ≤ ⊤)).op
         (preAmbientSectionUnivLE.{t} F Z htop g))
     refine (map_op_comp_apply (sheafRestrictionUnivLE.{t} F Z).presheaf
-      (homOfLE (inf_le_inf_right _ (fun y hy ↦ (Opens.leSupr V z).le hy)))
+      (homOfLE (inf_le_inf_right _ (fun y hy ↦ (Opens.leISup V z).le hy)))
       (homOfLE (le_top :
         (Opens.map (Stacks.subsetInclusion X Z)).obj (⨆ z : K, V z) ⊓ W₀ ≤ ⊤))
       (homOfLE (le_top :
         (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) ⊓ W₀ ≤ ⊤)) _).trans
       ((hLHS.symm.trans hRHS).trans
         (map_op_comp_apply (sheafRestrictionUnivLE.{t} F Z).presheaf
-          (homOfLE (inf_le_inf_right _ (fun y hy ↦ (Opens.leSupr V z).le hy)))
+          (homOfLE (inf_le_inf_right _ (fun y hy ↦ (Opens.leISup V z).le hy)))
           (homOfLE (inf_le_right :
             (Opens.map (Stacks.subsetInclusion X Z)).obj (⨆ z : K, V z) ⊓ W₀ ≤ W₀))
           hQW₀ σ).symm)

@@ -2,7 +2,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Properties
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import Mathlib.RingTheory.RingHom.FiniteType
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs

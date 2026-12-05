@@ -20,10 +20,7 @@ public import StacksFrontier.Algebra.Homology.KFlat
 
 @[expose] public section
 
--- Required by the carrier-level definitional steps of the `restrictScalars`/`extendScalars`
--- component isos below; without it they no longer elaborate in reasonable time.
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Tor-amplitude under faithfully flat base change
 
@@ -140,7 +137,7 @@ noncomputable def restrictScalarsSelfEquiv (R A : Type u) [CommRing R] [CommRing
     map_add' := fun _ _ => rfl
     map_smul' := fun r b => by
       rw [ModuleCat.restrictScalars.smul_def]
-      simp only [RingHom.id_apply, smul_eq_mul, Algebra.smul_def]; rfl }
+      simp only [RingHom.id_apply, Algebra.smul_def]; rfl }
 
 /-- The `A`-linear equivalence from the carrier of `extendScalars.obj N` (which is
 `TensorProduct R A' N`) to `TensorProduct R A N`, identifying `A'` with `A`. -/

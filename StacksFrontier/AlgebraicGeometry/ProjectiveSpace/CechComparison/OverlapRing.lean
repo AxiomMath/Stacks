@@ -53,15 +53,14 @@ not a chart term.
 through the degree-zero part of the grading, exactly as
 `Stacks.SymmetricAway.algebraChartRing` does for a chart ring; the degree-zero map
 `overlapRestrict` is a map of `𝒜 0`-algebras, so the two actions are compatible and
-`overlapAlgEquivLaurent` is `R`-linear.
+`overlapAlgEquivLaurent` is `R`-linear. The scalar multiplication of `algebraOverlapRing` is
+Mathlib's `HomogeneousLocalization.instSMul`, scalar multiplication of numerators, which is what
+`SMul R (overlapRing R)` resolves to and hence what the type `overlapRing R ≃ₐ[R] _` records.
 
 The comparison is built from `IsLocalization.ringEquivOfRingEquiv` and then upgraded by
-`AlgEquiv.ofRingEquiv`, rather than taken from `IsLocalization.algEquivOfAlgEquiv` directly: the
-latter asks for `IsScalarTower R (chartRing R 0) (overlapRing R)`, whose statement is phrased with
-bare `SMul` instances, and `SMul R (HomogeneousLocalization 𝒜 x)` resolves to Mathlib's
-`HomogeneousLocalization.instSMul` — scalar multiplication of numerators — rather than to the
-`Algebra.toSMul` of the structure map. The two agree mathematically but not syntactically. Going
-through `algebraMap` equations avoids the question; nothing below mentions `SMul`.
+`AlgEquiv.ofCommutes`, rather than taken from `IsLocalization.algEquivOfAlgEquiv` directly: the
+latter asks for an instance `IsScalarTower R (chartRing R 0) (overlapRing R)`, which is not set
+up here. Going through `algebraMap` equations avoids it.
 
 No `@[stacks]` attribute is attached: nothing here is one of the assertions of a Stacks tag. The
 identification of the functions on a standard open of `Proj` as a degree-zero localization is part
@@ -137,10 +136,19 @@ instance algebraChartRingOverlapRing : Algebra (chartRing R (0 : Fin 2)) (overla
   (overlapRestrict R).toRingHom.toAlgebra
 
 /-- The coefficient ring acts on the overlap ring through the degree-zero part of the grading,
-as it does on a chart ring by `Stacks.SymmetricAway.algebraChartRing`. -/
-instance algebraOverlapRing : Algebra R (overlapRing R) :=
-  ((algebraMap (homogeneousSubmodule (Fin 2) R 0) (overlapRing R)).comp
-    (algebraMap R (homogeneousSubmodule (Fin 2) R 0))).toAlgebra
+as it does on a chart ring by `Stacks.SymmetricAway.algebraChartRing`. The scalar multiplication
+is the one a homogeneous localization already carries, so that algebra equivalences, whose type
+records that action, agree with this structure. -/
+instance algebraOverlapRing : Algebra R (overlapRing R) where
+  algebraMap := (algebraMap (homogeneousSubmodule (Fin 2) R 0) (overlapRing R)).comp
+    (algebraMap R (homogeneousSubmodule (Fin 2) R 0))
+  commutes' _ _ := mul_comm _ _
+  smul_def' r z := by
+    apply HomogeneousLocalization.val_injective
+    rw [HomogeneousLocalization.val_smul, HomogeneousLocalization.val_mul, Algebra.smul_def,
+      IsScalarTower.algebraMap_apply R (MvPolynomial (Fin 2) R),
+      ← Localization.mk_one_eq_algebraMap]
+    rfl
 
 /-- Restriction of functions to the overlap fixes the constants. -/
 theorem algebraMap_overlapRing_eq (r : R) :
@@ -201,7 +209,7 @@ degree-zero part of the localization of `R[X₀, X₁]` at `X₀X₁` is `R[t, t
 being the fraction `X₁ / X₀`. -/
 def overlapAlgEquivLaurent (R : Type u) [CommRing R] :
     overlapRing R ≃ₐ[R] LaurentPolynomial R :=
-  AlgEquiv.ofRingEquiv (f := overlapRingEquivLaurent R) fun r => by
+  AlgEquiv.ofCommutes (overlapRingEquivLaurent R) fun r => by
     rw [overlapRingEquivLaurent, algebraMap_overlapRing_eq,
       IsLocalization.ringEquivOfRingEquiv_eq, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
       Polynomial.algebraMap_eq, LaurentPolynomial.algebraMap_eq_toLaurent, Polynomial.toLaurent_C]

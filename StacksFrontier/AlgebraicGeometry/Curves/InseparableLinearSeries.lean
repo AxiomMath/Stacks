@@ -127,12 +127,11 @@ private def genericResidueAlgEquiv {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [I
   letI : Algebra k (X.residueField (genericPoint X)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
-  { genericResidueEquiv X with
-    commutes' := fun a => by
-      have hff := DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField VX) a
-      change (X.residue (genericPoint X)).hom (algebraMap k X.functionField a) = _
-      rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra]
-      exact congrArg (X.residue (genericPoint X)).hom hff }
+  AlgEquiv.ofCommutes (genericResidueEquiv X) fun a => by
+    have hff := DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField VX) a
+    change (X.residue (genericPoint X)).hom (algebraMap k X.functionField a) = _
+    rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra]
+    exact congrArg (X.residue (genericPoint X)).hom hff
 
 /-- **The compositum of `k` with the `p`-th powers of `k(X)` is the image of `k(X^{(p)})`.** The
 corresponding statement for residue fields at the generic point is

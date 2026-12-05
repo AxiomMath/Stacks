@@ -620,7 +620,7 @@ private lemma exact_of_forall_succ (e : ℕ) (n : ℕ → ℕ)
     (hnum : ∀ k ≤ e + 1, Numerical (e + 1) n φ k) :
     Function.Injective (φ (e + 1)) ∧ ∀ k < e + 1, Function.Exact (φ (k + 1)) (φ k) := by
   have hmv : ∀ i, (LinearMap.toMatrix' (φ i)).mulVecLin = φ i :=
-    fun i => Matrix.toLin'_toMatrix' (φ i)
+    fun i => LinearMap.mulVecLin_toMatrix' (φ i)
   have hA : ∀ i < e + 1, LinearMap.toMatrix' (φ i) * LinearMap.toMatrix' (φ (i + 1)) = 0 := by
     intro i hi
     rw [← LinearMap.toMatrix'_comp, hφ i hi]

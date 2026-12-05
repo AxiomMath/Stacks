@@ -434,6 +434,7 @@ private theorem exists_squareZero_coordinateTruncationsData
        (inferInstance : MulAction k k) (Module.compHom k (algebraMap Λ k)).toSMul
        (fun _ _ ↦ rfl)
      letI : Algebra Λ (TrivSqZeroExt k k) := TrivSqZeroExt.algebra' Λ k k
+     letI : SMul Λ (TrivSqZeroExt k k) := Algebra.toSMul
     ∃ (BW Bε : ArtinianLocalAlgCat.{u, v, w} Λ k)
       (qW : B ⟶ BW) (qε : B ⟶ Bε) (eW : BW ⟶ A₀) (eε : Bε ⟶ A₀)
       (i₀ : A₀ ≃ₐ[Λ] k)
@@ -464,6 +465,7 @@ private theorem exists_squareZero_coordinateTruncationsData
     (inferInstance : MulAction k k) (Module.compHom k (algebraMap Λ k)).toSMul
     (fun _ _ ↦ rfl)
   let _ : Algebra Λ (TrivSqZeroExt k k) := TrivSqZeroExt.algebra' Λ k k
+  let _ : SMul Λ (TrivSqZeroExt k k) := Algebra.toSMul
   have he' : IsSquareZeroProjection (V := k × W) e :=
     isSquareZeroProjection_of_linearEquiv e he b
   rcases he' with ⟨i₀, iB, hie⟩
@@ -496,6 +498,7 @@ private theorem split_squareZero_base_isPullback
        (inferInstance : MulAction k k) (Module.compHom k (algebraMap Λ k)).toSMul
        (fun _ _ ↦ rfl)
      letI : Algebra Λ (TrivSqZeroExt k k) := TrivSqZeroExt.algebra' Λ k k
+     letI : SMul Λ (TrivSqZeroExt k k) := Algebra.toSMul
      (i₀ : A₀ ≃ₐ[Λ] k) →
      (iB : B ≃ₐ[Λ] TrivSqZeroExt k (k × W)) →
      (iW : BW ≃ₐ[Λ] TrivSqZeroExt k W) →
@@ -523,6 +526,7 @@ private theorem split_squareZero_base_isPullback
     (inferInstance : MulAction k k) (Module.compHom k (algebraMap Λ k)).toSMul
     (fun _ _ ↦ rfl)
   let _ : Algebra Λ (TrivSqZeroExt k k) := TrivSqZeroExt.algebra' Λ k k
+  let _ : SMul Λ (TrivSqZeroExt k k) := Algebra.toSMul
   intro i₀ iB iW iε hW hcoordW hcoordε hqW hqε
   let stdFst := TrivSqZeroExt.fstHom Λ k k
   let stdSnd := TrivSqZeroExt.fstHom Λ k W

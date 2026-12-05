@@ -250,7 +250,7 @@ theorem picardSkeletonPullback_toSkeleton {V W : AlgebraicSpaces B S hS} (q : W 
     picardSkeletonPullback q (toSkeleton L) = toSkeleton (picardPullbackObj q L) :=
   toSkeleton_eq_toSkeleton_iff.2 ⟨ObjectProperty.isoMk _
     ((modulePullback B S hS q).mapIso
-      ((ObjectProperty.ι _).mapIso (fromSkeletonToSkeletonIso L)))⟩
+      ((ObjectProperty.ι (IsInvertibleModule V)).mapIso (fromSkeletonToSkeletonIso L)))⟩
 
 /-- **The pullback of Picard classes along a morphism `q : W ⟶ V` of algebraic spaces**: the map
 `Pic(V) → Pic(W)` sending the class of an invertible `𝒪_V`-module to the class of its inverse

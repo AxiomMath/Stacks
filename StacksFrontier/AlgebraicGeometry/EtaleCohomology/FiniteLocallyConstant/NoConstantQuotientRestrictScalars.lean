@@ -145,7 +145,7 @@ theorem eq_zero_of_hasNoConstantSimpleQuotient_restrictScalars {Λ₀ Λ : Type}
     exact hKP (Submodule.subset_span ⟨g, s, rfl⟩)
   obtain ⟨ψ, hψ⟩ := G.exists_hom_app_cover_eq e f' hf'
   have hψ0 := hNQ E hE ψ
-  obtain ⟨y, -, hy⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hP.1)
+  obtain ⟨y, -, hy⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.2 hP.1)
   have hb := Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ E W
   have h1 : f' y = 0 := by
     have : f' = 0 := by rw [← hψ, hψ0]; rfl

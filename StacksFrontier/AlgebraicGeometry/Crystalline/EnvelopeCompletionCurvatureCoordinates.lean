@@ -218,7 +218,7 @@ theorem envelopeCompletionOneFormCoord_differential (a k : ι) :
   simp only [envelopeCompletionFormsDifferential, completedDividedPowerDifferentialOnRing_eq,
     dividedPowerOneForm_apply] at hb
   simp only [envelopeCompletionOneFormCoord, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, ← hb, Module.Basis.coord_apply, Module.Basis.repr_self,
+    LinearEquiv.coe_toLinearMap, ← hb, Module.Basis.coord_apply, Module.Basis.repr_self,
     Finsupp.single_apply]
 
 /-- **The functional `φ_{ac} : Ω̂²_D → D`** dual to `d x_a ∧ d x_c`: the pairing of `⋀² Ω` with
@@ -247,7 +247,7 @@ theorem envelopeCompletionTwoFormCoord_wedge (a c j k : ι) :
     dividedPowerWedge_apply, dividedPowerOneForm_apply, exteriorPower.oneEquiv_symm_apply,
     exteriorPower.oneEquiv_ιMulti, leftWedge_ιMulti]
   simp only [envelopeCompletionTwoFormCoord, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.coe_restrictScalars, AdicCompletion.map_of, LinearEquiv.coe_coe,
+    LinearMap.coe_restrictScalars, AdicCompletion.map_of, LinearEquiv.coe_toLinearMap,
     AdicCompletion.ofLinearEquiv_symm_of, exteriorPower.pairingDual_ιMulti_ιMulti,
     Matrix.det_fin_two, Matrix.of_apply, Fin.cons_zero, Fin.cons_one, Matrix.cons_val_zero,
     Matrix.cons_val_one, envelopeCompletionOneFormCoord_differential]

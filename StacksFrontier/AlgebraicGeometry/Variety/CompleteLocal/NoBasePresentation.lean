@@ -263,11 +263,10 @@ private noncomputable def closedPointStalkEquiv :
     (Spec (.of liftedExampleRing)).presheaf.stalk
       counterexamplePointSpec ≃+* liftedExampleRing := by
   let m : Ideal liftedExampleRing := counterexamplePointSpec.asIdeal
-  let e : Localization.AtPrime m ≃ₐ[liftedExampleRing] liftedExampleRing :=
-    IsLocalization.algEquiv m.primeCompl (Localization.AtPrime m) liftedExampleRing
+  let e := IsLocalization.algEquiv m.primeCompl (Localization.AtPrime m) liftedExampleRing
   let eStalk := (Spec.stalkIso (.of liftedExampleRing)
     counterexamplePointSpec).commRingCatIsoToRingEquiv
-  exact eStalk.trans e.toRingEquiv
+  exact eStalk.trans e
 
 /-- Under the identification of the stalk with the ring, the structure morphism sends the
 variable to the image of the lifted ground-field map. -/
@@ -344,7 +343,8 @@ private theorem stalk_groundFieldMap_parameter :
           (ULift.up (RatFunc.X : counterexampleField))) := congrArg closedPointStalkEquiv hval
     _ = _ := by
       change (IsLocalization.algEquiv counterexamplePointSpec.asIdeal.primeCompl
-          (Localization.AtPrime counterexamplePointSpec.asIdeal) liftedExampleRing).toRingEquiv
+          (Localization.AtPrime counterexamplePointSpec.asIdeal) liftedExampleRing :
+            Localization.AtPrime counterexamplePointSpec.asIdeal ≃+* liftedExampleRing)
         ((Spec.stalkIso (.of liftedExampleRing) counterexamplePointSpec).commRingCatIsoToRingEquiv
           ((CommRingCat.Hom.hom
             (CommRingCat.ofHom liftedGroundFieldMap ≫

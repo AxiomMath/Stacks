@@ -201,13 +201,9 @@ public noncomputable def henselizationTower (R : Type u) [CommRing R] [IsLocalRi
       (Classical.choice (Cardinal.lift_mk_le'.mp ?_)).injective
     refine (Algebra.IsAlgebraic.lift_cardinalMk_le_max (ResidueField R) κsep).trans ?_
     simp [Cardinal.mk_sum, Cardinal.lift_add]
-  letI : Algebra (ResidueField R) (Shrink.{u} κsep) :=
-    ((Shrink.ringEquiv κsep).symm.toRingHom.comp
-      (algebraMap (ResidueField R) κsep)).toAlgebra
   have hShrinkAlg (x : ResidueField R) : algebraMap (ResidueField R) (Shrink.{u} κsep) x =
       (Shrink.ringEquiv κsep).symm (algebraMap (ResidueField R) κsep x) := rfl
-  let eShrink : Shrink.{u} κsep ≃ₐ[ResidueField R] κsep :=
-    { Shrink.ringEquiv κsep with commutes' := fun x => by rw [hShrinkAlg]; simp }
+  let eShrink : Shrink.{u} κsep ≃ₐ[ResidueField R] κsep := Shrink.algEquiv (ResidueField R) κsep
   letI : IsSepClosed κsep := IsSepClosure.sep_closed (ResidueField R)
   letI : IsSepClosed (Shrink.{u} κsep) := IsSepClosed.of_ringEquiv eShrink.toRingEquiv
   letI : IsSepClosure (ResidueField R) (Shrink.{u} κsep) :=

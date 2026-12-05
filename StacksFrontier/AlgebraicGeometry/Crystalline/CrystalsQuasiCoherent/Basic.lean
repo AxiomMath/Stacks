@@ -114,7 +114,7 @@ public lemma completionComparison_composite_smul
   have hsource : (r • Fadd x).val n = a • (Fadd x).val n := by
     rw [AdicCompletion.smul_eval,
       AdicCompletion.val_smul_eq_evalₐ_smul, ← ha]
-    induction (Fadd x).val n using Quotient.inductionOn' with
+    induction (Fadd x).val n using Quotient.inductionOn with
     | _ y => rfl
   calc
     hcmp.fromCompletionAt e ((r • x).val n) =

@@ -49,7 +49,6 @@ the sign `(-1)^p` appears only in the differential of the tensor product.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CochainComplex CochainComplex.HomComplex MonoidalCategory TensorProduct
 
 variable {R : Type*} [CommRing R]

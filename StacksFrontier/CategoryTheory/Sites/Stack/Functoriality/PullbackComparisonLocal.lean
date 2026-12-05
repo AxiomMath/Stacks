@@ -52,10 +52,12 @@ those.
 
 ## Implementation notes
 
-The chosen pullback `φ^* F(x)` and the value of `B(F)` at `Q(V, x, φ)` are definitionally equal
-but not syntactically so, so a rewrite whose pattern mentions one of them is matched against the
-other at `implicit` transparency and fails. The two identities `B(F)(Q(f)) = φ^* F(f)` and
-`eqToHom _ = 𝟙` that cross this boundary are therefore applied in term mode.
+The localization `u_p 𝒮` is opaque, so the value of `B(F)` at `Q(V, x, φ)` is the chosen pullback
+`φ^* F(x)` only through the equality of functors
+`CategoryTheory.PullbackAdjunction.leftToRight_fac`, not definitionally. Accordingly
+`CategoryTheory.PullbackAdjunction.leftToRight_map_Q_map` is an equality of arrows, and a
+morphism between two values of `B(F)` is read between the chosen pullbacks through the object
+equalities of `leftToRight_fac`.
 
 ## References
 
@@ -205,24 +207,18 @@ variable (hFsc : ∀ {x y : 𝒮} (α : x ⟶ y), p.IsStronglyCartesian (p.map �
     q.IsStronglyCartesian ((p ⋙ u).map α) (F.map α))
 
 /-- `B(F)` on the image in `u_p 𝒮` of a morphism of `u_pp 𝒮` is the morphism of chosen pullbacks
-that it induces. -/
+that it induces. The localization is opaque, so the value of `B(F)` at `Q(Z)` is
+`leftToRightObj Z` only up to `CategoryTheory.PullbackAdjunction.leftToRight_fac`, and this is an
+equality of arrows. -/
 theorem leftToRight_map_Q_map {Z Z' : Comma (𝟭 𝒟) (p ⋙ u)} (f : Z ⟶ Z') :
-    (leftToRight p u q F hF hFsc).map ((Comma.idBaseStronglyCartesian p u).Q.map f) =
-      leftToRightHom p u q F hF f := by
-  have h := Functor.congr_hom (leftToRight_fac p u q F hF hFsc) f
-  have e₁ : eqToHom (Functor.congr_obj (leftToRight_fac p u q F hF hFsc) Z) =
-      𝟙 ((leftToRight p u q F hF hFsc).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z)) :=
-    eqToHom_refl _ _
-  have e₂ : eqToHom (Functor.congr_obj (leftToRight_fac p u q F hF hFsc) Z').symm =
-      𝟙 (leftToRightObj p u q F hF Z') := eqToHom_refl _ _
-  refine Eq.trans h ?_
-  rw [e₁, e₂]
-  exact (Category.id_comp _).trans (Category.comp_id _)
+    Arrow.mk ((leftToRight p u q F hF hFsc).map ((Comma.idBaseStronglyCartesian p u).Q.map f)) =
+      Arrow.mk (leftToRightHom p u q F hF f) :=
+  congrArg (fun G ↦ Arrow.mk (G.map f)) (leftToRight_fac p u q F hF hFsc)
 
 /-- Every object of `u_p 𝒮` is the image of an object of `u_pp 𝒮`. -/
 private lemma exists_Q_obj_eq (B : Comma.pullbackLocalization p u) :
     ∃ Z, (Comma.idBaseStronglyCartesian p u).Q.obj Z = B :=
-  ⟨_, (Localization.Construction.objEquiv (Comma.idBaseStronglyCartesian p u)).apply_symm_apply B⟩
+  ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ B⟩
 
 /-- The chosen cartesian morphism of a fibred category over `f` is strongly cartesian over
 `p.map f`, in the sense of `stronglyCartesianOver`. -/
@@ -292,9 +288,10 @@ theorem locallyEqual_of_leftToRight_map_eq (K : GrothendieckTopology 𝒟)
   have hsiso : IsIso ((Comma.idBaseStronglyCartesian p u).Q.map s) :=
     Localization.inverts _ (Comma.idBaseStronglyCartesian p u) _ hs
   -- The two numerators have the same image under `B(F)`.
-  have hnum : leftToRightHom p u q F hF h₁ = leftToRightHom p u q F hF h₂ := by
-    rw [← leftToRight_map_Q_map p u q F hF hFsc, ← leftToRight_map_Q_map p u q F hF hFsc,
-      ← e₁, ← e₂, Functor.map_comp, Functor.map_comp, h]
+  have hnum : leftToRightHom p u q F hF h₁ = leftToRightHom p u q F hF h₂ :=
+    (Arrow.mk_inj _ _).1 <| by
+      rw [← leftToRight_map_Q_map p u q F hF hFsc, ← leftToRight_map_Q_map p u q F hF hFsc,
+        ← e₁, ← e₂, Functor.map_comp, Functor.map_comp, h]
   have hleft : h₁.left = h₂.left := left_eq_of_leftToRightHom_eq p u q F hF h₁ h₂ hnum
   have hfac : leftToRightMap p u q F hF Z₀ ≫ F.map h₁.right =
       leftToRightMap p u q F hF Z₀ ≫ F.map h₂.right := by
@@ -308,7 +305,7 @@ theorem locallyEqual_of_leftToRight_map_eq (K : GrothendieckTopology 𝒟)
         Z₀.left := Comma.pullbackProj_obj p u Z₀
     refine Functor.LocallyEqual.of_isStronglyCartesian ?_
       (R := Sieve.pullback (eqToHom hZ₀) T) (K.pullback_stable _ hT) ?_
-    · rw [Comma.pullbackProj_map, Comma.pullbackProj_map, hleft]
+    · exact (Arrow.mk_inj _ _).1 (by rw [Comma.pullbackProj_map, Comma.pullbackProj_map, hleft])
     intro V₁ β hβ w φ hφ
     have hβ' : T.arrows (β ≫ eqToHom hZ₀) := hβ
     obtain ⟨x₁, e, φ₁, he, hwe, heq⟩ := hspec hβ'
@@ -362,7 +359,13 @@ theorem exists_covering_leftToRight_map_comp (K : GrothendieckTopology 𝒟)
   obtain ⟨Z, rfl⟩ := exists_Q_obj_eq p u A
   have hZ : (Comma.pullbackProj p u).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z) = Z.left :=
     Comma.pullbackProj_obj p u Z
-  set θ₀ : leftToRightObj p u q F hF Z ⟶ leftToRightObj p u q F hF Z' := θ with hθ₀
+  -- `θ`, read between the chosen pullbacks.
+  have hZo : (leftToRight p u q F hF hFsc).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z) =
+      leftToRightObj p u q F hF Z := Functor.congr_obj (leftToRight_fac p u q F hF hFsc) Z
+  have hZo' : (leftToRight p u q F hF hFsc).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z') =
+      leftToRightObj p u q F hF Z' := Functor.congr_obj (leftToRight_fac p u q F hF hFsc) Z'
+  set θ₀ : leftToRightObj p u q F hF Z ⟶ leftToRightObj p u q F hF Z' :=
+    eqToHom hZo.symm ≫ θ ≫ eqToHom hZo' with hθ₀
   obtain ⟨T, hT, hspec⟩ := hfull Z (θ₀ ≫ leftToRightMap p u q F hF Z')
   refine ⟨Sieve.pullback (eqToHom hZ) T, K.pullback_stable _ hT, ?_⟩
   intro w ρ hρ
@@ -419,8 +422,12 @@ theorem exists_covering_leftToRight_map_comp (K : GrothendieckTopology 𝒟)
   rw [← hεfac, Functor.map_comp]
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine congrArg (fun z => (leftToRight p u q F hF hFsc).map ε ≫ z) ?_
-  rw [leftToRight_map_Q_map p u q F hF hFsc, leftToRight_map_Q_map p u q F hF hFsc]
-  exact hkey
+  obtain ⟨_, _, h₁⟩ := (Arrow.mk_eq_mk_iff _ _).1
+    (leftToRight_map_Q_map p u q F hF hFsc (commaHomOf p u Z e β φ₁ hwe))
+  obtain ⟨_, _, h₂⟩ := (Arrow.mk_eq_mk_iff _ _).1
+    (leftToRight_map_Q_map p u q F hF hFsc (commaHomOf p u Z' α (β ≫ ψ) φ₁ hwα'))
+  rw [h₁, h₂, ← hkey, hθ₀]
+  simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
 include hFsc in
 omit [HasNonemptyFiniteLimits 𝒞] in

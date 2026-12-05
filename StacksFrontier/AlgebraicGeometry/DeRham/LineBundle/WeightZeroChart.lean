@@ -328,7 +328,7 @@ attribute [local instance] isScalarTower
 /-- **The affine local model of `L^⋆` over a base chart**, as an isomorphism of
 `Γ(X, U)`-algebras `Γ(X, U)[T;T⁻¹] ≃ Γ(L^⋆, π⁻¹U)`. -/
 def equiv : LaurentPolynomial c.A ≃ₐ[c.A] c.B :=
-  AlgEquiv.ofRingEquiv (f := c.chart.sectionsRingEquiv) fun a => by
+  AlgEquiv.ofCommutes c.chart.sectionsRingEquiv fun a => by
     rw [LaurentPolynomial.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
       Situation.LaurentChart.sectionsRingEquiv_apply,
       Situation.LaurentChart.hom_C, D.laurentSectionsIso_hom_laurentStructureHom c.U a]

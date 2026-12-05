@@ -164,7 +164,7 @@ noncomputable def coalgebraOfComulMem : Coalgebra k B where
     apply TensorProduct.map_injective_of_flat_flat B.val.toLinearMap
       (TensorProduct.map B.val.toLinearMap B.val.toLinearMap) Subtype.val_injective
       B.injective_tensorProductMap_val
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     rw [map_assoc_rTensor, map_lTensor, map_comulOfMem]
     exact coassoc_apply _
   rTensor_counit_comp_comul := by

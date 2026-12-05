@@ -100,7 +100,7 @@ theorem pushforwardComparisonQ_singleShift (M : SheafOfModules.{u} (structureShe
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) n).obj ((modulePushforward f).obj M)) :=
             by
     simp [DerivedCategory.singleFunctors]
-  exact Stacks.GradedTargetChase.singleShift_chase (pushforwardComplex f) DerivedCategory.Q
+  refine Stacks.GradedTargetChase.singleShift_chase (pushforwardComplex f) DerivedCategory.Q
       DerivedCategory.Q
     (derivedPushforward f) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ F1 F2 F3
     ((derivedPushforwardSingleIso f).hom_inv_id_app M)
@@ -110,9 +110,13 @@ theorem pushforwardComparisonQ_singleShift (M : SheafOfModules.{u} (structureShe
     (Functor.commShiftIso_hom_naturality DerivedCategory.Q
       ((HomologicalComplex.singleMapHomologicalComplex (modulePushforward f) (ComplexShape.up ℤ)
         0).hom.app M) n)
-    F5 ((DerivedCategory.Q.commShiftIso n).hom_inv_id_app _) F6 F7
+    F5 ((DerivedCategory.Q.commShiftIso n).hom_inv_id_app _) F6 ?_
     (Functor.commShiftIso_hom_naturality DerivedCategory.Q
       ((HomologicalComplex.singleMapHomologicalComplex (StacksDraft.KFlat.modulePushforward f)
         (ComplexShape.up ℤ) n).hom.app M) (2 * n))
+  -- `F7` is given against the goal left once the application is elaborated: as an argument it
+  -- is checked while the morphisms that only the goal fixes are still open, and that check
+  -- exhausts the heartbeat budget.
+  exact F7
 
 end Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces

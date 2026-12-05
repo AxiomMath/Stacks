@@ -232,7 +232,7 @@ private theorem map_right_of_isHomLift_id {C D : Type*} [Category C] [Category D
   subst ha
   have h := congrArg (fun φ => φ.right)
     (IsHomLift.fac' (Under.post q) (𝟙 ((Under.post q).obj a)) g)
-  simp only [Under.comp_right, Under.eqToHom_right, Category.id_comp] at h
+  simp only [Under.comp_right, Under.eqToHom_right, Under.eqToHom_right hb, Category.id_comp] at h
   rw [h, eqToHom_trans, eqToHom_trans]
 
 /-- A morphism of lifts lies over the identity of `T'`. -/
@@ -269,8 +269,8 @@ private theorem isHomLift_id_of_map_right {C D : Type*} [Category C] [Category D
       eqToHom (congrArg Comma.right ha)) :
     (Under.post q).IsHomLift (𝟙 V) g :=
   IsHomLift.of_commsq (Under.post q) (𝟙 V) g ha hb (Under.UnderMorphism.ext (by
-    rw [Under.comp_right, Under.comp_right, Under.eqToHom_right, Under.eqToHom_right,
-      Under.id_right, Category.comp_id]
+    rw [Under.comp_right, Under.comp_right, Under.eqToHom_right hb.symm,
+      Under.eqToHom_right ha.symm, Under.id_right, Category.comp_id]
     exact h))
 
 /-- For equalities `e : U = W` and `e' : V = W`, the equation

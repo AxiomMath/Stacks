@@ -196,7 +196,7 @@ private theorem essFP_of_surjective_of_fg_ker {B : Type v} {S : Type w} [CommRin
   have : Algebra.FinitePresentation B (B ⧸ RingHom.ker g) :=
     Algebra.FinitePresentation.quotient hfg
   let e : (B ⧸ RingHom.ker g) ≃ₐ[B] S :=
-    { RingHom.quotientKerEquivOfSurjective hsurj with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (RingHom.quotientKerEquivOfSurjective hsurj) fun _ => rfl
   have : Algebra.FinitePresentation B S := Algebra.FinitePresentation.equiv e
   have : IsLocalization (⊥ : Submonoid S) S := IsLocalization.of_le_isUnit bot_le
   exact essFP_reuniverse (R := B) (T := S) S (⊥ : Submonoid S)

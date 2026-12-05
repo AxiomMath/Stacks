@@ -18,11 +18,11 @@ open LinearMap Submodule
 
 universe u
 
--- `Tor_iso_Tor'.fromLeftDerivedZero_natTrans`, `Tor_iso_Tor'.zeroIso`,
--- `lesShift.phi_preservesZeroMorphisms` and `lesShift.comp_naturality` rewrite through
--- `ModuleCat`/`Functor.leftDerived` bundling, which only unfolds with relaxed defeq transparency.
-set_option backward.isDefEq.respectTransparency false
+-- The declarations below that rewrite through `ModuleCat`/`Functor.leftDerived` bundling, which
+-- only unfolds with relaxed defeq transparency, carry
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
 variable (R : Type u) [CommRing R]

@@ -122,8 +122,6 @@ end EtaleNeighborhood
 
 end Ideal
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 namespace Ideal.EtaleNeighborhood
 
 variable {R : Type u} [CommRing R] {p : Ideal R} [p.IsPrime]

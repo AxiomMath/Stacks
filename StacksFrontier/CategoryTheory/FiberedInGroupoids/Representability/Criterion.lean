@@ -79,7 +79,6 @@ representing equivalences; see its docstring.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory
 
 namespace StacksRepresentableCFG
@@ -796,7 +795,7 @@ noncomputable def counitIso {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
   refine NatIso.ofComponents
     (fun t => Over.isoMk (eqToIso (repr p hrep t).property) ?_) ?_
   · -- the `.w` triangle
-    simp only [eqToIso.hom, Functor.id_obj]
+    simp only [Functor.id_obj]
     change eqToHom (repr p hrep t).property ≫ t.hom =
         hrep.equiv (p.obj (repr p hrep t).val) (IsoClass.mk p ⟨(repr p hrep t).val, rfl⟩)
     rw [counit_transport hset hrep (repr p hrep t), repr_equiv]

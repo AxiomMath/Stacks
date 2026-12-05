@@ -143,7 +143,7 @@ theorem baseChangeCone_π_comp_fst {R' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
         stageBaseChangeSystemFst B S hS D i r' j =
       pullback.fst (limit.π D i) r' ≫ limit.π D j.left := by
   dsimp [stageBaseChangeSystemFst, Over.pullback, Over.post, Cone.overPost]
-  simp only [Over.homMk_left, pullback.lift_fst]
+  simp only [pullback.lift_fst]
 
 /-- The projection of a member of the system of base changes to its stage, as a morphism of
 algebraic spaces. -/

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Chow.Vocabulary
 
 /-!

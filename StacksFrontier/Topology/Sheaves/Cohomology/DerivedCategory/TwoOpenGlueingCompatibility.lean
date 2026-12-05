@@ -61,7 +61,7 @@ theorem restrictEqIso_trans {W : RingedSpace.{u, u}} {f g k : W ⟶ X}
     restrictEqIso (hf.trans hg.symm) = restrictEqIso hf ≪≫ (restrictEqIso hg).symm := by
   cases hg
   cases hf
-  rfl
+  simp [restrictEqIso]
 
 open Stacks.Cohomology.GlueingComplexes in
 /-- **The overlap comparison of [Stacks, Tag 08DG] at two opens of a space factors through the

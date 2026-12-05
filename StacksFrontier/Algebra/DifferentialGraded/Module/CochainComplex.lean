@@ -107,7 +107,7 @@ def Hom.toCochainMap {M N : DifferentialGradedModule.{u, v, w} A} (f : Hom M N) 
   CochainComplex.ofHom (fun n ↦ ModuleCat.ofHom (f.gradedMap n)) (fun n ↦ by
     simp only [toCochainComplex_d]
     ext x; apply Subtype.ext
-    exact (LinearMap.congr_fun f.map_d (x : M.grading n).val).symm)
+    exact LinearMap.congr_fun f.map_d (x : M.grading n).val)
 
 /-- The degree-`n` component of `Hom.toCochainMap` is `Hom.gradedMap`. -/
 @[simp] theorem Hom.toCochainMap_f {M N : DifferentialGradedModule.{u, v, w} A}

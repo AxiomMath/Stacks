@@ -226,7 +226,7 @@ private lemma flat_quotient_of_surjective_square
   have : Module.Flat (A ⧸ I) C := RingHom.Flat.of_bijective e.bijective
   have : Module.Flat C D := hq
   have : Module.Flat (A ⧸ I) D := Module.Flat.trans (A ⧸ I) C D
-  let rA : B →ₐ[A] D := ⟨r, fun a => DFunLike.congr_fun hw a⟩
+  let rA : B →ₐ[A] D := { r with commutes' := fun a => DFunLike.congr_fun hw a }
   have hker : rA.toLinearMap.ker = I • (⊤ : Submodule A B) := by
     rw [Ideal.smul_top_eq_map, ← hk]
     rfl

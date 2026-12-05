@@ -180,8 +180,8 @@ private theorem essFiniteType_of_fieldEquivs
   let : Algebra F L := b.toAlgebra
   let : Algebra k L := (b.comp e.toRingHom).toAlgebra
   have : IsScalarTower k F L := IsScalarTower.of_algebraMap_eq' rfl
-  let qAlg : K ≃ₐ[k] L := AlgEquiv.ofRingEquiv (f := q) fun x ↦ (RingHom.congr_fun he x).symm
-  let eAlg : k ≃ₐ[k] F := AlgEquiv.ofRingEquiv (f := e) (fun _ ↦ rfl)
+  let qAlg : K ≃ₐ[k] L := AlgEquiv.ofCommutes q fun x ↦ (RingHom.congr_fun he x).symm
+  let eAlg : k ≃ₐ[k] F := AlgEquiv.ofCommutes e (fun _ ↦ rfl)
   have : Algebra.EssFiniteType k F :=
     Algebra.EssFiniteType.of_surjective eAlg.toAlgHom eAlg.surjective
   exact (Algebra.EssFiniteType.comp_iff k F L).mp

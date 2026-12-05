@@ -411,9 +411,7 @@ private theorem nonempty_stalk_quotient_algEquiv
   let y : I.subscheme := ⟨x, hx⟩
   let := stalkAlgebra (I.subschemeι ≫ f) y
   obtain ⟨e, he⟩ := exists_subscheme_stalk_quotientEquiv I U y hxU
-  exact ⟨{
-    __ := e
-    commutes' a := (he _).trans (stalkMap_algebraMap f I.subschemeι y a) }⟩
+  exact ⟨AlgEquiv.ofCommutes e fun a => (he _).trans (stalkMap_algebraMap f I.subschemeι y a)⟩
 
 private theorem localDegree_eq_finrank_quotient
     {k : Type u} [Field k] {X : Scheme.{u}}

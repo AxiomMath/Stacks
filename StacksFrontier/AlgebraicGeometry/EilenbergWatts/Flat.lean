@@ -66,7 +66,7 @@ instance (M : ModuleCat.{u} R) : IsDirectedOrder (FGSub M) where
 instance (M : ModuleCat.{u} R) : Nonempty (FGSub M) := ⟨⟨⊥, Submodule.fg_bot⟩⟩
 
 /-- The finitely generated submodules of a module form a filtered category. -/
-instance (M : ModuleCat.{u} R) : IsFiltered (FGSub M) := isFiltered_of_directed_le_nonempty _
+instance (M : ModuleCat.{u} R) : IsFiltered (FGSub M) := inferInstance
 
 /-- The diagram of the finitely generated submodules of `M`, with the inclusions as transition
 maps. -/

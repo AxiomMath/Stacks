@@ -35,7 +35,6 @@ the derived category `D(R)`.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory Matrix
 
 noncomputable section

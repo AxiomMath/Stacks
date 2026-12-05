@@ -311,10 +311,10 @@ public theorem isSheaf_factorPresheaf (n : ℤ) :
   refine (TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing _).mpr fun ι U sf hsf => ?_
   have hc : TopCat.Presheaf.IsCompatible X.presheaf U fun i => (sf i).val :=
     fun i j => congrArg Subtype.val (hsf i j)
-  obtain ⟨s, hs, hsu⟩ := presheaf_existsUnique_gluing U (iSup U) (fun i => Opens.leSupr U i)
+  obtain ⟨s, hs, hsu⟩ := presheaf_existsUnique_gluing U (iSup U) (fun i => Opens.leISup U i)
     le_rfl _ hc
   have hmem : globalRes (E.e n) (iSup U) * s = s := by
-    refine presheaf_eq_of_locally_eq U (iSup U) (fun i => Opens.leSupr U i) le_rfl _ _
+    refine presheaf_eq_of_locally_eq U (iSup U) (fun i => Opens.leISup U i) le_rfl _ _
       fun i => ?_
     rw [map_mul, map_globalRes, hs i]
     exact E.mem_corner n (sf i)

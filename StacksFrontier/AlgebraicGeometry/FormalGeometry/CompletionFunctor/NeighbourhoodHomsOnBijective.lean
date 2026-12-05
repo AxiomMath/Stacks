@@ -65,8 +65,8 @@ theorem nbhdHomComparisonOn_bijective_of_forall
   let eF : restrictCoherentModules V.openSet.ι F' ≅ F := ObjectProperty.isoMk _ eF₀
   refine nbhdHomComparisonOn_bijective_of_sectionsEquiv V G' F' G F eG eF
     (fun W => (internalHomRestrictOpenSectionsEquiv G₀ F'.obj V.openSet W.right.openSet
-      W.hom.down).trans (transportSectionEquiv ((ObjectProperty.ι _).mapIso eG.symm)
-        ((ObjectProperty.ι _).mapIso eF) (Under.preimageOpen V W))) ?_ ?_ (hU G' F' hF')
+      W.hom.down).trans (transportSectionEquiv eG₀.symm eF₀ (Under.preimageOpen V W)))
+    ?_ ?_ (hU G' F' hF')
   · intro W₁ W₂ g s
     rfl
   · intro W s T hT y

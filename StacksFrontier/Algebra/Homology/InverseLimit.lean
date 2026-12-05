@@ -568,7 +568,7 @@ universe u v w w'
 @[implicit_reducible]
 noncomputable def belowInclusion (α : Ordinal.{u}) (β : α.ToType) :
     {γ : α.ToType // γ < β} ⥤ α.ToType :=
-  Monotone.functor (Subtype.mono_coe _)
+  Monotone.functor (Subtype.val_monotone _)
 
 /-- The `n`-th degree of an inverse system of cochain complexes, as an inverse
 system of abelian groups. -/
@@ -598,7 +598,7 @@ variable {J : Type u} [LinearOrder J]
 /-- The inclusion functor of `{i // i < j}` into a linear order `J`. -/
 @[implicit_reducible]
 def lowerIncl (j : J) : {i : J // i < j} ⥤ J :=
-  Monotone.functor (Subtype.mono_coe _)
+  Monotone.functor (Subtype.val_monotone _)
 
 section Cone
 

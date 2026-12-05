@@ -135,6 +135,13 @@ theorem serreQuotientPlusToSerreQuotient_fac :
       plusInclusion 𝒜 ⋙ (serreQuotientW 𝒜 𝒮).Q :=
   Localization.Construction.fac _ _
 
+/-- `serreQuotientPlusToSerreQuotient` lifts the inclusion `D⁺_𝒜(A) ⥤ D_𝒜(A)` followed by the
+localization functor of `D_𝒜(A)`. -/
+instance liftingSerreQuotientPlusToSerreQuotient :
+    Localization.Lifting (serreQuotientWPlus 𝒜 𝒮).Q (serreQuotientWPlus 𝒜 𝒮)
+      (plusInclusion 𝒜 ⋙ (serreQuotientW 𝒜 𝒮).Q) (serreQuotientPlusToSerreQuotient 𝒜 𝒮) :=
+  Localization.liftingConstructionLift _ _
+
 variable [𝒜.IsWeakSerreClass] [𝒮.IsWeakSerreClass]
 
 omit [𝒮.IsWeakSerreClass] in
@@ -194,11 +201,12 @@ theorem hasPointwiseLeftDerivedFunctor_of_hasColocalizations {H : Type*} [Catego
 end Single
 
 /-- On the image of a morphism under the localization functor, the functor lifted through
-`CategoryTheory.Localization.Construction` acts as the functor it was lifted from. -/
+`CategoryTheory.Localization.Construction` acts as the functor it was lifted from, as an equality
+of arrows: the source and target agree only propositionally (`Localization.Construction.fac`). -/
 theorem constructionLift_map_Q {C D : Type*} [Category* C] [Category* D] {W : MorphismProperty C}
     (G : C ⥤ D) (hG : W.IsInvertedBy G) {X Y : C} (f : X ⟶ Y) :
-    (Localization.Construction.lift G hG).map (W.Q.map f) = G.map f :=
-  (rfl : _ = 𝟙 _ ≫ G.map f).trans (Category.id_comp _)
+    Arrow.mk ((Localization.Construction.lift G hG).map (W.Q.map f)) = Arrow.mk (G.map f) :=
+  congrArg (fun F => Arrow.mk (F.map f)) (Localization.Construction.fac G hG)
 
 section Pullback
 
@@ -345,6 +353,27 @@ def serreQuotientPushforwardPlus :
     (serreQuotientWPlus 𝒜₂ 𝒮₂).Localization ⥤ (serreQuotientWPlus 𝒜₁ 𝒮₁).Localization :=
   Localization.Construction.lift _ (derivedCategoryBInPlusMap_inverts hR𝒜 hR𝒮)
 
+/-- `serreQuotientPushforwardPlus` lifts `R⁺` followed by the localization functor of
+`D⁺_{𝒜₁}(A₁)`. -/
+instance liftingSerreQuotientPushforwardPlus :
+    Localization.Lifting (serreQuotientWPlus 𝒜₂ 𝒮₂).Q (serreQuotientWPlus 𝒜₂ 𝒮₂)
+      (derivedCategoryBInPlusMap R hR𝒜 ⋙ (serreQuotientWPlus 𝒜₁ 𝒮₁).Q)
+      (serreQuotientPushforwardPlus R hR𝒜 hR𝒮) :=
+  Localization.liftingConstructionLift _ _
+
+/-- `Rq` followed by `j₁` on the image of the quotient functor:
+`j₁ (Rq (q⁺ H)) ≅ q (R⁺ H)`. -/
+def serreQuotientPushforwardPlusCompIso :
+    (serreQuotientWPlus 𝒜₂ 𝒮₂).Q ⋙ serreQuotientPushforwardPlus R hR𝒜 hR𝒮 ⋙
+        serreQuotientPlusToSerreQuotient 𝒜₁ 𝒮₁ ≅
+      derivedCategoryBInPlusMap R hR𝒜 ⋙ plusInclusion 𝒜₁ ⋙ (serreQuotientW 𝒜₁ 𝒮₁).Q :=
+  Functor.isoWhiskerRight (Localization.Lifting.iso (serreQuotientWPlus 𝒜₂ 𝒮₂).Q
+      (serreQuotientWPlus 𝒜₂ 𝒮₂) (derivedCategoryBInPlusMap R hR𝒜 ⋙ (serreQuotientWPlus 𝒜₁ 𝒮₁).Q)
+      (serreQuotientPushforwardPlus R hR𝒜 hR𝒮)) (serreQuotientPlusToSerreQuotient 𝒜₁ 𝒮₁) ≪≫
+    Functor.isoWhiskerLeft (derivedCategoryBInPlusMap R hR𝒜)
+      (Localization.Lifting.iso (serreQuotientWPlus 𝒜₁ 𝒮₁).Q (serreQuotientWPlus 𝒜₁ 𝒮₁)
+        (plusInclusion 𝒜₁ ⋙ (serreQuotientW 𝒜₁ 𝒮₁).Q) (serreQuotientPlusToSerreQuotient 𝒜₁ 𝒮₁))
+
 /-- The counit of `L⁺ ⊣ R⁺`, read on `D⁺_{𝒜₂}(A₂)` as a natural transformation
 `incl ∘ R⁺ ⋙ L ⟶ incl`. -/
 def derivedCategoryBPlusCounit :
@@ -354,40 +383,33 @@ def derivedCategoryBPlusCounit :
   naturality _ _ f := ObjectProperty.hom_ext _ (adj.plusCounit_naturality f.hom)
 
 /-- The natural transformation on representatives underlying
-`DerivedCategoryB.serreQuotientCounit`. -/
+`DerivedCategoryB.serreQuotientCounit`: on `H` it is
+`Lq(j₁(Rq(q⁺ H))) ≅ Lq(q(R⁺ H)) ⟶ q(L R⁺ H) ⟶ q(H) ≅ j₂(q⁺ H)`, the counit of the derived
+functor followed by the counit of `L⁺ ⊣ R⁺`. -/
 def serreQuotientCounitAux :
     (serreQuotientWPlus 𝒜₂ 𝒮₂).Q ⋙ serreQuotientPushforwardPlus R hR𝒜 hR𝒮 ⋙
         serreQuotientPlusToSerreQuotient 𝒜₁ 𝒮₁ ⋙ serreQuotientDerivedPullback L hL hres ⟶
-      (serreQuotientWPlus 𝒜₂ 𝒮₂).Q ⋙ serreQuotientPlusToSerreQuotient 𝒜₂ 𝒮₂ where
-  app H := (serreQuotientDerivedPullbackCounit L hL hres).app
-      ((plusInclusion 𝒜₁).obj ((derivedCategoryBInPlusMap R hR𝒜).obj H)) ≫
-    (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((derivedCategoryBPlusCounit adj hL hR𝒜).app H)
-  naturality H H' f := by
-    have h₁₂ : (serreQuotientPlusToSerreQuotient 𝒜₁ 𝒮₁).map
-        ((serreQuotientPushforwardPlus R hR𝒜 hR𝒮).map ((serreQuotientWPlus 𝒜₂ 𝒮₂).Q.map f)) =
-        (serreQuotientW 𝒜₁ 𝒮₁).Q.map ((plusInclusion 𝒜₁).map
-          ((derivedCategoryBInPlusMap R hR𝒜).map f)) :=
-      (congrArg (serreQuotientPlusToSerreQuotient 𝒜₁ 𝒮₁).map
-        (constructionLift_map_Q _ _ f)).trans (constructionLift_map_Q _ _ _)
-    have h₃ : (serreQuotientPlusToSerreQuotient 𝒜₂ 𝒮₂).map ((serreQuotientWPlus 𝒜₂ 𝒮₂).Q.map f) =
-        (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((plusInclusion 𝒜₂).map f) :=
-      constructionLift_map_Q _ _ f
-    have h₄ := (serreQuotientDerivedPullbackCounit (𝒮₂ := 𝒮₂) L hL hres).naturality
-      ((plusInclusion 𝒜₁).map ((derivedCategoryBInPlusMap R hR𝒜).map f))
-    have h₅ := (derivedCategoryBPlusCounit adj hL hR𝒜).naturality f
-    dsimp only [Functor.comp_map, Functor.comp_obj] at h₄ h₅ ⊢
-    rw [h₁₂, h₃]
-    have k : (serreQuotientDerivedPullback L hL hres).map ((serreQuotientW 𝒜₁ 𝒮₁).Q.map
-        ((plusInclusion 𝒜₁).map ((derivedCategoryBInPlusMap R hR𝒜).map f))) ≫
+      (serreQuotientWPlus 𝒜₂ 𝒮₂).Q ⋙ serreQuotientPlusToSerreQuotient 𝒜₂ 𝒮₂ :=
+  Functor.whiskerRight (serreQuotientPushforwardPlusCompIso hR𝒜 hR𝒮).hom
+      (serreQuotientDerivedPullback L hL hres) ≫
+    Functor.whiskerLeft (derivedCategoryBInPlusMap R hR𝒜 ⋙ plusInclusion 𝒜₁)
+      (serreQuotientDerivedPullbackCounit L hL hres) ≫
+    Functor.whiskerRight (derivedCategoryBPlusCounit adj hL hR𝒜) (serreQuotientW 𝒜₂ 𝒮₂).Q ≫
+    (Localization.Lifting.iso (serreQuotientWPlus 𝒜₂ 𝒮₂).Q (serreQuotientWPlus 𝒜₂ 𝒮₂)
+      (plusInclusion 𝒜₂ ⋙ (serreQuotientW 𝒜₂ 𝒮₂).Q) (serreQuotientPlusToSerreQuotient 𝒜₂ 𝒮₂)).inv
+
+/-- The components of `serreQuotientCounitAux`. -/
+theorem serreQuotientCounitAux_app (H : (derivedCategoryBInPlus 𝒜₂).FullSubcategory) :
+    (serreQuotientCounitAux adj hL hres hR𝒜 hR𝒮).app H =
+      (serreQuotientDerivedPullback L hL hres).map
+          ((serreQuotientPushforwardPlusCompIso hR𝒜 hR𝒮).hom.app H) ≫
         (serreQuotientDerivedPullbackCounit L hL hres).app
-          ((plusInclusion 𝒜₁).obj ((derivedCategoryBInPlusMap R hR𝒜).obj H')) ≫
-        (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((derivedCategoryBPlusCounit adj hL hR𝒜).app H') =
-        ((serreQuotientDerivedPullbackCounit L hL hres).app
           ((plusInclusion 𝒜₁).obj ((derivedCategoryBInPlusMap R hR𝒜).obj H)) ≫
-        (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((derivedCategoryBPlusCounit adj hL hR𝒜).app H)) ≫
-          (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((plusInclusion 𝒜₂).map f) := by
-      rw [reassoc_of% h₄, ← Functor.map_comp, Category.assoc, ← Functor.map_comp, h₅]
-    exact k
+        (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((derivedCategoryBPlusCounit adj hL hR𝒜).app H) ≫
+        (Localization.Lifting.iso (serreQuotientWPlus 𝒜₂ 𝒮₂).Q (serreQuotientWPlus 𝒜₂ 𝒮₂)
+          (plusInclusion 𝒜₂ ⋙ (serreQuotientW 𝒜₂ 𝒮₂).Q)
+          (serreQuotientPlusToSerreQuotient 𝒜₂ 𝒮₂)).inv.app H :=
+  rfl
 
 /-- **The counit `c : Rq ⋙ j₁ ⋙ Lq ⟶ j₂`** through which the adjointness of **Stacks 07BE** is
 defined: on `B = q⁺(H)` it is `Lq(q(R⁺H)) ⟶ q(L R⁺ H) ⟶ q(H)`, the counit of the derived functor
@@ -403,7 +425,8 @@ def serreQuotientCounit :
 theorem serreQuotientCounit_app_Q (H : (derivedCategoryBInPlus 𝒜₂).FullSubcategory) :
     (serreQuotientCounit adj hL hres hR𝒜 hR𝒮).app ((serreQuotientWPlus 𝒜₂ 𝒮₂).Q.obj H) =
       (serreQuotientCounitAux adj hL hres hR𝒜 hR𝒮).app H :=
-  Localization.Construction.NatTransExtension.app_eq _ H
+  NatTrans.congr_app (Localization.Construction.whiskerLeft_natTransExtension
+    (serreQuotientCounitAux adj hL hres hR𝒜 hR𝒮)) H
 
 /-- The map underlying `DerivedCategoryB.serreQuotientHomEquiv`: `a ↦ Lq(a) ≫ c_B`. -/
 def serreQuotientHomMap (A : (serreQuotientW 𝒜₁ 𝒮₁).Localization)
@@ -483,13 +506,14 @@ theorem bijective_serreQuotientHomMap_of_leftOrthogonal
     have hm := (bijective_homMk M ((plusInclusion 𝒜₂).obj H)).comp
       (adj.unboundedHomEquiv E'.obj H.obj).symm.bijective
     exact (bijective_comp_left_of_isIso _).comp (hQ.comp hm)
-  have key : serreQuotientHomMap adj hL hres hR𝒜 hR𝒮
-      ((serreQuotientW 𝒜₁ 𝒮₁).Q.obj E') ((serreQuotientWPlus 𝒜₂ 𝒮₂).Q.obj H) ∘ ψ₁ = ψ₂ := by
+  let Φ : ((serreQuotientW 𝒜₁ 𝒮₁).Q.obj E' ⟶ (serreQuotientW 𝒜₁ 𝒮₁).Q.obj Y) →
+      ((serreQuotientDerivedPullback L hL hres).obj ((serreQuotientW 𝒜₁ 𝒮₁).Q.obj E') ⟶
+        (serreQuotientW 𝒜₂ 𝒮₂).Q.obj ((plusInclusion 𝒜₂).obj H)) := fun a =>
+    (serreQuotientDerivedPullback L hL hres).map a ≫
+      (serreQuotientDerivedPullbackCounit L hL hres).app Y ≫
+        (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((derivedCategoryBPlusCounit adj hL hR𝒜).app H)
+  have key : Φ ∘ ψ₁ = ψ₂ := by
     funext b
-    change (serreQuotientDerivedPullback L hL hres).map
-        ((serreQuotientW 𝒜₁ 𝒮₁).Q.map (ObjectProperty.homMk b : E' ⟶ Y)) ≫
-        (serreQuotientCounit adj hL hres hR𝒜 hR𝒮).app ((serreQuotientWPlus 𝒜₂ 𝒮₂).Q.obj H) = _
-    rw [serreQuotientCounit_app_Q]
     have h₄ := (serreQuotientDerivedPullbackCounit (𝒮₂ := 𝒮₂) L hL hres).naturality
       (ObjectProperty.homMk b : E' ⟶ Y)
     dsimp only [Functor.comp_map, Functor.comp_obj] at h₄
@@ -505,7 +529,20 @@ theorem bijective_serreQuotientHomMap_of_leftOrthogonal
       congr 2
     exact k
   rw [← key] at hψ₂
-  exact (Function.Bijective.of_comp_iff _ hψ₁).1 hψ₂
+  have hΦ := (Function.Bijective.of_comp_iff _ hψ₁).1 hψ₂
+  let θ := (serreQuotientPushforwardPlusCompIso hR𝒜 hR𝒮).app H
+  let e := ((Localization.Lifting.iso (serreQuotientWPlus 𝒜₂ 𝒮₂).Q (serreQuotientWPlus 𝒜₂ 𝒮₂)
+    (plusInclusion 𝒜₂ ⋙ (serreQuotientW 𝒜₂ 𝒮₂).Q)
+    (serreQuotientPlusToSerreQuotient 𝒜₂ 𝒮₂)).app H).symm
+  have hdecomp : serreQuotientHomMap adj hL hres hR𝒜 hR𝒮
+      ((serreQuotientW 𝒜₁ 𝒮₁).Q.obj E') ((serreQuotientWPlus 𝒜₂ 𝒮₂).Q.obj H) =
+      e.homToEquiv ∘ Φ ∘ θ.homToEquiv := by
+    funext a
+    simp only [serreQuotientHomMap, serreQuotientCounit_app_Q, serreQuotientCounitAux_app,
+      Function.comp_apply, Iso.homToEquiv_apply, Φ, θ, e, Y, Iso.app_hom, Iso.symm_hom, Iso.app_inv,
+      Functor.map_comp, Category.assoc]
+  rw [hdecomp]
+  exact e.homToEquiv.bijective.comp (hΦ.comp θ.homToEquiv.bijective)
 
 /-- `a ↦ Lq(a) ≫ c_B` is natural in `A`. -/
 theorem serreQuotientHomMap_comp {A A' : (serreQuotientW 𝒜₁ 𝒮₁).Localization} (e : A' ⟶ A)
@@ -523,9 +560,10 @@ and every `B` in `D⁺_{𝒜₂}(A₂)/D⁺_{𝒮₂}(A₂)`, `a ↦ Lq(a) ≫ c
 theorem bijective_serreQuotientHomMap (A : (serreQuotientW 𝒜₁ 𝒮₁).Localization)
     (B : (serreQuotientWPlus 𝒜₂ 𝒮₂).Localization) :
     Function.Bijective (serreQuotientHomMap adj hL hres hR𝒜 hR𝒮 A B) := by
-  obtain ⟨E, rfl⟩ := (Localization.Construction.objEquiv (serreQuotientW 𝒜₁ 𝒮₁)).surjective A
-  obtain ⟨H, rfl⟩ :=
-    (Localization.Construction.objEquiv (serreQuotientWPlus 𝒜₂ 𝒮₂)).surjective B
+  obtain ⟨E, rfl⟩ : ∃ E, (serreQuotientW 𝒜₁ 𝒮₁).Q.obj E = A :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ A⟩
+  obtain ⟨H, rfl⟩ : ∃ H, (serreQuotientWPlus 𝒜₂ 𝒮₂).Q.obj H = B :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ B⟩
   obtain ⟨E', s, hs, hE'⟩ := hres E
   have : IsIso ((serreQuotientW 𝒜₁ 𝒮₁).Q.map s) := Localization.inverts _ _ _ hs
   have h' := bijective_serreQuotientHomMap_of_leftOrthogonal adj hL hres hR𝒜 hR𝒮 hE' H

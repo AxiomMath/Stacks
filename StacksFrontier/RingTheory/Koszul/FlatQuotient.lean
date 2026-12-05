@@ -481,7 +481,7 @@ private theorem srcMap_srcMono (f : Fin r → B) (e : Fin r →₀ ℕ) (b : B) 
     srcMap (A := A) (A' := A') f (srcMono f e b) =
       srcMono (KoszulH1.fp (A := A) (A' := A') f) e
         (KoszulH1.inclLeft (A := A) (A' := A') b) := by
-  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.restrictScalars_symm_apply, LinearEquiv.restrictScalars_apply,
     srcFinsuppEquiv_srcMono, mapRange_linearMap_single, barMap_mk]
   rw [← srcFinsuppEquiv_srcMono (KoszulH1.fp (A := A) (A' := A') f) e
@@ -496,7 +496,7 @@ private theorem isBaseChange_srcMap (f : Fin r → B) :
           ?_).1
       (IsBaseChange.finsuppPow _ (isBaseChange_barMap (A := A) (A' := A') f))
   refine LinearMap.ext fun y => ?_
-  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.restrictScalars_symm_apply, LinearEquiv.restrictScalars_apply,
     LinearEquiv.apply_symm_apply]
 
@@ -567,7 +567,7 @@ private theorem bijective_of_isBaseChange_square
     have hm : hu.equiv.symm (u m) = 1 ⊗ₜ[A] m := by
       apply hu.equiv.injective
       simp [hu.equiv_tmul]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       hm, LinearMap.baseChange_tmul, hv.equiv_tmul, one_smul]
     exact hcomm m
   rw [hkey]

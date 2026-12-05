@@ -159,16 +159,15 @@ theorem trdeg_residueField_of_isOpenImmersion (k : Type u) [Field k] {X Y : Sche
   let : Algebra k (Y.residueField (j x)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation (j x)).hom.toAlgebra
   let e : Y.residueField (j x) ≃ₐ[k] X.residueField x :=
-    { RingEquiv.ofBijective (j.residueFieldMap x).hom
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (j.residueFieldMap x).hom
         ⟨(ConcreteCategory.bijective_of_isIso _).1,
-          (ConcreteCategory.bijective_of_isIso _).2⟩ with
-      commutes' := fun a ↦ by
-        change (j.residueFieldMap x).hom
-            (((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation (j x)).hom a) =
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom a
-        rw [← hq, Scheme.Hom.comp_appTop]
-        exact Scheme.Γevaluation_naturality_apply j x
-          (q.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom a)) }
+          (ConcreteCategory.bijective_of_isIso _).2⟩) fun a ↦ by
+      change (j.residueFieldMap x).hom
+          (((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation (j x)).hom a) =
+        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom a
+      rw [← hq, Scheme.Hom.comp_appTop]
+      exact Scheme.Γevaluation_naturality_apply j x
+        (q.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom a))
   exact e.trdeg_eq.symm
 
 /-- If `j : X ⟶ Y` is an open immersion with dense image over `Spec k`, with both structure

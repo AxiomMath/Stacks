@@ -742,7 +742,7 @@ theorem isGlueableFor_of_ringEquiv_comm {R R' A A₂ : Type u} [CommRing R] [Com
     (e : A ≃+* A₂) (he : ∀ r : R, e (algebraMap R A r) = algebraMap R A₂ r)
     (h : BeauvilleLaszlo.IsGlueableFor (S := R') A f) :
     BeauvilleLaszlo.IsGlueableFor (S := R') A₂ f :=
-  BeauvilleLaszlo.IsGlueableFor.of_ringEquiv f { e with commutes' := he } h
+  BeauvilleLaszlo.IsGlueableFor.of_ringEquiv f (AlgEquiv.ofCommutes e he) h
 
 /-- **An affine glueable algebraic space has glueable coordinate ring.** Testing glueability of
 the representable space on the étale covering by itself gives glueability of the global

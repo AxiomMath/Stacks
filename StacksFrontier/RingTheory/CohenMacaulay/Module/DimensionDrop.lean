@@ -68,7 +68,7 @@ private theorem depthSup_le_krullDim_support_of_zeroLocus_subset
     (hsub : PrimeSpectrum.zeroLocus (p : Set R) ⊆ Module.support R X) :
     (Module.depthSup R (maximalIdeal R) N : WithBot ℕ∞) ≤ Order.krullDim (Module.support R X) :=
   (depth_le_krullDim_zeroLocus_of_mem_associatedPrimes p hp).trans
-    (Order.krullDim_le_of_strictMono (Set.inclusion hsub) (Subtype.strictMono_coe _))
+    (Order.krullDim_le_of_strictMono (Set.inclusion hsub) (Subtype.val_strictMono _))
 
 /-- The depth of a Cohen-Macaulay module of support dimension `e` is `e`. -/
 private theorem depthSup_eq_natCast_of_isCohenMacaulay

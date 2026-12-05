@@ -438,12 +438,12 @@ private theorem exists_countable_fp_presentation (R : Type u) [CommRing R] [Smal
     obtain ⟨r, hr, har, hbr⟩ := hsdir a.val a.property b.val b.property
     exact ⟨⟨r, hr⟩, har, hbr⟩
   have : ∀ i : ↥s,
-      Module.FinitePresentation R (((Set.mono_coe s).functor ⋙ presFunctor R M).obj i) :=
+      Module.FinitePresentation R (((Set.subtypeVal_monotone s).functor ⋙ presFunctor R M).obj i) :=
     fun i => hfp i.val
   have hfacSmall := ((CategoryTheory.Functor.tfae_isMittagLefflerSystem
-    ((Set.mono_coe s).functor ⋙ presFunctor R M) hcs).out 1 3).mp hML'
+    ((Set.subtypeVal_monotone s).functor ⋙ presFunctor R M) hcs).out 1 3).mp hML'
   obtain ⟨hsurj, hzero⟩ := exists_rep_of_isColimit R
-    ((Set.mono_coe s).functor ⋙ presFunctor R M) hcs
+    ((Set.subtypeVal_monotone s).functor ⋙ presFunctor R M) hcs
   refine ⟨↥s, inferInstance, inferInstance, inferInstance, inferInstance,
     fun i => Stage R M i.val, fun _ => inferInstance, fun _ => inferInstance,
     fun i => finitePresentation_stage R M i.val, fun {_ _} h => stageMap R M h,

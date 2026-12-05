@@ -81,7 +81,7 @@ theorem coordinate_mem_awayGrading (hc : c ∈ 𝒜 (m + 1)) (hg : g ∈ 𝒜 (2
 /-- The degree-zero fraction `x / gⁿ` of `A`, carried by `ψ` into `C`, is `x⁽ⁿᵉ⁾ / (ψ g)ⁿ`. -/
 theorem awayMap_psi_mk {e : ℕ} (hg : g ∈ 𝒜 e) (n : ℕ) (x : A) (hx : x ∈ 𝒜 (n • e)) :
     Away.map (psi 𝒜) g (Away.mk 𝒜 hg n x hx) =
-      awayElt 𝒜 e hg n x (mem_truncation_of_mem 𝒜 (by simp [smul_eq_mul]) hx) := by
+      awayElt 𝒜 e hg n x (mem_truncation_of_mem 𝒜 (by simp) hx) := by
   rw [Away.map_mk]
   refine congrArg HomogeneousLocalization.mk
     (HomogeneousLocalization.NumDenSameDeg.ext _ (smul_eq_mul n e) ?_ ?_)

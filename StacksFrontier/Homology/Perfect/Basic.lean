@@ -423,11 +423,6 @@ section BiproductSummands
 open scoped TensorProduct
 open CategoryTheory.ShortComplex.ShortExact
 
--- Recognizing the coefficient-extension functor as exact, and its unit as an isomorphism, reads
--- instances through carrier-level identifications of tensor products; this needs the pre-4.x
--- defeq transparency behaviour.
-set_option backward.isDefEq.respectTransparency false
-
 /-- A complex supported in `[a, b]` has vanishing terms outside that window. -/
 private lemma isZero_X_of_lt_or_lt {R : Type u} [Ring R]
     (P : CochainComplex (ModuleCat.{v} R) ℤ) (a b i : ℤ) [P.IsStrictlyGE a] [P.IsStrictlyLE b]
@@ -735,6 +730,7 @@ private noncomputable def coefficientExtension {R : Type u} {S : Type v}
   obj M := ModuleCat.of S (S ⊗[R] M)
   map f := ModuleCat.ofHom (f.hom.baseChange S)
 
+set_option backward.isDefEq.respectTransparency false in
 private instance coefficientExtension_additive {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] [Algebra R S] :
     (coefficientExtension (R := R) (S := S)).Additive where

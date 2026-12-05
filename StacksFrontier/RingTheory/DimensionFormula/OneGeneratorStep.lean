@@ -275,7 +275,7 @@ theorem const_fiber_residue_trdeg_pos {A : Type u} [CommRing A] [IsDomain A]
     Localization.AtPrime.algebraOfLiesOver P Q
   have e := Polynomial.residueFieldMapCAlgEquiv P Q hQeqC
   let ealg : Q.ResidueField ≃ₐ[P.ResidueField] RatFunc P.ResidueField :=
-    AlgEquiv.ofRingEquiv (f := e.toRingEquiv) e.commutes
+    AlgEquiv.ofCommutes e.toRingEquiv e.commutes
   have hfinal : Algebra.trdeg P.ResidueField Q.ResidueField = 1 :=
     (AlgEquiv.trdeg_eq ealg).trans (ratFunc_trdeg_eq_one P.ResidueField)
   have h2 : (1 : ℕ∞) ≤ ((Cardinal.toNat (1 : Cardinal)) : ℕ∞) := by
@@ -455,7 +455,7 @@ theorem resfield_lift_trdeg_comap_eq {A : Type u} {C : Type v} {A' : Type w}
     exact RingHom.congr_fun (residueField_map_congr P Q (f.comp (algebraMap A C))
       (algebraMap A A') hcomp (by rw [hcomp]; exact Ideal.LiesOver.over)
       Ideal.LiesOver.over) x
-  exact AlgEquiv.lift_trdeg_eq (AlgEquiv.ofRingEquiv hlin)
+  exact AlgEquiv.lift_trdeg_eq (AlgEquiv.ofCommutes _ hlin)
 
 /-- The same-universe form of residue-field transcendence degree invariance
 under a surjective algebra map. -/

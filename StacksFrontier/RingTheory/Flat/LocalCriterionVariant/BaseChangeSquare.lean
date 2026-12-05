@@ -247,7 +247,7 @@ private theorem rTensor_subtype_map_injective_square {R R' S S' M M' : Type*} [C
       induction x using TensorProduct.inductionOn with
       | tmul a
         m =>
-        rw [LinearMap.rTensor_tmul, hΨ, LinearMap.comp_apply, LinearEquiv.coe_coe, bc_tmul]
+        rw [LinearMap.rTensor_tmul, hΨ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, bc_tmul]
         simp only [LinearMap.coe_restrictScalars, hΓ, AlgebraTensorModule.rTensor_tmul, hlift]
         rfl
       | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
@@ -287,7 +287,7 @@ private theorem rTensor_subtype_map_injective_square {R R' S S' M M' : Type*} [C
       apply (bc hj R').injective
       rwa [map_zero, ← bc_sg hj, LinearEquiv.apply_symm_apply]
     have h3 := key I (I.map (algebraMap R R')) hJ hflat Ψ hΨtor _ hz
-    rw [hΨ, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h3
+    rw [hΨ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h3
     have e1 : (t : S ⊗[R] R') • w = Γ y := by rw [← hyt, Submonoid.smul_def]
     have h4 : (t₀ : S ⊗[R] R') • ((t : S ⊗[R] R') • w) = 0 := by
       rwa [e1, ← LinearMap.map_smul]
@@ -381,7 +381,7 @@ private theorem rTensor_subtype_injective_of_mem {R R' S S' M M' : Type*} [CommR
       induction x using TensorProduct.inductionOn with
       | tmul a
         m =>
-        rw [LinearMap.rTensor_tmul, hΨ, LinearMap.comp_apply, LinearEquiv.coe_coe, bc_tmul]
+        rw [LinearMap.rTensor_tmul, hΨ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, bc_tmul]
         simp only [LinearMap.coe_restrictScalars, hΓ, AlgebraTensorModule.rTensor_tmul, hlift]
         rfl
       | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
@@ -412,7 +412,7 @@ private theorem rTensor_subtype_injective_of_mem {R R' S S' M M' : Type*} [CommR
       apply (bc hj R').injective
       rwa [map_zero, ← bc_sg hj, LinearEquiv.apply_symm_apply]
     have h3 := key I J hJ hflat Ψ hΨtor _ hz
-    rw [hΨ, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h3
+    rw [hΨ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h3
     have e1 : (t : S ⊗[R] R') • w = Γ y := by rw [← hyt, Submonoid.smul_def]
     have h4 : (t₀ : S ⊗[R] R') • ((t : S ⊗[R] R') • w) = 0 := by
       rwa [e1, ← LinearMap.map_smul]

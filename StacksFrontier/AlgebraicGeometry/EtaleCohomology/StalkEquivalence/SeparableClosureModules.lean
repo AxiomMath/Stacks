@@ -253,8 +253,6 @@ def SmallEtale.toEtaleSiteFinalIsTerminal (B : BigEtaleSite.{u}) (S : Scheme.{u}
     (MorphismProperty.Over.isoMk (Iso.refl _) (by simp [SmallEtale.toEtaleSite,
       SmallEtale.final]))
 
-set_option maxHeartbeats 1000000 in
--- elaborating a long composite of whiskered natural isomorphisms across several universes
 /-- **Global sections of an abelian sheaf on the small étale site of a field are the Galois
 invariants of the associated module**, naturally in the sheaf. -/
 def fieldEtaleSheafEquivΓIso :

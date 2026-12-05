@@ -46,7 +46,7 @@ theorem exists_ncard_twisted_le {F : Type u} [Field F] [Finite F] (pr : ℕ) [Fa
   let : Algebra A M.functionField := (eL.toRingHom.comp (algebraMap A L)).toAlgebra
   have : IsFractionRing A M.functionField :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors A)
-      { eL with commutes' := fun a => rfl }
+      (AlgEquiv.ofCommutes eL fun _ => rfl)
   have hFA : ∀ c : F, algebraMap A M.functionField (algebraMap F A c) =
       (fieldToStalk p (genericPoint M)).hom c := by
     intro c

@@ -501,8 +501,8 @@ public theorem liftsAtResiduePoint_of_isVersalAt
   let := primeResidueFieldAlgebra toS u₀
   let e : (Over.mk toS).left.residueField u₀ ≃ₐ[S.presheaf.stalk
       (basePoint (Over.mk toS) u₀)] u₀.asIdeal.ResidueField :=
-    { __ := (Scheme.Spec.residueFieldIso (CommRingCat.of A) u₀).commRingCatIsoToRingEquiv
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      (Scheme.Spec.residueFieldIso (CommRingCat.of A) u₀).commRingCatIsoToRingEquiv fun _ => rfl
   have hpt : Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫
       (Over.mk toS).left.fromSpecResidueField u₀ =
       Spec.map (CommRingCat.ofHom (algebraMap A u₀.asIdeal.ResidueField)) :=

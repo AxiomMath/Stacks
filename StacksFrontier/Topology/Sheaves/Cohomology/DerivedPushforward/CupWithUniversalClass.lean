@@ -276,8 +276,7 @@ theorem bijective_cupUniversalClass_cupPairing
     rw [funext (cupUniversalMap_eq_adjunctionBitensorMap S E i j)]
     refine Stacks.Cohomology.DerivedRelativeCupProduct.bijective_map_unit_comp_adjunctionBitensorMap
       _ _ _ _ _ _ _ inferInstance (fun M M' ↦ ?_)
-    convert hB M M' using 2 with v
-    exact Stacks.Cohomology.DerivedProjectionFormula.uncurry_map_id_left _ _ v
+    simpa only [Stacks.Cohomology.DerivedProjectionFormula.uncurry_map_id_left] using hB M M'
   refine (LinearEquiv.bijective _).comp (Function.Bijective.comp ?_
     (hcup.comp (LinearEquiv.bijective _)))
   exact (isIso_iff_coyoneda_map_bijective _).1 hps _

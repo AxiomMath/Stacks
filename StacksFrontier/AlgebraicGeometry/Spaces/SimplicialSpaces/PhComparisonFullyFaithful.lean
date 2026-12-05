@@ -243,9 +243,9 @@ instance guitartExact_phInclusionSquare (b : SimplexCategoryᵒᵖ) :
           g.base).app Y.fiber = ⟨g.base, β'⟩ :=
       Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app _ g.base β'
     let φ := CostructuredArrow.homMk (S := Pseudofunctor.CoGrothendieck.ι
-      (etaleSimplicialSite A).totalPseudofunctor b) (T := Y) (f := CostructuredArrow.mk
+      (etaleSimplicialSite A).totalPseudofunctor b) (T := Y) (f' := CostructuredArrow.mk
         (⟨g.base, β'⟩ : (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor
-          b).obj z ⟶ Y)) (f' := CostructuredArrow.mk ((Pseudofunctor.CoGrothendieck.ιNatTrans
+          b).obj z ⟶ Y)) (f := CostructuredArrow.mk ((Pseudofunctor.CoGrothendieck.ιNatTrans
             (etaleSimplicialSite A).totalPseudofunctor g.base).app Y.fiber)) β' h₁
     refine ⟨StructuredArrow.homMk φ (CostructuredArrow.hom_ext _ _ ?_)⟩
     exact phFactorLift_unique V Y.fiber g.base g.fiber a β'

@@ -13,7 +13,7 @@ Stacks 006N defines (1) a presheaf `F` on a topological space `X` with values in
 as a family `F(U) → G(U)` compatible with the restriction morphisms.
 
 Both are Mathlib's `TopCat.Presheaf`, which is the functor category `(Opens X)ᵒᵖ ⥤ C`, with
-morphisms the natural transformations (`TopCat.instCategoryPresheaf`). Since `TopCat.Presheaf`
+morphisms the natural transformations (`CategoryTheory.Functor.category`). Since `TopCat.Presheaf`
 takes the value category as a parameter, the same pair of declarations covers 006E, the
 presheaf-of-sets case, as the instance `C = Type`.
 
@@ -31,6 +31,6 @@ downstream uses a presheaf whose restriction-to-self is merely idempotent.
 -- The former @[stacks_fixed 006N] structures, and the equivalences comparing them with
 -- Mathlib's functorial encoding, are the Mathlib definitions themselves.
 add_to_stacks 006N "(1), presheaves valued in a category" TopCat.Presheaf
-add_to_stacks 006N "(2), their morphisms" TopCat.instCategoryPresheaf
+add_to_stacks 006N "(2), their morphisms" CategoryTheory.Functor.category
 
 end

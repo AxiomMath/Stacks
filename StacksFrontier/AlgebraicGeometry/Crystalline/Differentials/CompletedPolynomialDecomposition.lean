@@ -86,7 +86,7 @@ suggest them.
    the completion of a tensor product versus the tensor product of completions.  Only the middle
    one is free, and only it is closed: `completedPolynomialCoefficientFormsBaseChangeEquiv`
    identifies this factor with the completion of `P ⊗_B Ωⁱ_{B/A,δ}` by
-   `ExteriorAlgebra.exteriorPowerBaseChange`, which needs no flatness and no Noetherian
+   `exteriorPower.baseChangeEquiv`, which needs no flatness and no Noetherian
    hypothesis.  The other two gaps stay open.
 3. **Completion of an exterior power, never exterior power of a completion.**  Every `Ω̂` here is
    an `AdicCompletion (⋀ⁱ Ω¹)`, as everywhere else in this chapter, and never
@@ -325,7 +325,7 @@ public abbrev completedPolynomialBidegreeForms (i j : ℕ) : Type (max uB uW) :=
 
 /-- **The coefficient factor is the completion of `P ⊗_B Ωⁱ_{B/A,δ}`.**  The exterior power may
 be taken over `B` and then base changed, instead of over `P` after base changing, by
-`ExteriorAlgebra.exteriorPowerBaseChange`, which is a base-change statement for the universal
+`exteriorPower.baseChangeEquiv`, which is a base-change statement for the universal
 property of alternating maps and needs neither flatness nor a Noetherian hypothesis.
 
 This is the only one of the three gaps between `completedPolynomialCoefficientForms` and
@@ -339,9 +339,9 @@ public def completedPolynomialCoefficientFormsBaseChangeEquiv (i : ℕ) :
       completedDividedPowerPolynomialRing B W p]
       completedPolynomialCoefficientForms A B W p i :=
   AdicCompletion.congr _
-    (ExteriorAlgebra.exteriorPowerBaseChange (B : Type uB)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
-      (dividedPowerDifferentials (A := A) B.dividedPowers) i)
+    (exteriorPower.baseChangeEquiv (B : Type uB)
+      (dividedPowerDifferentials (A := A) B.dividedPowers)
+      (setIndexedDividedPowerPolynomialAlgebra B W) i)
 
 /-- **The `p`-adically completed divided power polynomial decomposition of differential forms in
 degree `n`:**

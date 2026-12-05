@@ -15,7 +15,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description (Stacks Tag 01C9)
 
@@ -478,8 +477,6 @@ private theorem apply_eq_of_comp_eq {C : Type*} [Category C] {FC : C → C → T
     g (f s) = h s := by
   rw [← e, ConcreteCategory.comp_apply]
 
-set_option maxHeartbeats 4000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- **(Sub-lemma (a): stalk of the restriction = stalk of `F`.)**  The stalk of the restriction
 `restrictMod X U R F` at `⟨x,hU⟩ : ↥U` is `kU`-linearly isomorphic to the ambient stalk `F_x`,
 where `F_x` is regarded as a `kU`-module via restriction of scalars along the ring iso
@@ -902,7 +899,8 @@ This is the TRACTABLE half (no sheafification).  PROOF ROUTE:
 `preservesColimitsOfSize_of_univLE`),
   so `(∐^{psh} unit.val).presheaf ≅ ∐^{psh,Ab} (unit.val.presheaf)` (coproduct in
   `TopCat.Presheaf Ab ↥U`);
-* `TopCat.Presheaf.stalkFunctor AddCommGrpCat ⟨x,hU⟩` `PreservesColimits` (by `inferInstance`),
+* `TopCat.Presheaf.stalkFunctor AddCommGrpCat ⟨x,hU⟩` `PreservesColimits` (it is a left adjoint,
+  `skyscraperPresheafStalkAdjunction`),
   so via `preservesColimitIso` / `isColimitOfPreserves` the stalk of that presheaf coproduct is
   the `Ab`-coproduct `∐^{Ab}_ι (stalk (unit.val.presheaf) ⟨x,hU⟩)`;
 * identify the `Ab`-coproduct with `⨁` via `ModuleCat.coprodIsoDirectSum` (at the `ModuleCat kU`
@@ -943,8 +941,8 @@ theorem Trivialization.stalk_presheafCoprod_directSum_linearEquiv
     have h2 : PreservesColimit
         ((Discrete.functor (fun _ : ι => unitval)) ⋙ PresheafOfModules.toPresheaf S)
         (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} p) :=
-      (inferInstance : PreservesColimits (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} p)
-        ).preservesColimitsOfShape.preservesColimit
+      (skyscraperPresheafStalkAdjunction (C := AddCommGrpCat.{u}) p
+        ).leftAdjoint_preservesColimits.preservesColimitsOfShape.preservesColimit
     exact comp_preservesColimit (PresheafOfModules.toPresheaf S)
       (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} p)
   -- The kU-linear assembled map: ⨁ → stalk(C.presheaf) p, built from the stalk-maps of the
@@ -1037,8 +1035,8 @@ This packages the first two bridges of the stalk computation (the substantive co
 `free ι = ∐ (fun _ : ι => unit)` in `SheafOfModules R` (`isColimitFreeCofan`); the underlying
 `Ab`-presheaf of this *sheaf* coproduct is the *sheafification* of the presheaf coproduct (so
 the forgetful functor does NOT directly preserve it), but the topological stalk is invariant
-under sheafification, and `stalkFunctor AddCommGrpCat ⟨x,hU⟩` (which `PreservesColimits` by
-`inferInstance`) preserves the presheaf coproduct.  Hence the stalk of `free ι` is the `Ab`/
+under sheafification, and `stalkFunctor AddCommGrpCat ⟨x,hU⟩` (which `PreservesColimits` as a
+left adjoint) preserves the presheaf coproduct.  Hence the stalk of `free ι` is the `Ab`/
 `kU`-coproduct of the stalks of `unit`, identified with `DirectSum` via
 `ModuleCat.coprodIsoDirectSum`.
 The crux obligation is reconciling the *site* sheafification for `Opens.grothendieckTopology ↥U`

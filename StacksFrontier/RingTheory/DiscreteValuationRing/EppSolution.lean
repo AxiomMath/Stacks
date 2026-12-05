@@ -589,7 +589,7 @@ private theorem tensor_reduction_map
       (∀ x : M, q (x ⊗ₜ[L] 1) = algebraMap M U x) ∧
       (∀ x : T, q (1 ⊗ₜ[L] x) = f x) := by
   let eTL : T ≃ₐ[L] ((L ⊗[K] E) ⧸ nilradical (L ⊗[K] E)) :=
-    { eT.toRingEquiv with commutes' := hTL }
+    AlgEquiv.ofCommutes eT.toRingEquiv hTL
   let p : (L ⊗[K] E) →ₐ[L] T :=
     eTL.symm.toAlgHom.comp (Ideal.Quotient.mkₐ L _)
   have hp : Function.Surjective p := eTL.symm.surjective.comp Ideal.Quotient.mk_surjective
@@ -824,7 +824,7 @@ private theorem tensor_product_reductions
   classical
   have := Fintype.ofFinite ι
   let dM (i : ι) : U i ≃ₐ[M] ((M ⊗[L] E i) ⧸ nilradical (M ⊗[L] E i)) :=
-    { (d i).toRingEquiv with commutes' := hdM i }
+    AlgEquiv.ofCommutes (d i).toRingEquiv (hdM i)
   let p (i : ι) : (M ⊗[L] E i) →ₐ[M] U i :=
     (dM i).symm.toAlgHom.comp (Ideal.Quotient.mkₐ M _)
   have hp (i : ι) : Function.Surjective (p i) :=

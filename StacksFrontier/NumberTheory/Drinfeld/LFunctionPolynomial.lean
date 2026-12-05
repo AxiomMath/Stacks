@@ -168,8 +168,8 @@ public theorem IsAbsolutelyIrreducible.not_forall_mem_mulVec_eq (h : IsAbsolutel
   have h1 : ρ (a * b * a⁻¹ * b⁻¹) = 1 := by
     refine Units.ext ?_
     rw [Units.val_one]
-    refine Matrix.toLin'.injective (LinearMap.ext fun v => ?_)
-    rw [Matrix.toLin'_apply, Matrix.toLin'_one, LinearMap.id_apply]
+    refine Matrix.mulVecLin_injective (LinearMap.ext fun v => ?_)
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_one, LinearMap.id_apply]
     exact htriv _ (hN a b) v
   rw [map_mul, map_mul, map_mul, map_inv, map_inv, mul_inv_eq_one, mul_inv_eq_iff_eq_mul] at h1
   exact congrArg Units.val h1

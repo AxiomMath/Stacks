@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.CokernelFinitePresentation
 public import StacksFrontier.CategoryTheory.Sites.Localization.RingedSiteLocalization
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.Representatives

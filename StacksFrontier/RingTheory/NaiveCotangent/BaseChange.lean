@@ -103,13 +103,8 @@ literal definitional equalities.
 -/
 
 @[expose] public section
--- needed file-wide: `statement1_kerEquiv`, `cotComparison1_bijective`, `bridge_surj_comm` and
--- `bridgeGH_id` all elaborate through `Algebra.Extension.ker`/`Cotangent.map`/`liftBaseChange`
--- and the `R' ⊗[R] P.Ring` base-change coercions; their rewrites and instance searches only
--- succeed when defeq unfolds that bundling, so a per-declaration form would cover most of the
--- file anyway.
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 open Algebra TensorProduct
 
 namespace FlatBaseChangeNL
@@ -321,7 +316,7 @@ theorem statement1_kerEquiv [Module.Flat R R'] (P : Algebra.Extension R S) :
   let : Module (P.baseChange (T := R')).Ring ((R' ⊗[R] P.Ring) ⊗[P.Ring] P.ker) :=
     (inferInstance : Module (R' ⊗[R] P.Ring) ((R' ⊗[R] P.Ring) ⊗[P.Ring] P.ker))
   refine LinearMap.ext fun x => ?_
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
     Submodule.subtype_apply]
   rfl
 
@@ -916,8 +911,7 @@ noncomputable def bridgeG :
   algebraMap_toRingHom := by
     intro x
     have h := DFunLike.congr_fun (bridge_surj_comm (R := R) (S := S) R') x
-    simp only [AlgHom.comp_apply, surjAp, surjBc,
-      IsScalarTower.coe_toAlgHom'] at h
+    simp only [surjAp, surjBc, IsScalarTower.coe_toAlgHom'] at h
     rw [Algebra.algebraMap_self, RingHom.id_apply]
     exact h
 
@@ -935,8 +929,7 @@ noncomputable def bridgeH :
     intro x
     have h := DFunLike.congr_fun (bridge_surj_comm (R := R) (S := S) R')
       ((bridgeE (R := R) (S := S) R').symm x)
-    simp only [AlgHom.comp_apply, surjAp, surjBc,
-      IsScalarTower.coe_toAlgHom'] at h
+    simp only [surjAp, surjBc, IsScalarTower.coe_toAlgHom'] at h
     have hx : (bridgeE (R := R) (S := S) R') ((bridgeE (R := R) (S := S) R').symm x) = x :=
       AlgEquiv.apply_symm_apply _ _
     rw [Algebra.algebraMap_self, RingHom.id_apply]
@@ -1134,7 +1127,7 @@ noncomputable def htpyComposeIsoLeft {T : Type*} [CommRing T]
           apply LinearMap.ext; intro x
           apply A.e0.injective
           have hcm := DFunLike.congr_fun A.comm (A.e1.symm x)
-          simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+          simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
             LinearEquiv.apply_symm_apply] at hcm ⊢
           rw [← hcm]
         rw [← LinearMap.comp_assoc, hsymm, LinearMap.comp_assoc, G.invFun.comm,
@@ -1165,7 +1158,7 @@ noncomputable def htpyComposeIsoLeft {T : Type*} [CommRing T]
     apply LinearMap.ext; intro x
     have hd := DFunLike.congr_fun hdEe1 x
     simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
-      LinearEquiv.coe_coe] at hd ⊢
+      LinearEquiv.coe_toLinearMap] at hd ⊢
     rw [hd]; abel
   htpyC0 := by
     have hG : G.invFun.f0 ∘ₗ G.toFun.f0 = LinearMap.id - dE ∘ₗ G.hC := by
@@ -1188,13 +1181,13 @@ noncomputable def htpyComposeIsoLeft {T : Type*} [CommRing T]
       apply LinearMap.ext; intro x
       apply A.e0.injective
       have hcm := DFunLike.congr_fun A.comm (A.e1.symm x)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply] at hcm ⊢
       rw [← hcm]
     apply LinearMap.ext; intro x
     have hd := DFunLike.congr_fun hsymm (G.hC (A.e0 x))
     simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
-      LinearEquiv.coe_coe] at hd ⊢
+      LinearEquiv.coe_toLinearMap] at hd ⊢
     rw [hd]; abel
   htpyD1 := by
     change LinearMap.id - (G.toFun.f1 ∘ₗ (A.e1 : C1 →ₗ[T] E1)) ∘ₗ ((A.e1.symm : E1 →ₗ[T] C1) ∘ₗ
@@ -1202,7 +1195,7 @@ noncomputable def htpyComposeIsoLeft {T : Type*} [CommRing T]
     have hthis : (G.toFun.f1 ∘ₗ (A.e1 : C1 →ₗ[T] E1)) ∘ₗ ((A.e1.symm : E1 →ₗ[T] C1) ∘ₗ G.invFun.f1)
         = G.toFun.f1 ∘ₗ G.invFun.f1 := by
       apply LinearMap.ext; intro x
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     rw [hthis]; exact G.htpyD1
   htpyD0 := by
     change LinearMap.id - (G.toFun.f0 ∘ₗ (A.e0 : C0 →ₗ[T] E0)) ∘ₗ ((A.e0.symm : E0 →ₗ[T] C0) ∘ₗ
@@ -1210,7 +1203,7 @@ noncomputable def htpyComposeIsoLeft {T : Type*} [CommRing T]
     have hthis : (G.toFun.f0 ∘ₗ (A.e0 : C0 →ₗ[T] E0)) ∘ₗ ((A.e0.symm : E0 →ₗ[T] C0) ∘ₗ G.invFun.f0)
         = G.toFun.f0 ∘ₗ G.invFun.f0 := by
       apply LinearMap.ext; intro x
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     rw [hthis]; exact G.htpyD0
 
 /-- Transport a homotopy equivalence along a chain homotopy of forward maps: given

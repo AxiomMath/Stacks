@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.Module.Projective.OfQuotient
 public import StacksFrontier.RingTheory.Etale.LiftIdempotentsAndModules
@@ -270,7 +271,8 @@ private theorem quotient_equiv_of_isBaseChange
     ∃ e : (X ⧸ (RingHom.ker (algebraMap R S) • (⊤ : Submodule R X))) ≃ₗ[R] Y,
       ∀ x, e (Submodule.Quotient.mk x) = d x := by
   let eR : (R ⧸ RingHom.ker (algebraMap R S)) ≃ₐ[R] S :=
-    AlgEquiv.ofRingEquiv (RingHom.quotientKerEquivOfSurjective_apply_mk hs)
+    AlgEquiv.ofCommutes (RingHom.quotientKerEquivOfSurjective hs)
+      (RingHom.quotientKerEquivOfSurjective_apply_mk hs)
   refine ⟨(quotTensorEquivQuotSMul X _).symm ≪≫ₗ
     TensorProduct.congr eR.toLinearEquiv (LinearEquiv.refl R X) ≪≫ₗ
       h.equiv.restrictScalars R, ?_⟩

@@ -401,7 +401,7 @@ theorem exists_normalized_isDualizingModule_of_isModification (hA2 : ringKrullDi
   let jA : singleQuasiCoherent ωA hqc 0 ≅ singleQuasiCoherent (relativeDualizingModule (𝟙 _)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 _)) ωS)
       (isQuasicoherent_relativeDualizingModule _ _ ωS) 0 :=
-    ObjectProperty.isoMk _ ((DerivedCategory.singleFunctor _ 0).mapIso iA.symm)
+    ObjectProperty.isoMk _ ((DerivedCategory.singleFunctor (Spec (.of A)).Modules 0).mapIso iA.symm)
   refine ⟨⟨ω, hω, hmodel⟩, _,
     isDualizingModule_relativeDualizingModule_of_isNormalSurface f ‹IsNormal X› hXdim ωS ω hω
       hmodel', ⟨?_⟩⟩

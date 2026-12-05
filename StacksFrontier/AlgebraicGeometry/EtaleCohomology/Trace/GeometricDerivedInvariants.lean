@@ -216,7 +216,7 @@ of `N`**, the union of those submodules being `N`. -/
 def isColimitGeometricInvariantsCocone (N : Stacks.Injectives.ContinuousModule.{0, u + 1, u + 1} Λ
       (EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f K hK).hom))) :
     IsColimit (geometricInvariantsCocone B X Λ f K hK y N) := by
-  haveI : IsFiltered (FiniteStableSubmodule N) := isFiltered_of_directed_le_nonempty _
+  haveI : IsFiltered (FiniteStableSubmodule N) := inferInstance
   haveI : PreservesColimitsOfSize.{u + 1, u + 1}
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, 0, u + 1, u + 1} Λ

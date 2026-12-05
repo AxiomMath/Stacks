@@ -182,10 +182,11 @@ lemma transport_algebraMap (r : R) :
 equivalence `E : C ≌ D` induces an isomorphism `CatCenter C ≃ₐ[R] CatCenter D` of
 `R`-algebras. -/
 def transportAlgEquiv : CatCenter C ≃ₐ[R] CatCenter D :=
-  { transportEquiv E with
-    map_mul' := transport_mul E
-    map_add' := transport_add E
-    commutes' := transport_algebraMap E R }
+  .ofCommutes
+    { transportEquiv E with
+      map_mul' := transport_mul E
+      map_add' := transport_add E }
+    (transport_algebraMap E R)
 
 /-- The algebra isomorphism `transportAlgEquiv E R` acts as `transport E`. -/
 @[simp]

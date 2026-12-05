@@ -116,7 +116,7 @@ theorem weaklyInitial_structuredArrow_fibreInclusion
       simp only [StructuredArrow.mk_hom_eq_self, CategoryTheory.Functor.map_id, Category.id_comp,
         eqToHom_trans_assoc, eqToHom_refl]
   · intro y q q'
-    apply (StructuredArrow.hom_eq_iff q q').mpr
+    apply StructuredArrow.ext_iff.mpr
     have h2 := fiber_eq_of_eq ((StructuredArrow.w q).trans (StructuredArrow.w q').symm) rfl
     dsimp only [Grothendieck.comp_fiber, fibreInclusion_map_base,
       fibreInclusion_map_fiber] at h2

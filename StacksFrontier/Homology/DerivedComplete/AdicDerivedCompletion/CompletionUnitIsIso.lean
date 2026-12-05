@@ -14,8 +14,6 @@ public import StacksFrontier.Homology.DerivedComplete.AdicDerivedCompletion.Stag
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.BraidedCategory
 open KoszulCoefficientTower KoszulCompletion
@@ -305,8 +303,6 @@ end
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits
 open KoszulCoefficientTower KoszulCompletion CountableMilnorTower
 

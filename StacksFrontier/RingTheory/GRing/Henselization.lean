@@ -525,11 +525,10 @@ private theorem isRegularRingHom_of_semisimple_fibers
   let e₂ := Algebra.TensorProduct.cancelBaseChange A B C C k
   let e₃ := Algebra.TensorProduct.comm A C k
   let eD : (C ⊗[B] T) ≃ₐ[k] p.Fiber C :=
-    { e₁.toRingEquiv.trans (e₂.toRingEquiv.trans e₃.toRingEquiv) with
-      commutes' := by
-        intro b
-        change e₃ (e₂ (e₁ (1 ⊗ₜ[B] (b ⊗ₜ[A] 1)))) = b ⊗ₜ[A] 1
-        simp [e₁, e₂, e₃] }
+    AlgEquiv.ofCommutes (e₁.toRingEquiv.trans (e₂.toRingEquiv.trans e₃.toRingEquiv)) (by
+      intro b
+      change e₃ (e₂ (e₁ (1 ⊗ₜ[B] (b ⊗ₜ[A] 1)))) = b ⊗ₜ[A] 1
+      simp [e₁, e₂, e₃])
   have : Algebra.IsGeometricallyRegular k (C ⊗[B] T) :=
     @Algebra.IsGeometricallyRegular.of_algEquiv k _ _ _ _ _ _ _ (hC.2 p).2 eD.symm
   have : Algebra.IsGeometricallyRegular k (C ⊗[B] L) :=

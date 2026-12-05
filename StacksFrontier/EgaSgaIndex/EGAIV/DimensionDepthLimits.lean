@@ -359,7 +359,6 @@ add_to_ega "IV 5.6.11.1" conductor
 add_to_ega "IV 5.7.9" "special case" Algebra.QuasiFinite.finite_primesOver
 add_to_ega "IV 5.7.9" "special case" IsDedekindDomain.instFintypeElemIdealPrimesOver
 add_to_ega "IV 5.7.9" "special case" IsDedekindDomain.primesOver_finite
-add_to_ega "IV 5.7.9" "special case" IsDedekindDomain.primesOver_finite
 add_to_ega "IV 5.8.4" "special case"
   AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents
 add_to_ega "IV 5.8.4" "partial" Ring.KrullDimLE.isField_of_isReduced
@@ -401,7 +400,7 @@ add_to_ega "IV 6.7.1" "partial"
 add_to_ega "IV 6.7.1" "special case"
   AlgebraicGeometry.instIsLocallyNoetherianPullbackSchemeOfLocallyOfFiniteType_1
 add_to_ega "IV 6.7.5" "special case" WeierstrassCurve.Affine.CoordinateRing.instIsDomain
-add_to_ega "IV 6.7.5" "partial" X_pow_sub_C_irreducible_iff_of_prime
+add_to_ega "IV 6.7.5" "partial" irreducible_X_pow_sub_C_iff_of_prime
 add_to_ega "IV 6.7.5" "special case" irreducible_X_pow_sub_C_of_odd
 add_to_ega "IV 6.7.5" "partial" irreducible_X_pow_sub_C_of_prime
 add_to_ega "IV 6.7.5" "special case" X_pow_sub_C_irreducible_of_prime_pow

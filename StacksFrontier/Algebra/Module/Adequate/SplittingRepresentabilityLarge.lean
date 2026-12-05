@@ -129,7 +129,7 @@ public lemma tensorDualLarge_bijective (A : Type u) (V : Type uV) (B : Type uB) 
     induction t using TensorProduct.inductionOn with
     | tmul b v =>
       simp only [LinearMap.restrictScalars_apply, tensorDualLarge_tmul, e,
-        LinearEquiv.trans_apply, LinearEquiv.coe_coe, TensorProduct.congr_tmul,
+        LinearEquiv.trans_apply, LinearEquiv.coe_toLinearMap, TensorProduct.congr_tmul,
         LinearEquiv.refl_apply, TensorProduct.comm_tmul, dualTensorHomEquiv,
         LinearEquiv.ofBijective_apply, dualTensorHom_apply,
         Module.evalEquiv_apply, Module.Dual.eval_apply, Algebra.smul_def]

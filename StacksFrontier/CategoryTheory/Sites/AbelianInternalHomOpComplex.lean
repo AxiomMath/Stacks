@@ -209,13 +209,12 @@ variable {K L M} in
 `f : L' ⟶ L`. -/
 def homOpComplexPrecomp {L' : CochainComplex (Sheaf K (ModuleCat.{max u v} Λ)) ℤ} (f : L' ⟶ L) :
     homOpComplex K L M ⟶ homOpComplex K L' M :=
-  CochainComplex.ofHom (X := homOpComplex K L M) (Y := homOpComplex K L' M)
-    (homOpComplexPrecompX (M := M) f) (fun n => by
+  CochainComplex.ofHom (homOpComplexPrecompX (M := M) f) (fun n => by
     rw [homOpComplex_d, homOpComplex_d]
     refine homOpComplexX_hom_ext K L' M _ fun x => ?_
-    change (homOpComplexPrecompX (M := M) f n ≫ homOpComplexD K L' M n) ≫
+    change (homOpComplexD K L M n ≫ homOpComplexPrecompX (M := M) f (n + 1)) ≫
         homOpComplexπ K L' M (n + 1) x =
-      (homOpComplexD K L M n ≫ homOpComplexPrecompX (M := M) f (n + 1)) ≫
+      (homOpComplexPrecompX (M := M) f n ≫ homOpComplexD K L' M n) ≫
         homOpComplexπ K L' M (n + 1) x
     simp only [Category.assoc, homOpComplexD_π, homOpComplexD_π_assoc, homOpComplexPrecompX_π]
     unfold homOpComplexDComponent

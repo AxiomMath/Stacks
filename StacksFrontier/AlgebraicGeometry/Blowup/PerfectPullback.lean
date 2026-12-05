@@ -119,9 +119,9 @@ private theorem lTensor_injective_of_flat_extension
     (h : Function.Injective (f.lTensor S)) : Function.Injective (f.lTensor T) := by
   rw [← AlgebraTensorModule.coe_lTensor (A := T),
     ← EquivLike.injective_comp (AlgebraTensorModule.cancelBaseChange R S T T M),
-    ← LinearEquiv.coe_coe, ← LinearMap.coe_comp,
+    ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp,
     AlgebraTensorModule.lTensor_comp_cancelBaseChange,
-    LinearMap.coe_comp, LinearEquiv.coe_coe, EquivLike.comp_injective]
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_injective]
   exact Module.Flat.lTensor_preserves_injective_linearMap (f.baseChange S) h
 
 /-- For a localization `A` of `R` and modules over `A`, injectivity after tensoring with an

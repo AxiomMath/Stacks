@@ -114,7 +114,7 @@ theorem bijective_degreeGEBaseChange (n : ℕ) :
   let e := ((basisDegreeGE σ A n).baseChange B).equiv (basisDegreeGE σ B n) (Equiv.refl _)
   have h : degreeGEBaseChange A B σ n = e.toLinearMap := by
     refine ((basisDegreeGE σ A n).baseChange B).ext fun d => ?_
-    rw [degreeGEBaseChange_basisDegreeGE_baseChange, LinearEquiv.coe_coe,
+    rw [degreeGEBaseChange_basisDegreeGE_baseChange, LinearEquiv.coe_toLinearMap,
       Module.Basis.equiv_apply, Equiv.refl_apply]
   rw [h]
   exact e.bijective

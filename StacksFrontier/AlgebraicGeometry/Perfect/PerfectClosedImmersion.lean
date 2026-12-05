@@ -108,7 +108,7 @@ private theorem exists_finite_projective_resolution_of_surjective_of_perfect
   obtain ⟨_, hpc⟩ :=
     Algebra.pseudoCoherent_iff_exists_isModuleRelativelyPseudoCoherent.mp hpcm
   let eA := MvPolynomial.isEmptyAlgEquiv R (Fin 0)
-  let fAlg : R →ₐ[R] S := AlgHom.mk f fun _ => rfl
+  let fAlg : R →ₐ[R] S := { f with commutes' := fun _ => rfl }
   let α : MvPolynomial (Fin 0) R →ₐ[R] S := fAlg.comp eA
   have hα : Function.Surjective α := fun b =>
     let ⟨r, hr⟩ := hf b

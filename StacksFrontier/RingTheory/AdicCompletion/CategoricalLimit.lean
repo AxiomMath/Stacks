@@ -100,7 +100,8 @@ public def quotientSystemConeLift (c : Cone S) : c.pt →ₗ[R] AdicCompletion I
         | succ n =>
           ext x
           apply (e m).injective
-          simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+          simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+            LinearEquiv.apply_symm_apply]
           rw [← he (Nat.le_of_succ_le_succ h)]
           simp only [LinearEquiv.apply_symm_apply]
           exact congrArg (fun f : c.pt ⟶ S.obj (op m) => f x)

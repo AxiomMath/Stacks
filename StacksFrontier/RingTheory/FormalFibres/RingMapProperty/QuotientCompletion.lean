@@ -94,7 +94,7 @@ private noncomputable def completionQuotientAlgEquiv
     (Ideal.quotEquivOfEq (ker_adicCompletionMapQuotient I).symm).trans
       (RingHom.quotientKerEquivOfSurjective
         (adicCompletionMapQuotient_surjective I))
-  exact AlgEquiv.ofRingEquiv (f := g) (by
+  exact AlgEquiv.ofCommutes g (by
     intro x
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
     change g (algebraMap (R ⧸ I) (C ⧸ J) (Ideal.Quotient.mk I r)) =
@@ -348,7 +348,7 @@ private theorem quotientFormalFiberAlgEquiv_nonempty
     (completionQuotientAlgEquiv J).restrictScalars Q |>.trans F.symm
   let H₀ : (C ⧸ q.asIdeal.map (algebraMap R C)) ≃ₐ[Q]
       (C ⧸ J.map (algebraMap A C)) :=
-    AlgEquiv.ofRingEquiv (f := Ideal.quotEquivOfEq hmap) (by
+    AlgEquiv.ofCommutes (Ideal.quotEquivOfEq hmap) (by
       intro x
       obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
       rfl)

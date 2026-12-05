@@ -183,10 +183,11 @@ cartesian lift of `u g`. -/
 section PullbackFib
 
 -- The domain and codomain of the chosen cartesian lifts compared below are stated through
--- `Functor.pullbackFiber` and `StrictPullback.fiberFib`, so the instance arguments of
--- `IsHomLift` and `IsCartesian` are only found after unfolding those.
-set_option backward.isDefEq.respectTransparency false
+-- `Functor.pullbackFiber` and `StrictPullback.fiberFib`, so the `_assoc` forms that `@[reassoc]`
+-- generates for the two factorizations below are only fully reassociated after unfolding those;
+-- they carry `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 variable [p.IsFibered]
 
 /-- The `𝒮`-component of the chosen `u^p𝒮`-pullback of `x` along `g` is strongly cartesian over
@@ -217,6 +218,7 @@ noncomputable def fiberFibPullbackIso {U V : 𝒞} (x : (structureFunctor u p).F
     ((Functor.IsPreFibered.pullbackMap x.property g).fib)
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) inferInstance
 
+-- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
 /-- `StrictPullback.fiberFibPullbackIso` factors the chosen `p`-pullback of the `𝒮`-component of
 `x` along `u g` through the `𝒮`-component of the chosen `u^p𝒮`-pullback of `x` along `g`. -/
 @[reassoc (attr := simp)]
@@ -226,6 +228,7 @@ lemma fiberFibPullbackIso_hom_fac {U V : 𝒞} (x : (structureFunctor u p).Fiber
       Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g) :=
   Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
+-- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
 /-- The inverse factorization: `StrictPullback.fiberFibPullbackIso` factors the `𝒮`-component of
 the
 chosen `u^p𝒮`-pullback of `x` along `g` through the chosen `p`-pullback of the `𝒮`-component of `x`

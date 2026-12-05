@@ -256,7 +256,7 @@ def pullbackFunctionFieldAlgEquiv :
   letI := stalkAlgebraOver k f (genericPoint X)
   letI := stalkAlgebraOver k g (genericPoint Y)
   letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : Scheme.{u}))
-  AlgEquiv.ofRingEquiv (f := pullbackFunctionFieldEquiv k f g) fun r => by
+  AlgEquiv.ofCommutes (pullbackFunctionFieldEquiv k f g) fun r => by
     rw [pullbackFunctionFieldEquiv_algebraMap]
     exact (IsScalarTower.algebraMap_apply k (X.functionField ⊗[k] Y.functionField) _ r).symm
 

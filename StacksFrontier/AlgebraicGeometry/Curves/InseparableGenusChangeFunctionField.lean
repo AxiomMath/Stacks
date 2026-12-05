@@ -355,7 +355,7 @@ theorem isPurelyInseparable_and_finrank_functionField_planeCubicCurve (k : Type 
   obtain ⟨hins, hrank⟩ := isPurelyInseparable_and_finrank_curveFunctionField k a
   let := hins
   let e : curveFunctionField k a ≃ₐ[RatFunc k] (planeCubicCurve k a).functionField :=
-    AlgEquiv.ofRingEquiv (f := (functionFieldEquivCurveFunctionField k a ha).symm)
+    AlgEquiv.ofCommutes (functionFieldEquivCurveFunctionField k a ha).symm
       fun _ => rfl
   exact ⟨e.isPurelyInseparable, by rw [← e.toLinearEquiv.finrank_eq]; exact hrank⟩
 

@@ -340,7 +340,7 @@ quasi-isomorphy of its image under the other. -/
 private theorem quasiIso_inverseImage_cocontinuousPushforward_of_square
     {M N : CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ} (φ : M ⟶ N) (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final)
     (hq : QuasiIso (((v.sheafPushforwardContinuous AddCommGrpCat.{u} K' K).mapHomologicalComplex
       (ComplexShape.up ℤ)).map
@@ -386,7 +386,7 @@ theorem isIso_derivedCocontinuousPushforwardUnit_at_inverseImage
     [PreservesFiniteLimits (v'.sheafPullback AddCommGrpCat.{u} J' J)]
     (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final)
     (I : CochainComplex (SheafOfModules.{u} OC) ℤ) [I.IsKInjective] :
     IsIso ((derivedAbelianPushforwardUnit J' K' u').app
@@ -434,7 +434,7 @@ theorem isIso_totalRightDerivedOfAdditiveUnit_at_inverseImage_of_cocontinuous
     [PreservesFiniteLimits (v'.sheafPullback AddCommGrpCat.{u} J' J)]
     (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final)
     (I : CochainComplex (SheafOfModules.{u} OC) ℤ) (hI : I.IsKInjective) :
     IsIso ((UnboundedComplexes.totalRightDerivedOfAdditiveUnit
@@ -501,7 +501,7 @@ theorem nonempty_inverseImage_comp_totalDerivedPushforwardOf_iso
     (hsq : u' ⋙ v = v' ⋙ u)
     (hcomm : f'Sharp = structureMapSquare (J' := J') (K' := K') fSharp hsq)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     Nonempty ((inverseImage.{u} J' J v' OC).mapDerivedCategory ⋙
         UnboundedComplexes.totalRightDerivedOfAdditive

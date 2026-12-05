@@ -175,7 +175,7 @@ theorem exists_chartBaseChange {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' �
     rw [ι.app_eq_appLE, Scheme.Hom.map_appLE]
   have : IsLocalization.Away g Γ(Y', V') :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers g)
-      (AlgEquiv.ofRingEquiv (f := e) he)
+      (AlgEquiv.ofCommutes e he)
   exact ⟨Stacks.TateMap.ChartBaseChange.ofIsPushout g⟩
 
 end AlgebraicGeometry.TateMap.OpenBaseChangeSquare

@@ -117,7 +117,7 @@ theorem internalHomSheafSmallCurryApp_restrict (b : valOf X Z ⊗ valOf X L ⟶ 
         (internalHomSheafSmallCurryApp X Z L K b U x) := by
   apply (internalHomSheafSmallSectionEquiv X L K U').injective
   rw [internalHomSheafSmallSectionEquiv_restrict]
-  simp only [internalHomSheafSmallCurryApp, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [internalHomSheafSmallCurryApp, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, LinearEquiv.apply_symm_apply]
   exact AnyUniverse.curryGlobalMap_restrict X.O.obj (valOf X Z) (valOf X L) (valOf X K) b k x
 

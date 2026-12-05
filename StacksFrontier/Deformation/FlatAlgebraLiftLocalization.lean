@@ -244,12 +244,7 @@ private theorem exists_algHom_localization_of_algebraLift
     obtain ⟨z, hz⟩ := hprod.exists_right_inv
     exact IsUnit.of_mul_eq_one (w * z) (by rw [← mul_assoc]; exact hz)
   -- the extension of the lift across the localization
-  have hcomm : ∀ a' : A', IsLocalization.lift (M := T') hunit' (algebraMap A' Q' a') =
-      algebraMap A' C' a' := by
-    intro a'
-    rw [IsScalarTower.algebraMap_apply A' P' Q', IsLocalization.lift_eq]
-    exact eta.commutes a'
-  refine ⟨⟨(IsLocalization.lift (M := T') hunit' : Q' →+* C'), hcomm⟩, fun x => ?_⟩
+  refine ⟨IsLocalization.liftAlgHom (M := T') (f := eta) hunit', fun x => ?_⟩
   have hext : (rho.toRingHom.comp (IsLocalization.lift (M := T') hunit') : Q' →+* C) =
       algebraMap Q' C := by
     refine IsLocalization.ringHom_ext T' (RingHom.ext fun y => ?_)

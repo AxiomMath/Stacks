@@ -1109,7 +1109,7 @@ private theorem exists_nodal_algEquiv_of_complete_depth_one
     exact σ.commutes t
   have hcomm (t : k) : e (algebraMap k (P ⧸ I) t) = algebraMap k R t := by
     rw [hbase, he, hFcomm]
-  exact ⟨a, b, c, hdet, ⟨(AlgEquiv.ofRingEquiv hcomm).symm⟩⟩
+  exact ⟨a, b, c, hdet, ⟨(AlgEquiv.ofCommutes _ hcomm).symm⟩⟩
 
 private theorem hasNodalQuadraticRelation_adicCompletion
     (A : Type v) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
@@ -1491,7 +1491,7 @@ private noncomputable def residueFieldAlgEquiv_adicCompletion
   let e : ResidueField A ≃+* ResidueField B :=
     RingEquiv.ofBijective (ResidueField.map η)
       (AdicCompletion.residueField_map_bijective A)
-  apply AlgEquiv.ofRingEquiv (f := e)
+  apply AlgEquiv.ofCommutes e
   intro z
   change e (residue A (algebraMap k A z)) =
     residue B (algebraMap k B z)

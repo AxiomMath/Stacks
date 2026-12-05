@@ -146,7 +146,6 @@ namespace StacksDraft.TorAmplitude
 universe u v w
 
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
 
 @[expose] public section
 
@@ -597,6 +596,7 @@ open CategoryTheory.MonoidalCategory
 
 variable {R' R : Type u} [CommRing R'] [CommRing R] (f : R' →+* R)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The projection formula for derived extension of scalars.** Let `L` be certified as the
 total left derived functor of termwise extension of scalars along `f : R' → R`, let `K` be an
 object of `D(R')` and let `M` be an `R`-module. Then the restriction to `R'` of

@@ -77,6 +77,17 @@ noncomputable def isomFunctorProjection (F G : CurveFamily B hZ)
     (schemeSpace F.base).obj F.toBase.hom x F.total.property G.total.property
     (schemeSpace F.base).property
 
+/-- The projection `Isom_U(F, G) ⟶ U` of a section is the projection of the relative morphism
+functor of the underlying section. -/
+theorem isomFunctorProjection_app (F G : CurveFamily B hZ)
+    (x : G.total.obj ⟶ (schemeSpace F.base).obj) (T : BigFppfOver B integerBase hZ)
+    (s : (isomFunctor F G x).toFunctor.obj (Opposite.op T)) :
+    (isomFunctorProjection F G x).app (Opposite.op T) s =
+      (Space.relativeHomProjection B integerBase hZ F.total.obj G.total.obj
+        (schemeSpace F.base).obj F.toBase.hom x F.total.property G.total.property
+        (schemeSpace F.base).property).app (Opposite.op T) s.val :=
+  rfl
+
 /-- **`Aut_U(F)`.** The automorphism functor of a family of curves `F` over `U`: the sections
 over a scheme `T` over `U` are the automorphisms of `F_T` over `T`. It is `Isom_U(F, F)`. -/
 noncomputable abbrev autFunctor (F : CurveFamily B hZ) :

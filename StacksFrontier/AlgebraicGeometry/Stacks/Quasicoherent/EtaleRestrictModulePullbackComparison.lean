@@ -195,7 +195,7 @@ theorem isIso_restrictionPushforwardComparison_app_comp_map_unit
           (Iy.map (𝟙 W)).left
         exact ht'
       have hd : (p.map delta).left = (p.map beta).left ≫ (p.map alpha).left :=
-        (congrArg Over.Hom.left (p.map_comp beta alpha)).trans (Over.comp_left _ _ _ _ _)
+        (congrArg Over.Hom.left (p.map_comp beta alpha)).trans (Over.comp_left _ _)
       have hconj : (p.map delta).left ≫ eY.hom.left = eT.hom.left := by
         have s1 := congrArg (fun k => k ≫ eY.hom.left) hd
         have s2 := Category.assoc (p.map beta).left (p.map alpha).left eY.hom.left

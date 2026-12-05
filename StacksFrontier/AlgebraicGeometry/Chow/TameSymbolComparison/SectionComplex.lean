@@ -83,7 +83,7 @@ theorem ordInt_stalkAlgebraOfFunctionFieldEquiv_eq_ord (z : W)
     Ring.krullDimLE_iff.2 (by rw [hdim]; exact_mod_cast le_rfl)
   have hne : e.symm f ≠ 0 := (map_ne_zero e.symm).2 hf
   rw [ord_eq_ordInt z (coheight_eq_one_of_oneDimPoint ⟨z, hdim⟩) _ hne]
-  let σ : ↥W.functionField ≃ₐ[↥(W.presheaf.stalk z)] K := { e with commutes' := fun a ↦ rfl }
+  let σ : ↥W.functionField ≃ₐ[↥(W.presheaf.stalk z)] K := AlgEquiv.ofCommutes e (fun a ↦ rfl)
   have hσ : σ (e.symm f) = f := e.apply_symm_apply _
   rw [← ordInt_algEquiv (↥(W.presheaf.stalk z)) σ (e.symm f) hne (by rwa [hσ])]
   exact ordInt_val_congr _ hσ.symm _ _

@@ -1065,8 +1065,6 @@ private lemma isColimit_of_neighborhood_presentation
     apply (cancel_epi (e j).hom).1
     simpa [d, ← Category.assoc, he] using hm' (op (obj j))
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 private lemma isFinitelyPresentable_etale_algebra {A : Type u} [CommRing A]
     (B : CommAlgCat.{u} A) [Algebra.Etale A B] : IsFinitelyPresentable.{u} B := by
   rw [IsFinitelyPresentable, ← isCardinalPresentable_iff_of_isEquivalence B _

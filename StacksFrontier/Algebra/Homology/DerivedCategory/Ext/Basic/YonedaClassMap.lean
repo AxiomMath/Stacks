@@ -201,7 +201,6 @@ private lemma cutHom_app_zero {n : ℕ} (E : YonedaExtension B A (n + 1)) (h : 0
 private lemma cutHom_app_succ {n : ℕ} (E : YonedaExtension B A (n + 1)) (i : ℕ)
     (hi : i + 1 ≤ n + 1) : app' (cutHom E) (i + 1) hi = 𝟙 _ := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma epi_cutHom_app {n : ℕ} (E : YonedaExtension B A (n + 1)) (i : ℕ) (hi : i ≤ n + 1) :
     Epi (app' (cutHom E) i hi) := by
   obtain _ | j := i
@@ -218,7 +217,6 @@ private lemma cut_exact {n : ℕ} (E : YonedaExtension B A (n + 1)) :
     (E.Z.δ₀.precomp (cutMap E)).Exact :=
   exact_of_epi_of_isIso (cutHom E) E.exact.δ₀ (epi_cutHom_app E) (isIso_cutHom_app E)
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma cut_exact_g {n : ℕ} (E : YonedaExtension B A (n + 1)) :
     (mk₂ ((E.Z.δ₀.precomp (cutMap E)).map' n (n + 1)) E.g).Exact := by
   have hnn : n ≤ n + 1 := by omega
@@ -229,7 +227,6 @@ private lemma cut_exact_g {n : ℕ} (E : YonedaExtension B A (n + 1)) :
       Category.comp_id]
   exact (exact₂_iff_of_epi_fac hnat E.g).1 E.exact_g
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Cutting a Yoneda extension at its left end.** A Yoneda extension
 `E : 0 → A → Z_{n + 1} → Z_n → ⋯ → Z_0 → B → 0` of degree `n + 2` gives a Yoneda extension
 `0 → coker(A ⟶ Z_{n + 1}) → Z_n → ⋯ → Z_0 → B → 0` of `B` by `coker(A ⟶ Z_{n + 1})` of degree

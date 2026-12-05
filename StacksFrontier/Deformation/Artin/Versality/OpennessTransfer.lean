@@ -284,9 +284,8 @@ public def pointStalkObj : ArtinianLocalAlgCat.{u, u, u} (V.presheaf.stalk v) k 
   algebra := pointStalkAlgebra v hloc C φ hres
   residueEquiv :=
     letI := pointStalkAlgebra v hloc C φ hres
-    { C.residueEquiv with
-      commutes' := fun t =>
-        RingHom.congr_fun (residueMap_comp_pointStalkAlgebra v hloc C φ hres) t }
+    .ofCommutes C.residueEquiv.toRingEquiv fun t =>
+      RingHom.congr_fun (residueMap_comp_pointStalkAlgebra v hloc C φ hres) t
 
 variable (A B : ArtinianLocalAlgCat.{u, u, u} Λ k)
   (φA : Spec (.of (A : Type u)) ⟶ V) (φB : Spec (.of (B : Type u)) ⟶ V)

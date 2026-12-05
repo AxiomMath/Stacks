@@ -171,7 +171,7 @@ theorem flat_quotient_stalkIdeal (f : X ⟶ S) (T : X.IdealSheafData) (x : X) (h
       T.subscheme.presheaf.stalk (⟨x, hx⟩ : T.subscheme) :=
     RingHom.quotientKerEquivOfSurjective
       (T.subschemeι.stalkMap_surjective (⟨x, hx⟩ : T.subscheme))
-  exact Module.Flat.of_linearEquiv (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl).toLinearEquiv
+  exact Module.Flat.of_linearEquiv (AlgEquiv.ofCommutes e fun _ => rfl).toLinearEquiv
 
 /-! ### Shrinking the chart -/
 

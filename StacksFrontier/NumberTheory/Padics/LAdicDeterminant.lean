@@ -137,13 +137,14 @@ omit [CharZero K] [CompleteSpace K] in
 /-- The restriction to `S` of a matrix preserving `S`. -/
 def stabRestrict {S : Submodule K (n → K)} (X : Matrix n n K) (hX : X ∈ stabilizerSubalgebra S) :
     Module.End K S :=
-  (Matrix.toLin' X).restrict fun x hx => by rw [Matrix.toLin'_apply]; exact hX x hx
+  (Matrix.toLin' X).restrict fun x hx => by
+    rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply]; exact hX x hx
 
 omit [Fact ℓ.Prime] [CharZero K] [IsUltrametricDist K] [CompleteSpace K] in
 /-- The restriction of `X` to `S` acts on `w ∈ S` as `X *ᵥ w`. -/
 theorem stabRestrict_apply {S : Submodule K (n → K)} {X : Matrix n n K}
     (hX : X ∈ stabilizerSubalgebra S) (w : S) : ((stabRestrict X hX w : S) : n → K) = X *ᵥ w := by
-  simp [stabRestrict, LinearMap.restrict_apply, Matrix.toLin'_apply]
+  simp [stabRestrict, LinearMap.restrict_apply]
 
 omit [Fact ℓ.Prime] [CharZero K] [IsUltrametricDist K] [CompleteSpace K] in
 /-- The restriction of `X ^ k` to `S` is the `k`-th power of the restriction of `X`. -/
@@ -210,7 +211,7 @@ theorem det_stabRestrict_exp [IsAlgClosed K] {S : Submodule K (n → K)} {M : Ma
   · obtain ⟨C, hC⟩ := S.exists_isCompl
     let Φ : Matrix n n K →ₗ[K] Matrix (Fin (Module.finrank K S)) (Fin (Module.finrank K S)) K :=
       { toFun := fun X =>
-          LinearMap.toMatrix b b (S.projectionOnto C hC ∘ₗ Matrix.toLin' X ∘ₗ S.subtype)
+          LinearMap.toMatrix b b (S.projectionOnto C hC ∘ₗ X.mulVecLin ∘ₗ S.subtype)
         map_add' := fun X Y => by simp [LinearMap.add_comp, LinearMap.comp_add]
         map_smul' := fun c X => by simp [LinearMap.smul_comp, LinearMap.comp_smul] }
     have hΦ : ∀ (X : Matrix n n K) (hX : X ∈ stabilizerSubalgebra S),
@@ -220,7 +221,7 @@ theorem det_stabRestrict_exp [IsAlgClosed K] {S : Submodule K (n → K)} {M : Ma
       congr 1
       refine LinearMap.ext fun w => ?_
       have hw : ((stabRestrict X hX w : S) : n → K) = X *ᵥ w := stabRestrict_apply hX w
-      simp only [LinearMap.comp_apply, Submodule.subtype_apply, Matrix.toLin'_apply]
+      simp only [LinearMap.comp_apply, Submodule.subtype_apply, Matrix.mulVecLin_apply]
       rw [← hw, Submodule.projectionOnto_apply_left]
     have hsum := (hasSum_exp (ℓ := ℓ) hMn).map Φ.toAddMonoidHom
       (LinearMap.continuous_of_finiteDimensional Φ)

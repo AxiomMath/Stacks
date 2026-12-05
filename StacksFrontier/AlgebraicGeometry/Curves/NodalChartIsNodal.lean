@@ -115,20 +115,19 @@ public def nodalSectionsAlgEquiv (h : R) :
         Γ(Spec (CommRingCat.of R), ⊤)] Γ(Spec (CommRingCat.of (nodalChartRing R h)), ⊤) :=
   letI := Stacks.Smooth.algebraAppLE
     (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))) (V := ⊤) (W := ⊤) le_top
-  { (nodalChartRingCongr (specSectionsRingEquiv R)
+  AlgEquiv.ofCommutes ((nodalChartRingCongr (specSectionsRingEquiv R)
       ((specSectionsRingEquiv R).apply_symm_apply h)).trans
-      (specSectionsRingEquiv (nodalChartRing R h)).symm with
-    commutes' := fun r => by
-      change (specSectionsRingEquiv (nodalChartRing R h)).symm
-          (nodalChartRingCongr (specSectionsRingEquiv R)
-            ((specSectionsRingEquiv R).apply_symm_apply h)
-            (algebraMap Γ(Spec (CommRingCat.of R), ⊤)
-              (nodalChartRing Γ(Spec (CommRingCat.of R), ⊤)
-                ((specSectionsRingEquiv R).symm h)) r)) = _
-      rw [nodalChartRingCongr_algebraMap (specSectionsRingEquiv R)
-          ((specSectionsRingEquiv R).apply_symm_apply h) r,
-        ← specSectionsRingEquiv_appTop h r, RingEquiv.symm_apply_apply]
-      rfl }
+      (specSectionsRingEquiv (nodalChartRing R h)).symm) fun r => by
+    change (specSectionsRingEquiv (nodalChartRing R h)).symm
+        (nodalChartRingCongr (specSectionsRingEquiv R)
+          ((specSectionsRingEquiv R).apply_symm_apply h)
+          (algebraMap Γ(Spec (CommRingCat.of R), ⊤)
+            (nodalChartRing Γ(Spec (CommRingCat.of R), ⊤)
+              ((specSectionsRingEquiv R).symm h)) r)) = _
+    rw [nodalChartRingCongr_algebraMap (specSectionsRingEquiv R)
+        ((specSectionsRingEquiv R).apply_symm_apply h) r,
+      ← specSectionsRingEquiv_appTop h r, RingEquiv.symm_apply_apply]
+    rfl
 
 /-! ### Syntomicity of relative dimension one -/
 

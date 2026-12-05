@@ -46,7 +46,8 @@ theorem bijective_liftBaseChange_of_basis {R S M N ι : Type*} [CommRing R] [Com
     refine b₁.ext fun i => ?_
     have he : e (b₁ i) = b' i := by
       rw [Module.Basis.equiv_apply, Equiv.refl_apply]
-    rw [LinearEquiv.coe_coe, he, Algebra.TensorProduct.basis_apply, LinearMap.liftBaseChange_tmul,
+    rw [LinearEquiv.coe_toLinearMap, he, Algebra.TensorProduct.basis_apply,
+      LinearMap.liftBaseChange_tmul,
       one_smul]
     exact h i
   rw [this]

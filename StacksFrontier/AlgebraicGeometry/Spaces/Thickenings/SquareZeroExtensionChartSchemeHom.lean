@@ -95,7 +95,7 @@ theorem chartZariskiInclusion_comp_chartThickeningMapSh {U V : SmallEtale B S hS
     chartZariskiInclusion B S hS E V ≫ chartThickeningMapSh B S hS E g =
       (chartSchemeMap g).toLRSHom.toShHom ≫ chartZariskiInclusion B S hS E U := by
   refine InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
-  ext O a
+  ext ⟨O⟩ a
   change (Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app (op (chartSchemeMap g ⁻¹ᵁ O))
       (E.π.hom.app _ (E.A.obj.map (openChartRestrict B S hS X.obj g O).op a)) =
     (chartSchemeMap g).app O
@@ -170,7 +170,7 @@ theorem chartThickeningMapSh_comp {W V U : SmallEtale B S hS X.obj} (g : W ⟶ V
       (chartSchemeMap g).base ≫ (chartSchemeMap g').base := by
     simp [chartSchemeMap]
   refine SheafedSpace.ext _ _ hb ?_
-  ext O a
+  ext ⟨O⟩ a
   revert a
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme U).Opens, O' = O := ⟨O, rfl⟩
   intro a
@@ -203,7 +203,7 @@ theorem chartThickeningMapSh_id (U : SmallEtale B S hS X.obj) :
     chartThickeningMapSh B S hS E (𝟙 U) = 𝟙 _ := by
   have hb : (chartSchemeMap (𝟙 U)).base = 𝟙 _ := by simp [chartSchemeMap]
   refine SheafedSpace.ext _ _ hb ?_
-  ext O a
+  ext ⟨O⟩ a
   revert a
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme U).Opens, O' = O := ⟨O, rfl⟩
   intro a

@@ -112,9 +112,8 @@ theorem bijective_modulesStalkFunctor_map_of_pullback (g : Y' ⟶ Y) {M N : Y.Mo
     inferInstanceAs (IsLocalHom (g.stalkMap y').hom)
   have : Module.FaithfullyFlat (Y.presheaf.stalk (g y')) (Y'.presheaf.stalk y') :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
-  exact (Module.FaithfullyFlat.lTensor_bijective_iff_bijective (Y.presheaf.stalk (g y'))
-    (Y'.presheaf.stalk y') ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y (g y')).map φ).hom).1
-    (by rwa [← LinearMap.baseChange_eq_lTensor])
+  exact (LinearMap.baseChange_bijective_iff _ _ (A := Y'.presheaf.stalk y')
+    (f := ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y (g y')).map φ).hom)).1 h
 
 end Stalkwise
 

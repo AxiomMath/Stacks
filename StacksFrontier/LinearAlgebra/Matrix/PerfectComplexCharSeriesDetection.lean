@@ -344,7 +344,7 @@ theorem projectiveModuleTrace_eq_q_of_linearEquiv {M : Type v} [AddCommGroup M] 
   rw [projectiveModuleTrace_eq_of_split R M φ p' i' hpi, freeModuleTrace_eq_trq, trq_apply,
     Matrix.trace_fin_one]
   congr 1
-  simp only [endMatrix_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, p', i']
+  simp only [endMatrix_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, p', i']
   rw [show e1 (Pi.single 0 1) = 1 by simp [e1], show (e1.symm (ε (φ (ε.symm 1)))) 0 =
     ε (φ (ε.symm 1)) by simp [e1], hφ, LinearEquiv.apply_symm_apply, one_mul]
 

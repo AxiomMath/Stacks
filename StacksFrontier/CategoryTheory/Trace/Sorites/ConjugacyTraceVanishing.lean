@@ -162,7 +162,7 @@ theorem map_eq_zero_of_conjugacyTrace_eq_zero
   rw [hsum, ← Finset.sum_fiberwise Finset.univ
     (fun h => (Quotient.mk'' h : MulAction.orbitRel.Quotient (ConjAct G) G)) _]
   refine Finset.sum_eq_zero fun ω _ => ?_
-  induction ω using Quotient.inductionOn' with
+  induction ω using Quotient.inductionOn with
   | h g =>
   have hmem : ∀ h : G, h ∈ Finset.univ.filter (fun h : G =>
       (Quotient.mk'' h : MulAction.orbitRel.Quotient (ConjAct G) G) = Quotient.mk'' g) ↔

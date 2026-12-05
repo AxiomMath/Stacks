@@ -117,6 +117,6 @@ public theorem exists_algEquiv_invertible_iso_extensionTensorFunctor
       exact h.trans hT.symm
     exact ringEquiv_apply_eq_of_extensionScalars_map e
       (algebraMap R A r) (algebraMap R B r) hE
-  exact ⟨{ toRingEquiv := e, commutes' := he }, L, hL, ⟨η⟩⟩
+  exact ⟨AlgEquiv.ofCommutes e he, L, hL, ⟨η⟩⟩
 
 end ModuleCat

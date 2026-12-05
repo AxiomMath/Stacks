@@ -221,7 +221,7 @@ private theorem stageBaseChangeFst_naturality {j k : Over i₀} (e : j ⟶ k) :
         stageBaseChangeFst B S hS i₀ D U₀ f₀ k =
       stageBaseChangeFst B S hS i₀ D U₀ f₀ j ≫ D.map e.left := by
   dsimp [stageBaseChangeFst, Over.pullback, Over.post]
-  simp only [Over.homMk_left, pullback.lift_fst]
+  simp only [pullback.lift_fst]
 
 omit [IsCofiltered I] hSize hHomSize hD hAffine in
 /-- The projections of the charts to their stages are natural in the stage. -/

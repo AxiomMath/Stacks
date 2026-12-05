@@ -315,7 +315,7 @@ theorem existsUnique_inverseImageComparisonLift {𝒳 : Type v} [Category.{w} �
     simp [Category.assoc]
   have hcancelLeft : e.hom.left ≫ (Q.objObjPreimageIso V).hom.left =
       (P.objObjPreimageIso V).hom.left :=
-    (Over.comp_left _ _ _ _ _).symm.trans (congrArg Over.Hom.left hcancel)
+    (Over.comp_left _ _).symm.trans (congrArg Over.Hom.left hcancel)
   have hm : (p.map u.hom.left).left = e.hom.left :=
     congrArg Over.Hom.left (show P.map u.hom = e.hom by simp [u])
   have hU : (p.map u.hom.left).left ≫ (Q.objObjPreimageIso V).hom.left =

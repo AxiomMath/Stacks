@@ -199,7 +199,7 @@ private theorem isSmoothAt_iff_of_algEquiv
   have hfg : f.comp g = RingHom.id _ :=
     IsLocalization.ringHom_ext qB.primeCompl <| RingHom.ext fun x => by simp [f, g]
   let eAt : Localization.AtPrime q ≃ₐ[R] Localization.AtPrime qB :=
-    AlgEquiv.ofRingEquiv (R := R) (f := RingEquiv.ofRingHom f g hfg hgf) fun r => by
+    AlgEquiv.ofCommutes (R := R) (RingEquiv.ofRingHom f g hfg hgf) fun r => by
       change f (algebraMap R (Localization.AtPrime q) r) =
         algebraMap R (Localization.AtPrime qB) r
       rw [IsScalarTower.algebraMap_apply R A (Localization.AtPrime q),
@@ -371,7 +371,7 @@ private theorem algebraMap_affineBlowup_notMem_comap_canonicalNeronBlowupMap
 `A' = A[𝔭/π]` is smooth over `R` at the prime `𝔭'` induced by the canonical map `A' → Λ`. -/
 @[stacks 0BJ4 "blowup_smooth"]
 theorem affineBlowup_smoothAt
-    (S : NeronSituation) (π : S.R)
+    (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
     (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
@@ -403,7 +403,7 @@ theorem affineBlowup_smoothAt
   let E : L ≃+* parameterChartAlgebra Aa (algebraMap S.R Aa π) c g :=
     eLoc.trans chartAlg.toRingEquiv
   let Ealg : L ≃ₐ[S.R] parameterChartAlgebra Aa (algebraMap S.R Aa π) c g :=
-    AlgEquiv.ofRingEquiv (R := S.R) (f := E) fun r => by
+    AlgEquiv.ofCommutes (R := S.R) E fun r => by
       change chartAlg (eLoc (algebraMap S.R L r)) =
         algebraMap S.R (parameterChartAlgebra Aa (algebraMap S.R Aa π) c g) r
       calc
@@ -717,7 +717,7 @@ private theorem exists_diagonal_differentials_of_awayChart
   -- `B` is itself a model of the localization of the parameter chart at the prime corresponding
   -- to `p`: the chart is `A'[1/aA']`, and `aA' ∉ p`.
   let instA'Qc : Algebra A' Qc := RingHom.toAlgebra (e.toRingHom.comp (algebraMap A' L))
-  let eA' : L ≃ₐ[A'] Qc := AlgEquiv.ofRingEquiv (f := e) fun _ => rfl
+  let eA' : L ≃ₐ[A'] Qc := AlgEquiv.ofCommutes e fun _ => rfl
   have _ : IsLocalization.Away aA' Qc :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers aA') eA'
   let q : Ideal Qc := Ideal.map (algebraMap A' Qc) p
@@ -771,12 +771,6 @@ private theorem exists_diagonal_differentials_of_awayChart
   exact exists_diagonal_differentials_parameterChart R A A' C π c g ι B q b hb _ hπeq
     (hπeq ▸ algebraMap_mem_nonZeroDivisors_of_flat hπ)
 
-set_option maxHeartbeats 340000 in
--- Elaborating the statement alone costs 108665 heartbeats -- over half the default budget --
--- because every clause is an `∃` over module maps between tensor products taken over the
--- subalgebra `A'`; the proof shares that budget, and what is left does not cover the single
--- `isDefEq` against the goal. The computation itself has been hoisted into the two abstract
--- lemmas above, where it costs 20160 and 12890 heartbeats.
 /-- **Stacks 0BJ4, the differential sequence.** In a Néron situation with uniformizer `π`, if `A`
 is smooth over `R` at `𝔭` and the residue-field extension `κ(R) → κ(Λ)` is separable, then for
 `c = dim (A/πA)_𝔭` the relative differentials of the affine blowup `A'` at its prime `𝔭'` sit in a
@@ -785,7 +779,7 @@ short exact sequence
 whose first map is the base change of `Ω_{A/R} → Ω_{A'/R}`. -/
 @[stacks 0BJ4 "differentials_sequence"]
 theorem affineBlowup_differentials_shortExact
-    (S : NeronSituation) (π : S.R)
+    (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
     (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField

@@ -109,8 +109,6 @@ private abbrev baseRing : Type u := ULift.{u} ℤ
 /-- The square-zero extension of the counterexample, in universe `u`. -/
 private abbrev extensionRing : Type u := ULift.{u} S₀
 
-private instance : IsDomain baseRing := Equiv.isDomain Equiv.ulift
-
 /-- The morphism of rings whose spectrum is the counterexample. -/
 private def inc : baseRing.{u} →+* extensionRing.{u} := RingHom.ulift inc₀
 

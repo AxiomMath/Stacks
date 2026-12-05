@@ -117,20 +117,21 @@ equalities. -/
 theorem exact_eqn_reindex {a b c a' b' c' : ℕ}
     (Mi : Matrix (Fin a) (Fin b) R) (Mi1 : Matrix (Fin b) (Fin c) R)
     (ea : Fin a' ≃ Fin a) (eb : Fin b' ≃ Fin b) (ec : Fin c' ≃ Fin c)
-    (h : LinearMap.ker Mi.toLin' = LinearMap.range Mi1.toLin') :
-    LinearMap.ker (Mi.submatrix ea eb).toLin' = LinearMap.range (Mi1.submatrix eb ec).toLin' := by
-  have hi : (Mi.submatrix ea eb).toLin'
+    (h : LinearMap.ker Mi.mulVecLin = LinearMap.range Mi1.mulVecLin) :
+    LinearMap.ker (Mi.submatrix ea eb).mulVecLin =
+      LinearMap.range (Mi1.submatrix eb ec).mulVecLin := by
+  have hi : (Mi.submatrix ea eb).mulVecLin
       = (LinearEquiv.funCongrLeft R R ea : (Fin a → R) ≃ₗ[R] (Fin a' → R)).toLinearMap
-        ∘ₗ Mi.toLin'
+        ∘ₗ Mi.mulVecLin
         ∘ₗ (LinearEquiv.funCongrLeft R R eb.symm : (Fin b' → R) ≃ₗ[R] (Fin b → R)).toLinearMap := by
     rw [show ea = ⇑(ea : Fin a' ≃ Fin a) from rfl, show eb = ⇑(eb : Fin b' ≃ Fin b) from rfl,
-        Matrix.toLin'_submatrix]; rfl
-  have hi1 : (Mi1.submatrix eb ec).toLin'
+        Matrix.mulVecLin_submatrix]; rfl
+  have hi1 : (Mi1.submatrix eb ec).mulVecLin
       = (LinearEquiv.funCongrLeft R R eb : (Fin b → R) ≃ₗ[R] (Fin b' → R)).toLinearMap
-        ∘ₗ Mi1.toLin'
+        ∘ₗ Mi1.mulVecLin
         ∘ₗ (LinearEquiv.funCongrLeft R R ec.symm : (Fin c' → R) ≃ₗ[R] (Fin c → R)).toLinearMap := by
     rw [show eb = ⇑(eb : Fin b' ≃ Fin b) from rfl, show ec = ⇑(ec : Fin c' ≃ Fin c) from rfl,
-        Matrix.toLin'_submatrix]; rfl
+        Matrix.mulVecLin_submatrix]; rfl
   rw [hi, hi1, LinearEquiv.ker_comp, LinearMap.ker_comp]
   rw [← LinearMap.comp_assoc, LinearEquiv.range_comp, LinearMap.range_comp]
   rw [h, Submodule.comap_equiv_eq_map_symm]
@@ -341,12 +342,12 @@ theorem exists_exact_totalRank_lt_of_blockDiag_one [IsNoetherianRing R] [IsLocal
     intro p; rw [hMdef, Matrix.submatrix_apply]; exact hcol0 p
   have hMss : ∀ (p : Fin α) (q : Fin β), M p.succ q.succ = ψ p q := by
     intro p q; rw [hMdef, Matrix.submatrix_apply]; exact hψ p q
-  have hCsInj : Function.Injective (C₁.φ s).toLin' :=
+  have hCsInj : Function.Injective (C₁.φ s).mulVecLin :=
     top_map_injective C₁ hC₁ s (by omega) htzero'
-  have hψinj : Function.Injective ψ.toLin' := by
+  have hψinj : Function.Injective ψ.mulVecLin := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff] at hCsInj ⊢
     intro v hv
-    rw [LinearMap.mem_ker, Matrix.toLin'_apply] at hv
+    rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hv
     set w : Fin (C₁.n (s + 1)) → R :=
       fun j => (Fin.cons 0 v : Fin (β + 1) → R) (Fin.cast hβ j) with hwdef
     have hMw : (C₁.φ s).mulVec w = 0 := by
@@ -373,8 +374,8 @@ theorem exists_exact_totalRank_lt_of_blockDiag_one [IsNoetherianRing R] [IsLocal
         have := congrFun hv p
         simp only [Matrix.mulVec, dotProduct, Pi.zero_apply] at this
         exact this
-    have hwker : w ∈ LinearMap.ker (C₁.φ s).toLin' := by
-      rw [LinearMap.mem_ker, Matrix.toLin'_apply]; exact hMw
+    have hwker : w ∈ LinearMap.ker (C₁.φ s).mulVecLin := by
+      rw [LinearMap.mem_ker, Matrix.mulVecLin_apply]; exact hMw
     have hw0 : w = 0 := hCsInj w hwker
     funext q
     have : w (Fin.cast hβ.symm q.succ) = 0 := by rw [hw0]; rfl
@@ -383,7 +384,7 @@ theorem exists_exact_totalRank_lt_of_blockDiag_one [IsNoetherianRing R] [IsLocal
     exact this
   refine ⟨C', ?_, ?_, ?_⟩
   · change ∀ i, i ≤ C₁.e →
-      LinearMap.ker (φ' i).toLin' = LinearMap.range (φ' (i + 1)).toLin'
+      LinearMap.ker (φ' i).mulVecLin = LinearMap.range (φ' (i + 1)).mulVecLin
     intro i hi
     by_cases hcs : i + 2 = s
     · have hs2 : 2 ≤ s := by omega
@@ -424,14 +425,14 @@ theorem exists_exact_totalRank_lt_of_blockDiag_one [IsNoetherianRing R] [IsLocal
       have hi_s1 : i ≠ i + 1 + 1 := by omega
       apply le_antisymm
       · intro v hv
-        rw [LinearMap.mem_ker, Matrix.toLin'_apply] at hv
+        rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hv
         have hcol0' := hpcol i rfl
         set w : Fin (C₁.n (i + 1)) → R :=
           fun K =>
             (Fin.cons 0 (fun q => v (Fin.cast ens.symm q)) : Fin (α + 1) → R) (Fin.cast hα K)
             with hwdef
-        have hwker : w ∈ LinearMap.ker (C₁.φ i).toLin' := by
-          rw [LinearMap.mem_ker, Matrix.toLin'_apply]
+        have hwker : w ∈ LinearMap.ker (C₁.φ i).mulVecLin := by
+          rw [LinearMap.mem_ker, Matrix.mulVecLin_apply]
           funext p
           rw [Matrix.mulVec, dotProduct, Pi.zero_apply, ← Equiv.sum_comp (finCongr hα.symm)]
           rw [Fin.sum_univ_succ, hwdef]
@@ -446,10 +447,10 @@ theorem exists_exact_totalRank_lt_of_blockDiag_one [IsNoetherianRing R] [IsLocal
           simp only [finCongr_apply, Fin.cons_succ, Fin.cast_cast, Fin.cast_eq_self]
         rw [hC₁ i hi] at hwker
         obtain ⟨z, hz⟩ := hwker
-        rw [Matrix.toLin'_apply] at hz
+        rw [Matrix.mulVecLin_apply] at hz
         rw [LinearMap.mem_range]
         refine ⟨fun j => z (Fin.cast hβ.symm (Fin.cast ens1 j).succ), ?_⟩
-        rw [Matrix.toLin'_apply]
+        rw [Matrix.mulVecLin_apply]
         funext p
         have hzp := congrFun hz (Fin.cast hα.symm (Fin.cast ens p).succ)
         rw [Matrix.mulVec, dotProduct] at hzp
@@ -479,17 +480,17 @@ theorem exists_exact_totalRank_lt_of_blockDiag_one [IsNoetherianRing R] [IsLocal
       · rw [LinearMap.range_le_iff_comap, eq_top_iff]
         intro u _
         rw [Submodule.mem_comap, LinearMap.mem_ker, ← LinearMap.comp_apply,
-          ← Matrix.toLin'_mul, hcomplex i]
+          ← Matrix.mulVecLin_mul, hcomplex i]
         simp
     by_cases his : i = s
     · subst his
-      have hrangebot : LinearMap.range (φ' (i + 1)).toLin' = ⊥ := by
+      have hrangebot : LinearMap.range (φ' (i + 1)).mulVecLin = ⊥ := by
         apply range_eq_bot_of_zero_source (show n' (i + 1 + 1) = 0 by
           rw [enother (i + 1 + 1) (by omega) (by omega)]; exact htzero')
       rw [hrangebot, LinearMap.ker_eq_bot, mat_s]
       rw [show ψ.submatrix (Fin.cast ens) (Fin.cast ens1)
           = ψ.submatrix (finCongr ens) (finCongr ens1) from rfl]
-      rw [Matrix.toLin'_submatrix, LinearMap.coe_comp, LinearMap.coe_comp]
+      rw [Matrix.mulVecLin_submatrix, LinearMap.coe_comp, LinearMap.coe_comp]
       apply Function.Injective.comp
       · exact LinearMap.funLeft_injective_of_surjective R R _ (finCongr ens).surjective
       apply Function.Injective.comp hψinj

@@ -851,8 +851,6 @@ end FlatResolution
 
 universe uA uB uM uN
 
-set_option maxHeartbeats 2400000 in
--- The Ext identifications carry quotient scalar structures in four universes.
 /-- An inverse system on the groups `Ext^i_{B / I^n B}(M / I^n M, N / I^n N)` whose limit is
 identified with the limit of the `I`-adic quotients of `Ext^i_B(M, N)`, for a flat map `A → B` of
 Noetherian rings, finite `B`-modules `M`, `N` and `M` flat over `A`.

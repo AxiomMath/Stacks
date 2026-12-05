@@ -104,13 +104,12 @@ theorem exists_Lam_eq (x : D.TT)
     (hx : x ∈ N.map (algebraMap R D.TT)) :
     ∃ z, D.Lam hN hNS hflat z = x := by
   obtain ⟨w, rfl⟩ := exists_multT_eq N hN _ x hx
-  refine ⟨(LinearEquiv.rTensor N (D.qeT hN hNS hflat).toLinearEquiv) w, ?_⟩
+  refine ⟨(D.qeT hN hNS hflat).toAlgHom.toLinearMap.rTensor N w, ?_⟩
   have : ((D.qeT hN hNS hflat).symm.toAlgHom.toLinearMap.rTensor N) ∘ₗ
-      (LinearEquiv.rTensor N (D.qeT hN hNS hflat).toLinearEquiv).toLinearMap =
-      LinearMap.id := by
+      ((D.qeT hN hNS hflat).toAlgHom.toLinearMap.rTensor N) = LinearMap.id := by
     refine TensorProduct.ext' fun a n ↦ ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.rTensor_tmul,
-      LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply, LinearMap.id_apply]
+    simp only [LinearMap.comp_apply, LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply,
+      LinearMap.id_apply]
     congr 1
     exact (D.qeT hN hNS hflat).symm_apply_apply a
   simp only [Lam, theta, LinearMap.comp_apply]

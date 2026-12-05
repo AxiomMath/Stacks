@@ -227,7 +227,7 @@ theorem _root_.Ideal.exists_span_singleton_eq_map_of_isDedekindDomain {A : Type 
     have h1 : P * P = P * 1 := by rw [← pow_two, h, mul_one]
     have h2 := mul_left_cancel₀ hP h1
     exact (Ideal.IsPrime.ne_top ‹_›) (by rw [h2, Ideal.one_eq_top])
-  obtain ⟨π, hπP, hπ2⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨π, hπP, hπ2⟩ := exists_mem_notMem_of_lt hlt
   obtain ⟨J, hJ⟩ : P ∣ Ideal.span {π} :=
     Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem P).mpr hπP)
   have hJP : ¬ J ≤ P := by
@@ -235,7 +235,7 @@ theorem _root_.Ideal.exists_span_singleton_eq_map_of_isDedekindDomain {A : Type 
     refine hπ2 ?_
     rw [pow_two]
     exact (Ideal.span_singleton_le_iff_mem _).mp (hJ ▸ Ideal.mul_mono_right hJP)
-  obtain ⟨τ, hτJ, hτP⟩ := IsConcreteLE.not_le_iff_exists.mp hJP
+  obtain ⟨τ, hτJ, hτP⟩ := not_le_iff_exists_mem_notMem.mp hJP
   refine ⟨π, τ, hπP, hτP, fun R _ _ _ ↦ ?_⟩
   have hJR : J.map (algebraMap A R) = ⊤ :=
     Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hτJ)

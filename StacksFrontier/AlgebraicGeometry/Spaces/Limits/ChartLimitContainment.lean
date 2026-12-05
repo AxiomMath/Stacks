@@ -382,14 +382,14 @@ noncomputable def restrictOverFunctor (k₀ : {i : I // a ≤ i}ᵒᵖ) :
 identity, up to the unique isomorphism. -/
 noncomputable def restrictOverUnitIso (k₀ : {i : I // a ≤ i}ᵒᵖ) :
     𝟭 (Over k₀) ≅
-      Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op ⋙ restrictOverFunctor a k₀ :=
+      Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op ⋙ restrictOverFunctor a k₀ :=
   NatIso.ofComponents
     (fun j => Over.isoMk
       { hom := (homOfLE (show restrictOverObj a k₀
-            ((Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op).obj j) ≤ j.left.unop from
+            ((Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op).obj j) ≤ j.left.unop from
             le_refl j.left.unop.val)).op
         inv := (homOfLE (show j.left.unop ≤ restrictOverObj a k₀
-            ((Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op).obj j) from
+            ((Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op).obj j) from
             le_refl j.left.unop.val)).op
         hom_inv_id := Subsingleton.elim _ _
         inv_hom_id := Subsingleton.elim _ _ }
@@ -400,7 +400,7 @@ noncomputable def restrictOverUnitIso (k₀ : {i : I // a ≤ i}ᵒᵖ) :
 by `Iᵒᵖ` has contained chart limits, so does its restriction to the stages above `a`. -/
 theorem HasContainedChartLimits.restrict {D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hD : HasContainedChartLimits B S hS D) :
-    HasContainedChartLimits B S hS ((Subtype.mono_coe fun i => a ≤ i).functor.op ⋙ D) := by
+    HasContainedChartLimits B S hS ((Subtype.val_monotone fun i => a ≤ i).functor.op ⋙ D) := by
   intro k₀ U₀ f₀ V π b hV hpb
   obtain ⟨c, ⟨hc⟩, hcont⟩ :=
     hD (op k₀.unop.val) U₀ f₀ (restrictOverFunctor a k₀ ⋙ V)
@@ -408,24 +408,24 @@ theorem HasContainedChartLimits.restrict {D : Iᵒᵖ ⥤ (BigFppfOver B S hS)�
       (Functor.whiskerLeft (restrictOverFunctor a k₀) b)
       (fun j => hV ((restrictOverFunctor a k₀).obj j))
       (fun j => hpb ((restrictOverFunctor a k₀).obj j))
-  have : (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op (X := k₀)).IsEquivalence := by
+  have : (Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op (X := k₀)).IsEquivalence := by
     refine (CategoryTheory.Equivalence.mk
-      (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op (X := k₀))
+      (Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op (X := k₀))
       (restrictOverFunctor a k₀) (restrictOverUnitIso a k₀)
       (NatIso.ofComponents (fun j => Over.isoMk (Iso.refl _) (Subsingleton.elim _ _))
         (fun _ => Over.OverMorphism.ext (Subsingleton.elim _ _)))).isEquivalence_functor
   have hw : IsLimit
-      (c.whisker (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op (X := k₀))) :=
+      (c.whisker (Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op (X := k₀))) :=
     IsLimit.whiskerEquivalence hc
-      (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op (X := k₀)).asEquivalence
+      (Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op (X := k₀)).asEquivalence
   let e : V ⋙ BigFppfOver.toScheme B S hS ≅
-      Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op (X := k₀) ⋙
+      Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op (X := k₀) ⋙
         (restrictOverFunctor a k₀ ⋙ V) ⋙ BigFppfOver.toScheme B S hS :=
     (Functor.leftUnitor _).symm ≪≫
       Functor.isoWhiskerRight (restrictOverUnitIso a k₀) (V ⋙ BigFppfOver.toScheme B S hS) ≪≫
         Functor.associator _ _ _
   exact ⟨(Cone.postcompose e.inv).obj
-      (c.whisker (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op (X := k₀))),
+      (c.whisker (Over.post (Subtype.val_monotone fun i => a ≤ i).functor.op (X := k₀))),
     ⟨(IsLimit.postcomposeInvEquiv e _).symm hw⟩, hcont⟩
 
 end Restrict

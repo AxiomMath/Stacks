@@ -204,7 +204,7 @@ theorem exists_smoothLift_etaleCoordinates [IsAffine S.S.scheme] (hsm : Smooth S
   have hφ : φ.Etale := by
     let : Algebra (MvPolynomial (Fin n) A₀) Γ(V.toScheme, ⊤) := φ.toAlgebra
     let e' : Localization.Away f ≃ₐ[MvPolynomial (Fin n) A₀] Γ(V.toScheme, ⊤) :=
-      { e.toRingEquiv with commutes' := fun _ ↦ rfl }
+      AlgEquiv.ofCommutes e.toRingEquiv fun _ ↦ rfl
     exact RingHom.etale_algebraMap.2 (Algebra.Etale.of_equiv e')
   have hφC : φ.comp MvPolynomial.C = (j ≫ S.toClosedFiber).appTop.hom := by
     refine RingHom.ext fun a ↦ ?_

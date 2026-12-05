@@ -76,9 +76,8 @@ here rather than by generalizing that lemma because that lemma's universe shape 
 `CategoryTheory.ProjectiveResolution.pOpcycles_comp_fromLeftDerivedZero'` with the augmentation
 spelled `CategoryTheory.ProjectiveResolution.aug0`, whose codomain is the resolved object rather
 than `((ChainComplex.single₀ _).obj Z).X 0`. The two differ only by default-transparency
-unfolding — which is why Mathlib's own statement carries
-`set_option backward.isDefEq.respectTransparency false` — and the `aug0` spelling is the one in
-which the naturality of `Stacks.CategoryHomology.colimitRestrictionPre` can be applied.
+unfolding, and the `aug0` spelling is the one in which the naturality of
+`Stacks.CategoryHomology.colimitRestrictionPre` can be applied.
 
 **Term mode for the two `NatTrans.comp_app`s** in the proof of
 `replacementChainMapDeltaHom_comp_eq`: the two morphisms being composed there are natural

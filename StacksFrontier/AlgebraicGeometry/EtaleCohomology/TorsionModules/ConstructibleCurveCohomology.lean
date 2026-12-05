@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Prime
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionModules.ShriekZModCurveFiniteness
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.ConstructibleHomology
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleShriekFiniteGeneration

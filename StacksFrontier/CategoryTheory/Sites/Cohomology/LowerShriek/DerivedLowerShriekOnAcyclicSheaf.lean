@@ -139,10 +139,14 @@ theorem isIso_derivedAbelianLowerShriekComparison_app_single
   have hcomp : Function.Bijective
       ((derivedAbelianLowerShriekAdjunction.{w} J K u).homEquiv _ _ ∘ pre ∘
         DerivedCategory.Qh.map) := by
-    convert (bijective_comp_isIso_hom ((derivedAbelianRestrictionComparison.{w} J K u).app Y)).comp
-      (hR.comp ((abelianHomotopyAdjunction.{w} J K u).homEquiv _ _).bijective) using 1
-    funext ψ
-    exact derivedAbelianLowerShriekAdjunction_homEquiv_comparison J K u M Y ψ
+    have key : (derivedAbelianLowerShriekAdjunction.{w} J K u).homEquiv _ _ ∘ pre ∘
+          DerivedCategory.Qh.map =
+        (· ≫ (derivedAbelianRestrictionComparison.{w} J K u).app Y) ∘
+          (DerivedCategory.Qh.map ∘ (abelianHomotopyAdjunction.{w} J K u).homEquiv M Y) :=
+      funext (derivedAbelianLowerShriekAdjunction_homEquiv_comparison J K u M Y)
+    rw [key]
+    exact (bijective_comp_isIso_hom ((derivedAbelianRestrictionComparison.{w} J K u).app Y)).comp
+      (hR.comp ((abelianHomotopyAdjunction.{w} J K u).homEquiv M Y).bijective)
   have hY : Function.Bijective pre :=
     (Function.Bijective.of_comp_iff' (Equiv.bijective _) _).1
       ((Function.Bijective.of_comp_iff _

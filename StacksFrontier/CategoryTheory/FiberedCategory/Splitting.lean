@@ -240,7 +240,6 @@ namespace CategoryTheory.Functor.ChoiceOfPullbacks
 open Opposite Pseudofunctor Pseudofunctor.CoGrothendieck
 
 set_option backward.isDefEq.respectTransparency false
-
 universe v₁ v₂ u₁ u₂
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒮}
@@ -571,7 +570,6 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.
   [Category.{v₃} 𝒴] {p : 𝒳 ⥤ 𝒮} {q : 𝒴 ⥤ 𝒮} {G : 𝒳 ⥤ 𝒴} {H : 𝒴 ⥤ 𝒳}
 
 set_option backward.isDefEq.respectTransparency false
-
 attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
 
 /-- A functor with a strict left inverse is faithful. -/
@@ -698,7 +696,6 @@ universe v₁ v₂ u₁ u₂
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 
 set_option backward.isDefEq.respectTransparency false
-
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
 /-- The `eqToHom` of `∫ᶜ F` between two objects with one and the same base component: its base
@@ -710,7 +707,7 @@ lemma Pseudofunctor.CoGrothendieck.eqToHom_mk
     eqToHom e = ⟨𝟙 U, eqToHom hz ≫ (F.mapId ⟨op U⟩).inv.toNatTrans.app z'⟩ := by
   subst hz
   obtain rfl : e = rfl := rfl
-  simp only [eqToHom_refl, Category.id_comp]
+  simp only [eqToHom_refl]
   exact CoGrothendieck.Hom.ext _ _ rfl (by simp)
 
 variable (F : 𝒮ᵒᵖ ⥤ Cat.{v₂, u₂})

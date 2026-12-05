@@ -594,7 +594,7 @@ public theorem eq_of_isRoot_of_sub_one_mem {A : Type u} [CommRing A] {I : Ideal 
     simp
   let : IsLocalHom (Ideal.Quotient.mk I) :=
     isLocalHom_of_le_jacobson (hI.trans_eq Ideal.jacobson_bot)
-  obtain ⟨k, hk⟩ := f.binomExpansion α (β - α)
+  obtain ⟨k, hk⟩ := f.binom_expansion α (β - α)
   rw [add_sub_cancel] at hk
   rw [hα.2.eq_zero, hβ.2.eq_zero, zero_add] at hk
   set y := β - α with hy

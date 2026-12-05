@@ -98,7 +98,7 @@ def FirstOrderComparison.ofLinearEquiv (e : M ≃ₗ[(D : Type u)] N)
   map_add' m n := by
     rw [_root_.map_add e.symm, c.map_add', _root_.map_add]
   reduction' n := by
-    rw [firstOrderReduction_lTensor, c.reduction', LinearEquiv.coe_coe, e.apply_symm_apply]
+    rw [firstOrderReduction_lTensor, c.reduction', LinearEquiv.coe_toLinearMap, e.apply_symm_apply]
   semilinear' f n := by
     rw [_root_.map_smul e.symm, c.semilinear', lTensor_smul_firstOrderExtension]
 

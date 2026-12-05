@@ -727,7 +727,8 @@ noncomputable def descentDataOfCartesian (hM : cartesianModules (cechRing R A) M
   transition := cartesianTransition R A hM
   cocycle := TensorProduct.ext' fun y b => injective_psiTwo R A M hM <| by
     rw [LinearMap.comp_apply, transition01, LinearMap.rTensor_tmul, LinearMap.coe_restrictScalars,
-      LinearEquiv.coe_coe, psiTwo_transition12, psiTwo_transition02, psiZero_cartesianTransition]
+      LinearEquiv.coe_toLinearMap, psiTwo_transition12, psiTwo_transition02,
+      psiZero_cartesianTransition]
 
 
 variable {M} {M' : CechModule.{u, u, w} R A} (φ : M ⟶ M')

@@ -57,9 +57,9 @@ public theorem norm_le_of_forall_norm_trace_pow_le {a : ℕ} (A : Matrix (Fin a)
   have hbig : (fun n : ℕ => ((A.charpoly.map ι).roots.map (· ^ n)).sum - (0 : Multiset ℂ).sum)
       =O[atTop] fun n => R ^ n := by
     refine IsBigO.of_bound C (Eventually.of_forall fun n => ?_)
-    rw [Multiset.sum_zero, sub_zero, ← Matrix.charpoly_toLin', ← map_trace_pow_eq_sum_roots_map_pow,
-      ← Matrix.toLin'_pow, Matrix.trace_toLin'_eq, Real.norm_eq_abs,
-      abs_of_nonneg (pow_nonneg hR n)]
+    rw [Multiset.sum_zero, sub_zero, ← Matrix.charpoly_mulVecLin,
+      ← map_trace_pow_eq_sum_roots_map_pow, ← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq,
+      Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hR n)]
     exact h n
   refine norm_le_of_isBigO_multiset_sum_pow_sub (B := 0) hR (by simp) hbig z ?_
   exact (Polynomial.mem_roots ((Matrix.charpoly_monic A).map ι).ne_zero).2 hz

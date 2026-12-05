@@ -164,7 +164,7 @@ theorem gradedLeftMul_inl_eq {k m n : ℕ} (h : k + m = n) :
   refine TensorProduct.ext' fun a q => ?_
   obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ q
   rw [Submodule.mkQ_apply, gradedLeftMul_tmul_mk, LinearMap.comp_apply, TensorProduct.map_tmul,
-    LinearMap.id_apply, LinearEquiv.coe_coe, zeroGradedProdEquiv_mk]
+    LinearMap.id_apply, LinearEquiv.coe_toLinearMap, zeroGradedProdEquiv_mk]
   refine (Submodule.Quotient.eq _).2 ?_
   rw [Submodule.mem_comap, map_sub]
   change wedgeLeftMul (LinearMap.inl B E G) h a y - prodBlock h (a ⊗ₜ sndPower B E G m y) ∈ _
@@ -245,7 +245,8 @@ theorem gradedEquiv_comp_gradedLeftMul {k m n : ℕ} (h : k + m = n) :
   refine TensorProduct.ext' fun a q => ?_
   obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ q
   rw [Submodule.mkQ_apply, LinearMap.comp_apply, LinearMap.comp_apply, TensorProduct.map_tmul,
-    gradedLeftMul_tmul_mk, LinearMap.id_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    gradedLeftMul_tmul_mk, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap]
   change Submodule.Quotient.mk (stepEquiv ι ι' e he k n _) =
     gradedLeftMul ι' h (a ⊗ₜ Submodule.Quotient.mk (powerEquiv e m y))
   rw [gradedLeftMul_tmul_mk]

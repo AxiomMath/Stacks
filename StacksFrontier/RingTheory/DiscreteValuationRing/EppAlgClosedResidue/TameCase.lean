@@ -286,9 +286,8 @@ private theorem isWeakSolution_iff_forall_factor
   let : ∀ i, IsScalarTower D.A₁ A₁ (T i) := fun i =>
     IsScalarTower.of_algebraMap_eq' rfl
   let g : D.B₁ ≃ₐ[D.A₁] ∀ i, T i :=
-    { __ := eB.toRingEquiv
-      commutes' x := funext fun j =>
-        integralClosureBaseChangePiEquiv_base A B K L K₁ D E e he x j }
+    AlgEquiv.ofCommutes eB.toRingEquiv fun x => funext fun j =>
+      integralClosureBaseChangePiEquiv_base A B K L K₁ D E e he x j
   refine (forall_ramificationIdx_eq_one_iff_pi D.A₁ D.B₁ T g).trans (forall_congr' fun i => ?_)
   refine forall_congr' fun q => imp_congr_right fun hq => ?_
   let : q.IsMaximal := hq
@@ -526,7 +525,7 @@ theorem forall_ramificationIdx_eq_one_of_equiv
   let : Algebra R R' := eR.toRingHom.toAlgebra
   let : Algebra R S' := ((algebraMap R' S').comp eR.toRingHom).toAlgebra
   let : IsScalarTower R R' S' := IsScalarTower.of_algebraMap_eq' rfl
-  let e : S ≃ₐ[R] S' := { __ := eS, commutes' := he }
+  let e : S ≃ₐ[R] S' := AlgEquiv.ofCommutes eS he
   intro q hq
   let : q.IsMaximal := hq
   have h' := h (q.comap e.toRingHom)
@@ -603,11 +602,10 @@ theorem isWeakSolution_of_tame_of_ramificationIndex_dvd
       ← IsScalarTower.algebraMap_apply K L (E i),
       ← IsScalarTower.algebraMap_apply K K₁ (E i)]
   let e : D.L₁ ≃ₐ[L] ∀ i, E i :=
-    { __ := (D.eL₁.trans e0).toRingEquiv
-      commutes' x := funext fun i => by
-        change e0 (D.eL₁ (algebraMap L D.L₁ x)) i = algebraMap L (E i) x
-        rw [D.eL₁_left]
-        exact hleft i x }
+    AlgEquiv.ofCommutes (D.eL₁.trans e0).toRingEquiv fun x => funext fun i => by
+      change e0 (D.eL₁ (algebraMap L D.L₁ x)) i = algebraMap L (E i) x
+      rw [D.eL₁_left]
+      exact hleft i x
   have he : ∀ i x, e (algebraMap K₁ D.L₁ x) i = algebraMap K₁ (E i) x := by
     intro i x
     change e0 (D.eL₁ (algebraMap K₁ D.L₁ x)) i = _
@@ -685,14 +683,9 @@ theorem exists_finite_extension_isWeakSolution_of_tame
   let A₁ := integralClosure A K₁
   let := hA₁
   let := hAA₁
-  obtain ⟨m, hmmax, hmlo, _, hmidx⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K π n hn hπ
-  let : m.IsMaximal := hmmax
-  let : m.LiesOver (IsLocalRing.maximalIdeal A) := hmlo
-  have hmidx' : m.ramificationIdx A = n := by
-    rwa [← Ideal.ramificationIdx'_eq_ramificationIdx
-      (IsLocalRing.maximalIdeal A) m (IsDiscreteValuationRing.not_a_field A)]
+  obtain ⟨m, hmmax, -, -, hmidx⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K π n hn hπ
   have hidx : (IsLocalRing.maximalIdeal A₁).ramificationIdx A = n := by
-    rwa [IsLocalRing.eq_maximalIdeal hmmax] at hmidx'
+    rwa [IsLocalRing.eq_maximalIdeal hmmax] at hmidx
   -- `n` is prime to the residue characteristic, so `x ^ n - π` is separable and `K₁ / K` is too.
   have hcop : ringChar (IsLocalRing.ResidueField A) = 0 ∨
       Nat.Coprime (ringChar (IsLocalRing.ResidueField A)) n := htame.imp id And.left
@@ -739,13 +732,14 @@ private noncomputable def integralClosureTowerEquiv
     [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
     [Algebra.IsIntegral R S] :
     integralClosure S T ≃ₐ[R] integralClosure R T :=
-  { toFun x := ⟨x.val, isIntegral_trans x.val x.property⟩
-    invFun x := ⟨x.val, x.property.tower_top⟩
-    left_inv _ := rfl
-    right_inv _ := rfl
-    map_add' _ _ := rfl
-    map_mul' _ _ := rfl
-    commutes' _ := rfl }
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨x.val, isIntegral_trans x.val x.property⟩
+      invFun x := ⟨x.val, x.property.tower_top⟩
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_add' _ _ := rfl
+      map_mul' _ _ := rfl }
+    fun _ => rfl
 
 private lemma integralClosureTowerEquiv_apply
     (R S T : Type*) [CommRing R] [CommRing S] [CommRing T]

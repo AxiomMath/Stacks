@@ -173,7 +173,7 @@ theorem NonsingularProjectiveModel.existsUnique_iso (M₁ M₂ : NonsingularProj
       DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField V₂) a,
       ← M₂.functionFieldRingEquiv_germ a, hρ, M₁.functionFieldRingEquiv_germ a]
   obtain ⟨g, hg, hdom, hgφ⟩ :=
-    exists_isIso_of_algEquiv V₁ V₂ (AlgEquiv.ofRingEquiv (f := ρ) hcomm)
+    exists_isIso_of_algEquiv V₁ V₂ (AlgEquiv.ofCommutes ρ hcomm)
   have : IsIso g := hg
   have : IsIso g.left := inferInstanceAs (IsIso ((Over.forget _).map g))
   have hfun : ∀ a : X.functionField,

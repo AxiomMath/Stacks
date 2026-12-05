@@ -154,9 +154,9 @@ public theorem cartesian_stalk_isLocalization
       ((e.hom.stalkMap x').hom.comp φ).toAlgebra
     have : @IsLocalization (TensorProduct R A B) _ M _ _ instSource := hloc
     exact IsLocalization.isLocalization_of_algEquiv M
-      ({ RingEquiv.ofBijective (e.hom.stalkMap x').hom
-          ((ConcreteCategory.isIso_iff_bijective (e.hom.stalkMap x')).mp inferInstance) with
-          commutes' := fun _ => rfl } :
+      (AlgEquiv.ofCommutes (RingEquiv.ofBijective (e.hom.stalkMap x').hom
+          ((ConcreteCategory.isIso_iff_bijective (e.hom.stalkMap x')).mp inferInstance))
+          fun _ => rfl :
         ((pullback f g).presheaf.stalk (e.hom.base x')) ≃ₐ[TensorProduct R A B]
           (X'.presheaf.stalk x'))
 

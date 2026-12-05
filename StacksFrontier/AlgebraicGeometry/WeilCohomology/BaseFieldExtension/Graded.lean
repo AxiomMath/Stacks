@@ -83,7 +83,7 @@ def baseChangeGradeMap (n : ℤ) : F' ⊗[F] 𝒱 n →ₗ[F'] 𝒲 n :=
   LinearMap.codRestrict (𝒲 n) (ψ.toLinearMap ∘ₗ (𝒱 n).subtype.baseChange F') fun x => by
     induction x using TensorProduct.inductionOn with
     | tmul a v =>
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearMap.baseChange_tmul, Submodule.coe_subtype]
       rw [tmul_eq_smul_one_tmul, map_smul]
       exact Submodule.smul_mem _ _ (hψ n v v.property)
@@ -103,7 +103,7 @@ theorem bijective_baseChangeGradeMap (n : ℤ) : Bijective (baseChangeGradeMap �
   refine ⟨fun x y hxy => ?_, fun y => ?_⟩
   · have h := congrArg Subtype.val hxy
     simp only [baseChangeGradeMap, LinearMap.codRestrict_apply, LinearMap.coe_comp,
-      LinearEquiv.coe_coe, Function.comp_apply] at h
+      LinearEquiv.coe_toLinearMap, Function.comp_apply] at h
     exact Module.Flat.lTensor_preserves_injective_linearMap (M := F') _ (𝒱 n).injective_subtype
       (ψ.injective h)
   · obtain ⟨x, hx⟩ := ψ.surjective y

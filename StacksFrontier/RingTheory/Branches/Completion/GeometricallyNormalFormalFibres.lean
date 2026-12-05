@@ -383,17 +383,17 @@ private noncomputable def residueFieldAlgEquiv_henselization
     ResidueField R ≃ₐ[R] ResidueField C := by
   let h := IsHenselization.exists_residueFieldEquiv
     (R := R) (L := ResidueField R) (Rh := C)
-  refine { h.choose with commutes' := fun r => ?_ }
+  refine AlgEquiv.ofCommutes h.choose fun r => ?_
   rw [IsScalarTower.algebraMap_apply R C (ResidueField C)]
   exact h.choose_spec r
 
 noncomputable def residueFieldAlgEquiv_completion
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
     ResidueField R ≃ₐ[R] ResidueField (AdicCompletion (maximalIdeal R) R) :=
-  { RingEquiv.ofBijective (ResidueField.map
+  AlgEquiv.ofCommutes (RingEquiv.ofBijective (ResidueField.map
       (algebraMap R (AdicCompletion (maximalIdeal R) R)))
-      (AdicCompletion.residueField_map_bijective R) with
-    commutes' := fun r => ResidueField.map_residue _ r }
+      (AdicCompletion.residueField_map_bijective R))
+    fun r => ResidueField.map_residue _ r
 
 /-- Compatible residue fields of strict henselizations are isomorphic over the original ring. -/
 private theorem nonempty_residueFieldAlgEquiv_strictHenselizations
@@ -407,7 +407,7 @@ private theorem nonempty_residueFieldAlgEquiv_strictHenselizations
     Nonempty (ResidueField C ≃ₐ[R] ResidueField D) := by
   let : Algebra (ResidueField R) (ResidueField B) := e.toRingHom.toAlgebra
   let eBase : ResidueField R ≃ₐ[ResidueField R] ResidueField B :=
-    { e.toRingEquiv with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl
   let : Algebra.IsSeparable (ResidueField R) (ResidueField B) :=
     AlgEquiv.Algebra.isSeparable eBase
   let : Algebra (ResidueField R) M :=
@@ -420,7 +420,7 @@ private theorem nonempty_residueFieldAlgEquiv_strictHenselizations
   let E := IsSepClosure.equiv (ResidueField R) L M
   obtain ⟨eC, heC⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := C)
   obtain ⟨eD, heD⟩ := IsHenselization.exists_residueFieldEquiv (R := B) (L := M) (Rh := D)
-  refine ⟨{ eC.symm.trans (E.toRingEquiv.trans eD) with commutes' := ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes (eC.symm.trans (E.toRingEquiv.trans eD)) ?_⟩
   intro r
   change eD (E (eC.symm (residue C (algebraMap R C r)))) =
     residue D (algebraMap R D r)

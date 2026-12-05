@@ -571,7 +571,6 @@ variable {R : Type u} [CommRing R]
 open CochainComplex HomComplex HomologicalComplex TensorProduct
 
 section ChainAdjunction
-set_option backward.isDefEq.respectTransparency false
 
 private lemma chainTensorHomEquiv_naturality_left
     {K K' L M : CochainComplex (ModuleCat R) ℤ} (f : K' ⟶ K)
@@ -617,6 +616,7 @@ private noncomputable def chainTensorHomAdjunction
         rw [Equiv.apply_symm_apply, chainTensorHomEquiv_naturality_right,
           Equiv.apply_symm_apply] }
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem transpose_theta (K L M : CochainComplex (ModuleCat R) ℤ) :
     Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (K ⊗ HomComplexR R M L) M (K ⊗ L)
       (Stacks.HomComplex.TensorHomComparison.theta K L M) =

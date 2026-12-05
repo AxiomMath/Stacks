@@ -249,7 +249,7 @@ theorem flatModuleLiftBaseChangeInstance_of_hasFlatAlgebraLift_imp
   have hsurjC : Function.Surjective (algebraMap (P ⊗[P'] Q') C) :=
     e.surjective.comp (surjective_tmul_one P B hsurjB (P ⊗[P'] Q'))
   have eC : (((P ⊗[P'] Q') ⊗[P] B)) ≃ₗ[P ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   refine ⟨fun h => exists_flatModuleLift_baseChange_of_flat A' P' Q' P (P ⊗[P'] Q') B h,
     fun h => ?_⟩
   obtain ⟨N', _, _, _, _, hflatN', ⟨eN⟩⟩ := h

@@ -134,7 +134,7 @@ theorem isPolynomialAlgebra_polynomial_of_algEquiv_X {A P : Type u} [CommRing A]
   obtain ⟨κ, ⟨e'⟩⟩ := isPolynomialAlgebra_polynomial_of_X (A := A) i₀
   have key : e.toAlgHom.comp (Polynomial.aeval (MvPolynomial.X i₀ : MvPolynomial ι A)) =
       Polynomial.aeval (e (MvPolynomial.X i₀)) := Polynomial.algHom_ext (by simp)
-  refine ⟨κ, ⟨e'.trans (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun p => ?_)⟩⟩
+  refine ⟨κ, ⟨e'.trans (AlgEquiv.ofCommutes e.toRingEquiv fun p => ?_)⟩⟩
   change e (algebraMap (Polynomial A) (MvPolynomial ι A) p) = algebraMap (Polynomial A) P p
   rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra]
   exact AlgHom.congr_fun key p

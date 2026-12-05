@@ -318,7 +318,8 @@ private theorem totalChowEquiv_of_pushforward (n : ℤ) {M N : ChowMotiveCat k} 
 theorem toCorrFromPoint_projectorPushforward (n : ℤ) (M : ChowMotiveCat k) (j : ℤ)
     (α : CodimChow k M.scheme.obj.hom j) :
     toCorrFromPoint n M j (projectorPushforward M j α) = toCorrFromPoint n M j α ≫ M.p := by
-  rw [toCorrFromPoint_apply, projectorPushforward, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [toCorrFromPoint_apply, projectorPushforward, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
     of_codimChowCongr, totalChowEquiv_of_pushforward n, homOf_projector]
 
 /-- **Pushforward by a morphism of motives is composition** (from Stacks 0FG0 (3)): the class of
@@ -327,7 +328,7 @@ theorem toCorrFromPoint_homPushforward (n : ℤ) {M N : ChowMotiveCat k} (f : M 
     (α : CodimChow k M.scheme.obj.hom (i + M.twist)) :
     toCorrFromPoint n N (i + N.twist) (homPushforward f i α) =
       toCorrFromPoint n M (i + M.twist) α ≫ f.val := by
-  rw [toCorrFromPoint_apply, homPushforward, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [toCorrFromPoint_apply, homPushforward, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     of_codimChowCongr, totalChowEquiv_of_pushforward n, homOf_homEquiv]
 
 /-- A rational Chow class of `X` lies in `CH^i(X, p, m)` exactly when, as a correspondence from

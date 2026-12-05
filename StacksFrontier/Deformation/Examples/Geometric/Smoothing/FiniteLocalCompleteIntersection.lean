@@ -196,7 +196,7 @@ private theorem finite_residueField_fiber_of_finite_specialFiber {k : Type u} [F
     Ideal.quotientEquiv Iprod J eLid.toRingEquiv hIprod.symm
   let eQuotLid : (TensorProduct (PowerSeries k) (PowerSeries k) C ⧸ Iprod)
       ≃ₐ[PowerSeries k] (C ⧸ J) :=
-    AlgEquiv.ofRingEquiv (f := eQuotLidRing) (by
+    AlgEquiv.ofCommutes eQuotLidRing (by
       intro x
       change eQuotLidRing (Ideal.Quotient.mk Iprod
         (algebraMap (PowerSeries k) (TensorProduct (PowerSeries k) (PowerSeries k) C) x)) =

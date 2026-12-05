@@ -271,7 +271,7 @@ private theorem quotient_torsion (R : Type*) [CommRing R] [IsDomain R] (f : R) (
     (x : R ⧸ Ideal.span {f}) : x ∈ Submodule.torsion R _ := by
   rw [Submodule.mem_torsion_iff]
   refine ⟨⟨f, mem_nonZeroDivisors_of_ne_zero hf⟩, ?_⟩
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | h a =>
     change f • (Ideal.Quotient.mk _ a) = 0
     change (Ideal.Quotient.mk _ f) * (Ideal.Quotient.mk _ a) = 0
@@ -394,7 +394,7 @@ private theorem split_retract (R : Type*) [CommRing R] [IsDomain R]
   let lq : Q →ₗ[R] F := T.liftQ l fun x hx => (hl x).2 hx
   have hlq : Function.Injective lq := by
     refine LinearMap.ker_eq_bot.mp ((Submodule.eq_bot_iff _).mpr fun x hx => ?_)
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | h x =>
       apply (Submodule.Quotient.mk_eq_zero T).mpr
       exact (hl x).mp (LinearMap.mem_ker.mp hx)

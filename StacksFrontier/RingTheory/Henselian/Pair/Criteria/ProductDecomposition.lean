@@ -146,7 +146,7 @@ theorem exists_integralClosure_quotient_algEquiv_prod
     · rfl
   let eAlg : ((integralClosure A B) ⧸ I.map (algebraMap A (integralClosure A B)))
       ≃ₐ[A ⧸ I] ((A ⧸ I) × D) :=
-    { eD with commutes' := heD }
+    AlgEquiv.ofCommutes eD heD
   have hkD (r : A ⧸ I) : kD (algebraMap (A ⧸ I) D r) =
       algebraMap (A ⧸ I) C r := by
     have h := congrArg Prod.snd (hcompatD (algebraMap (A ⧸ I) _ r))
@@ -335,7 +335,7 @@ private lemma exists_monic_isRoot_of_quotient_prod
     have he := congrArg Prod.fst (e.commutes (Ideal.Quotient.mk I a))
     exact hh.symm.trans he
   let εₐ : (S ⧸ I.map (algebraMap A S)) ≃ₐ[A ⧸ I] ((A ⧸ I) × D) :=
-    { ε with commutes' := fun a ↦ Prod.ext (hεfst a) rfl }
+    AlgEquiv.ofCommutes ε fun a ↦ Prod.ext (hεfst a) rfl
   obtain ⟨d, f, hd, hf, hfc, hfmap⟩ :=
     exists_monic_isRoot_map_eq_X_sub_one_mul_X_pow I hI
       (A ⧸ I) D εₐ Function.surjective_id c hc

@@ -856,7 +856,7 @@ theorem exists_absoluteGaloisToFundamentalGroup_eq_etaleFundamentalGroupMap
     have h3 := Spec.map_injective ((Spec.map_comp _ _).trans h2)
     exact fun c => congrArg (fun g => g.hom c) h3
   let τ : Gal((x.map f).residueField / (Spec (.of A)).residueField ((x.map f).hom default)) :=
-    { τ₀.toRingEquiv with commutes' := fun c => hres c }
+    .ofCommutes (τ₀ : Ω ≃+* Ω) hres
   refine ⟨τ, hτ₀, ?_⟩
   apply Aut.ext
   apply Iso.ext
@@ -951,7 +951,7 @@ theorem exists_restrictScalars_eq_of_mem_stabilizer
     intro z
     obtain ⟨x, y, -, rfl⟩ := IsFractionRing.div_surjective (A := Ah) z
     simp only [map_div₀, hcompat, h]
-  exact ⟨{ τ.toRingEquiv with commutes' := hfix }, AlgEquiv.ext fun _ => rfl⟩
+  exact ⟨.ofCommutes (τ : L ≃+* L) hfix, AlgEquiv.ext fun _ => rfl⟩
 
 variable [Algebra Kh Ω] [IsScalarTower Kh L Ω]
 

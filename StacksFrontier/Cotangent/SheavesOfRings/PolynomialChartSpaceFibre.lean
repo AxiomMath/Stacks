@@ -472,9 +472,8 @@ theorem chartAlgebraIso_hom_comp (P : PolynomialChart Λ B hS X hX) :
 algebra, as an equivalence of `Λ`-algebras. -/
 def chartAlgebraAlgEquiv (P : PolynomialChart Λ B hS X hX) :
     MvPolynomial P.variableIndex Λ ≃ₐ[Λ] (chartAlgebra Λ B hS X hX P : Type u) :=
-  { (chartAlgebraIso Λ B hS X hX P).commRingCatIsoToRingEquiv with
-    commutes' := fun r =>
-      commRingCat_apply_congr (chartAlgebraIso_hom_comp Λ B hS X hX P) r }
+  AlgEquiv.ofCommutes (chartAlgebraIso Λ B hS X hX P).commRingCatIsoToRingEquiv fun r =>
+    commRingCat_apply_congr (chartAlgebraIso_hom_comp Λ B hS X hX P) r
 
 /-- The ring of functions on the affine space of a polynomial chart is a polynomial
 `Λ`-algebra. -/

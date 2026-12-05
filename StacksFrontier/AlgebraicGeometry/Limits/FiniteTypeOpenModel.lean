@@ -158,7 +158,8 @@ public noncomputable def awayAlgEquivOfNumerators {R : Type u} [CommRing R] (r :
     inferInstanceAs (IsLocalization.Away r (Localization.Away r))
   let g := IsLocalization.Away.mapₐ (Localization.Away (⟨r, hr⟩ : A))
     (Localization.Away r) f (⟨r, hr⟩ : A)
-  refine AlgEquiv.ofBijective g ⟨?_, awayMap_surjective_of_generators r A hr s hs hnum⟩
+  refine (RingEquiv.ofBijective g
+    ⟨?_, awayMap_surjective_of_generators r A hr s hs hnum⟩).toIntAlgEquiv
   change Function.Injective (Localization.awayMap (A.val : A →+* R) (⟨r, hr⟩ : A))
   rw [Localization.awayMap_injective_iff]
   exact fun a ha => ⟨0, by simpa using ha⟩
@@ -358,10 +359,11 @@ public lemma openModel_of_chart_data {R : Type u} [CommRing R] {W : Scheme.{u}}
     obtain ⟨s, hs, hnum⟩ := hnums i
     let e := awayAlgEquivOfNumerators (r i) A (hrA i) s hs hnum
     have he : ∀ a : A, e (algebraMap A (Localization.Away (⟨r i, hrA i⟩ : A)) a) =
-        algebraMap R (Localization.Away (r i)) a.val := by
-      intro a
-      simp [e, awayAlgEquivOfNumerators, IsLocalization.Away.mapₐ,
-        IsLocalization.Away.map]
+        algebraMap R (Localization.Away (r i)) a.val :=
+      IsLocalization.map_eq (M := Submonoid.powers (⟨r i, hrA i⟩ : A))
+        (S := Localization.Away (⟨r i, hrA i⟩ : A)) (T := Submonoid.powers (r i))
+        (Q := Localization.Away (r i)) (g := (A.val : A →+* R))
+        (Submonoid.powers_le.mpr (Submonoid.mem_powers (r i)))
     have hlocal := basicOpen_comp_specMap_isOpenImmersion (r i) A (hrA i) e he
     have hfactor : l ≫ g = Scheme.Opens.ι _ ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R)) := by
       rw [← hlf]

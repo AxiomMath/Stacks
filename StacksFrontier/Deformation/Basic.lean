@@ -619,7 +619,6 @@ theorem surjective_factors_into_smallExtensions
           change f.hom ((eqToHom hB₀.symm).hom b) = f.hom b
           have hb : (eqToHom hB₀.symm).hom b = b := by
             dsimp [F₀, ComposableArrows.mk₀]
-            rfl
           rw [hb]
         · intro i hi
           omega

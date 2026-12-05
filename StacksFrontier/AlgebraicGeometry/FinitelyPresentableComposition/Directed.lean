@@ -46,8 +46,6 @@ universe w u
 
 namespace Stacks.FinitelyPresentableComposition
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 variable {C : Type u} [Category.{w} C] {A : C}
   {I : Type w} [SmallCategory I] [IsFiltered I] {D : I ⥤ C}
   (t : D ⟶ (Functor.const I).obj A)

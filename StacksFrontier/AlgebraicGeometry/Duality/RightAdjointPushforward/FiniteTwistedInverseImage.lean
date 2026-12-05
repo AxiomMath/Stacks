@@ -234,12 +234,16 @@ theorem ι_map_unit_comp_inverseCompDerivedPushforwardIso_hom_app
           ((derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj Z)).obj =
       (derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.app Z.obj ≫
         (scalarRestriction f).mapDerivedCategory.map ((derivedPushforwardOverRing.{u} f).map
-          ((ObjectProperty.ι _).map
+          ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := Y.Modules)
+              (SheafOfModules.isQuasicoherent Y.ringCatSheaf))).map
             ((derivedQuasicoherentPushforwardOverRingEquivalence f).unitIso.hom.app Z))) :=
     (derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.naturality
-      ((ObjectProperty.ι _).map
+      ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := Y.Modules)
+          (SheafOfModules.isQuasicoherent Y.ringCatSheaf))).map
         ((derivedQuasicoherentPushforwardOverRingEquivalence f).unitIso.hom.app Z))
-  have ht : (derivedPushforwardOverRing.{u} f).map ((ObjectProperty.ι _).map
+  have ht : (derivedPushforwardOverRing.{u} f).map
+        ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := Y.Modules)
+          (SheafOfModules.isQuasicoherent Y.ringCatSheaf))).map
         ((derivedQuasicoherentPushforwardOverRingEquivalence f).unitIso.hom.app Z)) ≫
       (ObjectProperty.ι _).map
         ((derivedQuasicoherentPushforwardOverRingEquivalence f).counitIso.hom.app

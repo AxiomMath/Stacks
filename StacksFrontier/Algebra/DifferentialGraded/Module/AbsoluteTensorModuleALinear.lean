@@ -380,7 +380,8 @@ theorem absModSummandToGrading_tmul (p q n : ℤ) (h : p + q = n) (a : A) (x : L
     ((absModSummandToGrading L N p q n h ((a ⊗ₜ[R] x) ⊗ₜ[A] y) :
         (absoluteTensorModule L N).grading n) : L.M ⊗[R] N.M) =
       (x : L.M) ⊗ₜ[R] ((a • y : N.grading q) : N.M) := by
-  simp only [absModSummandToGrading, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [absModSummandToGrading, LinearMap.coe_comp, Function.comp_apply,
+    LinearEquiv.coe_toLinearMap,
     absModSummandBaseChange_tmul]
   exact absModComponentAEquiv_lof_tmul L N n ⟨(p, q), h⟩ x (a • y)
 

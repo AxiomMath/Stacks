@@ -320,7 +320,7 @@ theorem length_quotient_sub_length_quotient_eq_ordR
     have he : (((mulLinearEquiv g).toLinearMap.restrictScalars R).comp f).comp i = f.comp j := by
       refine LinearMap.ext fun m ↦ ?_
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-        LinearEquiv.coe_coe, mulLinearEquiv_apply, f, Algebra.linearMap_apply]
+        LinearEquiv.coe_toLinearMap, mulLinearEquiv_apply, f, Algebra.linearMap_apply]
       exact hij m
     change (i.range.map f).map ((mulLinearEquiv g).toLinearMap.restrictScalars R) = j.range.map f
     rw [← Submodule.map_comp, ← LinearMap.range_comp, he, LinearMap.range_comp]

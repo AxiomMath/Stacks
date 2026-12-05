@@ -180,10 +180,11 @@ variable {D D' F A : Type u} [CommRing D] [CommRing D'] [CommRing F] [CommRing A
 def tensorLift (hστ : σ.comp (algebraMap A D) = τ.comp (algebraMap A D')) : D ⊗[A] D' →+* F :=
   letI : Algebra A F := (σ.comp (algebraMap A D)).toAlgebra
   (Algebra.TensorProduct.lift
-    (⟨σ, fun _ => rfl⟩ : D →ₐ[A] F)
-    (⟨τ, fun a => by
-      change τ (algebraMap A D' a) = σ (algebraMap A D a)
-      exact (congrArg (fun f : A →+* F => f a) hστ).symm⟩ : D' →ₐ[A] F)
+    ({ σ with commutes' _ := rfl } : D →ₐ[A] F)
+    ({ τ with
+        commutes' a := by
+          change τ (algebraMap A D' a) = σ (algebraMap A D a)
+          exact (congrArg (fun f : A →+* F => f a) hστ).symm } : D' →ₐ[A] F)
     (fun _ _ => Commute.all _ _)).toRingHom
 
 /-- `tensorLift σ τ hστ` sends `d ⊗ d'` to `σ d * τ d'`. -/
@@ -434,11 +435,7 @@ map `D ⊗_{A'} B → F` it induces is bijective. -/
 theorem bijective_quotientMap_iff_bijective_tensorLift :
     Function.Bijective (Ideal.quotientMap (J.map (algebraMap R Q)) φ.toRingHom
       (φ.map_algebraMap_le_comap J)) ↔ Function.Bijective (tensorLift σ τ hστ) := by
-  let e₁' : (R ⧸ J) ≃ₐ[A'] D :=
-    { e₁ with
-      commutes' := fun a => by
-        change e₁ (algebraMap A' (R ⧸ J) a) = _
-        exact he₁ a }
+  let e₁' : (R ⧸ J) ≃ₐ[A'] D := .ofCommutes e₁ he₁
   let ε : (R ⊗[A'] B) ⧸ J.map (algebraMap R (R ⊗[A'] B)) ≃+* D ⊗[A'] B :=
     ((Algebra.TensorProduct.quotientTensorEquiv (R := A') R B R J).symm.toRingEquiv).trans
       (Algebra.TensorProduct.congr e₁' AlgEquiv.refl).toRingEquiv
@@ -829,7 +826,7 @@ theorem bijective_tensorLift_of_ringEquiv {A D D' F F' P : Type u} [CommRing A] 
     (h : σ.comp (algebraMap A D) = τ.comp (algebraMap A P))
     (h' : σ'.comp (algebraMap A D') = τ'.comp (algebraMap A P))
     (hb : Function.Bijective (tensorLift σ τ h)) : Function.Bijective (tensorLift σ' τ' h') := by
-  let eD' : D' ≃ₐ[A] D := { eD with commutes' := heD }
+  let eD' : D' ≃ₐ[A] D := .ofCommutes eD heD
   let ε : D' ⊗[A] P ≃+* D ⊗[A] P :=
     (Algebra.TensorProduct.congr eD' (AlgEquiv.refl : P ≃ₐ[A] P)).toRingEquiv
   have key :

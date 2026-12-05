@@ -114,7 +114,7 @@ theorem ideal_map_dualValueIdeal_eq_span_singleton {N : Type*} [AddCommGroup N] 
     rintro _ ⟨l, rfl⟩
     set Ψ : (T ⊗[A] M) →ₗ[T] T := LinearMap.liftBaseChange T ((Algebra.linearMap A T) ∘ₗ l)
     have hval : algebraMap A T (l m₀) = (Ψ ∘ₗ β.symm.toLinearMap) (ψ a) := by
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hψa, ← h, LinearEquiv.symm_apply_apply]
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hψa, ← h, LinearEquiv.symm_apply_apply]
       simp [Ψ]
     have hmul : (Ψ ∘ₗ β.symm.toLinearMap) (ψ a) = a * (Ψ ∘ₗ β.symm.toLinearMap) (ψ 1) := by
       rw [← smul_eq_mul, ← LinearMap.map_smul, ← LinearEquiv.map_smul, smul_eq_mul, mul_one]
@@ -124,7 +124,7 @@ theorem ideal_map_dualValueIdeal_eq_span_singleton {N : Type*} [AddCommGroup N] 
   · rw [Ideal.span_le, Set.singleton_subset_iff]
     have hmem := liftBaseChange_mem_ideal_map_span_dual (A := A) (T := T) m₀
       (ψ.symm.toLinearMap ∘ₗ β.toLinearMap)
-    rwa [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, h, ← hψa,
+    rwa [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, h, ← hψa,
       LinearEquiv.symm_apply_apply] at hmem
 
 end Module.FinitePresentation

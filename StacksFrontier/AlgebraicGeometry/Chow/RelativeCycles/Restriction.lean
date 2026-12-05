@@ -93,7 +93,7 @@ theorem relativeDimension_eq_of_openImmersion {X Y S : Scheme.{u}}
     rw [Scheme.residueFieldMap_comp j f x]
     rfl
   let eA : Y.residueField (j x) ≃ₐ[S.residueField (f (j x))] X.residueField x :=
-    AlgEquiv.ofRingEquiv (f := e) he
+    AlgEquiv.ofCommutes e he
   change δ (f (j x)) +
       (Cardinal.toNat (Algebra.trdeg (S.residueField (f (j x))) (X.residueField x)) : ℤ) =
       δ (f (j x)) +

@@ -431,10 +431,10 @@ theorem isUnivExact_baseChange_of_isStableEqualizer [Module.Flat R T] {α β : B
         = (AlgHom.tensorEqualizerEquiv T T α β).symm z := rfl
     have hk := key ((AlgHom.tensorEqualizerEquiv T T α β).symm z)
     rw [AlgEquiv.apply_symm_apply] at hk
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.refl_apply, hz]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.refl_apply, hz]
     exact hk.symm
   · refine LinearMap.ext fun z ↦ ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.refl_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.refl_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.sub_apply]
     rw [hmap α, hmap β]
     induction z with

@@ -1,4 +1,5 @@
 module
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.Algebra.Order.Floor.Extended

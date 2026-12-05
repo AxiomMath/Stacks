@@ -334,7 +334,7 @@ private noncomputable def scalarExtensionBraided
     induction y using TensorProduct.inductionOn with
     | add y y' hy hy' => simp only [TensorProduct.tmul_add, map_add, hy, hy']
     | tmul b n =>
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         AlgebraTensorModule.distribBaseChange_symm_tmul, LinearMap.baseChange_tmul,
         TensorProduct.comm_tmul, mul_comm]
 
@@ -461,7 +461,7 @@ private theorem moduleProperty_prod (k : Fin 4) (R M N : Type*)
         Q.subtype Q.subtype_injective)
     exact Function.Injective.of_comp (g := (Q.subtype.rTensor (M × N)))
       (f := TensorProduct.prodRight R R P M N)
-      (by rw [← LinearEquiv.coe_coe, ← LinearMap.coe_comp, h]
+      (by rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, h]
           exact hi.comp (TensorProduct.prodRight R R Q M N).injective)
   · infer_instance
 

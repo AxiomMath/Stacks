@@ -634,7 +634,7 @@ theorem retraction_exists
   -- N is annihilated by J, hence is a `C`-module via `C ≃ B/J`.
   have htor : Module.IsTorsionBySet B N ↑J := by
     intro n j
-    refine Quotient.inductionOn' n fun m => ?_
+    refine Quotient.inductionOn n fun m => ?_
     change Submodule.Quotient.mk (j.val • m) = 0
     rw [show j.val • m = (0 : J.Cotangent) from
       Ideal.isTorsionBySet_cotangent J (x := m) (a := j), Submodule.Quotient.mk_zero]

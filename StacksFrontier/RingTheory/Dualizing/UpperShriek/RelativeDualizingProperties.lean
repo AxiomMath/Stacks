@@ -79,7 +79,7 @@ theorem upperShriekFunctor_unit_isIso_derivedHomothety_of_perfect [IsNoetherianR
   have hperf : StacksDraft.Perfect.IsPerfectModule (R := p.Poly) A :=
     (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+        { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
   exact upperShriekFunctor_unit_isIso_derivedHomothety_of_isPerfectModule.{u, v} p
     (StacksDraft.Perfect.isPerfectModule_ulift A hperf)
 

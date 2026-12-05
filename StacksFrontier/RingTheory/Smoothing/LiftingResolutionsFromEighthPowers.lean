@@ -445,7 +445,7 @@ private lemma isResolvableAt_transport
     singularIdeal_base_ring_equiv eR.symm
   have hbaseB : singularIdeal R' B = singularIdeal R B :=
     singularIdeal_base_ring_equiv eR.symm
-  let eAA : A ≃ₐ[R'] A' := AlgEquiv.ofRingEquiv (f := eA) (by
+  let eAA : A ≃ₐ[R'] A' := AlgEquiv.ofCommutes eA (by
     intro r
     change eA (algebraMap R A (eR.symm r)) = algebraMap R' A' r
     simpa using hRA (eR.symm r))
@@ -959,7 +959,7 @@ private lemma resolve_of_quotient_single_eighthPower
     let H_B : Ideal S.Λ :=
       (Ideal.map G (singularIdeal S.R B')).radical
     let eAA : (S.A ⧸ IA) ≃ₐ[S.R ⧸ IR] (S.A ⧸ IA') :=
-      AlgEquiv.ofRingEquiv (f := eA) (by
+      AlgEquiv.ofCommutes eA (by
         intro r
         exact hRA r)
     have hsingA : Ideal.map eA.toRingHom

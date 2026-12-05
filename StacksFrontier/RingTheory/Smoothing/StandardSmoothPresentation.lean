@@ -8,8 +8,6 @@ public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Standard smooth presentations with prescribed generators
 
@@ -123,6 +121,7 @@ theorem det_rename_comm {R : Type*} [CommRing R] {σ τ : Type*} {k : ℕ}
   simp only [RingHom.mapMatrix_apply] at this
   exact this.symm
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Let `R → A` be a standard smooth ring map and
 let `E ⊆ A` be a finite subset with exactly `n` elements. Then there exist `m ≥ 0`,
 `c ≥ n`, and polynomials `f_1, ..., f_c` in `R[x_1, ..., x_{n+m}]` together with a

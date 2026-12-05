@@ -424,7 +424,7 @@ private lemma exists_mem_coeff_notMem_and_forall_gt_coeff_mem {A : Type*} [CommR
   have hle : Ideal.map (Polynomial.C : A →+* Polynomial A) 𝔭 ≤ 𝔮 := fun q hq =>
     Ideal.polynomial_mem_ideal_of_coeff_mem_ideal 𝔮 q (Ideal.mem_map_C_iff.mp hq)
   obtain ⟨g, hg, hgn⟩ :=
-    IsConcreteLE.not_le_iff_exists.mp
+    not_le_iff_exists_mem_notMem.mp
       (fun hsub : 𝔮 ≤ Ideal.map (Polynomial.C : A →+* Polynomial A) 𝔭 =>
         hne (le_antisymm hle hsub))
   obtain ⟨i, hi⟩ : ∃ i, g.coeff i ∉ 𝔭 := by
@@ -1451,7 +1451,7 @@ private theorem isCohenMacaulay_tensor_mvPolynomial_fin :
       simpa [RingHom.algebraMap_toAlgebra, e] using h.symm
     exact
       isCohenMacaulay_tensor_of_polynomial_algEquiv
-        (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun a => rfl) (ih hM)
+        (AlgEquiv.ofCommutes e.toRingEquiv fun a => rfl) (ih hM)
 
 /-- The base change of a finite Cohen–Macaulay module over a Noetherian ring `R` to
 `MvPolynomial σ R`, for `σ` finite, is Cohen–Macaulay. -/

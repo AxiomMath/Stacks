@@ -94,8 +94,6 @@ section ModelComparison
 variable {S : Type u} [CommRing S]
 
 set_option backward.isDefEq.respectTransparency false
-
-
 /-- The transpose of `f : A ⟶ Hom^•(P, M)`: the adjunction of [stacks 0A5Y]. -/
 noncomputable abbrev uncurryComplex
     {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ HomComplexR S P M) :
@@ -274,7 +272,6 @@ private theorem rightUnitor_inv_f_apply (P : CochainComplex (ModuleCat S) ℤ)
 end ModelComparison
 
 set_option backward.isDefEq.respectTransparency false
-
 omit [HasDerivedCategory.{w} (ModuleCat.{max u v} (ULift.{v} R))] in
 private theorem unitToEndComplex_apply
     (x : (unitComplex (R := R)).X 0) :

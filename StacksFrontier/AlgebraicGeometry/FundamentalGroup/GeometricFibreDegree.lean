@@ -76,7 +76,7 @@ private def specSectionEquivAlgHom (R A : Type u) [CommRing R] [CommRing A] [Alg
     { σ : Spec (.of R) ⟶ Spec (.of A) //
         σ ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) = 𝟙 _ } ≃ (A →ₐ[R] R) where
   toFun σ := by
-    refine AlgHom.mk (Spec.preimage σ.val).hom fun r ↦ ?_
+    refine { toRingHom := (Spec.preimage σ.val).hom, commutes' := fun r ↦ ?_ }
     have h : CommRingCat.ofHom (algebraMap R A) ≫ Spec.preimage σ.val = 𝟙 _ := by
       have h2 := congrArg Spec.preimage σ.property
       rwa [Spec.preimage_comp, Spec.preimage_map, Spec.preimage_id] at h2

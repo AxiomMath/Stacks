@@ -4,10 +4,7 @@ public import StacksFrontier.Homology.ProductTotalComplex
 
 @[expose] public section
 
--- The `change` and `rfl` steps through the degree casts `CplxCplx.cast` are checked at default
--- transparency.
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Rowwise quasi-isomorphisms of complexes of complexes
 

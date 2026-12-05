@@ -246,9 +246,10 @@ theorem truncD_comp_truncEquiv {i : ℕ} (h : i < m) :
     truncD c E dd m r psi i ∘ₗ ↑(truncEquiv c E m r (Nat.succ_le_of_lt h)) =
       ↑(truncEquiv c E m r h.le) ∘ₗ dd i := by
   refine LinearMap.ext fun x => ?_
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap,
     truncD_of_lt c E dd m r psi h, truncEquiv_apply, truncEquiv_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [LinearMap.clampFin_clampFin (truncRank_of_le c m r (Nat.succ_le_of_lt h)).symm,
     LinearEquiv.symm_apply_apply]
 
@@ -257,9 +258,10 @@ theorem truncD_comp_clampFinEquiv :
     truncD c E dd m r psi m ∘ₗ ↑(LinearMap.clampFinEquiv S (truncRank_succ c m r).symm) =
       ↑(truncEquiv c E m r le_rfl) ∘ₗ psi := by
   refine LinearMap.ext fun x => ?_
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap,
     truncD_top c E dd m r psi, truncEquiv_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.clampFinEquiv_apply]
   rw [LinearMap.clampFin_clampFin (truncRank_succ c m r).symm]
 
@@ -272,7 +274,7 @@ theorem truncD_comp_truncD_of_succ_lt (hd : ∀ i, dd i ∘ₗ dd (i + 1) = 0) {
   have h2 := LinearMap.congr_fun (truncD_comp_truncEquiv c E dd m r psi hk) y
   have h1 := LinearMap.congr_fun
     (truncD_comp_truncEquiv c E dd m r psi (by omega : k < m)) (dd (k + 1) y)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h1 h2 ⊢
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2 ⊢
   rw [h2, h1, ← LinearMap.comp_apply, hd k]
   simp
 
@@ -288,7 +290,7 @@ theorem truncD_comp_truncD_top {k r : ℕ} (psi : (Fin r → S) →ₗ[S] F (k +
   have h1 := LinearMap.congr_fun (truncD_comp_clampFinEquiv c E dd (k + 1) r psi) y
   have h2 := LinearMap.congr_fun
     (truncD_comp_truncEquiv c E dd (k + 1) r psi (Nat.lt_succ_self k)) (psi y)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h1 h2 ⊢
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2 ⊢
   rw [h1, h2, ← LinearMap.comp_apply, hpsi]
   simp
 
@@ -753,7 +755,7 @@ theorem exists_linearMap_bijective_baseChange {S : Type u} [CommRing S] (q : Ide
       (Fintype.linearCombination S (fun j => (p j).1)) =
       (b1.equiv (b.isUnitSMul hunit) (Equiv.refl _)).toLinearMap := by
     refine Module.Basis.ext b1 fun j => ?_
-    simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+    simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
     rw [hb' j, hb1, Module.Basis.ofIsLocalizedModule_apply]
     simp [Fintype.linearCombination_apply, Pi.single_apply, LinearMap.baseChange_tmul]
   rw [hkey]

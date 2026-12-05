@@ -153,7 +153,7 @@ theorem forall_eq_zero_twist_of_succ (i j q : ℤ)
   have : T.IsEquivalence := Stacks.Cohomology.isEquivalence_mapDerivedCategory _
   let e : ∀ d : ℤ, T.obj (twistD A n d) ≅ twistD A n (d + 1) := fun d =>
     ((twistFunctor A n).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-      (DerivedCategory.singleFunctor _ 0).mapIso
+      (DerivedCategory.singleFunctor (𝐏).Modules 0).mapIso
         (Stacks.AlgebraicGeometry.ProjTwistPowers.twistMulIso _
           (Stacks.AlgebraicGeometry.ProjKoszulComplex.adjoin_degree_one_polyGrading A n) d)
   exact forall_eq_zero_of_faithful T (forall_eq_zero_of_iso (e i)

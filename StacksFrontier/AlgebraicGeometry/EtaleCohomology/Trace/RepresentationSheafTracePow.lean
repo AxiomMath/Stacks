@@ -41,8 +41,8 @@ private theorem map_trace_pow_eq_sum_roots_map_pow_of_isAlgClosed {L : Type*} [F
   have hA : (A.map ι).charpoly = f.charpoly.map ι := by
     rw [Matrix.charpoly_map, LinearMap.charpoly_toMatrix]
   rw [LinearMap.trace_eq_matrix_trace K b, ← LinearMap.toMatrix_pow, AddMonoidHom.map_trace,
-    ← RingHom.mapMatrix_apply, map_pow, RingHom.mapMatrix_apply, ← Matrix.trace_toLin'_eq,
-    Matrix.toLin'_pow, trace_pow_eq_sum_roots_pow, Matrix.charpoly_toLin', hA]
+    ← RingHom.mapMatrix_apply, map_pow, RingHom.mapMatrix_apply, ← Matrix.trace_mulVecLin_eq,
+    Matrix.mulVecLin_pow, trace_pow_eq_sum_roots_pow, Matrix.charpoly_mulVecLin, hA]
 
 /-- **The characteristic polynomial determines the traces of the powers**: if an endomorphism
 `f` of a finite dimensional vector space and a square matrix `A` have the same characteristic
@@ -52,9 +52,9 @@ public theorem trace_pow_eq_of_charpoly_eq {m : Type*} [Fintype m] [DecidableEq 
     (f : Module.End K V) (A : Matrix m m K) (h : f.charpoly = A.charpoly) (n : ℕ) :
     LinearMap.trace K V (f ^ n) = (A ^ n).trace := by
   apply (algebraMap K (AlgebraicClosure K)).injective
-  rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_pow,
+  rw [← Matrix.trace_mulVecLin_eq, Matrix.mulVecLin_pow,
     map_trace_pow_eq_sum_roots_map_pow_of_isAlgClosed,
-    map_trace_pow_eq_sum_roots_map_pow_of_isAlgClosed, Matrix.charpoly_toLin', h]
+    map_trace_pow_eq_sum_roots_map_pow_of_isAlgClosed, Matrix.charpoly_mulVecLin, h]
 
 end TracePow
 

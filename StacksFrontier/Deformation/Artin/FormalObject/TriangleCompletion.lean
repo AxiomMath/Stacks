@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Division
 public import StacksFrontier.Deformation.Artin.FormalObject.NonEffectiveSystem
 public import StacksFrontier.RingTheory.AdicCompletion.MaximalIdealsOfCompletion
 public import StacksFrontier.RingTheory.Ideal.IsDomainOfLocalizationMaximal

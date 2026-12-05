@@ -305,7 +305,7 @@ public theorem exists_retraction_of_bijective {ω F : S.X.Modules} (hωq : ω.Is
   refine (hdual.dual ω hωq).injective ?_
   rw [hdual.dual_comp ω F hωq hFq α _, AddEquiv.apply_symm_apply]
   refine LinearMap.ext fun x => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show (cohomologyOverFieldMap S.k S.f α 1).hom x = e x from rfl, e.symm_apply_apply]
 
 /-- **The splitting of [Stacks, Tag 0B5E] for any `ω` with the three properties it uses.** In

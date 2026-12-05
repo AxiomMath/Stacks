@@ -35,8 +35,8 @@ scalar `a` universally quantified so that the multiplicative step may use the in
 hypothesis at `1`: the element `a ⊗ (y * z)` factors as `(a ⊗ y) * (1 ⊗ z)`, and all three maps
 involved are ring homomorphisms. The only inputs are `symmetricAlgebraBaseChange_ι`, the
 equation that pins the algebra-level comparison down on degree-one generators, and the behaviour
-of `SymmetricAlgebra.mapₛₗ` on the base ring and on generators — so nothing here depends on the
-particular witness `symmetricAlgebraBaseChange` names.
+of `SymmetricAlgebra.mapₛₗ` on the base ring and on generators — so nothing here depends on how
+`symmetricAlgebraBaseChange` is constructed.
 
 The hypothesis on the semilinear map is only `u (1 ⊗ m) = 1 ⊗ m`; that is all the induction
 uses, and it is what a restriction map of `associatedPresheaf` satisfies on the nose.

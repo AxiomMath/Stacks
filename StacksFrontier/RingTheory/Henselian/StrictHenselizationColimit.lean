@@ -134,8 +134,6 @@ end AugmentedEtale
 
 end CommAlgCat
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 namespace CommAlgCat.AugmentedEtale
 
 variable {R : Type u} [CommRing R] {L : Type u} [Field L] [Algebra R L]

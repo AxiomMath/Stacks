@@ -98,8 +98,8 @@ theorem geometricallyIrreducible_fiber_iff_isGeometricallyIrreducible_residueFie
         (genericPoint (Spec R)))]
       ↥((f.fiber (genericPoint (Spec R))).residueField
         (genericPoint (f.fiber (genericPoint (Spec R))))) :=
-    AlgEquiv.ofRingEquiv
-      (f := (asIso (genericFiberResidueFieldMap f hgen)).commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes
+      (asIso (genericFiberResidueFieldMap f hgen)).commRingCatIsoToRingEquiv
       fun r ↦ congrArg
         (fun φ : (Spec R).residueField (genericPoint (Spec R)) ⟶
           (f.fiber (genericPoint (Spec R))).residueField

@@ -80,7 +80,7 @@ theorem integration_pullTotal_mul_cycleClass {V W : (SmoothProjective k).FullSub
   subst hV hW
   have hc := T.integration_pullback_mul_cycleClass g p a y
   simp only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe] at hc
+    LinearEquiv.coe_toLinearMap] at hc
   rw [pullTotal_lof, ExternallyGradedAlgebra.lof_mul_lof, ExternallyGradedAlgebra.lof_mul_lof,
     ExternallyGradedAlgebra.component_lof_of_eq _ (by ring),
     ExternallyGradedAlgebra.component_lof_of_eq _ (by omega),

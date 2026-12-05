@@ -170,7 +170,8 @@ theorem reflexive_localized_iff_map_bijective
       IsLocalizedModule.ext S (LocalizedModule.mkLinearMap S M) huDD (LinearMap.ext hnat0)
     refine ⟨⇑ι₀, ι₀.bijective, ?_⟩
     have hfun := congrArg DFunLike.coe key
-    simpa only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe] using hfun
+    simpa only [LinearMap.coe_comp, LinearMap.coe_restrictScalars,
+      LinearEquiv.coe_toLinearMap] using hfun
   have hbij_eq : Function.Bijective (Module.Dual.eval Rₚ Mₚ) ↔ Function.Bijective ⇑e := by
     rw [← hnat, hιbij.of_comp_iff' e]
   rw [hbij_eq.symm]

@@ -206,7 +206,7 @@ private theorem exists_localizedModuleMap_bijective_of_finite_of_normal_atPrime
       exact jR.commutes r
     exact congrArg (fun g : Localization.AtPrime p →+* FractionRing R => g a) heq
   let j : T →ₐ[Localization.AtPrime p] FractionRing R :=
-    { jR with commutes' := hcomm }
+    { jR.toRingHom with commutes' := hcomm }
   have hbij : Function.Bijective (algebraMap (Localization.AtPrime p) T) := by
     constructor
     · intro a b hab
@@ -428,13 +428,12 @@ public theorem exists_isIso_restrict_of_finite_fiber_of_normal
   let eRing : KY ≃+* KZ :=
     (asIso (g.stalkMap (genericPoint (f ⁻¹ᵁ U).toScheme))).commRingCatIsoToRingEquiv
   let e : KY ≃ₐ[A] KZ :=
-    { eRing with
-      commutes' := fun a => by
-        change g.stalkMap (genericPoint (f ⁻¹ᵁ U).toScheme)
-            (U.toScheme.presheaf.germ T
-              (g (genericPoint (f ⁻¹ᵁ U).toScheme)) hηT a) =
-          (f ⁻¹ᵁ U).toScheme.germToFunctionField V (g.app T a)
-        exact g.germ_stalkMap_apply T (genericPoint (f ⁻¹ᵁ U).toScheme) hηT a }
+    .ofCommutes eRing fun a => by
+      change g.stalkMap (genericPoint (f ⁻¹ᵁ U).toScheme)
+          (U.toScheme.presheaf.germ T
+            (g (genericPoint (f ⁻¹ᵁ U).toScheme)) hηT a) =
+        (f ⁻¹ᵁ U).toScheme.germToFunctionField V (g.app T a)
+      exact g.germ_stalkMap_apply T (genericPoint (f ⁻¹ᵁ U).toScheme) hηT a
   let : IsFractionRing A KZ := IsFractionRing.of_algEquiv e
   let i : B →ₐ[A] FractionRing A :=
     (FractionRing.algEquiv A KY).symm.toAlgHom.comp
@@ -676,20 +675,18 @@ private theorem quasiFinite_local_closedFiber_dimension_zero
     IsLocalHom.of_surjective _ ep.surjective
   let epr := IsLocalRing.ResidueField.mapEquiv ep.toRingEquiv
   let eBase : IsLocalRing.ResidueField R ≃ₐ[R] p.ResidueField :=
-    { toRingEquiv := epr
-      commutes' := by
-        intro r
-        change IsLocalRing.ResidueField.map ep.toRingEquiv.toRingHom
-          (IsLocalRing.residue R r) = algebraMap R p.ResidueField r
-        rw [IsLocalRing.ResidueField.map_residue]
-        calc
-          IsLocalRing.residue (Localization.AtPrime p) (ep r) =
-              IsLocalRing.residue (Localization.AtPrime p)
-                (algebraMap R (Localization.AtPrime p) r) := by
-                  congr 1
-          _ = algebraMap R p.ResidueField r := by
-            rw [IsScalarTower.algebraMap_apply R (Localization.AtPrime p) p.ResidueField]
-            rfl }
+    .ofCommutes epr fun r ↦ by
+      change IsLocalRing.ResidueField.map ep.toRingEquiv.toRingHom
+        (IsLocalRing.residue R r) = algebraMap R p.ResidueField r
+      rw [IsLocalRing.ResidueField.map_residue]
+      calc
+        IsLocalRing.residue (Localization.AtPrime p) (ep r) =
+            IsLocalRing.residue (Localization.AtPrime p)
+              (algebraMap R (Localization.AtPrime p) r) := by
+                congr 1
+        _ = algebraMap R p.ResidueField r := by
+          rw [IsScalarTower.algebraMap_apply R (Localization.AtPrime p) p.ResidueField]
+          rfl
   let eFiber : (IsLocalRing.ResidueField R ⊗[R] S) ≃ₐ[R] p.Fiber S :=
     Algebra.TensorProduct.congr eBase (AlgEquiv.refl (R := R) (A₁ := S))
   have : IsArtinianRing (IsLocalRing.ResidueField R ⊗[R] S) :=

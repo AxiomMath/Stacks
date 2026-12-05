@@ -52,7 +52,7 @@ variable {Λ : Type w} [Preorder Λ]
 
 /-- The inclusion of the tail `{μ // lam ≤ μ}` of a preorder above `lam` into the preorder. -/
 def directedTailInclusion (lam : Λ) : {μ : Λ // lam ≤ μ} ⥤ Λ :=
-  Monotone.functor (f := (Subtype.val : {μ : Λ // lam ≤ μ} → Λ)) (Subtype.mono_coe _)
+  Monotone.functor (f := (Subtype.val : {μ : Λ // lam ≤ μ} → Λ)) (Subtype.val_monotone _)
 
 /-- The tail of a directed preorder above an element is itself directed: an upper bound of the
 two underlying elements lies in the tail, since it dominates one of them and that one
@@ -69,7 +69,7 @@ here it is one application of directedness: an upper bound of `μ` and `lam` lie
 and dominates `μ`. -/
 instance final_directedTailInclusion [IsDirected Λ (· ≤ ·)] (lam : Λ) :
     (directedTailInclusion lam).Final := by
-  refine (Monotone.final_functor_iff (Subtype.mono_coe _)).mpr fun μ ↦ ?_
+  refine (Monotone.final_functor_iff (Subtype.val_monotone _)).mpr fun μ ↦ ?_
   obtain ⟨ν, hμν, hlamν⟩ := exists_ge_ge μ lam
   exact ⟨⟨ν, hlamν⟩, hμν⟩
 

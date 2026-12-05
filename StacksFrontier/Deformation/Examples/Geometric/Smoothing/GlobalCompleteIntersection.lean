@@ -688,7 +688,7 @@ public theorem exists_flat_powerSeries_specialFiber_smooth_genericFiber
     let : Unique F := uniqueOfSubsingleton 0
     let : Unique A := uniqueOfSubsingleton 0
     let eF : F ≃ₐ[k] A :=
-      AlgEquiv.ofRingEquiv (f := RingEquiv.ofUnique) (fun _ => Subsingleton.elim _ _)
+      AlgEquiv.ofCommutes RingEquiv.ofUnique (fun _ => Subsingleton.elim _ _)
     let G := LaurentSeries k ⊗[PowerSeries k] B
     let : Algebra.IsStandardSmooth (LaurentSeries k) G :=
       (Algebra.SubmersivePresentation.ofSubsingleton.{u, u, 0, 0}

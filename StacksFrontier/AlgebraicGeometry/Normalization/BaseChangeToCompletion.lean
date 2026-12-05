@@ -404,8 +404,7 @@ private theorem isNormalRing_of_tensorProduct
         commutes' := fun _ => rfl }
       E.toEquiv.bijective
   let Ecomm : (S ⊗[R] D) ≃ₐ[D] D ⊗[R] S :=
-    { __ := Algebra.TensorProduct.comm R S D
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R S D).toRingEquiv fun _ => rfl
   have : Module.FaithfullyFlat D (S ⊗[R] D) :=
     Module.FaithfullyFlat.of_linearEquiv D (D ⊗[R] S) Ecomm.toLinearEquiv
   have : Module.FaithfullyFlat D T :=

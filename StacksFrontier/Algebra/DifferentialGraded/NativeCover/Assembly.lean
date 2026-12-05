@@ -57,8 +57,6 @@ any carrier or any algebraic operation.
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace DifferentialGraded.NativeCover
 
 universe u v w w' w₁ w₂ w₃ t
@@ -524,6 +522,7 @@ theorem directSum_d_apply {ι : Type t} [DecidableEq ι]
       · simp [DirectSum.of_eq_of_ne, Ne.symm h]
   | add x y hx hy => simp only [map_add, DirectSum.add_apply, hx, hy]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A direct sum of shifts in the construction is a direct sum of the `shiftFree` modules of
 `Stacks.DifferentialGraded`. Cell indices are lifted only to the maximum of the algebra and cell
 universes; the scalar ring never contributes to that bound. -/

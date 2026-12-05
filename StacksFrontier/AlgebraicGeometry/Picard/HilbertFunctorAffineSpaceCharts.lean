@@ -203,7 +203,7 @@ theorem notMem_support_iff_subsingleton_tensorProduct [Module.Finite A C] (hK : 
     exact .of_mul_eq_one _ hb
   constructor
   · intro hp
-    rw [Module.mem_support_iff_of_finite, IsConcreteLE.not_le_iff_exists] at hp
+    rw [Module.mem_support_iff_of_finite, not_le_iff_exists_mem_notMem] at hp
     obtain ⟨a, ha, hap⟩ := hp
     obtain ⟨u, hu⟩ := hunit a hap
     refine subsingleton_of_forall_eq 0 fun x ↦ ?_

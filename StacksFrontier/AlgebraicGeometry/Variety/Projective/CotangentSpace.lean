@@ -907,7 +907,7 @@ public instance algebraStalk (x : projectiveSpaceOfModule k V) :
 /-- The identification of the stalk with the local ring is a `k`-algebra isomorphism. -/
 public def stalkAlgEquiv (x : projectiveSpaceOfModule k V) :
     (projectiveSpaceOfModule k V).presheaf.stalk x ≃ₐ[k] localRing x :=
-  AlgEquiv.ofRingEquiv (f := stalkRingEquiv x) fun _ => (stalkRingEquiv x).apply_symm_apply _
+  .ofCommutes (stalkRingEquiv x) fun _ => (stalkRingEquiv x).apply_symm_apply _
 
 /-- **The cotangent space of a projective space at a rational point.** For a point `x` of `𝐏(V)`
 whose degree-one forms `W_x` form a hyperplane — equivalently, a rational point — the cotangent

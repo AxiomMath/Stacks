@@ -388,10 +388,10 @@ public theorem solution {R : Type u} {S M : Type v} [CommRing R]
     Module.Flat.lTensor_preserves_injective_linearMap _ (hSinj A Q)
   suffices h : Function.Injective (piRightHom R S M Q ∘ₗ
       (AlgebraTensorModule.cancelBaseChange R S S M (∀ α, Q α)).toLinearMap) by
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe] at h
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap] at h
     exact h.of_comp_right (AlgebraTensorModule.cancelBaseChange R S S M (∀ α, Q α)).surjective
   rw [piRightHom_comp_cancelBaseChange]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   -- The second map is the comparison map of `M` over `S` at the family `(S ⊗[R] Q α)`.
   exact ((LinearEquiv.piCongrRight fun α ↦
     AlgebraTensorModule.cancelBaseChange R S S M (Q α)).injective.comp

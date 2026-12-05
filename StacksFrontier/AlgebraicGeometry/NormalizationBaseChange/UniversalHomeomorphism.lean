@@ -1032,7 +1032,7 @@ theorem normalizationBaseChangeComparison_isIso_of_isTranscendentalSeparable
       have := flat_pullback_fst_specMap_algebraMap (K := K) X
       have hqp : q ≫ π = p ≫ X.left.normalization hX := by
         dsimp [q, baseChangeNormalization, Over.pullback, π, p, σ, hX]
-        simp only [Over.homMk_left, pullback.lift_fst]
+        simp only [pullback.lift_fst]
       obtain ⟨t, ht, hu⟩ := Scheme.existsUnique_lift_normalization hX (q ≫ π)
         fun η ↦ (pullback.fst X.hom σ).mem_genericPoints_of_flat (hq η.property)
       change (s ≫ c) ≫ p = (𝟙 Z) ≫ p
@@ -1047,7 +1047,7 @@ theorem normalizationBaseChangeComparison_isIso_of_isTranscendentalSeparable
         pullback.snd (X.left.normalization hX ≫ X.hom) σ) = _
       rw [normalizationBaseChangeComparison_comp_snd, ← Category.assoc, hs]
       dsimp [q, baseChangeNormalization, Over.pullback, σ, hX]
-      simp only [Over.homMk_left, pullback.lift_snd]
+      simp only [pullback.lift_snd]
   exact ⟨⟨s, hcs, hsc⟩⟩
 
 end OverField

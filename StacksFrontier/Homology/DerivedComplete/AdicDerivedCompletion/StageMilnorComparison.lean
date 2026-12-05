@@ -337,8 +337,6 @@ end
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe ringLevel moduleLevel targetRingLevel targetModuleLevel
@@ -523,7 +521,6 @@ end
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CountableMilnorTower KoszulCompletion KoszulCoefficientTower
 universe ringLevel moduleLevel targetRingLevel targetModuleLevel

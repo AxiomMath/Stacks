@@ -37,7 +37,6 @@ attribute [local instance] LocalizedModule.moduleOfIsLocalization
 section SectionsLeftExact
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory.Limits
 
 /-- The comparison of iterated localizations is unique: both are pinned down on
@@ -55,7 +54,7 @@ theorem localizationComparisons_eq (comparison : LocalizationComparisons.{u, w} 
         (LocalizedModule.mkLinearMap (cechSub f s) M))
       (IsLocalizedModule.map_units (LocalizedModule.mkLinearMap (cechSub f (s ∪ t)) M))
     ext m
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [iterated_mk, (localizationComparisons f).iterated_mk]
   subst this
   rfl
@@ -172,7 +171,7 @@ private def sectionsLiftCanonical (M : ModuleCat.{max u v w} R)
           (restrictFromAway f j (X.localPiece j)))
         ⟨s, by simpa only [cechSub, Finset.prod_singleton] using s.property⟩
     · ext n
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, canonicalAlphaIJ_mk,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, canonicalAlphaIJ_mk,
         localizedMap_mk]
       change X.alphaIJ i j (LocalizedModule.mkLinearMap _ _
         (sectionsLiftAway f M i (X.localPiece i) _ (canonicalLocalMk f M i n))) =
@@ -280,7 +279,6 @@ open CategoryTheory CategoryTheory.Limits FormalGlueing Cech TensorProduct
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
 
@@ -533,7 +531,7 @@ private def alphaNaturalIso (c : LocalizationComparisons.{u, max u v w} f) (i : 
     apply IsLocalizedModule.ext (Submonoid.powers (algebraMap R S (f i)))
       (LocalizedModule.mkLinearMap _ X.generic) (isUnit_of_localizedEquiv _ (Y.alpha i))
     ext m
-    simpa only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+    simpa only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
       AlgebraTensorModule.coe_lTensor, LocalizedModule.mkLinearMap_apply,
       LocalizedModule.map_mk] using! g.alpha_compatibility i m)
 
@@ -554,7 +552,7 @@ private def alphaIJNaturalIso (c : LocalizationComparisons.{u, max u v w} f) (i 
     apply IsLocalizedModule.ext (cechSub f {j}) (LocalizedModule.mkLinearMap _ _)
       (isUnit_of_localizedEquiv _ (Y.alphaIJ i j))
     ext m
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, localizedMap_mk,
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, localizedMap_mk,
       ModuleCat.RestrictScalars.map'] using! g.alphaIJ_compatibility i j m)
 
 private theorem inverse_naturality {C E : Type*} [Category C] [Category E]
@@ -596,7 +594,8 @@ private def inverseGlueingMap (c : LocalizationComparisons.{u, max u v w} f)
       ModuleCat.hom_ofHom, LinearMap.comp_apply, LinearMap.coe_comp, Function.comp_apply,
       LinearEquiv.toModuleIso_hom,
       LinearMap.coe_restrictScalars, AlgebraTensorModule.coe_lTensor,
-      LocalizedModule.mkLinearMap_apply, LocalizedModule.map_mk, LinearEquiv.coe_coe] using! h
+      LocalizedModule.mkLinearMap_apply, LocalizedModule.map_mk,
+      LinearEquiv.coe_toLinearMap] using! h
   alphaIJ_compatibility i j m := by
     have : ∀ k, IsIso ((restrictedLocalEvaluation S f c k).map g) := fun k ↦ by
       change IsIso ((ModuleCat.restrictScalars (algebraMap R (Localization.Away (f k)))).map
@@ -624,7 +623,7 @@ private def inverseGlueingMap (c : LocalizationComparisons.{u, max u v w} f)
         (Y.alphaIJ i j).toLinearMap at h
     have hh := DFunLike.congr_fun h (LocalizedModule.mkLinearMap (cechSub f {j})
       (restrictFromAway f i (Y.localPiece i)) m)
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, localizedMap_mk,
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, localizedMap_mk,
       ModuleCat.RestrictScalars.map'] using! hh
 
 
@@ -669,7 +668,7 @@ private theorem iterated_naturality
     (isUnit_of_localizedEquiv _ ((c.iterated N t s).trans
       (cechModCongr f (Finset.union_comm t s))))
   ext m
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, iterated_mk, localizedMap_mk]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, iterated_mk, localizedMap_mk]
 
 private theorem iterated_naturality_apply
     (c : LocalizationComparisons.{u, w} f)

@@ -11,8 +11,6 @@ public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -356,6 +354,7 @@ theorem adjoin_sq_eq_one_eq_bot :
   · rw [SetLike.mem_coe, h1]; exact one_mem _
   · rw [SetLike.mem_coe, h1]; exact neg_mem (one_mem _)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `ℤ[ζ_2] ≃ ℤ`. -/
 noncomputable def cyclotomicRingTwoEquivInt : CyclotomicRing 2 ℤ ℚ ≃ₐ[ℤ] ℤ :=
   have : NumberField (CyclotomicField 2 ℚ) :=

@@ -48,8 +48,8 @@ variable (k : Type u) [Field k]
 
 /-- The residue field of `k⟦t⟧` is `k`, through the constant coefficient. -/
 def powerSeriesResidueEquiv : ResidueField (PowerSeries k) ≃ₐ[k] k :=
-  AlgEquiv.ofRingEquiv
-    (f := (Ideal.quotEquivOfEq (PowerSeries.ker_coeff_eq_max_ideal (k := k)).symm).trans
+  AlgEquiv.ofCommutes
+    ((Ideal.quotEquivOfEq (PowerSeries.ker_coeff_eq_max_ideal (k := k)).symm).trans
       (RingHom.quotientKerEquivOfSurjective PowerSeries.constantCoeff_surj))
     (fun a => by
       change PowerSeries.constantCoeff (algebraMap k (PowerSeries k) a) = a

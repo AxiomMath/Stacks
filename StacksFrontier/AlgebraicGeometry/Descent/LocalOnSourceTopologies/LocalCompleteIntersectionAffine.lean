@@ -453,7 +453,7 @@ theorem ideal_inf_map_eq_mul_of_flat {A R S : Type u} [CommRing A] [CommRing R] 
   let _ : Algebra A R := a.toAlgebra
   let _ : Algebra A S := (b.comp a).toAlgebra
   let _ : Module.Flat A S := hflat
-  let f : R →ₐ[A] S := ⟨b, fun _ => rfl⟩
+  let f : R →ₐ[A] S := { b with commutes' _ := rfl }
   have hker : LinearMap.ker f.toLinearMap = (RingHom.ker b).restrictScalars A := rfl
   change RingHom.ker b ⊓ I.map (algebraMap A R) = I.map (algebraMap A R) * RingHom.ker b
   apply Submodule.restrictScalars_injective A

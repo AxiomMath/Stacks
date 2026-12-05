@@ -197,7 +197,7 @@ theorem exists_isSpecializationMap_isomorphic_over_valuationRing
     (etaleFundamentalGroupContinuousMulEquivOfIsEquivalence iVo yo).symm
   let spR : EtaleFundamentalGroup (fiberOverGeometricPoint fV η) yη →ₜ*
       EtaleFundamentalGroup (fiberOverGeometricPoint fV o) yo :=
-    (ContinuousMonoidHom.toContinuousMonoidHom dV).comp (etaleFundamentalGroupMap iVη yη)
+    (ContinuousMonoidHom.ofClass dV).comp (etaleFundamentalGroupMap iVη yη)
   have hspRform : ∀ γ, etaleFundamentalGroupMap iVo yo (spR γ)
       = etaleFundamentalGroupMulEquiv tV (etaleFundamentalGroupMap iVη yη γ) := by
     intro γ

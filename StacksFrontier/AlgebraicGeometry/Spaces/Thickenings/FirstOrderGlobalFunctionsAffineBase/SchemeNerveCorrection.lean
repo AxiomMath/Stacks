@@ -45,10 +45,11 @@ theorem bijective_productMap_of_isPushout {C A Bb P : CommRingCat.{u}} {f : C �
     letI : Algebra C Bb := g.hom.toAlgebra
     letI : Algebra C P := (f ≫ inl).hom.toAlgebra
     Function.Bijective (Algebra.TensorProduct.productMap
-      (⟨inl.hom, fun _ => rfl⟩ : A →ₐ[C] P)
-      (⟨inr.hom, fun c => by
-        change inr.hom (g.hom c) = inl.hom (f.hom c)
-        exact (congrArg (fun φ => φ.hom c) h.w).symm⟩ : Bb →ₐ[C] P)) := by
+      ({ inl.hom with commutes' := fun _ => rfl } : A →ₐ[C] P)
+      ({ inr.hom with
+          commutes' c := by
+            change inr.hom (g.hom c) = inl.hom (f.hom c)
+            exact (congrArg (fun φ => φ.hom c) h.w).symm } : Bb →ₐ[C] P)) := by
   let : Algebra C A := f.hom.toAlgebra
   let : Algebra C Bb := g.hom.toAlgebra
   let : Algebra C P := (f ≫ inl).hom.toAlgebra
@@ -129,14 +130,16 @@ theorem exists_sub_appTop_eq_of_isPullback [IsAffine W] [IsAffine X₀]
       d₁ := d₁.appTop.hom
       d₂ := d₂.appTop.hom
       q := q.appTop.hom
-      s₀ := ⟨sL.appTop.hom, fun _ => rfl⟩
-      t₀ := ⟨tL.appTop.hom, fun c => by
-        change tL.appTop.hom (αW.appTop.hom c) = (sL ≫ αW).appTop.hom c
-        rw [hC.w]; rfl⟩
-      q₀ := ⟨qL.appTop.hom, fun _ => rfl⟩
-      e₀ := ⟨d₀L.appTop.hom, fun c => by
-        change d₀L.appTop.hom ((sL ≫ αW).appTop.hom c) = (qL ≫ αW).appTop.hom c
-        rw [hD.w]; rfl⟩
+      s₀ := { sL.appTop.hom with commutes' := fun _ => rfl }
+      t₀ := { tL.appTop.hom with
+        commutes' c := by
+          change tL.appTop.hom (αW.appTop.hom c) = (sL ≫ αW).appTop.hom c
+          rw [hC.w]; rfl }
+      q₀ := { qL.appTop.hom with commutes' := fun _ => rfl }
+      e₀ := { d₀L.appTop.hom with
+        commutes' c := by
+          change d₀L.appTop.hom ((sL ≫ αW).appTop.hom c) = (qL ≫ αW).appTop.hom c
+          rw [hD.w]; rfl }
       πE_s := fun x => by
         change (πR ≫ s).appTop.hom x = (sL ≫ πW).appTop.hom x
         rw [hsL]

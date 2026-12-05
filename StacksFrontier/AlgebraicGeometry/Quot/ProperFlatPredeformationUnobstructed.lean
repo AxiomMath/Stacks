@@ -210,7 +210,7 @@ theorem lift_hom_base :
       eqToHom (congrArg Under.right y.property) =
         eqToHom a.obj_eq ≫ (deformationThickening a f hsurj hsq hA').arrow := by
     have h := Under.w (eqToHom y.property)
-    simp only [Under.eqToHom_right] at h
+    simp only [Under.eqToHom_right y.property.symm] at h
     exact h
   have hc := eqToHom_comp_comp_eqToHom_eq_of_comp_eqToHom _ _ _ _ hw
   have hG := (map_eqToHom_comp_comp_eqToHom (Over.forget _ ⋙ B.inclusion) _ _ _).symm.trans

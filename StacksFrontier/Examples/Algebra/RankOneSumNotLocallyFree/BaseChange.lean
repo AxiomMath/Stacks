@@ -297,7 +297,8 @@ theorem exists_linearEquiv_pi_prod {A κ : Type*} [CommRing A] [Algebra R A]
   refine ⟨LinearMap.ker t, ?_, ⟨ex.val ≪≫ₗ LinearEquiv.prodComm A _ _⟩⟩
   refine Module.Finite.of_surjective ((LinearMap.fst A _ _).comp ex.val.toLinearMap)
     fun p => ⟨ex.val.symm (p, 0), ?_⟩
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, LinearMap.fst_apply]
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
+    LinearMap.fst_apply]
 
 end Truncation
 

@@ -280,7 +280,7 @@ lemma cocycle_mid (a : A) :
         (cocycle01 R A B θ.toLinearMap (((1 : B) ⊗ₜ[R] a) ⊗ₜ[R] (1 : A))) =
       cocycle02 R A B θ.toLinearMap (((1 : B) ⊗ₜ[R] a) ⊗ₜ[R] (1 : A)) := by
   simp only [cocycle01, cocycle12, cocycle02, LinearMap.comp_apply, LinearMap.rTensor_tmul,
-    LinearMap.lTensor_tmul, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_coe,
+    LinearMap.lTensor_tmul, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.assoc_tmul, TensorProduct.assoc_symm_tmul, TensorProduct.rightComm_tmul,
     map_one, hright, hleft]
 
@@ -292,7 +292,7 @@ lemma cocycle_right (a : A) :
         (cocycle01 R A B θ.toLinearMap (((1 : B) ⊗ₜ[R] (1 : A)) ⊗ₜ[R] a)) =
       cocycle02 R A B θ.toLinearMap (((1 : B) ⊗ₜ[R] (1 : A)) ⊗ₜ[R] a) := by
   simp only [cocycle01, cocycle12, cocycle02, LinearMap.comp_apply, LinearMap.rTensor_tmul,
-    LinearMap.lTensor_tmul, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_coe,
+    LinearMap.lTensor_tmul, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.assoc_tmul, TensorProduct.assoc_symm_tmul, TensorProduct.rightComm_tmul,
     map_one, hright]
 

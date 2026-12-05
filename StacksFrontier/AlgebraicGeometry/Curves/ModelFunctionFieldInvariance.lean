@@ -151,8 +151,8 @@ public def functionFieldAlgEquivOfIsOpenImmersion (k : Type u) [Field k] {X Y : 
   let _ : Algebra k X.functionField := functionFieldAlgebra k sX
   let _ : Algebra k Y.functionField := functionFieldAlgebra k sY
   let _ : IsIso (Scheme.Hom.functionFieldMap g) := isIso_functionFieldMap_of_isOpenImmersion g
-  exact AlgEquiv.ofRingEquiv (R := k)
-    (f := RingEquiv.ofBijective (Scheme.Hom.functionFieldMap g).hom
+  exact AlgEquiv.ofCommutes (R := k)
+    (RingEquiv.ofBijective (Scheme.Hom.functionFieldMap g).hom
       (ConcreteCategory.bijective_of_isIso (Scheme.Hom.functionFieldMap g)))
     (functionFieldMap_algebraMap_of_isCurve k sX sY g hg)
 

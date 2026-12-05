@@ -961,9 +961,13 @@ private theorem exteriorProductWeight_eq_closedSubschemeCycleCoeff (C : ChowSitu
             (pullback.snd f g)).subschemeι j z :=
   rfl
 
+-- Not an `alias` of `AlgebraicGeometry.mem_support_vanishingIdeal_closure_singleton`: a public
+-- `alias` needs its target in the public scope, and `Morphisms.Support.TestModuleStalk` is imported
+-- privately so that it is not re-exported to the importers of this file.
 /-- A point lies in the support of the vanishing ideal of its own reduced closure. -/
-public alias mem_support_vanishingIdeal_closure_self :=
-  AlgebraicGeometry.mem_support_vanishingIdeal_closure_singleton
+theorem mem_support_vanishingIdeal_closure_self {X : Scheme.{u}} (x : X) :
+    x ∈ (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).support :=
+  AlgebraicGeometry.mem_support_vanishingIdeal_closure_singleton x
 
 /-- **Associativity of the exterior product of cycles.** Let `X`, `Y` and `Z` be schemes locally
 of finite type over a field `k` and let `α`, `β`, `γ` be cycles on them of delta-dimensions `n`,

@@ -345,10 +345,9 @@ theorem isSepClosure_residueField_of_strictHenselization
     Algebra.IsSeparable.trans (ResidueField R) (maximalIdeal R).ResidueField κ
   obtain ⟨residueEquiv, hresidue⟩ := exists_residueFieldEquiv_of_strictHenselization R κ Rsh hsh
   let equiv : κ ≃ₐ[ResidueField R] ResidueField Rsh :=
-    { residueEquiv with
-      commutes' := fun element => by
-        obtain ⟨element, rfl⟩ := residue_surjective element
-        exact hresidue element }
+    AlgEquiv.ofCommutes residueEquiv fun element => by
+      obtain ⟨element, rfl⟩ := residue_surjective element
+      exact hresidue element
   let : IsSepClosed κ := IsSepClosure.sep_closed (maximalIdeal R).ResidueField
   let : IsSepClosed (ResidueField Rsh) := IsSepClosed.of_ringEquiv residueEquiv.symm
   exact ⟨inferInstance, AlgEquiv.Algebra.isSeparable equiv⟩

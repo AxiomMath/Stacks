@@ -460,7 +460,11 @@ noncomputable def StructureIso.toAlgEquiv {m n : FiniteFreeAlgebra R d}
         ∑ i, (e.matrix : Matrix (Fin d) (Fin d) R) k i * y i
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
-  commutes' r := Carrier.ext fun k => StructureIso.matrix_mul_single e r k
+  map_smul' r x := Carrier.ext fun k => by
+    refine Eq.trans ?_ (Carrier.smul_apply (m := n) r _ k).symm
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Carrier.smul_apply, mul_left_comm]
 
 /-- The matrix, in the standard bases, of an `R`-algebra isomorphism between the algebras of
 two free `d`-dimensional structures. -/

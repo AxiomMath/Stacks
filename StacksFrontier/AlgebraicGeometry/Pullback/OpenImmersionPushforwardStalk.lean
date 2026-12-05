@@ -174,8 +174,8 @@ theorem isLocalization_sections_top_fromSpecStalk (x : X) {W : X.Opens} (hW : Is
   have : IsLocalization (hW.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl (X.presheaf.stalk x) :=
     hW.isLocalization_stalk ⟨x, hx⟩
   refine IsLocalization.isLocalization_of_algEquiv _
-    (AlgEquiv.ofRingEquiv
-      (f := (Scheme.ΓSpecIso (X.presheaf.stalk x)).symm.commRingCatIsoToRingEquiv) ?_)
+    (AlgEquiv.ofCommutes
+      (Scheme.ΓSpecIso (X.presheaf.stalk x)).symm.commRingCatIsoToRingEquiv ?_)
   intro r
   rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra,
     appLE_fromSpecStalk_top x hx h]

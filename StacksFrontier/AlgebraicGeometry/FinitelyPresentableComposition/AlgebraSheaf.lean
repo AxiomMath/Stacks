@@ -60,8 +60,6 @@ universe u
 
 namespace Stacks.FinitelyPresentableComposition
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 variable {X : Scheme.{u}} {A : AlgebraSheaf X}
   {I : Type u} [SmallCategory I] [IsFiltered I] {D : I ⥤ AlgebraSheaf X}
   (t : D ⟶ (Functor.const I).obj A)

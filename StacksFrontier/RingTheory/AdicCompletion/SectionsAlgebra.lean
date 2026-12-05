@@ -216,9 +216,8 @@ noncomputable def algEquivOfIsLocalizedModule
     [Algebra R B] [Algebra R L] [Algebra R T] (S : Submonoid R)
     (l : B →ₐ[R] L) (h : B →ₐ[R] T)
     [IsLocalizedModule S l.toLinearMap] [IsLocalizedModule S h.toLinearMap]
-    (E : L ≃ₗ[R] T) (hE : ∀ b, E (l b) = h b) : L ≃ₐ[R] T := by
-  have h1 : E 1 = 1 := by simpa only [map_one] using hE 1
-  exact AlgEquiv.ofLinearEquiv E h1 (map_mul_of_isLocalizedModule S l E.toLinearMap h hE
+    (E : L ≃ₗ[R] T) (hE : ∀ b, E (l b) = h b) : L ≃ₐ[R] T :=
+  AlgEquiv.ofLinearEquiv E (map_mul_of_isLocalizedModule S l E.toLinearMap h hE
     (IsLocalizedModule.map_units h.toLinearMap))
 
 /-- Restricting scalars along `R → A` does not change the underlying ring of an `A`-algebra. -/

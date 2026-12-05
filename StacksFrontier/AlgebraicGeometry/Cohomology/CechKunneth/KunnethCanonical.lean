@@ -112,7 +112,7 @@ theorem kunnethIsoOfCovers_eq_of_refines (n : ℕ) :
   obtain ⟨β, rfl⟩ := (cechEquivX g CY G pq.val.2).surjective b
   obtain ⟨c, hc, rfl⟩ := Hmk_surjective _ _ α
   obtain ⟨e, he, rfl⟩ := Hmk_surjective _ _ β
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [← cechEquivX_refCochain f F CX CX' rX hrX c hc,
     ← cechEquivX_refCochain g G CY CY' rY hrY e he, kunnethIsoOfCovers_symm_lof_tmul,
     cechEquivX_refCochain f F CX CX' rX hrX c hc, cechEquivX_refCochain g G CY CY' rY hrY e he,

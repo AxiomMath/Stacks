@@ -113,7 +113,7 @@ public noncomputable def dualizingModule_equiv_of_isLocalization_away
   let eSwapRing : (Af ⊗[A] B) ≃+* (B ⊗[A] Af) :=
     (Algebra.TensorProduct.comm A Af B).toRingEquiv
   let eSwap : Af ⊗[A] B ≃ₐ[B] B ⊗[A] Af :=
-    AlgEquiv.ofRingEquiv (f := eSwapRing) (by
+    AlgEquiv.ofCommutes eSwapRing (by
       intro b
       change Algebra.TensorProduct.comm A Af B (1 ⊗ₜ[A] b) = b ⊗ₜ[A] 1
       simp)
@@ -235,7 +235,7 @@ public noncomputable def dualizingModule_equiv_of_isLocalization_away
   letI : Module B (M₀ ⊗[Fbc.middle] B) :=
     (TensorProduct.comm Fbc.middle M₀ B).toAddEquiv.module B
   let eC : E ≃ₐ[Fbc.middle] B :=
-    AlgEquiv.ofRingEquiv (f := eAf.toRingEquiv) (fun _ => rfl)
+    AlgEquiv.ofCommutes eAf.toRingEquiv (fun _ => rfl)
   let eTensor : (M₀ ⊗[Fbc.middle] E) ≃ₗ[Fbc.middle]
       (M₀ ⊗[Fbc.middle] B) := LinearEquiv.lTensor M₀ eC.toLinearEquiv
   let eAdd : dualizingModule Fbc ≃+ dualizingModule Fret := {
@@ -421,7 +421,7 @@ public theorem dualizingModule_equiv_of_isLocalization_away_tmul
     let eSwapRing : Fbc.middle ≃+* F.middle ⊗[A] Af :=
       (Algebra.TensorProduct.comm A Af F.middle).toRingEquiv
     let eSwap : Fbc.middle ≃ₐ[F.middle] F.middle ⊗[A] Af :=
-      AlgEquiv.ofRingEquiv (f := eSwapRing) (by
+      AlgEquiv.ofCommutes eSwapRing (by
         intro c
         change Algebra.TensorProduct.comm A Af F.middle (1 ⊗ₜ[A] c) = c ⊗ₜ[A] 1
         simp)
@@ -445,7 +445,7 @@ public theorem dualizingModule_equiv_of_isLocalization_away_tmul
         IsScalarTower.algebraMap_apply A F.middle G.middle a]
       simp [eMiddle, eSwap, eLoc, eToG]
     let eAfMiddle : Fbc.middle ≃ₐ[Af] G.middle :=
-      AlgEquiv.ofRingEquiv (f := eMiddle.toRingEquiv) (fun a =>
+      AlgEquiv.ofCommutes eMiddle.toRingEquiv (fun a =>
         congrArg (fun k : Af →+* G.middle => k a) heAf)
     let q := eAfMiddle.symm.toAlgHom
     have hqr (c : F.middle) :
@@ -761,7 +761,7 @@ public theorem dualizingModule_equiv_of_isLocalization_away_natural
             (1 : Af) ⊗ₜ[A] algebraMap A H.middle a
           exact Algebra.TensorProduct.tmul_one_eq_one_tmul a)
       let eSwap : Hbc.middle ≃ₐ[H.middle] H.middle ⊗[A] Af :=
-        AlgEquiv.ofRingEquiv (f := eSwapRing) (by
+        AlgEquiv.ofCommutes eSwapRing (by
           intro c
           change Algebra.TensorProduct.comm A Af H.middle
             (algebraMap H.middle Hbc.middle c) = c ⊗ₜ[A] 1

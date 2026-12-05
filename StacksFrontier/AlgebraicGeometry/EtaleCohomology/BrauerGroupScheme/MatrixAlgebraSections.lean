@@ -891,10 +891,9 @@ def sectionAlgEquiv (Φ : endAlgebra (freeModule S I) ≅ endAlgebra (freeModule
     rw [sectionMap_eq_unitCombination Φ.hom U, sectionMap_eq_unitCombination Φ.hom U,
       sectionMap_eq_unitCombination Φ.hom U]
     exact _root_.Stacks.Matrix.unitCombination_add _ M N
-  commutes' r := by
-    rw [sectionMap_eq_unitCombination Φ.hom U, Algebra.algebraMap_eq_smul_one,
-      _root_.Stacks.Matrix.unitCombination_smul,
-      _root_.Stacks.Matrix.unitCombination_one _ (sum_sectionPointMatrix Φ.hom U)]
+  map_smul' r M := by
+    rw [sectionMap_eq_unitCombination Φ.hom U, sectionMap_eq_unitCombination Φ.hom U,
+      _root_.Stacks.Matrix.unitCombination_smul]
 
 /-- The map induced on matrices of sections commutes with restriction from `U` to an open `V ≤ U`,
 applied entrywise. -/

@@ -113,8 +113,8 @@ theorem exists_mem_of_finite (Z : ∀ i, Set (F.obj i)) (hZ_ne : ∀ i, (Z i).No
     Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hm))
   have hM_tgt : ∀ m ∈ M, m.2.1 ∈ O := fun m hm ↦
     Finset.mem_union_right _ (Finset.mem_image_of_mem _ hm)
-  let H : Finset ((X : I) ×' (Y : I) ×' (_ : X ∈ O) ×' (_ : Y ∈ O) ×' (X ⟶ Y)) :=
-    Finset.univ.image (fun (⟨m, hm⟩ : M) ↦ ⟨m.1, m.2.1, hM_src m hm, hM_tgt m hm, m.2.2⟩)
+  let H : Finset ((X : I) ×' (Y : I) ×' (_ : X ∈ O) ×' (_ : Y ∈ O) ×' (Y ⟶ X)) :=
+    Finset.univ.image (fun (⟨m, hm⟩ : M) ↦ ⟨m.2.1, m.1, hM_tgt m hm, hM_src m hm, m.2.2⟩)
   obtain ⟨z, hz⟩ := hZ_ne (IsCofiltered.inf O H)
   refine ⟨fun i ↦ if h : i ∈ O then F.map (IsCofiltered.infTo O H h) z else (hZ_ne i).some, ?_, ?_⟩
   · intro i hi
@@ -122,11 +122,11 @@ theorem exists_mem_of_finite (Z : ∀ i, Set (F.obj i)) (hZ_ne : ∀ i, (Z i).No
     exact hZ_comp _ (Set.mem_image_of_mem _ hz)
   · intro m hm
     simp only [dite_eq_left (hM_src m hm), dite_eq_left (hM_tgt m hm)]
-    have hmem : (⟨m.1, m.2.1, hM_src m hm, hM_tgt m hm, m.2.2⟩ :
-        (X : I) ×' (Y : I) ×' (_ : X ∈ O) ×' (_ : Y ∈ O) ×' (X ⟶ Y)) ∈ H :=
+    have hmem : (⟨m.2.1, m.1, hM_tgt m hm, hM_src m hm, m.2.2⟩ :
+        (X : I) ×' (Y : I) ×' (_ : X ∈ O) ×' (_ : Y ∈ O) ×' (Y ⟶ X)) ∈ H :=
       Finset.mem_image.mpr ⟨⟨m, hm⟩, Finset.mem_univ _, rfl⟩
     have h := congr_arg (fun f ↦ F.map f z)
-      (IsCofiltered.infTo_commutes O H (hM_src m hm) (hM_tgt m hm) hmem)
+      (IsCofiltered.infTo_commutes O H (hM_tgt m hm) (hM_src m hm) hmem)
     rwa [F.map_comp] at h
 
 /-- A compatible cofiltered system of nonempty constructibly closed subsets of a spectral diagram

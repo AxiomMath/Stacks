@@ -1068,8 +1068,6 @@ theorem factorCB_homComplexMap (G : Sheaf J AddCommGrpCat.{u})
     rw [← Category.assoc, hC, Category.assoc, hB]
   exact ConcreteCategory.congr_hom hmor x
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- **Factors B+C+D together.** The composite comparison `factorBCD` intertwines the
 cohomology-class precomposition `clPrecomp g` with the Hom-complex-homology map
 `homComplexMap g`: chain factor D (`factorD_clPrecomp`) with factors C and B

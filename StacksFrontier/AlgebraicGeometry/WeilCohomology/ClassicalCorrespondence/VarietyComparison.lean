@@ -43,6 +43,23 @@ open SmoothProjectiveScheme
 
 namespace ClassicalWeilCohomologyTheory
 
+section TateCoordinate
+
+variable {F : Type v} [Field F]
+
+/-- The coordinate of `F(1) = F` used by the data (D0)–(D3), a unit. -/
+def tateCoordUnit : Fˣ :=
+  Units.mk0 (tateLineCoordinate (Module.finrank_self F) 1) (by simp)
+
+theorem tateLineCoordinate_eq :
+    tateLineCoordinate (Module.finrank_self F) =
+      (LinearEquiv.refl F F).trans (LinearEquiv.smulOfUnit (tateCoordUnit (F := F))) := by
+  ext x
+  change _ = (tateLineCoordinate (Module.finrank_self F) 1) • x
+  rw [smul_eq_mul, mul_comm, ← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]
+
+end TateCoordinate
+
 variable {k : Type u} [Field k] [IsAlgClosed k] {F : Type v} [Field F] [CharZero F]
   (T : ChowClassicalWeilCohomologyTheory.{u, v, v} k F)
 
@@ -72,18 +89,6 @@ theorem gysin_compIso_inv_restrictChow (V : (SmoothProjective k).FullSubcategory
   rw [← codimensionGysin_comp]
   exact (codimensionGysin_congr _ _ hcomp _ (Category.id_comp _) r _).trans
     (codimensionGysin_id _ r β)
-
-/-- The coordinate of `F(1) = F` used by the data (D0)–(D3), a unit. -/
-def tateCoordUnit : Fˣ :=
-  Units.mk0 (tateLineCoordinate (Module.finrank_self F) 1) (by simp)
-
-omit [IsAlgClosed k] [CharZero F] in
-theorem tateLineCoordinate_eq :
-    tateLineCoordinate (Module.finrank_self F) =
-      (LinearEquiv.refl F F).trans (LinearEquiv.smulOfUnit (tateCoordUnit (F := F))) := by
-  ext x
-  change _ = (tateLineCoordinate (Module.finrank_self F) 1) • x
-  rw [smul_eq_mul, mul_comm, ← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]
 
 /-- The cycle classes of the extension in coordinates. -/
 theorem coe_cycleClassCoord (X : (SmoothProjectiveScheme k).FullSubcategory) (r : ℤ)
@@ -200,7 +205,7 @@ theorem integration_pullback_iso {V C : (SmoothProjective k).FullSubcategory} (f
     (show 2 * (T.dimension C : ℤ) = 2 * (T.dimension V : ℤ) - 2 * 0 by rw [hd]; ring) b
   have key := T.integration_pullback_mul_cycleClass f.hom 0 ((chowCycleData k).fundamental V) b'
   simp only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe] at key
+    LinearEquiv.coe_toLinearMap] at key
   rw [ExternallyGradedAlgebra.degreeCast_mul_eq_of_heq_one _ _ (by omega) _
       ((ExternallyGraded.degreeCast_heq _ _).trans (T.cycleClass_heq_one V rfl HEq.rfl)),
     ExternallyGradedAlgebra.degreeCast_mul_eq_of_heq_one _ _ (by rw [hd]; ring) _

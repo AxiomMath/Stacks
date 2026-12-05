@@ -302,7 +302,7 @@ public theorem lengthIndex_add_of_ladder
       have h := (LinearEquiv.ofInjective s hs).apply_symm_apply (b.restrict hbW x)
       have h2 := congrArg (Subtype.val (p := fun n => n ∈ LinearMap.range s)) h
       simpa only [LinearEquiv.ofInjective_apply, LinearMap.coe_restrict_apply,
-        LinearMap.comp_apply, LinearMap.coe_ofClass, LinearEquiv.coe_coe] using h2⟩
+        LinearMap.comp_apply, LinearMap.coe_ofClass, LinearEquiv.coe_toLinearMap] using h2⟩
   have hvW : ∀ x : M₂, x ∈ W → v x ∈ LinearMap.ker c := fun _ hx => hx
   set w : W →ₗ[A] LinearMap.ker c := v.restrict hvW with hwdef
   have hwval : ∀ x : W, (w x : M₃) = v (x : M₂) := fun _ => rfl

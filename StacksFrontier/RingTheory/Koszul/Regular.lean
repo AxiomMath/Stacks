@@ -512,8 +512,6 @@ API uses lists, so the same sequence is represented there by `List.ofFn f`.
 
 section KoszulRegularOfRegular
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct ExteriorAlgebra
 
@@ -617,7 +615,7 @@ private noncomputable def coneTensorIso {R : Type u} [CommRing R]
       apply ModuleCat.hom_ext
       apply TensorProduct.ext'
       intro x m
-      simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+      simp only [ModuleCat.hom_comp]
       cases j with
       | zero =>
         rcases x with ⟨b, c⟩
@@ -733,7 +731,7 @@ private lemma degreeZeroEquiv_range {R : Type u} [CommRing R]
     apply Submodule.span_le.mpr
     rintro _ ⟨c, ⟨i, rfl⟩, m, _, rfl⟩
     refine ⟨(exteriorPower.oneEquiv R (Fin r → R)).symm (Pi.single i 1) ⊗ₜ[R] m, ?_⟩
-    dsimp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    dsimp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [degreeZeroEquiv_d_tmul, Koszul.seqDual_single]
 
 private lemma mem_range_d_one_iff {R : Type u} [CommRing R]
@@ -791,6 +789,7 @@ private lemma coefficientCone_exactAt_succ {R : Type u} [CommRing R]
   change (C.d (n + 2) (n + 1) s + a • (-t), -(C.d (n + 1) n (-t))) = (b, c)
   simp [hs, ht]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Appending an element acting injectively on the quotient preserves Koszul regularity. -/
 private lemma regular_snoc {R : Type u} [CommRing R]
     (M : Type v) [AddCommGroup M] [Module R M] {r : ℕ} (f : Fin r → R) (a : R)

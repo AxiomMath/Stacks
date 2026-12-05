@@ -117,7 +117,7 @@ theorem twistedChartMap_pullback (hf : Syntomic f) [LocallyQuasiFinite f] (p : �
       ((f.detNL hf).val.map (homOfLE le_top).op (f.deltaNL hf))).trans
     (congrArg (Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ ⊗ₜ ·)
       (f.detNLSectionsEquiv_deltaNL hf (affineChart f U V hVU)))
-  simp only [twistedChartMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [twistedChartMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   simp only [hA, hB, hC, hD]
 
 end Chart
@@ -197,7 +197,7 @@ theorem exists_tate_affineChart :
       (chartValue (tateIso f hf) U V hVU
         (Stacks.Discriminant.selfFactorization Γ(X, U.val) Γ(Y, V.val))).toLinearMap ∘ₗ
       detNLToTate Γ(X, U.val) Γ(Y, V.val), ?_⟩
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     detNLToTate_deltaNL, hT, ← hτ]
   exact selfFactorizationDualEquiv_finiteFlatTraceElement_eq_trace Γ(X, U.val) Γ(Y, V.val)
 

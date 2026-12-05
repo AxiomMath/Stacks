@@ -230,7 +230,7 @@ private theorem genericCounit_surjective (hflat : Module.Flat R S)
     eμ.symm.surjective.comp (LinearMap.range Ψ).mkQ_surjective
   have hexact : Function.Exact Ψ P := by
     intro x
-    simp only [P, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [P, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.map_eq_zero_iff, Set.mem_range]
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     rfl
@@ -496,7 +496,7 @@ private noncomputable def pushGeneric
     simpa only [← map_pow, IsScalarTower.algebraMap_smul S] using hxy
   · apply LinearMap.ext
     intro x
-    dsimp only [h, k, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    dsimp only [h, k, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [he, he]
     exact X.alpha_compatibility i j x
 

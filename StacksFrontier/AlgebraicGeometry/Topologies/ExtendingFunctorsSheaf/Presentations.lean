@@ -66,7 +66,7 @@ lemma map_comp_affineExtensionι {Y : Over S} {A B : (lfpPart P).FullSubcategory
     CostructuredArrow.mk (Y := op A) (f ≫ (lfpPart P).ι.map h).op
   let d₂ : CostructuredArrow (lfpPart P).ι.op (op Y) := CostructuredArrow.mk (Y := op B) f.op
   exact colimit.w (CostructuredArrow.proj (lfpPart P).ι.op (op Y) ⋙ lfpRestriction P F)
-    (CostructuredArrow.homMk (f := d₁) (f' := d₂) h.op rfl)
+    (CostructuredArrow.homMk (f := d₂) (f' := d₁) h.op rfl)
 
 /-- Elementwise form of `map_comp_affineExtensionι`. -/
 lemma affineExtensionι_map {Y : Over S} {A B : (lfpPart P).FullSubcategory} (h : B ⟶ A)

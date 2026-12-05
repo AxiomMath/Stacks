@@ -207,8 +207,8 @@ theorem nonempty_algEquiv_adicCompletion (I : Ideal A) {X Y : Type*} [CommRing X
       (algebraMap A X a)
     simp only [RingHom.comp_apply, AlgHom.coe_toRingHom, AlgHom.commutes] at h
     exact h
-  refine ⟨AlgEquiv.ofRingEquiv
-    (f := (AdicCompletion.ofAlgEquiv (K.map (f : X →+* Y))).toRingEquiv.trans e₁.symm)
+  refine ⟨AlgEquiv.ofCommutes
+    ((AdicCompletion.ofAlgEquiv (K.map (f : X →+* Y))).toRingEquiv.trans e₁.symm)
     fun a => ?_⟩
   apply e₁.injective
   simp only [RingEquiv.coe_trans, Function.comp_apply, RingEquiv.apply_symm_apply, he₁]
@@ -240,8 +240,7 @@ theorem algebraMap_mem_annihilator_h1Cotangent_of_algEquiv {K K' : Ideal A} (hK 
     algebraMap A S x ∈ Module.annihilator S (Algebra.H1Cotangent (A ⧸ K) S) := by
   subst hK
   let e' : S ≃ₐ[A ⧸ K] S' :=
-    { e.toRingEquiv with
-      commutes' := algEquiv_algebraMap_quotient e }
+    AlgEquiv.ofCommutes e.toRingEquiv (algEquiv_algebraMap_quotient e)
   let φ := Algebra.H1Cotangent.mapEquiv (A ⧸ K) S' S e'.symm
   rw [Module.mem_annihilator] at h ⊢
   intro m

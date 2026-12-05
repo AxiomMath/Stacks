@@ -167,7 +167,7 @@ def koszulTopSingleSystem :
   koszulDualSystemOn X f ℱ ⋙ HomologicalComplex.homologyFunctor _ _ (r : ℤ) ⋙
     HomologicalComplex.single _ _ (r : ℤ)
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The transition of `koszulTopSingleSystem` from level `m + 1` to level `m` is the map induced
 on cohomology in degree `r` by `koszulDualComplexOnMap`, placed in degree `r`. -/
 theorem koszulTopSingleSystem_map_succ (m : ℕ) :
@@ -195,7 +195,7 @@ def koszulToTopSingle : koszulDualSystemOn X f ℱ ⟶ koszulTopSingleSystem X f
         (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ (m + 1))
         (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m))
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- At level `m`, `koszulToTopSingle` is the comparison
 `HomologicalComplex.toSingleTopCohomology` of the Koszul complex with its top cohomology. -/
 theorem koszulToTopSingle_app (m : ℕ) :
@@ -204,7 +204,7 @@ theorem koszulToTopSingle_app (m : ℕ) :
         (next_top_eq (r := r)) (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m) :=
   rfl
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The comparison is an isomorphism on cohomology in the top degree**, at every level. This is
 the hypothesis of [Stacks, Tag 0G3D] at that degree, and it needs no refinement of the index. -/
 theorem isIso_homologyMap_koszulToTopSingle (m : ℕ) :
@@ -234,7 +234,7 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The cohomology sheaves of the tower of the Koszul formula of [Stacks, Tag 0A0E] are
 pro-zero away from the degree carrying the quotient, on a ringed site with a flat Noetherian
 model uniform over a basis.**

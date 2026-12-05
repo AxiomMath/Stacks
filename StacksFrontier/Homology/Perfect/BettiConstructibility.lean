@@ -136,7 +136,7 @@ theorem finrank_quotient_range_extendScalars_map (q : PrimeSpectrum R) {M N : Mo
   have hrange : (LinearMap.range ((ModuleCat.extendScalars.{u, u, u}
       (algebraMap R κ)).map d).hom).map eN.toLinearMap = LinearMap.range g := by
     ext y
-    simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_coe]
+    simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_toLinearMap]
     constructor
     · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
       exact ⟨eM x, (hcomm x).symm⟩

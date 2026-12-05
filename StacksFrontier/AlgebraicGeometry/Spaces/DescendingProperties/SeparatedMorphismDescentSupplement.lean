@@ -81,12 +81,12 @@ local instance (priority := high) hasPullback_presheaf_SeparatedMorphismDescentS
 abbrev Stages : Type u := {i : I // D.initial ≤ i}
 
 /-- The inclusion of the stages at or beyond the distinguished one into the index set. -/
-def stagesInclusion : D.Stages ⥤ I := (Subtype.mono_coe fun i => D.initial ≤ i).functor
+def stagesInclusion : D.Stages ⥤ I := (Subtype.val_monotone fun i => D.initial ≤ i).functor
 
 /-- The inclusion of the stages at or beyond the distinguished one is final, the index set
 being directed. -/
 instance stagesInclusion_final : (stagesInclusion D).Final := by
-  refine (Monotone.final_functor_iff (Subtype.mono_coe fun i => D.initial ≤ i)).2 fun k => ?_
+  refine (Monotone.final_functor_iff (Subtype.val_monotone fun i => D.initial ≤ i)).2 fun k => ?_
   obtain ⟨m, h₀, hk⟩ := exists_ge_ge D.initial k
   exact ⟨⟨m, h₀⟩, hk⟩
 

@@ -102,12 +102,12 @@ theorem detCharacter_top_apply {Γ : Type*} [Group Γ] (ρ : Γ →* (Matrix m m
   change LinearMap.det (stabRestrict (ρ g : Matrix m m K) (hW g)) = _
   have h : stabRestrict (ρ g : Matrix m m K) (hW g) =
       (Submodule.topEquiv (R := K) (M := m → K)).symm.toLinearMap ∘ₗ
-        Matrix.toLin' (ρ g : Matrix m m K) ∘ₗ
+        (ρ g : Matrix m m K).mulVecLin ∘ₗ
         (Submodule.topEquiv (R := K) (M := m → K)).symm.symm.toLinearMap := by
     ext w : 1
     apply Subtype.ext
-    simp [stabRestrict_apply, Matrix.toLin'_apply]
-  rw [h, LinearMap.det_conj, LinearMap.det_toLin']
+    simp [stabRestrict_apply]
+  rw [h, LinearMap.det_conj, Matrix.det_mulVecLin]
 
 include ℓ in
 /-- **Determinantal weight of an irreducible representation** (Weil II 1.3, without the

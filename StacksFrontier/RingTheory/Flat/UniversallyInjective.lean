@@ -181,9 +181,10 @@ class. -/
 private theorem injective_rTensor_congr {Q Q' : Type*} [AddCommGroup Q] [Module R Q]
     [AddCommGroup Q'] [Module R Q'] (f : M →ₗ[R] M') (e : Q ≃ₗ[R] Q') :
     Function.Injective (f.rTensor Q) ↔ Function.Injective (f.rTensor Q') := by
-  rw [← (LinearEquiv.lTensor M' e).injective.of_comp_iff (f.rTensor Q), ← LinearEquiv.coe_coe,
+  rw [← (LinearEquiv.lTensor M' e).injective.of_comp_iff (f.rTensor Q),
+    ← LinearEquiv.coe_toLinearMap,
     LinearEquiv.coe_lTensor, ← LinearMap.coe_comp, ← rTensor_comp_lTensor_comm, LinearMap.coe_comp,
-    ← LinearEquiv.coe_lTensor, LinearEquiv.coe_coe,
+    ← LinearEquiv.coe_lTensor, LinearEquiv.coe_toLinearMap,
     Function.Injective.of_comp_iff' _ (LinearEquiv.lTensor M e).bijective]
 
 /-- The map `M ⧸ p → M' ⧸ q` induced by `f` is injective exactly when `q` pulls back into `p`
@@ -237,8 +238,8 @@ private theorem injective_mapQ_smul_top_iff (f : M →ₗ[R] M') (I : Ideal R) :
         (Submodule.smul_top_le_comap_smul_top I f)) ↔
       Function.Injective (f.rTensor (R ⧸ I)) := by
   rw [← Function.Injective.of_comp_iff' _ (tensorQuotEquivQuotSMul M I).bijective,
-    ← LinearEquiv.coe_coe, ← LinearMap.coe_comp, ← tensorQuotEquivQuotSMul_comp_rTensor,
-    LinearMap.coe_comp, LinearEquiv.coe_coe,
+    ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, ← tensorQuotEquivQuotSMul_comp_rTensor,
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     (tensorQuotEquivQuotSMul M' I).injective.of_comp_iff]
 
 /-- The four lemma for a short exact sequence `0 → A → B → C → 0` tensored with `f`: if `M'` is
@@ -371,7 +372,8 @@ theorem UniversallyInjective.rTensor {R : Type u} [CommRing R]
     ext
     simp
   refine Function.Injective.of_comp (f := TensorProduct.assoc R M' N Q) ?_
-  rw [← LinearEquiv.coe_coe, ← LinearMap.coe_comp, hnat, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, hnat, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap]
   exact (hu (N ⊗[R] Q)).comp (TensorProduct.assoc R M N Q).injective
 
 /-- The special case of `UniversallyInjective.rTensor` with the ring and all modules in
@@ -465,7 +467,7 @@ theorem lTensor_rTensor_algebraMap_injective
       simp only [hret, hm, hh, hg, hf, LinearMap.coe_comp, Function.comp_apply,
         LinearMap.lTensor_tmul, LinearMap.rTensor_tmul, Algebra.linearMap_apply,
         LinearMap.id_coe, id_eq, TensorProduct.assoc_symm_tmul, LinearMap.mul'_apply,
-        TensorProduct.lid_symm_apply, LinearEquiv.coe_coe]
+        TensorProduct.lid_symm_apply, LinearEquiv.coe_toLinearMap]
       rw [show r ⊗ₜ[R] q = r • ((1 : R) ⊗ₜ[R] q) by
             rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one],
         TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, mul_comm]

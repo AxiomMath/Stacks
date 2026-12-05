@@ -5,7 +5,6 @@ public import StacksFrontier.Algebra.DGA.Abelian.Basic
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Kernels and cokernels of differential graded modules
 

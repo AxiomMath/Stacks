@@ -82,7 +82,7 @@ theorem topologicalKrullDim_le_of_isClosed_ne_univ {α : Type*} [TopologicalSpac
         change img a < img b
         exact (Subtype.val_injective.image_strictMono hab'' : _)
   have hle := Order.krullDim_le_of_strictMono φ hφ
-  rw [Order.krullDim_WithTop] at hle
+  rw [Order.krullDim_withTop] at hle
   change Order.krullDim (IrreducibleCloseds T) + 1 ≤ topologicalKrullDim α at hle
   have h2 := hle.trans h
   rw [topologicalKrullDim]

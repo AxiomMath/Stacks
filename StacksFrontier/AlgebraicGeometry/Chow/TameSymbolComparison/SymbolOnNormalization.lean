@@ -379,12 +379,11 @@ theorem norm_quotient_normalizationUniformizer (m : MaximalSpectrum ↥(integral
   have := isLocalHom_algebraMap_localization A F m.asIdeal
   let e : (↥(integralClosure A F) ⧸ Ideal.span {normalizationUniformizer A F hA m})
       ≃ₐ[ResidueField A] ResidueField (Localization.AtPrime m.asIdeal) :=
-    { normalizationQuotientEquiv A F hA m with
-      commutes' := fun c ↦ by
-        obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective c
-        change normalizationQuotientEquiv A F hA m (Ideal.Quotient.mk _ (algebraMap A _ a)) = _
-        rw [normalizationQuotientEquiv_mk, IsLocalRing.ResidueField.algebraMap_residue,
-          ← IsScalarTower.algebraMap_apply] }
+    AlgEquiv.ofCommutes (normalizationQuotientEquiv A F hA m) fun c ↦ by
+      obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective c
+      change normalizationQuotientEquiv A F hA m (Ideal.Quotient.mk _ (algebraMap A _ a)) = _
+      rw [normalizationQuotientEquiv_mk, IsLocalRing.ResidueField.algebraMap_residue,
+        ← IsScalarTower.algebraMap_apply]
   rw [← Algebra.norm_eq_of_algEquiv e]
   exact congrArg _ (normalizationQuotientEquiv_mk A F hA m x)
 

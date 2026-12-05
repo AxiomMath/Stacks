@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.CategoryTheory.FiberedCategory.Strictification
 public import StacksFrontier.CategoryTheory.Sites.InheritedTopology.FullyFaithfulEquivalence
 public import StacksFrontier.CategoryTheory.Sites.Stack.Functoriality.PullbackStackAdjunction
@@ -127,7 +128,6 @@ are small while its objects are not, needs.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -309,7 +309,7 @@ lemma exists_iso_pullbackUnitLoc {V : 𝒞} (Y : pullbackLocalization p u)
     ∃ (z : 𝒮) (_ : p.obj z = V) (e : Y ≅ (pullbackUnitLoc p u).obj z),
       (pullbackProj p u).IsHomLift (𝟙 (u.obj V)) e.hom := by
   obtain ⟨Z, rfl⟩ : ∃ Z, (idBaseStronglyCartesian p u).Q.obj Z = Y :=
-    ⟨_, (Localization.Construction.objEquiv (idBaseStronglyCartesian p u)).apply_symm_apply Y⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ Y⟩
   have hZl : Z.left = u.obj V := by rw [← pullbackProj_obj p u Z]; exact hY
   obtain ⟨c, hc⟩ := u.map_surjective (eqToHom hZl.symm ≫ Z.hom)
   have hZhom : Z.hom = eqToHom hZl ≫ u.map c := by rw [hc, ← Category.assoc]; simp

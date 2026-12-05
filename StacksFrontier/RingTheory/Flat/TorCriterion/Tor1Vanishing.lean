@@ -538,7 +538,7 @@ theorem finsuppLeft_lTensor_conj (ι : Type u) [DecidableEq ι] (S : Type u)
   ext x s p i
   simp only [LinearMap.coe_comp, Function.comp_apply,
     TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
-    LinearMap.coe_restrictScalars, Finsupp.lsingle_apply, LinearEquiv.coe_coe,
+    LinearMap.coe_restrictScalars, Finsupp.lsingle_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.lTensor_tmul]
   rw [TensorProduct.finsuppLeft_apply_tmul, TensorProduct.finsuppLeft_apply_tmul]
   simp [Finsupp.sum_single_index, Finsupp.mapRange.linearMap, LinearMap.lTensor_tmul]
@@ -556,7 +556,7 @@ theorem finsuppLeft_lTensor_sq (ι : Type u) [DecidableEq ι] (S : Type u)
   apply LinearMap.ext
   intro z
   have key := LinearMap.congr_fun h ((TensorProduct.finsuppLeft R R S P ι).symm z)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at key ⊢
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at key ⊢
   rw [LinearEquiv.apply_symm_apply] at key
   rw [← key, LinearEquiv.symm_apply_apply]
 

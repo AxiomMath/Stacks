@@ -37,7 +37,7 @@ theorem trace_map_toLin'_eq_det {R : Type*} [CommRing R] {n : ℕ}
       ((Matrix.toLin' A ∘ b ∘ Set.powersetCard.ofFinEmbEquiv.symm s) i)) =
       (A.submatrix e e).transpose := by
     ext i j
-    simp [b, e, Matrix.toLin'_apply, Matrix.mulVec_single]
+    simp [b, e, Matrix.mulVec_single]
   rw [hmat, Matrix.det_transpose, Matrix.det_submatrix_equiv_self]
 
 end exteriorPower

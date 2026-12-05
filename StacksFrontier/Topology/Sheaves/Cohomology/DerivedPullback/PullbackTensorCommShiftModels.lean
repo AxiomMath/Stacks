@@ -46,6 +46,12 @@ the object `ι K₁` exactly as the restriction spells it. Restating their two-v
 here, or reading them at `K₁.obj` rather than at `ι.obj K₁`, makes the kernel unfold the
 commutation data of the curried bifunctors, and its check then exceeds the default budget.
 
+The file installs `CategoryTheory.Functor.CommShift₂.precomp₁Int` as a local instance. The
+one-variable statements ask for the shift structures of `(restrictBoth ι G).obj K₁` and
+`(restrictBoth ι G).flip.obj K₂`, and that search reaches the commutation data of
+`restrictBoth ι G` with its setup undetermined, where
+`CategoryTheory.Functor.CommShift₂.precomp₁` alone does not terminate.
+
 ## References
 
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
@@ -68,6 +74,7 @@ open CochainComplex.KFlatBifunctor (kFlatComplexes kFlatQuotient kFlatQuotient_c
 open NatTrans.CommShift₂ (restrictBoth restrictBothMap precompPairIso comp_of_eq_data)
 
 attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
+  Functor.CommShift₂.precomp₁Int
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]

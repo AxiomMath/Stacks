@@ -632,7 +632,7 @@ private noncomputable def completedQuotientRingEquiv
     (A ⧸ p) ≃+* (CompletedAway I f ⧸ extendedIdeal I p f) := by
   let e := completedQuotientModuleEquiv I p f hf
   have hcompat (x : A ⧸ p) : e (completedQuotientRingMap I p f hf x) = x := by
-    refine Quotient.inductionOn' x ?_
+    refine Quotient.inductionOn x ?_
     intro a
     change e (Ideal.Quotient.mk (extendedIdeal I p f)
       (algebraMap A (CompletedAway I f) a)) = Ideal.Quotient.mk p a

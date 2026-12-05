@@ -53,18 +53,18 @@ public theorem exists_vecMul_eq_of_isRoot_coinvariantsFrobenius {K : Type*} [Fie
   set b := Module.finBasis F Q
   set M := LinearMap.toMatrix b b f
   set Pm : Matrix (Fin (Module.finrank F Q)) (Fin m) F := LinearMap.toMatrix (Pi.basisFun F _) b mk
-  have hmkH : ∀ h ∈ H, mk ∘ₗ Matrix.toLin' (τ h : Matrix (Fin m) (Fin m) F) = mk := fun h hh =>
+  have hmkH : ∀ h ∈ H, mk ∘ₗ (τ h : Matrix (Fin m) (Fin m) F).mulVecLin = mk := fun h hh =>
     LinearMap.ext (Representation.Coinvariants.mk_self_apply ρH ⟨h, hh⟩)
-  have hmkφ : f ∘ₗ mk = mk ∘ₗ Matrix.toLin' (τ φ : Matrix (Fin m) (Fin m) F) := rfl
+  have hmkφ : f ∘ₗ mk = mk ∘ₗ (τ φ : Matrix (Fin m) (Fin m) F).mulVecLin := rfl
   have hPH : ∀ h ∈ H, Pm * (τ h : Matrix (Fin m) (Fin m) F) = Pm := by
     intro h hh
     have := congrArg (LinearMap.toMatrix (Pi.basisFun F _) b) (hmkH h hh)
     rwa [LinearMap.toMatrix_comp _ (Pi.basisFun F _), LinearMap.toMatrix_eq_toMatrix',
-      LinearMap.toMatrix'_toLin'] at this
+      Matrix.toMatrix'_mulVecLin] at this
   have hPφ : M * Pm = Pm * (τ φ : Matrix (Fin m) (Fin m) F) := by
     have := congrArg (LinearMap.toMatrix (Pi.basisFun F _) b) hmkφ
     rwa [LinearMap.toMatrix_comp _ b, LinearMap.toMatrix_comp _ (Pi.basisFun F _),
-      LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin'] at this
+      LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin] at this
   obtain ⟨s, hs⟩ := mk.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr (Representation.Coinvariants.mk_surjective ρH))
   set S : Matrix (Fin m) (Fin (Module.finrank F Q)) F := LinearMap.toMatrix b (Pi.basisFun F _) s
@@ -73,10 +73,10 @@ public theorem exists_vecMul_eq_of_isRoot_coinvariantsFrobenius {K : Type*} [Fie
     rwa [LinearMap.toMatrix_comp _ (Pi.basisFun F _), LinearMap.toMatrix_id] at this
   have hroot : ((M.map (algebraMap F K))ᵀ).charpoly.IsRoot z := by
     rwa [Matrix.charpoly_transpose, Matrix.charpoly_map, LinearMap.charpoly_toMatrix]
-  rw [← Matrix.charpoly_toLin', ← Module.End.hasEigenvalue_iff_isRoot_charpoly] at hroot
+  rw [← Matrix.charpoly_mulVecLin, ← Module.End.hasEigenvalue_iff_isRoot_charpoly] at hroot
   obtain ⟨w, hw⟩ := hroot.exists_hasEigenvector
   have hw' : w ᵥ* M.map (algebraMap F K) = z • w := by
-    rw [← Matrix.mulVec_transpose, ← Matrix.toLin'_apply]
+    rw [← Matrix.mulVec_transpose, ← Matrix.mulVecLin_apply]
     exact hw.apply_eq_smul
   refine ⟨w ᵥ* Pm.map (algebraMap F K), ?_, fun h hh => ?_, ?_⟩
   · intro h0
@@ -110,9 +110,9 @@ public theorem isRoot_charpoly_pow_of_isRoot_coinvariantsFrobenius (ι : F →+*
     rw [hg', map_mul, Units.val_mul, vecMul_map_mul, hpow, Matrix.smul_vecMul]
     exact congrArg _ (hvH _ hg)
   rw [← Matrix.charpoly_map, ← Matrix.charpoly_transpose,
-    ← Matrix.charpoly_toLin', ← Module.End.hasEigenvalue_iff_isRoot_charpoly]
+    ← Matrix.charpoly_mulVecLin, ← Module.End.hasEigenvalue_iff_isRoot_charpoly]
   refine Module.End.hasEigenvalue_of_hasEigenvector (x := v) ?_
-  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.toLin'_apply,
+  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply,
     Matrix.mulVec_transpose]
   exact ⟨hgv, hv0⟩
 

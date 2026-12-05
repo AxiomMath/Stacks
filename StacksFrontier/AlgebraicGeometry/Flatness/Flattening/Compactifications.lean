@@ -145,8 +145,7 @@ lemma preimage_range_immersion_eq
   let F := CompactificationOf.Hom.map f
   let U := j.immersion.opensRange
   let V := F ⁻¹ᵁ U
-  have hcomp : j'.immersion ≫ F = j.immersion := by
-    simpa [F, CompactificationOf.Hom.map] using congrArg (Over.forget D.S).map f.hom.w
+  have hcomp : j'.immersion ≫ F = j.immersion := congrArg (Over.forget D.S).map f.hom.w
   have hbase (k : D.category) : k.immersion ≫ k.toBase = D.X.hom := by
     simp [CompactificationOf.immersion, CompactificationOf.toBase]
   have happ {A B : Scheme.{u}} {k l : A ⟶ B} (h : k = l) (x : A) : k.base x = l.base x := by

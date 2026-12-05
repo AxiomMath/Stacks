@@ -324,7 +324,7 @@ private theorem PoincareDualityPushforwardSetup.pushforward_snd_eq_of_integratio
     (S.H Y).tracePairing (S.dimension Y) (S.integration Y).toLinearMap i v _
   rw [← S.integration_pullback_mul (prod.snd : X ⨯ Y ⟶ Y) i v]
   simpa only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe] using h v
+    LinearEquiv.coe_toLinearMap] using h v
 
 /-- The Poincaré-duality pushforward along the second projection `pr₂ : X × Y ⟶ Y` integrates the
 first factor out of an exterior product: for `a` of the top degree `2 dim X` on `X`,

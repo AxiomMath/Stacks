@@ -141,7 +141,7 @@ theorem signTwistPairIso_fst
       (n + 1).negOnePow • pair.1 index := by
   simp only [signTwistPairIso, LinearEquiv.toModuleIso_hom, LinearEquiv.coe_prodCongr,
     LinearEquiv.refl_toLinearMap, ConcreteCategory.hom_ofHom, LinearMap.prodMap_apply,
-    LinearEquiv.coe_coe, LinearMap.id_coe, id_eq, Units.smul_def]
+    LinearEquiv.coe_toLinearMap, LinearMap.id_coe, id_eq, Units.smul_def]
   change ((Units.map (Int.castRingHom A) (n + 1).negOnePow : Aˣ) : A) •
       pair.1 index = ((n + 1).negOnePow : ℤ) • pair.1 index
   rw [← Int.cast_smul_eq_zsmul (R := A) ((n + 1).negOnePow : ℤ) (pair.1 index)]
@@ -227,7 +227,7 @@ theorem constantDifferenceCoconePairIso_fst
           ((constantDifferenceCoconeXIso A f I n).hom x)) := by
   simp only [constantDifferenceCoconePairIso, Iso.trans_hom, biprod.mapIso_hom,
     LinearEquiv.toModuleIso_hom, ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.prodComm_apply, Prod.fst_swap]
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearEquiv.prodComm_apply, Prod.fst_swap]
   rw [biprodIsoProd_hom_snd]
   change (biprod.map (constantProductXIso A I n).hom
       (constantProductXIso A I (n - 1)).hom ≫ biprod.snd).hom
@@ -248,7 +248,7 @@ theorem constantDifferenceCoconePairIso_snd
           ((constantDifferenceCoconeXIso A f I n).hom x)) := by
   simp only [constantDifferenceCoconePairIso, Iso.trans_hom, biprod.mapIso_hom,
     LinearEquiv.toModuleIso_hom, ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.prodComm_apply, Prod.snd_swap]
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearEquiv.prodComm_apply, Prod.snd_swap]
   rw [biprodIsoProd_hom_fst]
   change (biprod.map (constantProductXIso A I n).hom
       (constantProductXIso A I (n - 1)).hom ≫ biprod.fst).hom

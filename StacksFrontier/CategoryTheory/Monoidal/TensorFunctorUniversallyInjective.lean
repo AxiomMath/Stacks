@@ -208,7 +208,6 @@ theorem universallyInjective_algebraMap_tensorFunctor_of_ind [BraidedCategory Q]
     letI := tensorFunctorAlgebraStr F G
     Algebra.UniversallyInjective R (F.obj G) := by
   obtain ⟨J, _, _, pres, hP⟩ := hG
-  have : Fact Cardinal.aleph0.{u}.IsRegular := Cardinal.fact_isRegular_aleph0
   have : IsCardinalFiltered J Cardinal.aleph0.{u} := (isCardinalFiltered_aleph0_iff J).mpr ‹_›
   obtain ⟨j₀, t₀, ht₀⟩ :=
     IsCardinalPresentable.exists_hom_of_isColimit Cardinal.aleph0.{u} pres.isColimit η[G]

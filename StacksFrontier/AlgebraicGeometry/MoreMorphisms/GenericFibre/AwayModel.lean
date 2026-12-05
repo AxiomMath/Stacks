@@ -149,7 +149,7 @@ theorem exists_open_geometricallyIrreducible_of_awayModel {R : CommRingCat.{u}} 
   have hfrac' : IsFractionRing ↥S
       ↥((f ⁻¹ᵁ W).toScheme.residueField (genericPoint (f ⁻¹ᵁ W).toScheme)) :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors ↥S)
-      (AlgEquiv.ofRingEquiv (f := ε.commRingCatIsoToRingEquiv) fun _ ↦ rfl)
+      (AlgEquiv.ofCommutes ε.commRingCatIsoToRingEquiv fun _ ↦ rfl)
   -- The two `R_a`-algebra structures on the generic residue field agree.
   have hcompat : φ ≫ CommRingCat.ofHom (algebraMap ↥S
         ↥((f ⁻¹ᵁ W).toScheme.residueField (genericPoint (f ⁻¹ᵁ W).toScheme))) =

@@ -116,7 +116,7 @@ theorem injective_lift_lsmul_of_rTensor_injective {R : Type*} [CommRing R] {M : 
     apply TensorProduct.ext'
     intro j m
     simp only [LinearMap.coe_comp, LinearMap.restrictScalars_apply, Function.comp_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     have hΘsymm : Θ.symm (j ⊗ₜ[R] m) = j ⊗ₜ[S] qN (1 ⊗ₜ[R] m) := by
       simp only [Θ, LinearEquiv.trans_symm, LinearEquiv.trans_apply, cb,
         TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,

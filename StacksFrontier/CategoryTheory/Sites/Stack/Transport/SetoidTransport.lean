@@ -26,10 +26,6 @@ stack in setoids, then so is `𝒴`.
 
 @[expose] public section
 
--- The transports below relate `p` and `𝒴.p` through `BasedFunctor.comp`, whose instance
--- arguments are only found after unfolding the composite.
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite
@@ -50,6 +46,7 @@ private theorem inverse_map_isHomLift {U : 𝒞} {x y : 𝒴.p.Fiber U} (m : x �
     𝒳.p.IsHomLift (𝟙 U) (e.inverse.map (Functor.Fiber.fiberInclusion.map m)) :=
   BasedFunctor.preserves_isHomLift (F := e.inverse) (𝟙 U) _
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `𝒳` and `𝒴` are equivalent over `𝒞` and every fibre of `𝒳` is a groupoid, then every fibre
 of `𝒴` is a groupoid. -/
 lemma fiber_isGroupoid (h : ∀ U : 𝒞, IsGroupoid (𝒳.p.Fiber U)) (U : 𝒞) :

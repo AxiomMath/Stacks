@@ -65,10 +65,11 @@ namespace CategoryTheory
 open Limits
 
 -- As in `StacksFrontier.CategoryTheory.Sites.Descent.IsStack`: the instance arguments of
--- `IsHomLift`
--- and `IsCartesian` are only found after unfolding the chosen pullbacks.
-set_option backward.isDefEq.respectTransparency false
+-- `IsHomLift` and `IsCartesian` are only found after unfolding the chosen pullbacks; each
+-- declaration below that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace Functor
@@ -191,6 +192,7 @@ noncomputable def fiberCmp {V Z : 𝒞} (y : (structureFunctor u p).Fiber V) (c 
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
     (isCartesian_pullbackMap_comp_fib y c t b h)
 
+-- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
 /-- `StrictPullback.fiberCmp` factors the chosen cartesian lift of `b` through the composite of the
 chosen cartesian lift of `t` with the `𝒮`-component of the chosen cartesian lift of `c`. -/
 @[reassoc (attr := simp)]
@@ -203,6 +205,7 @@ lemma fiberCmp_hom_fac {V Z : 𝒞} (y : (structureFunctor u p).Fiber V) (c : Z 
       Functor.IsPreFibered.pullbackMap (fiberFib y).property b :=
   Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
+-- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
 /-- `StrictPullback.fiberCmp_hom_fac` in the other direction: the inverse of the comparison factors
 the composite of the two chosen cartesian lifts through the chosen cartesian lift of `b`. -/
 @[reassoc (attr := simp)]

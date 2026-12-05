@@ -115,7 +115,7 @@ theorem toWeilData_pairing (X : (SmoothProjectiveScheme k).FullSubcategory) (d :
     T.toWeilData.pairing X d hX i j h a b =
       T.extTraceUntw X hX ((a : T.extH X) * (T.twCoord X j d b : T.extH X)) := by
   simp only [WeilData.pairing, LinearMap.compr₂_apply, tateCupLeft, LinearMap.mk₂_apply,
-    extTrace, LinearMap.comp_apply, LinearEquiv.coe_coe, twistCoord, twCoord,
+    extTrace, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, twistCoord, twCoord,
     Submodule.coe_subtype]
   rw [tateTwistCoordinates_map]
   rfl
@@ -133,7 +133,7 @@ theorem extTraceUntw_single_mul (X : (SmoothProjectiveScheme k).FullSubcategory)
   rw [extTraceUntw_single, ExternallyGradedAlgebra.lof_mul_lof,
     ExternallyGradedAlgebra.component_lof_of_eq _ h]
   simp only [ExternallyGradedAlgebra.tracePairing, LinearMap.compr₂_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   congr 1
   exact eq_of_heq ((ExternallyGraded.degreeCast_heq _ _).trans
     ((ExternallyGraded.degreeCast_heq _ _).trans

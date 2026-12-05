@@ -730,7 +730,7 @@ lemma exists_injective_phiAt_of_injective
             rw [Algebra.smul_def, mul_one]; rfl
       let e' : ((TensorProduct (A i₀) (A j₀) B₀) ⊗[B₀] C₀)
           ≃ₐ[(TensorProduct (A i₀) (A j₀) B₀)] (TensorProduct (A i₀) (A j₀) C₀) :=
-        AlgEquiv.ofRingEquiv (f := e.toRingEquiv) key
+        AlgEquiv.ofCommutes e.toRingEquiv key
       exact @Algebra.FinitePresentation.equiv (TensorProduct (A i₀) (A j₀) B₀)
         ((TensorProduct (A i₀) (A j₀) B₀) ⊗[B₀] C₀) (TensorProduct (A i₀) (A j₀) C₀)
         _ _ _ _ _ hbc e'

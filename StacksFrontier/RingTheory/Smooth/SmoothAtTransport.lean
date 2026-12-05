@@ -102,7 +102,7 @@ theorem isSmoothAt_congr :
         algebraMap B (Localization.AtPrime Q) ((ε : A ≃+* B) (algebraMap R A r)) from
       IsLocalization.ringEquivOfRingEquiv_eq _ _]
     exact congrArg (algebraMap B (Localization.AtPrime Q)) (ε.commutes r)
-  exact Algebra.FormallySmooth.iff_of_equiv { φ with commutes' := hcomm }
+  exact Algebra.FormallySmooth.iff_of_equiv (AlgEquiv.ofCommutes φ hcomm)
 
 end Congr
 

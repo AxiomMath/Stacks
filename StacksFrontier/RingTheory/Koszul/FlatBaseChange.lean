@@ -5,12 +5,12 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import StacksFrontier.RingTheory.Koszul.Defs
+import Mathlib.RingTheory.Flat.Equalizer
 import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Flat base change of Koszul regularity
 
@@ -84,7 +84,7 @@ lemma map_ker_of_comm {S A B A' B' : Type*} [CommRing S]
     Submodule.map (e₂ : A →ₗ[S] A') (LinearMap.ker g) = LinearMap.ker g' := by
   apply le_antisymm
   · rintro _ ⟨y, hy, rfl⟩
-    simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearEquiv.coe_coe] at hy ⊢
+    simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap] at hy ⊢
     rw [← h y, hy, map_zero]
   · intro z hz
     rw [LinearMap.mem_ker] at hz
@@ -132,7 +132,7 @@ lemma homologyTransport_of_degreewiseEquiv {S : Type*} [CommRing S] {ι : Type*}
       · rintro z ⟨x, rfl⟩
         refine ⟨sc₁.moduleCatToCycles (e₁.symm x), ⟨e₁.symm x, rfl⟩, ?_⟩
         apply Subtype.ext
-        simp only [LinearEquiv.coe_coe, hkE, LinearEquiv.apply_symm_apply]
+        simp only [LinearEquiv.coe_toLinearMap, hkE, LinearEquiv.apply_symm_apply]
     exact ⟨(sc₁.moduleCatHomologyIso).toLinearEquiv.trans
       ((Submodule.Quotient.equiv P₁ P₂ kE hPmap).trans
         (sc₂.moduleCatHomologyIso).toLinearEquiv.symm)⟩
@@ -217,7 +217,7 @@ lemma extPow_baseChange_natEquiv (n : ℕ) :
   refine ⟨β, fun v => ?_⟩
   have : β (1 ⊗ₜ[R] (exteriorPower.ιMulti R n v))
       = βMap (1 ⊗ₜ[R] (exteriorPower.ιMulti R n v)) := by
-    rw [← LinearEquiv.coe_coe, hβ]
+    rw [← LinearEquiv.coe_toLinearMap, hβ]
   rw [this, βMap_gen]
 
 /-- The base-change `R`-algebra hom
@@ -437,14 +437,6 @@ lemma koszulComplexBaseChange_d_hom (f : Fin r → R) (M : Type*) [AddCommGroup 
   · rw [HomologicalComplex.shape _ _ _ h, HomologicalComplex.shape _ _ _ h,
       ModuleCat.hom_zero, ModuleCat.hom_zero, LinearMap.baseChange_zero]
 
-/-- Base change along a flat ring map `R → S` preserves exactness. -/
-private theorem exact_baseChange_of_flat [Module.Flat R S] {A B C : Type*}
-    [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] [Module R A] [Module R B] [Module R C]
-    {f : A →ₗ[R] B} {g : B →ₗ[R] C} (h : Function.Exact f g) :
-    Function.Exact (LinearMap.baseChange S f) (LinearMap.baseChange S g) := by
-  simp only [LinearMap.baseChange_eq_lTensor]
-  exact Module.Flat.lTensor_exact S h
-
 /-- Let `S` be flat over `R`, let `f₁ : A → B` and `g₁ : B → C` be `R`-linear maps with
 `g₁ ∘ f₁ = 0`, and let `f' : A' → B'` and `g' : B' → C'` be `S`-linear maps which `S`-linear
 equivalences `A' ≃ S ⊗[R] A`, `B' ≃ S ⊗[R] B` and `C' ≃ S ⊗[R] C` identify with the base changes
@@ -474,7 +466,7 @@ lemma flat_homology_baseChange_of_linearEquiv [Module.Flat R S] {A B C : Type*}
     exact Module.Flat.lTensor_preserves_injective_linearMap _ Subtype.val_injective
   have hrange : LinearMap.range (LinearMap.baseChange S (LinearMap.ker g₁).subtype)
       = LinearMap.ker (LinearMap.baseChange S g₁) := by
-    exact (exact_baseChange_of_flat (LinearMap.exact_subtype_ker_map g₁)).linearMap_ker_eq.symm
+    rw [LinearMap.range_baseChange, Submodule.range_subtype, LinearMap.ker_baseChange]
   have hmap : Submodule.map (e₂ : B' →ₗ[S] S ⊗[R] B) (LinearMap.ker g')
       = LinearMap.ker (LinearMap.baseChange S g₁) :=
     map_ker_of_comm e₂ e₃ hg
@@ -503,17 +495,12 @@ lemma flat_homology_baseChange_of_linearEquiv [Module.Flat R S] {A B C : Type*}
       = LinearMap.range (LinearMap.baseChange S tc) := by
     rw [← LinearMap.range_comp]
     have hcomp : EL ∘ₗ tc' = (LinearMap.baseChange S tc) ∘ₗ (e₁ : A' →ₗ[S] S ⊗[R] A) := by
-      ext a'; simp only [EL, LinearMap.comp_apply, LinearEquiv.coe_coe]; exact key a'
+      ext a'; simp only [EL, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]; exact key a'
     rw [hcomp, LinearMap.range_comp,
       LinearMap.range_eq_top.mpr e₁.surjective, Submodule.map_top]
   have eq2 : LinearMap.range (LinearMap.baseChange S tc)
       = LinearMap.ker (LinearMap.baseChange S (LinearMap.range tc).mkQ) := by
-    rw [(exact_baseChange_of_flat
-      (LinearMap.exact_subtype_mkQ (LinearMap.range tc))).linearMap_ker_eq]
-    conv_lhs => rw [show tc = (LinearMap.range tc).subtype ∘ₗ tc.rangeRestrict from rfl]
-    rw [LinearMap.baseChange_comp, LinearMap.range_comp,
-      LinearMap.range_eq_top.mpr (LinearMap.baseChange_surjective S
-        (LinearMap.surjective_rangeRestrict tc)), Submodule.map_top]
+    rw [LinearMap.range_baseChange, LinearMap.ker_baseChange, Submodule.ker_mkQ]
   let stepA : (↥(LinearMap.ker g') ⧸ LinearMap.range tc') ≃ₗ[S]
       ((S ⊗[R] ↥(LinearMap.ker g₁)) ⧸ Submodule.map EL (LinearMap.range tc')) :=
     Submodule.Quotient.equiv (LinearMap.range tc')

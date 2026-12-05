@@ -105,8 +105,8 @@ theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_of_isLoca
       ((IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime q.asIdeal)
         (Localization.AtPrime p) f hmap).trans
       (IsLocalization.algEquiv (p.comap (algebraMap T W)).primeCompl
-        (Localization.AtPrime p) (Localization.AtPrime (p.comap (algebraMap T W)))
-        ).toRingEquiv)⟩⟩
+        (Localization.AtPrime p) (Localization.AtPrime (p.comap (algebraMap T W))) :
+          Localization.AtPrime p ≃+* Localization.AtPrime (p.comap (algebraMap T W))))⟩⟩
 
 end AlgebraicGeometry.Scheme
 

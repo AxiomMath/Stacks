@@ -424,8 +424,8 @@ theorem fibreLift_hom_base_left {M : SiteModule k B} {y y' : FibreLift D iΛ x�
       (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom)))
     (𝟙 (Under.mk (eqToHom (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk) ≫
       squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M))) φ.val)
-  simp only [Under.post_map, Under.eqToHom_right, TwoFibreProductOver.structureFunctor_map,
-    Category.id_comp, eqToHom_trans] at e1
+  simp only [Under.post_map, TwoFibreProductOver.structureFunctor_map, Category.id_comp,
+    eqToHom_trans, Under.eqToHom_right (y'.property.trans y.property.symm)] at e1
   have h3 := φ.val.right.ha
   have e4 := IsHomLift.fac' (complexesFunctor D) φ.val.right.hbase φ.val.right.a
   change (complexesFunctor D).map φ.val.right.a = _

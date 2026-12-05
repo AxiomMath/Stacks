@@ -316,14 +316,14 @@ theorem SmallEtale.exists_overlaps_familyCechH1Vanishing
     (fun i j k ↦ LinearEquiv.ofBijective (sectionsBaseChange K (s₁ i j k ≫ pr₁ j k ≫ g j))
       (hK W (Pb₃ i j k) hW (hPb₃aff i j k) (s₁ i j k ≫ pr₁ j k ≫ g j)))
     (fun i j k ↦ chartBaseChange_one_tmul K (s₁ i j k ≫ pr₁ j k ≫ g j))
-    (fun i j ↦ AlgHom.mk (chartRestrict (hF := hF) (pr₁ i j))
-      (chartRestrict_chartRestrict_of_comp_eq _ (g i) _ rfl))
-    (fun i j ↦ AlgHom.mk (chartRestrict (hF := hF) (pr₂ i j))
-      (chartRestrict_chartRestrict_of_comp_eq _ (g j) _ (hpb i j).w.symm)) ψ hψ
-    (fun i j k ↦ AlgHom.mk (chartRestrict (hF := hF) (qq i j k))
-      (chartRestrict_chartRestrict_of_comp_eq _ (g i) _ (hpb₃ i j k).w))
-    (fun i j k ↦ AlgHom.mk (chartRestrict (hF := hF) (s₁ i j k))
-      (chartRestrict_chartRestrict_of_comp_eq _ (pr₁ j k ≫ g j) _ rfl))
+    (fun i j ↦ { chartRestrict (hF := hF) (pr₁ i j) with
+      commutes' := chartRestrict_chartRestrict_of_comp_eq _ (g i) _ rfl })
+    (fun i j ↦ { chartRestrict (hF := hF) (pr₂ i j) with
+      commutes' := chartRestrict_chartRestrict_of_comp_eq _ (g j) _ (hpb i j).w.symm }) ψ hψ
+    (fun i j k ↦ { chartRestrict (hF := hF) (qq i j k) with
+      commutes' := chartRestrict_chartRestrict_of_comp_eq _ (g i) _ (hpb₃ i j k).w })
+    (fun i j k ↦ { chartRestrict (hF := hF) (s₁ i j k) with
+      commutes' := chartRestrict_chartRestrict_of_comp_eq _ (pr₁ j k ≫ g j) _ rfl })
     ψ₃ hψ₃ (fun i j k ↦ chartRestrict (hF := hF) (s₂ i j k))
     (fun i j k ↦ chartRestrict (hF := hF) (s₃ i j k)) (fun i j ↦ (hpb i j).w)
     (fun i j k ↦ ((Category.assoc (s₂ i j k) (pr₁ i k) (g i)).symm.trans

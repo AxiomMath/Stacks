@@ -138,7 +138,8 @@ public theorem bijective_awayLift (f : Fin (d + 1) → R) (M : ModuleCat.{u} R)
   have hiso : awayLift f M s hV =
       (IsLocalizedModule.iso (Cech.cechSub f s) (toOpenL M V)).toLinearMap :=
     awayLift_unique f M s hV _ fun m => by
-      rw [LinearEquiv.coe_coe, LocalizedModule.mkLinearMap_apply, IsLocalizedModule.iso_mk_one]
+      rw [LinearEquiv.coe_toLinearMap, LocalizedModule.mkLinearMap_apply,
+        IsLocalizedModule.iso_mk_one]
   rw [hiso]
   exact (IsLocalizedModule.iso (Cech.cechSub f s) (toOpenL M V)).bijective
 

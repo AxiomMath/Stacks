@@ -237,7 +237,7 @@ theorem exists_flat_finiteType_not_finitePresentation_of_curve_fibers :
   let R := ULift.{u} D.R
   let A := ULift.{v} (nodalAlgebra D.R D.I)
   let : Algebra R D.R := ULift.algebra' D.R D.R
-  let e : R ≃ₐ[R] D.R := { ULift.ringEquiv with commutes' := fun _ => rfl }
+  let e : R ≃ₐ[R] D.R := AlgEquiv.ofCommutes ULift.ringEquiv fun _ => rfl
   let I := D.I.comap e
   have hI : D.I = I.map e := (Ideal.map_comap_of_surjective e e.surjective D.I).symm
   let eQ : (R ⧸ I) ≃ₐ[R] (D.R ⧸ D.I) := Ideal.quotientEquivAlg I D.I e hI

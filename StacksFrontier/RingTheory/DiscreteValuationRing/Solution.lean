@@ -290,13 +290,8 @@ theorem ramificationIndex_eq_ramificationIdx (A B : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
     [Algebra A B] [IsExtension A B] :
-    ramificationIndex A B = (IsLocalRing.maximalIdeal B).ramificationIdx A := by
-  let : Module.IsTorsionFree A B := Module.isTorsionFree_iff_algebraMap_injective.mpr
-    (FaithfulSMul.algebraMap_injective A B)
-  let : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
-    ⟨(IsLocalRing.maximalIdeal_comap (algebraMap A B)).symm⟩
-  exact Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal A)
-    (IsLocalRing.maximalIdeal B) (IsDiscreteValuationRing.not_a_field A)
+    ramificationIndex A B = (IsLocalRing.maximalIdeal B).ramificationIdx A :=
+  Stacks.DiscreteValuationRing.Ramification.ramificationIdx_def A B
 
 /-! ### Transitivity of the ramification index, and of weak unramifiedness -/
 

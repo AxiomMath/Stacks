@@ -2,6 +2,7 @@ module
 
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 public import Mathlib.RingTheory.Localization.Finiteness
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import StacksFrontier.Homology.PseudoCoherent.FiniteFree
 public import StacksFrontier.Homology.PseudoCoherent.Relative.Composition
 public import StacksFrontier.Homology.PseudoCoherent.Relative.TowerModule

@@ -151,8 +151,6 @@ def globalSectionsForgetIso :
 variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y;
   HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) r})]
 
-set_option maxHeartbeats 1600000 in
--- the dimension-shifting argument over an injective resolution of étale sheaves is heavy
 /-- **The cohomology of the global sections of an injective resolution embeds into sheaf
 cohomology.** For an injective resolution `G[0] ⟶ I` of a sheaf of `Λ`-modules by a complex
 concentrated in degrees `≥ 0`, `Hⁿ⁺¹(Γ(Y, I))` embeds into `Hⁿ⁺¹(Y, G)` of the underlying abelian

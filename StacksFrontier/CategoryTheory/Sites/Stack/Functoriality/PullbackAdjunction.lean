@@ -374,6 +374,12 @@ lemma pullbackUnit_map_right {x y : 𝒮} (α : x ⟶ y) : ((pullbackUnit p u).m
 lemma pullbackUnit_comp_fst : pullbackUnit p u ⋙ Comma.fst (𝟭 𝒟) (p ⋙ u) = p ⋙ u :=
   rfl
 
+/-- `p_p` sends the image of `ι(x)` in `u_p 𝒮` to `u(p(x))`. -/
+lemma pullbackProj_obj_Q_pullbackUnit (x : 𝒮) :
+    (pullbackProj p u).obj ((idBaseStronglyCartesian p u).Q.obj ((pullbackUnit p u).obj x)) =
+      u.obj (p.obj x) :=
+  pullbackProj_obj p u _
+
 /-- The canonical morphism `c_Z = (φ, id_x) : Z ⟶ ι(x)` out of `Z = (U, φ : V ⟶ u(U), x)`. -/
 def toPullbackUnit (Z : Comma (𝟭 𝒟) (p ⋙ u)) : Z ⟶ (pullbackUnit p u).obj Z.right where
   left := Z.hom
@@ -425,10 +431,8 @@ lemma isStronglyCartesian_Q_of_mem {Z Z' : Comma (𝟭 𝒟) (p ⋙ u)} (r : Z �
     Localization.inverts _ (idBaseStronglyCartesian p u) _ hr
   obtain ⟨⟨h, hl⟩, -⟩ := hr
   have : (pullbackProj p u).IsHomLift (𝟙 Z.left) ((idBaseStronglyCartesian p u).Q.map r) := by
-    refine
-      IsHomLift.of_fac' _ _ _ (pullbackProj_obj p u Z) ((pullbackProj_obj p u Z').trans h.symm) ?_
-    rw [pullbackProj_map, hl]
-    simp
+    rw [← IsHomLift.lift_comp_eqToHom_iff _ _ _ h, Category.id_comp, ← hl]
+    infer_instance
   exact Functor.IsStronglyCartesian.of_isIso _ _ _
 
 /-- **The canonical morphism `c_Z : Z ⟶ ι(x)` becomes strongly cartesian in `u_p 𝒮`.** This is
@@ -579,8 +583,9 @@ noncomputable def restrictNatTrans
   StrictPullback.liftFibNatTrans p (restrictFib_comp p u q G₁) (restrictFib_comp p u q G₂)
     (Functor.whiskerLeft (Comma.pullbackUnit p u ⋙ (Comma.idBaseStronglyCartesian p u).Q)
       σ.toNatTrans)
-    (fun x =>
-      σ.isHomLift' ((Comma.idBaseStronglyCartesian p u).Q.obj ((Comma.pullbackUnit p u).obj x)))
+    (fun x => by
+      rw [← Comma.pullbackProj_obj_Q_pullbackUnit p u x]
+      exact σ.isHomLift' _)
 
 /-- The `𝒯`-component of `restrictNatTrans σ` at `x` is the component of `σ` at `ι(x)`. -/
 @[simp]
@@ -901,8 +906,7 @@ lemma isFibredOneMorphism_leftToRight [p.IsFibered] [HasNonemptyFiniteLimits �
   refine isFibredOneMorphism_of_exists_lift _ _ _ (leftToRight_comp_q p u q F hF hFsc) ?_
   intro b V β
   obtain ⟨Z, rfl⟩ : ∃ Z, (Comma.idBaseStronglyCartesian p u).Q.obj Z = b :=
-    ⟨_,
-      (Localization.Construction.objEquiv (Comma.idBaseStronglyCartesian p u)).apply_symm_apply b⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ b⟩
   have hZ : (Comma.pullbackProj p u).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z) = Z.left :=
     Comma.pullbackProj_obj p u Z
   refine
@@ -1007,13 +1011,12 @@ lemma counitHom_naturality
     {x y : 𝒮} (α : x ⟶ y) :
     (restrictFib p u q (leftToRightBased p u q F hF hFsc)).map α ≫ counitHom p u q F hF hFsc y =
       counitHom p u q F hF hFsc x ≫ F.map α := by
-  have hfac := Functor.congr_hom (leftToRight_fac p u q F hF hFsc) ((Comma.pullbackUnit p u).map α)
-  simp only [Functor.comp_map] at hfac
-  dsimp only [restrictFib, leftToRightBased, Functor.comp_map]
-  rw [hfac]
-  simp only [counitHom, leftToRightPre_map, Category.assoc, eqToHom_refl, Category.id_comp]
-  rw [leftToRightHom_fac]
-  simp
+  have hfac : (restrictFib p u q (leftToRightBased p u q F hF hFsc)).map α =
+      eqToHom (leftToRight_obj_pullbackUnit p u q F hF hFsc x) ≫
+        leftToRightHom p u q F hF ((Comma.pullbackUnit p u).map α) ≫
+          eqToHom (leftToRight_obj_pullbackUnit p u q F hF hFsc y).symm :=
+    Functor.congr_hom (leftToRight_fac p u q F hF hFsc) ((Comma.pullbackUnit p u).map α)
+  simp [hfac, counitHom]
 
 /-- The counit `A(B(F)) ⟶ F` as a morphism of functors `𝒮 ⥤ u^p 𝒯`. -/
 noncomputable def counitNatTrans
@@ -1110,9 +1113,7 @@ instance : (restrictAlongPullbackUnit p u q hu).Faithful where
     apply NatTrans.ext
     funext X
     obtain ⟨Z, rfl⟩ : ∃ Z, (Comma.idBaseStronglyCartesian p u).Q.obj Z = X :=
-      ⟨_,
-        (Localization.Construction.objEquiv (Comma.idBaseStronglyCartesian p u)).apply_symm_apply
-          X⟩
+      ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ X⟩
     have hZ :
       (Comma.pullbackProj p u).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z) = Z.left :=
       Comma.pullbackProj_obj p u Z
@@ -1235,11 +1236,8 @@ instance : (restrictAlongPullbackUnit p u q hu).Full where
       have hsc := isStronglyCartesian_map_Q_toPullbackUnit p u q hu G₂.obj G₂.property Z'
       have h1 :
         (Comma.pullbackProj p u).IsHomLift f.left
-          ((Comma.idBaseStronglyCartesian p u).Q.map f) := by
-        refine
-          IsHomLift.of_fac' (Comma.pullbackProj p u) _ _ (Comma.pullbackProj_obj p u Z)
-            (Comma.pullbackProj_obj p u Z') ?_
-        simp
+          ((Comma.idBaseStronglyCartesian p u).Q.map f) :=
+        Comma.isHomLift_Q_map p u f
       have h2 :
         q.IsHomLift f.left (G₁.obj.toFunctor.map ((Comma.idBaseStronglyCartesian p u).Q.map f)) :=
         Functor.isHomLift_map_of_comp_eq hG₁w _ _
@@ -1331,17 +1329,15 @@ instance : (restrictAlongPullbackUnit p u q hu).Full where
         ?_⟩
     · intro X
       obtain ⟨Z, rfl⟩ : ∃ Z, (Comma.idBaseStronglyCartesian p u).Q.obj Z = X :=
-        ⟨_,
-          (Localization.Construction.objEquiv (Comma.idBaseStronglyCartesian p u)).apply_symm_apply
-            X⟩
+        ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ X⟩
       have hZ :
         (Comma.pullbackProj p u).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z) = Z.left :=
         Comma.pullbackProj_obj p u Z
       have happ :
         (Localization.Construction.natTransExtension τ₀).app
             ((Comma.idBaseStronglyCartesian p u).Q.obj Z) =
-          t Z := by
-        simp [hτ₀]
+          t Z :=
+        NatTrans.congr_app (Localization.Construction.whiskerLeft_natTransExtension τ₀) Z
       change
         q.IsHomLift
           (𝟙 ((Comma.pullbackProj p u).obj ((Comma.idBaseStronglyCartesian p u).Q.obj Z)))
@@ -1362,8 +1358,8 @@ instance : (restrictAlongPullbackUnit p u q hu).Full where
         have h1 :
           (Localization.Construction.natTransExtension τ₀).app
               ((Comma.idBaseStronglyCartesian p u).Q.obj ((Comma.pullbackUnit p u).obj x)) =
-            t ((Comma.pullbackUnit p u).obj x) := by
-          simp [hτ₀]
+            t ((Comma.pullbackUnit p u).obj x) :=
+          NatTrans.congr_app (Localization.Construction.whiskerLeft_natTransExtension τ₀) _
         rw [show
             (Localization.Construction.natTransExtension τ₀).app
                 ((Comma.pullbackUnit p u ⋙ (Comma.idBaseStronglyCartesian p u).Q).obj x) =
@@ -1376,13 +1372,8 @@ instance : (restrictAlongPullbackUnit p u q hu).Full where
               (G₂.obj.toFunctor.obj
                 ((Comma.idBaseStronglyCartesian p u).Q.obj
                   ((Comma.pullbackUnit p u).obj x)))) := by
-          have hZ :
-            (Comma.pullbackProj p u).obj
-                ((Comma.idBaseStronglyCartesian p u).Q.obj ((Comma.pullbackUnit p u).obj x)) =
-              u.obj (p.obj x) :=
-            Comma.pullbackProj_obj p u _
           refine IsHomLift.id ?_
-          rw [← hZ]
+          rw [← Comma.pullbackProj_obj_Q_pullbackUnit p u x]
           exact Functor.congr_obj G₂.obj.w _
         have :=
           isStronglyCartesian_map_Q_toPullbackUnit p u q hu G₂.obj G₂.property

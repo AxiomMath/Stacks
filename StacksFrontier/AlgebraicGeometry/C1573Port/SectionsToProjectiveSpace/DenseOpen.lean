@@ -79,8 +79,8 @@ theorem C1573.exists_glue_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type u} {m
   let a : Fin m → Γ(Y, ⨆ C, O C) := fun l => glue fun C => if l = j C then 1 else 0
   have hsum : ∑ l, a l * s l = 1 := by
     refine Y.sheaf.eq_of_locally_eq O _ _ fun C => ?_
-    have e : Opens.leSupr O C = homOfLE (le_iSup O C) := rfl
-    change Y.presheaf.map (Opens.leSupr O C).op _ = Y.presheaf.map (Opens.leSupr O C).op _
+    have e : Opens.leISup O C = homOfLE (le_iSup O C) := rfl
+    change Y.presheaf.map (Opens.leISup O C).op _ = Y.presheaf.map (Opens.leISup O C).op _
     rw [e, map_one, map_sum]
     simp only [map_mul, a, s, hglue]
     rw [Finset.sum_eq_single (j C)]

@@ -25,8 +25,7 @@ private theorem mapIntegralClosure_surjective_of_ker_eq_span_idempotent
     {e : S} (he : IsIdempotentElem e) (hker : RingHom.ker f = Ideal.span {e}) :
     Function.Surjective f.mapIntegralClosure := by
   let e₀ : (S ⧸ RingHom.ker f) ≃ₐ[A] T :=
-    { __ := f.toRingHom.quotientKerEquivOfSurjective hf
-      commutes' := fun a => f.commutes a }
+    AlgEquiv.ofCommutes (f.toRingHom.quotientKerEquivOfSurjective hf) fun a => f.commutes a
   let e₁ : (S ⧸ Ideal.span {e}) ≃ₐ[A] T :=
     (Ideal.quotientEquivAlgOfEq A hker.symm).trans e₀
   let d := AlgEquiv.prodQuotientOfIsIdempotentElem A he he.one_sub (by simp)
@@ -427,7 +426,7 @@ private theorem exists_algebra_isLocalization_away_of_localizationEq
     change algebraMap R T x = e (algebraMap S U (algebraMap R S x))
     rw [← IsScalarTower.algebraMap_apply]
     exact (e.commutes x).symm
-  let eS : U ≃ₐ[S] T := { __ := e.toRingEquiv, commutes' := fun _ => rfl }
+  let eS : U ≃ₐ[S] T := AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl
   have hlocT : IsLocalization.Away (algebraMap R S r) T :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap R S r)) eS
   exact ⟨inferInstance, htower, hlocT,
@@ -583,8 +582,8 @@ theorem exists_isLocalization_away_tensor_adjoinRoot
   have : IsLocalization.Away r (L ⊗[K] F) := hloc
   let e₀ : AdjoinRoot (Q.map (Algebra.TensorProduct.includeRight : F →ₐ[K] L ⊗[K] F).toRingHom)
       ≃ₐ[L ⊗[K] F] L ⊗[K] AdjoinRoot Q :=
-    { __ := (AdjoinRoot.tensorAlgEquiv (R := K) (T := L) Q _ rfl).symm.toRingEquiv
-      commutes' := fun x => tensorAdjoinRootAlgEquiv_symm_of Q x }
+    AlgEquiv.ofCommutes (AdjoinRoot.tensorAlgEquiv (R := K) (T := L) Q _ rfl).symm.toRingEquiv
+      fun x => tensorAdjoinRootAlgEquiv_symm_of Q x
   let e : AdjoinRoot (P.map i) ≃ₐ[L ⊗[K] F] L ⊗[K] AdjoinRoot Q :=
     (Ideal.quotientEquivAlgOfEq (L ⊗[K] F)
       (congrArg (fun p : (L ⊗[K] F)[X] => Ideal.span {p}) hPQ)).trans e₀

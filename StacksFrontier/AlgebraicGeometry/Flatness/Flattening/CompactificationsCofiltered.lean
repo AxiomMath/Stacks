@@ -135,8 +135,7 @@ private lemma exists_cone_maps {j₁ j₂ : D.category} (f g : j₁ ⟶ j₂) :
     ∃ (k : D.category) (h : k ⟶ j₁), h ≫ f = h ≫ g := by
   let : QuasiSeparatedSpace j₁.space := quasiSeparatedSpace_space D j₁
   let : IsSeparated j₂.obj.right.hom := (j₂.property.2).toIsSeparated
-  have hw : j₁.obj.hom ≫ f.hom.right = j₁.obj.hom ≫ g.hom.right := by
-    simpa using (StructuredArrow.w f.hom).trans (StructuredArrow.w g.hom).symm
+  have hw : j₁.obj.hom ≫ f.hom.right = j₁.obj.hom ≫ g.hom.right := by simp
   obtain ⟨E, c, hcc, hcond, l, hl⟩ :
       ∃ (E : Over D.S) (c : E ⟶ j₁.obj.right), IsClosedImmersion c.left ∧
         c ≫ f.hom.right = c ≫ g.hom.right ∧ ∃ l : D.X ⟶ E, l ≫ c = j₁.obj.hom :=

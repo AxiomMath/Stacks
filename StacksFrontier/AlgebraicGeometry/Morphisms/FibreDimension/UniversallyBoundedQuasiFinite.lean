@@ -171,8 +171,8 @@ private noncomputable def gammaSpecAlgEquiv (K C : Type u) [CommRing K] [CommRin
     Spec.map (CommRingCat.ofHom (algebraMap K C))
   let _ : Algebra K ↑Γ(Spec (CommRingCat.of C), ⊤) :=
     ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom.toAlgebra
-  refine AlgEquiv.ofRingEquiv
-    (f := (Scheme.ΓSpecIso (CommRingCat.of C)).symm.commRingCatIsoToRingEquiv) fun a ↦ ?_
+  refine AlgEquiv.ofCommutes
+    (Scheme.ΓSpecIso (CommRingCat.of C)).symm.commRingCatIsoToRingEquiv fun a ↦ ?_
   change (Scheme.ΓSpecIso (CommRingCat.of C)).inv.hom (algebraMap K C a) =
     ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom a
   have hvalue : (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom

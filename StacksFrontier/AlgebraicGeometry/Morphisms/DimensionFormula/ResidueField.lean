@@ -115,7 +115,7 @@ theorem isFractionRing_residueField :
     IsFractionRing (Γ(X, V) ⧸ (hV.primeIdealOf ⟨x, hx⟩).asIdeal) (X.residueField x) := by
   let := hV.residueFieldQuotientAlgebra x hx
   refine IsLocalization.isLocalization_of_algEquiv _
-    (AlgEquiv.ofRingEquiv (f := hV.residueFieldEquiv x hx) fun y => ?_)
+    (AlgEquiv.ofCommutes (hV.residueFieldEquiv x hx) fun y => ?_)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective y
   rw [Ideal.algebraMap_quotient_residueField_mk, hV.residueFieldEquiv_algebraMap,
     hV.algebraMap_residueFieldQuotientAlgebra_mk]

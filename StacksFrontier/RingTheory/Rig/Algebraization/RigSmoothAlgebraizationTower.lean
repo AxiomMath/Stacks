@@ -207,7 +207,7 @@ public theorem exists_level_of_isRigSmooth
   obtain ⟨β, hβ⟩ := exists_ringEquiv_quotientPowBaseChange s a hm B
   let γ : AdicCompletion K₂ C₀ ≃ₐ[Q]
       B.carrier ⧸ (Ideal.span {a ^ m}).map (algebraMap A B.carrier) :=
-    AlgEquiv.ofRingEquiv (f := E₀.symm.toRingEquiv.trans β) fun y => by
+    AlgEquiv.ofCommutes (E₀.symm.toRingEquiv.trans β) fun y => by
       rw [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv,
         AlgEquiv.commutes, hβ]
   refine ⟨Localization.Away g, inferInstance, inferInstance, inferInstance, inferInstance,

@@ -315,7 +315,7 @@ public theorem bijective_mapBaseChange_iff_forall_exists_derivation
         1 ⊗ₜ[R] KaehlerDifferential.D Λ R r :=
       e.injective ((e.apply_symm_apply _).trans (mapBaseChange_one_tmul_D r).symm)
     rw [KaehlerDifferential.linearMapEquivDerivation_apply_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, hpre, derivationFunctional_apply]
+      LinearEquiv.coe_toLinearMap, hpre, derivationFunctional_apply]
   · intro hD
     have hker : ∀ z : K ⊗[R] Ω[R⁄Λ],
         KaehlerDifferential.mapBaseChange Λ R K z = 0 → z = 0 := by

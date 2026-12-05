@@ -38,11 +38,6 @@ file imports.
 * [Stacks Project, Tag 09KL](https://stacks.math.columbia.edu/tag/09KL)
 -/
 
--- needed file-scoped: the `rw`/`change` steps in the telescope proofs below rely on defeq
--- that ignores transparency, because `directSum`/`shiftFree`/`DGSubmodule.toDGModule` are
--- semireducible defs whose `DFinsupp`/`Subtype` unfoldings those steps pattern-match against.
-set_option backward.isDefEq.respectTransparency false
-
 universe u v w w₀ w₁ wq
 
 open scoped DirectSum
@@ -121,6 +116,7 @@ private theorem telescopeBetaFun_of {P : DGModule A} (F : PropertyPFiltration P)
       = (F.F i).toSubmodule.subtype a :=
   DirectSum.toModule_lof (A.carrier)ᵐᵒᵖ (M := fun i => (F.F i).toSubmodule) i a
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The differential of the telescope object acts summandwise. -/
 private theorem telescopeObj_d_of {P : DGModule A} (F : PropertyPFiltration P) (i : ℕ)
     (a : (F.F i).toDGModule.carrier) :
@@ -128,6 +124,7 @@ private theorem telescopeObj_d_of {P : DGModule A} (F : PropertyPFiltration P) (
       = (DirectSum.of (fun i => (F.F i).toDGModule.carrier) i) ((F.F i).toDGModule.d a) :=
   DirectSum.toModule_lof (R := R) (M := fun i => (F.F i).toDGModule.carrier) i a
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A linear map out of the telescope object that preserves the grading on each summand
 preserves the grading. -/
 private theorem telescope_map_grading {P : DGModule A} (F : PropertyPFiltration P)
@@ -140,8 +137,6 @@ private theorem telescope_map_grading {P : DGModule A} (F : PropertyPFiltration 
   rw [← DirectSum.sum_support_of (β := fun i => (F.F i).toDGModule.carrier) x, map_sum]
   exact sum_mem fun i _ => h n i _ (hx i)
 
-set_option maxHeartbeats 1000000 in
--- long proof checking every DG-module law componentwise over the `DirectSum`
 /-- **(1) Lawfulness of the telescope object.**
 `G = ⨁_{i≥0} F_i P` is a lawful DG `A`-module.  Each `F_i P = (F.F i).toDGModule` is lawful
 by `F.F_lawful i`, and `directSum` is lawful whenever every summand is: the internal-direct-sum
@@ -356,6 +351,7 @@ theorem telescopeObj_isLawful {P : DGModule A} (hP : P.IsLawful)
       d_ds, DirectSum.smul_apply, d_ds,
       (summandLawful i).leibniz n m (x i) a (hx i) ha]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **(2) `α` is a DG homomorphism with the prescribed underlying map.**
 The underlying map `telescopeAlphaFun F` is `Aᵐᵒᵖ`-linear by construction.  It is
 grading-preserving: on summand `i`, `lof i` and `lof (i+1)` preserve degree, and `ι_i`
@@ -396,6 +392,7 @@ theorem exists_telescopeAlpha {P : DGModule A}
     | add a b ha hb =>
         rw [map_add, map_add, map_add, ha, hb, map_add]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **(3) `β` is a DG homomorphism with the prescribed underlying map.**
 `telescopeBetaFun F = DirectSum.toModule … (fun i ↦ (F.F i).subtype)` is `Aᵐᵒᵖ`-linear by
 construction.  It is grading-preserving: each inclusion `F_i P ↪ P` preserves degree (the
@@ -422,6 +419,7 @@ theorem exists_telescopeBeta {P : DGModule A}
     | add a b ha hb =>
         rw [map_add, map_add, map_add, ha, hb, map_add]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **(4) Injectivity of `α` (telescope).**
 Let `x = (x_i) ∈ ⨁_i F_i P` with `α x = 0`.  Computing components: the `j`-th component of
 `α x` is `x_j − ι_{j-1}(x_{j-1})` (with the convention `x_{-1} = 0`).  As `x` has finite
@@ -525,6 +523,7 @@ theorem telescopeBetaFun_surjective {P : DGModule A}
   refine ⟨DirectSum.lof (A.carrier)ᵐᵒᵖ ℕ (fun i => (F.F i).toSubmodule) q ⟨p, hq⟩, ?_⟩
   exact telescopeBetaFun_of F q ⟨p, hq⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **(6) Exactness: `range α = ker β`.**
 `⊆`: `β (α (lof i x)) = β (lof i x) − β (lof (i+1)(ι_i x)) = x − ι_i x = 0` in `P` (both equal
 the image of `x` under `F_i P ↪ P`, since `ι_i` is the filtration inclusion, compatible via
@@ -655,6 +654,7 @@ def GradedHom.sub {M N : DGModule A} (f g : GradedHom M N) : GradedHom M N where
     change f.toFun x - g.toFun x ∈ N.grading n
     exact AddSubgroup.sub_mem _ (f.map_grading n x hx) (g.map_grading n x hx)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The canonical inclusion `lof j : F_j P → ⨁_i F_i P` as a graded homomorphism. -/
 noncomputable def lofGraded {P : DGModule A} (F : PropertyPFiltration P) (j : ℕ) :
     GradedHom (F.F j).toDGModule (telescopeObj F) where
@@ -692,6 +692,7 @@ noncomputable def telescopeRetrR {P : DGModule A} (F : PropertyPFiltration P) :
   | 0 => lofGraded F 0
   | (j + 1) => ((telescopeRetrR F j).sub (lofGraded F j)).comp (telescopeRetrS F j)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **(7) `α` is an admissible monomorphism.**
 We must produce a graded `A`-module retraction `ρ : G → G` with `ρ ∘ α = id` (injectivity is
 (4)).  By `F.admissible i`, each inclusion `ι_i : F_i P → F_{i+1}P` has a graded left inverse
@@ -756,6 +757,7 @@ theorem telescopeAlpha_admissibleMono {P : DGModule A}
     | add a b ha hb =>
         rw [map_add, map_add, ha, hb]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **(8) `β` is an admissible epimorphism.**
 We must produce a graded `A`-module section `σ : P → G` with `β ∘ σ = id` (surjectivity is (5)).
 Using the graded complements `C_i := ker s_i` from `F.admissible` (left inverses `s_i` of `ι_i`),

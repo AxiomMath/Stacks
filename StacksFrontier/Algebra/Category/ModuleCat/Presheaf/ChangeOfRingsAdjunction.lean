@@ -7,7 +7,6 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.RingPresheaf
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 

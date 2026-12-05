@@ -191,7 +191,7 @@ instance isDirected_subtype_le {I : Type*} [Preorder I] [IsDirected I (· ≤ ·
 
 /-- The inclusion of the stages above a fixed one into a directed preorder is final. -/
 theorem final_subtype_le {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)] (i₀ : I) :
-    (Subtype.mono_coe (fun k : I ↦ i₀ ≤ k)).functor.Final := by
+    (Subtype.val_monotone (fun k : I ↦ i₀ ≤ k)).functor.Final := by
   have : Nonempty {k : I // i₀ ≤ k} := ⟨⟨i₀, le_rfl⟩⟩
   refine Functor.final_of_exists_of_isFiltered _ (fun d ↦ ?_) (fun {d c} s s' ↦ ?_)
   · obtain ⟨c, hd, h₀⟩ := directed_of (· ≤ ·) d i₀
@@ -343,7 +343,7 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
               Subfunctor.lift_ι, Subfunctor.lift_ι_assoc, Category.assoc, hlcw] } }
   -- It is a limit cone: the restriction of the limit presentation of `T` to the stages above
   -- `i₀` is a limit presentation, and a cone over `D'` lands in `W`.
-  let incl := (Subtype.mono_coe (fun k : P.indexType ↦ i₀ ≤ k)).functor
+  let incl := (Subtype.val_monotone (fun k : P.indexType ↦ i₀ ≤ k)).functor
   have : incl.Final := final_subtype_le i₀
   have hlimR : IsLimit ((Cone.mk T lc).whisker incl.op) :=
     (Functor.Initial.isLimitWhiskerEquiv incl.op (Cone.mk T lc)).symm P.isLimit

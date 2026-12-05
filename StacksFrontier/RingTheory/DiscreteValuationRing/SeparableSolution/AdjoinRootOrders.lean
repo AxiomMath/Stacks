@@ -449,13 +449,12 @@ noncomputable def integralClosureBaseChangeTensorEquiv
   let q : ((L ⊗[K] F) ⧸ nilradical (L ⊗[K] F)) ≃ₐ[K] L ⊗[K] F :=
     (Ideal.quotientEquivAlgOfEq K (nilradical_eq_zero _)).trans (AlgEquiv.quotientBot K _)
   let e := D.eL₁.trans q
-  exact { __ := e.toRingEquiv
-          commutes' := fun l => by
-            change q (D.eL₁ (algebraMap L D.L₁ l)) = algebraMap L (L ⊗[K] F) l
-            rw [D.eL₁_left]
-            simp only [q, AlgEquiv.trans_apply, Ideal.quotientEquivAlgOfEq_mk,
-              AlgEquiv.quotientBot_mk]
-            rfl }
+  exact AlgEquiv.ofCommutes e.toRingEquiv fun l => by
+    change q (D.eL₁ (algebraMap L D.L₁ l)) = algebraMap L (L ⊗[K] F) l
+    rw [D.eL₁_left]
+    simp only [q, AlgEquiv.trans_apply, Ideal.quotientEquivAlgOfEq_mk,
+      AlgEquiv.quotientBot_mk]
+    rfl
 
 theorem integralClosureBaseChangeTensorEquiv_right
     (A B K L F : Type*)
@@ -587,8 +586,7 @@ theorem isLocalization_away_adjoinRoot_map
     · change e (1 ⊗ₜ[R] AdjoinRoot.root P) = f (AdjoinRoot.root P)
       rw [heroot, AdjoinRoot.map_root]
   let e' : S ⊗[R] AdjoinRoot P ≃ₐ[AdjoinRoot P] AdjoinRoot Q :=
-    { __ := e.toRingEquiv
-      commutes' := fun x => DFunLike.congr_fun he x }
+    AlgEquiv.ofCommutes e.toRingEquiv fun x => DFunLike.congr_fun he x
   have : IsLocalization.Away (AdjoinRoot.of P π) (S ⊗[R] AdjoinRoot P) :=
     IsLocalization.Away.tensorRight π S
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (AdjoinRoot.of P π)) e'
@@ -617,8 +615,7 @@ theorem isLocalization_away_of_adjoinRoot_equiv
       rw [AdjoinRoot.map_root]
       exact he
   let e' : AdjoinRoot (P.map (algebraMap R S)) ≃ₐ[AdjoinRoot P] T :=
-    { __ := e.toRingEquiv
-      commutes' := fun x => DFunLike.congr_fun hcomp x }
+    AlgEquiv.ofCommutes e.toRingEquiv fun x => DFunLike.congr_fun hcomp x
   have : IsLocalization.Away (AdjoinRoot.of P π) (AdjoinRoot (P.map (algebraMap R S))) :=
     isLocalization_away_adjoinRoot_map R S π P
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (AdjoinRoot.of P π)) e'
@@ -682,8 +679,8 @@ private theorem localizationEq_of_tensor_adjoinRoot_comparison
       commutes' := fun _ => rfl }
   let e₀ : AdjoinRoot ((minpoly F β).map
       (Algebra.TensorProduct.includeRight : F →ₐ[K] L ⊗[K] F).toRingHom) ≃ₐ[L ⊗[K] F] L ⊗[K] E :=
-    { __ := (tensorAdjoinRootAlgEquiv K L F E hβ hgen).toRingEquiv
-      commutes' := fun x => tensorAdjoinRootAlgEquiv_of K L F E hβ hgen x }
+    AlgEquiv.ofCommutes (tensorAdjoinRootAlgEquiv K L F E hβ hgen).toRingEquiv fun x =>
+      tensorAdjoinRootAlgEquiv_of K L F E hβ hgen x
   let e : AdjoinRoot (P.map i) ≃ₐ[L ⊗[K] F] L ⊗[K] E :=
     (Ideal.quotientEquivAlgOfEq (L ⊗[K] F)
       (congrArg (fun p : (L ⊗[K] F)[X] => Ideal.span {p}) hPmap)).trans e₀

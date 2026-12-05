@@ -66,8 +66,6 @@ the universes of a functor's source and target no more than `Functor.IsFibered` 
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
@@ -131,7 +129,7 @@ lemma isIso_of_isIso_map_pullbackProj (hp : p.IsFiberedInGroupoids)
   have := hp.isFibered
   have := hasRightCalculusOfFractions_idBaseStronglyCartesian p u hu
   have hQ : ∀ c, ∃ Z, (idBaseStronglyCartesian p u).Q.obj Z = c := fun c =>
-    ⟨_, (Localization.Construction.objEquiv (idBaseStronglyCartesian p u)).apply_symm_apply c⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ c⟩
   obtain ⟨Z, rfl⟩ := hQ a
   obtain ⟨X, rfl⟩ := hQ b
   obtain ⟨ϕ, hϕ⟩ := Localization.exists_rightFraction
@@ -141,18 +139,17 @@ lemma isIso_of_isIso_map_pullbackProj (hp : p.IsFiberedInGroupoids)
     rw [hϕ]; exact MorphismProperty.RightFraction.map_s_comp_map ϕ _ _
   have hsiso : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s) :=
     Localization.inverts _ (idBaseStronglyCartesian p u) _ ϕ.hs
-  have hs' : (∃ h : ϕ.X'.left = Z.left, ϕ.s.left = eqToHom h) ∧
-      stronglyCartesianOver p ϕ.s.right := ϕ.hs
-  obtain ⟨⟨hsl, hsleft⟩, -⟩ := hs'
-  have hleft : ϕ.s.left ≫ (pullbackProj p u).map χ = ϕ.f.left := by
-    have d := congrArg (fun t => (pullbackProj p u).map t) hϕs
-    simpa using d
-  have hfleft : IsIso ϕ.f.left := by rw [← hleft, hsleft]; infer_instance
+  -- `p_p(Q(ϕ.f)) = p_p(Q(ϕ.s)) ≫ p_p(χ)` is an isomorphism, and it is the arrow `ϕ.f.left`.
+  have hfleft : IsIso ϕ.f.left := by
+    have h := pullbackProj_map p u ϕ.f
+    rw [← hϕs, Functor.map_comp] at h
+    exact (Arrow.isIso_iff_isIso_of_isIso (eqToHom h)).1 inferInstance
   have hfiso : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.f) :=
     isIso_Q_map_of_isIso_left p u hp hu ϕ.f
   have : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s ≫ χ) := by rw [hϕs]; infer_instance
   exact IsIso.of_isIso_comp_left ((idBaseStronglyCartesian p u).Q.map ϕ.s) χ
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The fibres of `p_p : u_p 𝒮 ⥤ 𝒟` are groupoids**, when `p` is fibred in groupoids: a morphism
 of the fibre over `V` lies over `𝟙 V`, hence over an isomorphism, hence is an isomorphism of
 `u_p 𝒮` by `Comma.isIso_of_isIso_map_pullbackProj`; its inverse again lies over `𝟙 V`, so it is a

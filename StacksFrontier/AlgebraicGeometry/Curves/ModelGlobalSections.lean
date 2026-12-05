@@ -113,7 +113,7 @@ private theorem separableClosure_functionField_eq_bot_iff_residueField
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let _ : Algebra K X.functionField := functionFieldAlgebra K f
   let e : X.functionField ≃ₐ[K] X.residueField (genericPoint X) :=
-    AlgEquiv.ofRingEquiv (f := genericResidueEquiv X) fun _ => rfl
+    AlgEquiv.ofCommutes (genericResidueEquiv X) fun _ => rfl
   exact ⟨separableClosure_eq_bot_of_algEquiv e, separableClosure_eq_bot_of_algEquiv e.symm⟩
 
 namespace NonsingularProjectiveModel

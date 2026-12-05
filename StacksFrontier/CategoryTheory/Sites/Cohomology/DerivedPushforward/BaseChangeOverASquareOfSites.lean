@@ -519,7 +519,7 @@ theorem nonempty_inverseImage_comp_derivedPushforwardOf_iso
     [PreservesFiniteLimits (lowerShriek.{m} J' J v' OC)] (hsq : u' ⋙ v = v' ⋙ u)
     (hcomm : f'Sharp = structureMapSquare (J' := J') (K' := K') fSharp hsq)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     Nonempty ((inverseImage.{m} J' J v' OC).mapDerivedCategory ⋙ Rf' ≅
       Rf ⋙ (inverseImage.{m} K' K v OD).mapDerivedCategory) := by

@@ -473,7 +473,7 @@ private theorem nonempty_pullbackStalkCotangentLinearEquiv
   let : Module L (G.presheaf.stalk t) := Module.compHom _ (algebraMap L D)
   have : IsScalarTower L D (G.presheaf.stalk t) := IsScalarTower.of_compHom L D _
   have : IsScalarTower L D (D ⊗[A] Ω) := IsScalarTower.of_compHom L D _
-  let eDLalg : D ≃ₐ[L] L := AlgEquiv.ofRingEquiv (f := eDL) eDL.apply_symm_apply
+  let eDLalg : D ≃ₐ[L] L := AlgEquiv.ofCommutes eDL eDL.apply_symm_apply
   let eTensor : D ⊗[A] Ω ≃ₗ[L] L ⊗[A] Ω :=
     TensorProduct.AlgebraTensorModule.congr eDLalg.toLinearEquiv (LinearEquiv.refl A Ω)
   obtain ⟨ep, _⟩ := RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv

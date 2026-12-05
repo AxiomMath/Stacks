@@ -534,7 +534,8 @@ theorem baseChangeTraceForm_cohomologyBaseChange
       (S.cohomologyBaseChange_bijective_one K hone)).symm (S.cohomologyBaseChange K ω 1 z) = z :=
     (LinearEquiv.ofBijective (S.cohomologyBaseChange K ω 1)
       (S.cohomologyBaseChange_bijective_one K hone)).symm_apply_apply z
-  simp only [baseChangeTraceForm, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+  simp only [baseChangeTraceForm, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    Function.comp_apply]
   rw [this]
 
 /-- `t_K` restricts to `t` on the pulled-back classes. -/

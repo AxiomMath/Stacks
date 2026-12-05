@@ -220,12 +220,11 @@ public def normalizationModel
       isProjectiveVariety := inferInstance
       isRegular := isRegular_of_isNormal_of_topologicalKrullDim_le_one
         (normalizationSchemeOverField K sZ) (le_of_eq hdim)
-      functionFieldEquiv :=
-        { RingEquiv.ofBijective
-            (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)).hom
-            (ConcreteCategory.bijective_of_isIso
-              (Scheme.Hom.functionFieldMap (normalizationOverField K sZ))) with
-          commutes' := functionFieldMap_normalizationOverField_algebraMap K sZ } }
+      functionFieldEquiv := AlgEquiv.ofCommutes
+        (RingEquiv.ofBijective (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)).hom
+          (ConcreteCategory.bijective_of_isIso
+            (Scheme.Hom.functionFieldMap (normalizationOverField K sZ))))
+        (functionFieldMap_normalizationOverField_algebraMap K sZ) }
 
 /-- **The nonsingular projective model of a proper curve, as its normalization, with nothing
 carried.** This is `AlgebraicGeometry.normalizationModel`, built another way.
@@ -274,12 +273,11 @@ public def normalizationModel'
       isProjectiveVariety := inferInstance
       isRegular := isRegular_of_isNormal_of_topologicalKrullDim_le_one
         (normalizationSchemeOverField K sZ) (le_of_eq hdim)
-      functionFieldEquiv :=
-        { RingEquiv.ofBijective
-            (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)).hom
-            (ConcreteCategory.bijective_of_isIso
-              (Scheme.Hom.functionFieldMap (normalizationOverField K sZ))) with
-          commutes' := functionFieldMap_normalizationOverField_algebraMap K sZ } }
+      functionFieldEquiv := AlgEquiv.ofCommutes
+        (RingEquiv.ofBijective (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)).hom
+          (ConcreteCategory.bijective_of_isIso
+            (Scheme.Hom.functionFieldMap (normalizationOverField K sZ))))
+        (functionFieldMap_normalizationOverField_algebraMap K sZ) }
 
 /-- The scheme underlying `AlgebraicGeometry.normalizationModel` is the normalization. -/
 @[simp]

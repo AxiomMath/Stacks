@@ -190,7 +190,8 @@ theorem exists_universallyInjective_away
           (Finsupp.linearEquivFunOnFinite Γ(stage.oneStep.Y, ⊤) Γ(stage.oneStep.Y, ⊤)
             (Fin stage.rank)).symm.toLinearMap := by
       refine LinearMap.ext fun x ↦ ?_
-      simp only [a', e, LinearMap.comp_apply, LinearEquiv.coe_coe, DevissageStage.sectionsAlpha,
+      simp only [a', e, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        DevissageStage.sectionsAlpha,
         LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
       rfl
     exact bijective_rTensor_of_eq_comp _ _ _ _ heq _ hb'

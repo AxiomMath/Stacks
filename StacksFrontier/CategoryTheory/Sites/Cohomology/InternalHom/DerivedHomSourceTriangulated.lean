@@ -438,6 +438,7 @@ lemma homMap_homOfDegreewiseSplit_shift
     show (restrictComplex X S.X₂ U).d (p + (-1)) p =
       SheafOfModules.Hom.over (S.X₂.d (p + (-1)) p) U from rfl]
   simp only [Category.assoc]
+  rfl
 
 /-- **The connecting morphism of the image of the opposite triangle.**  Combining
 `AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit_mor₃_unop` with the sign identity. -/

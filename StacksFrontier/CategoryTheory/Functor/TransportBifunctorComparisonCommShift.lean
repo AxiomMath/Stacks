@@ -183,6 +183,11 @@ theorem commShift_of_eq_transportBifunctorComparison [GC.EssSurj]
 
 section Int
 
+-- The statement below asks for the shift structure of `(GC ⋙ Tl ⋙ (- ⋙ GC)).flip.obj L`, a
+-- search that leaves the setup of the restriction undetermined, where `CommShift₂.precomp₁` alone
+-- does not terminate.
+attribute [local instance] CommShift₂.precomp₁Int
+
 variable {Cs Cl Ds Dl : Type*} [Category Cs] [Category Cl] [Category Ds] [Category Dl]
   [Preadditive Cs] [Preadditive Cl] [Preadditive Ds] [Preadditive Dl]
   [HasShift Cs ℤ] [HasShift Cl ℤ] [HasShift Ds ℤ] [HasShift Dl ℤ]

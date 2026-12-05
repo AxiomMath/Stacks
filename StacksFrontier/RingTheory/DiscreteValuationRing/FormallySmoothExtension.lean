@@ -217,10 +217,9 @@ theorem formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
       formallySmoothNAdic_specialFiber A B hsmooth
     -- `C = B ⊗[A] κ_A` is the special fibre written on the other side; commute and identify.
     let ecomm : C ≃ₐ[k] k ⊗[A] B :=
-      { (Algebra.TensorProduct.comm A B k).toRingEquiv with
-        commutes' := fun x => by
-          change Algebra.TensorProduct.comm A B k ((1 : B) ⊗ₜ[A] x) = x ⊗ₜ[A] (1 : B)
-          simp }
+      AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A B k).toRingEquiv fun x => by
+        change Algebra.TensorProduct.comm A B k ((1 : B) ⊗ₜ[A] x) = x ⊗ₜ[A] (1 : B)
+        simp
     have hres := RingHom.FormallySmoothNAdic.of_algEquiv
       (ecomm.trans (specialFiber_algEquiv A B hm)) hbase'
     rw [maximalIdeal_eq_bot] at hres

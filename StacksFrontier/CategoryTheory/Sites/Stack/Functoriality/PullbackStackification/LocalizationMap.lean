@@ -32,7 +32,6 @@ of these fibres as fractions.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
@@ -233,7 +232,7 @@ lemma isFibredOneMorphism_pullbackLocalizationMap {p' : 𝒮' ⥤ 𝒞} {G : �
     (pullbackLocalizationMap_comp_pullbackProj u hGG) ?_
   intro b V β
   obtain ⟨X, rfl⟩ : ∃ X, (idBaseStronglyCartesian p u).Q.obj X = b :=
-    ⟨_, (Localization.Construction.objEquiv (idBaseStronglyCartesian p u)).apply_symm_apply b⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ b⟩
   have hX : (pullbackProj p u).obj ((idBaseStronglyCartesian p u).Q.obj X) = X.left :=
     pullbackProj_obj p u X
   obtain ⟨β', rfl⟩ : ∃ β' : V ⟶ X.left, β' ≫ eqToHom hX.symm = β := ⟨β ≫ eqToHom hX, by simp⟩
@@ -339,7 +338,7 @@ lemma exists_fiberObj_eq (V : 𝒟) (A : (pullbackProj p u).Fiber V) :
     ∃ (a : 𝒮) (ψ : V ⟶ u.obj (p.obj a)), A = fiberObj p u V a ψ := by
   obtain ⟨A, hA⟩ := A
   obtain ⟨Y, rfl⟩ : ∃ Y, (idBaseStronglyCartesian p u).Q.obj Y = A :=
-    ⟨_, (Localization.Construction.objEquiv (idBaseStronglyCartesian p u)).apply_symm_apply A⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ A⟩
   obtain ⟨V₀, a, ψ⟩ := Y
   have hV : V₀ = V := (pullbackProj_obj p u (Comma.mk V₀ a ψ)).symm.trans hA
   subst hV
@@ -349,12 +348,8 @@ lemma exists_fiberObj_eq (V : 𝒟) (A : (pullbackProj p u).Fiber V) :
 `𝒟`-component lies over `𝟙 V` in `u_p 𝒮`. -/
 lemma isHomLift_Q_map_idBaseHom {a b : 𝒮} (α : a ⟶ b) {V : 𝒟} (ψ : V ⟶ u.obj (p.obj a)) :
     (pullbackProj p u).IsHomLift (𝟙 V)
-      ((idBaseStronglyCartesian p u).Q.map (idBaseHom p u α ψ)) := by
-  refine IsHomLift.of_fac' _ _ _ (pullbackProj_obj p u (Comma.mk V a ψ))
-    (pullbackProj_obj p u (Comma.mk V b (ψ ≫ (p ⋙ u).map α))) ?_
-  rw [pullbackProj_map, idBaseHom_left]
-  simp only [Category.id_comp, eqToHom_trans]
-  rfl
+      ((idBaseStronglyCartesian p u).Q.map (idBaseHom p u α ψ)) :=
+  isHomLift_Q_map p u (idBaseHom p u α ψ)
 
 /-- An isomorphism `α : a ≅ b` of `𝒮` gives an isomorphism of the fibre of `u_p 𝒮` over `V`
 between `Q(V, a, ψ)` and `Q(V, b, ψ ∘ u(p(α)))`. -/
@@ -437,7 +432,7 @@ private lemma exists_fraction_fiber_aux {V V'' : 𝒟} {a b c : 𝒮} {ψ : V �
     (hl : V'' = V) (hsl : s.left = eqToHom hl) (hsc : stronglyCartesianOver p s.right)
     {χ : (idBaseStronglyCartesian p u).Q.obj (Comma.mk V a ψ) ⟶
       (idBaseStronglyCartesian p u).Q.obj (Comma.mk V b ω)}
-    (hχ : (pullbackProj p u).map χ = 𝟙 V)
+    (hχ : (pullbackProj p u).IsHomLift (𝟙 V) χ)
     (hfac : (idBaseStronglyCartesian p u).Q.map s ≫ χ =
       (idBaseStronglyCartesian p u).Q.map f) :
     ∃ (c : 𝒮) (ψ' : V ⟶ u.obj (p.obj c)) (σ : c ⟶ a) (_ : stronglyCartesianOver p σ)
@@ -448,10 +443,14 @@ private lemma exists_fraction_fiber_aux {V V'' : 𝒟} {a b c : 𝒮} {ψ : V �
   have hsleft : s.left = 𝟙 V'' := by simpa using hsl
   obtain ⟨hψ, hse⟩ := exists_idBaseHomTo_eq_of_left_eq_id p u hsleft
   have hfleft : f.left = 𝟙 V'' := by
-    have hd := congrArg (fun t ↦ (pullbackProj p u).map t) hfac
-    simp only [Functor.map_comp, pullbackProj_map, hsleft] at hd
-    rw [← hd, hχ]
-    exact Category.id_comp _
+    -- `Q(f) = Q(s) ≫ χ` lies over `s.left ≫ 𝟙 V'' = 𝟙 V''`, and over `f.left`.
+    have : (pullbackProj p u).IsHomLift (s.left ≫ 𝟙 V'')
+        ((idBaseStronglyCartesian p u).Q.map f) := by
+      rw [← hfac]
+      infer_instance
+    rw [hsleft, Category.id_comp] at this
+    exact (IsHomLift.fac (pullbackProj p u) f.left ((idBaseStronglyCartesian p u).Q.map f)).trans
+      (IsHomLift.fac (pullbackProj p u) (𝟙 V'') ((idBaseStronglyCartesian p u).Q.map f)).symm
   obtain ⟨hω, hfe⟩ := exists_idBaseHomTo_eq_of_left_eq_id p u hfleft
   refine ⟨c, ψ'', s.right, hsc, hψ, f.right, hω, ?_⟩
   rw [hse, hfe]
@@ -480,7 +479,7 @@ theorem exists_fraction_fiber
     {V : 𝒟} {a b : 𝒮} (ψ : V ⟶ u.obj (p.obj a)) (ω : V ⟶ u.obj (p.obj b))
     (χ : (idBaseStronglyCartesian p u).Q.obj (Comma.mk V a ψ) ⟶
       (idBaseStronglyCartesian p u).Q.obj (Comma.mk V b ω))
-    (hχ : (pullbackProj p u).map χ = 𝟙 V) :
+    (hχ : (pullbackProj p u).IsHomLift (𝟙 V) χ) :
     ∃ (c : 𝒮) (ψ' : V ⟶ u.obj (p.obj c)) (σ : c ⟶ a) (_ : stronglyCartesianOver p σ)
       (hψ : ψ' ≫ (p ⋙ u).map σ = ψ) (α : c ⟶ b) (hω : ψ' ≫ (p ⋙ u).map α = ω),
       (idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u σ ψ' ψ hψ) ≫ χ =
@@ -540,7 +539,7 @@ theorem exists_common_fraction_fiber
     {V : 𝒟} {a b : 𝒮} (ψ : V ⟶ u.obj (p.obj a)) (ω : V ⟶ u.obj (p.obj b))
     (n₁ n₂ : (idBaseStronglyCartesian p u).Q.obj (Comma.mk V a ψ) ⟶
       (idBaseStronglyCartesian p u).Q.obj (Comma.mk V b ω))
-    (hn₁ : (pullbackProj p u).map n₁ = 𝟙 V) (hn₂ : (pullbackProj p u).map n₂ = 𝟙 V) :
+    (hn₁ : (pullbackProj p u).IsHomLift (𝟙 V) n₁) (hn₂ : (pullbackProj p u).IsHomLift (𝟙 V) n₂) :
     ∃ (c : 𝒮) (ψ' : V ⟶ u.obj (p.obj c)) (σ : c ⟶ a) (_ : stronglyCartesianOver p σ)
       (hψ : ψ' ≫ (p ⋙ u).map σ = ψ) (α₁ α₂ : c ⟶ b)
       (hω₁ : ψ' ≫ (p ⋙ u).map α₁ = ω) (hω₂ : ψ' ≫ (p ⋙ u).map α₂ = ω),
@@ -549,10 +548,12 @@ theorem exists_common_fraction_fiber
         (idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u σ ψ' ψ hψ) ≫ n₂ =
           (idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u α₂ ψ' ω hω₂) := by
   obtain ⟨c₁, ψ₁, σ₁, hσ₁, hψ₁, α₁, hω₁, e₁⟩ := exists_fraction_fiber p u hu ψ ω n₁ hn₁
-  have hχ₂ : (pullbackProj p u).map
-      ((idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u σ₁ ψ₁ ψ hψ₁) ≫ n₂) = 𝟙 V := by
-    rw [Functor.map_comp, pullbackProj_map, idBaseHomTo_left, hn₂]
-    exact Category.id_comp _
+  have hχ₂ : (pullbackProj p u).IsHomLift (𝟙 V)
+      ((idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u σ₁ ψ₁ ψ hψ₁) ≫ n₂) := by
+    have : (pullbackProj p u).IsHomLift (𝟙 V)
+        ((idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u σ₁ ψ₁ ψ hψ₁)) :=
+      isHomLift_Q_map p u (idBaseHomTo p u σ₁ ψ₁ ψ hψ₁)
+    infer_instance
   obtain ⟨c₂, ψ₂, σ₂, hσ₂, hψ₂, α₂, hω₂, e₂⟩ :=
     exists_fraction_fiber p u hu ψ₁ ω
       ((idBaseStronglyCartesian p u).Q.map (idBaseHomTo p u σ₁ ψ₁ ψ hψ₁) ≫ n₂) hχ₂

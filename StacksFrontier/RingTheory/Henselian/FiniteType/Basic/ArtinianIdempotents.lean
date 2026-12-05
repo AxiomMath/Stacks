@@ -108,7 +108,7 @@ such that each corner `T ⧸ span{1 - eᵢ} = T·eᵢ` is a local ring. These co
 Artinian factors of the structure theorem `T ≅ ∏ local Artinian`.
 
 A commutative Artinian ring has finitely many maximal ideals
-(`IsArtinianRing.setOf_isMaximal_finite`) and every prime is maximal
+(`IsArtinianRing.setOfPred_isMaximal_finite`) and every prime is maximal
 (`IsArtinianRing.isMaximal_of_isPrime`), and its Jacobson radical `J = ⋂ 𝔪ᵢ` is nilpotent. The
 reduced quotient is a product of residue fields, `T/J ≅ ∏ κ(𝔪ᵢ)` (`IsArtinianRing.equivPi`), so
 its standard complete orthogonal family (`CompleteOrthogonalIdempotents.single`) lifts through

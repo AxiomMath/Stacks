@@ -3,6 +3,7 @@ module
 public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.RingTheory.LocalProperties.FinitePresentation
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import StacksFrontier.RingTheory.Module.LocallyFree.SheafBridge
 

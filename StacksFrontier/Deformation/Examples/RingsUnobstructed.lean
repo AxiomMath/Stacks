@@ -228,7 +228,7 @@ private theorem isPushout_of_ringEquiv_quotient_map_ker
   have he (b : B) : e (algebraMap R S (algebraMap B R b)) = algebraMap B Q b := by
     rw [← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply B A S, heA]
     rfl
-  let eAQ : S ≃ₐ[A] Q := AlgEquiv.ofRingEquiv (f := e) heA
+  let eAQ : S ≃ₐ[A] Q := AlgEquiv.ofCommutes e heA
   let eB : (B ⧸ I) ≃ₐ[B] R :=
     Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId B R) hsurj
   let eTensor := Algebra.TensorProduct.congr (show A ≃ₐ[A] A from AlgEquiv.refl) eB.symm
@@ -247,16 +247,15 @@ private theorem isPushout_of_ringEquiv_quotient_map_ker
     obtain ⟨b, rfl⟩ := hsurj r
     exact (he b).trans (IsScalarTower.algebraMap_apply B R Q b)
   let eBase : R ⊗[B] A ≃+* S := eComm.trans eTotal
-  let eBaseAlg : R ⊗[B] A ≃ₐ[R] S := AlgEquiv.ofRingEquiv (f := eBase) fun r => by
+  let eBaseAlg : R ⊗[B] A ≃ₐ[R] S := AlgEquiv.ofCommutes eBase fun r => by
     apply e.injective
     rw [heR]
     simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
-      AlgEquiv.ofRingEquiv_toEquiv, Algebra.TensorProduct.algebraMap_apply,
-      Algebra.algebraMap_self, RingHom.id_apply, RingEquiv.coe_trans, RingEquiv.coe_mk,
-      EquivLike.coe_coe, Function.comp_apply, Algebra.TensorProduct.comm_tmul,
-      Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom, Algebra.TensorProduct.map_tmul,
-      AlgEquiv.coe_toAlgHom, Algebra.IsPushout.equiv_tmul, map_one, one_mul, eBase, eComm,
-      eTotal, eTensor, eB, ePO, eAQ]
+      Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
+      RingEquiv.coe_trans, RingEquiv.coe_mk, EquivLike.coe_coe, Function.comp_apply,
+      Algebra.TensorProduct.comm_tmul, Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom,
+      Algebra.TensorProduct.map_tmul, AlgEquiv.coe_toAlgHom, Algebra.IsPushout.equiv_tmul, map_one,
+      one_mul, eBase, eComm, eTotal, eTensor, eB, ePO, eAQ]
     change e (e.symm (algebraMap (B ⧸ I) Q (eB.symm r))) = algebraMap R Q r
     rw [e.apply_symm_apply]
     rfl
@@ -265,11 +264,10 @@ private theorem isPushout_of_ringEquiv_quotient_map_ker
   change e (eBaseAlg (1 ⊗ₜ[B] a)) = e (algebraMap A S a)
   rw [heA]
   simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
-    AlgEquiv.ofRingEquiv_toEquiv, AlgEquiv.ofRingEquiv_apply, RingEquiv.coe_trans, RingEquiv.coe_mk,
-    EquivLike.coe_coe, Function.comp_apply, Algebra.TensorProduct.comm_tmul,
-    Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom, Algebra.TensorProduct.map_tmul,
-    AlgHom.coe_id, id_eq, map_one, Algebra.IsPushout.equiv_tmul, mul_one,
-    eBaseAlg, eBase, eComm, eTotal, eTensor, eB, ePO, eAQ]
+    AlgEquiv.ofCommutes_apply, RingEquiv.coe_trans, RingEquiv.coe_mk, EquivLike.coe_coe,
+    Function.comp_apply, Algebra.TensorProduct.comm_tmul, Algebra.TensorProduct.congr_apply,
+    AlgEquiv.refl_toAlgHom, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, map_one,
+    Algebra.IsPushout.equiv_tmul, mul_one, eBaseAlg, eBase, eComm, eTotal, eTensor, eB, ePO, eAQ]
   change e (e.symm (algebraMap A Q a)) = algebraMap A Q a
   exact e.apply_symm_apply _
 

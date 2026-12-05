@@ -274,7 +274,8 @@ theorem injective_coinduced (k : Type u) [Field k] (D : Type v) [CommRing D] [Al
       intro z
       have h1 := LinearMap.congr_fun hmu
         (LinearEquiv.ofInjective (baseMap (D := D) f) hinj z)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at h1
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.symm_apply_apply] at h1
       exact h1
     refine ⟨coinducedLift mu, PresheafOfModules.hom_ext fun X => ?_⟩
     ext y

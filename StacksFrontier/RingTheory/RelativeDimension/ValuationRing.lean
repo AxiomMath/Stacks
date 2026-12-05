@@ -506,8 +506,8 @@ private theorem ringKrullDim_fiber_lt_natCard_of_mem_ker {R T σ : Type*} [CommR
     simp [Algebra.TensorProduct.algebraMap_apply]
   let eP : (MvPolynomial σ R ⊗[R] 𝔭.ResidueField) ≃ₐ[MvPolynomial σ R]
       MvPolynomial σ 𝔭.ResidueField :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R (MvPolynomial σ R) 𝔭.ResidueField).toRingEquiv.trans
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm R (MvPolynomial σ R) 𝔭.ResidueField).toRingEquiv.trans
         (MvPolynomial.algebraTensorAlgEquiv R 𝔭.ResidueField).toRingEquiv) hmap
   have e : 𝔭.Fiber T ≃+* (MvPolynomial σ 𝔭.ResidueField) ⊗[MvPolynomial σ R] T :=
     (Algebra.TensorProduct.comm R 𝔭.ResidueField T).toRingEquiv.trans

@@ -265,7 +265,7 @@ theorem isQuasicoherent_sheafify (hP : IsLocalizing P) : (sheafify P).IsQuasicoh
   refine LinearMap.ext fun y ↦ ?_
   obtain ⟨x, rfl⟩ := (sheafifyEquiv hP hU).surjective y
   change (sheafify P).presheaf.map _ (sheafifyEquiv hP hU x) = eD _
-  simp only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   rw [sheafifyEquiv_apply, sheafifyUnit_restrict]
   rfl
 

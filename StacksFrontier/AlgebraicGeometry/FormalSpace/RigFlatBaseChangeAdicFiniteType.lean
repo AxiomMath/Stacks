@@ -186,7 +186,7 @@ public theorem flat_atPrime_completedTensorProduct_of_quotient
       ≤ p.comap e.toRingHom := by
     obtain ⟨a, haI, hap⟩ : ∃ a ∈ I,
         algebraMap A (CompletedTensorProduct (R := A) (M := B) (N := C)) a ∉ p :=
-      IsConcreteLE.not_le_iff_exists.mp (Ideal.map_le_iff_le_comap.not.mp hpaway)
+      not_le_iff_exists_mem_notMem.mp (Ideal.map_le_iff_le_comap.not.mp hpaway)
     refine fun hle => hap ?_
     have hmem := hle (Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem (algebraMap A R) haI))
     rw [Ideal.mem_comap] at hmem

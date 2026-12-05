@@ -27,11 +27,11 @@ fullness and closure under retracts are the same computation: a retract of `K` g
 `H^n(gr^p K)`, and a retract of a zero object is a zero object.
 
 That a localization functor `L : C ⥤ D` at `W` sends a zero object of `C` to a zero object of `D`
-is a general fact about localizations that Mathlib does not have; it is proved by reduction to the
-canonical model `W.Q` and then by the induction principle
-`Localization.Construction.morphismProperty_eq_top` on the morphisms of `W.Localization`. Mathlib
-has no zero object on `FilteredObject C I` either; `zeroFiltered` is the zero object of `C` with
-the constant filtration by itself.
+is a general fact about localizations that Mathlib does not have; it is proved with the universal
+property of the localization alone (`Localization.liftNatTrans`), by lifting the morphisms
+`L(Z) ⟶ L(X)` and `L(X) ⟶ L(Z)` to natural transformations between the identity of `D` and the
+constant functor at `L(Z)`. Mathlib has no zero object on `FilteredObject C I` either;
+`zeroFiltered` is the zero object of `C` with the constant filtration by itself.
 -/
 
 @[expose] public section
@@ -56,86 +56,35 @@ section Localization
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (W : MorphismProperty C) {Z : C}
 
-/-- The morphism `Q(Z) ⟶ X` of `W.Localization` induced by the unique morphism out of a zero
-object `Z` of `C`. -/
-private noncomputable def qFrom (hZ : IsZero Z) (X : W.Localization) : W.Q.obj Z ⟶ X :=
-  W.Q.map (hZ.to_ X.as.obj)
-
-/-- The morphism `X ⟶ Q(Z)` of `W.Localization` induced by the unique morphism into a zero
-object `Z` of `C`. -/
-private noncomputable def qTo (hZ : IsZero Z) (X : W.Localization) : X ⟶ W.Q.obj Z :=
-  W.Q.map (hZ.from_ X.as.obj)
-
-private theorem qFrom_Q_obj (hZ : IsZero Z) (X : C) :
-    qFrom W hZ (W.Q.obj X) = W.Q.map (hZ.to_ X) := rfl
-
-private theorem qTo_Q_obj (hZ : IsZero Z) (X : C) :
-    qTo W hZ (W.Q.obj X) = W.Q.map (hZ.from_ X) := rfl
-
-/-- The canonical localization functor `W.Q : C ⥤ W.Localization` sends a zero object to a zero
-object. -/
-private theorem isZero_Q_obj (hZ : IsZero Z) : IsZero (W.Q.obj Z) := by
-  constructor
-  · intro Y
-    refine ⟨⟨qFrom W hZ Y⟩, fun f => show f = qFrom W hZ Y from ?_⟩
-    let P : MorphismProperty W.Localization :=
-      fun X Y f => qFrom W hZ X ≫ f = qFrom W hZ Y
-    have hfac : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), qFrom W hZ (W.Q.obj X) ≫ W.Q.map f
-        = qFrom W hZ (W.Q.obj Y) := fun {X Y} f => by
-      simp only [qFrom_Q_obj, ← W.Q.map_comp]
-      congr 1
-      exact hZ.eq_of_src _ _
-    have hcomp : P.IsStableUnderComposition :=
-      ⟨fun f g hf hg => by simp only [P, ← Category.assoc, hf] at *; exact hg⟩
-    have htop : P = ⊤ := Localization.Construction.morphismProperty_eq_top P hfac
-      (fun {X Y} w hw => by
-        change qFrom W hZ (W.Q.obj Y) ≫ (Localization.Construction.wIso w hw).inv = _
-        rw [← hfac w, Category.assoc]
-        change _ ≫ (Localization.Construction.wIso w hw).hom ≫ _ = _
-        rw [Iso.hom_inv_id, Category.comp_id])
-    have hP : P f := by simp [htop]
-    have h2 : qFrom W hZ (W.Q.obj Z) = 𝟙 _ := by
-      rw [qFrom_Q_obj, hZ.eq_of_src (hZ.to_ Z) (𝟙 Z), W.Q.map_id]
-    rw [show f = qFrom W hZ (W.Q.obj Z) ≫ f by rw [h2, Category.id_comp], hP]
-  · intro Y
-    refine ⟨⟨qTo W hZ Y⟩, fun f => show f = qTo W hZ Y from ?_⟩
-    let P : MorphismProperty W.Localization :=
-      fun X Y f => f ≫ qTo W hZ Y = qTo W hZ X
-    have hfac : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W.Q.map f ≫ qTo W hZ (W.Q.obj Y)
-        = qTo W hZ (W.Q.obj X) := fun {X Y} f => by
-      simp only [qTo_Q_obj, ← W.Q.map_comp]
-      congr 1
-      exact hZ.eq_of_tgt _ _
-    have hcomp : P.IsStableUnderComposition :=
-      ⟨fun f g hf hg => by simp only [P, Category.assoc, hg] at *; exact hf⟩
-    have htop : P = ⊤ := Localization.Construction.morphismProperty_eq_top P hfac
-      (fun {X Y} w hw => by
-        change (Localization.Construction.wIso w hw).inv ≫ qTo W hZ (W.Q.obj X) = _
-        rw [← hfac w, ← Category.assoc]
-        change ((Localization.Construction.wIso w hw).inv ≫
-          (Localization.Construction.wIso w hw).hom) ≫ _ = _
-        rw [Iso.inv_hom_id, Category.id_comp])
-    have hP : P f := by simp [htop]
-    have h2 : qTo W hZ (W.Q.obj Z) = 𝟙 _ := by
-      rw [qTo_Q_obj, hZ.eq_of_tgt (hZ.from_ Z) (𝟙 Z), W.Q.map_id]
-    rw [show f = f ≫ qTo W hZ (W.Q.obj Z) by rw [h2, Category.comp_id], hP]
-
-/-- An equivalence of categories preserves and reflects zero objects. Neither category is
-assumed to have a zero object. -/
-private theorem Equivalence.isZero_iff (e : C ≌ D) (X : C) :
-    IsZero X ↔ IsZero (e.functor.obj X) := by
-  refine ⟨fun h ↦ ⟨fun Y ↦ ⟨?_⟩, fun Y ↦ ⟨?_⟩⟩,
-    IsZero.of_full_of_faithful_of_isZero e.functor X⟩
-  · have : Unique (X ⟶ e.inverse.obj Y) := (h.unique_to _).some
-    exact (e.toAdjunction.homEquiv X Y).unique
-  · have : Unique (e.symm.functor.obj Y ⟶ X) := (h.unique_from _).some
-    exact (e.symm.toAdjunction.homEquiv Y X).symm.unique
-
-/-- Any localization functor sends a zero object to a zero object. -/
+/-- Any localization functor sends a zero object to a zero object. The morphisms
+`L(Z) ⟶ L(X)` induced by `Z ⟶ X` are natural in `X`, so by the universal property of the
+localization they are the components at `L(X)` of a natural transformation `a` from the constant
+functor at `L(Z)` to the identity of `D`, whose component at `L(Z)` is the identity. The
+naturality of `a` along a morphism `f : L(Z) ⟶ Y` then says `f = a_Y`; dually for the morphisms
+into `L(Z)`. -/
 private theorem isZero_map_of_isZero (L : C ⥤ D) [L.IsLocalization W] (hZ : IsZero Z) :
-    IsZero (L.obj Z) :=
-  ((Localization.qCompEquivalenceFromModelFunctorIso L W).app Z).symm.isZero_iff.mpr
-    ((Equivalence.isZero_iff (Localization.equivalenceFromModel L W) _).mp (isZero_Q_obj W hZ))
+    IsZero (L.obj Z) := by
+  let a := Localization.liftNatTrans L W (L ⋙ (Functor.const D).obj (L.obj Z)) L
+    ((Functor.const D).obj (L.obj Z)) (𝟭 D)
+    { app X := L.map (hZ.to_ X)
+      naturality X Y f := by
+        dsimp
+        rw [Category.id_comp, ← L.map_comp]
+        exact congrArg L.map (hZ.eq_of_src _ _) }
+  let b := Localization.liftNatTrans L W L (L ⋙ (Functor.const D).obj (L.obj Z)) (𝟭 D)
+    ((Functor.const D).obj (L.obj Z))
+    { app X := L.map (hZ.from_ X)
+      naturality X Y f := by
+        dsimp
+        rw [Category.comp_id, ← L.map_comp]
+        exact congrArg L.map (hZ.eq_of_tgt _ _) }
+  have ha : a.app (L.obj Z) = 𝟙 _ := by
+    simp [a, hZ.eq_of_src (hZ.to_ Z) (𝟙 Z)]
+  have hb : b.app (L.obj Z) = 𝟙 _ := by
+    simp [b, hZ.eq_of_tgt (hZ.from_ Z) (𝟙 Z)]
+  refine ⟨fun Y => ⟨⟨a.app Y⟩, fun f => ?_⟩, fun Y => ⟨⟨b.app Y⟩, fun f => ?_⟩⟩
+  · simpa [ha] using (a.naturality f).symm
+  · simpa [hb] using b.naturality f
 
 end Localization
 

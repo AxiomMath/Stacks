@@ -593,9 +593,9 @@ private lemma periodicDeterminant_comparison
       ((determinantFunctor R).mapLinearEquiv (finiteLengthIsoHom hC hC' eC) c))
   have nf' := LinearMap.congr_fun nf (a ⊗ₜ[IsLocalRing.ResidueField R] c)
   have ng' := LinearMap.congr_fun ng (c ⊗ₜ[IsLocalRing.ResidueField R] a)
-  simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe] at nf' ng'
+  simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap] at nf' ng'
   simp only [LinearMap.comp_apply,
-    TensorProduct.comm_tmul, LinearEquiv.coe_coe, LinearMap.smul_apply,
+    TensorProduct.comm_tmul, LinearEquiv.coe_toLinearMap, LinearMap.smul_apply,
     periodicGamma] at hv
   rwa [nf', ng', ← moduleLength_eq_of_equiv eA, ← moduleLength_eq_of_equiv eC] at hv
 

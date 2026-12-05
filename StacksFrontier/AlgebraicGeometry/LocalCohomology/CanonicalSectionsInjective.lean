@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 public import StacksFrontier.AlgebraicGeometry.AffineBaseChange.Basic
 public import StacksFrontier.AlgebraicGeometry.TopDegreeBaseChange.VanishingLocal
 public import StacksFrontier.AlgebraicGeometry.LocalCohomology.CanonicalSectionsMap

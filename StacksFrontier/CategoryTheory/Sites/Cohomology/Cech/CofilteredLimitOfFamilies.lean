@@ -472,11 +472,11 @@ lemma exists_cechComplexMap_stageFamilyHomOver_apply_eq_zero (n : ℕ) (j : Λ)
     Finset.mem_insert_of_mem (Finset.mem_image_of_mem K (Finset.mem_univ t))
   have hjO : j ∈ O := Finset.mem_insert_self j _
   obtain ⟨k, T, hT⟩ := IsCofiltered.inf_exists O
-    (Finset.univ.image fun t ↦ (⟨K t, j, hKO t, hjO, g t⟩ :
-      (X : Λ) ×' (Y : Λ) ×' (_ : X ∈ O) ×' (_ : Y ∈ O) ×' (X ⟶ Y)))
+    (Finset.univ.image fun t ↦ (⟨j, K t, hjO, hKO t, g t⟩ :
+      (X : Λ) ×' (Y : Λ) ×' (_ : X ∈ O) ×' (_ : Y ∈ O) ×' (Y ⟶ X)))
   refine ⟨k, T hjO, cechComplex_X_ext _ F n fun t ↦ ?_⟩
   have hTt : T (hKO t) ≫ g t = T hjO :=
-    hT (hKO t) hjO (Finset.mem_image_of_mem _ (Finset.mem_univ t))
+    hT hjO (hKO t) (Finset.mem_image_of_mem _ (Finset.mem_univ t))
   refine (cechComplexMap_f_apply_π _ _ (stageFamilyHomOver E B M m (T hjO)) F n t y).trans
     (Eq.trans ?_ (map_zero (ConcreteCategory.hom
       (Pi.π (cochainFactor (stageFamily E B M m k) F n) t))).symm)

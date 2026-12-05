@@ -121,7 +121,7 @@ theorem nonempty_algEquiv_of_cardinal_eq_of_max_lt {R K L : Type u}
   let _ := isAlgClosure_of_transcendence_basis _ hs
   let _ := isAlgClosure_of_transcendence_basis _ ht
   let g := IsAlgClosure.equivOfEquiv K L f.toRingEquiv
-  refine ⟨{ g with commutes' := fun x => ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes g fun x => ?_⟩
   change IsAlgClosure.equivOfEquiv K L f.toRingEquiv (algebraMap R K x) = algebraMap R L x
   simpa only [AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply] using
     IsAlgClosure.equivOfEquiv_algebraMap K L f.toRingEquiv
@@ -172,7 +172,7 @@ theorem exists_conjugate_ringHom {k E : Type u} [Field k] [Field E] (a b : k →
   obtain ⟨f⟩ := nonempty_algEquiv_of_cardinal_eq_of_max_lt (R := k) (L := L)
     ((max_le hk hc).trans_lt hbig)
     (Cardinal.mk_congr e.toEquiv.symm)
-  refine ⟨K, instK, instClosed, j, f.toRingEquiv.trans e, ?_, hle⟩
+  refine ⟨K, instK, instClosed, j, (f : K ≃+* L).trans e, ?_, hle⟩
   ext x
   exact (congrArg e (f.commutes x)).trans (e.apply_symm_apply _)
 

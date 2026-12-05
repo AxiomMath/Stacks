@@ -152,7 +152,7 @@ private lemma targetNode_adjoin_coordinates (f : nodeRing k →+* targetNodeRing
   let : Algebra (nodeRing k) (targetNodeRing k) := f.toAlgebra
   apply top_unique
   intro b _
-  refine Quotient.inductionOn' b ?_
+  refine Quotient.inductionOn b ?_
   intro p
   change Ideal.Quotient.mk _ p ∈
     Algebra.adjoin (nodeRing k) ({u k, v k} : Set (targetNodeRing k))

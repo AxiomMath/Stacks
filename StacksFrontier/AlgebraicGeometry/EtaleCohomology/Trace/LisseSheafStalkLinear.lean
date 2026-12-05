@@ -298,7 +298,7 @@ theorem sheafFiber_comp_lisseEtaleSheafModuleFiberIso_hom {s : GeometricPoint X.
         (P.obj.obj.obj.ρ (etaleFundamentalGroupMulEquiv t σ)).asHom := by
     ext v
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply, LinearEquiv.toModuleIso_hom,
-      ModuleCat.hom_ofHom, LinearEquiv.coe_coe]
+      ModuleCat.hom_ofHom, LinearEquiv.coe_toLinearMap]
     rw [lisseSheafStalkLinearEquiv_apply, lisseSheafStalkLinearEquiv_apply]
     exact lisseSheafStalkAddEquiv_geometricPointStalkMap B X x Λ t a σ hσ P v
   exact iso_trans_hom_comm _ _ _ _ _ hsq h3

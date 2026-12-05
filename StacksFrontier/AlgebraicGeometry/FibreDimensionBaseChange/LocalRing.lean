@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Descent.Germs.FiberLocalRingDimension
 public import StacksFrontier.AlgebraicGeometry.F6Rank128.FiberDimension

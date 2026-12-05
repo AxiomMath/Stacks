@@ -216,7 +216,7 @@ theorem exists_finiteType_etale_lift_of_isNilpotent
   let φ : B₀ ≃+* (C ⧸ J.map (algebraMap A C)) := RingEquiv.ofBijective _ hbij
   have hφ : ∀ b : B₀, φ b = algebraMap B₀ (C ⧸ J.map (algebraMap A C)) b := fun _ => rfl
   let e : (C ⧸ J.map (algebraMap A C)) ≃ₐ[A] B₀ :=
-    AlgEquiv.ofRingEquiv (f := φ.symm) fun a => by
+    AlgEquiv.ofCommutes φ.symm fun a => by
       rw [RingEquiv.symm_apply_eq, hφ]
       exact IsScalarTower.algebraMap_apply A B₀ (C ⧸ J.map (algebraMap A C)) a
   refine ⟨C, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
@@ -502,7 +502,7 @@ theorem exists_etale_lift_of_sq_eq_bot'
   have : IsScalarTower A (A ⧸ J) B₀ := .of_algebraMap_eq fun a ↦ by
     change algebraMap A B₀ a = algebraMap A₀ B₀ (eA (Ideal.Quotient.mk J a))
     rw [heA, ← IsScalarTower.algebraMap_apply]
-  have : Algebra.Etale (A ⧸ J) A₀ := .of_equiv (AlgEquiv.ofRingEquiv (f := eA) fun _ ↦ rfl)
+  have : Algebra.Etale (A ⧸ J) A₀ := .of_equiv (AlgEquiv.ofCommutes eA fun _ ↦ rfl)
   have hB₀' : ∀ a ∈ I, Algebra.Etale (A ⧸ J) (Localization.Away (algebraMap A B₀ a)) := by
     intro a ha
     have := hB₀ a ha
@@ -522,7 +522,7 @@ theorem exists_etale_lift_of_sq_eq_bot'
   have : IsScalarTower A B₀ (C ⧸ J.map (algebraMap A C)) := .of_algebraMap_eq fun a ↦ by
     rw [hB₀C, ← IsScalarTower.algebraMap_apply, AlgEquiv.commutes]
   let eC' : C₀ ≃ₐ[B₀] (C ⧸ J.map (algebraMap A C)) :=
-    AlgEquiv.ofRingEquiv (f := eC.symm.toRingEquiv) fun _ ↦ rfl
+    AlgEquiv.ofCommutes eC.symm.toRingEquiv fun _ ↦ rfl
   have : Algebra.Etale B₀ (C ⧸ J.map (algebraMap A C)) := .of_equiv eC'
   have hmod' : Function.Bijective (Ideal.quotientMap
       ((I.map (algebraMap A B₀)).map (algebraMap B₀ (C ⧸ J.map (algebraMap A C))))

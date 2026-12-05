@@ -157,8 +157,7 @@ theorem nonempty_normalExteriorComplex_iso_rightAdjoint_structureSheaf
   have e2 : (LocallySmall.derivedSheafHomExactSupport i).obj
       (DerivedPushforward.derivedStructureSheaf Y).obj ≅ DerivedCategory.Q.obj C :=
     (LocallySmall.derivedSheafHomExactSupport i).mapIso
-        ((DerivedCategory.singleFunctorIsoCompQ Y.Modules 0).app _ ≪≫
-          ((DerivedCategory.quotientCompQhIso _).app (structureComplex i)).symm) ≪≫
+        ((DerivedCategory.singleFunctorIsoCompQh Y.Modules 0).app _) ≪≫
       AnyModel.derivedSheafHomExactSupportObjIso (Stacks.Duality.closedQuotient i) s hJ hs
   -- the cohomology sheaves of the model, through `i_*` and [Stacks, Tag 0BQZ]
   have eH : ∀ n : ℤ, Nonempty (C.homology n ≅ normalExteriorTerm i hi n) := by

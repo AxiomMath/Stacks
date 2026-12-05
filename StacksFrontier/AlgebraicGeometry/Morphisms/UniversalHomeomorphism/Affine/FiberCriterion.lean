@@ -80,7 +80,7 @@ private lemma eq_of_fiber_condition
   have hK := h K (g₁.comp (algebraMap A C))
   let F (g : C →+* K) (hg : g.comp (algebraMap A C) = g₁.comp (algebraMap A C)) :
       TensorProduct A C K →ₐ[A] K :=
-    Algebra.TensorProduct.lift ⟨g, fun a ↦ RingHom.congr_fun hg a⟩ (AlgHom.id A K)
+    Algebra.TensorProduct.lift { g with commutes' a := RingHom.congr_fun hg a } (AlgHom.id A K)
       (fun _ _ ↦ Commute.all _ _)
   let p : PrimeSpectrum (TensorProduct A C K) :=
     ⟨RingHom.ker (F g₁ rfl).toRingHom, RingHom.ker_isPrime _⟩

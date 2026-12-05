@@ -181,8 +181,8 @@ theorem exists_isInvertible_associatedModule_iso
         ((smallEtaleRingedSite B S hS).toRingedTopos.O)).mapIso e).app _ ≪≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
         ((smallEtaleRingedSite B S hS).toRingedTopos.O)).obj N.obj).mapIso e' ≪≫
-      (ObjectProperty.ι _).mapIso (picardTensorComm _ _ N (picardInvObj _ _ N)) ≪≫
-      (ObjectProperty.ι _).mapIso (picardInvTensorIso _ _ N) ≪≫
+      ((ObjectProperty.ι _).mapIso
+        (picardTensorComm _ _ N (picardInvObj _ _ N) ≪≫ picardInvTensorIso _ _ N) : _ ≅ _) ≪≫
       (associatedModuleObjUnitIso B S hS).symm
   let ψ : XY ≅ U := (fullyFaithfulAssociatedModuleQcoh' B S hS).preimageIso φ
   refine ⟨X.obj, ?_, ⟨e⟩⟩

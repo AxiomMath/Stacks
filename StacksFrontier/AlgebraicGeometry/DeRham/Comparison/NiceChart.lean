@@ -129,8 +129,8 @@ variable (σ) in
 theorem free_kaehler_Γ :
     Module.Free Γ(Spec (.of (MvPolynomial σ ℤ)), ⊤) Ω[Γ(Spec (.of (MvPolynomial σ ℤ)), ⊤)⁄ℤ] :=
   .of_basis (KaehlerDifferential.basisOfMvPolynomialAlgEquiv
-    (AlgEquiv.ofRingEquiv
-      (f := (Scheme.ΓSpecIso (.of (MvPolynomial σ ℤ))).commRingCatIsoToRingEquiv)
+    (AlgEquiv.ofCommutes
+      (Scheme.ΓSpecIso (.of (MvPolynomial σ ℤ))).commRingCatIsoToRingEquiv
       (fun x => by simp)))
 
 section Twisted

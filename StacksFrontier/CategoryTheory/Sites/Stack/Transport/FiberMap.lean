@@ -24,10 +24,6 @@ reading and records the full faithfulness of the two functors.
 
 @[expose] public section
 
--- The declarations below relate `p` and `𝒴.p` through `BasedFunctor.comp`, whose instance
--- arguments are only found after unfolding the composite.
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -52,6 +48,7 @@ def fiberMap {U : 𝒞} (x : 𝒳.p.Fiber U) : 𝒴.p.Fiber U :=
 @[simp]
 lemma fiberMap_val {U : 𝒞} (x : 𝒳.p.Fiber U) : (e.fiberMap x).val = e.functor.obj x.val := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The forward functor of an equivalence over `𝒞` read fibrewise: the functor from the fibre of
 `𝒳` over `U` to the fibre of `𝒴` over `U` given on objects by `fiberMap`. -/
 @[implicit_reducible]

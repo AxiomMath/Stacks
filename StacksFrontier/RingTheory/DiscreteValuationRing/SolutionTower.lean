@@ -109,12 +109,12 @@ variable (R : Type uR) (S : Type uS) (A : Type uA) (T : Type uT) (X : Type uX)
     (e : X ≃ₐ[R] Reduction (A ⊗[R] S))
     (he : ∀ s : S, e (algebraMap S X s) = Ideal.Quotient.mk _ (1 ⊗ₜ[R] s))
 
-private noncomputable def swappedReductionEquiv : X ≃ₐ[S] Reduction (S ⊗[R] A) where
-  __ := e.trans (reductionEquiv (Algebra.TensorProduct.comm R A S))
-  commutes' s := by
-    change reductionEquiv (Algebra.TensorProduct.comm R A S)
-      (e (algebraMap S X s)) = Ideal.Quotient.mk _ (s ⊗ₜ[R] 1)
-    rw [he, reductionEquiv_mk, Algebra.TensorProduct.comm_tmul]
+private noncomputable def swappedReductionEquiv : X ≃ₐ[S] Reduction (S ⊗[R] A) :=
+  AlgEquiv.ofCommutes (e.trans (reductionEquiv (Algebra.TensorProduct.comm R A S))).toRingEquiv
+    fun s => by
+      change reductionEquiv (Algebra.TensorProduct.comm R A S)
+        (e (algebraMap S X s)) = Ideal.Quotient.mk _ (s ⊗ₜ[R] 1)
+      rw [he, reductionEquiv_mk, Algebra.TensorProduct.comm_tmul]
 
 private noncomputable def reducedTensorTowerEquiv :
     Reduction (A ⊗[R] T) ≃ₐ[R] Reduction (X ⊗[S] T) :=
@@ -659,8 +659,7 @@ theorem exists_isSolution_of_tower
   let : Algebra.IsIntegral A R := IsIntegralClosure.isIntegral_algebra A K₁
   let : Algebra.IsIntegral B S := IsIntegralClosure.isIntegral_algebra B F
   let eLF : F ≃ₐ[L] Reduction (L ⊗[K] K₁) :=
-    { __ := D₁.eL₁
-      commutes' := D₁.eL₁_left }
+    AlgEquiv.ofCommutes D₁.eL₁.toRingEquiv D₁.eL₁_left
   let : Module.Finite L F := Module.Finite.equiv eLF.symm.toLinearEquiv
   let : IsArtinianRing F := IsArtinianRing.of_finite L F
   let M := Algebra.algebraMapSubmonoid S (nonZeroDivisors B)
@@ -690,8 +689,7 @@ theorem exists_isSolution_of_tower
   let : Algebra F T :=
     (eT₀.symm.toRingHom.comp (algebraMap F (Reduction (F ⊗[K₁] K₂)))).toAlgebra
   let eT : T ≃ₐ[K₁] Reduction (F ⊗[K₁] K₂) :=
-    { __ := eT₀
-      commutes' k := eT₀.apply_symm_apply _ }
+    AlgEquiv.ofCommutes eT₀.toRingEquiv fun k => eT₀.apply_symm_apply _
   have heF (x : F) : eT (algebraMap F T x) = Ideal.Quotient.mk _ (x ⊗ₜ[K₁] 1) :=
     eT₀.apply_symm_apply _
   have heC (x : K₂) : eT (algebraMap K₂ T x) = Ideal.Quotient.mk _ (1 ⊗ₜ[K₁] x) := by

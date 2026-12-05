@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.DerivedPullbackPerfect
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ExtHypercohomologyDualTensorSmallEtale
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.PushforwardOfSupportedPerfect

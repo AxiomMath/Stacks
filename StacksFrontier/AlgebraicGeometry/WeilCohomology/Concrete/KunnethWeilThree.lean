@@ -77,7 +77,7 @@ theorem kunnethTraceForm_kunnethMap (a : 𝔇.H X) (b : 𝔇.H Y) :
     𝔇.kunnethTraceForm hA5 X Y d e lamX lamY (𝔇.kunnethMap X Y (a ⊗ₜ b)) =
       𝔇.untwistTrace X d lamX a * 𝔇.untwistTrace Y e lamY b := by
   have h : 𝔇.kunnethMap X Y (a ⊗ₜ b) = 𝔇.kunnethEquiv hA5 X Y (a ⊗ₜ b) := rfl
-  rw [kunnethTraceForm, LinearMap.comp_apply, LinearEquiv.coe_coe, h,
+  rw [kunnethTraceForm, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h,
     LinearEquiv.symm_apply_apply, TensorProduct.lift.tmul]
   rfl
 
@@ -105,7 +105,7 @@ private theorem untwistTrace_of_mem (X : (SmoothProjectiveScheme k).FullSubcateg
     𝔇.untwistTrace X d lam x = lam ((tateTwistCoordinates 𝔇.coord (d : ℤ)).symm ⟨x, hx⟩) := by
   have hp : 𝔇.projGrade X (2 * (d : ℤ)) x = ⟨x, hx⟩ :=
     Subtype.ext (by rw [coe_projGrade, decompose_of_mem_same _ hx])
-  rw [untwistTrace, LinearMap.comp_apply, LinearMap.comp_apply, hp, LinearEquiv.coe_coe]
+  rw [untwistTrace, LinearMap.comp_apply, LinearMap.comp_apply, hp, LinearEquiv.coe_toLinearMap]
 
 /-- `λ_X ⊗ λ_Y` read on `H^*(X × Y)`: on `pr₁^*a ∪ pr₂^*b` for homogeneous `a` and `b` it is
 `λ_X(a) λ_Y(b)`. -/
@@ -327,7 +327,7 @@ theorem traceContract_productTrace
         (h.codimensionCycleClass (prod (prod X Y) (prod X Y)) (d + e)
           (diagonalClass (prod X Y) (d + e))) = 1 := by
   simp only [traceContract, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe] at hlamX hlamY ⊢
+    LinearEquiv.coe_toLinearMap] at hlamX hlamY ⊢
   have hK : ∀ (Z : (SmoothProjectiveScheme k).FullSubcategory) (x : 𝔇.H (prod Z Z)),
       x = 𝔇.kunnethMap Z Z ((𝔇.kunnethEquiv hA5 Z Z).symm x) := fun Z x ↦
     ((𝔇.kunnethEquiv hA5 Z Z).apply_symm_apply x).symm

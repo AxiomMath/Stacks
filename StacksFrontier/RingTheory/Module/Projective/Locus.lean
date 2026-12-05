@@ -230,7 +230,7 @@ theorem reduce_baseChange_injective {R : Type u} [CommRing R] {M₁ : Type v} {M
     (h : Function.Injective (LinearMap.baseChange T ψ)) :
     Function.Injective (LinearMap.baseChange T (LinearMap.baseChange B ψ)) := by
   rw [LinearMap.baseChange_baseChange]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact ((TensorProduct.AlgebraTensorModule.cancelBaseChange R B T T M₂).symm.injective.comp
     h).comp (TensorProduct.AlgebraTensorModule.cancelBaseChange R B T T M₁).injective
 
@@ -309,7 +309,7 @@ private theorem injective_baseChange_residueField_of_subset (φ : P₁ →ₗ[R]
     congr 1
     exact ealg.symm.commutes r
   set ealgRF : q.ResidueField ≃ₐ[R] IsLocalRing.ResidueField S :=
-    AlgEquiv.ofRingEquiv (f := e0) hcomm with healgRF
+    AlgEquiv.ofCommutes e0 hcomm with healgRF
   exact transfer_baseChange_injective φ ealgRF hqinj
 
 /-- **Localized injectivity.** If `D(f) ⊆ injLocus φ` then `φ_f` is injective.

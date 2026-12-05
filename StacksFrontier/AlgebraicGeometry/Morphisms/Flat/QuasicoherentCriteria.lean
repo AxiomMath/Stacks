@@ -525,7 +525,7 @@ private theorem isFlatOverAt_iff_resLE
   have : IsIso q.hom.left := by infer_instance
   let e : R ≃+* T := (asIso q.hom.left).commRingCatIsoToRingEquiv
   let : Algebra R T := e.toRingHom.toAlgebra
-  let ea : R ≃ₐ[R] T := AlgEquiv.ofRingEquiv (f := e) (by intro r; rfl)
+  let ea : R ≃ₐ[R] T := AlgEquiv.ofCommutes e (by intro r; rfl)
   let : IsLocalization (IsUnit.submonoid R) T :=
     IsLocalization.isLocalization_of_algEquiv (M := IsUnit.submonoid R) ea
   let : Module (U.toScheme.presheaf.stalk w) M :=

@@ -120,7 +120,7 @@ private theorem hausdorff_of_linearEquiv {A : Type u} [CommRing A] (I : Ideal A)
   intro x y hxy
   apply e.injective
   apply (AdicCompletion.of_injective I N)
-  simpa only [AdicCompletion.map_of, LinearEquiv.coe_coe] using
+  simpa only [AdicCompletion.map_of, LinearEquiv.coe_toLinearMap] using
     congrArg (AdicCompletion.map I e.toLinearMap) hxy
 
 /-- A quotient of an adically complete module with finite reduction, by a submodule that is

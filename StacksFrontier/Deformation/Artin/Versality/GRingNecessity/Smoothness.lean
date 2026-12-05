@@ -231,7 +231,7 @@ def testResidueEquiv :
     ResidueField T ≃ₐ[(Spec (.of Λ)).presheaf.stalk (basePoint U u₀)] U.left.residueField u₀ :=
   letI := residueFieldAlgebra U u₀
   letI := testAlgebra 𝔪 U u₀ hkerU hT
-  AlgEquiv.ofRingEquiv (f := testResidueRingEquiv 𝔪 U u₀ hsurjU hkerU hT hs) (fun o => by
+  AlgEquiv.ofCommutes (testResidueRingEquiv 𝔪 U u₀ hsurjU hkerU hT hs) (fun o => by
     have h : (testResidueRingEquiv 𝔪 U u₀ hsurjU hkerU hT hs : ResidueField T →+*
         U.left.residueField u₀).comp
         (algebraMap ((Spec (.of Λ)).presheaf.stalk (basePoint U u₀)) (ResidueField T)) =

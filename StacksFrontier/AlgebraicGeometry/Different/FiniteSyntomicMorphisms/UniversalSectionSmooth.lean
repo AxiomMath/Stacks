@@ -139,7 +139,7 @@ theorem Algebra.exists_basis_lift_of_nilpotent_ker
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hφ)
   have heJmk : ∀ a : A', eJ (Ideal.Quotient.mk J a) = φ a := fun _ => rfl
   let eRed : A ≃ₐ[R' ⧸ I] (A' ⧸ J) :=
-    AlgEquiv.ofRingEquiv (f := eJ.symm) fun r => by
+    AlgEquiv.ofCommutes eJ.symm fun r => by
       obtain ⟨r', rfl⟩ := Ideal.Quotient.mk_surjective r
       refine eJ.injective ?_
       change eJ (eJ.symm (algebraMap R A (eR (Ideal.Quotient.mk I r')))) =

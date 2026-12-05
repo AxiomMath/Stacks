@@ -430,7 +430,6 @@ section StablePages
 open CategoryTheory.Preadditive
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- A cycle represents a class coming from `V` precisely when it differs from a cycle in `V` by a
 boundary. -/
 private lemma homologyClass_factors_iff (S : ShortComplex C)

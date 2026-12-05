@@ -516,7 +516,6 @@ theorem exists_isCompletelyDecomposed_baseChange_of_limitBaseChange
           (P := @IsImmersion.{u}) fLimStage.left targetMap).mp hlim1
       have hleg : ck.π.app (Over.mk (𝟙 (a k))) = cD.π.app (a k) := by
         dsimp [ck, Over.conePost]
-        rfl
       rw [hleg]
       exact hlim'
     obtain ⟨b, hi, hb⟩ :=

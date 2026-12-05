@@ -93,14 +93,6 @@ lemma Adjunction.comonadSquareHom_comp (adj : F ⊣ U) (adj' : F' ⊣ U') (adj''
 
 end AdjointSquare
 
-/-- The comparison `Under.map (f ≫ g) ≅ Under.map g ⋙ Under.map f` is the identity on the
-underlying objects. -/
-@[simp]
-lemma Under.mapComp_hom_app_right {T : Type u₁} [Category.{v₁} T] {X Y W : T} (f : X ⟶ Y)
-    (g : Y ⟶ W) (Z : Under W) : ((Under.mapComp f g).hom.app Z).right = 𝟙 Z.right := by
-  simp only [Under.mapComp, eqToIso.hom, eqToHom_app, Under.eqToHom_right]
-  rfl
-
 section Iterate
 
 variable {D : Type u₁} [Category.{v₁} D] {E : Type u₂} [Category.{v₂} E]
@@ -174,7 +166,7 @@ same underlying sheaf of sets, and the comparison `Under.mapComp` is the identit
 lemma forgetAlgebraSheaf_map_mapComp_hom_app (a : A ⟶ A') (a' : A' ⟶ A'') (Z : Under A'') :
     (forgetAlgebraSheaf.{v, u, w} J A).map ((Under.mapComp a a').hom.app Z) = 𝟙 _ := by
   change (sheafForget J).map ((Under.mapComp a a').hom.app Z).right = _
-  rw [Under.mapComp_hom_app_right]
+  simp only [Under.mapComp_hom_app_right]
   exact (sheafForget J).map_id _
 
 /-- The comparison of free–forgetful comonads attached to `a ≫ a'` is the composite of the
@@ -230,8 +222,7 @@ lemma squareResolutionTermMap_comp (a : A ⟶ A') (b : B ⟶ B') (hsq : f ≫ b 
       (squareResolutionTermMap.{u, v, w} J (a ≫ a') (b ≫ b') hsq'' n).right := by
   have key := congrArg Under.Hom.right
     (squareResolutionTermMap_comp_mapComp.{u, v, w} J a b hsq a' b' hsq' hsq'' n)
-  rw [Under.comp_right, Under.comp_right, Under.mapComp_hom_app_right,
-    Under.map_map_right] at key
+  simp only [Under.comp_right, Under.mapComp_hom_app_right, Under.map_map_right] at key
   exact key.symm.trans (Category.comp_id _)
 
 end Resolution

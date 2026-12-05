@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Category.Grp.Biproducts
 public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Topology.Sheaves.Flasque
 

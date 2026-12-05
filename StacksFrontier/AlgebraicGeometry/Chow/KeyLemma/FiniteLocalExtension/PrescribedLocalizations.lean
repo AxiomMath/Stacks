@@ -137,22 +137,7 @@ public theorem exists_finite_local_extension_with_prescribed_localizations
   let : Semiring T := hTRing.toCommSemiring.toSemiring
   let : NonAssocSemiring T := hTRing.toCommSemiring.toNonAssocSemiring
   let B : Type u := Shrink.{u} T
-  let r₀ : B ≃ T := (equivShrink T).symm
-  let hBRing : CommRing B := r₀.commRing
-  let : CommRing B := hBRing
-  let : CommSemiring B := hBRing.toCommSemiring
-  let : Semiring B := hBRing.toCommSemiring.toSemiring
-  let : NonAssocSemiring B := hBRing.toCommSemiring.toNonAssocSemiring
-  let : Mul B := hBRing.toCommSemiring.toNonAssocSemiring.toDistrib.toMul
-  let : Add B := hBRing.toCommSemiring.toNonAssocSemiring.toDistrib.toAdd
-  let r : B ≃+* T := r₀.ringEquiv
-  let fB : A →+* B := r.symm.toRingHom.comp (algebraMap A T)
-  let : Algebra A B := fB.toAlgebra
-  let : Module A B := Algebra.toModule
-  let e : B ≃ₐ[A] T := AlgEquiv.ofRingEquiv (f := r) (by
-    intro a
-    change r (fB a) = algebraMap A T a
-    simp [fB])
+  let e : B ≃ₐ[A] T := Shrink.algEquiv A T
   let : IsLocalRing B := e.toRingEquiv.symm.isLocalRing
   have heq : e.toRingHom.comp (algebraMap A B) = algebraMap A T :=
     RingHom.ext e.commutes

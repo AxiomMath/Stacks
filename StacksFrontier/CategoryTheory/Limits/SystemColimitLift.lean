@@ -121,10 +121,6 @@ instance [IsDirected I (· ≤ ·)] : IsDirected (SystemLift I) (· ≤ ·) wher
     exact ⟨mk k (max x.lvl y.lvl + 1), Or.inr ⟨hx, Nat.lt_succ_of_le (le_max_left _ _)⟩,
       Or.inr ⟨hy, Nat.lt_succ_of_le (le_max_right _ _)⟩⟩
 
-/-- `SystemLift I` is filtered when `I` is directed and nonempty. -/
-instance [IsDirected I (· ≤ ·)] [Nonempty I] : IsFiltered (SystemLift I) :=
-  isFiltered_of_directed_le_nonempty _
-
 variable {𝒞 : Type u} [Category.{v} 𝒞] (A : Iᵒᵖ → 𝒞)
   (T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A j ⟶ A i))
   (hT : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T (a ≫ b) = T b ≫ T a)

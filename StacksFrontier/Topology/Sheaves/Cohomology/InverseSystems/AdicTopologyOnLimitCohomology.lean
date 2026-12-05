@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
+public import Mathlib.CategoryTheory.Limits.Types.Images
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.GlobalSectionLinear
 public import StacksFrontier.Topology.Algebra.AdicLimitTopology
 public import StacksFrontier.Topology.Sheaves.Cohomology.InverseSystems.TorsionFreeAndDivisibleSystems

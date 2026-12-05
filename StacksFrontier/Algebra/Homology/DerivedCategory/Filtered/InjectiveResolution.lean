@@ -1016,7 +1016,7 @@ private noncomputable def ResolutionSystem.stepε
     singleRowZero (K.filtration.obj p) ⟶ S.doubleComplexStep p :=
   CochainComplex.ofHom (fun i => (S.ε i).natTrans.app p) (fun i => by
     simp only [doubleComplexStep, CochainComplex.of_d, Functor.mapHomologicalComplex_obj_d]
-    exact S.ε_natTrans_comm i p)
+    exact (S.ε_natTrans_comm i p).symm)
 
 /-- The filtration step of the comparison map is the total complex of `stepε`, read through the
 identification of `F^p K^•` with `Tot(F^p K^•[0])`: in each degree both maps are `F^p ε_n` in

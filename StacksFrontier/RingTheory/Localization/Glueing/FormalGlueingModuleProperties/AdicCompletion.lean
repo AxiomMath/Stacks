@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.MilnorPatching.ModuleCategory
 public import StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent

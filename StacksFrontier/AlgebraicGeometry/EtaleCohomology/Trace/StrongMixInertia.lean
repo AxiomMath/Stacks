@@ -181,10 +181,10 @@ public theorem exists_norm_sq_mul_pow_eq_of_forall_isOpen
   have hTF : E (ρ (φ T)) * E (ρ (φ Fr⁻¹)) = E (ρ (φ Fr⁻¹)) * E (ρ (φ T)) ^ q := by
     rw [← map_mul, hrel', map_mul, map_pow]
   have hTv : E (ρ (φ T)) v = v := by
-    rw [hE, complexEndHom_apply, Matrix.toLin'_apply]
+    rw [hE, complexEndHom_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
     exact hvI T (hJI T.property)
   have hFv : E (ρ (φ Fr⁻¹)) v = α • v := by
-    rw [hE, complexEndHom_apply, Matrix.toLin'_apply]
+    rw [hE, complexEndHom_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
     exact hα
   -- a power of `Fr` lies in a given finite intersection of congruence preimages
   have hpow_dvd : ∀ {n : ℕ} {H : Subgroup (GL (Fin n) ℤ_[ℓ])} {g : GL (Fin n) ℤ_[ℓ]} {f₀ d : ℕ},

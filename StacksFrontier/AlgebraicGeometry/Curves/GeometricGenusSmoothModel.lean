@@ -185,7 +185,7 @@ theorem exists_residueField_ringEquiv_reducedBaseChange_baseChange :
   let h₃ : (pullback (pullback.snd sX gK) gΩK : Scheme.{u}) ⟶ pullback sX gΩ :=
     (pullbackLeftPullbackSndIso sX gK gΩK).hom ≫ (pullback.congrHom rfl htower).hom
   have hh₃ : h₃ ≫ pullback.snd sX gΩ = pullback.snd _ _ := by
-    simp only [h₃, pullback.congrHom, pullback.map, Category.assoc, Category.comp_id, asIso_hom,
+    simp only [h₃, pullback.congrHom, pullback.map, Category.assoc, Category.comp_id,
       pullback.lift_snd, pullbackLeftPullbackSndIso_hom_snd]
   obtain ⟨Φ₃, hΦ₃⟩ := exists_residueField_ringEquiv_genericPoint _ _ h₃ hh₃
   refine ⟨Φ₂.symm.trans Φ₃.symm, fun ω => ?_⟩
@@ -246,7 +246,7 @@ theorem genus_eq_genus_of_smooth_baseChange [IsCurve K (reducedBaseChangeStructu
   let e : (pullback M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).functionField
       ≃ₐ[Ω] (pullback M'.structureMap
         (Spec.map (CommRingCat.ofHom (algebraMap K' Ω)))).functionField :=
-    AlgEquiv.ofRingEquiv (f := (genericResidueEquiv _).trans
+    AlgEquiv.ofCommutes ((genericResidueEquiv _).trans
       ((Φ.trans Φ'.symm).trans (genericResidueEquiv _).symm)) fun ω => by
       rw [RingEquiv.trans_apply, RingEquiv.trans_apply, RingEquiv.trans_apply,
         RingEquiv.symm_apply_eq, genericResidueEquiv_algebraMap, genericResidueEquiv_algebraMap,

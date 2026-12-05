@@ -121,14 +121,11 @@ private theorem isIso_overPullback_subschemeMap_iff_comap_eq {B Q T : Scheme.{u}
     (pullbackRightPullbackFstIso q e _).symm
   let φ := pullback.map I.subschemeι r J.subschemeι r i (𝟙 _) (𝟙 Q) hi.symm (by simp)
   have hηfst : η ≫ pullback.fst (J.subschemeι ≫ q) e =
-      pullback.fst (I.subschemeι ≫ q) e ≫ i := by
-    dsimp [η, Over.pullback, u, subschemeMapOver]
-    simp
-    rfl
+      pullback.fst (I.subschemeι ≫ q) e ≫ i :=
+    pullback.lift_fst _ _ _
   have hηsnd : η ≫ pullback.snd (J.subschemeι ≫ q) e =
-      pullback.snd (I.subschemeι ≫ q) e := by
-    dsimp [η, Over.pullback, u, subschemeMapOver]
-    simp
+      pullback.snd (I.subschemeι ≫ q) e :=
+    pullback.lift_snd _ _ _
   have hφfst : φ ≫ pullback.fst J.subschemeι r =
       pullback.fst I.subschemeι r ≫ i := by
     dsimp [φ, pullback.map]

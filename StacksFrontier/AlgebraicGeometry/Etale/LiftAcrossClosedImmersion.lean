@@ -79,7 +79,7 @@ theorem exists_ringEquiv_tensorProduct_of_ker_eq_map {R S C T : Type*} [CommRing
   classical
   let I : Ideal R := RingHom.ker (algebraMap R S)
   let eRS : (R ⧸ I) ≃ₐ[R] S :=
-    AlgEquiv.ofRingEquiv (f := RingHom.quotientKerEquivOfSurjective hRS) fun _ => rfl
+    AlgEquiv.ofCommutes (RingHom.quotientKerEquivOfSurjective hRS) fun _ => rfl
   let eTen := Algebra.TensorProduct.congr eRS.symm (AlgEquiv.refl (R := R) (A₁ := C))
   let eQuot := Algebra.TensorProduct.quotIdealMapEquivQuotTensor C I
   have hker' : RingHom.ker ψ.toRingHom = I.map (algebraMap R C) := by simpa using hker

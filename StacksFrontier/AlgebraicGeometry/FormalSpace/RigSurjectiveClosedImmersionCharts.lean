@@ -194,7 +194,7 @@ private theorem exists_dvr_ker_le_of_isPrime' {A : Type u} [CommRing A] [Topolog
   have _ : (m.map (Ideal.Quotient.mk p)).IsPrime :=
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
       (by simpa [Ideal.mk_ker] using le_sup_left.trans hmle)
-  obtain ⟨x₀, hx₀I, hx₀p⟩ := IsConcreteLE.not_le_iff_exists.mp hpI
+  obtain ⟨x₀, hx₀I, hx₀p⟩ := not_le_iff_exists_mem_notMem.mp hpI
   have hqne : m.map (Ideal.Quotient.mk p) ≠ ⊥ := by
     intro hbot
     refine hx₀p (Ideal.Quotient.eq_zero_iff_mem.mp ?_)

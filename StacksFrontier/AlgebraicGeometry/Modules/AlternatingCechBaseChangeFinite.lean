@@ -194,7 +194,7 @@ noncomputable def midHomologyEquiv (d₀ : M₀ →ₗ[R] M₁) (d₁ : M₁ →
     refine ⟨e₀ x, ?_⟩
     have := congrArg e₁ hx
     change (e₁.toLinearMap ∘ₗ d₀) x = _ at this
-    rw [h₀, LinearMap.comp_apply, LinearEquiv.coe_coe] at this
+    rw [h₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at this
     rw [this]
     simp [eK]
   · rintro ⟨x, hx⟩

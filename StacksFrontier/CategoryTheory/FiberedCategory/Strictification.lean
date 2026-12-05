@@ -137,11 +137,7 @@ pulled back along different morphisms, which is what the objects of `SplitFiber 
 
 @[expose] public section
 
--- As in `StacksFrontier/CategoryTheory/Sites/Descent/IsStack.lean`: the instance arguments of
--- `IsHomLift` and `IsCartesian`, and the identification of a fibre object with its image in `𝒳`,
--- are only found after unfolding the relevant definitions.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Opposite Pseudofunctor Pseudofunctor.CoGrothendieck
@@ -524,6 +520,9 @@ section Restrict
 
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered] {V V' V'' : 𝒞}
 
+-- As in `StacksFrontier/CategoryTheory/Sites/Descent/IsStack.lean`: in the declarations marked with
+-- this option, the instance arguments of `IsHomLift` and `IsCartesian`, and the identification of
+-- a fibre object with its image in `𝒳`, are only found after unfolding the relevant definitions.
 /-- The morphism `(g ≫ f₁)^* x₁ ⟶ (g ≫ f₂)^* x₂` of `𝒳_{V'}` obtained from a morphism
 `α : f₁^* x₁ ⟶ f₂^* x₂` of `𝒳_V` by base change along `g : V' ⟶ V`: the unique vertical morphism
 whose composite with the chosen cartesian lift of `g ≫ f₂` at `x₂` is

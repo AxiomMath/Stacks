@@ -120,11 +120,7 @@ open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 universe u v w uF vF uG vG
 
--- Objects of a based category are reached through `CategoryTheory.BasedCategory.ofFunctor`,
--- which the default transparency setting does not see through, so the proofs below cannot
--- identify the two spellings of an object without this option.
 set_option backward.isDefEq.respectTransparency false
-
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 variable {F : Type uF} [Category.{vF} F]
   (p : F ⥤ ArtinianLocalAlgCat.{u, v, w} Λ k)
@@ -145,6 +141,9 @@ public theorem pullback_maximalIdeal_pow_eq_bot (Y : G) {n m : ℕ} (hnm : n ≤
   maximalIdeal_pow_succ_eq_bot_of_le _ hnm
     (maximalIdeal_adicTruncation_pow_eq_bot (q.obj Y) n)
 
+-- Objects of a based category are reached through `CategoryTheory.BasedCategory.ofFunctor`,
+-- which the default transparency setting does not see through, so the declarations marked with
+-- this option cannot identify the two spellings of an object without it.
 /-- The transition map of the unit is its transport to the chosen pushforwards. -/
 public theorem unitTransition_eq' (Y : G) (n : ℕ) :
     ((completionUnit q hq).functor.obj Y).transition n = unitTransition q hq Y n := by

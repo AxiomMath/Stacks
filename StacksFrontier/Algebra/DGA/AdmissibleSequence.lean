@@ -8,8 +8,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace DifferentialGradedModule.AdmissibleSquare
 
 /-
@@ -251,6 +249,7 @@ lemma graded_diff_smul {L N : DGModule 𝒜} (H : GradedHom L N (-1))
     simp only [hD, smul_add, map_add]
     abel
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Given a homomorphism `b : L → N` and a degree `-1` graded `𝒜`-module map
 `H`, the map `b' x = b x - (N.d (H x) + H (L.d x))` is again a homomorphism of
 differential graded `𝒜`-modules, and it is homotopic to `b` via `H`. -/

@@ -57,7 +57,7 @@ theorem C1573.of_ringEquiv_of_equiv_comm {S' M' N' : Type*} [CommSemiring S'] [A
         rw [heN, RingEquiv.apply_symm_apply] }
   have h' : IsBaseChange S' f := (IsBaseChange.iff_of_equiv_comm eM eN'
     (LinearMap.ext fun m => comm m)).mpr h
-  exact IsBaseChange.of_algEquiv (AlgEquiv.ofRingEquiv (f := σ) hσ)
+  exact IsBaseChange.of_algEquiv (AlgEquiv.ofCommutes σ hσ)
     (fun s n => by
       change σ.symm (σ s) • n = s • n
       rw [RingEquiv.symm_apply_apply]) h'

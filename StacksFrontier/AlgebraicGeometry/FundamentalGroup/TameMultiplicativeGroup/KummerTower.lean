@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.Data.ZMod.Units
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.TameMultiplicativeGroup.KummerTame

@@ -91,7 +91,7 @@ theorem isPowExact_of_injective_zmod (I : Type w) [AddCommGroup I]
       rw [LinearEquiv.symm_apply_eq]
       ext
       simp [μ, LinearMap.quotKerEquivRange_apply_mk]
-    simp only [g, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this,
+    simp only [g, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this,
       Submodule.liftQ_apply, LinearMap.toSpanSingleton_apply, one_smul]
   rw [← h1, show c = c • (1 : R) by simp, map_smul, Nat.cast_smul_eq_nsmul]
 

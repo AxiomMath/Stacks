@@ -186,7 +186,7 @@ private theorem sepClosure_eq_bot_of_irred_selfProduct
     [Field K] [Algebra k A] [Algebra A K] [Algebra k K] [IsScalarTower k A K]
     [IsFractionRing A K]
     (h : IrreducibleSpace (PrimeSpectrum (A ⊗[k] A))) : separableClosure k K = ⊥ := by
-  rw [eq_bot_iff, IsConcreteLE.le_iff]
+  rw [eq_bot_iff, IsMemLE.le_iff_mem_imp_mem]
   intro α hα
   have hsep : IsSeparable k α := mem_separableClosure_iff.mp hα
   let E := IntermediateField.adjoin k ({α} : Set K)

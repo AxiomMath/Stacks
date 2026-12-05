@@ -47,7 +47,7 @@ public theorem baseChange_limMap_eq_conj :
       E.toLinearMap := by
     ext x
     apply E.injective
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.apply_symm_apply]
     exact congrArg (fun g => g x)
       (congrArg ModuleCat.Hom.hom (limMap_comp_limitIsoLimitCohomology_hom T i e σ hσ))

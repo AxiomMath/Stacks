@@ -130,7 +130,7 @@ public theorem hasFlatAlgebraLift_henselization_of_hasFlatAlgebraLift_of_surject
     (Algebra.TensorProduct.lift g (IsScalarTower.toAlgHom B' B Bh)
       (fun _ _ => Commute.all _ _)) hbij
   refine ⟨C', inferInstance, inferInstance, Module.Flat.trans A' B' C',
-    ⟨AlgEquiv.ofRingEquiv (f := e1.toRingEquiv.trans
+    ⟨AlgEquiv.ofCommutes ((e1 : _ ≃+* _).trans
       (e2.toRingEquiv.trans e3.toRingEquiv)) fun a => ?_⟩⟩
   rw [RingEquiv.trans_apply, RingEquiv.trans_apply]
   change e3 (e2 (e1 (algebraMap A (A ⊗[A'] C') a))) = algebraMap A Bh a

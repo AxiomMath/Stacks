@@ -293,7 +293,7 @@ theorem symm_mulTwo_commBilin (x y : M) :
         gradedPieceOneEquiv y ⊗ₜ[R] gradedPieceOneEquiv (R := R) x := by
   rw [commBilin_apply]
   simp only [altTwo, swapTwo, LinearMap.sub_apply, LinearMap.id_coe, id_eq, map_sub,
-    LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, TensorProduct.comm_tmul]
 
 omit [LinearOrder κ] in
@@ -302,7 +302,7 @@ omit [LinearOrder κ] in
 theorem tensorTwoCoord_commBilin (b : Module.Basis κ R M) (i j : κ) (x y : M) :
     tensorTwoCoord b i j (commBilin x y) =
       b.coord i x * b.coord j y - b.coord i y * b.coord j x := by
-  simp only [tensorTwoCoord, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [tensorTwoCoord, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     symm_mulTwo_commBilin, map_sub, TensorProduct.lift.tmul, LinearMap.compl₁₂_apply,
     LinearMap.mul_apply', LinearEquiv.symm_apply_apply]
 

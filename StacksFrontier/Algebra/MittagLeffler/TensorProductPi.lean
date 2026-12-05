@@ -122,7 +122,8 @@ private lemma exists_finitePresentation_rTensor_eq [Small.{v} R] {M : Type v} [A
     ∑ i, e.symm (Pi.single i 1) ⊗ₜ[R] (p i).2, ?_⟩
   rw [hS]
   simp only [map_sum, LinearMap.rTensor_tmul, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, Fintype.linearCombination_apply_single,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
+    Fintype.linearCombination_apply_single,
     one_smul]
   rw [← Finset.sum_coe_sort S (fun q => (q.1 : M) ⊗ₜ[R] (q.2 : N))]
   exact Fintype.sum_equiv S.equivFin.symm _ _ fun i => rfl

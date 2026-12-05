@@ -22,7 +22,6 @@ noncomputable section
 open HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace TorCrossProduct
 
 /-- Maps out of a tensor product of scalar extensions agree if they agree on pure tensors. -/
@@ -60,7 +59,7 @@ private lemma zeroBaseChange_naturality
   dsimp only [extensionScalars, ModuleCat.extendScalars, ModuleCat.ExtendScalars.obj',
     ModuleCat.ExtendScalars.map', zeroBaseChange, moduleTensorMap,
     ModuleCat.moduleTensorLarge]
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom]
+  simp only [ModuleCat.hom_comp]
   change (TensorProduct.AlgebraTensorModule.distribBaseChange R A M' N').symm
       ((a ⊗ₜ[R] g x) ⊗ₜ[A] (b ⊗ₜ[R] h y)) =
     (LinearMap.baseChange A ((h.hom.lTensor M').comp (g.hom.rTensor N)))

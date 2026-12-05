@@ -45,8 +45,9 @@ defined.
 @[expose] public section
 
 -- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
--- semireducible, so the endpoints of the composites below agree only up to unfolding them.
-set_option backward.isDefEq.respectTransparency false
+-- semireducible, so the endpoints of the composites below agree only up to unfolding them; each
+-- declaration below that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
 namespace CategoryTheory
 
@@ -282,6 +283,7 @@ lemma famOfSieveDescentDatum_compatible {V : 𝒞} {R : Sieve V}
   rw [fiberSec_pullbackFiber, fiberSec_pullbackFiber] at h
   simpa [famOfSieveDescentDatum] using h
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Condition (3) of Stacks 026F for `𝒞/U ⥤ 𝒞`: when `h_U` is a sheaf, every descent datum for
 `𝒞/U ⥤ 𝒞` is effective. -/
 lemma hasEffectiveDescent_forget {J : GrothendieckTopology 𝒞}

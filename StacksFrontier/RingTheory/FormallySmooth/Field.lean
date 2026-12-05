@@ -8,6 +8,8 @@ import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.FieldTheory.PurelyInseparable.AdjoinPthRoots
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 import Mathlib.RingTheory.Smooth.Field
 import Mathlib.Algebra.Lie.OfAssociative
 

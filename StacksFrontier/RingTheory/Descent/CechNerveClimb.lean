@@ -206,8 +206,8 @@ theorem etale_rightAlgebra [Algebra.Etale A S] :
     Algebra.Etale M (S ⊗[A] M) := by
   let : Algebra M (S ⊗[A] M) := Algebra.TensorProduct.rightAlgebra
   have : Algebra.Etale M (M ⊗[A] S) := Algebra.Etale.baseChange A S M
-  exact Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm A M S :
-    M ⊗[A] S ≃ₐ[A] S ⊗[A] M).toRingEquiv) fun m => by
+  exact Algebra.Etale.of_equiv (AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A M S :
+    M ⊗[A] S ≃ₐ[A] S ⊗[A] M).toRingEquiv fun m => by
       simp [Algebra.TensorProduct.algebraMap_apply, RingHom.algebraMap_toAlgebra])
 
 /-- **The tensor criterion for a map out of `S ⊗[A] M`.** Let `S` be étale over `A` and let

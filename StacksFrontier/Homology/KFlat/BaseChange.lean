@@ -4,10 +4,7 @@ public import StacksFrontier.Algebra.Homology.KFlat
 
 @[expose] public section
 
--- needed below: the cofan index `⟨(q, pp), h⟩` identifies `q + pp = i` with
--- `(q, pp) ∈ p ⁻¹' {i}`, a defeq the default transparency setting rejects
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Base change of K-flat complexes
 

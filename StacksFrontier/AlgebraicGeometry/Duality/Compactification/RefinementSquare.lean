@@ -50,8 +50,8 @@ variable {S : Scheme.{u}} {X : Over S}
 /-- A morphism of compactifications commutes with the open immersions: `j(X) ⊆ j.space` is
 carried into `k(X) ⊆ k.space`. -/
 theorem immersion_comp_homMap {j k : CompactificationOf X} (g : j ⟶ k) :
-    j.immersion ≫ Hom.map g = k.immersion := by
-  simpa [Hom.map] using congrArg (Over.forget S).map g.hom.w
+    j.immersion ≫ Hom.map g = k.immersion :=
+  congrArg (Over.forget S).map g.hom.w
 
 /-- A morphism of compactifications commutes with the structure morphisms to the base. -/
 theorem homMap_comp_toBase {j k : CompactificationOf X} (g : j ⟶ k) :

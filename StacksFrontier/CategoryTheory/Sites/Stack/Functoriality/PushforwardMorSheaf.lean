@@ -112,8 +112,8 @@ section MorPresheaf
 
 -- The domain and codomain of the chosen cartesian lifts compared below are stated through
 -- `Functor.pullbackFiber` and `StrictPullback.fiberFib`, so the instance arguments of
--- `IsHomLift` and `IsCartesian` are only found after unfolding those.
-set_option backward.isDefEq.respectTransparency false
+-- `IsHomLift` and `IsCartesian` are only found after unfolding those; each declaration below
+-- that needs this carries `set_option backward.isDefEq.respectTransparency false in`.
 
 variable {u : 𝒞 ⥤ 𝒟} {p : 𝒮 ⥤ 𝒟} [p.IsFibered]
 
@@ -220,6 +220,7 @@ noncomputable def morSectionFibEquiv {U : 𝒞} (x y : (structureFunctor u p).Fi
     apply Functor.Fiber.hom_ext
     simp [Functor.Fiber.fiberInclusion]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The presheaf `Mor(x, y)` on `𝒞/U` of the pushforward `u^p𝒮` is the presheaf `Mor(x, y)` on
 `𝒟/u(U)` of `p` restricted along `Over.post u : 𝒞/U ⥤ 𝒟/u(U)`, up to the universe lift forced by
 the fact that a morphism of `u^p𝒮` is a pair. This is the analogue of

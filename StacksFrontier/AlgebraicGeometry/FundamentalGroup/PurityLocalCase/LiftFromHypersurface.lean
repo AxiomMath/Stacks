@@ -161,7 +161,7 @@ private lemma henselianPair_of_isAdicComplete (A : Type u) [CommRing A] (I : Ide
   obtain ⟨α, hroot, hα⟩ := HenselianRing.is_henselian f hf 1 hf1 hder
   refine ⟨α, ⟨hα, hroot⟩, ?_⟩
   intro β hβ
-  obtain ⟨k, hk⟩ := f.binomExpansion α (β - α)
+  obtain ⟨k, hk⟩ := f.binom_expansion α (β - α)
   rw [add_sub_cancel] at hk
   rw [Polynomial.IsRoot] at hroot hβ
   rw [hroot, hβ.2, zero_add] at hk

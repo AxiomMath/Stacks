@@ -328,7 +328,7 @@ def swapTwo : gradedPiece R 2 M →ₗ[R] gradedPiece R 2 M :=
 theorem coe_swapTwo_mulTwo (x y : gradedPiece R 1 M) :
     (swapTwo (mulTwo (x ⊗ₜ[R] y)) : TensorAlgebra R M) = (y : TensorAlgebra R M) * x := by
   rw [swapTwo]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     TensorProduct.comm_tmul]
   exact coe_powRangeMulEquivOfEq_tmul _ y x
 
@@ -413,7 +413,7 @@ theorem relMap_mulOuter {i j k : ℕ} (h : i + 2 + j = k) (u : gradedPiece R i M
       mulOuter h (u ⊗ₜ[R] (mulInner j (LinearMap.rTensor (gradedPiece R j M) altTwo
         ((mulInner j).symm z)))) := by
   rw [relMap]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     LinearMap.lTensor_tmul]
 
 /-- `relMap` sends `u · w · v` to `u · altTwo w · v`. -/

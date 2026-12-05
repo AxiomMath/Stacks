@@ -106,6 +106,8 @@ theorem isH0BijectiveAt_mk_iff {k : Type u} [Field k] (hk : B.Contains (Spec (.o
     X.IsH0BijectiveAt { carrier := k, contained := hk, toBase := t.hom, value := val } ↔
       Function.Bijective (algebraMap k (Space.globalFunctions B (Spec (.of k)) hk
         ((OverShriek.relocalizeRestrict m).obj (restrictAffineOpen X W)))) := by
+  let p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj :=
+    { carrier := k, contained := hk, toBase := t.hom, value := val }
   subst hval ht
   have hF := Space.isAlgebraicSpace_restrictedFibre B integerBase hZ X.toBase.hom X.total.property
     (schemeSpace X.base).property hk (m ≫ affineOpenToBase X W)
@@ -119,7 +121,7 @@ theorem isH0BijectiveAt_mk_iff {k : Type u} [Field k] (hk : B.Contains (Spec (.o
     (affineOpenToBase X W) m (Space.affineOpenSpecSiteHom B integerBase hZ X.base W)
   refine Iff.trans ?_ (Space.bijective_algebraMap_globalFunctions_congr B hF hG e)
   exact (Space.bijective_algebraMap_fibreOverFieldValuedPoint_iff B integerBase hZ
-    X.toBase.hom _ X.total.property (schemeSpace X.base).property).symm
+    X.toBase.hom p X.total.property (schemeSpace X.base).property).symm
 
 /-- **A field-valued point whose point lies in an affine open factors through it**, and its fibre
 is then a fibre of the restriction of the family to the affine open. -/

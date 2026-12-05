@@ -157,7 +157,6 @@ theorem exists_finiteSubextension_schemePullbackClass_eq (X : Over (Spec (.of k)
       c.π.app i ≫ pullback.snd (spectrumMap k E) X.hom =
         pullback.snd (spectrumMap k K) X.hom := by
     dsimp [c, fextPullbackCone, fextPullbackDiagram, fextOverCone, fextOverDiagram]
-    simp only [Over.pullback_map_left, Over.homMk_left]
     exact ⟨pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   have hKfst : eK.hom ≫ pullback.fst (spectrumMap k K) X.hom =
       pullback.snd X.hom (spectrumMap k K) := pullbackSymmetry_hom_comp_fst ..

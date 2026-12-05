@@ -361,7 +361,7 @@ theorem isIso_tensorPullbackComplexNatTrans_app_of_isStrictlyLE
     tensorPullbackComplexComparison, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app]
   repeat' (first | exact h2 | apply IsIso.comp_isIso' | apply Functor.map_isIso |
-    exact Iso.isIso_inv ((Functor.associator _ _ _).app _) | infer_instance)
+    exact Iso.isIso_inv ((Functor.associator _ _ _).app _))
 
 variable {f G} in
 /-- **`𝒢^• ⊗^L Lf^*(ℱ[0]) ≅ 𝒢^• ⊗ f^*ℱ`** for `𝒢^•` bounded with terms flat over `Y`, at every

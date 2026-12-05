@@ -150,7 +150,8 @@ theorem Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion
   have hrestr : ((q.isoImage V).hom ⁻¹ᵁ ((q ''ᵁ V).ι ⁻¹ᵁ U)).ι =
       ((q.isoImage V).hom ∣_ ((q ''ᵁ V).ι ⁻¹ᵁ U)) ≫ ((q ''ᵁ V).ι ⁻¹ᵁ U).ι ≫
         (q.isoImage V).inv := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, Iso.hom_inv_id,
+      Category.comp_id]
   rw [hrestr]
   infer_instance
 

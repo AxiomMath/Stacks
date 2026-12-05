@@ -153,11 +153,11 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (D : DescentSituation B S hS hZ I)
 
 /-- The inclusion of the stages at or beyond the chosen index into the index set. -/
-abbrev stagesInclusion : D.Stages ⥤ I := (Subtype.mono_coe fun i => D.base ≤ i).functor
+abbrev stagesInclusion : D.Stages ⥤ I := (Subtype.val_monotone fun i => D.base ≤ i).functor
 
 /-- The inclusion of the stages into the index set is a final functor. -/
 instance stagesInclusion_final : (stagesInclusion D).Final := by
-  refine (Monotone.final_functor_iff (Subtype.mono_coe fun i => D.base ≤ i)).2 fun k => ?_
+  refine (Monotone.final_functor_iff (Subtype.val_monotone fun i => D.base ≤ i)).2 fun k => ?_
   obtain ⟨m, h₀, hk⟩ := exists_ge_ge D.base k
   exact ⟨⟨m, h₀⟩, hk⟩
 

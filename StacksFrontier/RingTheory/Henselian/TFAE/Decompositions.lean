@@ -383,7 +383,7 @@ private theorem item11_imp_item12 : Item11 R → Item12 R := by
     ext x
     simp
   let β : ResidueField R ≃ₐ[R] (maximalIdeal R).ResidueField :=
-    AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hkerres.symm).trans
+    AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hkerres.symm).trans
       (RingHom.quotientKerEquivOfSurjective hsurjres)) (fun _ => rfl)
   let Φ : (ResidueField R ⊗[R] B) ≃ₐ[R] (maximalIdeal R).Fiber B :=
     Algebra.TensorProduct.congr β AlgEquiv.refl

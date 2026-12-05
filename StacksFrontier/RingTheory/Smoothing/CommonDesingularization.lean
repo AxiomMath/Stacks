@@ -84,7 +84,7 @@ private theorem smoothAt_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRin
   let W := Localization.Away (h * gT)
   let : Algebra T W := inferInstance
   let e : W ≃ₐ[T] T₁ := IsLocalization.algEquiv (Submonoid.powers (h * gT)) W T₁
-  let eR : W ≃ₐ[R] T₁ := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (by
+  let eR : W ≃ₐ[R] T₁ := AlgEquiv.ofCommutes e.toRingEquiv (by
     intro r
     change e (algebraMap T W (algebraMap R T r)) = algebraMap T T₁ (algebraMap R T r)
     exact e.commutes (algebraMap R T r))

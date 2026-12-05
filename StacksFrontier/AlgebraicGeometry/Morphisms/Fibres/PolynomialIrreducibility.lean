@@ -6,6 +6,7 @@ public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 public import Mathlib.Data.Finsupp.Interval
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Localization
 public import Mathlib.RingTheory.Nullstellensatz
 public import StacksCore.Tactic.StacksAttribute

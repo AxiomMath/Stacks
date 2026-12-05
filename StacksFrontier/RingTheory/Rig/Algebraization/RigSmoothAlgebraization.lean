@@ -467,7 +467,7 @@ private theorem exists_approximated_presentation
   have hJgen : Jgen = JQ.map completionEquiv.symm.toRingHom := by
     dsimp only [Jgen, JQ, JH]
     rw [Ideal.map_span, Ideal.map_span, ← hgenSet]
-  let eCP : P ≃ₐ[A] Q := AlgEquiv.ofRingEquiv (f := completionEquiv) hcompletionAlgebra
+  let eCP : P ≃ₐ[A] Q := AlgEquiv.ofCommutes completionEquiv hcompletionAlgebra
   let ePQ : (P ⧸ Jgen) ≃ₐ[A] (Q ⧸ JQ) :=
     (Ideal.quotientEquivAlg JQ Jgen eCP.symm hJgen).symm
   have hIRH : IR.map (algebraMap R H) = I.map (algebraMap A H) := by
@@ -491,7 +491,7 @@ private theorem exists_approximated_presentation
   let eHQH := adicCompletionQuotientAlgEquiv IH JH
   let eHQ : (Q ⧸ JQ) ≃ₐ[A]
       AdicCompletion (IH.map (algebraMap H (H ⧸ JH))) (H ⧸ JH) :=
-    AlgEquiv.ofRingEquiv (f := eHQH.toRingEquiv) fun c => by
+    AlgEquiv.ofCommutes eHQH.toRingEquiv fun c => by
       calc
         eHQH (algebraMap A (Q ⧸ JQ) c)
             = eHQH (algebraMap H (Q ⧸ JQ) (algebraMap A H c)) := by

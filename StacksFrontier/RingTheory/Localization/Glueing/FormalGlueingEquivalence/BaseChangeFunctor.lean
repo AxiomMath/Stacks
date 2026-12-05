@@ -28,7 +28,6 @@ namespace FormalGlueing
 universe u v x w
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory TensorProduct
 open scoped ChangeOfRings
 
@@ -99,7 +98,7 @@ private theorem cechTransportEquiv_naturality
     (LocalizedModule.mkLinearMap _ L)
     ((LocalizedModule.mkLinearMap (Cech.cechSub f s) N).baseChange B)
   ext z
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     FormalGlueing.localizedMap_mk, cechTransportEquiv_mk]
   rw [h]
   generalize e z = y
@@ -139,12 +138,12 @@ private theorem cechTransportEquiv_iterated
   apply cech_ext _ Finset.subset_union_left
   ext z
   apply (cechTransportEquiv B f e (s ∪ t)).injective
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     FormalGlueing.iterated_mk, cechTransportEquiv_mk]
   generalize e z = y
   induction y using TensorProduct.inductionOn with
   | add y y' hy hy' => simpa only [map_add] using congrArg₂ (· + ·) hy hy'
-  | tmul b m => simp only [LinearMap.baseChange_tmul, LinearEquiv.coe_coe,
+  | tmul b m => simp only [LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap,
       FormalGlueing.iterated_mk]
 
 private theorem cechTransportEquiv_congr
@@ -175,7 +174,7 @@ private theorem cechTransportEquiv_iterated_symm
         (cechTransportEquiv B f e (s ∪ t) z) := by
   have h := LinearMap.congr_fun (cechTransportEquiv_iterated B f e c d s t)
     ((d.iterated L s t).symm z)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h
   rw [h]
   change _ = (AlgebraTensorModule.congr (LinearEquiv.refl B B) (c.iterated M s t)).symm
     ((AlgebraTensorModule.congr (LinearEquiv.refl B B) (c.iterated M s t)) _)
@@ -228,7 +227,7 @@ private theorem baseChangeAlphaIJ_cocycle
   dsimp only [f'] at hc hn
   apply (LinearMap.cancel_left (E k ({j} ∪ {i})).injective).mp
   ext z
-  dsimp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  dsimp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   change E k ({j} ∪ {i}) _ = E k ({j} ∪ {i}) _
   simp only [hi, hs, hc, hn]
   have h := LinearMap.congr_fun (congrArg (LinearMap.baseChange B) (X.cocycle i j k))
@@ -314,7 +313,7 @@ private theorem baseChangeAlpha_compatibility
         (genericLocalizationEquiv S B (f j) X.generic (LocalizedModule.mkLinearMap _ _
           (t ⊗ₜ[S, Algebra.TensorProduct.includeLeftRingHom] m))))
     simp only [genericLocalizationEquiv_mk, TensorProduct.map_tmul, LinearMap.id_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     exact congrArg (fun z ↦ t ⊗ₜ[S] z) (X.alpha_compatibility i j m)
 
 
@@ -718,7 +717,7 @@ private noncomputable def baseChangeMap
               (coefficient ⊗ₜ[targetRing, Algebra.TensorProduct.includeLeftRingHom] morphism.generic
                 original))) = _
       rw [genericLocalizationEquiv_mk, genericLocalizationEquiv_mk]
-      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe]
+      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap]
       convert congrArg (fun value =>
         (show targetRing ⊗[baseRing] extensionRing from coefficient) ⊗ₜ[targetRing] value)
         (morphism.alpha_compatibility index original) using 1
@@ -749,7 +748,7 @@ private noncomputable def baseChangeMap
         {index}).injective
       rw [baseChangeAlphaIJ_commutes, localOverlapEquiv_naturality, baseChangeAlphaIJ_commutes,
         awayTensorEquiv_symm_map, localOverlapEquiv_mk_tensor, localOverlapEquiv_mk_tensor]
-      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe,
+      simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
         LinearMap.baseChange_tmul]
       exact congrArg (fun value => coefficient ⊗ₜ[baseRing] value)
         (morphism.alphaIJ_compatibility index otherIndex original)

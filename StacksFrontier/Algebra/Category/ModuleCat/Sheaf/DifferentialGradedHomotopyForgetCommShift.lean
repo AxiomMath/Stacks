@@ -161,23 +161,22 @@ private theorem comp_map_shiftFunctorAdd'_inv {C D : Type*} [Category* C] [Categ
   dsimp only [Functor.comp_obj]
   simp only [CategoryTheory.Functor.map_id, Category.id_comp]
 
-/-- Forgetting the action of an image under the localization functor `K(Mod(A, d)) ⥤ D(A, d)` is
-forgetting it on the homotopy category. -/
-private theorem derivedForget_map_toDerivedCategory_map'' {Z Z' : HomotopyCategory.{u, u, u} A}
-    (f : Z ⟶ Z') :
-    (derivedForget.{w} A).map ((toDerivedCategory A).map f) = (homotopyForget.{w} A).map f := by
-  have h := Functor.congr_hom (toDerivedCategory_comp_derivedForget.{w} A) f
-  refine h.trans ?_
-  change 𝟙 _ ≫ (homotopyForget.{w} A).map f ≫ 𝟙 _ = (homotopyForget.{w} A).map f
-  rw [Category.id_comp, Category.comp_id]
-
+/-- Forgetting the action on the connecting morphism, with the translation moved past the
+forgetful functor and the ends identified with the underlying complexes by
+`Localization.Lifting.iso`, followed by the transport to a translate `Z[1][1] ≅ Z[2]`. -/
 private theorem derivedForget_assemble
     {S : ShortComplex (DifferentialGradedModule.{u, u, u} A)} (hS : S.ShortExact)
     {Z : HomotopyCategory.{u, u, u} A}
     (e : (HomotopyCategory.quotient A).obj S.X₁ = Z⟦(1 : ℤ)⟧) :
-    (derivedForget.{w} A).map (shortExactδTranslate hS ≫
+    ((Localization.Lifting.iso (toDerivedCategory A) (quasiIsomorphisms A)
+          (homotopyForget.{w} A) (derivedForget.{w} A)).inv.app
+          ((HomotopyCategory.quotient A).obj S.X₃) ≫
+        (derivedForget.{w} A).map (shortExactδTranslate hS ≫
           ((toDerivedCategory A).commShiftIso (1 : ℤ)).inv.app
             ((HomotopyCategory.quotient A).obj S.X₁)) ≫
+        (Localization.Lifting.iso (toDerivedCategory A) (quasiIsomorphisms A)
+          (homotopyForget.{w} A) (derivedForget.{w} A)).hom.app
+          (((HomotopyCategory.quotient A).obj S.X₁)⟦(1 : ℤ)⟧)) ≫
         (homotopyForget.{w} A).map ((eqToHom e)⟦(1 : ℤ)⟧') ≫
         (homotopyForget.{w} A).map
           ((shiftFunctorAdd' (HomotopyCategory.{u, u, u} A) (1 : ℤ) 1 2 (by norm_num)).inv.app Z) ≫
@@ -187,9 +186,11 @@ private theorem derivedForget_assemble
         (((homotopyForget.{w} A).commShiftIso (1 : ℤ)).hom.app Z)⟦(1 : ℤ)⟧' ≫
         (shiftFunctorAdd' (DerivedCategory _) (1 : ℤ) 1 2 (by norm_num)).inv.app
           ((homotopyForget.{w} A).obj Z) := by
-  refine (comp_map_shiftFunctorAdd'_inv (homotopyForget.{w} A) e _).trans ?_
-  rw [homotopyForget_commShiftIso_hom_app, ← derivedForget_map_shortExactδTranslate hS]
-  rfl
+  refine (comp_map_shiftFunctorAdd'_inv (homotopyForget.{w} A) e _).trans
+    (congrArg (· ≫ _) ?_)
+  simp only [Category.assoc]
+  rw [homotopyForget_commShiftIso_hom_app]
+  exact derivedForget_map_shortExactδTranslate hS
 
 /-- **The connecting morphism of a short exact sequence `0 → K → L → M → 0` of right differential
 graded modules, read as a morphism `M ⟶ P[2]` of `D(A, d)`** when `K` is identified with a
@@ -209,15 +210,23 @@ noncomputable def shortExactδTwo {S : ShortComplex (DifferentialGradedModule.{u
 
 /-- **Forgetting the action on the connecting morphism landing in the translate by two** gives the
 connecting morphism `M ⟶ K[1]` of the underlying short exact sequence of complexes, followed by the
-identification `K[1] ≅ P[1][1] ≅ P[2]` in `D(O)`. -/
+identification `K[1] ≅ P[1][1] ≅ P[2]` in `D(O)`. The two ends are identified with the underlying
+complexes by `Localization.Lifting.iso`, the isomorphism
+`toDerivedCategory A ⋙ derivedForget A ≅ homotopyForget A`. -/
 theorem derivedForget_map_shortExactδTwo
     {S : ShortComplex (DifferentialGradedModule.{u, u, u} A)} (hS : S.ShortExact)
     (P : DifferentialGradedModule.{u, u, u} A)
     (e : (HomotopyCategory.quotient A).obj S.X₁ = ((HomotopyCategory.quotient A).obj P)⟦(1 : ℤ)⟧)
     (hX : S.X₁.complex = P.complex⟦(1 : ℤ)⟧) :
-    (derivedForget.{w} A).map (shortExactδTwo A hS P e ≫
+    (Localization.Lifting.iso (toDerivedCategory A) (quasiIsomorphisms A)
+        (homotopyForget.{w} A) (derivedForget.{w} A)).inv.app
+        ((HomotopyCategory.quotient A).obj S.X₃) ≫
+      (derivedForget.{w} A).map (shortExactδTwo A hS P e ≫
         ((toDerivedCategory A).commShiftIso (2 : ℤ)).inv.app
           ((HomotopyCategory.quotient A).obj P)) ≫
+      (Localization.Lifting.iso (toDerivedCategory A) (quasiIsomorphisms A)
+        (homotopyForget.{w} A) (derivedForget.{w} A)).hom.app
+        (((HomotopyCategory.quotient A).obj P)⟦(2 : ℤ)⟧) ≫
       eqToHom (congrArg DerivedCategory.Q.obj
         (HomotopyCategory.shiftFunctor_obj_complex A 2 P)) ≫
       (DerivedCategory.Q.commShiftIso (2 : ℤ)).hom.app P.complex =
@@ -226,6 +235,8 @@ theorem derivedForget_map_shortExactδTwo
       ((DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app P.complex)⟦(1 : ℤ)⟧' ≫
       (shiftFunctorAdd' (DerivedCategory _) (1 : ℤ) 1 2 (by norm_num)).inv.app
         (DerivedCategory.Q.obj P.complex) := by
+  let α := Localization.Lifting.iso (toDerivedCategory A) (quasiIsomorphisms A)
+    (homotopyForget.{w} A) (derivedForget.{w} A)
   have hc1P := homotopyForget_commShiftIso_hom_app A 1 P
   have hc2P := homotopyForget_commShiftIso_hom_app A 2 P
   have hE : (homotopyForget.{w} A).map (eqToHom e) ≫
@@ -234,15 +245,19 @@ theorem derivedForget_map_shortExactδTwo
         (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app P.complex := by
     rw [hc1P, eqToHom_map, eqToHom_map]
     exact eqToHom_trans_assoc _ _ _
-  have hL : (derivedForget.{w} A).map (shortExactδTwo A hS P e ≫
+  have hL : α.inv.app ((HomotopyCategory.quotient A).obj S.X₃) ≫
+      (derivedForget.{w} A).map (shortExactδTwo A hS P e ≫
         ((toDerivedCategory A).commShiftIso (2 : ℤ)).inv.app
           ((HomotopyCategory.quotient A).obj P)) ≫
+      α.hom.app (((HomotopyCategory.quotient A).obj P)⟦(2 : ℤ)⟧) ≫
       eqToHom (congrArg DerivedCategory.Q.obj
         (HomotopyCategory.shiftFunctor_obj_complex A 2 P)) ≫
       (DerivedCategory.Q.commShiftIso (2 : ℤ)).hom.app P.complex =
-      (derivedForget.{w} A).map (shortExactδTranslate hS ≫
-        ((toDerivedCategory A).commShiftIso (1 : ℤ)).inv.app
-          ((HomotopyCategory.quotient A).obj S.X₁)) ≫
+      (α.inv.app ((HomotopyCategory.quotient A).obj S.X₃) ≫
+        (derivedForget.{w} A).map (shortExactδTranslate hS ≫
+          ((toDerivedCategory A).commShiftIso (1 : ℤ)).inv.app
+            ((HomotopyCategory.quotient A).obj S.X₁)) ≫
+        α.hom.app (((HomotopyCategory.quotient A).obj S.X₁)⟦(1 : ℤ)⟧)) ≫
         (homotopyForget.{w} A).map ((eqToHom e)⟦(1 : ℤ)⟧') ≫
         (homotopyForget.{w} A).map ((shiftFunctorAdd' (HomotopyCategory.{u, u, u} A)
           (1 : ℤ) 1 2 (by norm_num)).inv.app ((HomotopyCategory.quotient A).obj P)) ≫
@@ -264,14 +279,24 @@ theorem derivedForget_map_shortExactδTwo
         (DerivedCategory.Q.commShiftIso (2 : ℤ)).hom.app P.complex =
         ((homotopyForget.{w} A).commShiftIso (2 : ℤ)).hom.app
           ((HomotopyCategory.quotient A).obj P) := hc2P.symm
-    refine (congrArg (fun t => _ ≫ t) h2').trans ?_
-    refine (congrArg (fun t => (derivedForget.{w} A).map t ≫ _) hg).trans ?_
-    refine (congrArg (· ≫ _) (Functor.map_comp _ _ _)).trans ?_
-    refine (Category.assoc _ _ _).trans ?_
-    refine congrArg (fun t => _ ≫ t) ?_
-    refine (congrArg (· ≫ _) (derivedForget_map_toDerivedCategory_map'' A _)).trans ?_
-    refine (congrArg (· ≫ _) (Functor.map_comp _ _ _)).trans ?_
-    exact Category.assoc _ _ _
+    have key : (derivedForget.{w} A).map (shortExactδTwo A hS P e ≫
+        ((toDerivedCategory A).commShiftIso (2 : ℤ)).inv.app
+          ((HomotopyCategory.quotient A).obj P)) ≫
+        α.hom.app (((HomotopyCategory.quotient A).obj P)⟦(2 : ℤ)⟧) =
+        (derivedForget.{w} A).map (shortExactδTranslate hS ≫
+          ((toDerivedCategory A).commShiftIso (1 : ℤ)).inv.app
+            ((HomotopyCategory.quotient A).obj S.X₁)) ≫
+          α.hom.app (((HomotopyCategory.quotient A).obj S.X₁)⟦(1 : ℤ)⟧) ≫
+          (homotopyForget.{w} A).map ((eqToHom e)⟦(1 : ℤ)⟧' ≫
+            (shiftFunctorAdd' (HomotopyCategory.{u, u, u} A) (1 : ℤ) 1 2 (by norm_num)).inv.app
+              ((HomotopyCategory.quotient A).obj P)) := by
+      rw [hg, Functor.map_comp (derivedForget.{w} A) _ ((toDerivedCategory A).map _),
+        Category.assoc]
+      exact congrArg (_ ≫ ·) (α.hom.naturality _)
+    refine (congrArg (fun t => _ ≫ _ ≫ _ ≫ t) h2').trans ?_
+    refine (congrArg (_ ≫ ·) ((reassoc_of% key) _)).trans ?_
+    refine (congrArg (fun t => _ ≫ _ ≫ _ ≫ t) (Functor.map_comp_assoc _ _ _ _)).trans ?_
+    exact ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm
   have hE' := congrArg (fun f => (shiftFunctor (DerivedCategory
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (1 : ℤ)).map f) hE
   simp only [Functor.map_comp] at hE'

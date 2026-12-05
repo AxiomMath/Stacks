@@ -112,7 +112,7 @@ def specStalkSectionsAlgEquiv (η : genericPoints X) {U : X.Opens} (hηU : η.va
   have hcomm : (X.fromSpecStalk η.val).app U ≫ θ.hom = X.presheaf.germ U η.val hηU := by
     rw [← fromSpecStalk_appLE_germ X U η.val hηU htop.ge]
     rfl
-  exact AlgEquiv.ofRingEquiv (f := θ.commRingCatIsoToRingEquiv)
+  exact AlgEquiv.ofCommutes θ.commRingCatIsoToRingEquiv
     fun a ↦ ConcreteCategory.congr_hom hcomm a
 
 /-! ### The affine computation -/

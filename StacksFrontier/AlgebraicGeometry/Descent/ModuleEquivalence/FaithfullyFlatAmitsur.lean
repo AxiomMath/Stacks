@@ -662,11 +662,9 @@ private def baseChangedArrowIso
   let : Algebra (ULift.{max u v} A) Y := Y.algebra
   let e₀ : X ≅ (algebraMapArrow A (ULift.{u} (A ⊗[R] A))).left :=
     @CommAlgCat.isoMk (ULift.{max u v} A) _ X (ULift.{max u v} A)
-      X.commRing inferInstance X.algebra inferInstance {
-      toRingEquiv := (Algebra.TensorProduct.rid (ULift.{v} R)
-        (ULift.{max u v} A) (ULift.{max u v} A)).toRingEquiv
-      commutes' := by
-        intro s
+      X.commRing inferInstance X.algebra inferInstance <|
+      .ofCommutes (Algebra.TensorProduct.rid (ULift.{v} R)
+        (ULift.{max u v} A) (ULift.{max u v} A)).toRingEquiv fun s => by
         simp only [X, F, f, algebraBaseChange, CommRingCat.tensorProd,
           CommRingCat.mkUnder, commAlgCatEquivUnder, algebraMapArrow]
         change ((Algebra.TensorProduct.rid (ULift.{v} R)
@@ -674,7 +672,7 @@ private def baseChangedArrowIso
             ((ULift.{max u v} A) ⊗[ULift.{v} R] (ULift.{v} R)) →+*
               (ULift.{max u v} A)).comp
                 Algebra.TensorProduct.includeLeftRingHom) s = s
-        simp }
+        simp
   have hAlg :
       (CommRingCat.instAlgebraCarrierRight
         (Under.mk (CommRingCat.ofHom
@@ -691,10 +689,8 @@ private def baseChangedArrowIso
   let e₁ : Y ≅ (algebraMapArrow A (ULift.{u} (A ⊗[R] A))).right :=
     @CommAlgCat.isoMk (ULift.{max u v} A) _ Y
       (ULift.{v} (ULift.{u} (A ⊗[R] A)))
-      Y.commRing inferInstance Y.algebra inferInstance {
-      toRingEquiv := (e.trans (baseChangedAlgebraEquivLifted R A)).toRingEquiv
-      commutes' := by
-        intro s
+      Y.commRing inferInstance Y.algebra inferInstance <|
+      .ofCommutes (e.trans (baseChangedAlgebraEquivLifted R A)).toRingEquiv fun s => by
         let : Algebra (ULift.{v} R) (ULift.{u} A) :=
           CommRingCat.instAlgebraCarrierRight
             (Under.mk (CommRingCat.ofHom
@@ -703,7 +699,7 @@ private def baseChangedArrowIso
         change (baseChangedAlgebraEquivLifted R A)
           (e (s ⊗ₜ[ULift.{v} R] (1 : ULift.{u} A))) =
             (algebraMap A (ULift.{v} (ULift.{u} (A ⊗[R] A)))) s.down
-        exact (e.trans (baseChangedAlgebraEquivLifted R A)).commutes s }
+        exact (e.trans (baseChangedAlgebraEquivLifted R A)).commutes s
   refine Arrow.isoMk e₀ e₁ ?_
   change e₀.hom ≫ (algebraMapArrow A (ULift.{u} (A ⊗[R] A))).hom = F.map f.hom ≫ e₁.hom
   rw [← cancel_epi e₀.inv]
@@ -757,12 +753,11 @@ private def algebraBaseChange_obj_algEquiv
       (CommRingCat.instAlgebraCarrierRight
         ((commAlgCatEquivUnder (.of T)).functor.obj B) : Algebra T B) = B.algebra :=
     Algebra.algebra_ext _ _ fun _ => rfl
-  exact {
-    toRingEquiv := (algebraBaseChange_obj_ringEquiv T S B)
-    commutes' := fun s => tensorProductRingEquivOfAlgebraEq_tmul T S B
+  exact .ofCommutes (algebraBaseChange_obj_ringEquiv T S B) fun s =>
+    tensorProductRingEquivOfAlgebraEq_tmul T S B
       ((CommRingCat.instAlgebraCarrierRight
         ((commAlgCatEquivUnder (.of T)).functor.obj B) : Algebra T B))
-      B.algebra hAlg s 1 }
+      B.algebra hAlg s 1
 
 private theorem algebraBaseChange_obj_algEquiv_tmul
     (T S : Type u) [CommRing T] [CommRing S] [Algebra T S]

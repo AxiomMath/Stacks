@@ -109,8 +109,6 @@ noncomputable def uliftTensorEquiv :
     letI := uliftAlgebra R B
     B ⊗[ULift.{r} R] N ≃ₗ[R] B ⊗[R] N := by
   letI := uliftAlgebra R B
-  have hsmul : ∀ (a : ULift.{r} R) (x : B), a • x = a.down • x := fun _ _ => rfl
-  haveI : SMulCommClass R (ULift.{r} R) B := ⟨fun a b x => by rw [hsmul, hsmul, smul_comm]⟩
   haveI : TensorProduct.CompatibleSMul R (ULift.{r} R) B N :=
     ⟨fun a x n => TensorProduct.smul_tmul a.down x n⟩
   haveI : TensorProduct.CompatibleSMul (ULift.{r} R) R B N :=
@@ -389,9 +387,7 @@ noncomputable def sectionsTerminalArrowIso {Z : C} (h : Z ⟶ A) :
   letI : Algebra (ULift.{r} (O.obj (op A))) (O.obj (op Z)) := sliceAlgebra O A (Over.mk h)
   Arrow.isoMk ((isInitialSliceAlgebraObj O A (⊤_ (Over A))).uniqueUpToIso
       CommAlgCat.isInitialSelf)
-    (CommAlgCat.isoMk (X := O.obj (op Z)) (Y := ULift.{r} (O.obj (op Z)))
-      { toRingEquiv := ULift.ringEquiv.symm
-        commutes' := fun _ => rfl })
+    (CommAlgCat.isoMk (X := O.obj (op Z)) (Y := ULift.{r} (O.obj (op Z))) ULift.algEquiv.symm)
     ((isInitialSliceAlgebraObj O A (⊤_ (Over A))).hom_ext _ _)
 
 variable {X : C} (hX : IsTerminal X) (M : ModuleCat.{r} (O.obj (op X)))

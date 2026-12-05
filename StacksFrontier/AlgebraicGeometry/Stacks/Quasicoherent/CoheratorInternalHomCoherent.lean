@@ -68,7 +68,7 @@ theorem bijective_liftBaseChange_of_homEquiv {A B M N KZ Mw Nw KW : Type*} [Comm
     have h : (Ew (rK k)) ∘ₗ cF.toLinearMap =
         ((cF.arrowCongr cG) ((Ez k : M →ₗ[A] N).baseChange B)) ∘ₗ cF.toLinearMap := by
       refine TensorProduct.AlgebraTensorModule.ext fun b m ↦ ?_
-      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.arrowCongr_apply, LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]
       change Ew (rK k) (rM.liftBaseChange B (b ⊗ₜ m)) = rN.liftBaseChange B (b ⊗ₜ Ez k m)
       rw [LinearMap.liftBaseChange_tmul, LinearMap.liftBaseChange_tmul, map_smul, hc]
@@ -77,7 +77,8 @@ theorem bijective_liftBaseChange_of_homEquiv {A B M N KZ Mw Nw KW : Type*} [Comm
     exact LinearMap.congr_fun h t
   have key : Ew.toLinearMap ∘ₗ rK.liftBaseChange B = Φ.toLinearMap := by
     refine TensorProduct.AlgebraTensorModule.ext fun b k ↦ ?_
-    rw [LinearMap.comp_apply, LinearMap.liftBaseChange_tmul, LinearEquiv.coe_coe, map_smul, hk]
+    rw [LinearMap.comp_apply, LinearMap.liftBaseChange_tmul, LinearEquiv.coe_toLinearMap, map_smul,
+      hk]
     change _ = (cF.arrowCongr cG) (e1 (b ⊗ₜ Ez k))
     rw [IsBaseChange.equiv_tmul, map_smul]
     rfl

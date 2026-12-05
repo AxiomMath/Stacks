@@ -457,13 +457,13 @@ private lemma realize_isSheaf (K : Sheaf (Opens.grothendieckTopology X) AddCommG
     obtain ⟨t, ht, huniq⟩ := hF.isSheafUniqueGluing_types s hc
     refine ⟨K.obj.map (eqToHom he).op t, ?_, ?_⟩
     · intro a
-      change K.obj.map (R.map (Opens.leSupr U a)).op (K.obj.map (eqToHom he).op t) = s a
+      change K.obj.map (R.map (Opens.leISup U a)).op (K.obj.map (eqToHom he).op t) = s a
       rw [← ConcreteCategory.comp_apply, ← K.obj.map_comp]
       exact ht a
     · intro t' ht'
       have ht'' : TopCat.Presheaf.IsGluing F W s (K.obj.map (eqToHom he.symm).op t') := by
         intro a
-        change K.obj.map (Opens.leSupr W a).op (K.obj.map (eqToHom he.symm).op t') = s a
+        change K.obj.map (Opens.leISup W a).op (K.obj.map (eqToHom he.symm).op t') = s a
         rw [← ConcreteCategory.comp_apply, ← K.obj.map_comp]
         exact ht' a
       have hh := congrArg (K.obj.map (eqToHom he).op) (huniq _ ht'')
@@ -847,7 +847,7 @@ private lemma closedPullback_preservesFiniteLimits :
   exact preservesFiniteLimits_of_reflects_of_preserves (closedPullback i hi) (closedPushforward i)
 end Reflector
 
-omit hExtZ hExtX hSheafZ in
+omit hExtZ hExtX hSheafZ hSheafX in
 private lemma preservesFiniteLimits_abelianSheafPushforward (i : Z ⟶ X) :
     PreservesFiniteLimits (abelianSheafPushforward.{u, w} i) := by
   let T := abelianSheafPushforward.{u, w} i

@@ -18,7 +18,7 @@ There is nothing to prove: `...SmallSite.wholeSpaceEnvelopeRingLevelEquiv_crysBa
 exactly the statement that the identification carries the structure map of the level object to
 the reduction of the structure map `Γ(S, ⊤) → D(n)`, and those two maps are the two algebra
 structures.  What the file supplies is the two `Algebra` instances in the spellings the consumer
-has, so that `AlgEquiv.ofRingEquiv` can be applied at all.
+has, so that `AlgEquiv.ofCommutes` can be applied at all.
 
 ## Main definitions
 
@@ -131,8 +131,8 @@ def wholeSpaceEnvelopeRingLevelAlgEquiv (n e : ℕ) :
   letI := levelEnvelopeAlgebra hp n
   letI := crysSectionsAlgebra
     (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e)
-  { wholeSpaceEnvelopeRingLevelEquiv hp n e with
-    commutes' := wholeSpaceEnvelopeRingLevelEquiv_crysBaseAppLE hp n e }
+  AlgEquiv.ofCommutes (wholeSpaceEnvelopeRingLevelEquiv hp n e)
+    (wholeSpaceEnvelopeRingLevelEquiv_crysBaseAppLE hp n e)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 

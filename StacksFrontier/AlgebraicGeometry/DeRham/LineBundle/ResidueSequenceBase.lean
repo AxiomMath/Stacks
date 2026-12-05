@@ -176,7 +176,7 @@ def Situation.residueBaseMap :
     D.weightZeroBaseComplex ⟶ CochainComplex.desuspend (Scheme.Hom.deRhamComplex D.f) :=
   CochainComplex.ofHom D.residueBaseF fun n => by
     rw [CochainComplex.desuspend_d, D.weightZeroBaseComplex_d]
-    exact D.residueBaseF_comm n
+    exact (D.residueBaseF_comm n).symm
 
 /-- The composite of the inclusion `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}` and the residue
 `Ω^•_{L^⋆/S,0} ⟶ Ω^•_{X/S}[-1]` is zero. -/

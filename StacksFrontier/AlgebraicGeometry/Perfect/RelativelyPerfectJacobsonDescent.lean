@@ -91,9 +91,10 @@ theorem hasTorAmplitudeCanonical_derivedStalk_of_affineChart [Flat f]
   have : Module.Flat R Γ(X, V) := flat_chartHom f hV
   have : Algebra.FinitePresentation R Γ(X, V) := finitePresentation_chartHom f hV
   let presentation : MvPolynomial (Fin d) R →ₐ[R] Γ(X, V) :=
-    ⟨ψ, fun r => by
-      rw [show algebraMap R Γ(X, V) = chartHom f V from rfl, ← hψC]
-      simp [MvPolynomial.algebraMap_eq]⟩
+    { ψ with
+      commutes' r := by
+        rw [show algebraMap R Γ(X, V) = chartHom f V from rfl, ← hψC]
+        simp [MvPolynomial.algebraMap_eq] }
   let ι : Spec (CommRingCat.of Γ(X, V)) ⟶ X := hV.fromSpec
   have : IsOpenImmersion ι := inferInstanceAs (IsOpenImmersion hV.fromSpec)
   have hι := fromSpec_comp_eq_specMap_chartHom f hV

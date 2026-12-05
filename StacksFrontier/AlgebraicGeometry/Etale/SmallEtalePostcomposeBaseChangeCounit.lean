@@ -139,14 +139,11 @@ public theorem baseChangeLocalizationIsoStar_inv_app_left_comp_counit (W : Small
         Over.Hom.left
           ((localizationEquivalence B X hX U).counit.app ((Over.star U).obj W)) = 𝟙 _ :=
       Over.inv_left_hom_left _
-    have hfin : Over.Hom.left
-          ((localizationEquivalence B X hX U).counitIso.inv.app ((Over.star U).obj W)) ≫
-        Over.Hom.left
-          ((localizationEquivalence B X hX U).counit.app ((Over.star U).obj W)) ≫
-            (Over.forgetAdjStar U).counit.app W = (Over.forgetAdjStar U).counit.app W := by
-      rw [← Category.assoc, hc, Category.id_comp]
-    simpa [postcomposeStarAdjunction, Over.forgetAdjStar_counit_app, eqToHom_refl, -cancelIso]
-      using hfin
+    have hcounit : (postcomposeStarAdjunction B X hX U).counit.app W =
+        Over.Hom.left ((localizationEquivalence B X hX U).counit.app ((Over.star U).obj W)) ≫
+          (Over.forgetAdjStar U).counit.app W :=
+      (Category.id_comp _).trans (Adjunction.comp_counit_app _ _ W)
+    rw [hcounit, ← Category.assoc, hc, Category.id_comp, Over.forgetAdjStar_counit_app]
   have h4 : (Over.Hom.left
         ((localizationEquivalence B X hX U).counitIso.inv.app ((Over.star U).obj W)) ≫
       Over.Hom.left ((localizationEquivalence B X hX U).functor.map

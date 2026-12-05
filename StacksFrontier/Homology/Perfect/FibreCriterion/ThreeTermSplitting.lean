@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.Smooth.Local
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import StacksFrontier.Homology.Perfect.Basic

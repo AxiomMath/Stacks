@@ -58,7 +58,7 @@ def globalFunctionsYonedaAlgEquiv (V : BigFppfOver B (Spec (.of A)) hA) :
     globalFunctions B (Spec (.of A)) hA (yoneda.obj V) ≃ₐ[A]
       Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V, ⊤) :=
   letI := siteObjSectionsAlgebra A V
-  AlgEquiv.ofRingEquiv (f := globalFunctionsYonedaRingEquiv B (Spec (.of A)) hA V) fun _ => rfl
+  AlgEquiv.ofCommutes (globalFunctionsYonedaRingEquiv B (Spec (.of A)) hA V) fun _ => rfl
 
 /-- Global sections of the structure module of a represented algebraic space, evaluated at the
 identity chart: the global functions of the representing scheme. -/
@@ -68,8 +68,12 @@ def unitSectionsYonedaLinearEquiv (V : BigFppfOver B (Spec (.of A)) hA) :
       (yonedaSpace B (Spec (.of A)) hA V).property).obj (SheafOfModules.unit _) ≃ₗ[A]
       Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V, ⊤) :=
   letI := siteObjSectionsAlgebra A V
+  -- Not `AlgEquiv.toLinearEquiv`: it reads the `AddCommMonoid` of `globalFunctions` off a
+  -- `NonUnitalNonAssocSemiring` instance, which is not instance-reducibly the one under the
+  -- module of `globalFunctionsAlgebra`, so its `Module` argument is not found.
   (unitSectionsLinearEquivGlobalFunctions A (yonedaSpace B (Spec (.of A)) hA V)).trans
-    (globalFunctionsYonedaAlgEquiv A V).toLinearEquiv
+    ((globalFunctionsYonedaAlgEquiv A V).toAddEquiv.toLinearEquiv
+      (map_smul (globalFunctionsYonedaAlgEquiv A V)))
 
 /-- `unitSectionsYonedaLinearEquiv` sends a global section to its value at the identity chart. -/
 theorem unitSectionsYonedaLinearEquiv_apply (V : BigFppfOver B (Spec (.of A)) hA)

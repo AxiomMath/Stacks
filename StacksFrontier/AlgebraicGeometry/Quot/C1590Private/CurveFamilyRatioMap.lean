@@ -318,7 +318,7 @@ theorem smul_modulePullbackChartSection_injective {X Y : AlgebraicSpaces B S hS}
         e.symm.toLinearMap
             (TensorProduct.tmul (chartRing B S hS Y.obj Y.property d.V) c b)) = c := by
     intro c
-    rw [LinearMap.lTensor_tmul, LinearEquiv.coe_coe, he, TensorProduct.rid_tmul, one_smul]
+    rw [LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap, he, TensorProduct.rid_tmul, one_smul]
   exact (hr a).symm.trans (h2.trans (hr a'))
 
 section AffineSpace

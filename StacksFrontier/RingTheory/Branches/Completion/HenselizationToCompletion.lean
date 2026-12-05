@@ -508,7 +508,7 @@ private theorem eq_of_isRoot_of_sub_mem_maximalIdeal
     {R : Type*} [CommRing R] [IsLocalRing R] (p : Polynomial R) (a b : R)
     (ha : p.eval a = 0) (hb : p.eval b = 0)
     (hu : IsUnit (p.derivative.eval a)) (h : b - a ∈ maximalIdeal R) : a = b := by
-  obtain ⟨k, hk⟩ := p.binomExpansion a (b - a)
+  obtain ⟨k, hk⟩ := p.binom_expansion a (b - a)
   rw [add_sub_cancel, hb, ha, zero_add] at hk
   have hz : (b - a) * (p.derivative.eval a + k * (b - a)) = 0 := by
     rw [hk]; ring

@@ -416,8 +416,6 @@ private theorem pullbackAlpha_canonical_one_tmul (M : ModuleCat.{max u v w} R) (
   change overlapToTensor S f _ ((canonicalPullbackComparison S f).hom.app M _) = _
   rw [squareComparison_one_tmul, overlapToTensor_one_tmul]
 
-set_option maxHeartbeats 800000 in
--- Elaborating the two scalar-restriction compatibility diagrams needs a larger budget.
 private noncomputable def canonicalDatumComparison (M : ModuleCat.{max u v w} R) :
     (pullbackToGlue S f).obj ((canonicalPullbackFunctor S f).obj M) ⟶
       canonicalDatum S (fun _ : Fin 1 => f) M where

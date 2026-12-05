@@ -167,7 +167,7 @@ def cotangentComplexDerived_iso_fundamentalVertex₁_diagonal
     cotangentComplexDerived.{u, u} A (CommAlgCat.of A B) ≅
       fundamentalVertex₁.{u, u} B (B ⊗[A] B) B :=
   (totalDerivedExtensionScalarsId.{u, u} B).app _ ≪≫
-    eqToIso (by rw [algebraMap_diagonalAlgebra_comp_includeRight A B]; rfl) ≪≫
+    eqToIso (by rw [algebraMap_diagonalAlgebra_comp_includeRight A B]) ≪≫
     ((totalDerivedExtensionScalarsComp.{u, u}
       (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := B)).toRingHom
       (algebraMap (B ⊗[A] B) B)).app _).symm ≪≫

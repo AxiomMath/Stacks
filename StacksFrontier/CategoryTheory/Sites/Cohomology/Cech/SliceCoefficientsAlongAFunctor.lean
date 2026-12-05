@@ -197,7 +197,7 @@ include he in
 noncomputable def sliceCechComplexMap :
     sliceCechComplex (E.map u) Q ⟶ sliceCechComplex E P :=
   CochainComplex.ofHom (fun n ↦ sliceCechComplexMapDegree u E P Q K e hK n)
-    (sliceCechComplexMapDegree_comm u E P Q K e he hK)
+    (fun n ↦ (sliceCechComplexMapDegree_comm u E P Q K e he hK n).symm)
 
 include he in
 /-- The comparison morphism is invertible as soon as every comparison map of iterated fibre

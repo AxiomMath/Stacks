@@ -121,8 +121,8 @@ private noncomputable def monicRelationPolynomialCoeffEquiv {R : Type u} [CommRi
     Polynomial (MvPolynomial (Fin n) R ⧸ monicRelationIdeal P) ≃ₐ[R]
       Polynomial (MvPolynomial (Fin n) R) ⧸
         Ideal.map Polynomial.C (monicRelationIdeal P) := by
-  refine AlgEquiv.ofRingEquiv
-    (f := Ideal.polynomialQuotientEquivQuotientPolynomial (monicRelationIdeal P)) fun r ↦ ?_
+  refine AlgEquiv.ofCommutes
+    (Ideal.polynomialQuotientEquivQuotientPolynomial (monicRelationIdeal P)) fun r ↦ ?_
   change Ideal.polynomialQuotientEquivQuotientPolynomial (monicRelationIdeal P)
       (Polynomial.C (algebraMap R (MvPolynomial (Fin n) R ⧸ monicRelationIdeal P) r)) =
     Ideal.Quotient.mk (Ideal.map Polynomial.C (monicRelationIdeal P))

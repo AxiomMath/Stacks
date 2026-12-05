@@ -92,7 +92,8 @@ instance geIndex_isDirected (i₀ : I) : IsDirected {i : I // i₀ ≤ i} (· �
   exact ⟨⟨k, a.property.trans hak⟩, hak, hbk⟩⟩
 
 /-- The inclusion of `{i ∈ I | i₀ ≤ i}`. -/
-abbrev geIncl (i₀ : I) : {i : I // i₀ ≤ i} ⥤ I := (Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor
+abbrev geIncl (i₀ : I) : {i : I // i₀ ≤ i} ⥤ I :=
+  (Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor
 
 /-- The inclusion of `{i ∈ I | i₀ ≤ i}` into the directed set `I` is final. -/
 instance geIncl_final (i₀ : I) : (geIncl i₀).Final := by

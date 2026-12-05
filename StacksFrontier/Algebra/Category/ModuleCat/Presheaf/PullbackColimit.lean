@@ -351,8 +351,8 @@ noncomputable def restrictionCocone {U U' : Dᵒᵖ} (g : U ⟶ U') : Cocone (di
               (A.restrictₛₗ ψ.left a)
             = germ F R A (CostructuredArrow.mk (T.hom ≫ g)) ((R.map g).hom 1) a
         exact (germ_map F R A
-          (CostructuredArrow.homMk (f := CostructuredArrow.mk (T.hom ≫ g))
-            (f' := CostructuredArrow.mk (T'.hom ≫ g)) ψ.left
+          (CostructuredArrow.homMk (f' := CostructuredArrow.mk (T.hom ≫ g))
+            (f := CostructuredArrow.mk (T'.hom ≫ g)) ψ.left
             (by
               change F.op.map ψ.left ≫ T'.hom ≫ g = T.hom ≫ g
               rw [← Category.assoc, CostructuredArrow.w ψ])) _ a).symm }
@@ -440,8 +440,8 @@ lemma unit_restrict {V V' : Cᵒᵖ} (g : V ⟶ V') (a : A.obj V) :
     (obj F R A).map (F.op.map g) (unit F R A V a) = unit F R A V' (A.restrictₛₗ g a) := by
   rw [unit, obj_map_germ, map_one]
   exact germ_map F R A
-    (CostructuredArrow.homMk (f := CostructuredArrow.mk (𝟙 (F.op.obj V) ≫ F.op.map g))
-      (f' := CostructuredArrow.mk (𝟙 (F.op.obj V'))) g
+    (CostructuredArrow.homMk (f' := CostructuredArrow.mk (𝟙 (F.op.obj V) ≫ F.op.map g))
+      (f := CostructuredArrow.mk (𝟙 (F.op.obj V'))) g
       (by
         change F.op.map g ≫ 𝟙 (F.op.obj V') = 𝟙 (F.op.obj V) ≫ F.op.map g
         rw [Category.comp_id, Category.id_comp])) 1 a

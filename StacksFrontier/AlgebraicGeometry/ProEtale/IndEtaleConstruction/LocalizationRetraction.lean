@@ -95,9 +95,7 @@ private theorem nonempty_algHom_of_ulift
     Nonempty (B →ₐ[A] A) := by
   let E := ULift.{max u v} B
   let : Algebra A E := ULift.algebra
-  let e : B ≃ₐ[A] E :=
-    AlgEquiv.ofRingEquiv (R := A) (A₁ := B) (A₂ := E)
-      (f := ULift.ringEquiv.symm) (fun _ => rfl)
+  let e : B ≃ₐ[A] E := ULift.algEquiv.symm
   let : Algebra.Etale A E := Algebra.Etale.of_equiv e
   let : Module.FaithfullyFlat A E :=
     Module.FaithfullyFlat.of_linearEquiv A B e.toLinearEquiv.symm

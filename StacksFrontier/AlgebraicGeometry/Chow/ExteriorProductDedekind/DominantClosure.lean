@@ -2,6 +2,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Chow.ExteriorProductDedekind.Cycles
 public import StacksFrontier.AlgebraicGeometry.Chow.GysinConstruction.IntegralComponent
 public import StacksFrontier.AlgebraicGeometry.CoherentPushforwardCriteria.CodimensionOne

@@ -82,9 +82,10 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.
 
 -- The values of the restriction `p'` on objects and morphisms are those of `p` only after
 -- unfolding the wide subcategory inclusion and the composite, which the defeq check does not do at
--- reducible transparency.
-set_option backward.isDefEq.respectTransparency false
+-- reducible transparency; each declaration below that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 /-! ### The restriction of a fibred category to its strongly cartesian morphisms
 
 The dictionary between `p : 𝒮 ⥤ 𝒞` and the functor `p' : 𝒮' ⥤ 𝒞` of Stacks 03WQ. Since `p'` is

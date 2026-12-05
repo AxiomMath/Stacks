@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Chow.ProperPushforwardChow.Functoriality
 public import StacksFrontier.AlgebraicGeometry.Chow.ProperPushforwardPrincipal.ResidueTrdeg
 public import StacksFrontier.AlgebraicGeometry.Chow.RelativeCycles.BaseChange

@@ -185,7 +185,7 @@ public theorem underPost_isFibered (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (
   have hφ : q.IsHomLift f φ := by
     refine IsHomLift.of_fac' q f φ hb rfl ?_
     apply Under.UnderMorphism.ext
-    simp only [Under.comp_right, Under.eqToHom_right]
+    simp only [Under.comp_right, Under.eqToHom_right hb.symm]
     have hbr' : (by rw [hb] : (q.obj b).right = R.right) = hbr := Subsingleton.elim _ _
     simpa [q, b, φ, Under.post, hbr'] using hbase
   refine ⟨b, φ, { toIsHomLift := hφ, universal_property' := ?_ }⟩
@@ -214,7 +214,7 @@ public theorem underPost_isFibered (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (
   have hχlift : q.IsHomLift b' χ₀ := by
     refine IsHomLift.of_fac' q b' χ₀ rfl hb ?_
     apply Under.UnderMorphism.ext
-    simp only [Under.comp_right, Under.eqToHom_right, eqToHom_refl, Category.id_comp]
+    simp only [Under.comp_right, Under.eqToHom_right hb, eqToHom_refl, Category.id_comp]
     exact hχ'map
   refine ⟨χ₀, ⟨hχlift, Under.UnderMorphism.ext hχ'comp⟩, ?_⟩
   intro χ'' hχ''
@@ -223,7 +223,7 @@ public theorem underPost_isFibered (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (
   · obtain ⟨hχ''lift, -⟩ := hχ''
     let : q.IsHomLift b' χ'' := hχ''lift
     have hh := congrArg Under.Hom.right (IsHomLift.fac' q b' χ'')
-    simp only [Under.comp_right, Under.eqToHom_right, eqToHom_refl, Category.id_comp] at hh
+    simp only [Under.comp_right, Under.eqToHom_right hb, eqToHom_refl, Category.id_comp] at hh
     exact hh
   · obtain ⟨-, hχ''comp⟩ := hχ''
     simpa [φ] using congrArg Under.Hom.right hχ''comp
@@ -243,7 +243,7 @@ private theorem underPost_isHomLift_of_right (p : X ⥤ C) {x : X} {a b : Under 
     (hb : (Under.post p).obj b = V) (h : p.IsHomLift f.right φ.right) :
     (Under.post p).IsHomLift f φ := by
   refine IsHomLift.of_fac' _ _ _ ha hb (Under.UnderMorphism.ext ?_)
-  simp only [Under.comp_right, Under.eqToHom_right]
+  simp only [Under.comp_right, Under.eqToHom_right ha.symm, Under.eqToHom_right hb]
   exact IsHomLift.fac' p f.right φ.right
 
 /-- A morphism of slices is invertible as soon as its right-hand component is. -/
@@ -335,7 +335,8 @@ public def isoFiberToUnderMap {s t : Functor.IsoFiber (c.pullbackFunctor f) x} (
   apply Under.UnderMorphism.ext
   change p.map m.hom.left.val = _
   have : p.IsHomLift (𝟙 V) m.hom.left.val := m.hom.left.property
-  simp only [Under.comp_right, Under.eqToHom_right, Under.id_right]
+  simp only [Under.comp_right, Under.eqToHom_right (isoFiberToUnderObj p c f x s).property.symm,
+    Under.eqToHom_right (isoFiberToUnderObj p c f x t).property, Under.id_right]
   exact IsHomLift.fac' p (𝟙 V) m.hom.left.val
 
 /-- The comparison from the iso-fibre of the pullback functor along `f` at `x` to the fibre
@@ -381,7 +382,7 @@ private theorem underFiber_isHomLift (a : (Under.post p).Fiber
   have hy : p.obj a.val.right = V := congrArg Under.right a.property
   apply IsHomLift.of_fac p f a.val.hom x.property hy
   have hw := Under.w (eqToHom a.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right a.property.symm] at hw
   change p.map a.val.hom ≫ eqToHom hy = eqToHom x.property ≫ f at hw
   rw [hw]
   simp
@@ -1009,7 +1010,8 @@ private theorem liftClassFunctor_naturality (hp : p.IsFiberedInGroupoids)
     refine ⟨⟨a, b, rfl, rfl, φ, isCartesian_over_image q g φ hc, ?_⟩,
       ⟨a, b, rfl, rfl, φ.right, ?_, Under.w φ⟩⟩
     · have hh := congrArg Under.Hom.right (IsHomLift.fac q g φ)
-      simp only [Under.comp_right, Under.eqToHom_right] at hh
+      simp only [Under.comp_right, Under.eqToHom_right (IsHomLift.domain_eq q g φ),
+        Under.eqToHom_right (IsHomLift.codomain_eq q g φ).symm] at hh
       change (BigFppfOver.toScheme B S hS).map _ = _
       have hmap : (BigFppfOver.toScheme B S hS).map (Under.Hom.right g) =
           Spec.map (squareZeroRingMap A B f) := rfl

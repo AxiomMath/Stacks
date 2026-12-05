@@ -40,9 +40,9 @@ of cohomology in every degree and for five topologies, and it is already registe
 here is one specialisation of it, in one spelling, and the name `h03DW` recorded where the input
 came from rather than what the statement is.
 
-`Stacks.Topology.hasExt_sheafOpens` is made a local instance: `CategoryTheory.HasExt` is an
-`abbrev` for a universally quantified statement, so instance search unfolds it and never matches
-a named lemma, and the Zariski-side `Ext` universe is carried as a hypothesis by
+`Stacks.Topology.hasExt_sheafOpens` is made a local instance: `CategoryTheory.HasExt` is a
+reducible definition of a universally quantified statement, so instance search unfolds it and
+never matches a named lemma, and the Zariski-side `Ext` universe is carried as a hypothesis by
 `AlgebraicGeometry.subsingleton_sheafH_smallEtaleAssociatedSheaf_of_isZero_hgroup` for that
 reason.
 

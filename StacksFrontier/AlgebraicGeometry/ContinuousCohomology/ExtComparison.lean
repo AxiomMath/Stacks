@@ -311,8 +311,6 @@ lemma forget₂_map_smul_id_apply {X : ModuleCat.{z} R} (r : R) (x : (X : Type z
     ConcreteCategory.hom
       ((forget₂ (ModuleCat.{z} R) AddCommGrpCat.{z}).map (r • 𝟙 X)) x = r • x := rfl
 
-set_option maxHeartbeats 1000000 in
--- elaborating the composite of `internalHomFunctor` with the `rightDerived` functor and `forget₂`
 omit [HasExt.{max u v w} (Stacks.Injectives.ContinuousModule.{u, v, max u v w} R G)] in
 /-- On the target of the comparison, multiplication by `r` is the functor applied to `r • 𝟙`. -/
 lemma internalHomRightDerived_map_smul_id_apply

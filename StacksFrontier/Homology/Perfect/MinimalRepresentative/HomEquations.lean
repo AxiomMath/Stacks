@@ -498,11 +498,13 @@ theorem exists_away_homotopy_model
   let f : Q ⟶ LG := CochainComplex.ofHom (fun i => y (1, i)) (fun i => by
     have hh := hy' 1 i
     dsimp only [M, src, tgt, es, et, eqs, HomExpression.eval, ld, Av, Dv] at hh
-    simpa [G, Q, LG, d', M, src, tgt, es, et, CochainComplex.of_d] using add_neg_eq_zero.mp hh)
+    simpa [G, Q, LG, d', M, src, tgt, es, et, CochainComplex.of_d] using
+      (add_neg_eq_zero.mp hh).symm)
   let g : LG ⟶ Q := CochainComplex.ofHom (fun i => y (2, i)) (fun i => by
     have hh := hy' 2 i
     dsimp only [M, src, tgt, es, et, eqs, HomExpression.eval, ld, Bv, Dv] at hh
-    simpa [G, Q, LG, d', M, src, tgt, es, et, CochainComplex.of_d] using add_neg_eq_zero.mp hh)
+    simpa [G, Q, LG, d', M, src, tgt, es, et, CochainComplex.of_d] using
+      (add_neg_eq_zero.mp hh).symm)
   obtain ⟨hfg⟩ := exists_homotopy_of_consecutive_components (f ≫ g) (𝟙 Q)
     (fun i => y (3, i)) (fun i => by
       have hh := hy' 3 i

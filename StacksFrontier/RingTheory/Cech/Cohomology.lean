@@ -69,8 +69,6 @@ universe u v w
 
 attribute [local instance] HasDerivedCategory.standard
 
-set_option backward.isDefEq.respectTransparency false
-
 private lemma homology_subsingleton_of_nullHomotopic
     {R : Type u} [CommRing R] {K : CochainComplex (ModuleCat.{v} R) ℕ}
     (h : Nonempty (Homotopy (𝟙 K) 0)) (n : ℕ) : Subsingleton (K.homology n) := by
@@ -82,6 +80,7 @@ private lemma homology_subsingleton_of_nullHomotopic
   have hh' := congrArg ModuleCat.Hom.hom hh
   exact LinearMap.congr_fun hh' x
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma cechComplexBaseChange_d_hom
     {R : Type u} [CommRing R] {S : Type w} [CommRing S] [Algebra R S]
     {r : ℕ} (f : Fin r → R) (M : Type v) [AddCommGroup M] [Module R M] (a b : ℕ) :

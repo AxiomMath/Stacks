@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import StacksFrontier.Topology.Sheaves.Sheafify.ModuleStalkTensor
 public import StacksFrontier.Topology.Sheaves.Functors.Module.SemilinearStalk
 import StacksCore.Tactic.EgaSgaAttribute

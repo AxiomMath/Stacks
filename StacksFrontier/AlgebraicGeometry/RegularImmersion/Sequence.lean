@@ -323,7 +323,7 @@ theorem exists_notMem_isWeaklyRegular_away_of_isRegular_atPrime
   choose! b hb hb0 using hkill
   refine ⟨g₁ * ∏ l : Fin r, b l, q.primeCompl.mul_mem hg₁
     (q.primeCompl.prod_mem fun l _ => hb l), ?_⟩
-  refine (isWeaklyRegular_iff_Fin _ _).mpr fun i => ?_
+  refine (RingTheory.Sequence.isWeaklyRegular_iff_fin _ _).mpr fun i => ?_
   have hilt : i.val < r := by simpa using i.isLt
   set k : Fin r := ⟨i.val, hilt⟩ with hk
   refine (isSMulRegular_ofList_take_iff f k _ i.isLt).mpr ?_
