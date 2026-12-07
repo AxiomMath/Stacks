@@ -16,7 +16,7 @@ weak.linter.overlappingInstances = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4" # last Mathlib commit on v4.37.0-rc1 so far (master, 2026-12-02)
+rev = "4db97fd673f3ae9cf35fdb2f55872bfa1bbd5699" # last Mathlib commit on v4.37.0-rc2 (master, 2026-12-07)
 
 [[lean_lib]]
 name = "StacksCore"

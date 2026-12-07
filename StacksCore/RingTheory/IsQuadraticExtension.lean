@@ -45,11 +45,6 @@ theorem minpolyGen_powerBasis : (powerBasis a b).minpolyGen = X ^ 2 - C b * X - 
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Nat.mod_succ, pow_one]
   ring
 
-/-- The minimal polynomial of `ω` over `R` is `X ^ 2 - b * X - a`. -/
-theorem minpoly_omega :
-    minpoly R (omega : QuadraticAlgebra R a b) = X ^ 2 - C b * X - C a := by
-  rw [← powerBasis_gen, ← PowerBasis.minpolyGen_eq, minpolyGen_powerBasis]
-
 /-- The natural degree of the minimal polynomial of `ω` is `2`. -/
 @[simp] theorem natDegree_minpoly_omega [Nontrivial R] :
     (minpoly R (omega : QuadraticAlgebra R a b)).natDegree = 2 := by

@@ -483,7 +483,6 @@ theorem existsUnique_hom_of_openCover (hX : X.presheaf.IsSheaf) :
       secOf_resLE _ _ W _ hVT
     refine e₁.trans ?_
     rw [hgc W, e₂, e₃]
-    rfl
   refine ⟨g, hfac, fun g' hg' => ?_⟩
   exact hom_ext_of_openCover U hU hX fun i => (hg' i).trans (hfac i).symm
 
