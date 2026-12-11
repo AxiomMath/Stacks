@@ -243,7 +243,8 @@ public theorem completionProjection_naturality {X : Scheme.{u}}
       calc
         _ = (completionProjection X I M (m + 1) ≫
               ((completionFunctor X I).obj M).obj.map (homOfLE (Nat.le_succ m)).op) ≫
-              ((completionFunctor X I).obj M).obj.map (homOfLE hm).op := rfl
+              ((completionFunctor X I).obj M).obj.map (homOfLE hm).op :=
+            (Category.assoc _ _ _).symm
         _ = _ := by rw [completionProjection_transition]; exact ih
   have hg : g = (homOfLE (leOfHom g.unop)).op := Subsingleton.elim _ _
   rw [hg]
