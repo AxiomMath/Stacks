@@ -234,13 +234,16 @@ theorem ord_irreduciblePoint_eq_of_eq_pow_mul (hA : ¬ IsField ↑A) {ϖ : ↑A}
     krullDimLE_of_coheight_le hco.le
   have hgerm_ne : ((Spec A).presheaf.germ ⊤ (irreduciblePoint A hϖ) trivial).hom
       ((Scheme.ΓSpecIso A).inv a) ≠ 0 :=
-    fun h => ht (germ_injective_of_isIntegral (Spec A) (irreduciblePoint A hϖ) trivial
-      (by simpa using h))
+    fun h => ht (germ_injective_of_isIntegral (Spec A) (U := ⊤) (irreduciblePoint A hϖ) trivial
+      (h.trans ((Spec A).presheaf.germ ⊤ (irreduciblePoint A hϖ) trivial).hom.map_zero.symm))
   have hff : specAlgebraMap A a ≠ 0 := fun h =>
-    ht (Scheme.germToFunctionField_injective (Spec A) ⊤ (by simpa [specAlgebraMap] using h))
+    ht (Scheme.germToFunctionField_injective (Spec A) ⊤
+      ((germToFunctionField_eq_specAlgebraMap A a).trans h |>.trans
+        ((Spec A).germToFunctionField ⊤).hom.map_zero.symm))
   rw [Scheme.ord_eq_iff hco hff]
   change Ring.ordFrac _ ((Spec A).germToFunctionField ⊤ ((Scheme.ΓSpecIso A).inv a)) = _
-  rw [← Scheme.algebraMap_germ_eq_germToFunctionField (Spec A) trivial,
+  rw [← Scheme.algebraMap_germ_eq_germToFunctionField (Spec A) (U := ⊤)
+      (x := irreduciblePoint A hϖ) trivial,
     Ring.ordFrac_eq_ord _ hgerm_ne,
     Ring.ordMonoidWithZeroHom_eq_coe _ (mem_nonZeroDivisors_of_ne_zero hgerm_ne) hring]
 
