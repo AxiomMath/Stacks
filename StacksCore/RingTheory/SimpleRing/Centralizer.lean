@@ -67,32 +67,6 @@ private lemma centralizer_includeLeft_equiv (B : Subalgebra F A) (C : Type*)
     Subalgebra.centralizer_coe_map_includeLeft_eq_center_tensorProduct]
   exact ⟨AlgEquiv.ofInjective _ (map_val_id_injective _ C)⟩
 
-/-- If the centralizer of `B ⊗ 1` in `A ⊗[F] C` is simple, then so is the centralizer of `B`
-in `A`: the former is isomorphic to `C_A(B) ⊗[F] C`, and simplicity descends to the left
-tensor factor. -/
-private lemma isSimpleRing_of_centralizer_includeLeft (B : Subalgebra F A) (C : Type*)
-    [Ring C] [Algebra F C]
-    (h : IsSimpleRing (Subalgebra.centralizer F
-      (((Algebra.TensorProduct.includeLeft (R := F) (S := F) (B := C)).comp B.val).range :
-        Set (A ⊗[F] C)))) :
-    IsSimpleRing (Subalgebra.centralizer F (B : Set A)) := by
-  obtain ⟨e⟩ := centralizer_includeLeft_equiv B C
-  have : IsSimpleRing ((Subalgebra.centralizer F (B : Set A)) ⊗[F] C) :=
-    .of_ringEquiv e.symm.toRingEquiv h
-  exact IsSimpleRing.left_of_tensor (K := F)
-    (A := Subalgebra.centralizer F (B : Set A)) (B := C)
-
-/-- In `A ⊗[F] C`, the centralizer of `B ⊗ 1` is `C_A(B) ⊗ C`; in particular its dimension
-is `dim C_A(B) * dim C`. -/
-private lemma finrank_centralizer_includeLeft (B : Subalgebra F A) (C : Type*)
-    [Ring C] [Algebra F C] :
-    Module.finrank F (Subalgebra.centralizer F
-      (((Algebra.TensorProduct.includeLeft (R := F) (S := F) (B := C)).comp B.val).range :
-        Set (A ⊗[F] C))) =
-      Module.finrank F (Subalgebra.centralizer F (B : Set A)) * Module.finrank F C := by
-  obtain ⟨e⟩ := centralizer_includeLeft_equiv B C
-  rw [← e.toLinearEquiv.finrank_eq, Module.finrank_tensorProduct]
-
 /-- In `A ⊗[F] Module.End F B`, the centralizer of `B` embedded as
 `b ↦ 1 ⊗ (left multiplication by b)` is isomorphic to `A ⊗ Bᵐᵒᵖ`
 (by `Subalgebra.centralizer_range_lmul`). -/
@@ -106,47 +80,26 @@ private lemma centralizer_includeRight_lmul_equiv (B : Type*) [Ring B] [Algebra 
       (Subalgebra.equivOfEq _ _ (Subalgebra.centralizer_range_lmul F B).symm))).trans
     (AlgEquiv.ofInjective _ (map_id_val_injective _))⟩
 
-/-- In `A ⊗[F] Module.End F B`, the centralizer of `B` embedded as
-`b ↦ 1 ⊗ (left multiplication by b)` is `A ⊗ Bᵐᵒᵖ`; in particular its dimension is
-`dim A * dim B`. -/
-private lemma finrank_centralizer_includeRight_lmul (B : Type*) [Ring B] [Algebra F B] :
-    Module.finrank F (Subalgebra.centralizer F
-      (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
-        (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B))) =
-      Module.finrank F A * Module.finrank F B := by
-  obtain ⟨e⟩ := centralizer_includeRight_lmul_equiv (F := F) (A := A) B
-  rw [← e.toLinearEquiv.finrank_eq, Module.finrank_tensorProduct, MulOpposite.finrank]
-
 variable [Algebra.IsCentral F A] [IsSimpleRing A]
 
-/-- The centralizer in `A ⊗[F] Module.End F B` of `B` embedded as
-`b ↦ 1 ⊗ (left multiplication by b)` is simple: it is isomorphic to `A ⊗[F] Bᵐᵒᵖ` by
-`Subalgebra.centralizer_range_lmul`. -/
-private lemma isSimpleRing_centralizer_includeRight_lmul (B : Type*) [Ring B] [Algebra F B]
-    [IsSimpleRing B] :
-    IsSimpleRing (Subalgebra.centralizer F
-      (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
-        (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B))) := by
-  obtain ⟨e⟩ := centralizer_includeRight_lmul_equiv (F := F) (A := A) B
-  exact .of_ringEquiv e.toRingEquiv
-    (Algebra.TensorProduct.isSimpleRing (K := F) (A := A) (B := Bᵐᵒᵖ))
-
 /-- By Skolem–Noether, the centralizers of the two embeddings of `B` into
-`A ⊗[F] Module.End F B` are conjugate. -/
-private lemma exists_centralizer_includeRight_eq_conj [FiniteDimensional F A]
+`A ⊗[F] Module.End F B` are conjugate, giving an equivalence between their tensor models. -/
+private lemma centralizer_tensor_end_equiv [FiniteDimensional F A]
     (B : Subalgebra F A) [IsSimpleRing B] :
-    ∃ x : (A ⊗[F] Module.End F B)ˣ,
-      Subalgebra.centralizer F
-        (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
-          (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B)) =
-      (Subalgebra.centralizer F
-        (((Algebra.TensorProduct.includeLeft (R := F) (S := F)
-          (B := Module.End F B)).comp B.val).range :
-          Set (A ⊗[F] Module.End F B))).conj x := by
-  obtain ⟨x, hx⟩ := skolemNoether F (A ⊗[F] Module.End F B) B
-    (Algebra.TensorProduct.includeLeft.comp B.val)
-    (Algebra.TensorProduct.includeRight.comp (Algebra.lmul F B))
-  exact ⟨x, by rw [AlgHom.range_conj hx, Subalgebra.conj_centralizer]⟩
+    Nonempty ((Subalgebra.centralizer F (B : Set A) ⊗[F] Module.End F B) ≃ₐ[F]
+      A ⊗[F] Bᵐᵒᵖ) := by
+  let f : B →ₐ[F] A ⊗[F] Module.End F B := Algebra.TensorProduct.includeLeft.comp B.val
+  let g : B →ₐ[F] A ⊗[F] Module.End F B :=
+    Algebra.TensorProduct.includeRight.comp (Algebra.lmul F B)
+  let L := Subalgebra.centralizer F (f.range : Set (A ⊗[F] Module.End F B))
+  let R := Subalgebra.centralizer F (g.range : Set (A ⊗[F] Module.End F B))
+  obtain ⟨x, hx⟩ := skolemNoether F (A ⊗[F] Module.End F B) B f g
+  have h : R = L.conj x := by
+    dsimp only [L, R]
+    rw [AlgHom.range_conj hx, Subalgebra.conj_centralizer]
+  obtain ⟨eL⟩ := centralizer_includeLeft_equiv B (Module.End F B)
+  obtain ⟨eR⟩ := centralizer_includeRight_lmul_equiv (F := F) (A := A) B
+  exact ⟨eL.trans ((L.conjEquiv x).trans ((Subalgebra.equivOfEq _ _ h.symm).trans eR.symm))⟩
 
 /-- The centralizer of a simple subalgebra of a finite-dimensional central simple algebra is
 simple. -/
@@ -154,15 +107,12 @@ simple. -/
 theorem Subalgebra.centralizer_isSimple [FiniteDimensional F A] (B : Subalgebra F A)
     [IsSimpleRing B] :
     IsSimpleRing (Subalgebra.centralizer F (B : Set A)) := by
-  obtain ⟨x, hE⟩ := exists_centralizer_includeRight_eq_conj B
-  have h1 : IsSimpleRing ((Subalgebra.centralizer F
-      (((Algebra.TensorProduct.includeLeft (R := F) (S := F)
-        (B := Module.End F B)).comp B.val).range :
-        Set (A ⊗[F] Module.End F B))).conj x) :=
-    .of_ringEquiv (Subalgebra.equivOfEq _ _ hE).toRingEquiv
-      (isSimpleRing_centralizer_includeRight_lmul (F := F) (A := A) B)
-  exact isSimpleRing_of_centralizer_includeLeft _ _
-    ((Subalgebra.isSimpleRing_conj_iff _ x).1 h1)
+  obtain ⟨e⟩ := centralizer_tensor_end_equiv B
+  have : IsSimpleRing (Subalgebra.centralizer F (B : Set A) ⊗[F] Module.End F B) :=
+    .of_ringEquiv e.symm.toRingEquiv
+      (Algebra.TensorProduct.isSimpleRing (K := F) (A := A) (B := Bᵐᵒᵖ))
+  exact IsSimpleRing.left_of_tensor (K := F)
+    (A := Subalgebra.centralizer F (B : Set A)) (B := Module.End F B)
 
 /-- The dimension of the centralizer of a simple subalgebra `B` of a finite-dimensional
 central simple algebra `A` satisfies `dim C_A(B) * dim B = dim A`. -/
@@ -172,12 +122,10 @@ theorem Subalgebra.finrank_centralizer_mul_finrank [FiniteDimensional F A]
     Module.finrank F (Subalgebra.centralizer F (B : Set A)) * Module.finrank F B =
       Module.finrank F A := by
   have : Nontrivial B := ⟨1, 0, fun h ↦ one_ne_zero (α := A) (congrArg Subtype.val h)⟩
-  obtain ⟨x, hE⟩ := exists_centralizer_includeRight_eq_conj B
-  have key := (finrank_centralizer_includeLeft B (Module.End F B)).symm.trans <|
-    ((congrArg (fun S : Subalgebra F (A ⊗[F] Module.End F B) ↦ Module.finrank F ↥S) hE).trans
-      (Subalgebra.finrank_conj _ x)).symm.trans <|
-    finrank_centralizer_includeRight_lmul (F := F) (A := A) B
-  rw [Module.finrank_linearMap, ← mul_assoc] at key
+  obtain ⟨e⟩ := centralizer_tensor_end_equiv B
+  have key := e.toLinearEquiv.finrank_eq
+  simp only [Module.finrank_tensorProduct, Module.finrank_linearMap, MulOpposite.finrank,
+    ← mul_assoc] at key
   exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero Module.finrank_pos.ne') key
 
 /-- The double centralizer theorem: in a finite-dimensional central simple algebra `A`, the
