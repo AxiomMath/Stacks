@@ -103,14 +103,15 @@ instance supportedCoherentIsSerreClass {X Z : Scheme.{u}}
   let hAb : Abelian C := Stacks.SheafOfModules.coherentModulesAbelian
     X.ringCatSheaf
   let : Preadditive C := hAb.toPreadditive
+  let I : C ⥤ M := ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
+  let : PreservesFiniteLimits I :=
+    Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteLimits _
+  let : PreservesFiniteColimits I :=
+    Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteColimits _
   let P := supportedCoherentProperty i
   let : P.ContainsZero := by
-    let I : C ⥤ M := ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
     refine ⟨0, isZero_zero C, ?_⟩
-    have hzero : IsZero (I.obj (0 : C)) := by
-      have : PreservesFiniteLimits I :=
-        Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteLimits X.ringCatSheaf
-      exact I.map_isZero (isZero_zero C)
+    have hzero : IsZero (I.obj (0 : C)) := I.map_isZero (isZero_zero C)
     have hstalk (x : X) : IsZero
         ((TopCat.Presheaf.stalkFunctor Ab.{u} x).obj
           ((SheafOfModules.toSheaf X.ringCatSheaf).obj (I.obj (0 : C))).obj) := by
@@ -126,19 +127,10 @@ instance supportedCoherentIsSerreClass {X Z : Scheme.{u}}
     refine ⟨?_⟩
     intro A B f hf hB x hx
     let : Mono f := hf
-    let I : C ⥤ M := ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
-    have : PreservesFiniteLimits I :=
-      Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteLimits _
     let T : ShortComplex M :=
       ShortComplex.mk (0 : (0 : M) ⟶ I.obj A) (I.map f) (by simp)
     have hT : T.Exact := (T.exact_iff_mono (by simp [T])).2 (Functor.map_mono I f)
     let F := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x
-    let : F.PreservesZeroMorphisms := ⟨by
-      intro Y Z
-      change (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-        ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-          ((SheafOfModules.forget X.ringCatSheaf).map (0 : Y ⟶ Z))) = 0
-      rw [Functor.map_zero, Functor.map_zero, Functor.map_zero]⟩
     let U := AlgebraicGeometry.SheafOfModules.stalkShortComplex X.ringCatSheaf T x
     have hU : U.Exact :=
       (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact X.ringCatSheaf T).mp hT x
@@ -162,18 +154,9 @@ instance supportedCoherentIsSerreClass {X Z : Scheme.{u}}
     refine ⟨?_⟩
     intro A B f hf hA x hx
     let : Epi f := hf
-    let I : C ⥤ M := ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
-    have : PreservesFiniteColimits I :=
-      Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteColimits _
     let T : ShortComplex M := ShortComplex.mk (I.map f) (0 : I.obj B ⟶ 0) (by simp)
     have hT : T.Exact := (T.exact_iff_epi (by simp [T])).2 (Functor.map_epi I f)
     let F := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x
-    let : F.PreservesZeroMorphisms := ⟨by
-      intro Y Z
-      change (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-        ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-          ((SheafOfModules.forget X.ringCatSheaf).map (0 : Y ⟶ Z))) = 0
-      rw [Functor.map_zero, Functor.map_zero, Functor.map_zero]⟩
     let U := AlgebraicGeometry.SheafOfModules.stalkShortComplex X.ringCatSheaf T x
     have hU : U.Exact :=
       (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact X.ringCatSheaf T).mp hT x
@@ -204,11 +187,6 @@ instance supportedCoherentIsSerreClass {X Z : Scheme.{u}}
       S.X₁.obj S.X₂.obj S.X₃.obj
       (SheafOfModules.Hom.mk S.f.hom.val) (SheafOfModules.Hom.mk S.g.hom.val) (by
         intro x
-        let I : C ⥤ M := ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
-        have : PreservesFiniteLimits I :=
-          Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteLimits _
-        have : PreservesFiniteColimits I :=
-          Stacks.SheafOfModules.coherentModules_inclusion_preservesFiniteColimits _
         let T : ShortComplex M := S.map I
         have hT : T.Exact := (hS.exact).map I
         have hstalk := (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
