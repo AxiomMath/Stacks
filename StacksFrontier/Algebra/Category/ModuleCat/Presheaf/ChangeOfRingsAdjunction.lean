@@ -125,8 +125,7 @@ theorem tmulMap_smul (R₁ R₂ R₁' R₂' : Type*)
     (s : R₂) (t : TensorProduct R₁ R₂ M) :
     tmulMap R₁ R₂ R₁' R₂' p q hsq M M' φ hφ (s • t) =
       q s • tmulMap R₁ R₂ R₁' R₂' p q hsq M M' φ hφ t := by
-  induction t with
-  | zero => simp
+  induction t using TensorProduct.inductionOn with
   | add a b ha hb => simp [ha, hb, smul_add]
   | tmul a x =>
     simp only [smul_tmul', smul_eq_mul]
@@ -150,8 +149,8 @@ theorem nat_sq (θ : O₁ ⟶ O₂) {X Y : Cᵒᵖ} (f : X ⟶ Y) :
   exact h2.symm
 
 theorem G_semilin (G : PMod O₁) {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : O₁.obj X) (x : G.obj X) :
-    (G.map f).hom (r • x) = (O₁.map f).hom r • (G.map f).hom x :=
-  (G.map f).hom.map_smul r x
+    (G.map f).hom (r • x) = (O₁.map f).hom r • G.restrictₛₗ f x :=
+  G.map_smul f r x
 
 noncomputable def cofMap (θ : O₁ ⟶ O₂) (G : PMod O₁) {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     cofObj θ G X ⟶ (ModuleCat.restrictScalars ((ringPresheaf O₂).map f).hom).obj (cofObj θ G
@@ -174,7 +173,8 @@ theorem cofMap_tmul (θ : O₁ ⟶ O₂) (G : PMod O₁) {X Y : Cᵒᵖ} (f : X 
     (a : O₂.obj X) (x : G.obj X) :
     letI := (θ.app X).hom.toAlgebra
     letI := (θ.app Y).hom.toAlgebra
-    (cofMap θ G f).hom (a ⊗ₜ[O₁.obj X] x) = ((O₂.map f).hom a) ⊗ₜ[O₁.obj Y] ((G.map f).hom x) := by
+    (cofMap θ G f).hom (a ⊗ₜ[O₁.obj X] x) =
+      ((O₂.map f).hom a) ⊗ₜ[O₁.obj Y] G.restrictₛₗ f x := by
   let := (θ.app X).hom.toAlgebra
   let := (θ.app Y).hom.toAlgebra
   change (tmulMap (O₁.obj X) (O₂.obj X) (O₁.obj Y) (O₂.obj Y)
@@ -207,8 +207,7 @@ theorem cof_map_id (θ : O₁ ⟶ O₂) (G : PMod O₁) (X : Cᵒᵖ) :
   have hG : (G.map (𝟙 X)).hom x = x := by
     rw [G.map_id]; rw [ModuleCat.restrictScalarsId'_inv_app]; rfl
   have hO : ((O₂.map (𝟙 X)).hom) a = a := by simp
-  rw [hG, hO]
-  rfl
+  exact congrArg₂ (fun (b : O₂.obj X) (y : G.obj X) => b ⊗ₜ[O₁.obj X] y) hO hG
 
 theorem G_map_comp_apply (G : PMod O₁) {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (x : G.obj X) :
     (G.map (f ≫ g)).hom x = (G.map g).hom ((G.map f).hom x) := by
@@ -234,10 +233,11 @@ theorem cof_map_comp (θ : O₁ ⟶ O₂) (G : PMod O₁) {X Y Z : Cᵒᵖ} (f :
       ((cofMap θ G f).hom (a ⊗ₜ[O₁.obj X] x)))
   rw [cofMap_tmul]
   rw [ModuleCat.restrictScalarsComp'App_inv_apply]
-  change _ = (cofMap θ G g).hom (((O₂.map f).hom a) ⊗ₜ[O₁.obj Y] ((G.map f).hom x))
+  change _ = (cofMap θ G g).hom (((O₂.map f).hom a) ⊗ₜ[O₁.obj Y] G.restrictₛₗ f x)
   rw [cofMap_tmul]
   rw [← CategoryTheory.comp_apply, ← (O₂.map_comp f g)]
-  rw [G_map_comp_apply]
+  exact congrArg (fun y : G.obj Z => (O₂.map (f ≫ g)).hom a ⊗ₜ[O₁.obj Z] y)
+    (G_map_comp_apply G f g x)
 
 /-- Definition 4: the presheaf `O₂ ⊗_{p,O₁} G` of `O₂`-modules, with objectwise
 value `O₂(X) ⊗_{O₁(X)} G(X)` and restriction maps `a ⊗ x ↦ O₂(f)(a) ⊗ G(f)(x)`. -/
@@ -288,7 +288,8 @@ noncomputable def cofHom (θ : O₁ ⟶ O₂) {G H : PMod O₁} (φ : G ⟶ H) :
       change (cofHomApp θ φ Y).hom ((cofMap θ G f).hom (a ⊗ₜ[O₁.obj X] x)) =
         (cofMap θ H f).hom ((cofHomApp θ φ X).hom (a ⊗ₜ[O₁.obj X] x))
       rw [cofMap_tmul, cofHomApp_tmul, cofHomApp_tmul, cofMap_tmul]
-      rw [phi_naturality G H φ f x])
+      exact congrArg (fun y : H.obj Y => (O₂.map f).hom a ⊗ₜ[O₁.obj Y] y)
+        (phi_naturality G H φ f x))
 
 theorem cofHom_app_tmul (θ : O₁ ⟶ O₂) {G H : PMod O₁} (φ : G ⟶ H) (X : Cᵒᵖ)
     (a : O₂.obj X) (x : G.obj X) :
@@ -441,9 +442,12 @@ noncomputable def counitHom (θ : O₁ ⟶ O₂) {G : PMod O₁} {F : PMod O₂}
       change (counitApp θ φ Y).hom ((cofMap θ G f).hom (a ⊗ₜ[O₁.obj X] x)) =
         (F.map f).hom ((counitApp θ φ X).hom (a ⊗ₜ[O₁.obj X] x))
       rw [cofMap_tmul, counitApp_tmul, counitApp_tmul]
-      rw [phi_naturality G ((restrictScalars θ).obj F) φ f x]
-      rw [(F.map f).hom.map_smul a ((φ.app X).hom x)]
-      rfl)
+      calc
+        _ = (O₂.map f).hom a • F.restrictₛₗ f
+            (show F.obj X from (φ.app X).hom x) :=
+          congrArg (fun y : F.obj Y => (O₂.map f).hom a • y)
+            (phi_naturality G ((restrictScalars θ).obj F) φ f x)
+        _ = _ := (F.restrictₛₗ f).map_smulₛₗ a (show F.obj X from (φ.app X).hom x) |>.symm)
 
 /-- **Sub-lemma (unit / forward map), objectwise component.**
 
@@ -514,11 +518,10 @@ noncomputable def unitHom (θ : O₁ ⟶ O₂) {G : PMod O₁} {F : PMod O₂}
       (F.map f).hom ((unitApp θ ψ X).hom x)
     rw [unitApp_apply, unitApp_apply]
     have hcof : (cofMap θ G f).hom ((1 : O₂.obj X) ⊗ₜ[O₁.obj X] x)
-        = (1 : O₂.obj Y) ⊗ₜ[O₁.obj Y] ((G.map f).hom x) := by
+        = (1 : O₂.obj Y) ⊗ₜ[O₁.obj Y] G.restrictₛₗ f x := by
       rw [cofMap_tmul, map_one]
     have hψ := phi_naturality ((changeOfRings θ).obj G) F ψ f ((1 : O₂.obj X) ⊗ₜ[O₁.obj X] x)
-    rw [← hcof]
-    exact hψ)
+    exact (congrArg (fun t : cofObj θ G Y => (ψ.app Y).hom t) hcof).symm.trans hψ)
 
 /-- **The canonical bijection of Tag 03CU.**
 
