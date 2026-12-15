@@ -62530,3 +62530,5 @@ public import StacksFrontier.Topology.Stratification.PartitionRefinement
 public import StacksFrontier.Topology.Stratification.RefineConstructible
 public import StacksFrontier.Topology.Stratification.RefinePartition
 public import StacksFrontier.Topology.WellOrderedStratification
+
+public import StacksFrontier.Finite.ProjectiveCrossing
