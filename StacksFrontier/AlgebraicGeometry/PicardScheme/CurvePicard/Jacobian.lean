@@ -159,7 +159,8 @@ theorem isAbelianVariety_jacobian :
   have : GeometricallyIrreducible J.hom :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k J.left J.hom
   have : GeometricallyIntegral J.hom := Stacks.AbelMap.geometricallyIntegral_of_smooth J.hom
-  exact { toIsProperVariety := { }, toGeometricallyIntegral := inferInstance }
+  exact { toIsProperVariety := { toIsIntegral := inferInstance },
+          toGeometricallyIntegral := inferInstance }
 
 end Stacks.PicardFunctor
 

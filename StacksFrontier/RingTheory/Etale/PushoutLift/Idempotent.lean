@@ -90,15 +90,15 @@ theorem algHom_ext_of_idempotent
     {f₁ f₂ : Γ →ₐ[A] T} (hmod : ∀ x, f₁ x - f₂ x ∈ N) (hmul : ∀ x, f₁ x * η = f₂ x * η) :
     f₁ = f₂ := by
   let q := Ideal.Quotient.mkₐ A (Ideal.span {η})
-  have hN' : IsNilpotent (N.map q) := by
+  have hN' : IsNilpotent (N.map (q : T →+* T ⧸ Ideal.span {η})) := by
     obtain ⟨n, hn⟩ := hN
     refine ⟨n, ?_⟩
     rw [← Ideal.map_pow, hn]
     exact Ideal.map_bot
   have hq : q.comp f₁ = q.comp f₂ := by
-    refine ext_of_map_eq_top hT (N.map q) hN' fun x => ?_
+    refine ext_of_map_eq_top hT (N.map (q : T →+* T ⧸ Ideal.span {η})) hN' fun x => ?_
     rw [Ideal.Quotient.eq]
-    have := Ideal.mem_map_of_mem q (hmod x)
+    have := Ideal.mem_map_of_mem (q : T →+* T ⧸ Ideal.span {η}) (hmod x)
     simpa using this
   ext x
   have h1 := AlgHom.congr_fun hq x

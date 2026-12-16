@@ -319,12 +319,10 @@ theorem isGrothendieckAbelian_of_essentiallySmall {C : Type v} [Category.{w} C]
     (by
       change _ = _ ≫ 𝟙 _
       exact (Category.comp_id _).symm) (by
-      ext U : 2
-      dsimp [φ, ψ, T]
-      simp only [Category.id_comp]
-      change R.obj.map (e.counit.app (e.functor.obj U.unop)).op ≫
+      ext U : 3
+      change (𝟙 _ ≫ R.obj.map (e.counit.app (e.functor.obj U.unop)).op) ≫
         R.obj.map (e.functor.map (e.unit.app U.unop)).op = 𝟙 _
-      rw [← R.obj.map_comp, ← op_comp]
+      rw [Category.id_comp, ← R.obj.map_comp, ← op_comp]
       exact (congrArg (fun f => R.obj.map f.op)
         (e.functor_unit_comp U.unop)).trans (R.obj.map_id _))
   exact IsGrothendieckAbelian.of_equivalence E.symm

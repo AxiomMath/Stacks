@@ -318,7 +318,7 @@ theorem _root_.Algebra.PseudoCoherent.of_syntomic_faithfullyFlat
       (RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation hc hffAA' hfpAA')
   obtain ⟨n, π, hπ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hftA
   let P := MvPolynomial (Fin n) R
-  let I : Ideal P := RingHom.ker π
+  let I : Ideal P := RingHom.ker (π : P →+* A)
   let e : (P ⧸ I) ≃ₐ[R] A := Ideal.quotientKerAlgEquivOfSurjective hπ
   suffices hPI : Algebra.PseudoCoherent R (P ⧸ I) from hPI.equiv e
   -- Regard `A` and `A'` as algebras over `P ⧸ I` and over `P`.

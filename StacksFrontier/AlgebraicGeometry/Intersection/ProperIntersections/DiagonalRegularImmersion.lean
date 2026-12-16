@@ -97,6 +97,7 @@ theorem isFiniteLocallyFreeOfRank_relativeDifferentials [IsVariety k f] (hX : Is
   have hft : (Scheme.Hom.relativeDifferentials f).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree
       (R := X.ringCatSheaf) (Scheme.Hom.relativeDifferentials f)
+  have := ‹IsVariety k f›.toIsIntegral
   refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _ n (genericPoint X) ?_
   have hcast : ((Scheme.Modules.fiberRank (Scheme.Hom.relativeDifferentials f)
       (genericPoint X) : ℕ) : WithBot ℕ∞) = (n : WithBot ℕ∞) := by
@@ -217,6 +218,7 @@ public alias trdeg_residueField_lt_aleph0_of_locallyOfFiniteType := trdeg_residu
 /-- The dimension of a variety is a natural number. -/
 theorem exists_topologicalKrullDim_eq_natCast [IsVariety k f] :
     ∃ n : ℕ, topologicalKrullDim X = (n : WithBot ℕ∞) := by
+  have := ‹IsVariety k f›.toIsIntegral
   let : Algebra k (X.residueField (genericPoint X)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
@@ -225,6 +227,10 @@ theorem exists_topologicalKrullDim_eq_natCast [IsVariety k f] :
   refine ⟨(Cardinal.toENat (Algebra.trdeg k (X.residueField (genericPoint X)))).toNat, ?_⟩
   rw [topologicalKrullDim_eq_trdeg_residueField k X f (genericPoint X) (genericPoint_spec X)]
   exact_mod_cast (ENat.natCast_toNat hne).symm
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- The image of the diagonal of a variety has codimension the dimension of the variety inside
 the product `X ×ₖ X`: the codimension of the closure of the image of the generic point is

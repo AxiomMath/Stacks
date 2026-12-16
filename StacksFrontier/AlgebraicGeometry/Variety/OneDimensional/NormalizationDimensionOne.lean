@@ -92,8 +92,6 @@ theorem isFiniteProductOfDedekindDomains_sections_preimage_normalization {X : Sc
       Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) := by
   let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : Ring.KrullDimLE 1 Γ(X, U) := krullDimLE_one_sections_of_isAffineOpen hdim U hU
-  let : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-    (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
   let : Algebra Γ(X, U)
       Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) :=
     ((Scheme.normalization X hfin).app U).hom.toAlgebra

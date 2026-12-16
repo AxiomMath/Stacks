@@ -140,7 +140,7 @@ public theorem objRestrictSectionsIso_eq_explicit (T : BigFppfOver B S hS) :
               (SheafOfModules.pushforwardComp.{u} (structureMap B S hS)
                   (SheafOfModules.pushforwardOver T) ≪≫
                 SheafOfModules.pushforwardCongr₂.{u} _ (objStarIso B S hS T)
-                    (comparisonComp_objStarIso B S hS T) ≪≫
+                    (pushforwardCompHom_objStarIso B S hS T) ≪≫
                   (SheafOfModules.pushforwardComp.{u} (objHom B S hS T).toRingCatSheafHom
                     (objSliceStructureMap B S hS T)).symm) ≪≫
             (Functor.associator (Stacks.SheafOfModules.reindexEquivalence

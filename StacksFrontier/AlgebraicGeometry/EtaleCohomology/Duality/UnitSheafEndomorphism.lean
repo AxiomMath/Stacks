@@ -77,7 +77,7 @@ theorem exists_eq_smul_id [NeZero N] [PreconnectedSpace X]
     refine ⟨c, (unitSheafEndEquiv N).injective (LocallyConstant.ext fun x => ?_)⟩
     have e : c • 𝟙 (unitSheaf (X := X) N) = c.val • 𝟙 _ := by
       rw [← Nat.cast_smul_eq_nsmul (ZMod N), ZMod.natCast_zmod_val]
-    rw [e, unitSheafEndEquiv_nsmul, LocallyConstant.smul_apply, unitSheafEndEquiv_id,
+    rw [e, unitSheafEndEquiv_nsmul, smul_apply, unitSheafEndEquiv_id,
       (unitSheafEndEquiv N w).apply_eq_of_preconnectedSpace x x₀]
     apply ULift.ext
     change c = (c.val • (1 : ZMod N))

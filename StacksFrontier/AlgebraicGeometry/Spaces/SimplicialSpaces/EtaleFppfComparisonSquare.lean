@@ -133,7 +133,7 @@ def fppfToBaseHom (c : (fppfTotalSituation A).totalCategory) {k : SimplexCategor
         ((congrArg (fun t ↦ c.fiber.2.hom.left ≫ t) hnat).trans (Over.w c.fiber.2.hom))))
   · exact Over.OverMorphism.ext (pb.lift_snd _ _ _)
 
-attribute [local implicit_reducible] associatedSimplicialObject FormalCoproduct.incl
+attribute [local implicit_reducible] associatedSimplicialObject
 
 /-- The localization functor of the fppf total site on a morphism given by its fibre component:
 the underlying morphism of algebraic spaces of the fibre component. -/

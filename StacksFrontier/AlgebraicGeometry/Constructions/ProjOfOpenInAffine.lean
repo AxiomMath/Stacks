@@ -329,7 +329,7 @@ public theorem openProj_homogeneous_shape (p : MvPolynomial (Fin 1) A) (n : ℕ)
       refine Finsupp.ext fun i => ?_
       obtain rfl : i = 0 := Fin.eq_zero i
       simp [h0]
-    simp [hz, MvPolynomial.coeff_monomial, Ne.symm he]
+    simp [hz, MvPolynomial.coeff_monomial, he]
 /-- The monomial `f T` of the one-variable polynomial ring. -/
 private noncomputable def openProjChartElement (f : A) : MvPolynomial (Fin 1) A :=
   MvPolynomial.monomial (Finsupp.single (0 : Fin 1) 1) f

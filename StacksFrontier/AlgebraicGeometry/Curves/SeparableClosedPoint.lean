@@ -84,6 +84,10 @@ namespace AlgebraicGeometry
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} (πX : X ⟶ Spec (.of k))
   (πY : Y ⟶ Spec (.of k)) [IsCurve k πX] [IsCurve k πY] [IsProper πX] [IsProper πY]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **A nonconstant morphism of proper curves with normal target is finite locally free of rank
 its degree.** If `f : X ⟶ Y` is a nonconstant morphism over `k` of proper curves and `Y` is
 normal, then `f` is finite locally free of rank `deg(X/Y)`. -/

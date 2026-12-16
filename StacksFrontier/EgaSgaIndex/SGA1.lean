@@ -444,7 +444,7 @@ add_to_sga "1 III 2.2" "special case" IsLocalRing.CotangentSpace
 add_to_sga "1 III 2.2" IsLocalRing.instModuleResidueFieldCotangentSpace
 add_to_sga "1 III 5.2" "partial" Algebra.IsStandardSmooth.free_kaehlerDifferential
 add_to_sga "1 III 5.2" "rank-zero case"
-  Algebra.IsStandardSmoothOfRelationDimension.subsingleton_kaehlerDifferential
+  Algebra.IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential
 add_to_sga "1 III 5.2" "partial" Algebra.SubmersivePresentation.free_kaehlerDifferential
 add_to_sga "1 III 5.2" "special case"
   StandardEtalePair.existsUnique_hasMap_of_hasMap_quotient_of_sq_eq_bot

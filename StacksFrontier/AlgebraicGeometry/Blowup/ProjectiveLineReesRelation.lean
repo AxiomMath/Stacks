@@ -145,20 +145,20 @@ private theorem isHomogeneous_eq_sum {F : MvPolynomial (Fin 2) A} {n : ℕ}
       refine Finsupp.ext (Fin.forall_fin_two.mpr ⟨?_, ?_⟩)
       · have e0 : (Finsupp.single (1 : Fin 2) (n - d 0)) 0 = 0 :=
           Finsupp.single_eq_of_ne (by decide)
-        rw [Finsupp.add_apply, e0, Finsupp.single_eq_same, add_zero]
+        rw [add_apply, e0, Finsupp.single_eq_same, add_zero]
       · have e1 : (Finsupp.single (0 : Fin 2) (d 0)) 1 = 0 :=
           Finsupp.single_eq_of_ne (by decide)
-        rw [Finsupp.add_apply, e1, Finsupp.single_eq_same, zero_add]
+        rw [add_apply, e1, Finsupp.single_eq_same, zero_add]
         omega
     rw [Finset.sum_eq_single_of_mem (d 0) (Finset.mem_range.mpr (by omega))]
     · rw [hde, ite_eq_left rfl]
     · intro i _ hne
       refine ite_eq_right fun h => hne ?_
       have h0 := congrArg (fun f : Fin 2 →₀ ℕ => f 0) h
-      simpa using h0
+      simpa using h0.symm
   · rw [hF.coeff_eq_zero hd]
     refine (Finset.sum_eq_zero fun i hi => ite_eq_right fun h => hd ?_).symm
-    rw [← h]
+    rw [h]
     exact hdeg i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
 
 /-! ### The kernel of the presentation -/
@@ -281,7 +281,7 @@ theorem ker_eval₂Hom_eq_span_relation (hreg : IsWeaklyRegular A [x 1, x 0]) :
       · have h := congrArg (fun p : Polynomial A => p.coeff k) hpsi
         simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply,
           Polynomial.coeff_zero] at h
-        rwa [Finset.sum_ite_eq' (Finset.range (F.totalDegree + 1)) k
+        rwa [Finset.sum_ite_eq (Finset.range (F.totalDegree + 1)) k
           (fun k => MvPolynomial.eval x (homogeneousComponent k F)),
           ite_eq_left (Finset.mem_range.mpr hk)] at h
       · rw [homogeneousComponent_eq_zero k F (by omega), map_zero]

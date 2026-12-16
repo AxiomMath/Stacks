@@ -82,16 +82,6 @@ public def addEquivOfModuleIso {R : Type u} [Ring R] {N P : ModuleCat.{u} R} (e 
   right_inv y := congrArg (fun φ : P ⟶ P => φ.hom y) e.inv_hom_id
   map_add' := map_add _
 
-/-- A module isomorphism undoes itself, read on elements. -/
-public theorem moduleIso_inv_hom_apply {R : Type u} [Ring R] {N P : ModuleCat.{u} R} (e : N ≅ P)
-    (x : (N : Type u)) : e.inv.hom (e.hom.hom x) = x :=
-  congrArg (fun φ : N ⟶ N => φ.hom x) e.hom_inv_id
-
-/-- A module isomorphism undoes itself, read on elements, the other way round. -/
-public theorem moduleIso_hom_inv_apply {R : Type u} [Ring R] {N P : ModuleCat.{u} R} (e : N ≅ P)
-    (y : (P : Type u)) : e.hom.hom (e.inv.hom y) = y :=
-  congrArg (fun φ : P ⟶ P => φ.hom y) e.inv_hom_id
-
 variable {A : Type u} [CommRing A] (I : Ideal A) (X : Over (Spec (.of A)))
 
 /-- A scheme proper over an affine base is quasi-compact. -/
@@ -158,7 +148,7 @@ public theorem reesCmpAddEquiv_of (n : ℕ) (x : gradedCohomologyPiece I X M p n
       ((((moduleGlobalSections X.left).rightDerived p).map ε.hom).hom w)) ?_
   exact Eq.trans (congrArg (fun w =>
     (Stacks.Cohomology.CoproductDirectSum.cohomologyCoprodDirectSumIso X.left p
-      (fun m : ℕ => M.piece (m : ℤ))).inv.hom w) h3.symm) (moduleIso_inv_hom_apply _ _)
+      (fun m : ℕ => M.piece (m : ℤ))).inv.hom w) h3.symm) (ModuleCat.inv_hom_apply _ _)
 
 /-- **The one sheaf-level identity the `B`-linearity of the comparison reduces to**: for `b`
 homogeneous of degree `k`, the direct image of multiplication by `b` on `F'` is, through `ε`,
@@ -197,8 +187,8 @@ public theorem smul_cohomologyIsoPushforward_inv (r : ↥(reesAlgebra I))
     (Over.mk (reesSpecStructure I X)) (reesRelativeSpec I X).hom F' p r
     ((Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward
       (reesRelativeSpec I X).hom F' p).inv.hom v)
-  rw [moduleIso_hom_inv_apply] at h
-  exact (moduleIso_inv_hom_apply
+  rw [ModuleCat.hom_inv_apply] at h
+  exact (ModuleCat.inv_hom_apply
       (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward
         (reesRelativeSpec I X).hom F' p) _).symm.trans
     (congrArg (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward

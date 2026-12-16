@@ -21,21 +21,20 @@ its own residue field, which is the residue field of the corresponding minimal p
 
 ## Main results
 
-* `minimalPrimeResidueFieldProductAlgEquivFractionRingReduction`: the product of the residue
-  fields of the minimal primes is the total ring of fractions of the reduction, as an
-  `A`-algebra.
-* `integralClosureReductionFractionRingAlgEquivMinimalPrimeResidueFields`: consequently the two
-  integral closures appearing in [Stacks, Tag 0C3B] agree.
+* `fractionRingReductionAlgEquivMinimalPrimeResidueFields`: the total ring of fractions of the
+  reduction is the product of the residue fields of the minimal primes, as an `A`-algebra.
+* `integralClosureReductionAlgEquivMinimalPrimeResidueFields`: consequently the two integral
+  closures appearing in [Stacks, Tag 0C3B] agree.
 
 ## Implementation notes
 
-The equivalences of the ambient algebras are stated for Mathlib's `A`-algebra instances on
-`FractionRing (A ⧸ nilradical A)` and on the product of the residue fields, whose structure maps
-are, by definition, `reductionFractionRingHom` and `minimalPrimeResidueFieldProductHom`.  The
-integral closures are taken for the `A`-algebra structures given by these two ring maps,
-installed as local instances; their equivalence is assembled from the ring equivalence and an
-explicit `commutes` proof.  Minimal primes of the reduction are indexed by the minimal primes of
-`A` itself, through `minimalPrimeMapNilradical`, so no reindexing of the products is needed.
+Both ambient algebras carry Mathlib's `A`-algebra instances: the `OreLocalization` algebra on
+`FractionRing (A ⧸ nilradical A)` and `Pi.algebra` on the product of the residue fields, whose
+structure maps are, by definition, `reductionFractionRingHom` and
+`minimalPrimeResidueFieldProductHom`.  The integral closures are taken for the same instances, so
+their equivalence is `AlgEquiv.mapIntegralClosure` of the equivalence of the ambient algebras.
+Minimal primes of the reduction are indexed by the minimal primes of `A` itself, through
+`minimalPrimeMapNilradical`, so no reindexing of the products is needed.
 
 ## References
 
@@ -280,17 +279,9 @@ of its reduction agrees with its integral closure in the product of the residue 
 minimal primes. -/
 public noncomputable def integralClosureReductionAlgEquivMinimalPrimeResidueFields
     (hA : (minimalPrimes A).Finite) :
-    letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
-    letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-      (minimalPrimeResidueFieldProductHom A).toAlgebra
     integralClosure A (FractionRing (A ⧸ nilradical A)) ≃ₐ[A]
       integralClosure A (minimalPrimeResidueFieldProduct A) :=
-  letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
-  letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
-  AlgEquiv.mapIntegralClosure <| AlgEquiv.ofCommutes
-    (fractionRingReductionRingEquivMinimalPrimeResidueFields A hA)
-    (fractionRingReductionRingEquivMinimalPrimeResidueFields_reductionFractionRingHom A hA)
+  (fractionRingReductionAlgEquivMinimalPrimeResidueFields A hA).mapIntegralClosure
 
 end Ambient
 

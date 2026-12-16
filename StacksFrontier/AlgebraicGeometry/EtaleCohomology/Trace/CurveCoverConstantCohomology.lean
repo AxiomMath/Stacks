@@ -59,7 +59,7 @@ theorem isCurve_comp_of_isOpenImmersion_of_nonempty (k : Type u) [Field k] {U C 
     exact IsHomeomorph.topologicalKrullDim_eq _
       (j.isOpenEmbedding.toIsEmbedding.toHomeomorph).isHomeomorph
   have : IsIntegral ((𝟭 Scheme).obj U) := ‹IsIntegral U›
-  exact (isCurve_iff k _).2 ⟨IsVariety.mk, hdim⟩
+  exact (isCurve_iff k _).2 ⟨IsVariety.mk inferInstance, hdim⟩
 
 end AlgebraicGeometry
 
@@ -118,12 +118,6 @@ def extensionByZeroDirectImageIntegralIso :
   asIso (extensionByZeroIntegralDirectImageNatTrans Λ j j' f fb sq)
 
 end Cartesian
-
-/-- The linear equivalence of an isomorphism of modules applied to an element, written through
-the underlying linear map of the isomorphism. -/
-lemma moduleCatIso_toLinearEquiv_apply_eq {R : Type*} [Ring R] {M N : ModuleCat R} (e : M ≅ N)
-    (x : M) : e.toLinearEquiv x = e.hom.hom x :=
-  rfl
 
 /-- Two commutative squares compose: if `e' ∘ a = b ∘ e` and `t' ∘ b = g ∘ t`, then
 `(t' ∘ e') ∘ a = g ∘ (t ∘ e)`, read on elements. -/

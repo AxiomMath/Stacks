@@ -103,7 +103,8 @@ public theorem exists_finitePresentation_lift_smoothAt
         f (φ (MvPolynomial.X i)) := by
     intro i
     exact Ideal.Quotient.mk_surjective _
-  have hF' : Ideal.span (Set.range F) = RingHom.ker φ := hF
+  have hF' : Ideal.span (Set.range F) =
+      RingHom.ker (φ : MvPolynomial (Fin n) (R ⧸ Ideal.span {π ^ 2}) →+* C) := hF
   let P : Presentation (R ⧸ Ideal.span {π ^ 2}) C :=
     { n := n
       m := m
@@ -581,7 +582,8 @@ public theorem exists_finitePresentation_lift_smoothAt
       ⟨ULift.up (Ideal.Quotient.mk J (z j)), by
         apply ULift.ext
         rfl⟩
-  have hKerψ : RingHom.ker φ ≤ RingHom.ker ψ.toRingHom := by
+  have hKerψ : RingHom.ker (φ : MvPolynomial (Fin n) (R ⧸ Ideal.span {π ^ 2}) →+* C) ≤
+      RingHom.ker ψ.toRingHom := by
     have hs : Ideal.span (Set.range F) ≤ RingHom.ker ψ.toRingHom := by
       apply Ideal.span_le.mpr
       intro y hy
@@ -589,9 +591,9 @@ public theorem exists_finitePresentation_lift_smoothAt
       exact (RingHom.mem_ker).2 (hψF j)
     simpa only [hF'] using hs
   let ψbar : (MvPolynomial (Fin n) (R ⧸ Ideal.span {π ^ 2}) ⧸
-      RingHom.ker φ) →ₐ[R ⧸ Ideal.span {π ^ 2}]
-      (D ⧸ Ideal.span {algebraMap R D π}) :=
-    Ideal.Quotient.liftₐ (RingHom.ker φ) ψ
+      RingHom.ker (φ : MvPolynomial (Fin n) (R ⧸ Ideal.span {π ^ 2}) →+* C))
+      →ₐ[R ⧸ Ideal.span {π ^ 2}] (D ⧸ Ideal.span {algebraMap R D π}) :=
+    Ideal.Quotient.liftₐ (RingHom.ker (φ : MvPolynomial (Fin n) (R ⧸ Ideal.span {π ^ 2}) →+* C)) ψ
       (fun y hy => (RingHom.mem_ker).1 (hKerψ hy))
   let cAlg : C →ₐ[R ⧸ Ideal.span {π ^ 2}]
       (D ⧸ Ideal.span {algebraMap R D π}) :=

@@ -452,13 +452,8 @@ private lemma exists_regular_sequence_away_of_atPrime
 
 private lemma ideal_map_injective_ringEquiv
     {B C : Type*} [CommRing B] [CommRing C] (e : B ≃+* C) :
-    Function.Injective (Ideal.map e) := by
-  intro I J h
-  have h' := congrArg (Ideal.map e.symm) h
-  have hk : Ideal.comap e ⊥ = ⊥ := by
-    ext x
-    simp
-  simpa [Ideal.comap_map_of_surjective e e.surjective, hk] using h'
+    Function.Injective (Ideal.map (e : B →+* C)) :=
+  Function.LeftInverse.injective (g := Ideal.map (e.symm : C →+* B)) fun _ ↦ Ideal.map_of_equiv e
 
 private lemma isRegular_of_isLocalization_of_mem_prime
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]

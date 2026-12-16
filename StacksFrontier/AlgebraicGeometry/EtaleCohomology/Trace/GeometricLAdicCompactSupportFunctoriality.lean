@@ -38,7 +38,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
   Stacks.DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
@@ -54,18 +54,6 @@ public instance additive_mapCochainComplexPlus (F : C ⥤ D) [F.Additive] :
   exact Functor.additive_of_comp_faithful _ (CochainComplex.Plus.ι D)
 
 end Additivity
-
-section AdditivityQ
-
-variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
-
-/-- The localization functor to the bounded below derived category is additive. -/
-public instance additive_derivedCategoryPlusQ : (DerivedCategory.Plus.Q (C := C)).Additive := by
-  have : (DerivedCategory.Plus.Q (C := C) ⋙ DerivedCategory.Plus.ι).Additive :=
-    Functor.additive_of_iso (Iso.refl (CochainComplex.Plus.ι C ⋙ DerivedCategory.Q))
-  exact Functor.additive_of_comp_faithful _ DerivedCategory.Plus.ι
-
-end AdditivityQ
 
 section CompactSupport
 

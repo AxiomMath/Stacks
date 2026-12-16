@@ -240,12 +240,6 @@ abbrev singlePushforwardUnit {Z' : Scheme.{u}} (g : Z ⟶ Z') (N : Z.Modules) :=
   Stacks.DerivedFunctor.singleDerivedUnit (Scheme.Modules.pushforward g) (derivedPushforward g)
     (derivedPushforwardUnit g) N
 
-/-- The congruence isomorphism of the pushforward at `rfl` is the identity. -/
-private theorem pushforwardCongr_refl_hom_app_eq_id {Z Z' : Scheme.{u}} (g : Z ⟶ Z')
-    (N : Z.Modules) : (Scheme.Modules.pushforwardCongr (rfl : g = g)).hom.app N = 𝟙 _ := by
-  ext U x
-  simp
-
 /-- For `e : g₁ = g₂`, the unit `g₁_*N[0] ⟶ Rg₁_*(N[0])` followed by `Rg₁_* ≅ Rg₂_*` on `D_QCoh`
 is `g₁_*N ≅ g₂_*N` followed by the unit `g₂_*N[0] ⟶ Rg₂_*(N[0])`. -/
 theorem singlePushforwardUnit_comp_congr {Z' : Scheme.{u}} [CompactSpace Z']
@@ -257,7 +251,7 @@ theorem singlePushforwardUnit_comp_congr {Z' : Scheme.{u}} [CompactSpace Z']
       (singleFunctor Z'.Modules 0).map ((Scheme.Modules.pushforwardCongr e).hom.app N) ≫
         singlePushforwardUnit g₂ N := by
   subst e
-  rw [pushforwardCongr_refl_hom_app_eq_id]
+  rw [Scheme.Modules.pushforwardCongr_refl]
   simp only [quasiCoherentDerivedPushforwardCongr, Iso.refl_hom, NatTrans.id_app,
     ObjectProperty.FullSubcategory.id_hom, CategoryTheory.Functor.map_id, Category.id_comp]
   exact Category.comp_id _
@@ -356,7 +350,6 @@ theorem singlePushforwardUnit_comp_eqToHom {Z Z' : Scheme.{u}} {g₁ g₂ : Z �
       (singleFunctor Z'.Modules 0).map ((Scheme.Modules.pushforwardCongr e).hom.app N) ≫
         singlePushforwardUnit g₂ N := by
   subst e
-  rw [pushforwardCongr_refl_hom_app_eq_id]
   simp
 
 /-- `(h_*M)|_X ≅ M|_X` for the cartesian square, at `M`, with its type spelled through the two

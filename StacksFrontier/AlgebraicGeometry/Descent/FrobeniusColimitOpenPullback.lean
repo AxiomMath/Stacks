@@ -173,8 +173,9 @@ lets both the open-immersion case and the nested-opens case of
 noncomputable def pushforwardAdjOfIsIso (adj : F ⊣ G)
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R) [IsIso φ]
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj S)
-    (h1 : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
-      ψ.hom ≫ G.op.whiskerLeft φ.hom) :
+    (h1 : haveI := Functor.isContinuous_comp G F K J K
+      pushforwardIdHom R ≫ (Functor.sheafPushforwardContinuousNatTrans adj.counit _ _ _).app R =
+        pushforwardCompHom ψ φ) :
     pushforward.{u} φ ⊣ pushforward.{u} ψ := by
   let mkA : ∀ P : Sheaf K RingCat.{u},
       P ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj
@@ -202,10 +203,11 @@ noncomputable def pushforwardAdjOfIsIso (adj : F ⊣ G)
     rw [← Functor.map_comp, ← op_comp, adj.left_triangle_components W.unop]
     exact CategoryTheory.Functor.map_id_apply P.obj (Opposite.op (F.obj W.unop)) x
   have hA : mkA R = ψ ≫ (G.sheafPushforwardContinuous RingCat.{u} K J).map φ :=
-    Sheaf.hom_ext h1
-  have hB : φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ ≫ mkB S = 𝟙 S :=
-    comp_transpose_eq_id_of_isIso (mkA R) mkB (fun f => hnatB f) (htri R) φ ψ hA
-  exact pushforwardPushforwardAdj adj φ ψ h1 (Sheaf.hom_ext_iff.mp hB)
+    (Category.id_comp (mkA R)).symm.trans h1
+  have hB : (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ) ≫ mkB S = 𝟙 S :=
+    (Category.assoc _ _ _).trans
+      (comp_transpose_eq_id_of_isIso (mkA R) mkB (fun f => hnatB f) (htri R) φ ψ hA)
+  exact pushforwardPushforwardAdj adj φ ψ h1 hB
 
 end SheafOfModules
 
@@ -378,7 +380,9 @@ noncomputable def frobeniusColimitSiteRestrictAdjunctionOfIso (adj : F ⊣ Opens
   have hA : mkA (frobeniusColimitRingSheaf Z p hZ) =
       frobeniusColimitStructureSheafHom p f hY hZ ≫ (f.ringSheafPushforward).map φ.hom :=
     endoColimit_hom_ext (frobeniusRingSheafOnOpensHom Z p hZ) hAstage
-  exact _root_.SheafOfModules.pushforwardAdjOfIsIso adj φ.hom _ (Sheaf.hom_ext_iff.mp hA)
+  exact _root_.SheafOfModules.pushforwardAdjOfIsIso adj φ.hom
+    (frobeniusColimitStructureSheafHom p f hY hZ)
+    ((Category.id_comp (mkA (frobeniusColimitRingSheaf Z p hZ))).trans hA)
 
 end General
 

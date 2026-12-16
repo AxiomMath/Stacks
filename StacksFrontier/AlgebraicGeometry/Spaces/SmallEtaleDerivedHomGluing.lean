@@ -155,7 +155,7 @@ def restrictIso :
   SheafOfModules.pushforwardComp _ _ ≪≫
     SheafOfModules.pushforwardCongr₂ _ κ.symm (by
       ext W : 3
-      simp only [restrictRingMap, CategoryTheory.Functor.map_id]
+      simp only [restrictRingMap]
       change RX.obj.map (κ.hom.app W.unop).op ≫ RX.obj.map (κ.inv.app W.unop).op = 𝟙 _
       rw [← RX.obj.map_comp, ← op_comp, Iso.inv_hom_id_app, op_id, RX.obj.map_id])
 

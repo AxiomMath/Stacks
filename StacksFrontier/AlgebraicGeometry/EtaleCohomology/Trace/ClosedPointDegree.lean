@@ -147,7 +147,7 @@ kernel of a `k`-algebra map to an algebraic closure of `k` whose values are fixe
 private theorem exists_algHom_ker_eq (k A : Type*) [Field k] [Finite k] [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] (n : ℕ) (m : Ideal A) (hm : m.IsMaximal)
     (hn : Module.finrank k (A ⧸ m) ≤ n) :
-    ∃ φ : A →ₐ[k] AlgebraicClosure k, RingHom.ker φ = m ∧
+    ∃ φ : A →ₐ[k] AlgebraicClosure k, RingHom.ker (φ : A →+* AlgebraicClosure k) = m ∧
       ∀ x : A, (φ x) ^ (Nat.card k ^ Nat.factorial n) = φ x := by
   let _ : Field (A ⧸ m) := Ideal.Quotient.field m
   have : Algebra.FiniteType k (A ⧸ m) :=
@@ -202,7 +202,7 @@ public theorem finite_setOf_maximal_finrank_le (k A : Type*) [Field k] [Finite k
     [Algebra k A] [Algebra.FiniteType k A] (n : ℕ) :
     {m : Ideal A | m.IsMaximal ∧ Module.finrank k (A ⧸ m) ≤ n}.Finite := by
   refine ((finite_setOf_algHom_pow_eq k A (Nat.factorial n) (Nat.factorial_pos n)).image
-    fun φ => RingHom.ker φ).subset ?_
+    fun φ : A →ₐ[k] AlgebraicClosure k => RingHom.ker (φ : A →+* AlgebraicClosure k)).subset ?_
   rintro m ⟨hm, hn⟩
   obtain ⟨φ, hker, hpow⟩ := exists_algHom_ker_eq k A n m hm hn
   exact ⟨φ, hpow, hker⟩
@@ -247,7 +247,9 @@ public theorem finrank_quotient_primeIdealOf {k : Type u} [Field k] {X : Scheme.
   let _ : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
   let ψ : Γ(X, U) →ₐ[k] X.residueField x :=
     { (X.evaluation U x hxU).hom with commutes' := fun c => congr($hcomp c) }
-  have hker : RingHom.ker ψ = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal := ker_evaluation hU x hxU
+  have hker : RingHom.ker (ψ : Γ(X, U) →+* X.residueField x) =
+      (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
+    ker_evaluation hU x hxU
   have hsurj : Function.Surjective ψ := evaluation_surjective hU x hxU hx
   exact ((Ideal.quotientEquivAlgOfEq k hker.symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective hsurj)).toLinearEquiv.finrank_eq

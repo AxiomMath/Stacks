@@ -95,8 +95,8 @@ the equivalence, which the `implicit` transparency level does not do. The goals 
 type-correct at that level and `rw` and `Trans` synthesis decline to act on them; naming the
 unfolding chain here is what lets the ordinary tactics see through it. -/
 attribute [local implicit_reducible] AlgebraicGeometry.SmallEtale.postcompose
-  AlgebraicGeometry.SmallEtale.localization
-  AlgebraicGeometry.SmallEtale.localizationEquivalence CategoryTheory.Over.lift in
+    AlgebraicGeometry.SmallEtale.localization
+    AlgebraicGeometry.SmallEtale.localizationEquivalence in
 /-- **The inverse of `AlgebraicGeometry.SmallEtale.baseChangeLocalizationIsoStar`, followed by
 the base-change projection, is the second projection.**  At an object `W` of the small étale site
 of `X`, the comparison `U ⨯ W ⟶ U ×_X W` of the binary product with the fibre product, followed

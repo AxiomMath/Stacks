@@ -81,8 +81,8 @@ theorem eq_zero_of_one_sub_single_mul_eq_zero (x : G) (hx : ∀ k : ℕ, 0 < k �
   have hf : ∀ g, f.coeff g = f.coeff (x⁻¹ * g) := by
     intro g
     have := congrArg (fun y : MonoidAlgebra ℤ G => y.coeff g) h
-    simp only [sub_mul, one_mul, coeff_sub, Finsupp.sub_apply, coeff_single_mul_apply,
-      coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [sub_mul, one_mul, coeff_sub, sub_apply, coeff_single_mul_apply,
+      coeff_zero, FunLike.coe_zero, Pi.zero_apply] at this
     exact sub_eq_zero.mp this
   have hk : ∀ (k : ℕ) g, f.coeff g = f.coeff (x⁻¹ ^ k * g) := by
     intro k
@@ -275,7 +275,6 @@ theorem deg1_mul {f f' : MonoidAlgebra ℤ G} (hf : SuppGe ν f) (hf' : SuppGe �
 /-- The coefficient of `1 ∈ ℤ[G]` at `h` is `1` if `h = 1` and `0` otherwise. -/
 theorem coeff_one_apply (h : G) : (1 : MonoidAlgebra ℤ G).coeff h = if h = 1 then 1 else 0 := by
   rw [one_def, coeff_single, Finsupp.single_apply]
-  simp only [eq_comm]
 
 omit [DecidableEq G] in
 /-- `1 ∈ ℤ[G]` is supported in weight `1`. -/
@@ -293,12 +292,12 @@ theorem SuppGe.one_sub_single {x : G} (hx : 1 ≤ ν x) :
     SuppGe ν (1 - single x (1 : ℤ)) := by
   classical
   intro g hg
-  rw [Finsupp.mem_support_iff, coeff_sub, Finsupp.sub_apply, coeff_one_apply, coeff_single,
+  rw [Finsupp.mem_support_iff, coeff_sub, sub_apply, coeff_one_apply, coeff_single,
     Finsupp.single_apply] at hg
   by_cases h1 : g = 1
   · rw [h1, map_one]
-  · by_cases h2 : x = g
-    · rw [← h2]; exact hx
+  · by_cases h2 : g = x
+    · rw [h2]; exact hx
     · simp [h1, h2] at hg
 
 omit [DecidableEq G] in
@@ -328,14 +327,14 @@ theorem deg1_one_sub_single {x : G} :
   · rw [ite_eq_left hx]
     split_ifs with hg
     · rfl
-    · rw [coeff_sub, Finsupp.sub_apply, coeff_one_apply, coeff_single, Finsupp.single_apply]
+    · rw [coeff_sub, sub_apply, coeff_one_apply, coeff_single, Finsupp.single_apply]
       have h1 : g ≠ 1 := fun h => hg (by rw [h, map_one])
-      have h2 : x ≠ g := fun h => hg (by rw [← h, hx])
+      have h2 : g ≠ x := fun h => hg (by rw [h, hx])
       simp [h1, h2]
   · rw [ite_eq_right hx]
-    rw [coeff_sub, Finsupp.sub_apply, coeff_one_apply, coeff_single, Finsupp.single_apply]
+    rw [coeff_sub, sub_apply, coeff_one_apply, coeff_single, Finsupp.single_apply]
     by_cases hg : ν g = 1
-    · have h2 : x ≠ g := fun h => hx (by rw [h, hg])
+    · have h2 : g ≠ x := fun h => hx (by rw [← h, hg])
       simp [hg, h2]
     · have h1 : g ≠ 1 := fun h => hg (by rw [h, map_one])
       simp [hg, h1]
@@ -389,7 +388,7 @@ theorem coeff_prodOneSub_of_le {s : Multiset G} (hs : ∀ y ∈ s, 1 < ν y) {g 
     have hle : ν (y⁻¹ * g) ≤ 1 := by
       rw [map_mul, map_inv, inv_mul_le_one₀ (hν y)]
       exact hmin y (Multiset.mem_cons_self y s)
-    rw [prodOneSub_cons, sub_mul, one_mul, coeff_sub, Finsupp.sub_apply, coeff_single_mul_apply,
+    rw [prodOneSub_cons, sub_mul, one_mul, coeff_sub, sub_apply, coeff_single_mul_apply,
       one_mul, coeff_prodOneSub_of_le_one hν hs' hle, coeff_one_apply,
       ih hs' (fun z hz => hmin z (Multiset.mem_cons_of_mem hz)), Multiset.count_cons]
     by_cases hyg : y = g
@@ -409,12 +408,12 @@ theorem coeff_sumSingle (s : Multiset G) (z : G) : (sumSingle s).coeff z = (s.co
   induction s using Multiset.induction_on with
   | empty => simp [sumSingle]
   | cons x s ih =>
-    simp only [sumSingle, Multiset.map_cons, Multiset.sum_cons, coeff_add, Finsupp.add_apply,
+    simp only [sumSingle, Multiset.map_cons, Multiset.sum_cons, coeff_add, add_apply,
       coeff_single, Finsupp.single_apply, Multiset.count_cons] at ih ⊢
     rw [ih]
     by_cases hxz : x = z
     · subst hxz; simp [add_comm]
-    · simp [hxz, Ne.symm hxz]
+    · simp [Ne.symm hxz]
 
 include hν in
 omit [DecidableEq G] in

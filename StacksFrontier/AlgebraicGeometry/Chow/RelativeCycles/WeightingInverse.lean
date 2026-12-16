@@ -263,7 +263,7 @@ lemma finite_fiber_of_bounded_degree
       (pullback (C := Scheme.{u}) (Y.fromSpecResidueField y) f : Scheme.{u}) <
       Cardinal.aleph0 := lt_of_le_of_lt hcard Cardinal.natCast_lt_aleph0
   have hfinite : Finite (pullback (C := Scheme.{u}) (Y.fromSpecResidueField y) f) :=
-    Cardinal.lt_aleph0_iff_finite.mp hlt
+    Cardinal.mk_lt_aleph0_iff.mp hlt
   exact Finite.of_injective
     ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom.homeomorph.toEquiv)
     ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom.homeomorph.toEquiv).injective

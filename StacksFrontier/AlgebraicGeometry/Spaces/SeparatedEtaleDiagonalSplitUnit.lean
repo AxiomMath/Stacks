@@ -239,10 +239,11 @@ theorem smallBaseChangeSharp_app_diagonalChartHom
       (smallEtaleRingSheaf B S hS (selfFibreSquare B S hS f).obj
         (selfFibreSquare B S hS f).property).obj.map
         (diagonalChartHom B S hS f het hsep V).op :=
-  ((NatTrans.congr_app (smallBaseChangeSharp_counit B S hS (selfFibreDiagonal B S hS f)
-    (isEtale_selfFibreDiagonal B S hS f het)
-    (relativelyRepresentable_selfFibreDiagonal B S hS f hsep)) (op V)).trans
-      (Category.comp_id _)).symm
+  ((Category.comp_id _).symm.trans (NatTrans.congr_app (Sheaf.hom_ext_iff.mp
+    (smallBaseChangeSharp_counit B S hS (selfFibreDiagonal B S hS f)
+      (isEtale_selfFibreDiagonal B S hS f het)
+      (relativelyRepresentable_selfFibreDiagonal B S hS f hsep))) (op V)).symm).trans
+    (Category.id_comp _)
 
 /-- `Δ^*ℳ`: the restriction of an `𝒪_{X ×_Y X}`-module to `X` along the diagonal, as étale
 restriction of modules. -/

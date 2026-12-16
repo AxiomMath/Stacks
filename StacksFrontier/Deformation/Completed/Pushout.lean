@@ -648,7 +648,7 @@ private lemma completedMaps_ext
     have hpow : (I ^ n).map
         (χ.toRingHom.comp (algebraMap A (AdicCompletion I A))) ≤ K ^ n := by
       rw [Ideal.map_pow]
-      exact pow_le_pow_left' hχ n
+      exact pow_le_pow_left hχ n
     exact hpow (by rw [← Ideal.map_map]; exact Ideal.mem_map_of_mem χ.toRingHom hmem)
   have hφd := hd φ hφ
   have hψd := hd ψ hψ

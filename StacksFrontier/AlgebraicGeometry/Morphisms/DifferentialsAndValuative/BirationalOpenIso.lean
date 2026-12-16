@@ -18,10 +18,10 @@ an isomorphism between nonempty open subschemes; this file records that reformul
 ## Implementation notes
 
 This reformulation is not [Stacks, Tag 0BAA]: there, birationality is isomorphism in the
-category of irreducible schemes and dominant rational maps ([Stacks, Tag 0A20]). That notion is
-`AlgebraicGeometry.Scheme.DominantBirational`, and Tag 0BAA is
-`AlgebraicGeometry.Scheme.dominantBirational_iff_exists_nonempty_open_iso` together with
-`AlgebraicGeometry.Scheme.dominantBirationalOver_iff_exists_nonempty_open_iso`, both in
+category of irreducible schemes and dominant rational maps ([Stacks, Tag 0A20]), that is, the
+existence of a birational map `AlgebraicGeometry.Scheme.BirationalMap`. Tag 0BAA is
+`AlgebraicGeometry.Scheme.nonempty_birationalMap_iff_exists_nonempty_open_iso` together with
+`AlgebraicGeometry.Scheme.exists_birationalMap_isOver_iff_exists_nonempty_open_iso`, both in
 `StacksFrontier.AlgebraicGeometry.Morphisms.Birational.DominantRationalMaps`, whose proofs use it.
 The relative reformulation is `AlgebraicGeometry.birationalOver_iff_exists_nonempty_open_iso`.
 -/

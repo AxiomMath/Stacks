@@ -121,6 +121,7 @@ private theorem imageSieve_of_mem_fibre {W : X.Etale}
   have hlnX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
   have hlqf : LocallyQuasiFinite W.hom := (AlgebraicGeometry.locallyQuasiFinite_of_etale W.hom).2
   have : IsLocallyNoetherian W.left := isLocallyNoetherian_of_etale_over_isCurve fX W
+  have := (‹IsCurve k fX›).toIsVariety.toIsIntegral
   have hxg : x.val ≠ genericPoint X := ne_genericPoint_of_mem_closedPoints fX x.property
   obtain ⟨p, hp, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := W.hom)
     (g := X.fromSpecResidueField x.val) w
@@ -245,6 +246,7 @@ theorem imageSieve_closedPointDivisorMap_ι_mem (U : X.Etale) (x : closedPoints 
     Presheaf.imageSieve (closedPointDivisorMap.{u, v} fX).hom
       ((closedPointDivisorSheaf.ι.{u, v} X x).hom.app (op U) β) ∈ X.smallEtaleTopology U := by
   have : IsNormal X := isNormal_of_smooth_isCurve fX
+  have := (‹IsCurve k fX›).toIsVariety.toIsIntegral
   refine X.smallEtaleTopology.transitive
     ((isIntegralEtale X).ι.is_cover_of_isCoverDense X.smallEtaleTopology U) _ ?_
   intro V f hf
@@ -292,6 +294,7 @@ theorem epi_closedPointDivisorMap : Epi (closedPointDivisorMap.{u, v} fX) := by
         h.hom.app (op V) ((closedPointDivisorSheaf.{u, v} X).obj.map f.op
           ((closedPointDivisorSheaf.ι.{u, v} X x).hom.app U β)) :=
       (ConcreteCategory.congr_hom (h.hom.naturality f.op) _).symm
+    have := (‹IsCurve k fX›).toIsVariety.toIsIntegral
     have h3 := congrArg (fun φ : (genericPointDirectImage.{u, v} X).obj
         (Stacks.Kummer.multiplicativeSheaf.{u, v} (Spec X.functionField)) ⟶ T =>
       φ.hom.app (op V) a) hdh

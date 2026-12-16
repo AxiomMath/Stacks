@@ -100,8 +100,8 @@ private noncomputable def powerSeriesComplete : CompleteLocalAlgCat.{0, 0, 0} �
     let f := powerSeriesConstantCoeff
     have hf : Function.Surjective f := PowerSeries.constantCoeff_surj
     let _ : IsLocalHom f.toRingHom := IsLocalHom.of_surjective _ hf
-    have hk : RingHom.ker f = IsLocalRing.maximalIdeal PowerSeriesQ :=
-      IsLocalRing.ker_eq_maximalIdeal f.toRingHom hf
+    have hk : RingHom.ker (f : PowerSeriesQ →+* ℚ) = IsLocalRing.maximalIdeal PowerSeriesQ :=
+      IsLocalRing.ker_eq_maximalIdeal (f : PowerSeriesQ →+* ℚ) hf
     exact (Ideal.quotientEquivAlgOfEq ℚ hk.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective hf)
 

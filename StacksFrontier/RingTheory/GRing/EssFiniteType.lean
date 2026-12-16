@@ -687,7 +687,9 @@ private theorem bijective_algebraMap_closedFiber_adicCompletion
       ((Algebra.TensorProduct.comm R (R ⧸ m) B).trans
         ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot B m).symm.restrictScalars R))
   let e₂ : (B ⧸ m.map (algebraMap R B)) ≃ₐ[R] R ⧸ m :=
-    (Ideal.quotientEquivAlgOfEq R (AdicCompletion.ker_evalOneₐ_eq_map m hm).symm).trans
+    (Ideal.quotientEquivAlgOfEq R (by
+        rw [← AlgHom.toRingHom_eq_coe]
+        exact (AdicCompletion.ker_evalOneₐ_eq_map m hm).symm)).trans
       (Ideal.quotientKerAlgEquivOfSurjective (AdicCompletion.evalOneₐ_surjective m))
   let e : m.Fiber B ≃ₐ[R] m.ResidueField := e₁.trans (e₂.trans e₀)
   have he (x : m.ResidueField) : e (algebraMap m.ResidueField (m.Fiber B) x) = x := by

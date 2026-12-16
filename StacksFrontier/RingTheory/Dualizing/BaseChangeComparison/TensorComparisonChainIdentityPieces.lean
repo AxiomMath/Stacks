@@ -461,12 +461,6 @@ theorem ModuleCat_hom_comp₆ {T : Type*} [Ring T] {X₀ X₁ X₂ X₃ X₄ X�
       f₅.hom (f₄.hom (f₃.hom (f₂.hom (f₁.hom (f₀.hom y))))) :=
   rfl
 
-/-- A composite of two morphisms of modules on an element. -/
-theorem ModuleCat_hom_comp₂ {T : Type*} [Ring T] {X₀ X₁ X₂ : ModuleCat T}
-    (f₀ : X₀ ⟶ X₁) (f₁ : X₁ ⟶ X₂) (y : X₀) :
-    (f₀ ≫ f₁).hom y = f₁.hom (f₀.hom y) :=
-  rfl
-
 omit [QuasiIso p] in
 /-- The first piece of the chain identity on a pure tensor of the summand of bidegree `(a, 0)`. -/
 theorem chainIdentity_piece₁ (K : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) (a : ℤ)

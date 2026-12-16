@@ -228,13 +228,6 @@ theorem isIso_of_pullbackSnd_of_surjective_etale {X Y Z : Scheme.{u}}
 
 /-! ### Immersions -/
 
-/-- Taking coborders commutes with preimages under a continuous open map. -/
-private lemma coborder_preimage_of_isOpenMap {X Y : Type u} [TopologicalSpace X]
-    [TopologicalSpace Y] {g : X → Y} (hopen : IsOpenMap g) (hcont : Continuous g) (s : Set Y) :
-    coborder (g ⁻¹' s) = g ⁻¹' coborder s := by
-  simp only [coborder, Set.preimage_compl, Set.preimage_sdiff,
-    hopen.preimage_closure_eq_closure_preimage hcont]
-
 /-- A subset of the target of a continuous open surjection is locally closed as soon as its
 preimage is. -/
 private lemma isLocallyClosed_of_isLocallyClosed_preimage {X Y : Type u}
@@ -242,7 +235,7 @@ private lemma isLocallyClosed_of_isLocallyClosed_preimage {X Y : Type u}
     (hcont : Continuous g) (hsurj : Function.Surjective g) (s : Set Y)
     (hs : IsLocallyClosed (g ⁻¹' s)) : IsLocallyClosed s := by
   rw [isLocallyClosed_iff_isOpen_coborder, ← Set.image_preimage_eq (coborder s) hsurj]
-  simpa only [coborder_preimage_of_isOpenMap hopen hcont] using hopen _ hs.isOpen_coborder
+  simpa only [coborder_preimage hopen hcont] using hopen _ hs.isOpen_coborder
 
 /-- If `P` respects isomorphisms, it holds for the second projection of a pullback square as soon
 as it holds for the second projection of the chosen pullback. -/
@@ -289,7 +282,7 @@ private lemma isImmersion_of_pullbackSnd {X S S' : Scheme.{u}} (g : S' ⟶ S)
   let V : S.Opens := ⟨coborder (Set.range f), hloc.isOpen_coborder⟩
   let V' : S'.Opens := g ⁻¹ᵁ V
   have hVeq : q.coborderRange = V' := SetLike.coe_injective <|
-    (congrArg coborder hqrange).trans (coborder_preimage_of_isOpenMap g.isOpenMap g.continuous _)
+    (congrArg coborder hqrange).trans (coborder_preimage g.isOpenMap g.continuous _)
   have hqV : Set.range q ⊆ (V' : Set S') := by
     rw [hqrange]
     exact Set.preimage_mono subset_coborder

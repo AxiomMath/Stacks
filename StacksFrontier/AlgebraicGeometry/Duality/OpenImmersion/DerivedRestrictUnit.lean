@@ -350,14 +350,22 @@ lemma pushforwardPushforwardAdj_unit_heq
     {φ φ' : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R}
     {ψ ψ' : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj S}
     (hφ : φ = φ') (hψ : ψ = ψ')
-    (H₁ : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
-      ψ.hom ≫ G.op.whiskerLeft φ.hom)
-    (H₂ : φ.hom ≫ F.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op adj.unit) S.obj = 𝟙 S.obj)
-    (H₁' : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
-      ψ'.hom ≫ G.op.whiskerLeft φ'.hom)
-    (H₂' : φ'.hom ≫ F.op.whiskerLeft ψ'.hom ≫
-      Functor.whiskerRight (NatTrans.op adj.unit) S.obj = 𝟙 S.obj) :
+    (H₁ : haveI := Functor.isContinuous_comp G F K J K
+      SheafOfModules.pushforwardIdHom R ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj.counit _ _ _).app R =
+        SheafOfModules.pushforwardCompHom ψ φ)
+    (H₂ : haveI := Functor.isContinuous_comp F G J K J
+      SheafOfModules.pushforwardCompHom φ ψ ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj.unit _ _ _).app S =
+        SheafOfModules.pushforwardIdHom S)
+    (H₁' : haveI := Functor.isContinuous_comp G F K J K
+      SheafOfModules.pushforwardIdHom R ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj.counit _ _ _).app R =
+        SheafOfModules.pushforwardCompHom ψ' φ')
+    (H₂' : haveI := Functor.isContinuous_comp F G J K J
+      SheafOfModules.pushforwardCompHom φ' ψ' ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj.unit _ _ _).app S =
+        SheafOfModules.pushforwardIdHom S) :
     HEq ((SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂).unit :
           𝟭 (SheafOfModules.{u} R) ⟶
             SheafOfModules.pushforward.{u} φ ⋙ SheafOfModules.pushforward.{u} ψ)

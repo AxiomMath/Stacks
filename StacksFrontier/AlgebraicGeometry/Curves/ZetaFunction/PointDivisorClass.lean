@@ -121,6 +121,7 @@ include g in
 theorem isEffectiveCartierDivisor_pointIdeal (x : ClosedPoint C) :
     Stacks.Divisors.IsEffectiveCartierDivisor (pointIdeal x) := by
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian g
+  have := (‹IsCurve Ω g›).toIsVariety.toIsIntegral
   have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g x.property
   exact isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing x.property
 

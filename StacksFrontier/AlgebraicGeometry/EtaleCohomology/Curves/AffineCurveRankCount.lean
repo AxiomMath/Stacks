@@ -86,7 +86,7 @@ divisible, hence an injective abelian group, and a group killed by `n` maps into
 which is `𝐙/n𝐙`. -/
 theorem exists_extension {G : Type*} [AddCommGroup G] (htor : ∀ x : G, n • x = 0)
     (F : AddSubgroup G) (χ : F →+ ZMod n) : ∃ s : G →+ ZMod n, ∀ x : F, s x = χ x := by
-  obtain ⟨h, hh⟩ := (Module.Baer.of_divisible UnitAddCircle).extension_property_addMonoidHom
+  obtain ⟨h, hh⟩ := (Module.Baer.of_isDivisibleBy UnitAddCircle).extension_property_addMonoidHom
     F.subtype F.subtype_injective (ZMod.toAddCircle.comp χ)
   have hs : ∀ g : G, ∃ a : ZMod n, ZMod.toAddCircle a = h g := fun g =>
     exists_toAddCircle_eq _ (by rw [← map_nsmul, htor, map_zero])

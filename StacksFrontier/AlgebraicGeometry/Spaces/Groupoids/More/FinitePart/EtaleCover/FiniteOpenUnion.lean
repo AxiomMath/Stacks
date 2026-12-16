@@ -417,7 +417,7 @@ private theorem cardinal_mk_scheme_le_power_size (X : Scheme.{u}) :
 private theorem cardinal_mk_finset_le_max_aleph0 (A : Type u) :
     Cardinal.mk (Finset A) ≤ max Cardinal.aleph0 (Cardinal.mk A) := by
   cases finite_or_infinite A with
-  | inl h => exact (Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _)
+  | inl h => exact (Cardinal.mk_lt_aleph0 _).le.trans (le_max_left _ _)
   | inr h => exact (Cardinal.mk_finset_of_infinite A).le.trans (le_max_right _ _)
 
 private theorem cardinal_mk_sigma_finite_le
@@ -430,7 +430,7 @@ private theorem cardinal_mk_sigma_finite_le
     _ ≤ Cardinal.mk A * ⨆ a, Cardinal.mk (C a) :=
       Cardinal.sum_le_mk_mul_iSup _
     _ ≤ κ * κ :=
-      mul_le_mul' hA (ciSup_le' fun a ↦ (Cardinal.lt_aleph0_of_finite (C a)).le.trans hκ)
+      mul_le_mul' hA (ciSup_le' fun a ↦ (Cardinal.mk_lt_aleph0 (C a)).le.trans hκ)
     _ = κ := Cardinal.mul_eq_self hκ
 
 theorem cardinal_mk_finite_piece_choices_le

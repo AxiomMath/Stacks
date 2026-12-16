@@ -249,7 +249,7 @@ def openSubspaceRestrictionAdjunction :
     (openSubspaceDirectImageRingHom V)
     (by exact (Category.comp_id _).symm)
     (by
-      refine NatTrans.ext (funext fun B ↦ ?_)
+      ext B : 3
       change 𝟙 _ ≫ (structureSheaf S).obj.map ((openSubspaceAdjunction V).counit.app
           ((openSubspaceInclusion S V).obj B.unop)).op ≫
         (structureSheaf S).obj.map ((openSubspaceInclusion S V).map

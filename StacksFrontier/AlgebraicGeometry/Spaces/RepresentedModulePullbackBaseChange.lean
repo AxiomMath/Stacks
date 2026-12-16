@@ -234,14 +234,14 @@ instance isContinuous_smallBaseChange_comp_representedEquiv :
 both are pullback of regular functions along the cartesian projection of `V` with `T'` over
 `T`. -/
 theorem representedStructureMapRing_square :
-    SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+    SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
           (representedSchemeStructureMapRing B S hS g) ≫
         (Functor.sheafPushforwardContinuousNatTrans
           (representedSmallEtaleBaseChangeIso B S hS g hg).hom RingCat.{u}
           (SmallEtale.topology B S hS (yoneda.obj T))
           (representedSchemeSmallEtaleTopology B S hS T')).app
           (representedSchemeStructureSheaf B S hS T') =
-      SheafOfModules.comparisonComp
+      SheafOfModules.pushforwardCompHom
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
         (representedEquivSharp B S hS T') := by
   apply Sheaf.hom_ext

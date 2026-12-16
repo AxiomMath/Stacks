@@ -179,27 +179,41 @@ abbrev postcompSliceRingMapInv :
 chart, is the composite of the two identity structure maps `postcompSliceRingMapInv` and
 `postcompSliceRingMap`. -/
 theorem postcompSliceRingMap_H₁ :
-    Functor.whiskerRight
-        (NatTrans.op (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).counit)
-      (postcompSliceRingX B S hS f hf V).obj =
-      (postcompSliceRingMapInv B S hS f hf V).hom ≫
-        (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).inverse.op.whiskerLeft
-          (postcompSliceRingMap B S hS f hf V).hom := by
-  ext : 2
+    haveI := Functor.isContinuous_comp
+      (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).inverse
+      (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).functor
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
+        ((smallEtaleRingedSitePostcomp B S hS f hf).obj V))
+      ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
+        ((smallEtaleRingedSitePostcomp B S hS f hf).obj V))
+    SheafOfModules.pushforwardIdHom (postcompSliceRingX B S hS f hf V) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).counit _ _ _).app
+          (postcompSliceRingX B S hS f hf V) =
+      SheafOfModules.pushforwardCompHom (postcompSliceRingMapInv B S hS f hf V)
+        (postcompSliceRingMap B S hS f hf V) := by
+  ext : 3
   exact rfl
 
 /-- The composite of the two identity structure maps `postcompSliceRingMap` and
 `postcompSliceRingMapInv` with the unit of the slice equivalence, whiskered into the structure
 sheaf of the chart `V`, is the identity. -/
 theorem postcompSliceRingMap_H₂ :
-    (postcompSliceRingMap B S hS f hf V).hom ≫
-        (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).functor.op.whiskerLeft
-          (postcompSliceRingMapInv B S hS f hf V).hom ≫
-        Functor.whiskerRight
-            (NatTrans.op (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).unit)
-          (postcompSliceRingY B S hS V).obj =
-      𝟙 (postcompSliceRingY B S hS V).obj := by
-  ext : 2
+    haveI := Functor.isContinuous_comp
+      (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).functor
+      (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).inverse
+      ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
+        ((smallEtaleRingedSitePostcomp B S hS f hf).obj V))
+      ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
+    SheafOfModules.pushforwardCompHom (postcompSliceRingMap B S hS f hf V)
+        (postcompSliceRingMapInv B S hS f hf V) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V).unit _ _ _).app
+          (postcompSliceRingY B S hS V) =
+      SheafOfModules.pushforwardIdHom (postcompSliceRingY B S hS V) := by
+  ext : 3
   exact rfl
 
 /-- **The slice equivalence of Stacks 04M0 on sheaves of modules.**  Modules on the slice of the

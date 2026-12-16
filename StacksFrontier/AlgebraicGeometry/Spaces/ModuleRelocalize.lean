@@ -1,6 +1,5 @@
 module
 
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.InvertibleRankOne
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RestrictScalarsUnit
 public import StacksFrontier.AlgebraicGeometry.Topologies.SiteEquivalenceTensor
@@ -426,8 +425,9 @@ def restrictToChartSchemeDerelocalizeIso (X : AlgebraicSpaces B W hW)
     restrictToChartScheme_eq_sheafification B S hS _ _ N _
   eqToIso e₁ ≪≫
     (PresheafOfModules.sheafification (𝟙 (chartScheme U).ringCatSheaf.obj)).mapIso
-      ((Stacks.PresheafOfModules.pushforwardIsoOfIndexIso (openChartFunctorRelocalizeIso h U)
-        (chartSchemeRestrictionRingHom_relocalize h U)).app
+      ((PresheafOfModules.pushforwardCongr₂.{u} (F := openChartFunctor B W hW X.obj U ⋙
+          (SmallEtale.relocalizeEquivalence B W S hW hS h X.obj).functor) _
+        (openChartFunctorRelocalizeIso h U).symm (chartSchemeRestrictionRingHom_relocalize h U)).app
           (_root_.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} N).val) ≪≫
     eqToIso e₂.symm
 

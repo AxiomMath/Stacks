@@ -242,7 +242,7 @@ private theorem tensor_eval_ker
     [Algebra F E] [Algebra F M] [IsPurelyInseparable F E]
     (f : E →ₐ[F] M) :
     RingHom.ker (Algebra.TensorProduct.lift f (AlgHom.id F M)
-      (fun _ _ ↦ Commute.all _ _)) = nilradical (E ⊗[F] M) := by
+      (fun _ _ ↦ Commute.all _ _) : E ⊗[F] M →+* M) = nilradical (E ⊗[F] M) := by
   let g := Algebra.TensorProduct.lift f (AlgHom.id F M) (fun _ _ ↦ Commute.all _ _)
   refine le_antisymm (fun x hx ↦ ?_) fun x hx ↦
     IsReduced.eq_zero _ (mem_nilradical.mp hx |>.map g)

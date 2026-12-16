@@ -121,13 +121,6 @@ def pullbackSourceComp (i' : Z' ⟶ X') (f' : X' ⟶ S') :
 
 /-! ### Elementary rewritings -/
 
-/-- The comparison of the direct images along two equal morphisms is the identity when the
-equality is reflexive. -/
-private theorem pushforwardCongr_rfl_hom {A B : Scheme.{u}} {a : A ⟶ B} (ha : a = a) :
-    (Scheme.Modules.pushforwardCongr ha).hom = 𝟙 _ := by
-  ext : 3
-  simp
-
 /-- The projection-formula morphism of [Stacks, Tag 0FZE], read as a component of the
 transformation along which it is natural in the module upstairs. -/
 private theorem projectionFormulaMap_eq_app {T S₀ : Scheme.{u}} (h : T ⟶ S₀)
@@ -186,7 +179,7 @@ private theorem baseChangeNatTrans_pasteSource_app (w : g' ≫ f = f' ≫ g)
             (pushforwardSourceComp i' f').hom.app
               ((modulePullback k'.toLRSHom.toShHom).obj M) := by
   have key := congr_app (AlgebraicGeometry.baseChangeNatTrans_vpaste' w wi w2 rfl) M
-  simp only [pushforwardCongr_rfl_hom (rfl : i' ≫ f' = i' ≫ f'), Category.comp_id,
+  simp only [Scheme.Modules.pushforwardCongr_refl (i' ≫ f'), Iso.refl_hom, Category.comp_id,
     Category.assoc] at key
   exact key
 

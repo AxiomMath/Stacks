@@ -270,7 +270,7 @@ theorem coordinates_injective (a a' : Fin (Module.finrank D.k D.V) → K)
         c j := by
     intro c j
     rw [map_sum, map_sum]
-    simp only [TensorProduct.comm_tmul, Finsupp.coe_finsetSum, Finset.sum_apply,
+    simp only [TensorProduct.comm_tmul, FunLike.coe_sum, Finset.sum_apply,
       Module.Basis.baseChange_repr_tmul, Module.Basis.repr_self, Finsupp.single_apply,
       ite_smul, one_smul, zero_smul]
     simp

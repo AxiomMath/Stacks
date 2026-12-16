@@ -223,10 +223,12 @@ public def restrictCompareAdjunction :
   refine SheafOfModules.pushforwardPushforwardAdj
     (by exact V.ι.isOpenEmbedding.isOpenMap.adjunction) (restrictCompareRing f V)
     (toResPushforwardRing f V) ?_ ?_
-  · refine CategoryTheory.NatTrans.ext (funext fun _ => ?_)
-    exact Stacks.CategoryTheory.map_eq_map_comp X.ringCatSheaf.obj _ _ _
-  · refine CategoryTheory.NatTrans.ext (funext fun _ => ?_)
-    exact Stacks.CategoryTheory.map_comp_comp_eq_id X.ringCatSheaf.obj _ _ _
+  · ext : 3
+    exact (Category.id_comp _).trans
+      (Stacks.CategoryTheory.map_eq_map_comp X.ringCatSheaf.obj _ _ _)
+  · ext : 3
+    exact (Category.assoc _ _ _).trans
+      (Stacks.CategoryTheory.map_comp_comp_eq_id X.ringCatSheaf.obj _ _ _)
 
 /-! ### The square of direct images -/
 

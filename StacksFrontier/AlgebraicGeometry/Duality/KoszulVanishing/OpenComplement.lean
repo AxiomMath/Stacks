@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 public import Mathlib.Algebra.Homology.Linear
 public import StacksFrontier.AlgebraicGeometry.Duality.KoszulOrthogonality.Vanishing
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 public import StacksFrontier.AlgebraicGeometry.Scheme.Affine.Functoriality
 public import StacksFrontier.RingTheory.Koszul.Homotopy
 public import StacksFrontier.Topology.Sheaves.Modules.Exactness
@@ -61,9 +62,10 @@ occurring here live in `HomologicalComplex (Spec R).Modules _`, so `Functor.mapH
 `Functor.Additive` of a functor whose *source* is spelled `(Spec R).Modules`, and
 `stalkAddCommGroupFunctor` is a `def` whose source is spelled `SheafOfModules _`. Synthesis does
 not unfold either `def`, so the `Additive` instance found for one spelling is not found for the
-other. Writing `toPresheaf (Spec R) ⋙ …` keeps the source in the spelling the complexes use, and
-the one instance that has to be supplied by hand is additivity of `Scheme.Modules.toPresheaf`
-itself (again a `def`, composed of two functors Mathlib knows to be additive).
+other. Writing `toPresheaf (Spec R) ⋙ …` keeps the source in the spelling the complexes use. The
+additivity of `Scheme.Modules.toPresheaf` itself, which Mathlib does not record, is the instance
+`AlgebraicGeometry.Scheme.Modules.toPresheaf_additive`
+(`StacksFrontier/AlgebraicGeometry/Modules/ToPresheafAdditive.lean`).
 
 For the same reason the point of `Spec R` is taken as an element of the scheme rather than of
 `PrimeSpectrum.Top R`: at the latter spelling the `TopCat` in
@@ -104,15 +106,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 universe w u
 
 namespace Stacks.Koszul.OpenComplement
-
-/-- The forgetful functor from `𝒪_X`-modules to presheaves of abelian groups is additive.
-`AlgebraicGeometry.Scheme.Modules.toPresheaf` is a `def`, so synthesis does not see that it is a
-composite of two functors Mathlib knows to be additive; this supplies the instance in the
-spelling the complexes of this file use. -/
-private instance toPresheaf_additive (X : Scheme.{u}) :
-    (Scheme.Modules.toPresheaf X).Additive :=
-  inferInstanceAs ((SheafOfModules.forget X.ringCatSheaf ⋙
-    PresheafOfModules.toPresheaf X.ringCatSheaf.obj).Additive)
 
 /-- **Multiplication by `a` is invertible on the stalk of `M^~` at a point of `D(a)`.** The stalk
 of `M^~` at `x` is the localization of `M` at the prime `x` and the map induced by a module map is

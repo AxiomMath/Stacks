@@ -261,7 +261,7 @@ private noncomputable def tensor_quotient_specialFiber_equiv
     (A B C : Type*) [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] (J : Ideal C) :
     ((B ⊗[A] C) ⧸ J.map
-        (Algebra.TensorProduct.includeRight : C →ₐ[A] B ⊗[A] C)) ≃+*
+        (Algebra.TensorProduct.includeRightRingHom : C →+* B ⊗[A] C)) ≃+*
       B ⊗[A] (C ⧸ J) :=
   (Algebra.TensorProduct.tensorQuotientEquiv (R := A) A C B J).symm.toRingEquiv
 
@@ -376,7 +376,7 @@ private noncomputable def tensor_specialFiber_quotient_equiv
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B) :
     ((B ⊗[A] C) ⧸ (IsLocalRing.maximalIdeal C).map
-        (Algebra.TensorProduct.includeRight : C →ₐ[A] B ⊗[A] C)) ≃+*
+        (Algebra.TensorProduct.includeRightRingHom : C →+* B ⊗[A] C)) ≃+*
       (IsLocalRing.ResidueField B) ⊗[IsLocalRing.ResidueField A]
         (IsLocalRing.ResidueField C) :=
   (tensor_quotient_specialFiber_equiv A B C (IsLocalRing.maximalIdeal C)).trans
@@ -398,9 +398,8 @@ private theorem selected_fiber_quotient_isField
     [IsReduced ((IsLocalRing.maximalIdeal C).Fiber R)]
     [IsArtinianRing ((IsLocalRing.maximalIdeal C).Fiber R)]
     (q : Ideal ((IsLocalRing.maximalIdeal C).Fiber R)) [q.IsPrime] :
-    let r := q.comap
-      (Algebra.TensorProduct.includeRight : R →ₐ[C]
-        (IsLocalRing.maximalIdeal C).Fiber R)
+    let r := q.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight : R →ₐ[C] (IsLocalRing.maximalIdeal C).Fiber R))
     IsField ((Localization.AtPrime r) ⧸
       ((IsLocalRing.maximalIdeal C).map (algebraMap C R)).map
         (algebraMap R (Localization.AtPrime r))) := by
@@ -466,9 +465,9 @@ private theorem selected_tensor_fiber_quotient_isField
     [Module.Finite (IsLocalRing.ResidueField A)
       (IsLocalRing.ResidueField C)]
     (q : Ideal ((IsLocalRing.maximalIdeal C).Fiber (B ⊗[A] C))) [q.IsPrime] :
-    let r := q.comap
+    let r := q.comap (RingHomClass.toRingHom
       (Algebra.TensorProduct.includeRight : (B ⊗[A] C) →ₐ[C]
-        (IsLocalRing.maximalIdeal C).Fiber (B ⊗[A] C))
+        (IsLocalRing.maximalIdeal C).Fiber (B ⊗[A] C)))
     IsField ((Localization.AtPrime r) ⧸
       ((IsLocalRing.maximalIdeal C).map
         (algebraMap C (B ⊗[A] C))).map
@@ -568,7 +567,7 @@ theorem tensor_branch_comap_right
       (Algebra.TensorProduct.includeRight : C →ₐ[A] B ⊗[A] C) =
     q.comap (algebraMap C S) := by
   ext c
-  simp only [Ideal.mem_comap, hright]
+  simp only [Ideal.mem_comap, RingHom.coe_coe, hright]
 
 private theorem prime_over_base_prime_survives_localization
     (C R S : Type*) [CommRing C] [CommRing R] [CommRing S]
@@ -616,7 +615,8 @@ private theorem tensor_base_prime_survives_localization
     [Algebra A D] [IsScalarTower A C D]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
     (r : Ideal (B ⊗[A] C)) [r.IsPrime]
-    (hlie : r.comap (Algebra.TensorProduct.includeRight (R := A) (A := B)) = p) :
+    (hlie : r.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight (R := A) (A := B))) = p) :
     ∃ q : Ideal (B ⊗[A] D), q.IsPrime ∧
       q.comap ((Algebra.TensorProduct.map (AlgHom.id A B)
         (IsScalarTower.toAlgHom A C D)).toRingHom) = r := by
@@ -643,16 +643,11 @@ private theorem tensor_basechange_ideal_map
     [Algebra A B] [Algebra A C] [Algebra C D]
     [Algebra A D] [IsScalarTower A C D]
     (I : Ideal C) :
-    (I.map (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+    (I.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
       (Algebra.TensorProduct.map (AlgHom.id A B)
         (IsScalarTower.toAlgHom A C D)).toRingHom =
       (I.map (algebraMap C D)).map
-        (Algebra.TensorProduct.includeRight (R := A) (A := B)) := by
-  change (I.map (Algebra.TensorProduct.includeRight (R := A) (A := B)).toRingHom).map
-      (Algebra.TensorProduct.map (AlgHom.id A B)
-        (IsScalarTower.toAlgHom A C D)).toRingHom =
-    (I.map (algebraMap C D)).map
-      (Algebra.TensorProduct.includeRight (R := A) (A := B)).toRingHom
+        (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B))) := by
   rw [Ideal.map_map, Ideal.map_map]
   congr 1
 
@@ -663,12 +658,12 @@ private theorem base_maximal_ideal_after_tensor_localization
     [Algebra A D] [IsScalarTower A C D] [IsLocalRing D]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
     (q : Ideal (B ⊗[A] D)) [q.IsPrime] :
-    (((p.map (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+    (((p.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
       (Algebra.TensorProduct.map (AlgHom.id A B)
         (IsScalarTower.toAlgHom A C D)).toRingHom).map
       (algebraMap (B ⊗[A] D) (Localization.AtPrime q))) =
     (((IsLocalRing.maximalIdeal D).map
-      (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+      (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
       (algebraMap (B ⊗[A] D) (Localization.AtPrime q))) := by
   rw [tensor_basechange_ideal_map A B C D p,
     IsLocalization.AtPrime.map_eq_maximalIdeal p D]
@@ -708,11 +703,12 @@ private theorem tensor_localized_branch_contracts_to_maximal
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
     [IsLocalRing D]
     (r : Ideal (B ⊗[A] C))
-    (hlie : r.comap (Algebra.TensorProduct.includeRight (R := A) (A := B)) = p)
+    (hlie : r.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight (R := A) (A := B))) = p)
     (q : Ideal (B ⊗[A] D))
     (hq : q.comap ((Algebra.TensorProduct.map (AlgHom.id A B)
       (IsScalarTower.toAlgHom A C D)).toRingHom) = r) :
-    q.comap (Algebra.TensorProduct.includeRight (R := A) (A := B)) =
+    q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B))) =
       IsLocalRing.maximalIdeal D := by
   let f : (B ⊗[A] C) →ₐ[A] (B ⊗[A] D) :=
     Algebra.TensorProduct.map (AlgHom.id A B) (IsScalarTower.toAlgHom A C D)
@@ -745,7 +741,8 @@ private theorem selected_branch_localized_specialFiber_isField
     [Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField D)]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
     (r : Ideal (B ⊗[A] C)) [r.IsPrime]
-    (hlie : r.comap (Algebra.TensorProduct.includeRight (R := A) (A := B)) = p) :
+    (hlie : r.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight (R := A) (A := B))) = p) :
     ∃ (q : Ideal (B ⊗[A] D)), ∃ hq : q.IsPrime,
       letI : q.IsPrime := hq
       q.comap ((Algebra.TensorProduct.map (AlgHom.id A B)
@@ -776,9 +773,10 @@ theorem selected_global_tensor_specialFiber_isField
     [Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField D)]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
     (r : Ideal (B ⊗[A] C)) [r.IsPrime]
-    (hlie : r.comap (Algebra.TensorProduct.includeRight (R := A) (A := B)) = p) :
+    (hlie : r.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight (R := A) (A := B))) = p) :
     IsField (Localization.AtPrime r ⧸
-      (p.map (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+      (p.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
         (algebraMap (B ⊗[A] C) (Localization.AtPrime r))) := by
   obtain ⟨q, hprime, hq, hfield⟩ :=
     selected_branch_localized_specialFiber_isField A B C D
@@ -791,14 +789,14 @@ theorem selected_global_tensor_specialFiber_isField
       (p.primeCompl.map (Algebra.TensorProduct.includeRight (R := A) (A := B)))
       (B ⊗[A] D) := isLocalization_tensor_of_atPrime A B C D p rfl
   have hideal :
-      (p.map (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+      (p.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
           (algebraMap (B ⊗[A] C) (Localization.AtPrime q)) =
         ((IsLocalRing.maximalIdeal D).map (algebraMap D (B ⊗[A] D))).map
           (algebraMap (B ⊗[A] D) (Localization.AtPrime q)) := by
     have hrightIdeal :
         (IsLocalRing.maximalIdeal D).map (algebraMap D (B ⊗[A] D)) =
         (IsLocalRing.maximalIdeal D).map
-          (Algebra.TensorProduct.includeRight (R := A) (A := B)) := by
+          (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B))) := by
       rfl
     rw [hrightIdeal]
     rw [IsScalarTower.algebraMap_eq (B ⊗[A] C) (B ⊗[A] D),
@@ -806,14 +804,15 @@ theorem selected_global_tensor_specialFiber_isField
     simpa [f, RingHom.algebraMap_toAlgebra] using
       base_maximal_ideal_after_tensor_localization A B C D p q
   have hfield' : IsField (Localization.AtPrime q ⧸
-      (p.map (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+      (p.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
         (algebraMap (B ⊗[A] C) (Localization.AtPrime q))) := by
     rw [hideal]
     exact hfield
   have hglobal := field_quotient_of_tensor_base_localization
     (B ⊗[A] C) (B ⊗[A] D)
     (p.primeCompl.map (Algebra.TensorProduct.includeRight (R := A) (A := B)))
-    q (p.map (Algebra.TensorProduct.includeRight (R := A) (A := B))) hfield'
+    q (p.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B))))
+    hfield'
   have hqr : q.comap (algebraMap (B ⊗[A] C) (B ⊗[A] D)) = r := by
     simpa [f, RingHom.algebraMap_toAlgebra] using hq
   cases hqr

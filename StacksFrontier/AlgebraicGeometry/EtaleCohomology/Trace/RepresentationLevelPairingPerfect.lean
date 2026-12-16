@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
+attribute [local instance] ModuleCat.hasLimitsOfSize Sheaf.monoidalCategory
 
 /-! ### Flat fibres at lifted points -/
 

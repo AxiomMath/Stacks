@@ -71,7 +71,7 @@ and for `K/k` inseparable the stages `Y_E` need not be étale over `Y`.
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open Stacks.Frobenius
 
-universe u v
+universe u
 
 namespace Stacks.EtaleCohomology
 
@@ -299,10 +299,6 @@ theorem quasiSeparatedSpace_fieldStage [QuasiSeparated Y.hom] (E : FExt k K) :
   exact @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.fst (spectrumMap k E.val) Y.hom)
     inferInstance h
 
-/-- Equal morphisms of types agree on every element. -/
-theorem type_hom_congr {X Y : Type v} {f g : X ⟶ Y} (h : f = g) (x : X) : f x = g x := by
-  rw [h]
-
 /-- The section of `G|_{Y_K}` over `Y_K` pulled back from a section of `G` over the stage
 `Y_E`: the pulled back section `u(a)` over `Y_E ×_Y Y_K`, restricted along the projection
 `Y_K ⟶ Y_E`. -/
@@ -349,22 +345,22 @@ theorem exists_fieldStageSection_eq [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
   let t := smallEtaleBaseChangeLift p W (fieldStageProj Y K (op i))
     (fieldStageCone_π_comp_hom Y K (op i))
   have h1 : s₀ = eF.hom.hom.app T0 ((eU.hom.app Gs).hom.app T0 s₂) := by
-    have a1 := type_hom_congr (congrArg
+    have a1 := types_congr_hom (congrArg
       (fun φ : (etaleTypeInverseImage p).obj Gs ⟶ (etaleTypeInverseImage p).obj Gs =>
         φ.hom.app T0) (eU.inv_hom_id_app Gs)) (eF.inv.hom.app T0 s₀)
-    have a2 := type_hom_congr (congrArg
+    have a2 := types_congr_hom (congrArg
       (fun φ : (etaleModuleUnderlyingSets Λ _).obj H ⟶ (etaleModuleUnderlyingSets Λ _).obj H =>
         φ.hom.app T0) eF.inv_hom_id) s₀
     exact a2.symm.trans (congrArg (eF.hom.hom.app T0) a1.symm)
-  have h2 := type_hom_congr ((eU.hom.app Gs).hom.naturality t.op)
+  have h2 := types_congr_hom ((eU.hom.app Gs).hom.naturality t.op)
     (((smallEtaleInverseImageAdjunction.{u, 0} p).unit.app Gs).hom.app (op W) x)
-  have h3 := type_hom_congr (congrArg (fun φ : Gs ⟶ ((smallEtaleBaseChange
+  have h3 := types_congr_hom (congrArg (fun φ : Gs ⟶ ((smallEtaleBaseChange
       p).sheafPushforwardContinuous
       (Type (u + 1)) Y.left.smallEtaleTopology (fieldBaseChange Y K).smallEtaleTopology).obj
         ((etaleTypeInverseImage p).obj Gs) => φ.hom.app (op W))
     (Adjunction.unit_leftAdjointUniq_hom_app (smallEtaleInverseImageAdjunction.{u, 0} p)
       (etaleTypeInverseImageAdj p) Gs)) x
-  have h4 := type_hom_congr (eF.hom.hom.naturality t.op)
+  have h4 := types_congr_hom (eF.hom.hom.naturality t.op)
     (((etaleTypeInverseImageAdj p).unit.app Gs).hom.app (op W) x)
   have h5 := etaleModuleInverseImageForgetIso_hom_typeUnitSection Λ p G (V := W) x
   let T := (etaleTypeInverseImage p).obj Gs

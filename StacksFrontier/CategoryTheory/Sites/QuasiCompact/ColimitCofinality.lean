@@ -407,7 +407,7 @@ theorem cardinal_prod_lt_cof {β : Ordinal.{u}} {I : Type u}
     (hcof : Cardinal.aleph0 ≤ β.cof) (hI : Cardinal.mk I < β.cof) :
     Cardinal.mk (I × I) < β.cof := by
   rcases finite_or_infinite I with hfin | hinf
-  · exact lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) hcof
+  · exact lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) hcof
   · rwa [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.mul_eq_self (Cardinal.aleph0_le_mk I)]
 
 /-- **Lemma A — surjectivity half.** Under the cofinality hypothesis, the Čech restriction map

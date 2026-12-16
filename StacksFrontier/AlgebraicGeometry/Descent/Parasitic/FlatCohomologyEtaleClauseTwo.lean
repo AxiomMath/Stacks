@@ -45,7 +45,7 @@ whose site functors are `AlgebraicGeometry.BigFppfOver.smallEtaleToFppf` and
 *equal*, both sending an étale `W / S` to the fibre product `X ×_S W` read over `X`: that is
 `AlgebraicGeometry.smallEtaleBaseChange_comp_inclusion` after unfolding the ascriptions.  So the
 geometric half of the square is the identity and only the comparison of structure sheaves has to
-be checked, which is `AlgebraicGeometry.BigFppfOver.comparisonComp_smallEtaleToBaseObjSquare`:
+be checked, which is `AlgebraicGeometry.BigFppfOver.pushforwardCompHom_smallEtaleToBaseObjSquare`:
 both routes pull a function back along the projection `X ×_S W ⟶ W`.
 
 `AlgebraicGeometry.BigFppfOver.smallEtaleToBaseObjRestrictNatIso` is the resulting comparison of
@@ -211,12 +211,12 @@ the square agree: over an object `W / S` of the small étale site both pull a gl
 and `a_X` are identities, the structure sheaf of a small étale site being the restriction of the
 structure sheaf of the big site, so only the two remaining ones have to be compared, and they
 are the same restriction map. -/
-public theorem comparisonComp_smallEtaleToBaseObjSquare :
-    SheafOfModules.comparisonComp
+public theorem pushforwardCompHom_smallEtaleToBaseObjSquare :
+    SheafOfModules.pushforwardCompHom
         (SmallEtale.smallEtaleStructureMapRing B.toBigEtaleSite (objEtaleHom B S hS T))
         (smallEtaleToBaseStructureMap B (objScheme B S hS T)
           (contains_objScheme B S hS T) .fppf) =
-      SheafOfModules.comparisonComp (smallEtaleToBaseStructureMap B S hS .fppf)
+      SheafOfModules.pushforwardCompHom (smallEtaleToBaseStructureMap B S hS .fppf)
         (objBaseChangeSharp B S hS T) := by
   apply ObjectProperty.hom_ext
   refine NatTrans.ext (funext fun W => ?_)
@@ -270,8 +270,8 @@ isomorphism: the two composite comparisons of structure sheaves then live in the
 sides are composites of two inverse images, so each is left adjoint to the corresponding
 composite of direct images, and those two composites agree by
 `SheafOfModules.pushforwardComp` and
-`AlgebraicGeometry.BigFppfOver.comparisonComp_smallEtaleToBaseObjSquare`.  Restriction to the big
-fppf site of `X` is the inverse image along the vertical morphism `f_big` by
+`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_smallEtaleToBaseObjSquare`.  Restriction to the
+big fppf site of `X` is the inverse image along the vertical morphism `f_big` by
 `AlgebraicGeometry.BigFppfOver.objInverseImageIso`. -/
 public def smallEtaleToBaseObjRestrictNatIso :
     smallEtaleToBaseModulePullback B S hS .fppf ⋙ objRestrict B S hS T ≅
@@ -295,7 +295,7 @@ public def smallEtaleToBaseObjRestrictNatIso :
               (smallEtaleToBaseStructureMap B (objScheme B S hS T)
                 (contains_objScheme B S hS T) .fppf) ≪≫
             SheafOfModules.pushforwardCongr.{u}
-              (comparisonComp_smallEtaleToBaseObjSquare B S hS T) ≪≫
+              (pushforwardCompHom_smallEtaleToBaseObjSquare B S hS T) ≪≫
           (SheafOfModules.pushforwardComp.{u} (smallEtaleToBaseStructureMap B S hS .fppf)
             (objBaseChangeSharp B S hS T)).symm))
 

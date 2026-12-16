@@ -83,11 +83,6 @@ namespace StacksDraft.DerivedStalkComponentChase
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] {E : Type*} [Category E]
 
-/-- A functor applied to a composite of two morphisms, as a composite. -/
-theorem map_comp₂ (F : C ⥤ D) {W X Y : C} (α : W ⟶ X) (β : X ⟶ Y) :
-    F.map (α ≫ β) = F.map α ≫ F.map β :=
-  CategoryTheory.Functor.map_comp _ _ _
-
 /-- A functor applied to a composite of four morphisms, as a composite — read as the merge of
 four localized morphisms into one. -/
 theorem map_comp₄ (F : C ⥤ D) {W X Y Z T : C} (α : W ⟶ X) (β : X ⟶ Y) (γ : Y ⟶ Z) (δ : Z ⟶ T) :
@@ -106,14 +101,14 @@ separately.  This is the shape in which the naturality of a morphism of functors
 meets a two-step morphism. -/
 theorem comp_map_comp₂ (F : C ⥤ D) (G : D ⥤ E) {W X Y : C} (α : W ⟶ X) (β : X ⟶ Y) :
     (F ⋙ G).map (α ≫ β) = G.map (F.map α) ≫ G.map (F.map β) := by
-  rw [Functor.comp_map, map_comp₂, map_comp₂]
+  rw [Functor.comp_map, Functor.map_comp, Functor.map_comp]
 
 /-- A functor carries a pair of mutually inverse morphisms to a pair of mutually inverse
 morphisms. -/
 theorem map_inv_hom (F : C ⥤ D) {a b : C} (α : a ⟶ b) (β : b ⟶ a)
     (h : α ≫ β = CategoryStruct.id a) :
     F.map α ≫ F.map β = CategoryStruct.id (F.obj a) := by
-  rw [← map_comp₂, h, F.map_id]
+  rw [← F.map_comp, h, F.map_id]
 
 /-- `map_inv_hom` for two functors in a row. -/
 theorem map_map_inv_hom (F : D ⥤ E) (G : C ⥤ D) {a b : C} (α : a ⟶ b) (β : b ⟶ a)

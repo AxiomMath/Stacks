@@ -133,7 +133,7 @@ private theorem envelope_lift
       down (δ'.dpow n y) = B.dividedPowers.dpow n (down y) := by
     have hmem : e y ∈ I := (hdown_mem y).mp hy
     simp only [δ', DividedPowers.ofRingEquiv, down, RingHom.comp_apply,
-      RingEquiv.symm_symm, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      RingEquiv.symm_symm, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       RingEquiv.apply_symm_apply]
     change ((DividedPowerRing.restrictDividedPowers B.ideal B.dividedPowers S _).dpow n
       (e y)).val = _

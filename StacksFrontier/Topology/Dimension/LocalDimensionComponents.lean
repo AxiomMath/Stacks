@@ -64,13 +64,6 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-! ### Chains inside a subset -/
 
-omit [TopologicalSpace X] in
-/-- Two subsets of `T` with the same preimage in the subspace `T` are equal. -/
-private theorem eq_of_preimage_subtypeVal_eq {T A A' : Set X} (hA : A ⊆ T) (hA' : A' ⊆ T)
-    (h : (Subtype.val ⁻¹' A : Set T) = Subtype.val ⁻¹' A') : A = A' := by
-  ext a
-  exact ⟨fun ha => (Set.ext_iff.1 h ⟨a, hA ha⟩).1 ha, fun ha => (Set.ext_iff.1 h ⟨a, hA' ha⟩).2 ha⟩
-
 /-- **A chain of irreducible closed subsets inside a subset is a chain of the subspace.** If
 every member of a chain of irreducible closed subsets of `X` lies in `T`, then the chain
 restricts to a chain of the same length in the subspace `T`, so its length is at most
@@ -88,7 +81,7 @@ theorem length_le_topologicalKrullDim_of_forall_subset
     refine Fin.strictMono_iff_lt_succ.2 fun i => ?_
     have hlt : p.toFun i.castSucc < p.toFun i.succ := p.step i
     have hne : F i.castSucc ≠ F i.succ := fun hEq =>
-      hlt.ne (SetLike.coe_injective (eq_of_preimage_subtypeVal_eq (hpT i.castSucc) (hpT i.succ)
+      hlt.ne (SetLike.coe_injective (eq_of_preimage_val_eq_of_subset (hpT i.castSucc) (hpT i.succ)
         (SetLike.coe_set_eq.2 hEq)))
     exact lt_of_le_of_ne
       (SetLike.coe_subset_coe.1 fun z hz => SetLike.coe_subset_coe.2 hlt.le hz) hne

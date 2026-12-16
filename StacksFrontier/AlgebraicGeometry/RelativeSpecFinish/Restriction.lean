@@ -165,11 +165,11 @@ public def restrictOverAdjunction (A : Sheaf (Opens.grothendieckTopology S) Ring
     restrictOver V A ⊣ SheafOfModules.pushforward.{u} (toPushforwardRestrictRing V A) := by
   refine SheafOfModules.pushforwardPushforwardAdj
     (by exact V.ι.isOpenEmbedding.isOpenMap.adjunction) (𝟙 (restrictRing V A)) _ ?_ ?_
-  · refine CategoryTheory.NatTrans.ext (funext fun W => ?_)
-    exact (Category.comp_id _).symm
-  · refine CategoryTheory.NatTrans.ext (funext fun W => ?_)
+  · ext W : 3
+    exact (Category.id_comp _).trans (Category.comp_id _).symm
+  · ext W : 3
     refine Eq.trans ?_ ((restrictRing V A).obj.map_id W)
-    change (𝟙 _) ≫ A.obj.map _ ≫ A.obj.map _ = _
+    change (𝟙 _ ≫ A.obj.map _) ≫ A.obj.map _ = _
     rw [Category.id_comp, ← A.obj.map_comp]
     exact congrArg A.obj.map (Subsingleton.elim _ _)
 

@@ -228,11 +228,11 @@ theorem exists_relKoszulCompareDegree (j : ℕ) :
     | zero =>
       intro w i
       simp only [LinearMap.map_zero, TensorProduct.zero_tmul, LinearEquiv.map_zero,
-        Finsupp.zero_apply, zero_smul, TensorProduct.tmul_zero]
+        zero_apply, zero_smul, TensorProduct.tmul_zero]
     | add g₁ g₂ h₁ h₂ =>
       intro w i
-      rw [map_add, map_add, TensorProduct.add_tmul, map_add, Finsupp.add_apply, h₁ w i, h₂ w i,
-        Finsupp.add_apply, add_smul, TensorProduct.tmul_add]
+      rw [map_add, map_add, TensorProduct.add_tmul, map_add, add_apply, h₁ w i, h₂ w i,
+        add_apply, add_smul, TensorProduct.tmul_add]
     | single s t =>
       intro w i
       rw [Finsupp.linearCombination_single, map_smul, hbase s, TensorProduct.smul_tmul,

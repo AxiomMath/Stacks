@@ -90,13 +90,6 @@ theorem existsUnique_iso_of_idealSheaf_iso (f : A ⟶ X) (g : B ⟶ X)
 
 section Transport
 
-/-- An isomorphism of locally ringed spaces is an isomorphism of the underlying ringed
-spaces. -/
-instance isIso_toShHom_of_isIso {P Q : LocallyRingedSpace.{u}} (f : P ⟶ Q) [IsIso f] :
-    IsIso f.toShHom :=
-  ⟨(inv f).toShHom, by rw [← LocallyRingedSpace.comp_toShHom, IsIso.hom_inv_id]; rfl,
-    by rw [← LocallyRingedSpace.comp_toShHom, IsIso.inv_hom_id]; rfl⟩
-
 /-- Pushforward of sheaves of modules along the structure-sheaf map of a composite. -/
 def structureSheafPushforwardComp {A' B' C' : RingedSpace.{u, u}} (f : A' ⟶ B')
     (g : B' ⟶ C') :

@@ -44,8 +44,8 @@ morphisms 0ASY feeds to 052B in that case are base changes of the original affin
 with a `HasRingHomProperty` instance, but resolving it at the concrete `@Flat` fails, which is
 why `Mathlib.AlgebraicGeometry.Morphisms.Flat` proves its own
 `Flat (f ∣_ V)` instance under `backward.isDefEq.respectTransparency.types false`. The remedy
-used here is to feed the instance as a term through
-`AlgebraicGeometry.HasRingHomProperty.isZariskiLocalAtTarget`; no option is set.
+used here is to feed Mathlib's instance
+`AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget` as a term; no option is set.
 
 The good locus of Stacks 051Z is handed to the assembly step
 `Stacks.GenericFlatness.exists_subset_closure_flat_of_isAffineOpen'` as an opaque set of
@@ -95,13 +95,6 @@ namespace AlgebraicGeometry
 variable {X Y : Scheme.{u}}
 
 namespace HasRingHomProperty
-
-/-- A morphism property with a `HasRingHomProperty` instance is local at the target.
-
-This is Mathlib's own instance, restated as a theorem so that it can be supplied as a *term*:
-instance resolution does not find it at a concrete property such as `@Flat`. -/
-theorem isZariskiLocalAtTarget (P : MorphismProperty Scheme.{u}) {Q}
-    [HasRingHomProperty P Q] : IsZariskiLocalAtTarget P := inferInstance
 
 variable {P : MorphismProperty Scheme.{u}} {Q} [HasRingHomProperty P Q]
 
@@ -202,8 +195,8 @@ private theorem flat_and_locallyOfFinitePresentation_iSup {ι : Type*} (f : X �
     (V : ι → Y.Opens) (hflat : ∀ i, Flat (f ∣_ V i))
     (hfp : ∀ i, LocallyOfFinitePresentation (f ∣_ V i)) :
     Flat (f ∣_ ⨆ i, V i) ∧ LocallyOfFinitePresentation (f ∣_ ⨆ i, V i) := by
-  have hzf := HasRingHomProperty.isZariskiLocalAtTarget @Flat (Q := RingHom.Flat)
-  have hzp := HasRingHomProperty.isZariskiLocalAtTarget @LocallyOfFinitePresentation
+  have hzf := HasRingHomProperty.instIsZariskiLocalAtTarget @Flat (Q := RingHom.Flat)
+  have hzp := HasRingHomProperty.instIsZariskiLocalAtTarget @LocallyOfFinitePresentation
     (Q := RingHom.FinitePresentation)
   exact ⟨IsZariskiLocalAtTarget.of_le_iSup V (le_iSup V) le_rfl hflat,
     IsZariskiLocalAtTarget.of_le_iSup V (le_iSup V) le_rfl hfp⟩

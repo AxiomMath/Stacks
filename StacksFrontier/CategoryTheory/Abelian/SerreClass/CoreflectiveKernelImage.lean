@@ -77,7 +77,7 @@ noncomputable def isLimitCoreflectorKernelFork {X Y : C} (φ : X ⟶ Y) :
   have : Q.IsRightAdjoint := adj.isRightAdjoint
   have hQ := isLimitOfHasKernelOfPreservesLimit Q (i.map φ)
   have hz : ∀ {W : C} (g : W ⟶ X), g ≫ φ = 0 → (g ≫ adj.unit.app X) ≫ Q.map (i.map φ) = 0 :=
-    fun g hg => by rw [Category.assoc, unit_comp_map, ← Category.assoc, hg, zero_comp]
+    fun g hg => by rw [Category.assoc, adj.unit_naturality, ← Category.assoc, hg, zero_comp]
   refine KernelFork.IsLimit.ofι _ _
     (fun g hg => (KernelFork.IsLimit.lift' hQ (g ≫ adj.unit.app X) (hz g hg)).val) ?_ ?_
   · intro W g hg
@@ -125,7 +125,7 @@ noncomputable def coreflectorImageMonoFactorisation {X Y : C} (φ : X ⟶ Y) :
   e := adj.unit.app X ≫ Q.map (Abelian.factorThruImage (i.map φ))
   fac := by
     rw [Category.assoc, ← Category.assoc (Q.map _), ← Q.map_comp, Abelian.image.fac,
-      ← Category.assoc, unit_comp_map, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
+      ← Category.assoc, adj.unit_naturality, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
 omit [i.Full] [i.Faithful] in
 include adj hiP in

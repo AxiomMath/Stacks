@@ -423,7 +423,8 @@ theorem abelianVarietyTrace_eq_curveDeg (haj : c₀ ≫ aj = 1)
         classX J L hL (precompHom J h x) := fun T T' h x => schemePullbackClass_classX J L hL h x
   set σ := sumMap C J aj g 1
   have : IsIntegral (power C g).left := (isVariety_power C g).toIsIntegral
-  have : IsIntegral J.left := inferInstance
+  have : IsIntegral J.left :=
+    ‹AlgebraicGeometry.IsAbelianVariety k J›.toIsProperVariety.toIsVariety.toIsIntegral
   obtain ⟨δ, hδ⟩ := exists_intersectionNumber_pullback_eq_mul k (power C g).hom J.hom σ.left
     (Over.w σ) g (topologicalKrullDim_power hC g)
     (Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J)

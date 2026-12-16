@@ -386,14 +386,14 @@ private theorem hasCoefficientRingHom_of_charP (R : Type u) [CommRing R] [IsLoca
       obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 ha
       rw [map_mul, pow_succ, map_mul, hg, zero_mul, mul_zero]
     set g₁ : (Λ ⧸ Ideal.span {(p : Λ) ^ (n + 1)}) →+* R ⧸ maximalIdeal R ^ n :=
-      Ideal.Quotient.lift _ g hker with hg₁
+      Ideal.Quotient.lift _ g hker
     set π : (R ⧸ maximalIdeal R ^ (n + 1)) →+* R ⧸ maximalIdeal R ^ n :=
       Ideal.Quotient.factor (Ideal.pow_le_pow_right (I := maximalIdeal R) (Nat.le_succ n))
-      with hπ
     have hsurj : Function.Surjective (zmodAlgHom (p ^ (n + 1)) π) :=
       Ideal.Quotient.factor_surjective
         (Ideal.pow_le_pow_right (I := maximalIdeal R) (Nat.le_succ n))
-    have hnil : IsNilpotent (RingHom.ker (zmodAlgHom (p ^ (n + 1)) π).toRingHom) :=
+    have hnil : IsNilpotent (RingHom.ker (zmodAlgHom (p ^ (n + 1)) π :
+        (R ⧸ maximalIdeal R ^ (n + 1)) →+* R ⧸ maximalIdeal R ^ n)) :=
       isNilpotent_ker_quotientFactor (maximalIdeal R) hn
     have := hfs
     refine ⟨(Algebra.FormallySmooth.liftOfSurjective (zmodAlgHom (p ^ (n + 1)) g₁)
@@ -402,9 +402,8 @@ private theorem hasCoefficientRingHom_of_charP (R : Type u) [CommRing R] [IsLoca
     · have h0 : Ideal.Quotient.mk (Ideal.span {(p : Λ) ^ (n + 1)}) ((p : Λ) ^ (n + 1)) = 0 :=
         Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)
       simp [h0]
-    · have h1 := Algebra.FormallySmooth.liftOfSurjective_apply (zmodAlgHom (p ^ (n + 1)) g₁)
+    · exact Algebra.FormallySmooth.liftOfSurjective_apply (zmodAlgHom (p ^ (n + 1)) g₁)
         (zmodAlgHom (p ^ (n + 1)) π) hsurj hnil (Ideal.Quotient.mk _ x)
-      simpa [hg₁, hπ, zmodAlgHom] using h1
   obtain ⟨f, hf⟩ := main
   have key : ∀ x : Λ, residue R (f x) = e (residue Λ x) :=
     residue_eq_of_quotient_mk_eq f (e.toRingHom.comp (residue Λ)) hf

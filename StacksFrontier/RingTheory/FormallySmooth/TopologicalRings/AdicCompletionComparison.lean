@@ -473,8 +473,10 @@ theorem maximalIdeal_uniformCompletion_eq_map {R : Type*} [CommRing R] [IsLocalR
   let := isLocalRing_uniformCompletion hI
   let := AdicCompletion.isLocalRing_of_fg hI
   let e := uniformCompletionRingEquiv (IsLocalRing.maximalIdeal R)
-  have h : (IsLocalRing.maximalIdeal (Completion R)).map e =
-      ((IsLocalRing.maximalIdeal R).map Completion.coeRingHom).map e := by
+  have h : (IsLocalRing.maximalIdeal (Completion R)).map
+        (e : Completion R →+* AdicCompletion (IsLocalRing.maximalIdeal R) R) =
+      ((IsLocalRing.maximalIdeal R).map Completion.coeRingHom).map
+        (e : Completion R →+* AdicCompletion (IsLocalRing.maximalIdeal R) R) := by
     rw [IsLocalRing.map_ringEquiv_maximalIdeal, uniformCompletionRingEquiv_map_ideal]
     exact AdicCompletion.maximalIdeal_eq_map_of_fg hI
   ext x
@@ -486,9 +488,9 @@ theorem maximalIdeal_uniformCompletion_eq_map {R : Type*} [CommRing R] [IsLocalR
 theorem isAdicComplete_uniformCompletion {R : Type*} [CommRing R] (I : Ideal R)
     (hI : I.FG) :
     letI : WithIdeal R := ⟨I⟩
-    IsAdicComplete (I.map Completion.coeRingHom) (Completion R) := by
+    IsAdicComplete (I.map (Completion.coeRingHom : R →+* Completion R)) (Completion R) := by
   let : WithIdeal R := ⟨I⟩
-  apply (IsAdicComplete.congr_ringEquiv (I.map Completion.coeRingHom)
+  apply (IsAdicComplete.congr_ringEquiv (I.map (Completion.coeRingHom : R →+* Completion R))
     (uniformCompletionRingEquiv I)).mp
   rw [uniformCompletionRingEquiv_map_ideal]
   exact (IsAdicComplete.map_algebraMap_iff _ _).mpr (AdicCompletion.isAdicComplete hI)

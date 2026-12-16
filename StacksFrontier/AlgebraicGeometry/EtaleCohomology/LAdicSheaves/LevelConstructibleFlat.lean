@@ -43,7 +43,7 @@ namespace AlgebraicGeometry
 
 section Local
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (Y : B.Scheme) (R : Type) [CommRing R]
 
@@ -102,7 +102,7 @@ end Local
 
 section Global
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (R : Type) [CommRing R]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
@@ -137,7 +137,7 @@ open AlgebraicGeometry AlgebraicGeometry.SmallEtale CategoryTheory.Abelian
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),

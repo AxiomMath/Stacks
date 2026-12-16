@@ -253,14 +253,14 @@ private theorem exists_eval_cons {d : ℕ} (Q : MvPolynomial (Fin (d + 1)) ℚ)
           · rw [hc₀succ]
             have := congrArg (fun g : Fin d →₀ ℕ => g j) hfull
             simpa [htlapp, hone] using this
-        rw [ite_eq_left hfull, ite_eq_left hceq, hc0, pow_zero, mul_one]
+        rw [ite_eq_left hfull.symm, ite_eq_left hceq, hc0, pow_zero, mul_one]
       · have hne : c ≠ c₀ := by
           intro h
           refine hfull ?_
           refine Finsupp.ext fun j => ?_
           rw [htlapp, h, hc₀succ, hone]
           simp
-        rw [ite_eq_right hfull, ite_eq_right hne]
+        rw [ite_eq_right (Ne.symm hfull), ite_eq_right hne]
     rw [Finset.sum_congr rfl key, Finset.sum_ite_eq' Q.support c₀ fun c => Q.coeff c]
     by_cases hmem : c₀ ∈ Q.support
     · rw [ite_eq_left hmem]

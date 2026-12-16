@@ -683,7 +683,6 @@ theorem shapeProp_Pcand : shapeProp f (Pcand f) := by
     intro n
     rw [← Polynomial.coeff_map, hmapI, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
       Polynomial.coeff_X]
-    simp [eq_comm]
   refine ⟨fun i => if i = 1 then (Pcand f).coeff 1 + 1 else (Pcand f).coeff i, ?_,
     eq_X_pow_sub_X_add_sum_Ioo hp1 hdeg (Pcand_coeff_zero f)
       (by simpa [hdeg] using hmonic.coeff_natDegree)⟩

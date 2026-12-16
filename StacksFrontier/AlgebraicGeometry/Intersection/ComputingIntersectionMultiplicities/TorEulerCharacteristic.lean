@@ -360,7 +360,7 @@ theorem generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length
           rw [(hdegree J hrad QJ).2 hQJ, (hdegree _ hm _).2 hQm]
         _ = Module.supportDim B M := Module.hilbertSamuelDegree_eq_supportDim B M
         _ ≤ (r : WithBot ℕ∞) := (Module.supportDim_le_ringKrullDim B M).trans hdimB
-    exact (WithBot.map_le_iff Nat.cast ENat.natCast_le_natCast).mp hmapped
+    exact (WithBot.map_le_map_iff Nat.cast ENat.natCast_le_natCast).mp hmapped
   have hterm (i : Fin (r + 1)) :
       Module.length A (((Tor (ModuleCat.{u} A) (i : ℕ)).obj
         (ModuleCat.of A (A ⧸ I))).obj (ModuleCat.of A M)) =

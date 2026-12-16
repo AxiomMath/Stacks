@@ -247,8 +247,7 @@ theorem mem_fittingIdeal_stalk_of_iso_levelHom [LocallyOfFiniteType X.hom]
   have hlev := algebraMap_pow_X_mem_fittingIdeal_levelFiber k (B i) hd hN hn
   have h1 := hcompat (Ideal.Quotient.mk _ (PowerSeries.X ^ n))
   rw [discTruncEquiv_mk] at h1
-  rw [h1, hF2, show Ideal.map ψ _ = Ideal.map (ψ : O →+* levelFiber k (B i) n) _ from rfl,
-    Ideal.map_comap_of_equiv, Ideal.mem_comap] at hlev
+  rw [h1, hF2, Ideal.map_comap_of_equiv, Ideal.mem_comap] at hlev
   simpa using hlev
 
 end Lift

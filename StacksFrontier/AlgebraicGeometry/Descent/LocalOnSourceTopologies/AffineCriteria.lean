@@ -22,8 +22,6 @@ and `AlgebraicGeometry.isLocalAtSource_etale_of_affine_descent`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.jointlySurjective_precoverage`: a covering family for the
-  precoverage attached to a morphism property is jointly surjective.
 * `AlgebraicGeometry.affine_descent_of_quasiCompactCover`: a property Zariski local on the
   source, which descends along surjective `Q`-morphisms of affine schemes, can be checked on a
   quasi-compact `Q`-covering of an affine scheme.
@@ -46,15 +44,6 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry
-
-/-- A covering family for the precoverage attached to a morphism property is jointly
-surjective. -/
-theorem Scheme.jointlySurjective_precoverage (Q : MorphismProperty Scheme.{u}) :
-    Scheme.JointlySurjective (Scheme.precoverage Q) where
-  exists_eq {X} R hR x := by
-    obtain ⟨ι, Y, f, rfl⟩ := R.exists_eq_ofArrows
-    obtain ⟨i, hi⟩ := ((Scheme.ofArrows_mem_precoverage_iff _).mp hR).1 x
-    exact ⟨Y i, f i, ⟨i⟩, hi⟩
 
 /-- Being flat and locally of finite presentation is Zariski local on the source. -/
 theorem isZariskiLocalAtSource_flat_inf_locallyOfFinitePresentation :
@@ -115,7 +104,6 @@ theorem isLocalAtSource_fpqc_of_affine_descent (P : MorphismProperty Scheme.{u})
     (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
       (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Flat g → P (g ≫ f) → P f) :
     P.IsLocalAtSource Scheme.fpqcPrecoverage := by
-  have := Scheme.jointlySurjective_precoverage (@Flat.{u})
   have hzls : IsZariskiLocalAtSource (@Flat.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
   have := @IsZariskiLocalAtSource.respectsLeft_isOpenImmersion _ hzls
@@ -142,8 +130,6 @@ theorem isLocalAtSource_fppf_of_affine_descent (P : MorphismProperty Scheme.{u})
       (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Flat g → LocallyOfFinitePresentation g →
         P (g ≫ f) → P f) :
     P.IsLocalAtSource Scheme.fppfPrecoverage := by
-  have := Scheme.jointlySurjective_precoverage
-    (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u})
   have := isZariskiLocalAtSource_flat_inf_locallyOfFinitePresentation.{u}
   have := respectsLeft_isOpenImmersion_flat_inf_locallyOfFinitePresentation.{u}
   refine isLocalAtSource_of_affineCriterion (P := P)
@@ -166,7 +152,6 @@ theorem isLocalAtSource_smooth_of_affine_descent (P : MorphismProperty Scheme.{u
       (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Smooth g → P (g ≫ f) → P f) :
     P.IsLocalAtSource (Scheme.precoverage (@Smooth.{u})) := by
   have := precoverage_isStableUnderBaseChange (@Smooth.{u})
-  have := Scheme.jointlySurjective_precoverage (@Smooth.{u})
   have hzls : IsZariskiLocalAtSource (@Smooth.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
   have := @IsZariskiLocalAtSource.respectsLeft_isOpenImmersion _ hzls

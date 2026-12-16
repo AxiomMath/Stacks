@@ -166,7 +166,7 @@ private theorem isAdic_of_isIdealOfDefinition (A : Type u) [CommRing A] [Topolog
   have hm' : J ^ m ≤ I := fun x hx ↦ hm hx
   have hsub : J ^ (m * n) ≤ I ^ n := by
     rw [pow_mul]
-    exact pow_le_pow_left' hm' n
+    exact pow_le_pow_left hm' n
   have hopen : IsOpen ((J ^ (m * n) : Ideal A) : Set A) := (isAdic_iff.mp hJadic).1 (m * n)
   exact (I ^ n).toAddSubgroup.isOpen_of_mem_nhds
     (Filter.mem_of_superset (hopen.mem_nhds (zero_mem _)) hsub)

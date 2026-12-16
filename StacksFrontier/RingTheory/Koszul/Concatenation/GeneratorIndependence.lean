@@ -227,8 +227,8 @@ private theorem canonicalMap_injective_of_eq_span (f g : Fin c → R)
         srcFinsuppEquiv_srcMono, ih]
   rw [hmap S, (srcFinsuppEquiv R f).map_zero] at hfs
   have hev := congrArg (fun t : (Fin c →₀ ℕ) →₀ qrMbar R f => t e) hfs
-  simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, Finsupp.coe_zero, Pi.zero_apply] at hev
-  simp only [Finset.sum_ite_eq' S e, ite_eq_left he] at hev
+  simp only [sum_apply, Finsupp.single_apply, zero_apply] at hev
+  simp only [Finset.sum_ite_eq S e, ite_eq_left he] at hev
   exact (Submodule.Quotient.mk_eq_zero _).mp hev
 
 private theorem isQuasiRegular_of_eq_span (f g : Fin c → R)

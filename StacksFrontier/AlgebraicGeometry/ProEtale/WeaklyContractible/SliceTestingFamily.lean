@@ -85,7 +85,7 @@ private theorem surjective_presheaf_app_of_iso {C : Type u} [Category.{v} C]
 the arrow `W.left ⟶ W.left` of `C/W.left` under the iterated slice equivalence. -/
 def iteratedSliceBackwardObjMkIdIso {C : Type u} [Category.{v} C] {U : C} (W : Over U) :
     (Over.iteratedSliceBackward W).obj (Over.mk (𝟙 W.left)) ≅ Over.mk (𝟙 W) :=
-  Over.isoMk (Over.isoMk (Iso.refl _) (by rfl)) (by ext; simp; rfl)
+  Over.isoMk (Over.isoMk (Iso.refl _) (by rfl)) (by ext; simp)
 
 namespace SliceTestingFamily
 

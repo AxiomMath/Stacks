@@ -240,31 +240,27 @@ private lemma baseChangePresentation_ker
     [Algebra S R] [Algebra S A] :
     RingHom.ker (baseChangePresentation S R A) =
       Ideal.map (MvPolynomial.map (algebraMap S R))
-        (RingHom.ker (presentation S A)) := by
+        (RingHom.ker (presentation S A : MvPolynomial A S →+* A)) := by
   let e := polyBaseChangeEquiv S R A
   let f := presentation S A
   let t := Algebra.TensorProduct.map f (AlgHom.id S R)
   have ht :
-      RingHom.ker t =
-        Ideal.map (Algebra.TensorProduct.includeLeft :
-          MvPolynomial A S →ₐ[S] MvPolynomial A S ⊗[S] R) (RingHom.ker f) :=
+      RingHom.ker (t : MvPolynomial A S ⊗[S] R →+* A ⊗[S] R) =
+        Ideal.map Algebra.TensorProduct.includeLeftRingHom
+          (RingHom.ker (f : MvPolynomial A S →+* A)) :=
     Algebra.TensorProduct.rTensor_ker f (presentation_surjective S A)
   calc
-    RingHom.ker (baseChangePresentation S R A) = Ideal.map e.toRingHom (RingHom.ker t) :=
+    RingHom.ker (baseChangePresentation S R A) =
+        Ideal.map e.toRingHom (RingHom.ker (t : MvPolynomial A S ⊗[S] R →+* A ⊗[S] R)) :=
       ker_eq_map_of_equiv_comp e _ _ (baseChangePresentation_tensorMap S R A)
     _ = Ideal.map e.toRingHom
-        (Ideal.map (Algebra.TensorProduct.includeLeft :
-          MvPolynomial A S →ₐ[S] MvPolynomial A S ⊗[S] R)
-          (RingHom.ker f)) := by rw [ht]
-    _ = Ideal.map (MvPolynomial.map (algebraMap S R)) (RingHom.ker f) := by
-      change Ideal.map e.toRingHom
-        (Ideal.map ((Algebra.TensorProduct.includeLeft :
-          MvPolynomial A S →ₐ[S] MvPolynomial A S ⊗[S] R).toRingHom)
-          (RingHom.ker f)) =
-        Ideal.map (MvPolynomial.map (algebraMap S R)) (RingHom.ker f)
+        (Ideal.map Algebra.TensorProduct.includeLeftRingHom
+          (RingHom.ker (f : MvPolynomial A S →+* A))) := by rw [ht]
+    _ = Ideal.map (MvPolynomial.map (algebraMap S R))
+        (RingHom.ker (f : MvPolynomial A S →+* A)) := by
       rw [Ideal.map_map]
       apply congrArg (fun h : MvPolynomial A S →+* MvPolynomial A R =>
-        Ideal.map h (RingHom.ker f))
+        Ideal.map h (RingHom.ker (f : MvPolynomial A S →+* A)))
       apply MvPolynomial.ringHom_ext
       · intro s
         change e (MvPolynomial.C s ⊗ₜ[S] (1 : R)) =
@@ -306,7 +302,7 @@ private lemma fixedPolynomialEval_ker
     [CommRing A] [Algebra (FixedPoints.subring R G) A] :
     RingHom.ker (fixedPolynomialEval R G A) =
       Ideal.map (fixedPolynomialEquiv R G A).toRingHom
-        (RingHom.ker (presentation (FixedPoints.subring R G) A)) := by
+        (RingHom.ker (RingHomClass.toRingHom (presentation (FixedPoints.subring R G) A))) := by
   exact ker_eq_map_of_equiv_comp _ _ _ (fixedPolynomialEval_equiv R G A)
 
 private lemma baseChangePresentation_ker_eq_JRideal
@@ -317,14 +313,14 @@ private lemma baseChangePresentation_ker_eq_JRideal
   rw [baseChangePresentation_ker, fixedPolynomialEval_ker]
   unfold Stacks.Invariant.QuotientComparison.JRideal
   change Ideal.map (MvPolynomial.map (algebraMap (FixedPoints.subring R G) R))
-      (RingHom.ker (presentation (FixedPoints.subring R G) A)) =
+      (RingHom.ker (RingHomClass.toRingHom (presentation (FixedPoints.subring R G) A))) =
     Ideal.map (FixedPoints.subring (MvPolynomial A R) G).subtype
       (Ideal.map (fixedPolynomialEquiv R G A).toRingHom
-        (RingHom.ker (presentation (FixedPoints.subring R G) A)))
+        (RingHom.ker (RingHomClass.toRingHom (presentation (FixedPoints.subring R G) A))))
   rw [Ideal.map_map]
   apply congrArg (fun h : MvPolynomial A (FixedPoints.subring R G) →+*
       MvPolynomial A R =>
-    Ideal.map h (RingHom.ker (presentation (FixedPoints.subring R G) A)))
+    Ideal.map h (RingHom.ker (RingHomClass.toRingHom (presentation (FixedPoints.subring R G) A))))
   apply MvPolynomial.ringHom_ext
   · intro s
     simp only [RingHom.comp_apply, MvPolynomial.map_C]

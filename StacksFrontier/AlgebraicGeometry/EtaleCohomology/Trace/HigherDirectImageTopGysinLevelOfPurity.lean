@@ -55,7 +55,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 -- `AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives` has a free universe; with it in scope
 -- the instance problems `EnoughInjectives (EtaleModules Λ X)` get stuck on a universe constraint.

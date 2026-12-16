@@ -90,7 +90,7 @@ theorem isCompleteIntersection_fiber_baseChange_iff
   have hQq : Q.comap (includeRight : A →ₐ[R] p.Fiber A) = q := by
     have hq : q = q'.comap (algebraMap A A') := Ideal.over_def q' q
     ext a
-    rw [Ideal.mem_comap, hQdef, Ideal.mem_comap,
+    rw [Ideal.mem_comap, RingHom.coe_coe, hQdef, Ideal.mem_comap,
       Ideal.Fiber.algebraMap_baseChange_includeRight R R' A A' p p', hmem, hq,
       Ideal.mem_comap]
   -- the two fibres at a prime, as abstract localizations

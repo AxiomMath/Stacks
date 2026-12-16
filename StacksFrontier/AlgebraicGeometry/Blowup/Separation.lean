@@ -103,10 +103,6 @@ variable {X : Scheme.{u}}
 
 /-! ### Two complementary opens -/
 
-/-- Membership in a supremum of two opens. -/
-private theorem mem_opens_sup {A : Type*} [TopologicalSpace A] {V W : Opens A} {x : A} :
-    x ∈ V ⊔ W ↔ x ∈ V ∨ x ∈ W := Iff.rfl
-
 /-- An open subscheme disjoint from a second one with which it covers the whole space is closed:
 its underlying set is the complement of the other's. -/
 private theorem isClosed_coe_of_disjoint_of_sup_eq_top {A : Type*} [TopologicalSpace A]
@@ -370,11 +366,11 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
     have hw₁ : J.subschemeι.base w ∈ (I₁.support : Set X) := by
       rw [← Set.mem_preimage, ← hK₁supp]
       by_contra hc
-      exact hnot (mem_opens_sup.mpr (Or.inr ((hmemO₂ w).mpr hc)))
+      exact hnot (Opens.mem_sup.mpr (Or.inr ((hmemO₂ w).mpr hc)))
     have hw₂ : J.subschemeι.base w ∈ (I₂.support : Set X) := by
       rw [← Set.mem_preimage, ← hK₂supp]
       by_contra hc
-      exact hnot (mem_opens_sup.mpr (Or.inl ((hmemO₁ w).mpr hc)))
+      exact hnot (Opens.mem_sup.mpr (Or.inl ((hmemO₁ w).mpr hc)))
     exact Set.disjoint_left.mp hdisj ⟨hw, hw₁⟩ hw₂
   obtain ⟨M, hM⟩ : ∃ M : J.subscheme.IdealSheafData, M = K₁ ⊔ K₂ := ⟨_, rfl⟩
   have hMsupp : (M.support : Set J.subscheme) =
@@ -389,9 +385,9 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
     rw [hMsupp]
     refine ⟨?_, ?_⟩
     · by_contra hc
-      exact Set.disjoint_left.mp hLdisj (mem_opens_sup.mpr (Or.inr ((hmemO₂ w).mpr hc))) hw
+      exact Set.disjoint_left.mp hLdisj (Opens.mem_sup.mpr (Or.inr ((hmemO₂ w).mpr hc))) hw
     · by_contra hc
-      exact Set.disjoint_left.mp hLdisj (mem_opens_sup.mpr (Or.inl ((hmemO₁ w).mpr hc))) hw
+      exact Set.disjoint_left.mp hLdisj (Opens.mem_sup.mpr (Or.inl ((hmemO₁ w).mpr hc))) hw
   obtain ⟨T, hT⟩ : ∃ T : J.subscheme.IdealSheafData, T = L * M := ⟨_, rfl⟩
   have hTsupp : (T.support : Set J.subscheme) = (M.support : Set J.subscheme) := by
     rw [hT, Scheme.IdealSheafData.support_mul, Closeds.coe_sup]
@@ -417,7 +413,7 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
     rw [hIsupp] at hxI
     obtain ⟨w, hwM, rfl⟩ := hxI
     rw [hMsupp] at hwM
-    rcases mem_opens_sup.mp (hUcover (show w ∈ J.subschemeι ⁻¹ᵁ U from hxU)) with hw | hw
+    rcases Opens.mem_sup.mp (hUcover (show w ∈ J.subschemeι ⁻¹ᵁ U from hxU)) with hw | hw
     · exact ((hmemO₁ w).mp hw) hwM.2
     · exact ((hmemO₂ w).mp hw) hwM.1
   refine ⟨I, (Stacks.Blowup.isAdmissibleBlowup_iff U (blowUpToBase I)).mpr

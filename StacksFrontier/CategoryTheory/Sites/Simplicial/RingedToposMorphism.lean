@@ -256,16 +256,6 @@ private theorem twoSquare_vComp_app {L' : D₃ ⥤ D₇} {R'' : D₄ ⥤ D₈} {
       R''.map (w.app c) ≫ w'.app (L.obj c) := by
   simp [TwoSquare.vComp]
 
-/-- The component of a 2-square whiskered on the left. -/
-private theorem twoSquare_whiskerLeft_app {L' : D₁ ⥤ D₃} (w : TwoSquare T L R Bo) (α : L ⟶ L')
-    (c : D₁) :
-    (TwoSquare.whiskerLeft w α).app c = w.app c ≫ Bo.map (α.app c) := rfl
-
-/-- The component of a 2-square whiskered on the right. -/
-private theorem twoSquare_whiskerRight_app {R' : D₂ ⥤ D₄} (w : TwoSquare T L R' Bo)
-    (α : R ⟶ R') (c : D₁) :
-    (TwoSquare.whiskerRight w α).app c = α.app (T.obj c) ≫ w.app c := rfl
-
 /-- Whiskering a 2-square on the right by an identity changes nothing. -/
 private theorem twoSquare_whiskerRight_id (w : TwoSquare T L R Bo) :
     TwoSquare.whiskerRight w (𝟙 R) = w :=

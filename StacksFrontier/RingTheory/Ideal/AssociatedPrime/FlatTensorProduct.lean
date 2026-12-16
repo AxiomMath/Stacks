@@ -101,7 +101,7 @@ kernel `𝔭` of `R → κ(𝔭)`. -/
 private theorem comap_comp_algebraMap_residueField (p : Ideal R) [p.IsPrime] {A : Type*}
     [CommRing A] (f : p.ResidueField →+* A) (Q : Ideal A) [Q.IsPrime] :
     Q.comap (f.comp (algebraMap R p.ResidueField)) = p := by
-  rw [← Ideal.comap_comap, (Ideal.eq_bot_or_top _).resolve_right (Ideal.comap_isPrime f Q).ne_top,
+  rw [← Ideal.comap_comap, (Ideal.eq_bot_or_top _).resolve_right (Ideal.comap_isPrime Q f).ne_top,
     ← RingHom.ker_eq_comap_bot, Ideal.ker_algebraMap_residueField]
 
 /-- A prime of the fibre ring `S ⊗_R κ(𝔭)` contracts to `𝔭` in `R`: the structure map

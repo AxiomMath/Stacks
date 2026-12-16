@@ -1,6 +1,5 @@
 module
 
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
 public import StacksFrontier.AlgebraicGeometry.RelativeSpecFinish.Restriction
 public import StacksFrontier.AlgebraicGeometry.Spaces.ChartRestrictionReadings
 
@@ -40,14 +39,15 @@ small étale site sees only the underlying scheme of a chart, and the universe l
 Zariski sheafification are shared.  Only the index functor distinguished them, and it no longer
 does.
 
-The isomorphism is therefore `Stacks.PresheafOfModules.pushforwardIsoOfIndexIso` at
+The isomorphism is therefore Mathlib's `PresheafOfModules.pushforwardCongr₂` at
 `CategoryTheory.eqToIso` of that equality, evaluated at the universe-lifted sections and carried
-through the Zariski sheafification.  Its compatibility hypothesis is discharged *whole*, by
-`Stacks.PresheafOfModules.comp_whiskerRight_eqToIso_inv`: the two change-of-scalars maps are one
-map, and asking instead for the equality of a single component of them makes the elaborator
-compare the structure sheaf of the small étale site with the global functions on a chart's
-scheme at that component, which does not terminate within the heartbeat limit even though the
-two presheaves of rings are definitionally equal as whole terms.
+through the Zariski sheafification.  Its compatibility hypothesis is discharged *whole*: the
+comparison of index functors attached to an equality of functors is the `eqToHom` between the two
+composites with the presheaf of rings, which are definitionally equal, and the two
+change-of-scalars maps are one map.  Asking instead for the equality of a single component of
+them makes the elaborator compare the structure sheaf of the small étale site with the global
+functions on a chart's scheme at that component, which does not terminate within the heartbeat
+limit even though the two presheaves of rings are definitionally equal as whole terms.
 
 The four `letI`s of the construction are those of
 `AlgebraicGeometry.Space.chartRestrictionPresheaf` and
@@ -116,7 +116,7 @@ theorem chartOpens_eq_openChartFunctor (U : SmallEtale B S hS X) :
 /-- The two change-of-scalars maps of the chart restriction are compatible with the comparison
 of index functors that `AlgebraicGeometry.Space.chartOpens_eq_openChartFunctor` induces.
 
-This is the hypothesis of `Stacks.PresheafOfModules.pushforwardIsoOfIndexIso`.  It holds because
+This is the hypothesis of Mathlib's `PresheafOfModules.pushforwardCongr₂`.  It holds because
 the two maps are literally the same map, by
 `AlgebraicGeometry.Space.chartRestrictionRingHom_eq`, and the comparison of index functors
 attached to an equality of functors is an identity. -/
@@ -125,10 +125,17 @@ theorem chartRestrictionRingHom_comp_whiskerRight (U : SmallEtale B S hS X) :
         Functor.whiskerRight
           (NatIso.op (eqToIso (chartOpens_eq_openChartFunctor B S hS U))).inv
           ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).obj =
-      chartSchemeRestrictionRingHom B S hS X U :=
-  Stacks.PresheafOfModules.comp_whiskerRight_eqToIso_inv
-    (chartOpens_eq_openChartFunctor B S hS U)
-    (heq_of_eq (chartRestrictionRingHom_eq B S hS hX U))
+      chartSchemeRestrictionRingHom B S hS X U := by
+  have key : ∀ {L} (e : chartOpens B S hS U = L),
+      Functor.whiskerRight (NatIso.op (eqToIso e)).inv
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).obj =
+        eqToHom (congrArg (fun K => K.op ⋙
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).obj)
+            e) := by
+    rintro _ rfl
+    exact Functor.whiskerRight_id' _
+  rw [key, chartRestrictionRingHom, Category.assoc, eqToHom_trans]
+  exact Category.comp_id _
 
 /-- **The two readings of the chart restriction of an `𝒪_X`-module are isomorphic.**
 `AlgebraicGeometry.Space.restrictToChart` and `AlgebraicGeometry.Space.restrictToChartScheme`
@@ -152,8 +159,8 @@ noncomputable def restrictToChartIsoRestrictToChartScheme (G : Modules.{u, m} B 
   exact (PresheafOfModules.sheafification.{max u m}
       (𝟙 (etaleChartScheme B S hS U).ringCatSheaf.obj)).mapIso
     (@Iso.app _ catSpaceModules _ catChartModules _ _
-      (Stacks.PresheafOfModules.pushforwardIsoOfIndexIso.{max u m}
-        (eqToIso (chartOpens_eq_openChartFunctor B S hS U))
+      (PresheafOfModules.pushforwardCongr₂.{max u m} _
+        (eqToIso (chartOpens_eq_openChartFunctor B S hS U)).symm
         (chartRestrictionRingHom_comp_whiskerRight B S hS hX U))
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u} G).val)
 

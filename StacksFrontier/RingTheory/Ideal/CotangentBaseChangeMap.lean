@@ -70,6 +70,15 @@ noncomputable def cotangentEquivOfAlgEquiv
         congr 1
         exact Subtype.ext (e.apply_symm_apply x) }
 
+/-- `Ideal.cotangentEquivOfAlgEquiv` sends the class of `x ∈ I` to the class of `e x ∈ J`. -/
+@[simp]
+lemma cotangentEquivOfAlgEquiv_toCotangent
+    {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
+    (e : A ≃ₐ[R] B) (I : Ideal A) (J : Ideal B) (h : I.map e.toRingHom = J) (x : I) :
+    cotangentEquivOfAlgEquiv e I J h (I.toCotangent x) =
+      J.toCotangent ⟨e x, h.le (Ideal.mem_map_of_mem e.toRingHom x.property)⟩ :=
+  rfl
+
 /-- **The conormal module of an extended ideal over a flat base.** For `B` flat over `A` and
 `I` an ideal of `A`, the `B`-linear isomorphism `B ⊗[A] I/I² ≃ (I B)/(I B)²`, where
 `I B = Ideal.map (algebraMap A B) I`. This is `Ideal.tensorCotangentEquiv` read through the
@@ -96,15 +105,7 @@ lemma tensorCotangentEquivMap_tmul
       b • (I.map (algebraMap A B)).toCotangent ⟨algebraMap A B x,
           Ideal.mem_map_of_mem _ x.property⟩ := by
   simp only [tensorCotangentEquivMap, LinearEquiv.trans_apply, Ideal.tensorCotangentEquiv_tmul,
-    map_smul]
-  congr 1
-  unfold cotangentEquivOfAlgEquiv
-  change
-      (I.map Algebra.TensorProduct.includeRight.toRingHom).mapCotangent
-          (I.map (algebraMap A B)) (Algebra.TensorProduct.rid A B B).toAlgHom _
-          ((I.map Algebra.TensorProduct.includeRight.toRingHom).toCotangent
-            ⟨1 ⊗ₜ[A] (x : A), _⟩) = _
-  rw [Ideal.mapCotangent_toCotangent]
+    map_smul, cotangentEquivOfAlgEquiv_toCotangent]
   simp [Algebra.smul_def]
 
 /-- **The conormal module of an extended ideal as a base change over the quotient.** For `B`

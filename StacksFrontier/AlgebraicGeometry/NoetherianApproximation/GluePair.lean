@@ -152,10 +152,6 @@ lemma compactSpace_gluePair [CompactSpace X] [CompactSpace Y] :
   exact (isCompact_range (gluePairInl f g).continuous).union
     (isCompact_range (gluePairInr f g).continuous)
 
-private lemma isZariskiLocalAtSource_of_hasRingHomProperty (P : MorphismProperty Scheme.{u})
-    {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty P Q] : IsZariskiLocalAtSource P := inferInstance
-
 /-- The glueing of two schemes locally of finite type over the terminal scheme is locally of
 finite type over the terminal scheme. -/
 lemma locallyOfFiniteType_terminal_from_gluePair
@@ -168,7 +164,7 @@ lemma locallyOfFiniteType_terminal_from_gluePair
       rw [h]; infer_instance
     · cases b <;> assumption
   have : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    isZariskiLocalAtSource_of_hasRingHomProperty @LocallyOfFiniteType
+    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
       (Q := @RingHom.FiniteType)
   refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @LocallyOfFiniteType)
     (fun i ↦ (colimit.ι (gluePairDiagram f g) i).opensRange) ?_ fun i ↦ ?_

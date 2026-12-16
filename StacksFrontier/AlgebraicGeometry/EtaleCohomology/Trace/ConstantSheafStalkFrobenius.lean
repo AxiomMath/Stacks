@@ -160,7 +160,8 @@ theorem galoisStalkAction_app_etaleModuleConstantSheaf (σ : K ≃ₐ[k] K) (x :
         (etaleModuleConstantSheaf Λ M X) =
       𝟙 ((rationalPointStalkFunctor.{u, r} Λ K x).obj (etaleModuleConstantSheaf Λ M X)) :=
   CategoryTheory.Sites.pointHom_sheafFiber_app_constantSheaf (D := ModuleCat.{max (u + 1) r} Λ)
-    (hP := ⟨fun _ => (moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ).has_limits_of_shape _⟩)
+    (hP := ⟨fun _ =>
+      (ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ)).has_limits_of_shape _⟩)
     (hS := inferInstance) _ M
 
 /-- **The geometric Frobenius `π_x` is the identity on the stalk of a constant sheaf**
@@ -191,7 +192,7 @@ theorem rationalPointStalkFrobenius_constant (hcard : Fintype.card k = p ^ q)
   ext n : 1
   exact geometricFrobeniusStalkFunctor_app_etaleModuleConstantSheaf Λ kbar p q hcard x (N.obj.X n)
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **The stalk of a complex of constant sheaves is the complex of values**, degreewise by the
 identification of the fibre of a constant sheaf with its value. -/
 def rationalPointStalkComplexConstantIso (x : Spec (.of k) ⟶ X)

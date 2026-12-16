@@ -94,6 +94,10 @@ theorem mixFamily_insert {d : ℕ} {S : Finset (Fin d)} (M L : Fin d → X.Modul
     simp [mixFamily]
   · simp [mixFamily, hq]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The degree of a finite endomorphism pulling an ample module back to its `m`-th tensor
 power is `m ^ dim X`.** Let `X` be a proper variety of dimension `d` over `k`, `f : X ⟶ X` a
 finite dominant morphism over `k`, and `𝓝` an ample invertible module with `f^*𝓝 ≅ 𝓝^{⊗ m}`.

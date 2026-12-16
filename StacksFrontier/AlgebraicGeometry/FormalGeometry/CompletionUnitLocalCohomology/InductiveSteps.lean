@@ -572,7 +572,7 @@ theorem isIso_localCohomologyDerived_map_localCohomologyComparison
   have hYJ' : Dualizing.derivedPowerTorsionProperty A J' hJ' Y := by
     intro i m
     obtain ⟨n, hn, hm⟩ := hYJ i m
-    exact ⟨n, hn, fun a ha => hm a (pow_le_pow_left' hle n ha)⟩
+    exact ⟨n, hn, fun a ha => hm a (pow_le_pow_left hle n ha)⟩
   have hbij : ∀ (J₀ : Ideal A) (hJ₀ : J₀.FG) (W : DerivedCategory (ModuleCat.{u} A)),
       Dualizing.derivedPowerTorsionProperty A I hI W →
       Dualizing.derivedPowerTorsionProperty A J₀ hJ₀ W →

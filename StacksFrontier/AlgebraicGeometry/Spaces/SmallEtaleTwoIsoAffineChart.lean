@@ -12,8 +12,6 @@ global regular functions.
 
 ## Main results
 
-* `AlgebraicGeometry.hom_ext_of_isAffine_target`: two morphisms of schemes into an affine scheme
-  which induce the same map on global sections are equal.
 * `AlgebraicGeometry.Space.exists_smallBaseChange_iso_projection_affine`: from a 2-isomorphism of
   the morphisms of small étale ringed topoi of two representable morphisms `a, b : X ⟶ Y`, an
   isomorphism `e` of the chart base-change functors which is compatible with the two cartesian
@@ -21,10 +19,10 @@ global regular functions.
 
 ## Implementation notes
 
-The affine step is the unit of the `Γ ⊣ Spec` adjunction: naturality of
-`AlgebraicGeometry.Scheme.toSpecΓ` turns an equality of the maps on global sections into an
-equality after composing with `V.toSpecΓ`, which is an isomorphism exactly because `V` is
-affine (`AlgebraicGeometry.IsAffine`).
+The affine step is Mathlib's `AlgebraicGeometry.ext_of_isAffine`, proved through the unit of the
+`Γ ⊣ Spec` adjunction: naturality of `AlgebraicGeometry.Scheme.toSpecΓ` turns an equality of the
+maps on global sections into an equality after composing with `V.toSpecΓ`, which is an isomorphism
+exactly because `V` is affine (`AlgebraicGeometry.IsAffine`).
 
 The chart statement keeps the whole natural isomorphism `e`, not just its component at one
 chart: the passage from the affine charts to a *surjective* chart — which is what
@@ -43,16 +41,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
-
-/-- **Two morphisms of schemes into an affine scheme which agree on global regular functions are
-equal.** -/
-theorem hom_ext_of_isAffine_target {W V : Scheme.{u}} [IsAffine V] (g₁ g₂ : W ⟶ V)
-    (h : Scheme.Γ.map g₁.op = Scheme.Γ.map g₂.op) : g₁ = g₂ := by
-  have : IsIso V.toSpecΓ := IsAffine.affine
-  have hc : g₁ ≫ V.toSpecΓ = g₂ ≫ V.toSpecΓ := by
-    rw [Scheme.toSpecΓ_naturality, Scheme.toSpecΓ_naturality, ← Scheme.Γ_map_op,
-      ← Scheme.Γ_map_op, h]
-  exact (cancel_mono V.toSpecΓ).mp hc
 
 namespace Space
 
@@ -79,7 +67,7 @@ theorem exists_smallBaseChange_iso_projection_affine (a b : X ⟶ Y)
   refine ⟨e, fun V hV => ?_⟩
   have := hV
   apply (BigFppfOver.toScheme B S hS).map_injective
-  refine hom_ext_of_isAffine_target _ _ ?_
+  refine ext_of_isAffine ?_
   refine ConcreteCategory.hom_ext _ _ fun s => ?_
   exact he V s
 

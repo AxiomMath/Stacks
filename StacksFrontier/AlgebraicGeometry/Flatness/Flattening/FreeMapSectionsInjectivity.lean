@@ -458,9 +458,8 @@ private theorem bijective_rTensor_of_isIso_pullback_tilde
       Functor.map_isIso moduleSpecΓFunctor _
     exact (NatIso.isIso_map_iff (tilde.toTildeΓNatIso (R := .of K))
       ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)).mpr h3
-  rw [ConcreteCategory.isIso_iff_bijective] at h2
-  change Function.Bijective (LinearMap.baseChange K g.hom) at h2
-  rw [LinearMap.baseChange_eq_lTensor] at h2
+  rw [ConcreteCategory.isIso_iff_bijective, ModuleCat.extendScalars_map_bijective_iff,
+    LinearMap.baseChange_eq_lTensor] at h2
   exact (LinearMap.lTensor_bij_iff_rTensor_bij K g.hom).1 h2
 
 

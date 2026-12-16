@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u)
@@ -303,7 +303,7 @@ theorem
       (hasPerfectStalks_extensionByZero Λ J.immersion K hKs) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have hk : B.Contains (Spec (.of k)) := B.contains_spec_of_mk_lt _
-    (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) B.aleph0_lt_cutoff.le)
+    (lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) B.aleph0_lt_cutoff.le)
   obtain ⟨d, hd⟩ : ∃ d : ℕ, topologicalKrullDim X ≤ d := by
     have hne := topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
     generalize topologicalKrullDim X = t at hne ⊢

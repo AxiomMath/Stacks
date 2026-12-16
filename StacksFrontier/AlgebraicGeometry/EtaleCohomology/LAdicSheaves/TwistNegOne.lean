@@ -45,7 +45,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- A power of a nonzero natural number is nonzero. -/
 theorem neZero_pow_of_fact_prime (ℓ n : ℕ) [Fact ℓ.Prime] : NeZero (ℓ ^ n) :=

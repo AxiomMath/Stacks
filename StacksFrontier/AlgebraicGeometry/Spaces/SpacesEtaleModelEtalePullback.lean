@@ -211,56 +211,6 @@ theorem smallModelPostcompAdjunction_unit_sharpMap (W : SmallModel.{u} (SpacesEt
   exact (Category.comp_id _).trans
     (spacesEtalePostcompBaseChangeAdjunction_unit_comp_projection B S hS j hj A)
 
-/-- **The second compatibility of the structure maps with the adjunction**: the structure map of
-postcomposition, followed by that of base change and restriction along the unit, is the identity.
--/
-theorem smallModelPostcomp_H₂ :
-    (smallModelPostcompSharp B S hS j hj).hom ≫
-      (smallModelPostcomp B S hS j hj).op.whiskerLeft
-          (spacesEtaleModelHom B S hS j).fSharpRing.hom ≫
-        Functor.whiskerRight (NatTrans.op (smallModelPostcompAdjunction B S hS j hj).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O).obj =
-      𝟙 _ := by
-  refine NatTrans.ext (funext fun W => ?_)
-  refine RingCat.hom_ext (RingHom.ext fun s => ?_)
-  apply (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj
-    (op ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W.unop)))).injective
-  have h1 := smallModelPostcompSharpComm_apply B S hS j hj W s
-  have h2 := spacesEtaleModelHom_fSharp_apply B S hS j
-    (op ((smallModelPostcomp B S hS j hj).obj W.unop))
-    (((smallModelPostcompSharpComm B S hS j hj).app W).hom s)
-  have h3 := spacesEtaleModelStructureSheaf_map_apply B S hS X
-    ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop).op
-    (((spacesEtaleModelHom B S hS j).fSharp.hom.app
-      (op ((smallModelPostcomp B S hS j hj).obj W.unop))).hom
-      (((smallModelPostcompSharpComm B S hS j hj).app W).hom s))
-  have h4 : ∀ t, (globalFunctionsMap B S hS
-      ((SpacesEtale.toSpaces B S hS X).map ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.map
-        ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop)) ≫
-      spacesEtaleModelSharpMap B S hS j ((smallModelPostcomp B S hS j hj).obj W.unop) ≫
-        (SpacesEtale.toSpaces B S hS Y).map
-          ((equivSmallModel.{u} (SpacesEtale B S hS Y)).unitIso.inv.app
-            ((spacesEtalePostcomp B S hS j hj).obj
-              ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W.unop))))) t = t := by
-    intro t
-    refine (congrArg (fun m => globalFunctionsMap B S hS m t)
-      (smallModelPostcompAdjunction_unit_sharpMap B S hS j hj W.unop)).trans ?_
-    exact congrArg (fun φ : _ →+* _ => φ t) (globalFunctionsMap_id B S hS _)
-  have h5 := h4 (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj
-      (op ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W.unop))) s)
-  rw [globalFunctionsMap_comp, globalFunctionsMap_comp] at h5
-  simp only [Opposite.unop_op] at h2 h3
-  refine h3.trans ?_
-  refine (congrArg (fun t => ((SpacesEtale.structurePresheaf B S hS X).map
-      ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.map
-        ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop)).op).hom t) h2).trans ?_
-  refine (congrArg (fun t => ((SpacesEtale.structurePresheaf B S hS X).map
-      ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.map
-        ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop)).op).hom
-      (((globalFunctionsPresheaf B S hS).map (spacesEtaleModelSharpMap B S hS j
-        ((smallModelPostcomp B S hS j hj).obj W.unop)).op).hom t)) h1).trans ?_
-  exact h5
-
 /-- On algebraic spaces, the counit of postcomposition ⊣ base change on the models is the
 comparison with the small model followed by the structure map of the base change. -/
 theorem smallModelPostcompAdjunction_counit_sharpMap (V : SmallModel.{u} (SpacesEtale B S hS Y)) :
@@ -361,6 +311,68 @@ theorem isContinuous_smallModelBaseChange_ringedTopos_right :
 attribute [local instance]
   AlgebraicGeometry.Space.isContinuous_smallModelBaseChange_ringedTopos_right
 
+/-- **The second compatibility of the structure maps with the adjunction**, in the form
+`SheafOfModules.pushforwardPushforwardAdj` asks for: the structure map of postcomposition,
+followed by that of base change and restriction along the unit, is the identity.
+
+The index functors are named, and the continuity of the identity of the small model is stated for
+the topology of the ringed topos: the sheaves of rings live over that topology, whose category
+instance search does not identify with the small model. -/
+theorem smallModelPostcomp_H₂ :
+    haveI : (𝟭 (SmallModel.{u} (SpacesEtale B S hS X))).IsContinuous
+        (spacesEtaleModelRingedTopos B S hS X).J (spacesEtaleModelRingedTopos B S hS X).J :=
+      Functor.isContinuous_id _
+    haveI := Functor.isContinuous_comp (smallModelPostcomp B S hS j hj)
+      (smallModelBaseChange B S hS j) (spacesEtaleModelRingedTopos B S hS X).J
+      (smallModelTopology B S hS Y) (spacesEtaleModelRingedTopos B S hS X).J
+    SheafOfModules.pushforwardCompHom (F := smallModelPostcomp B S hS j hj)
+        (G := smallModelBaseChange B S hS j)
+        (smallModelPostcompSharp B S hS j hj) (spacesEtaleModelHom B S hS j).fSharpRing ≫
+      (Functor.sheafPushforwardContinuousNatTrans (smallModelPostcompAdjunction B S hS j hj).unit
+          _ _ _).app
+        (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O) =
+      SheafOfModules.pushforwardIdHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O) := by
+  refine Sheaf.hom_ext (NatTrans.ext (funext fun (W : (SmallModel.{u} (SpacesEtale B S hS X))ᵒᵖ) =>
+    (Category.assoc _ _ _).trans (RingCat.hom_ext (RingHom.ext fun s => ?_))))
+  apply (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj
+    (op ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W.unop)))).injective
+  have h1 := smallModelPostcompSharpComm_apply B S hS j hj W s
+  have h2 := spacesEtaleModelHom_fSharp_apply B S hS j
+    (op ((smallModelPostcomp B S hS j hj).obj W.unop))
+    (((smallModelPostcompSharpComm B S hS j hj).app W).hom s)
+  have h3 := spacesEtaleModelStructureSheaf_map_apply B S hS X
+    ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop).op
+    (((spacesEtaleModelHom B S hS j).fSharp.hom.app
+      (op ((smallModelPostcomp B S hS j hj).obj W.unop))).hom
+      (((smallModelPostcompSharpComm B S hS j hj).app W).hom s))
+  have h4 : ∀ t, (globalFunctionsMap B S hS
+      ((SpacesEtale.toSpaces B S hS X).map ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.map
+        ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop)) ≫
+      spacesEtaleModelSharpMap B S hS j ((smallModelPostcomp B S hS j hj).obj W.unop) ≫
+        (SpacesEtale.toSpaces B S hS Y).map
+          ((equivSmallModel.{u} (SpacesEtale B S hS Y)).unitIso.inv.app
+            ((spacesEtalePostcomp B S hS j hj).obj
+              ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W.unop))))) t = t := by
+    intro t
+    refine (congrArg (fun m => globalFunctionsMap B S hS m t)
+      (smallModelPostcompAdjunction_unit_sharpMap B S hS j hj W.unop)).trans ?_
+    exact congrArg (fun φ : _ →+* _ => φ t) (globalFunctionsMap_id B S hS _)
+  have h5 := h4 (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj
+      (op ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W.unop))) s)
+  rw [globalFunctionsMap_comp, globalFunctionsMap_comp] at h5
+  simp only [Opposite.unop_op] at h2 h3
+  refine h3.trans ?_
+  refine (congrArg (fun t => ((SpacesEtale.structurePresheaf B S hS X).map
+      ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.map
+        ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop)).op).hom t) h2).trans ?_
+  refine (congrArg (fun t => ((SpacesEtale.structurePresheaf B S hS X).map
+      ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.map
+        ((smallModelPostcompAdjunction B S hS j hj).unit.app W.unop)).op).hom
+      (((globalFunctionsPresheaf B S hS).map (spacesEtaleModelSharpMap B S hS j
+        ((smallModelPostcomp B S hS j hj).obj W.unop)).op).hom t)) h1).trans ?_
+  exact h5
+
 /-- **Restriction along postcomposition is left adjoint to the direct image** along the morphism
 of models `AlgebraicGeometry.Space.spacesEtaleModelHom j`, induced by postcomposition ⊣ base
 change. -/
@@ -369,8 +381,8 @@ def smallModelPostcompPushforwardAdjunction :
       (spacesEtaleModelHom B S hS j).pushforwardTopos :=
   SheafOfModules.pushforwardPushforwardAdj (smallModelPostcompAdjunction B S hS j hj)
     (smallModelPostcompSharp B S hS j hj) (spacesEtaleModelHom B S hS j).fSharpRing
-    (NatTrans.ext (funext fun V => RingCat.hom_ext (RingHom.ext fun s =>
-      (Shrink.ringEquiv _).injective (smallModelPostcomp_H₁_apply B S hS j hj V s))))
+    (Sheaf.hom_ext (NatTrans.ext (funext fun V => RingCat.hom_ext (RingHom.ext fun s =>
+      (Shrink.ringEquiv _).injective (smallModelPostcomp_H₁_apply B S hS j hj V s)))))
     (smallModelPostcomp_H₂ B S hS j hj)
 
 /-- **The inverse image of modules along an étale morphism is restriction along

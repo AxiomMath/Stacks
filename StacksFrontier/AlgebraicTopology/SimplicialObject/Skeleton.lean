@@ -777,6 +777,7 @@ private lemma coyonedaHomEquiv_comp {X X' : C} (f : X ⟶ X') (g : X' ⟶ ((cosk
     rw [SSet.yonedaEquiv_symm_comp]; rfl
   refine Eq.trans (congrArg ((skAdj n).homEquiv ((truncation n).obj Δ[m])
     (V ⋙ coyoneda.obj (op X))).symm ?_) ((skAdj n).homEquiv_naturality_right_symm _ _)
+  simp only [Equiv.toFun_as_coe]
   rw [hy]
   exact homEquivOfIsRightKanExtension_naturality_right (whiskerLeft_comp_coyonedaCounit n V f) _ _
 

@@ -150,6 +150,7 @@ theorem invertibleCurveDegree_modulesInvertibleSheaf_vanishingIdeal_singleton
     rw [Stacks.Divisors.nonvanishingLocus_canonicalSections, hDdef,
       supportSet_vanishingIdeal_singleton hx]
     exact hyx
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   obtain ⟨e⟩ := nonempty_pullback_zeroScheme_iso_unit k f hdim L s hs
   rw [invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_zeroScheme k f hdim L s hs
       (forall_finiteDimensional_cohomologyOverField_unit k f),
@@ -216,6 +217,7 @@ theorem exists_invertibleCurveDegree_eq_one_of_gcd (hdim : topologicalKrullDim X
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
     Module.finrank k (X.residueField (x i)) with hd
   let H := invertibleCurveDegreeSubgroup f hdim
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have hmem : ∀ i, (d i : ℤ) ∈ H := by
     intro i
     have : Stacks.Divisors.IsEffectiveCartierDivisor

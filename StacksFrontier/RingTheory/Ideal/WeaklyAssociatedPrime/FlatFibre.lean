@@ -347,7 +347,7 @@ private theorem isLocalHom_algebraMap_atPrime (q : Ideal S) [q.IsPrime]
 theorem comap_eq_maximalIdeal_of_map_maximalIdeal_le (q : Ideal S) [q.IsPrime]
     (hIq : Ideal.map (algebraMap R S) (maximalIdeal R) ≤ q) :
     q.comap (algebraMap R S) = maximalIdeal R :=
-  ((maximalIdeal.isMaximal R).eq_of_le (Ideal.comap_isPrime (algebraMap R S) q).ne_top
+  ((maximalIdeal.isMaximal R).eq_of_le (Ideal.comap_isPrime q (algebraMap R S)).ne_top
     fun _ ha => hIq (Ideal.mem_map_of_mem _ ha)).symm
 
 /-- **The fibre clause of [Stacks, Tag 05IG] at an arbitrary prime of `S`.**  Let `R` be a local

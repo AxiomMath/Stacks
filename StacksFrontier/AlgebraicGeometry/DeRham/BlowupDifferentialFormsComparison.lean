@@ -186,8 +186,8 @@ theorem coordinateSection_mem_nonZeroDivisors (i : Fin n) :
     refine MvPolynomial.ext _ _ fun d => ?_
     have h := congrArg (fun p : MvPolynomial (Fin m ⊕ Fin n) R =>
       p.coeff (Finsupp.single (Sum.inr i) 1 + d)) h0
-    simp only [MvPolynomial.coeff_X_mul, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h
-    rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    simp only [MvPolynomial.coeff_X_mul, AddMonoidAlgebra.coeff_zero, zero_apply] at h
+    rw [h, AddMonoidAlgebra.coeff_zero, zero_apply]
   simpa using congrArg (gammaEquiv R m n) h1
 
 /-- **For `n = 1` the centre of the blowup is an effective Cartier divisor.** The coordinate

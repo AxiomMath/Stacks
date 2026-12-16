@@ -223,8 +223,8 @@ theorem separable_of_surjective_from_tensor
     (f : (E ⊗[k] F) →ₐ[E] G) (hf : Function.Surjective f) :
     Algebra.IsTranscendentalSeparable E G := by
   let U := E ⊗[k] F
-  let q : Ideal U := RingHom.ker f
-  have : q.IsPrime := RingHom.ker_isPrime f
+  let q : Ideal U := RingHom.ker (f : E ⊗[k] F →+* G)
+  have : q.IsPrime := RingHom.ker_isPrime (f : E ⊗[k] F →+* G)
   let V := Localization.AtPrime q
   have : Algebra.IsGeometricallyReduced E U := geometricallyReduced_tensor_baseChange k F E
   have : IsReduced U := Algebra.isReduced_of_isGeometricallyReduced E

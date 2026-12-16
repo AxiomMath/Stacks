@@ -525,7 +525,7 @@ public theorem exists_isStabilizingData_of_nonpos
             ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
               (ModuleCat.of A M))))).hom) :=
       (ModuleCat.mono_iff_injective _).mp inferInstance
-    refine le_trans (pow_le_pow_left' Ideal.mul_le_left n) ?_
+    refine le_trans (pow_le_pow_left Ideal.mul_le_left n) ?_
     exact hn.trans (LinearMap.annihilator_le_of_injective _ hmono)
 
 end Stacks.Algebraization

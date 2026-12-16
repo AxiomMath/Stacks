@@ -131,15 +131,6 @@ def affineBaseTensorComparison [IsAffine S] [IsAffine S']
     (derivedPushforward f.toLRSHom.toShHom).map
       (derivedPushforwardDerivedPullbackTensorIso g' K hK).inv
 
-/-- The forward map of an isomorphism is invertible, with the ambient category instance taken
-from the isomorphism rather than from instance search. -/
-private theorem isIso_iso_hom {C : Type*} [Category* C] {A B : C} (i : A ≅ B) : IsIso i.hom :=
-  ⟨⟨i.inv, i.hom_inv_id, i.inv_hom_id⟩⟩
-
-/-- The backward map of an isomorphism is invertible. -/
-private theorem isIso_iso_inv {C : Type*} [Category* C] {A B : C} (i : A ≅ B) : IsIso i.inv :=
-  ⟨⟨i.hom, i.inv_hom_id, i.hom_inv_id⟩⟩
-
 /-- Every component of the forward map of a natural isomorphism is invertible. -/
 private theorem isIso_natIso_hom_app {C D : Type*} [Category* C] [Category* D] {F G : C ⥤ D}
     (i : F ≅ G) (A : C) : IsIso (i.hom.app A) :=
@@ -151,13 +142,6 @@ explicit argument. -/
 private theorem isIso_functor_map {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D)
     {A B : C} (u : A ⟶ B) (hu : IsIso u) : IsIso (F.map u) := by
   have := hu
-  infer_instance
-
-/-- A composite of two invertible morphisms is invertible, with both witnesses explicit. -/
-private theorem isIso_comp₂ {C : Type*} [Category* C] {A B D : C} (a : A ⟶ B) (b : B ⟶ D)
-    (ha : IsIso a) (hb : IsIso b) : IsIso (a ≫ b) := by
-  have := ha
-  have := hb
   infer_instance
 
 /-- Cancelling an isomorphism on each side of a composite of three morphisms. -/
@@ -186,10 +170,10 @@ theorem isIso_derivedPushforward_map_derivedBaseChangeMap_iff_tensorComparison
           f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom sq K)) ↔
       IsIso (affineBaseTensorComparison hsq hqc hqs sq K hK) := by
   rw [affineBaseTensorComparison]
-  refine ⟨fun h => isIso_comp₂ _ _ (isIso_iso_hom _) (isIso_comp₂ _ _ h ?_),
-    isIso_of_isIso_comp₃ _ _ _ (isIso_iso_hom _) ?_⟩
+  refine ⟨fun h => IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' h ?_),
+    isIso_of_isIso_comp₃ _ _ _ (Iso.isIso_hom _) ?_⟩
   all_goals
-    exact isIso_comp₂ _ _ (isIso_natIso_hom_app _ _) (isIso_functor_map _ _ (isIso_iso_inv _))
+    exact IsIso.comp_isIso' (isIso_natIso_hom_app _ _) (isIso_functor_map _ _ (Iso.isIso_inv _))
 
 /-- **[Stacks, Tag 08IB] over an affine base from the tensor-product form of the base-change
 map.**  For a Cartesian square of schemes with `f` quasi-compact and quasi-separated and both

@@ -62,8 +62,9 @@ public theorem adicCompletion_finiteType_quotient
   have : Algebra.FiniteType C
       ((AdicCompletion J C) ⧸ J.map (algebraMap C (AdicCompletion J C))) :=
     (inferInstance : Algebra.FiniteType C (C ⧸ J)).equiv
-      ((Ideal.quotientEquivAlgOfEq C
-        (AdicCompletion.ker_evalOneₐ_eq_map J (Ideal.fg_of_isNoetherianRing J)).symm).trans
+      ((Ideal.quotientEquivAlgOfEq C (by
+          rw [← AlgHom.toRingHom_eq_coe,
+            AdicCompletion.ker_evalOneₐ_eq_map J (Ideal.fg_of_isNoetherianRing J)])).trans
         (Ideal.quotientKerAlgEquivOfSurjective
           (AdicCompletion.evalOneₐ_surjective J))).symm
   have : Algebra.FiniteType A

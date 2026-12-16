@@ -88,9 +88,6 @@ namespace Stacks.Order
 
 variable {I : Type u} [Preorder I]
 
-/-- The stages of a preorder above a given one form a nonempty type. -/
-lemma nonempty_Ici (i₀ : I) : Nonempty ↥(Set.Ici i₀) := ⟨⟨i₀, le_rfl⟩⟩
-
 /-- An upper set of a directed preorder is directed. -/
 lemma isDirected_Ici [IsDirected I (· ≤ ·)] (i₀ : I) : IsDirected ↥(Set.Ici i₀) (· ≤ ·) := by
   refine ⟨fun a b ↦ ?_⟩
@@ -101,8 +98,7 @@ end Stacks.Order
 
 namespace AlgebraicGeometry
 
-attribute [local instance] IsCofiltered.isConnected Stacks.Order.nonempty_Ici
-  Stacks.Order.isDirected_Ici
+attribute [local instance] IsCofiltered.isConnected Stacks.Order.isDirected_Ici
 
 /-! ### Limiting restricted cones -/
 

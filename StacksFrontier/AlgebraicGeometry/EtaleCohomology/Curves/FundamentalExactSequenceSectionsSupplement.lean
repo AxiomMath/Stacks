@@ -54,6 +54,10 @@ theorem coheight_genericPoint_eq_zero : coheight (genericPoint Y) = 0 :=
 
 end Generic
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section LocalPrincipal
 
 variable {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [IsCurve k f]

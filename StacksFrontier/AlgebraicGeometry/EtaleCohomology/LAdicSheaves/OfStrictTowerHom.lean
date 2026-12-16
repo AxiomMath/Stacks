@@ -39,7 +39,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize underlyingLevelFunctor_full
+attribute [local instance] ModuleCat.hasLimitsOfSize underlyingLevelFunctor_full
 
 /-- Composing with the inverse of an isomorphism of functors and then its hom gives back the
 component. -/

@@ -196,7 +196,7 @@ theorem hom_comp_algebraHomOfRingHom : A.hom.hom ≫ algebraHomOfRingHom A B hχ
   refine TopCat.Sheaf.hom_ext X.presheaf B.right (isBasis_basicOpen X) fun a ↦ ?_
   refine presheaf_basicOpen_hom_ext a ?_
   rw [NatTrans.comp_app, algebraHomOfRingHom_app_basicOpen]
-  erw [← Category.assoc, ← unitTop_comp_res A, Category.assoc, res_comp_algebraBasisComp,
+  rw [← Category.assoc, ← unitTop_comp_res A, Category.assoc, res_comp_algebraBasisComp,
     ← Category.assoc, hχ, unitTop_comp_res]
 
 end

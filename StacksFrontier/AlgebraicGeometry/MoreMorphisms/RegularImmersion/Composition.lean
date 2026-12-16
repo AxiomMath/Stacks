@@ -46,7 +46,7 @@ private theorem comap_iso_inv {R S : CommRingCat.{u}} (e : R ≅ S) (I : Ideal R
     I.comap e.inv.hom = I.map e.hom.hom := by
   let e' := e.commRingCatIsoToRingEquiv
   change I.comap (e'.symm : S →+* R) = I.map (e' : R →+* S)
-  rw [Ideal.comap_coe, Ideal.comap_symm, Ideal.map_coe]
+  rw [Ideal.comap_symm]
 
 /-- Extending the ideal spanned by a finite family is the ideal spanned by its images. -/
 private theorem map_span_range {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {r : ℕ}

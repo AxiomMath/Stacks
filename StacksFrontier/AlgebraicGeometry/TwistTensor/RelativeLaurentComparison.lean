@@ -94,7 +94,7 @@ theorem isIso_mulSheaf_pullbackGradedAlgebra (i j : ℤ)
     IsIso (SheafOfModules.GradedAlgebra.mulSheaf (pullbackGradedAlgebra f A) i j) := by
   have hiso : IsIso (inv (pullbackTensorComparison f (A.piece i) (A.piece j)) ≫
       (pullbackFunctor f).map (SheafOfModules.GradedAlgebra.mulSheaf A i j)) :=
-    isIso_comp_of _ _ IsIso.inv_isIso
+    IsIso.comp_isIso' IsIso.inv_isIso
       (Iso.isIso_hom ((pullbackFunctor f).mapIso
         (@asIso _ _ _ _ (SheafOfModules.GradedAlgebra.mulSheaf A i j) h)))
   exact Eq.mpr (congrArg IsIso (mulSheaf_pullbackGradedAlgebra f A i j)) hiso
@@ -106,7 +106,7 @@ theorem isIso_mulSheaf_pullbackGradedAlgebra_of_isIso_map (i j : ℤ)
     IsIso (SheafOfModules.GradedAlgebra.mulSheaf (pullbackGradedAlgebra f A) i j) := by
   have hiso : IsIso (inv (pullbackTensorComparison f (A.piece i) (A.piece j)) ≫
       (pullbackFunctor f).map (SheafOfModules.GradedAlgebra.mulSheaf A i j)) :=
-    isIso_comp_of _ _ IsIso.inv_isIso h
+    IsIso.comp_isIso' IsIso.inv_isIso h
   exact Eq.mpr (congrArg IsIso (mulSheaf_pullbackGradedAlgebra f A i j)) hiso
 
 end PullbackMul

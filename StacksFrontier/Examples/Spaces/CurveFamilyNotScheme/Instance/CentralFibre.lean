@@ -210,7 +210,7 @@ theorem nonempty_subscheme_centralFibreIdeal {k : Type u} [Field k] (h3 : ringCh
 /-- **`Y₀` is integral**, being the Fermat cubic. -/
 theorem isIntegral_subscheme_centralFibreIdeal [IsAlgClosed k] (h3 : ringChar k ≠ 3) :
     IsIntegral (centralFibreIdeal k).subscheme := by
-  have := isCurve_fermatCurveToSpec k h3
+  have := (isCurve_fermatCurveToSpec k h3).toIsVariety.toIsIntegral
   have := nonempty_subscheme_centralFibreIdeal h3
   exact isIntegral_of_isOpenImmersion (centralFibreIso k).inv
 

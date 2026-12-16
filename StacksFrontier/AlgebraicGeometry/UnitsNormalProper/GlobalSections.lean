@@ -37,17 +37,11 @@ variable (k : Type u) [Field k] {X : Scheme.{u}}
 noncomputable abbrev structMap (f : X ⟶ Spec (.of k)) : k →+* Γ(X, ⊤) :=
   ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
 
-/-- The ring of global sections of an integral scheme is a domain. -/
-theorem isDomain_globalSections [IsIntegral X] : IsDomain Γ(X, ⊤) :=
-  have : Nonempty (⊤ : X.Opens) :=
-    ⟨⟨(inferInstance : IrreducibleSpace X).toNonempty.some, trivial⟩⟩
-  AlgebraicGeometry.IsIntegral.component_integral ⊤
-
 /-- For a proper variety over an algebraically closed field, the structural ring map from the
 field to the global sections is bijective: the only global functions are the constants. -/
 theorem bijective_structMap [IsAlgClosed k] (f : X ⟶ Spec (.of k))
     [AlgebraicGeometry.IsProperVariety k f] : Function.Bijective (structMap k f) := by
-  have : IsDomain Γ(X, ⊤) := isDomain_globalSections
+  have := (‹AlgebraicGeometry.IsProperVariety k f›).toIsVariety.toIsIntegral
   let _ : Algebra k Γ(X, ⊤) := (structMap k f).toAlgebra
   have : Algebra.IsIntegral k Γ(X, ⊤) :=
     ⟨Stacks.AlgebraicGeometry.ProperGeomConnected.isIntegral_toSpecΓ_algebraMap f⟩

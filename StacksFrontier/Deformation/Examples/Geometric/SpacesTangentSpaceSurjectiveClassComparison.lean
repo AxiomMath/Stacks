@@ -45,7 +45,6 @@ variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- instance search for limits of presheaves on the small étale site is deep
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
@@ -55,7 +54,6 @@ local instance (priority := high)
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- instance search for `Type`-indexed limits of presheaves on the small étale site is deep
 /-- Discrete limits indexed by `Type` of presheaves of sets on the small étale site (instance
 search times out without this shortcut). -/
@@ -65,7 +63,6 @@ local instance (priority := high)
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- instance search for limits of sheaves on the small étale site is deep
 /-- Discrete limits of sheaves of sets on the small étale site (instance search times out
 without this shortcut). -/

@@ -334,10 +334,8 @@ end Tower
 
 private lemma comap_pow_equiv {R T : Type u} [CommRing R] [CommRing T]
     (e : R ≃+* T) (I : Ideal T) (n : ℕ) :
-    (I ^ n).comap e = (I.comap e) ^ n := by
-  have h := Ideal.map_pow (e.symm : T →+* R) I n
-  rw [Ideal.map_comap_of_equiv, Ideal.map_comap_of_equiv] at h
-  exact h
+    (I ^ n).comap (e : R →+* T) = (I.comap (e : R →+* T)) ^ n := by
+  rw [← Ideal.map_symm, ← Ideal.map_symm, Ideal.map_pow]
 
 private lemma ker_adicThickeningι (R : Type u) [CommRing R] (I : Ideal R) (n : ℕ) :
     (AlgebraicGeometry.adicThickeningι R I n).ker =

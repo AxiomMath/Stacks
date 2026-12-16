@@ -201,8 +201,8 @@ noncomputable def lift {A : Type*} [CommRing A] [Algebra ℚ A] (a b : σ → A)
     (h : ∀ i, a i ^ 2 + b i ^ 2 = 1) : torus σ →ₐ[ℚ] A :=
   Ideal.Quotient.liftₐ (relIdeal σ)
     (MvPolynomial.aeval fun p : σ × Fin 2 => if p.2 = 0 then a p.1 else b p.1) (fun x hx => by
-      have hle : relIdeal σ ≤ RingHom.ker
-          (MvPolynomial.aeval (R := ℚ) fun p : σ × Fin 2 => if p.2 = 0 then a p.1 else b p.1) := by
+      have hle : relIdeal σ ≤ RingHom.ker (RingHomClass.toRingHom
+          (MvPolynomial.aeval (R := ℚ) fun p : σ × Fin 2 => if p.2 = 0 then a p.1 else b p.1)) := by
         refine Ideal.span_le.mpr ?_
         rintro _ ⟨i, rfl⟩
         simp [h i]
@@ -329,9 +329,9 @@ theorem eq_zero_of_of_mul_eq_zero (i : σ) {r : Polynomial (torus {j : σ // j �
   have hrepr : b.repr y = 0 := by
     refine Finsupp.ext fun k => ?_
     have h1 : b.repr (r • y) k = r * b.repr y k := by
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    rw [hy', map_zero, Finsupp.zero_apply] at h1
-    rw [Finsupp.zero_apply]
+      rw [map_smul, smul_apply, smul_eq_mul]
+    rw [hy', map_zero, zero_apply] at h1
+    rw [zero_apply]
     exact mem_nonZeroDivisors_iff_left.mp hr _ h1.symm
   exact b.repr.injective (hrepr.trans (map_zero b.repr).symm)
 
@@ -442,7 +442,8 @@ theorem evalAt_surjective : Function.Surjective (evalAt S) := fun y =>
 
 /-- **The kernel of evaluation at the point** is the sum of the ideals of the point in the
 coordinates indexed by `S`. -/
-theorem ker_evalAt : RingHom.ker (evalAt S) = ⨆ j ∈ S, pointIdeal j := by
+theorem ker_evalAt :
+    RingHom.ker (evalAt S : torus σ →+* torus {j : σ // j ∉ S}) = ⨆ j ∈ S, pointIdeal j := by
   have hu : ∀ j ∈ S, u j - 1 ∈ ⨆ j ∈ S, pointIdeal j := fun j hj =>
     le_iSup₂ (f := fun j (_ : j ∈ S) => pointIdeal j) j hj (u_sub_one_mem_pointIdeal j)
   have hv : ∀ j ∈ S, v j ∈ ⨆ j ∈ S, pointIdeal j := fun j hj =>
@@ -464,12 +465,14 @@ theorem ker_evalAt : RingHom.ker (evalAt S) = ⨆ j ∈ S, pointIdeal j := by
           exact (Ideal.Quotient.eq_zero_iff_mem.mpr (hv j hj)).symm
         · rw [AlgHom.comp_apply, AlgHom.comp_apply, evalAt_v_of_not_mem hj, torusMap_v]
     have h := AlgHom.congr_fun key x
-    rw [AlgHom.comp_apply, AlgHom.comp_apply, RingHom.mem_ker.mp hx, map_zero, map_zero,
+    rw [RingHom.mem_ker, RingHom.coe_coe] at hx
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, hx, map_zero, map_zero,
       Ideal.Quotient.mkₐ_eq_mk] at h
     exact Ideal.Quotient.eq_zero_iff_mem.mp h.symm
   · refine iSup₂_le fun j hj => ?_
     rw [pointIdeal, Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
-    exact ⟨RingHom.mem_ker.mpr (by rw [map_sub, map_one, evalAt_u_of_mem hj, sub_self]),
+    exact ⟨RingHom.mem_ker.mpr (by
+        rw [RingHom.coe_coe, map_sub, map_one, evalAt_u_of_mem hj, sub_self]),
       RingHom.mem_ker.mpr (evalAt_v_of_mem hj)⟩
 
 end EvalAt
@@ -489,10 +492,11 @@ variable (σ) in
 noncomputable def evalAll : torus σ →ₐ[ℚ] ℚ :=
   (torusEquivOfIsEmpty {j : σ // j ∉ (Set.univ : Set σ)}).toAlgHom.comp (evalAt Set.univ)
 
-theorem ker_evalAll : RingHom.ker (evalAll σ) = ⨆ j ∈ (Set.univ : Set σ), pointIdeal j := by
+theorem ker_evalAll :
+    RingHom.ker (evalAll σ : torus σ →+* ℚ) = ⨆ j ∈ (Set.univ : Set σ), pointIdeal j := by
   rw [← ker_evalAt]
   ext x
-  rw [RingHom.mem_ker, RingHom.mem_ker]
+  rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe]
   refine ⟨fun h => (torusEquivOfIsEmpty {j : σ // j ∉ (Set.univ : Set σ)}).injective
     (by rw [map_zero]; exact h), fun h => ?_⟩
   change (torusEquivOfIsEmpty {j : σ // j ∉ (Set.univ : Set σ)}) (evalAt Set.univ x) = 0
@@ -515,7 +519,8 @@ theorem injective_pointIdeal_tensor_quotient (S : Set σ) {i : σ} (hi : i ∉ S
       rw [← smul_eq_mul, Submodule.Quotient.mk_smul]
       exact hq
     exact (Submodule.Quotient.mk_eq_zero _).mp h0
-  rw [← ker_evalAt, RingHom.mem_ker, map_mul, map_sub, map_one, evalAt_u_of_not_mem hi] at hmem
+  rw [← ker_evalAt, RingHom.mem_ker, RingHom.coe_coe, map_mul, map_sub, map_one,
+    evalAt_u_of_not_mem hi] at hmem
   have hx : evalAt S x = 0 :=
     mem_nonZeroDivisors_iff_left.mp (u_sub_one_mem_nonZeroDivisors _) _ hmem
   refine (Submodule.Quotient.mk_eq_zero _).mpr ?_

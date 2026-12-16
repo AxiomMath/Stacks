@@ -73,6 +73,7 @@ theorem curveStatements_constantSheaf_of_smoothCurve_of {k : Type u} [Field k] [
     · rcases Nat.eq_zero_or_pos q with rfl | hq
       · have : NeZero ℓ := ⟨ne_zero_of_isUnit_natCast hℓk⟩
         have : Finite E := Finite.of_equiv _ e.toEquiv.symm
+        have := (‹IsCurve k g›).toIsVariety.toIsIntegral
         have : IrreducibleSpace X := inferInstance
         have : PreconnectedSpace X := PreirreducibleSpace.preconnectedSpace X
         exact finite_sheafH_zero_constantSheaf X E

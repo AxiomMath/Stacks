@@ -80,30 +80,30 @@ private lemma irreducibleSpace_tensorMap_iff
       IrreducibleSpace (PrimeSpectrum (B ⊗[k] D)) := by
   let ψ := (Algebra.TensorProduct.map f g).toRingHom
   have hker : RingHom.ker ψ ≤ nilradical (A ⊗[k] C) := by
-    change RingHom.ker (Algebra.TensorProduct.map f g) ≤ _
+    change RingHom.ker (Algebra.TensorProduct.map f g : A ⊗[k] C →+* B ⊗[k] D) ≤ _
     rw [Algebra.TensorProduct.map_ker (f := f) (g := g) hf hg]
     apply sup_le
     · calc
-        (RingHom.ker f.toRingHom).map
-            (Algebra.TensorProduct.includeLeft (R := k) (A := A) (B := C)).toRingHom
+        (RingHom.ker (f : A →+* B)).map
+            (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A) (B := C))
           ≤ (nilradical A).map
-              (Algebra.TensorProduct.includeLeft (R := k) (A := A) (B := C)).toRingHom :=
+              (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A) (B := C)) :=
                 Ideal.map_mono hfk
         _ ≤ nilradical (A ⊗[k] C) := by
           simpa [nilradical] using
             (Ideal.map_radical_le
-              (f := (Algebra.TensorProduct.includeLeft (R := k) (A := A) (B := C)).toRingHom)
+              (f := Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A) (B := C))
               (I := (⊥ : Ideal A)))
     · calc
-        (RingHom.ker g.toRingHom).map
-            (Algebra.TensorProduct.includeRight (R := k) (A := A) (B := C)).toRingHom
+        (RingHom.ker (g : C →+* D)).map
+            (Algebra.TensorProduct.includeRightRingHom (R := k) (A := A) (B := C))
           ≤ (nilradical C).map
-              (Algebra.TensorProduct.includeRight (R := k) (A := A) (B := C)).toRingHom :=
+              (Algebra.TensorProduct.includeRightRingHom (R := k) (A := A) (B := C)) :=
                 Ideal.map_mono hgk
         _ ≤ nilradical (A ⊗[k] C) := by
           simpa [nilradical] using
             (Ideal.map_radical_le
-              (f := (Algebra.TensorProduct.includeRight (R := k) (A := A) (B := C)).toRingHom)
+              (f := Algebra.TensorProduct.includeRightRingHom (R := k) (A := A) (B := C))
               (I := (⊥ : Ideal C)))
   have hsurj : Function.Surjective ψ := by
     change Function.Surjective (Algebra.TensorProduct.map f g)

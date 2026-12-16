@@ -156,7 +156,8 @@ private noncomputable abbrev toResidueField : p.Fiber S →ₐ[p.ResidueField] q
   Algebra.TensorProduct.lift (Algebra.ofId p.ResidueField q.ResidueField)
     (IsScalarTower.toAlgHom R S q.ResidueField) fun _ _ ↦ .all _ _
 
-private noncomputable abbrev qbar : Ideal (p.Fiber S) := RingHom.ker (toResidueField p q)
+private noncomputable abbrev qbar : Ideal (p.Fiber S) :=
+  RingHom.ker (toResidueField p q : p.Fiber S →+* q.ResidueField)
 
 private instance : (qbar p q).IsPrime := RingHom.ker_isPrime _
 

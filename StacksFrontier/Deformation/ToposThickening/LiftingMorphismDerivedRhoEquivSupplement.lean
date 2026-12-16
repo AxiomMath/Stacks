@@ -99,7 +99,7 @@ theorem rhoEquiv_zero : rhoEquiv (f := f) (G := G) g 0 = 0 := by
   rw [rhoEquiv_apply, rhoClass]
   have : (restrictDerived g).Additive :=
     inferInstanceAs ((restrictAlong g).mapDerivedCategory.Additive)
-  erw [Functor.map_zero]
+  rw [Functor.map_zero]
   exact comp_zero_comp_aux _ _ _ _ _ _
 
 /-- A class on `NL_{g⁻¹𝒪_𝒞/(f ∘ g)⁻¹𝒪_ℬ}` read on `Lg^*NL_{𝒪_𝒞/𝒪_ℬ}` through the identification of

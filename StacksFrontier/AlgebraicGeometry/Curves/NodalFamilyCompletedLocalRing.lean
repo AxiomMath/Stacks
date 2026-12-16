@@ -1117,8 +1117,9 @@ private theorem quotient_powerSeries_algEquiv_residueField
     rfl
   let g := (Ideal.Quotient.mkₐ A K).comp f
   have hg : Function.Surjective g := Ideal.Quotient.mk_surjective.comp hf
-  have hgker : RingHom.ker g.toRingHom =
-      I ⊔ (maximalIdeal A).map (algebraMap A (MvPowerSeries (Fin 2) A)) := by
+  have hgker :
+      RingHom.ker (g : MvPowerSeries (Fin 2) A →+* MvPowerSeries (Fin 2) (ResidueField A) ⧸ K) =
+        I ⊔ (maximalIdeal A).map (algebraMap A (MvPowerSeries (Fin 2) A)) := by
     change RingHom.ker ((Ideal.Quotient.mk K).comp f.toRingHom) = _
     rw [← RingHom.comap_ker, Ideal.mk_ker, ← hfI,
       Ideal.comap_map_of_surjective f.toRingHom hf, ← RingHom.ker_eq_comap_bot, hfker]
@@ -1687,7 +1688,6 @@ private noncomputable def quadraticAlgebraRingEquiv
         change (maximalIdeal S).map (algebraMap S CS) =
           ((maximalIdeal R).map (e : R →+* S)).map (algebraMap S CS)
         rw [← IsLocalRing.map_ringEquiv_maximalIdeal e]
-        congr 1
       _ = (maximalIdeal R).map ((algebraMap S CS).comp e.toRingHom) :=
         Ideal.map_map e.toRingHom (algebraMap S CS)
       _ = (maximalIdeal R).map (eC.toRingHom.comp (algebraMap R CR)) := by

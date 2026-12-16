@@ -188,10 +188,11 @@ theorem exists_isLocalRing_of_pow_smul_mem_span {R B k : Type u} [CommRing R] [C
         IsScalarTower R (R ⧸ 𝔪) (IsLocalRing.ResidueField O) ∧
         Module.Finite (R ⧸ 𝔪) (IsLocalRing.ResidueField O) ∧
         Module.finrank (R ⧸ 𝔪) (IsLocalRing.ResidueField O) ≤ d := by
-  let A := B ⧸ RingHom.ker ρ
+  let A := B ⧸ RingHom.ker (ρ : B →+* k)
   let σ : A →ₐ[R] k := Ideal.kerLiftAlg ρ
   have he : ∀ a : A, ∃ M : ℕ,
-      f ^ M • a ∈ Submodule.span R (Set.range (Ideal.Quotient.mkₐ R (RingHom.ker ρ) ∘ u)) := by
+      f ^ M • a ∈
+        Submodule.span R (Set.range (Ideal.Quotient.mkₐ R (RingHom.ker (ρ : B →+* k)) ∘ u)) := by
     intro a
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective a
     obtain ⟨M, hM⟩ := hu b

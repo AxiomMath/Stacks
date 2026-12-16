@@ -234,7 +234,7 @@ instance isProper_genericFibreToK : IsProper genericFibreToK := by
 
 /-- The generic fibre `X_K` is a curve over `K`. -/
 instance isCurve_genericFibre : IsCurve K genericFibreToK :=
-  { toIsVariety := { }
+  { toIsVariety := { toIsIntegral := inferInstance }
     topologicalKrullDim_eq_one := topologicalKrullDim_genericFibre }
 
 /-- The structure morphism `X_K ⟶ Spec K` is smooth. -/

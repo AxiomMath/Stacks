@@ -381,17 +381,17 @@ public lemma openModel_of_chart_data {R : Type u} [CommRing R] {W : Scheme.{u}}
       change Spec.map (CommRingCat.ofHom (A.val : A →+* R)) (f x) =
         Spec.map (CommRingCat.ofHom (A.val : A →+* R)) (f y) at hxy
       exact hxy
-    have hideal : (f x : PrimeSpectrum R).asIdeal.comap A.val =
-        (f y : PrimeSpectrum R).asIdeal.comap A.val :=
+    have hideal : (f x : PrimeSpectrum R).asIdeal.comap (A.val : A →+* R) =
+        (f y : PrimeSpectrum R).asIdeal.comap (A.val : A →+* R) :=
       congrArg PrimeSpectrum.asIdeal hxy'
     have hfy : f y ∈ PrimeSpectrum.basicOpen (r i) := by
       change (r i) ∉ (f y : PrimeSpectrum R).asIdeal
       intro hy
       have hnot : (r i) ∉ (f x : PrimeSpectrum R).asIdeal :=
         (PrimeSpectrum.mem_basicOpen (r i) (f x)).mp hxi
-      have hyA : rA ∈ (f y : PrimeSpectrum R).asIdeal.comap A.val :=
+      have hyA : rA ∈ (f y : PrimeSpectrum R).asIdeal.comap (A.val : A →+* R) :=
         Ideal.mem_comap.mpr (by simpa [rA] using hy)
-      have hxA : rA ∈ (f x : PrimeSpectrum R).asIdeal.comap A.val :=
+      have hxA : rA ∈ (f x : PrimeSpectrum R).asIdeal.comap (A.val : A →+* R) :=
         hideal.symm ▸ hyA
       have hxA' : (A.val rA) ∈ (f x : PrimeSpectrum R).asIdeal :=
         Ideal.mem_comap.mp hxA

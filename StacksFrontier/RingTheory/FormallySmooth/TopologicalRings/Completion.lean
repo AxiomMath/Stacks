@@ -195,11 +195,11 @@ theorem continuous_coeRingHom_adic
     @Continuous R (Completion R) I.adicTopology
       (I.map Completion.coeRingHom).adicTopology Completion.coeRingHom := by
   let : WithIdeal R := ⟨I⟩
-  refine (continuous_ringHom_adic_iff I (I.map Completion.coeRingHom)
+  refine (continuous_ringHom_adic_iff I (I.map (Completion.coeRingHom : R →+* Completion R))
     Completion.coeRingHom).mpr fun n => ⟨n, fun r hr => ?_⟩
-  change Completion.coeRingHom r ∈ (I.map Completion.coeRingHom) ^ n
+  change Completion.coeRingHom r ∈ (I.map (Completion.coeRingHom : R →+* Completion R)) ^ n
   rw [← Ideal.map_pow]
-  exact Ideal.mem_map_of_mem Completion.coeRingHom hr
+  exact Ideal.mem_map_of_mem (Completion.coeRingHom : R →+* Completion R) hr
 
 private theorem ringHom_ext_adic_completion
     {R A : Type*} [CommRing R] [CommRing A]
@@ -208,18 +208,18 @@ private theorem ringHom_ext_adic_completion
     letI : WithIdeal R := ⟨I⟩
     ∀ (g h : Completion R →+* A),
       @Continuous (Completion R) A
-        (I.map Completion.coeRingHom).adicTopology _ g →
+        (I.map (Completion.coeRingHom : R →+* Completion R)).adicTopology _ g →
       @Continuous (Completion R) A
-        (I.map Completion.coeRingHom).adicTopology _ h →
+        (I.map (Completion.coeRingHom : R →+* Completion R)).adicTopology _ h →
       g.comp Completion.coeRingHom = h.comp Completion.coeRingHom →
       g = h := by
   let : WithIdeal R := ⟨I⟩
   intro g h hg hh hcomp
   refine RingHom.ext fun x => ?_
   obtain ⟨k, hk⟩ := (continuous_ringHom_to_discrete_iff
-    (I.map Completion.coeRingHom) g).mp hg
+    (I.map (Completion.coeRingHom : R →+* Completion R)) g).mp hg
   obtain ⟨l, hl⟩ := (continuous_ringHom_to_discrete_iff
-    (I.map Completion.coeRingHom) h).mp hh
+    (I.map (Completion.coeRingHom : R →+* Completion R)) h).mp hh
   obtain ⟨r, hr⟩ := completion_sub_coe_mem_adic_pow I hI x (max k l)
   have hg0 : g (x - Completion.coeRingHom r) = 0 :=
     hk ((Ideal.pow_le_pow_right (le_max_left k l)) hr)
@@ -238,8 +238,8 @@ theorem continuous_mapRingHom_adic
     letI : WithIdeal R := ⟨I⟩
     letI : WithIdeal S := ⟨J⟩
     @Continuous (Completion R) (Completion S)
-      (I.map Completion.coeRingHom).adicTopology
-      (J.map Completion.coeRingHom).adicTopology
+      (I.map (Completion.coeRingHom : R →+* Completion R)).adicTopology
+      (J.map (Completion.coeRingHom : S →+* Completion S)).adicTopology
       (Completion.mapRingHom f hf) := by
   let : WithIdeal R := ⟨I⟩
   let : WithIdeal S := ⟨J⟩
@@ -257,11 +257,11 @@ theorem continuous_mapRingHom_adic
         Ideal.map (fhat.comp Completion.coeRingHom) (I ^ k) := by
           rw [← Ideal.map_pow, Ideal.map_map]
     _ = Ideal.map (Completion.coeRingHom.comp f) (I ^ k) := by rw [hfactor]
-    _ = Ideal.map Completion.coeRingHom (Ideal.map f (I ^ k)) := by
+    _ = Ideal.map (Completion.coeRingHom : S →+* Completion S) (Ideal.map f (I ^ k)) := by
           rw [Ideal.map_map]
-    _ ≤ Ideal.map Completion.coeRingHom (J ^ n) :=
+    _ ≤ Ideal.map (Completion.coeRingHom : S →+* Completion S) (J ^ n) :=
           Ideal.map_mono (Ideal.map_le_iff_le_comap.mpr hk)
-    _ = Jhat ^ n := Ideal.map_pow Completion.coeRingHom J n
+    _ = Jhat ^ n := Ideal.map_pow (Completion.coeRingHom : S →+* Completion S) J n
 
 /-- The induced homomorphism between algebraic adic completions of a continuous ring map,
 obtained by transporting `UniformSpace.Completion.mapRingHom` along

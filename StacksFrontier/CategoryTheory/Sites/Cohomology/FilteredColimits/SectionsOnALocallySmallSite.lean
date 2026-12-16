@@ -214,12 +214,7 @@ instance sheafSections_additive {C : Type u} [Category.{v} C] (J : GrothendieckT
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A locally small category is essentially small in any universe containing its objects and its
-morphisms, by way of `AsSmall`. -/
-theorem essentiallySmall_asSmall : EssentiallySmall.{max z v u} C :=
-  EssentiallySmall.mk' (AsSmall.equiv.{v, u, max z v u} (C := C))
-
-attribute [local instance] essentiallySmall_asSmall
+attribute [local instance] essentiallySmallSelf
 
 /-- Abelian sheaves on a locally small site can be sheafified at any coefficient universe
 containing the site. -/

@@ -41,12 +41,16 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}} (eqv : Y.C ≌ 
   (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      _root_.SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- The localized structure map is invertible when the structure map is. -/
 instance isIso_siteEquivPsiOverHet_hom [IsIso ψ] (W : Y.C) :

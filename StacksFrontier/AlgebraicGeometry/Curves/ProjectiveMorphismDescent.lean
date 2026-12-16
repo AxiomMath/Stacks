@@ -64,6 +64,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **A morphism to projective space built from sections descends along a dominant morphism onto
 a normal proper curve as soon as its homogeneous coordinates at the generic point do.**
 
@@ -221,8 +225,8 @@ theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X 
     inferInstanceAs (IsSeparated (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
       Spec (CommRingCat.of k)))
   have hι : ∀ {Z : Scheme.{u}} (f : X ⟶ Z) (hl : U ≤ f.toPartialMap.domain),
-      U.ι ≫ f = X.homOfLE hl ≫ f.toPartialMap.hom := fun f hl => by
-    simp [Scheme.Hom.toPartialMap, Scheme.topIso_hom, ← Scheme.homOfLE_ι X hl]
+      U.ι ≫ f = X.homOfLE hl ≫ f.toPartialMap.hom := fun f hl =>
+    (Scheme.homOfLE_ι_assoc X hl f).symm
   have hfgU : U.ι ≫ (g ≫ ψ) =
       U.ι ≫ Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX := by
     rw [hι _ hUl, hι _ hUr, hEq]

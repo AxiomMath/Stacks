@@ -565,7 +565,7 @@ private theorem exists_adicCompletion_ringEquiv_localRingHom
             (Localization.localRingHom p q (algebraMap R S) hpq.symm r) := by
   have hI (n : ℕ) : (IsLocalRing.maximalIdeal A ^ n).map (algebraMap A R) ≤ p ^ n := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' hAinP n
+    exact pow_le_pow_left hAinP n
   have hAinP1 : (IsLocalRing.maximalIdeal A ^ 1).map (algebraMap A R) ≤ p := by
     simpa using hAinP
   let pT : Ideal (R ⊗[A] AdicCompletion (IsLocalRing.maximalIdeal A) A) := p.map (algebraMap R

@@ -176,8 +176,7 @@ theorem residueMap_residue_algebraMap (A : FiniteEtaleLocalResidueLift.{u, w, z}
   have hB := B.residueEquiv_algebraMap y
   rw [hy, ResidueField.map_residue] at hA hB
   rw [residueMap, RingHom.comp_apply, RingHom.comp_apply, ← hA]
-  simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply,
-    AlgHom.coe_toRingHom]
+  simp only [RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply, AlgHom.coe_toRingHom]
   rw [g.commutes, hB, IsScalarTower.algebraMap_apply Rh B (ResidueField B),
     ResidueField.algebraMap_eq]
 
@@ -570,8 +569,7 @@ private theorem isHenselization_union :
   IsHenselization.of_ind_etale inferInstance ind_etale_union
     ⟨unionResidueFieldEquiv.symm, fun r => by
       rw [RingEquiv.symm_apply_eq, unionResidueFieldEquiv_residue, unionResidue_algebraMap,
-        RingHom.algebraMap_toAlgebra, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom]⟩
+        RingHom.algebraMap_toAlgebra, RingHom.comp_apply, RingEquiv.coe_toRingHom]⟩
 
 end IsLocalRing.FiniteEtaleLocalResidueLift
 

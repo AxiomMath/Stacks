@@ -66,7 +66,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial Stacks.Ar
 universe u v w
 
 attribute [local instance] discreteForget₂AddCommGrpCat
-  Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+  ModuleCat.hasLimitsOfSize
 
 namespace Stacks.EtaleCohomology
 

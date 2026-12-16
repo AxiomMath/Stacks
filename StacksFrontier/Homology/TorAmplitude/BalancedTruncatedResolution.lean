@@ -192,7 +192,7 @@ theorem balancedTensorCoord_sum_pure {ι : Type*} (I : Finset ι) (N : ModuleCat
     (n : ι → N) (x : ι → X) (k : X) :
     balancedTensorCoord s N (∑ i ∈ I, balancedTensorPure Λ N X (n i) (x i)) k =
       ∑ i ∈ I, MulOpposite.op (s (x i) k) • n i := by
-  simp [map_sum, Finsupp.finsetSum_apply, balancedTensorCoord_pure]
+  simp [map_sum, balancedTensorCoord_pure]
 
 /-- Functoriality of the balanced tensor product on a finite sum of pure tensors. -/
 theorem balancedTensorMap_sum_pure {ι : Type*} (I : Finset ι) {N N' : ModuleCat.{v} Λᵐᵒᵖ}
@@ -503,7 +503,7 @@ theorem sum_op_smul_eq_comp [Fintype X₁] (φ : X₁ → (X₂ →ₗ[Λ] Λ)) 
 `(X →₀ Λ) → X`. -/
 theorem sum_smulRight_lapply [Fintype X₂] {s : X₂ →ₗ[Λ] X₂ →₀ Λ}
     (hs : Finsupp.linearCombination Λ id ∘ₗ s = .id) :
-    ∑ k, ((Finsupp.lapply k) ∘ₗ s).smulRight k = LinearMap.id := by
+    ∑ k, ((FunLike.evalLinearMap Λ (X₂ →₀ Λ) k) ∘ₗ s).smulRight k = LinearMap.id := by
   ext v
   have := LinearMap.congr_fun hs v
   rw [LinearMap.comp_apply, Finsupp.linearCombination_apply,
@@ -547,7 +547,7 @@ theorem projective_cokernel_of_balancedTensor_exact [Finite Λ] {X₁ X₂ X₃ 
   obtain ⟨s₁, hs₁⟩ := Module.projective_def'.1 (inferInstance : Module.Projective Λ X₁)
   obtain ⟨s₂, hs₂⟩ := Module.projective_def'.1 (inferInstance : Module.Projective Λ X₂)
   obtain ⟨s₃, hs₃⟩ := Module.projective_def'.1 (inferInstance : Module.Projective Λ X₃)
-  let φ : X₂ → (X₂ →ₗ[Λ] Λ) := fun k => (Finsupp.lapply k) ∘ₗ s₂
+  let φ : X₂ → (X₂ →ₗ[Λ] Λ) := fun k => FunLike.evalLinearMap Λ (X₂ →₀ Λ) k ∘ₗ s₂
   have hφ (w : X₂) : ∑ k, φ k w • k = w := by
     simpa only [LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.id_apply] using
       LinearMap.congr_fun (sum_smulRight_lapply hs₂) w
@@ -571,9 +571,9 @@ theorem projective_cokernel_of_balancedTensor_exact [Finite Λ] {X₁ X₂ X₃ 
     rw [← balancedTensorRecomb_balancedTensorCoord s₃ hs₃ N (balancedTensorMap Λ (𝟙 N) g x)]
     convert map_zero (balancedTensorRecomb (X := X₃) N)
     ext j
-    rw [balancedTensorMap_sum_pure, balancedTensorCoord_sum_pure, Finsupp.coe_zero,
-      Pi.zero_apply, ← hq (Finsupp.lapply j ∘ₗ s₃),
-      ← key ((Finsupp.lapply j ∘ₗ s₃) ∘ₗ g.hom), map_sum]
+    rw [balancedTensorMap_sum_pure, balancedTensorCoord_sum_pure, FunLike.coe_zero,
+      Pi.zero_apply, ← hq (FunLike.evalLinearMap Λ (X₃ →₀ Λ) j ∘ₗ s₃),
+      ← key ((FunLike.evalLinearMap Λ (X₃ →₀ Λ) j ∘ₗ s₃) ∘ₗ g.hom), map_sum]
     simp only [map_smul]
     rfl
   obtain ⟨y, hy⟩ := hex _ x hx

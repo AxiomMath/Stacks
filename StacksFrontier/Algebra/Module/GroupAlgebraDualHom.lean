@@ -147,7 +147,7 @@ lemma ofM_apply (m : M) (φ : Dual n ρ) :
 /-- The coefficient of `g` in `ofM m φ` is `φ(g m)`. -/
 lemma coeff_ofM (m : M) (φ : Dual n ρ) (g : H) : (ofM m φ).coeff g = toForm φ (ρ g m) := by
   classical
-  rw [ofM_apply, coeff_sum, Finset.sum_apply', Finset.sum_eq_single g]
+  rw [ofM_apply, coeff_sum, sum_apply, Finset.sum_eq_single g]
   · simp [coeff_single]
   · intro σ _ hσ
     simp [coeff_single, hσ]
@@ -169,7 +169,7 @@ lemma ofM_smul (l : Λ) (m : M) (φ : Dual n ρ) :
 /-- `ofM` is additive in `m`. -/
 lemma ofM_add (m m' : M) : ofM (n := n) (ρ := ρ) (m + m') = ofM m + ofM m' := by
   ext φ g
-  simp only [LinearMap.add_apply, coeff_add, Finsupp.add_apply, coeff_ofM, map_add]
+  simp only [LinearMap.add_apply, coeff_add, add_apply, coeff_ofM, map_add]
 
 variable [NeZero n] [Finite M]
 
@@ -188,7 +188,7 @@ lemma ofM_surjective (ψ : Dual n ρ →ₗ[MonoidAlgebra (ZMod n) H] MonoidAlge
     ∃ m, ofM m = ψ := by
   let Φ : Module.Dual (ZMod n) (Module.Dual (ZMod n) M) :=
     { toFun := fun φ₀ => (ψ ((zmodRep n ρ).dual.asModuleEquiv.symm φ₀)).coeff 1
-      map_add' := fun φ₀ φ₁ => by rw [map_add, map_add, coeff_add, Finsupp.add_apply]
+      map_add' := fun φ₀ φ₁ => by rw [map_add, map_add, coeff_add, add_apply]
       map_smul' := fun a φ₀ => by
         rw [RingHom.id_apply, smul_eq_mul]
         have hs : (zmodRep n ρ).dual.asModuleEquiv.symm (a • φ₀) =

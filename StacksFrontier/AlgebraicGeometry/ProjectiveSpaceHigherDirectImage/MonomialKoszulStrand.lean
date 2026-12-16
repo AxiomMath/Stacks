@@ -98,7 +98,7 @@ theorem exists_pos_coeff {n : ℕ} {t : ℤ} (ht : 1 ≤ t) (b : MonomialIndex.{
     ext x
     have hx := hcon x.down
     rw [ULift.up_down] at hx
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_zero, Pi.zero_apply]
     omega
   have hb := b.property
   rw [hzero, map_zero] at hb
@@ -110,8 +110,8 @@ theorem exists_eq_addOf {n : ℕ} {t t' : ℤ} (ht : 1 + t' = t) (b : MonomialIn
     ∃ c : MonomialIndex.{u} n t', MonomialIndex.addOf (coordIndex i) c ht = b := by
   have hval : Finsupp.single (ULift.up i) 1 + (b.val - Finsupp.single (ULift.up i) 1) = b.val := by
     ext y
-    rw [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_apply]
-    by_cases hy : ULift.up i = y
+    rw [add_apply, Finsupp.tsub_apply, Finsupp.single_apply]
+    by_cases hy : y = ULift.up i
     · subst hy; rw [ite_eq_left rfl]; omega
     · rw [ite_eq_right hy]; omega
   have hdeg : (((b.val - Finsupp.single (ULift.up i) 1).degree : ℤ)) = t' := by
@@ -163,15 +163,15 @@ theorem addOf_left_cancel {n : ℕ} {e₁ e₂ e₃ : ℤ} (a : MonomialIndex.{u
 theorem addOf_coordIndex_apply_of_ne {n : ℕ} {e₁ e₂ : ℤ} {k i : Fin (n + 1)} (hki : k ≠ i)
     (c : MonomialIndex.{u} n e₁) (h : 1 + e₁ = e₂) :
     (MonomialIndex.addOf (coordIndex k) c h).val (ULift.up i) = c.val (ULift.up i) := by
-  rw [MonomialIndex.addOf_val, Finsupp.add_apply, coordIndex, Finsupp.single_apply,
-    ite_eq_right (fun hh => hki (ULift.up.inj hh)), zero_add]
+  rw [MonomialIndex.addOf_val, add_apply, coordIndex, Finsupp.single_apply,
+    ite_eq_right (fun hh => hki (ULift.up.inj hh).symm), zero_add]
 
 /-- The `i`-th exponent of `δᵢ` times a multidegree is one more than that of the
 multidegree. -/
 theorem addOf_coordIndex_apply_self {n : ℕ} {e₁ e₂ : ℤ} (i : Fin (n + 1))
     (c : MonomialIndex.{u} n e₁) (h : 1 + e₁ = e₂) :
     (MonomialIndex.addOf (coordIndex i) c h).val (ULift.up i) = c.val (ULift.up i) + 1 := by
-  rw [MonomialIndex.addOf_val, Finsupp.add_apply, coordIndex, Finsupp.single_eq_same]
+  rw [MonomialIndex.addOf_val, add_apply, coordIndex, Finsupp.single_eq_same]
   omega
 
 /-! ### One- and two-element sets of coordinates -/

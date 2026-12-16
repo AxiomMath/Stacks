@@ -108,8 +108,11 @@ theorem exists_isIntegral_isProper_isOpenImmersion (k : Type u) [Field k] {U : S
     (f : U ⟶ Spec (.of k)) [IsVariety k f] :
     ∃ (X : Scheme.{u}) (q : X ⟶ Spec (.of k)) (_ : IsProper q) (_ : IsIntegral X) (j : U ⟶ X)
       (_ : IsOpenImmersion j), j ≫ q = f := by
+  have := (‹IsVariety k f›).toIsIntegral
   obtain ⟨c, hc⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace f
   let i := c.immersion
+  -- `i` starts at `(Over.mk f).left`, which instance search does not unfold to `U`.
+  have : IsIntegral (Over.mk f).left := ‹IsIntegral U›
   have : IsOpenImmersion i.toImage := isOpenImmersion_toImage i (.inl hc)
   have : IrreducibleSpace i.image := by
     refine (irreducibleSpace_def _).mpr ?_
@@ -213,6 +216,7 @@ theorem le_topologicalKrullDim_and_isProper_of_not_isZero_rightDerived (k : Type
     {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [IsVariety k f] (F : U.Modules) [F.IsCoherent]
     (d : ℕ) (h : ¬ IsZero (((moduleGlobalSections U).rightDerived d).obj F)) :
     (d : WithBot ℕ∞) ≤ topologicalKrullDim U ∧ (topologicalKrullDim U = d → IsProper f) := by
+  have := (‹IsVariety k f›).toIsIntegral
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace U := QuasiCompact.compactSpace_of_compactSpace f
   have : _root_.AlgebraicGeometry.IsNoetherian U := ⟨⟩

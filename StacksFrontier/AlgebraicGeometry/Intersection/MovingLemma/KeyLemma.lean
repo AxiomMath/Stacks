@@ -826,7 +826,7 @@ public theorem exists_intersectProperly_cycleComap_torFormulaCycleIntersectionPr
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
   have : IsNoetherian X := ⟨⟩
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace sX
-  have : IsIntegral X := inferInstance
+  have : IsIntegral X := (‹IsVariety k sX›).toIsIntegral
   have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace (j₀ ≫ sX)
   have : NoetherianSpace Y := j₀.isOpenEmbedding.isInducing.noetherianSpace
   have hdimimg : ∀ A : Set X, topologicalKrullDim ↥(iX.base '' A) = topologicalKrullDim ↥A :=

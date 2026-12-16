@@ -93,8 +93,6 @@ public noncomputable def
     letI : Algebra Γ(X, U)
         Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) :=
       ((Scheme.normalization X hX).app U).hom.toAlgebra
-    letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-      (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
     Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
       integralClosure Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
   letI : Algebra Γ(X, U)
@@ -102,14 +100,8 @@ public noncomputable def
     ((Scheme.normalization X hX).app U).hom.toAlgebra
   letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
-  let e := hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct
-  have he (a : Γ(X, U)) :
-      e (algebraMap Γ(X, U) _ a) = minimalPrimeResidueFieldProductHom Γ(X, U) a :=
-    e.commutes a
-  letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-    (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
   (normalizationSectionsAlgEquivIntegralClosurePiResidueField hX U hU).trans
-    (AlgEquiv.ofCommutes (e : _ ≃+* _) he).mapIntegralClosure
+    hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct.mapIntegralClosure
 
 end AlgebraicGeometry
 

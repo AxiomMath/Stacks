@@ -960,7 +960,8 @@ private theorem length_quotient_sup_ker {R A : Type*}
   have hsurj2 : Function.Surjective (algebraMap R (A ⧸ J.map f)) := by
     rw [hmap]
     exact Ideal.Quotient.mk_surjective.comp hf
-  have hk : RingHom.ker (Algebra.ofId R (A ⧸ J.map f)) = RingHom.ker f ⊔ J := by
+  have hk : RingHom.ker (Algebra.ofId R (A ⧸ J.map f) : R →+* A ⧸ J.map f) =
+      RingHom.ker f ⊔ J := by
     change RingHom.ker (algebraMap R (A ⧸ J.map f)) = _
     rw [hmap]
     change (RingHom.ker (Ideal.Quotient.mk (J.map f))).comap f = _

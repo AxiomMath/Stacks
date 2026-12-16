@@ -240,10 +240,10 @@ theorem linearIndependent_generatorClass (f : Fin c → R)
     h (hp.trans (map_zero _).symm)
   have hc := congrArg (fun p : MvPolynomial (Fin c) (qrRbar f) => p.coeff (Finsupp.single i 1))
     hzero
-  simp only [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hc
+  simp only [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_zero, zero_apply] at hc
   have hco : ∀ j : Fin c,
       (g j • (MvPolynomial.X j : MvPolynomial (Fin c) (qrRbar f))).coeff (Finsupp.single i 1)
-      = if j = i then g j else 0 := by
+      = if i = j then g j else 0 := by
     intro j
     rw [show g j • (MvPolynomial.X j : MvPolynomial (Fin c) (qrRbar f))
         = MvPolynomial.monomial (Finsupp.single j 1) (g j) by

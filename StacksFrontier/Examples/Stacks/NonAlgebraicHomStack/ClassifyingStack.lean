@@ -55,6 +55,7 @@ stable under base change. -/
 theorem smooth_abelianScheme : Smooth sit.abelianScheme.hom := by
   have := sit.isAlgClosed
   have := sit.isAbelianVariety
+  have := sit.isAbelianVariety.toIsProperVariety.toIsVariety.toIsIntegral
   have : GrpObj (Over.mk sit.A₀.hom) := inferInstanceAs (GrpObj sit.A₀)
   have h0 : Smooth sit.A₀.hom :=
     smooth_of_isReduced_groupScheme_of_perfectField k sit.A₀.left sit.A₀.hom

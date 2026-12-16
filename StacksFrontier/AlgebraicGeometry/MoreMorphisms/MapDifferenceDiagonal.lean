@@ -178,7 +178,7 @@ theorem mem_ker_diagonalPairAppTop (q : Y ⟶ S) (ha' : a' ≫ q = p) (hb' : b' 
   let := appTopAlgebra p
   intro u
   rw [RingHom.mem_ker, appTop_comm_diagonalPairAppTop q ha' hb' comm_a comm_b,
-    RingHom.mem_ker.mp u.property, map_zero]
+    ← RingHom.coe_coe (Algebra.TensorProduct.lmul' _), RingHom.mem_ker.mp u.property, map_zero]
 
 /-! ### The conormal map of the diagonal square -/
 

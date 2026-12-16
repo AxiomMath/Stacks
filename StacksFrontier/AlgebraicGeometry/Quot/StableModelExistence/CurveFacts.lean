@@ -104,7 +104,8 @@ theorem curveFacts_of_isStableFamilyOfSchemesOfGenus {B : BigFppfSite.{u}}
     rw [← hE]
     infer_instance
   rw [specMap_algebraMap_closedPoint_eq_bot] at hsm
-  exact ⟨{ topologicalKrullDim_eq_one := hdimC }, hprop, hglob, hPM.isProjective, hPM,
+  exact ⟨{ toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdimC }, hprop, hglob,
+    hPM.isProjective, hPM,
     (HasGenusTwoNoRationalTailNoRationalBridge.of_iso (𝟙 _) C_to_K _ e.inv hw hgen).1, hsm⟩
 
 end Stacks.Models

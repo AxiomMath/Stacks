@@ -172,7 +172,7 @@ theorem thetaPow_smul_eq (hfamM : IsThetaMonomialFamily M theta thetaPow)
         rw [mem_antidiagonal] at hP
         have hP1j : P.1 j = 0 := by
           have h := congrArg (fun g : ι →₀ ℕ ↦ g j) hP
-          simp only [Finsupp.add_apply, Finsupp.erase_same] at h
+          simp only [add_apply, Finsupp.erase_same] at h
           omega
         rw [iterate_map_nsmul (hthAdd j) (L j), iterate_smul_eq (hthAdd j) (hleib j) (L j),
           Finset.smul_sum]
@@ -192,9 +192,9 @@ theorem thetaPow_smul_eq (hfamM : IsThetaMonomialFamily M theta thetaPow)
           rw [Finset.prod_insert hj, mul_comm]
           congr 1
           · refine Finset.prod_congr rfl fun i hi ↦ ?_
-            rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (hne i hi), zero_add,
+            rw [add_apply, Finsupp.single_eq_of_ne (hne i hi), zero_add,
               Finsupp.erase_ne (hne i hi)]
-          · rw [Finsupp.add_apply, Finsupp.single_eq_same, hP1j, add_zero]
+          · rw [add_apply, Finsupp.single_eq_same, hP1j, add_zero]
         rw [hd, ht, hcoef, smul_smul]
       rw [hthetaL, ih (L.erase j) hL', iterate_map_sum (hthAdd j) (L j),
         Finset.sum_congr rfl hterm, Finset.sum_comm]
@@ -232,7 +232,7 @@ theorem taylorMonomial_mul {xi : ι → (B : Type u)} (hxi : ∀ i, xi i ∈ B.i
   classical
   simp only [taylorMonomial, nsmul_eq_mul, Nat.cast_prod]
   rw [B.dividedPowers.prod_dpow_mul_support hxi J K]
-  exact congrArg₂ _ (Finset.prod_congr rfl fun i _ ↦ by rw [Finsupp.add_apply]) rfl
+  exact congrArg₂ _ (Finset.prod_congr rfl fun i _ ↦ by rw [add_apply]) rfl
 
 omit [DecidableEq ι] in
 /-- **The divided power monomials of the zero family vanish away from the empty multi-index.** -/

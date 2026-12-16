@@ -39,7 +39,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.Purity
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-! ### Ext out of an extension by zero -/
 

@@ -637,8 +637,8 @@ theorem isIntegral_of_forall_finset
     [Algebra Rsh Ssh] [Algebra R Ssh] [IsScalarTower R Rsh Ssh] [IsScalarTower R S Ssh]
     [IsLocalHom (algebraMap Rsh Ssh)]
     (hS : ∀ F : Finset S, ∃ (S' : Type u) (_ : CommRing S') (_ : Algebra R S')
-      (φ : S' →ₐ[R] S), Algebra.FiniteType R S' ∧ Algebra.QuasiFiniteAt R (q.comap φ) ∧
-        (F : Set S) ⊆ Set.range φ) :
+      (φ : S' →ₐ[R] S), Algebra.FiniteType R S' ∧
+        Algebra.QuasiFiniteAt R (q.comap (φ : S' →+* S)) ∧ (F : Set S) ⊆ Set.range φ) :
     Algebra.IsIntegral Rsh Ssh := by
   obtain ⟨_, _, _, _, _, _, _, _⟩ := exists_algebra_localization p q (Rp := Rp) (Sq := Sq)
     (Rsh := Rsh) (Ssh := Ssh)
@@ -696,7 +696,7 @@ theorem isIntegral_of_forall_finset
     have hsurj : Function.Surjective (Algebra.TensorProduct.productMap
         (IsScalarTower.toAlgHom R S' T') (IsScalarTower.toAlgHom R Rsh T')) :=
       Algebra.TensorProduct.productMap_rightAlgebra_surjective R Rsh S'
-    have hQ'S' : Q'.under S' = q.comap φ := by
+    have hQ'S' : Q'.under S' = q.comap (φ : S' →+* S) := by
       ext b
       change φ' ((1 : Rsh) ⊗ₜ[R] b) ∈ Q ↔ _
       rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, ← hr]
@@ -790,7 +790,7 @@ theorem isIntegral_of_forall_finset
 theorem forall_finset_of_isIntegral {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.IsIntegral R S] (q : Ideal S) [q.IsPrime] (F : Finset S) :
     ∃ (S' : Type u) (_ : CommRing S') (_ : Algebra R S') (φ : S' →ₐ[R] S),
-      Algebra.FiniteType R S' ∧ Algebra.QuasiFiniteAt R (q.comap φ) ∧
+      Algebra.FiniteType R S' ∧ Algebra.QuasiFiniteAt R (q.comap (φ : S' →+* S)) ∧
         (F : Set S) ⊆ Set.range φ := by
   let S' := Algebra.adjoin R (F : Set S)
   have : Module.Finite R S' := Algebra.finite_adjoin_of_finite_of_isIntegral F.finite_toSet
@@ -804,10 +804,11 @@ theorem forall_finset_of_isPushout {A B C D : Type u} [CommRing A] [CommRing B] 
     [IsScalarTower A B D] [IsScalarTower A C D] [Algebra.IsPushout A B C D]
     (P : Ideal D) [P.IsPrime]
     (hB : ∀ F : Finset B, ∃ (S' : Type u) (_ : CommRing S') (_ : Algebra A S')
-      (φ : S' →ₐ[A] B), Algebra.FiniteType A S' ∧ Algebra.QuasiFiniteAt A ((P.under B).comap φ) ∧
-        (F : Set B) ⊆ Set.range φ) (F : Finset D) :
+      (φ : S' →ₐ[A] B), Algebra.FiniteType A S' ∧
+        Algebra.QuasiFiniteAt A ((P.under B).comap (φ : S' →+* B)) ∧ (F : Set B) ⊆ Set.range φ)
+    (F : Finset D) :
     ∃ (S' : Type u) (_ : CommRing S') (_ : Algebra C S') (φ : S' →ₐ[C] D),
-      Algebra.FiniteType C S' ∧ Algebra.QuasiFiniteAt C (P.comap φ) ∧
+      Algebra.FiniteType C S' ∧ Algebra.QuasiFiniteAt C (P.comap (φ : S' →+* D)) ∧
         (F : Set D) ⊆ Set.range φ := by
   classical
   let ψ : ∀ (S' : Type u) [CommRing S'] [Algebra A S'], (S' →ₐ[A] B) → (C ⊗[A] S' →ₐ[C] D) :=
@@ -839,11 +840,12 @@ theorem forall_finset_of_isPushout {A B C D : Type u} [CommRing A] [CommRing B] 
   have hsurj : Function.Surjective (Algebra.TensorProduct.productMap
       (IsScalarTower.toAlgHom A S' S'') (IsScalarTower.toAlgHom A C S'')) :=
     Algebra.TensorProduct.productMap_rightAlgebra_surjective A C S'
-  have hunder : (P.comap (ψ S' φ)).under S' = (P.under B).comap φ := by
+  have hunder : (P.comap (ψ S' φ : C ⊗[A] S' →+* D)).under S' =
+      (P.under B).comap (φ : S' →+* B) := by
     ext b
     change ψ S' φ ((1 : C) ⊗ₜ[A] b) ∈ P ↔ _
     simp [ψ]
-  have : Algebra.QuasiFiniteAt A ((P.comap (ψ S' φ)).under S') := by
+  have : Algebra.QuasiFiniteAt A ((P.comap (ψ S' φ : C ⊗[A] S' →+* D)).under S') := by
     convert hqf using 2
   refine ⟨S'', inferInstance, inferInstance, ψ S' φ, inferInstance,
     four_rings_quasiFiniteAt A S' C S'' hsurj _, fun d hd => ?_⟩
@@ -855,7 +857,7 @@ theorem forall_finset_of_ind {R S : Type u} [CommRing R] [CommRing S] [Algebra R
       Algebra.FiniteType R X ∧ Algebra.QuasiFinite R X) (CommAlgCat.of R S))
     (q : Ideal S) [q.IsPrime] (F : Finset S) :
     ∃ (S' : Type u) (_ : CommRing S') (_ : Algebra R S') (φ : S' →ₐ[R] S),
-      Algebra.FiniteType R S' ∧ Algebra.QuasiFiniteAt R (q.comap φ) ∧
+      Algebra.FiniteType R S' ∧ Algebra.QuasiFiniteAt R (q.comap (φ : S' →+* S)) ∧
         (F : Set S) ⊆ Set.range φ := by
   obtain ⟨J, _, _, pres, hP⟩ := h
   obtain ⟨j, hj⟩ :=
@@ -1175,8 +1177,8 @@ theorem bijective_tensorProduct_lift_of_forall_finset
     [IsLocalHom (algebraMap Ash Bsh)] [IsLocalHom (algebraMap Ash Csh)]
     [IsLocalHom (algebraMap Csh Dsh)]
     (hB : ∀ F : Finset B, ∃ (S' : Type u) (_ : CommRing S') (_ : Algebra A S')
-      (φ : S' →ₐ[A] B), Algebra.FiniteType A S' ∧ Algebra.QuasiFiniteAt A ((P.under B).comap φ) ∧
-        (F : Set B) ⊆ Set.range φ) :
+      (φ : S' →ₐ[A] B), Algebra.FiniteType A S' ∧
+        Algebra.QuasiFiniteAt A ((P.under B).comap (φ : S' →+* B)) ∧ (F : Set B) ⊆ Set.range φ) :
     Function.Bijective (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom Ash Bsh Dsh)
       (IsScalarTower.toAlgHom Ash Csh Dsh) fun _ _ => .all _ _) := by
   have : (P.under B).LiesOver (P.under A) := ⟨(Ideal.under_under (B := B) P).symm⟩

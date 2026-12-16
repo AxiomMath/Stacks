@@ -112,20 +112,15 @@ theorem restrictFunctor_preimage_eq_moduleRestriction (V : Y.Opens) :
       moduleRestriction X.toRingedSpace (preimageOpen f.toLRSHom.toShHom V) :=
   restrictFunctor_eq_moduleRestriction X (f ⁻¹ᵁ V)
 
-/-- Preimages of opens along a morphism of schemes are monotone, so a nested pair of opens of the
-target has nested preimages. -/
-theorem preimage_mono {W V : Y.Opens} (h : W ≤ V) : f ⁻¹ᵁ W ≤ f ⁻¹ᵁ V :=
-  preimageOpen_mono f.toLRSHom.toShHom h
-
 variable {W V : Y.Opens} (h : W ≤ V) (p : ℕ)
 
 /-- **Restriction along the inclusion of the preimages means the same thing over a scheme and over
 its ringed space**, with the inclusion spelled as
 `Stacks.Cohomology.HigherDirectImage.preimageOpen_mono`. -/
 theorem restrictFunctor_homOfLE_preimage_eq :
-    Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) =
+    Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)) =
       moduleRestrictionOfLE X.toRingedSpace (preimageOpen_mono f.toLRSHom.toShHom h) :=
-  SchemeRestrictionCocycle.restrictFunctor_homOfLE_eq X (preimage_mono f h)
+  SchemeRestrictionCocycle.restrictFunctor_homOfLE_eq X (f.preimage_mono h)
 
 /-! ### The middle comparison natural in the smaller open's modules -/
 
@@ -133,7 +128,7 @@ theorem restrictFunctor_homOfLE_preimage_eq :
 vocabulary: restrict along `f⁻¹(W) ≤ f⁻¹(V)` and take the `p`-th higher direct image along
 `f ∣_ W`. -/
 theorem restrictionOfLEIso_source :
-    Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) ⋙
+    Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)) ⋙
         (Scheme.Modules.pushforward (f ∣_ W)).rightDerived p =
       moduleRestrictionOfLE X.toRingedSpace (preimageOpen_mono f.toLRSHom.toShHom h) ⋙
         (modulePushforward (restrictedMorphism f.toLRSHom.toShHom W)).rightDerived p := by
@@ -156,7 +151,7 @@ over `f⁻¹(V)`.**  Restricting a module on `f⁻¹(V)` along `f⁻¹(W) ≤ f�
 higher direct image along `f ∣_ W` agrees with taking the `p`-th higher direct image along
 `f ∣_ V` and restricting along `W ≤ V`. -/
 noncomputable def restrictionOfLEIso :
-    Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) ⋙
+    Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)) ⋙
         (Scheme.Modules.pushforward (f ∣_ W)).rightDerived p ≅
       (Scheme.Modules.pushforward (f ∣_ V)).rightDerived p ⋙
         Scheme.Modules.restrictFunctor (Y.homOfLE h) :=
@@ -179,7 +174,7 @@ ringed-space vocabulary: restrict to `f⁻¹(V)`, restrict along `f⁻¹(W) ≤ 
 `p`-th higher direct image along `f ∣_ W`. -/
 theorem restrictIsoOfLE_middle_eq :
     Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙
-        Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) ⋙
+        Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)) ⋙
           (Scheme.Modules.pushforward (f ∣_ W)).rightDerived p =
       moduleRestriction X.toRingedSpace (preimageOpen f.toLRSHom.toShHom V) ⋙
         moduleRestrictionOfLE X.toRingedSpace (preimageOpen_mono f.toLRSHom.toShHom h) ⋙
@@ -192,7 +187,7 @@ theorem restrictIsoOfLE_middle_eq :
 vocabulary. -/
 theorem restrictLE_preimage_source_eq :
     Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙
-        Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) =
+        Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)) =
       moduleRestriction X.toRingedSpace (preimageOpen f.toLRSHom.toShHom V) ⋙
         moduleRestrictionOfLE X.toRingedSpace (preimageOpen_mono f.toLRSHom.toShHom h) := by
   rw [restrictFunctor_preimage_eq_moduleRestriction f V, restrictFunctor_homOfLE_preimage_eq f h]
@@ -202,12 +197,12 @@ theorem restrictLE_preimage_source_eq :
 of opens of the target is the transport of the ringed-space one, with the ringed-space inclusion
 spelled by `Stacks.Cohomology.HigherDirectImage.preimageOpen_mono`. -/
 theorem restrictLEIso_preimage_eq_transport :
-    Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (preimage_mono f h) =
+    Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (f.preimage_mono h) =
       transportIso (restrictLE_preimage_source_eq f h)
         (restrictFunctor_preimage_eq_moduleRestriction f W).symm
         (moduleRestrictionOfLEIso X.toRingedSpace (preimageOpen_mono f.toLRSHom.toShHom h)) :=
   SchemeRestrictionCocycle.eq_transportIso_of_heq _ _
-    (SchemeRestrictionCocycle.heq_restrictLEIso X (preimage_mono f h))
+    (SchemeRestrictionCocycle.heq_restrictLEIso X (f.preimage_mono h))
 
 /-- The source of the cocycle's middle comparison, in the ringed-space vocabulary and with the
 composite on the scheme side bracketed as a left whiskering produces it. -/
@@ -227,7 +222,7 @@ theorem restrictIsoOfLE_source_assoc :
 as a right whiskering produces it. -/
 theorem restrictIsoOfLE_middle_eq_assoc :
     (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙
-          Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))) ⋙
+          Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h))) ⋙
         (Scheme.Modules.pushforward (f ∣_ W)).rightDerived p =
       (moduleRestriction X.toRingedSpace (preimageOpen f.toLRSHom.toShHom V) ⋙
           moduleRestrictionOfLE X.toRingedSpace (preimageOpen_mono f.toLRSHom.toShHom h)) ⋙
@@ -243,7 +238,7 @@ theorem higherDirectImageRestrictIsoOfLE_hom_eq :
       Functor.whiskerLeft (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι)
           (restrictionOfLEIso f h p).inv ≫
         Functor.whiskerRight
-          (Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (preimage_mono f h)).hom
+          (Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (f.preimage_mono h)).hom
           ((Scheme.Modules.pushforward (f ∣_ W)).rightDerived p) := by
   rw [restrictionOfLEIso_eq_transport f h p, restrictLEIso_preimage_eq_transport f h,
     SchemeRestrictionCocycle.higherDirectImageRestrictIsoOfLE_eq_transport f h p]
@@ -275,7 +270,7 @@ theorem higherDirectImageRestrictIsoOfLE_hom_app_eq (F : X.Modules) :
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) ≫
         ((Scheme.Modules.pushforward (f ∣_ W)).rightDerived p).map
           ((Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso
-            (preimage_mono f h)).hom.app F) := by
+            (f.preimage_mono h)).hom.app F) := by
   simpa only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
     using NatTrans.congr_app (higherDirectImageRestrictIsoOfLE_hom_eq f h p) F
 
@@ -285,11 +280,11 @@ theorem higherDirectImageRestrictIsoOfLE_hom_app_eq (F : X.Modules) :
 functors, natural in the modules over `f⁻¹(V)`**: `restrictionOfLEIso` conjugated by
 `Stacks.DerivedIndexing.rightDerivedIso` on either side. -/
 noncomputable def rightDerivedPlusRestrictionOfLEIso :
-    Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) ⋙
+    Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)) ⋙
         (Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ) ≅
       (Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ) ⋙
         Scheme.Modules.restrictFunctor (Y.homOfLE h) :=
-  Functor.isoWhiskerLeft (Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)))
+  Functor.isoWhiskerLeft (Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h)))
       (Stacks.DerivedIndexing.rightDerivedIso
         (Scheme.Modules.pushforward (f ∣_ W)) p).symm ≪≫
     restrictionOfLEIso f h p ≪≫
@@ -301,7 +296,7 @@ noncomputable def rightDerivedPlusRestrictionOfLEIso :
 `rightDerivedPlusRestrictionOfLEIso`. -/
 noncomputable def rightDerivedPlusRestrictionOfLEObjIso (M : (f ⁻¹ᵁ V).toScheme.Modules) :
     ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).obj
-        ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).obj M) ≅
+        ((Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h))).obj M) ≅
       (Scheme.Modules.restrictFunctor (Y.homOfLE h)).obj
         (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj M) :=
   (rightDerivedPlusRestrictionOfLEIso f h p).app M
@@ -321,7 +316,7 @@ on `X` — restricting along `f⁻¹(W) ≤ f⁻¹(V)` and taking the `p`-th hig
 theorem rightDerivedPlusRestrictionOfLEObjIso_hom_naturality
     {M N : (f ⁻¹ᵁ V).toScheme.Modules} (φ : M ⟶ N) :
     ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).map
-          ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map φ) ≫
+          ((Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h))).map φ) ≫
         (rightDerivedPlusRestrictionOfLEObjIso f h p N).hom =
       (rightDerivedPlusRestrictionOfLEObjIso f h p M).hom ≫
         (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
@@ -337,7 +332,7 @@ theorem rightDerivedPlusRestrictionOfLEObjIso_inv_naturality
         (rightDerivedPlusRestrictionOfLEObjIso f h p N).inv =
       (rightDerivedPlusRestrictionOfLEObjIso f h p M).inv ≫
         ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).map
-          ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map φ) :=
+          ((Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h))).map φ) :=
   (rightDerivedPlusRestrictionOfLEIso f h p).inv.naturality φ
 
 /-- **The middle comparison of the `ℤ`-indexed nested-opens cocycle is
@@ -349,11 +344,11 @@ theorem rightDerivedPlusRestrictObjIso_ofLE_eq (F : X.Modules) :
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).inv ≫
         ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).map
           ((Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso
-            (preimage_mono f h)).hom.app F) := by
+            (f.preimage_mono h)).hom.app F) := by
   have key := higherDirectImageRestrictIsoOfLE_hom_app_eq f h p F
   have hnat := (Stacks.DerivedIndexing.rightDerivedIso
       (Scheme.Modules.pushforward (f ∣_ W)) p).hom.naturality
-    ((Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app F)
+    ((Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (f.preimage_mono h)).hom.app F)
   rw [rightDerivedPlusRestrictionOfLEObjIso_inv]
   dsimp only [SchemeRestrictionCocycle.rightDerivedPlusRestrictIsoOfLE,
     rightDerivedPlusRestrictionOfLEIso, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
@@ -371,7 +366,7 @@ theorem rightDerivedPlusRestrictIsoOfLE_hom_eq :
       Functor.whiskerLeft (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι)
           (rightDerivedPlusRestrictionOfLEIso f h p).inv ≫
         Functor.whiskerRight
-          (Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (preimage_mono f h)).hom
+          (Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (f.preimage_mono h)).hom
           ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)) :=
   NatTrans.ext (funext fun F => by
     rw [rightDerivedPlusRestrictObjIso_ofLE_eq f h p F,

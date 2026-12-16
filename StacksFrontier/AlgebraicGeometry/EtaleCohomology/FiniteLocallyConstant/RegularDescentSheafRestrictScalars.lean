@@ -70,17 +70,13 @@ theorem regularSectionOf_apply {W : X.Etale} (t : LocallyConstant (G.fiberProd W
     (z : G.fiberProd W) (k : H) :
     ((G.regularSectionOf t z).down).coeff k = (t ((G.pullbackAct W k).base z)).down := by
   classical
-  have h₁ := map_sum (LocallyConstant.evalAddMonoidHom (Y := ULift.{u + 1} (MonoidAlgebra A H)) z)
-    (fun c : H => LocallyConstant.map (fun a : ULift.{u + 1} A =>
-      (ULift.up (MonoidAlgebra.single c a.down) : ULift.{u + 1} (MonoidAlgebra A H)))
-      (LocallyConstant.comap (G.pullbackAct W c).base.hom t)) Finset.univ
   have h₂ := map_sum (AddEquiv.ulift : ULift.{u + 1} (MonoidAlgebra A H) ≃+ MonoidAlgebra A H)
     (fun c : H => (ULift.up (MonoidAlgebra.single c (t ((G.pullbackAct W c).base z)).down) :
       ULift.{u + 1} (MonoidAlgebra A H))) Finset.univ
-  rw [regularSectionOf, ← LocallyConstant.evalAddMonoidHom_apply, h₁]
+  rw [regularSectionOf, sum_apply]
   change (AddEquiv.ulift (∑ c : H, (ULift.up (MonoidAlgebra.single c
     (t ((G.pullbackAct W c).base z)).down) : ULift.{u + 1} (MonoidAlgebra A H)))).coeff k = _
-  rw [h₂, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [h₂, MonoidAlgebra.coeff_sum, sum_apply]
   change ∑ c : H, (Finsupp.single c (t ((G.pullbackAct W c).base z)).down) k = _
   simp [Finsupp.single_apply]
 

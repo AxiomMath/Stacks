@@ -609,7 +609,7 @@ private theorem augmentation_conormal_finite_projective
     Module.Finite A M ∧ Module.Projective A M := by
   let S := SymmetricAlgebra A M
   let σ : S →ₐ[A] A := SymmetricAlgebra.algebraMapInv
-  let I : Ideal S := RingHom.ker σ
+  let I : Ideal S := RingHom.ker (σ : S →+* A)
   let : Module Aᵐᵒᵖ M :=
     Module.compHom M (RingEquiv.toOpposite A).symm.toRingHom
   let : IsCentralScalar A M := ⟨fun _ _ => rfl⟩

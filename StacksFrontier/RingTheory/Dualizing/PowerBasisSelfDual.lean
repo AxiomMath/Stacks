@@ -93,7 +93,7 @@ theorem powerBasis_bijective_mul_topCoord (b : PowerBasis R B) (hd : 0 < b.dim) 
     simp [M, c, q, LinearMap.toMatrix_apply, Basis.dualBasis_repr,
       l, Basis.repr_reindex, b.basis_eq_pow, ← pow_add]
   have hcoeff {k : ℕ} (hk : k < b.dim) : l (b.gen ^ k) =
-      if k = b.dim - 1 then 1 else 0 := by
+      if b.dim - 1 = k then 1 else 0 := by
     change b.basis.repr (b.gen ^ k) last = _
     rw [← b.basis_eq_pow ⟨k, hk⟩, Basis.repr_self]
     simp only [Finsupp.single_apply, last, Fin.mk.injEq]

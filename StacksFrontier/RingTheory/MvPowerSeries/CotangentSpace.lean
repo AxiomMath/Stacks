@@ -707,7 +707,8 @@ theorem ker_substAlgHom_initial_vars {R : Type*} [CommRing R] {n r : ℕ} (hr : 
     (a : Fin n → MvPowerSeries (Fin (n - r)) R) (ha0 : ∀ i : Fin n, (i : ℕ) < r → a i = 0)
     (haX : ∀ i : Fin n, ∀ h : ¬(i : ℕ) < r, a i = MvPowerSeries.X ⟨(i : ℕ) - r, by omega⟩)
     (hasub : MvPowerSeries.HasSubst a) :
-    RingHom.ker (MvPowerSeries.substAlgHom (R := R) hasub) =
+    RingHom.ker (MvPowerSeries.substAlgHom (R := R) hasub :
+        MvPowerSeries (Fin n) R →+* MvPowerSeries (Fin (n - r)) R) =
       Ideal.span
         (Set.range
           (fun i : Fin r => (MvPowerSeries.X (Fin.castLE hr i) : MvPowerSeries (Fin n) R))) := by
@@ -721,7 +722,7 @@ theorem ker_substAlgHom_initial_vars {R : Type*} [CommRing R] {n r : ℕ} (hr : 
   rw [hsetEq]
   apply le_antisymm
   · intro f hf
-    rw [RingHom.mem_ker, MvPowerSeries.substAlgHom_apply] at hf
+    rw [RingHom.mem_ker, RingHom.coe_coe, MvPowerSeries.substAlgHom_apply] at hf
     refine QuotInitVars.mem_span_X_image_of_coeff_eq_zero _ _ fun α hα => ?_
     have hgood : ∀ s : Fin n, (s : ℕ) < r → α s = 0 := fun s hs =>
       hα _ (Finset.mem_image.2 ⟨⟨(s : ℕ), hs⟩, Finset.mem_univ _, Fin.ext (by simp [Fin.castLE])⟩)
@@ -732,7 +733,7 @@ theorem ker_substAlgHom_initial_vars {R : Type*} [CommRing R] {n r : ℕ} (hr : 
     rintro x ⟨y, hy, rfl⟩
     simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hy
     obtain ⟨i, rfl⟩ := hy
-    rw [SetLike.mem_coe, RingHom.mem_ker, MvPowerSeries.substAlgHom_apply,
+    rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, MvPowerSeries.substAlgHom_apply,
       MvPowerSeries.subst_X hasub]
     exact ha0 _ (by simp [Fin.castLE])
 

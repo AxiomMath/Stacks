@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Stalk
 public import Mathlib.RingTheory.Localization.BaseChange
 public import StacksCore.Tactic.StacksAttribute
+import StacksFrontier.AlgebraicGeometry.MinimalPrimeResidueLocalization.Stalk
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Stalk
 import all StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Stalk
 
@@ -21,7 +22,8 @@ primes, as a scheme over `Spec 𝒪_{X,x}`.
   stalk at `x` of `f_* 𝒪_Y`, compatibly with the projection to `Spec 𝒪_{X,x}`.
 * `AlgebraicGeometry.Scheme.exists_iso_pullback_normalization_fromSpecStalk`: the base change of
   the normalization along `Spec 𝒪_{X,x} ⟶ X` is the spectrum of the integral closure of `𝒪_{X,x}`
-  in the product of the residue fields of its minimal primes, by the identification of Tag 0C3B.
+  in the product of the residue fields of its minimal primes, by the identification of Tag 0C3B,
+  `Stacks.NormalizationStalkAmbient.normalizationStalkAlgEquivIntegralClosureMinimalPrimes`.
 
 ## Implementation notes
 
@@ -38,6 +40,7 @@ type-correct at `implicit` transparency, so a rewrite whose motive mentions it f
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open Stacks.NormalizationStalkAmbient
 
 universe u
 
@@ -107,8 +110,6 @@ public lemma exists_iso_pullback_normalization_fromSpecStalk (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     let A := X.presheaf.stalk x
-    letI : Algebra A (minimalPrimes.residueFieldProduct A) :=
-      (minimalPrimes.residueFieldProductHom A).toAlgebra
     let B := integralClosure A (minimalPrimes.residueFieldProduct A)
     let ν := normalization X hX
     ∃ e : pullback ν (X.fromSpecStalk x) ≅ Spec (.of B),
@@ -117,14 +118,11 @@ public lemma exists_iso_pullback_normalization_fromSpecStalk (X : Scheme.{u})
   dsimp only
   let _ : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  let _ : Algebra (X.presheaf.stalk x)
-      (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)) :=
-    (minimalPrimes.residueFieldProductHom (X.presheaf.stalk x)).toAlgebra
   obtain ⟨e₀, he₀⟩ := exists_iso_pullback_fromSpecStalk (normalization X hX) x
   have eAlg : normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       integralClosure (X.presheaf.stalk x)
         (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)) :=
-    normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields X hX x
+    normalizationStalkAlgEquivIntegralClosureMinimalPrimes X hX x
   let g : CommRingCat.of
         ↥(integralClosure (X.presheaf.stalk x)
           (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))) ⟶

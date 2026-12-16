@@ -93,7 +93,7 @@ private lemma formallySmooth_of_formallySmoothNAdic_of_essFiniteType
     have hz' : a z ∈ (IsLocalRing.maximalIdeal B) ^ n := by
       have hzmap := Ideal.mem_map_of_mem a.toRingHom hz
       rw [Ideal.map_pow] at hzmap
-      exact pow_le_pow_left' (IsLocalRing.map_maximalIdeal_le a.toRingHom) n hzmap
+      exact pow_le_pow_left (IsLocalRing.map_maximalIdeal_le a.toRingHom) n hzmap
     simpa [hn] using hz'
   let e := φ.toRingHom.quotientKerEquivOfSurjective hφ
   let ψ : A →+* B' ⧸ RingHom.ker φ.toRingHom := e.symm.toRingHom.comp a.toRingHom

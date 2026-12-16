@@ -38,7 +38,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **The trace formula for `(π_U^*)^N` on a smooth curve**, from the core of the proof of
 [Stacks, Tag 03UG] over every finite field (`hcore`). -/

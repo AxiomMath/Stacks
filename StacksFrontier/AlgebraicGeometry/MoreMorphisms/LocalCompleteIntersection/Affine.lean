@@ -208,7 +208,7 @@ private theorem isLocalCompleteIntersection_of_smooth_of_ker_eq_span
 private theorem isLocalCompleteIntersection_ringEquiv
     {A D D' : Type u} [CommRing A] [CommRing D] [CommRing D']
     {ψ : A →+* D} (ε : D ≃+* D') (h : RingHom.IsLocalCompleteIntersection ψ) :
-    RingHom.IsLocalCompleteIntersection (ε.toRingHom.comp ψ) := by
+    RingHom.IsLocalCompleteIntersection ((ε : D →+* D').comp ψ) := by
   let _ : Algebra A D := ψ.toAlgebra
   obtain ⟨-, n, p, hp, hk⟩ := h
   exact isLocalCompleteIntersection_comp_of_ker ε.surjective p hp
@@ -223,7 +223,7 @@ private theorem isLocalCompleteIntersection_of_away
     (h : RingHom.IsLocalCompleteIntersection ((algebraMap B T).comp ψ)) :
     RingHom.IsLocalCompleteIntersection ((algebraMap B T').comp ψ) := by
   have hcomp : (algebraMap B T').comp ψ
-      = (IsLocalization.algEquiv (Submonoid.powers b) T T').toRingEquiv.toRingHom.comp
+      = ((IsLocalization.algEquiv (Submonoid.powers b) T T').toRingEquiv : T →+* T').comp
         ((algebraMap B T).comp ψ) := by
     ext x
     exact ((IsLocalization.algEquiv (Submonoid.powers b) T T').commutes (ψ x)).symm
@@ -459,7 +459,7 @@ private theorem isKoszulRegularImmersion_specMap {A B : CommRingCat.{u}} (φ : A
     rw [show ((Scheme.ΓSpecIso A).commRingCatIsoToRingEquiv : Γ(Spec A, ⊤) →+* A)
       = (Scheme.ΓSpecIso A).hom.hom from rfl]
     rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv,
-      RingEquiv.toRingHom_eq_coe, Iso.commRingCatIsoToRingEquiv_toRingHom,
+      Iso.commRingCatIsoToRingEquiv_toRingHom,
       ← CommRingCat.hom_comp, Scheme.ΓSpecIso_naturality, CommRingCat.hom_comp,
       RingHom.comap_ker]
   rw [hker]

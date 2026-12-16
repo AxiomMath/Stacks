@@ -169,6 +169,10 @@ theorem exists_antitone_chain_intermediateField
 
 /-! ### Curves and the extensions of their function fields -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The `k`-algebra map of function fields attached to a dominant rational map of varieties is the
 extension of function fields of any dominant morphism representing it. -/
 theorem fieldHomOfRationalMap_eq_functionFieldMap (V W : Variety k)

@@ -394,7 +394,7 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- A hom of extensions `P → Q` lifts `S ≃ Q.Ring ⧸ Q.ker` along `P.Ring → S`. -/
 private lemma mkₐ_comp_toAlgHom (f : P.Hom Q) :
-    (Ideal.Quotient.mkₐ R (RingHom.ker (IsScalarTower.toAlgHom R Q.Ring S))).comp f.toAlgHom =
+    (Ideal.Quotient.mkₐ R Q.ker).comp f.toAlgHom =
       (Ideal.quotientKerAlgEquivOfSurjective (f := IsScalarTower.toAlgHom R Q.Ring S)
         Q.algebraMap_surjective).symm.toAlgHom.comp (IsScalarTower.toAlgHom R P.Ring S) := by
   refine AlgHom.ext fun x => (Ideal.quotientKerAlgEquivOfSurjective
@@ -406,7 +406,7 @@ private lemma mkₐ_comp_toAlgHom (f : P.Hom Q) :
 extension with square-zero kernel. -/
 theorem hom_ext (hP : P.IsUniversalFirstOrderThickening) (hQ : Q.ker ^ 2 = ⊥)
     (f g : P.Hom Q) : f = g := by
-  have h := (hP.existsUnique_lift (RingHom.ker (IsScalarTower.toAlgHom R Q.Ring S)) hQ
+  have h := (hP.existsUnique_lift Q.ker hQ
     (Ideal.quotientKerAlgEquivOfSurjective
     (f := IsScalarTower.toAlgHom R Q.Ring S) Q.algebraMap_surjective).symm.toAlgHom).unique
       (mkₐ_comp_toAlgHom f) (mkₐ_comp_toAlgHom g)
@@ -417,7 +417,7 @@ theorem hom_ext (hP : P.IsUniversalFirstOrderThickening) (hQ : Q.ker ^ 2 = ⊥)
 with square-zero kernel. -/
 theorem nonempty_hom (hP : P.IsUniversalFirstOrderThickening) (hQ : Q.ker ^ 2 = ⊥) :
     Nonempty (P.Hom Q) := by
-  obtain ⟨a', ha', -⟩ := hP.existsUnique_lift (RingHom.ker (IsScalarTower.toAlgHom R Q.Ring S)) hQ
+  obtain ⟨a', ha', -⟩ := hP.existsUnique_lift Q.ker hQ
     (Ideal.quotientKerAlgEquivOfSurjective
       (f := IsScalarTower.toAlgHom R Q.Ring S) Q.algebraMap_surjective).symm.toAlgHom
   refine ⟨Hom.ofAlgHom a' (AlgHom.ext fun x => ?_)⟩

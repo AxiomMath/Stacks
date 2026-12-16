@@ -38,7 +38,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **The levels of `Rʳ g_! G` against `Rʳ g_!` of the levels of `G`**: when `Rʳ g_! G` is an
 ℓ-adic sheaf (`Stacks.EtaleCohomology.LAdicSheaf.HigherDirectImageShriekCondition`), there is

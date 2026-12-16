@@ -183,13 +183,8 @@ def changeBaseBigModulePullbackCompCompIso {S₂ S₁ S₀ S₁' : GlobalCrystal
       (topology S₂) (topology S₀) := Functor.isContinuous_comp _ _ _ (topology S₁') _
   SheafOfModules.pushforwardComp _ _ ≪≫
     SheafOfModules.pushforwardCongr₂ _ (changeBaseCompCompIso h₁ h₂ h₁' h₂' hf hg).symm
-      (ψ := (changeBaseStructureHom S₂ S₁' f₁' g₁' h₁' ≫
-        ((changeBase S₂ S₁' f₁' g₁' h₁').sheafPushforwardContinuous RingCat.{u} (topology S₂)
-          (topology S₁')).map (changeBaseStructureHom S₁' S₀ f₂' g₂' h₂') :
-        crystallineStructureSheaf S₂ ⟶
-          ((changeBase S₂ S₁' f₁' g₁' h₁' ⋙
-            changeBase S₁' S₀ f₂' g₂' h₂').sheafPushforwardContinuous
-              RingCat.{u} (topology S₂) (topology S₀)).obj (crystallineStructureSheaf S₀)))
+      (ψ := SheafOfModules.pushforwardCompHom (changeBaseStructureHom S₂ S₁' f₁' g₁' h₁')
+        (changeBaseStructureHom S₁' S₀ f₂' g₂' h₂'))
       (by ext; rfl) ≪≫
     (SheafOfModules.pushforwardComp _ _).symm
 

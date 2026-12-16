@@ -78,13 +78,10 @@ open scoped ChangeOfRings
 -- index type that occurs; without it the comparison of the two sites needs
 -- `backward.isDefEq.respectTransparency`. Mathlib already makes `ULiftHom.up` and
 -- `ULiftHom.down` implicit-reducible.
-attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map
-  cechFormalCoproduct cechFormalCoproductMap
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.evalOp
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj
+attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map cechFormalCoproduct
+    cechFormalCoproductMap CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex AlgebraicTopology.AlternatingCofaceMapComplex.obj
 
 private theorem uliftFamily_hasProducts
     {C : Type u} [Category.{v} C] {U : C} (E : PreZeroHypercover.{t} U)
@@ -563,13 +560,10 @@ open scoped ChangeOfRings
 -- index type that occurs; without it the comparison of the two sites needs
 -- `backward.isDefEq.respectTransparency`. Mathlib already makes `ULiftHom.up` and
 -- `ULiftHom.down` implicit-reducible.
-attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map
-  cechFormalCoproduct cechFormalCoproductMap
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.evalOp
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj
+attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map cechFormalCoproduct
+    cechFormalCoproductMap CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex AlgebraicTopology.AlternatingCofaceMapComplex.obj
 
 variable {C : Type u} [Category.{v} C] (K : GrothendieckTopology C)
   (O : Sheaf K RingCat.{w}) {U : C}

@@ -52,6 +52,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The target of a nonconstant purely inseparable morphism from a smooth proper nonsingular
 curve over `k` to a proper nonsingular curve over `k` is the base change of the source along an
 endomorphism of `k`, namely a power of the Frobenius.  This is the geometric content of

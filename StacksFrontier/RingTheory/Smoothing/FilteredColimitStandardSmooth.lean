@@ -87,11 +87,9 @@ private theorem exists_jacobian_leftInverse
         aeval P.val (pderiv i (P.relation k)) := by
     rw [hb, Algebra.Extension.cotangentComplex_mk]
     exact P.cotangentSpaceBasis_repr_one_tmul _ _
-  simp only [map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply,
-    smul_eq_mul, hrepr, Module.Basis.repr_self, Finsupp.single_apply] at heq
-  have hif : (if j = k then (1 : S) else 0) = if k = j then 1 else 0 :=
-    if_congr eq_comm rfl rfl
-  rw [Matrix.mul_apply, Matrix.one_apply, hif]
+  simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, hrepr,
+    Module.Basis.repr_self, Finsupp.single_apply] at heq
+  rw [Matrix.mul_apply, Matrix.one_apply]
   simp only [Matrix.of_apply]
   exact (Finset.sum_congr rfl fun i _ ↦ mul_comm _ _).trans heq
 
@@ -112,7 +110,7 @@ private theorem span_relations_extend
   have hf : (aeval P.val).comp f = aeval G.val := by
     ext i
     cases i <;> simp [f, G]
-  have hker : P.ker ≤ I.comap (rename Sum.inl) := by
+  have hker : P.ker ≤ I.comap (rename Sum.inl : MvPolynomial ι R →ₐ[R] MvPolynomial (ι ⊕ κ) R) := by
     rw [← P.span_range_relation_eq_ker, Ideal.span_le]
     rintro _ ⟨j, rfl⟩
     exact Ideal.subset_span ⟨Sum.inl j, rfl⟩

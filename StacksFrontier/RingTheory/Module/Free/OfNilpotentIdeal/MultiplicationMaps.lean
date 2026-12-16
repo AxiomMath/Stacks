@@ -229,7 +229,7 @@ theorem coordProj_tmul_eq_zero_of_mem {A : Type*} (I : Ideal R)
     (a : (I ^ k : Ideal R)) (ha : (a : R) ∈ I ^ (k + 1)) (m : M) :
     coordProj I b k (TensorProduct.tmul R a m) = 0 := by
   refine Finsupp.ext fun α => ?_
-  rw [coordProj_tmul, mulMapL_eq_zero_of_mem I k a ha, LinearMap.zero_apply, Finsupp.zero_apply]
+  rw [coordProj_tmul, mulMapL_eq_zero_of_mem I k a ha, LinearMap.zero_apply, zero_apply]
 
 /-- **Flat base change preserves injectivity of `rTensor`.**
 Let `S = R ⧸ I`. If `(R⧸I) ⊗[R] Mod` (i.e. `Mod/IMod`) is flat as an `S`-module, then for any

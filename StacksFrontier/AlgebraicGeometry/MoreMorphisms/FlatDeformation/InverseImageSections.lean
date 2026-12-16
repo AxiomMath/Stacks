@@ -14,7 +14,6 @@ universe u
 
 namespace Stacks.Thickenings.FlatDeformation
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable {X Y : TopCat.{u}} (f : X ⟶ Y) (F : TopCat.Sheaf CommRingCat.{u} Y)
 

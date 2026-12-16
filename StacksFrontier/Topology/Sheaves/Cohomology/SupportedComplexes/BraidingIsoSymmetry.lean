@@ -80,14 +80,6 @@ private theorem comp_eq_id_of_eq {E : Type*} [Category E] {x y : E} {p p' : x �
     {q q' : y ⟶ x} (hp : p = p') (hq : q = q') (h : p ≫ q = CategoryStruct.id x) :
     p' ≫ q' = CategoryStruct.id x := hp ▸ hq ▸ h
 
-/-- An isomorphism whose `hom` composes with `q` to the identity has `q` for its inverse.
-An all-variables lemma, for the same reason as `comp_eq_id_of_eq`. -/
-private theorem iso_inv_eq_of_hom_comp_eq_id {E : Type*} [Category E] {x y : E} (e : x ≅ y)
-    (q : y ⟶ x) (h : e.hom ≫ q = CategoryStruct.id x) : e.inv = q := by
-  have h1 : e.inv ≫ e.hom ≫ q = q := Iso.inv_hom_id_assoc e q
-  rw [h, Category.comp_id] at h1
-  exact h1
-
 variable (W : RingedSpace.{u, u})
 
 /-- **The braiding of the re-seated symmetric monoidal derived category is involutive.**  This is
@@ -126,7 +118,7 @@ theorem braidingIso_inv_eq_braidingIso_hom
           (AlgebraicGeometry.RingedSpace.ringedSite W) A B).inv =
       ((canonicalDerivedTensorProduct W.sheaf).braidingIso
         (AlgebraicGeometry.RingedSpace.ringedSite W) B A).hom :=
-  iso_inv_eq_of_hom_comp_eq_id _ _ (braidingIso_hom_comp_braidingIso_hom W A B)
+  Iso.inv_ext (braidingIso_hom_comp_braidingIso_hom W A B)
 
 end Stacks.Cohomology.SupportedComplexes
 

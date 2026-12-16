@@ -35,10 +35,9 @@ Composing the two gives the quasi-isomorphism `(NL(P))~ ⟶ NL_{X/Y}|_V` that th
   over `A` by the classes of the relations.
 * `Stacks.NaiveCotangentFinitePresentation.finite_cotangent`: for a presentation with finitely
   many relations, `I/I²` is a finite `A`-module.
-* `Stacks.NaiveCotangentFinitePresentation.free_cotangentSpace` and
-  `Stacks.NaiveCotangentFinitePresentation.finitePresentation_cotangentSpace`:
-  `Ω_{R[x]/R} ⊗_{R[x]} A` is a free `A`-module, on the variables, and for finitely many variables
-  a finitely presented `A`-module.
+* `Stacks.NaiveCotangentFinitePresentation.finitePresentation_cotangentSpace`: for finitely many
+  variables, `Ω_{R[x]/R} ⊗_{R[x]} A` is a finitely presented `A`-module. It is a free `A`-module,
+  on the variables, by Mathlib's instance `Algebra.Generators.instFreeCotangentSpaceToExtension`.
 * `Stacks.NaiveCotangentFinitePresentation.isQuasiIso_nlMapCanonical`: the comparison chain map
   `NL(P) ⟶ NL_{A/R}` of Stacks 00S1 is a quasi-isomorphism.
 * `Stacks.NaiveCotangentFinitePresentation.exists_finite_presentation_nl`: for a finitely
@@ -132,12 +131,6 @@ theorem finite_cotangent {ι : Type w} {σ : Type t} [Finite σ] (P : Presentati
     Module.Finite A P.toGenerators.toExtension.Cotangent :=
   Extension.Cotangent.finite P.fg_ker
 
-/-- **The degree-`0` term of `NL(P)` is a free `A`-module of rank the number of variables**: it is
-`Ω_{R[x]/R} ⊗_{R[x]} A`, and `Ω_{R[x]/R}` is free on the differentials `dx_i`. -/
-theorem free_cotangentSpace {ι : Type w} (P : Generators R A ι) :
-    Module.Free A P.toExtension.CotangentSpace :=
-  .of_basis P.cotangentSpaceBasis
-
 /-- **The degree-`0` term of `NL(P)` is a finite `A`-module** when there are finitely many
 variables: it is free on the finitely many classes `dx_i ⊗ 1`. -/
 theorem finite_cotangentSpace {ι : Type w} [Finite ι] (P : Generators R A ι) :
@@ -149,7 +142,6 @@ many variables: a finite free module is finitely presented. -/
 theorem finitePresentation_cotangentSpace {ι : Type w} [Finite ι] (P : Generators R A ι) :
     Module.FinitePresentation A P.toExtension.CotangentSpace :=
   have := finite_cotangentSpace P
-  have := free_cotangentSpace P
   Module.finitePresentation_of_projective A _
 
 /-! ## The comparison with the canonical naive cotangent complex -/

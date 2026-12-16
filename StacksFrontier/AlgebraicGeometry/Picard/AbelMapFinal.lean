@@ -57,14 +57,17 @@ omit [Smooth (B.inclusion.map f)] in
 /-- A smooth curve over a separably closed field is geometrically irreducible
 ([Stacks, Tag 020J]). -/
 theorem geometricallyIrreducible_of_isSepClosed : GeometricallyIrreducible (B.inclusion.map f) :=
+  have := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
   geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _ _
 
 /-- **A rational point of the curve** ([Stacks, Tag 056U]). -/
 def curveSection : Spec (.of k) ⟶ X :=
+  haveI := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
   Classical.choose (exists_section_of_isSepClosed (B.inclusion.map f))
 
 /-- The rational point `curveSection` is a section of the structure morphism of `X`. -/
 theorem curveSection_comp : curveSection B hX hk f ≫ B.inclusion.map f = 𝟙 _ :=
+  have := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
   Classical.choose_spec (exists_section_of_isSepClosed (B.inclusion.map f))
 
 include hX hk in

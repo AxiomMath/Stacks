@@ -789,7 +789,8 @@ theorem isRepresentableByAlgebraicSpace_of_representable
           apply Subtype.ext
           apply Sigma.ext
           · rfl
-          · simp [toSection, fromSection, Equiv.apply_symm_apply]
+          · simp only [toSection, fromSection, Equiv.symm_apply_apply, Subtype.coe_eta, heq_eq_eq]
+            exact Equiv.apply_symm_apply _ _
       }
       let componentEquiv (T : BigFppfOver B S hS) :
           (pullback ξ a).obj (Opposite.op T) ≃ H'.obj (Opposite.op T) :=

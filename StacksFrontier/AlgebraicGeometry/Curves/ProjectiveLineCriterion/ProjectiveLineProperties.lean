@@ -94,7 +94,7 @@ theorem isCurve_of_iso_projectiveLine : IsCurve k f := by
   have : Nonempty X := ⟨(isoOfIsoProjectiveLine e).inv (Nonempty.some inferInstance)⟩
   have : IsIntegral X := isIntegral_of_isOpenImmersion (isoOfIsoProjectiveLine e).hom
   have := isProper_of_iso_projectiveLine e
-  have : IsVariety k f := IsVariety.mk
+  have : IsVariety k f := IsVariety.mk inferInstance
   exact (isCurve_iff k f).mpr ⟨inferInstance, topologicalKrullDim_of_iso_projectiveLine e⟩
 
 /-- **A scheme isomorphic over `k` to `𝐏¹_k` has a section over `k`.** -/

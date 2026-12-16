@@ -61,7 +61,8 @@ def derivedCompleteObjectsEquivalenceOfRingEquiv {R' : Type u'} [CommRing R'] (e
     [HasDerivedCategory.{w} (ModuleCat.{u} R')] (I : Ideal R) :
     (derivedCompleteObjects I).FullSubcategory ≌
       ObjectProperty.FullSubcategory
-        (fun K : DerivedCategory (ModuleCat.{u} R') => IsDerivedComplete (I.map e) K) :=
+        (fun K : DerivedCategory (ModuleCat.{u} R') =>
+          IsDerivedComplete (I.map (e : R →+* R')) K) :=
   letI : HasDerivedCategory (ModuleCat.{u} R) := HasDerivedCategory.standard _
   Stacks.DerivedCompleteTransport.derivedCompleteEquivalenceOfRingEquiv e I
 

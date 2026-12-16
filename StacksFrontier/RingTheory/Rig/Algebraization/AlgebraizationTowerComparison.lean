@@ -95,9 +95,9 @@ theorem of_surjective {f : X →ₐ[A] Y} (hf : Function.Surjective f)
   · obtain ⟨x, rfl⟩ := hf y
     exact ⟨x, by simp⟩
   · rw [← map_map_algebraMap 𝔞 f] at hx
-    obtain ⟨u, hu, hux⟩ := (Ideal.mem_map_iff_of_surjective _ hf).1 hx
+    obtain ⟨u, hu, hux⟩ := (Ideal.mem_map_iff_of_surjective (f : X →+* Y) hf).1 hx
     have hmem : x - u ∈ RingHom.ker (f : X →+* Y) := by
-      rw [RingHom.mem_ker, map_sub, AlgHom.coe_toRingHom, hux, sub_self]
+      rw [RingHom.mem_ker, map_sub, hux, AlgHom.coe_toRingHom, sub_self]
     have := Ideal.add_mem _ (hker hmem) hu
     simpa using this
 
@@ -149,7 +149,7 @@ theorem isBijectiveMod_toAdicCompletionAlgHom (𝔟 : Ideal A)
     (h𝔟 : (𝔟.map (algebraMap A C)).FG) (m : ℕ) :
     IsBijectiveMod (𝔟 ^ m) (toAdicCompletionAlgHom (A := A) (𝔟.map (algebraMap A C))) := by
   set K := 𝔟.map (algebraMap A C)
-  have hker : RingHom.ker (AdicCompletion.evalₐ K m).toRingHom =
+  have hker : RingHom.ker (AdicCompletion.evalₐ K m : AdicCompletion K C →+* C ⧸ K ^ m) =
       (𝔟 ^ m).map (algebraMap A (AdicCompletion K C)) := by
     rw [AdicCompletion.ker_evalₐ_eq_map_pow K h𝔟 m, Ideal.map_pow, Ideal.map_pow,
       Ideal.map_map]

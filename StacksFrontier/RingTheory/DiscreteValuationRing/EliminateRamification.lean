@@ -111,7 +111,7 @@ private lemma natDegree_of_shapeProp
     simp only [↓reduceIte, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero,
       Finset.sum_ite_eq, Finset.mem_Ioo, lt_self_iff_false, and_false, add_zero,
       sub_eq_self, ite_eq_right_iff, one_ne_zero, imp_false]
-    exact ne_of_lt (Fact.out : p.Prime).one_lt
+    exact (Fact.out : p.Prime).ne_one
   have hle : P.natDegree ≤ p := by
     rw [hshape]
     refine (natDegree_add_le _ _).trans (max_le ?_ ?_)

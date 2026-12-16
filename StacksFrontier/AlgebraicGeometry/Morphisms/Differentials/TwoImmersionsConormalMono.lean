@@ -392,7 +392,7 @@ private theorem mono_conormalTransitivitySections
       ((Stacks.Conormal.affineConormalIsoCotangent j V hV J eJ heJ).hom.hom x)
     refine ⟨a, ?_⟩
     rw [ha]
-    exact (ModuleCat.hom_comp_apply (Stacks.Conormal.affineConormalIsoCotangent j V hV J eJ heJ).hom
+    exact (ModuleCat.comp_apply (Stacks.Conormal.affineConormalIsoCotangent j V hV J eJ heJ).hom
         (Stacks.Conormal.affineConormalIsoCotangent j V hV J eJ heJ).inv x).symm.trans
       (ModuleCat.hom_apply_congr
         (Stacks.Conormal.affineConormalIsoCotangent j V hV J eJ heJ).hom_inv_id x)

@@ -525,10 +525,10 @@ private theorem one_tmul_D_eq_zero_iff_pderiv_mem {R : Type*} [CommRing R] {σ :
   constructor
   · intro h k
     rw [← Ideal.Quotient.eq_zero_iff_mem,
-      ← mvPolynomialBasis_baseChange_repr_one_tmul_D I f k, h, Finsupp.coe_zero, Pi.zero_apply]
+      ← mvPolynomialBasis_baseChange_repr_one_tmul_D I f k, h, FunLike.coe_zero, Pi.zero_apply]
   · intro h
     ext k
-    rw [mvPolynomialBasis_baseChange_repr_one_tmul_D I f k, Finsupp.coe_zero, Pi.zero_apply,
+    rw [mvPolynomialBasis_baseChange_repr_one_tmul_D I f k, FunLike.coe_zero, Pi.zero_apply,
       Ideal.Quotient.eq_zero_iff_mem]
     exact h k
 

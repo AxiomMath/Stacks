@@ -87,7 +87,8 @@ public theorem hasFlatAlgebraLift_henselization_of_hasFlatAlgebraLift_of_surject
     (eB'.restrictScalars A').toAlgHom.comp Algebra.TensorProduct.includeRight
   have hrhosurj : Function.Surjective rho :=
     (eB'.restrictScalars A').surjective.comp (surjective_includeRight A' A B' hsurjA)
-  have hrhoker : RingHom.ker rho = (RingHom.ker (algebraMap A' A)).map (algebraMap A' B') :=
+  have hrhoker :
+      RingHom.ker (rho : B' →+* B) = (RingHom.ker (algebraMap A' A)).map (algebraMap A' B') :=
     ker_comp_includeRight B B' hsurjA (eB'.restrictScalars A')
   let : Algebra B' B := rho.toRingHom.toAlgebra
   have hsurjP : Function.Surjective (algebraMap B' B) := hrhosurj
@@ -121,21 +122,17 @@ public theorem hasFlatAlgebraLift_henselization_of_hasFlatAlgebraLift_of_surject
     hzero (henselianPair_henselization B' b') hhens
     (henselization_universalProperty B' b') huniv g hg₀2
   -- the two base changes of `C'` agree, so `A ⊗_{A'} C' ≅ Bʰ`
-  let : Algebra A (B ⊗[B'] C') :=
-    ((algebraMap B (B ⊗[B'] C')).comp (algebraMap A B)).toAlgebra
   obtain ⟨e1, -⟩ := exists_algEquiv_tensorBaseChange A' A B' B C' hsurjA hsurjP hkerP
-    (fun _ => rfl)
   let e2 : (B ⊗[B'] C') ≃ₐ[B'] (C' ⊗[B'] B) := Algebra.TensorProduct.comm B' B C'
   let e3 : (C' ⊗[B'] B) ≃ₐ[B'] Bh := AlgEquiv.ofBijective
     (Algebra.TensorProduct.lift g (IsScalarTower.toAlgHom B' B Bh)
       (fun _ _ => Commute.all _ _)) hbij
   refine ⟨C', inferInstance, inferInstance, Module.Flat.trans A' B' C',
-    ⟨AlgEquiv.ofCommutes ((e1 : _ ≃+* _).trans
+    ⟨AlgEquiv.ofCommutes (e1.toRingEquiv.trans
       (e2.toRingEquiv.trans e3.toRingEquiv)) fun a => ?_⟩⟩
   rw [RingEquiv.trans_apply, RingEquiv.trans_apply]
   change e3 (e2 (e1 (algebraMap A (A ⊗[A'] C') a))) = algebraMap A Bh a
-  rw [e1.commutes a]
-  change e3 (e2 ((algebraMap A B a) ⊗ₜ[B'] (1 : C'))) = algebraMap A Bh a
+  rw [e1.commutes a, Algebra.TensorProduct.algebraMap_apply]
   rw [show e2 ((algebraMap A B a) ⊗ₜ[B'] (1 : C')) =
     (1 : C') ⊗ₜ[B'] (algebraMap A B a) from Algebra.TensorProduct.comm_tmul _ _ _]
   change Algebra.TensorProduct.lift g (IsScalarTower.toAlgHom B' B Bh)
@@ -187,11 +184,11 @@ public theorem not_formallySmooth_quotient_X_sq (A : Type u) [CommRing A] [Nontr
       Ideal.mem_span_singleton]
     exact ⟨Polynomial.X, by ring⟩
   -- the square-zero extension `A[x]/(x³) → A[x]/(x²)`
-  set I : Ideal (Polynomial A ⧸ J3) := J2.map (Ideal.Quotient.mkₐ A J3) with hI
+  set I : Ideal (Polynomial A ⧸ J3) := J2.map (Ideal.Quotient.mk J3) with hI
   have hImem : ∀ z ∈ I, ∃ c : Polynomial A,
       z = Ideal.Quotient.mk J3 (Polynomial.X ^ 2 * c) := by
     intro z hz
-    rw [hI, Ideal.mem_map_iff_of_surjective _ (Ideal.Quotient.mkₐ_surjective A J3)] at hz
+    rw [hI, Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective] at hz
     obtain ⟨p, hp, rfl⟩ := hz
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton.1 hp
     exact ⟨c, rfl⟩

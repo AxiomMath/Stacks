@@ -630,6 +630,7 @@ theorem existsUnique_iso_of_isMinimalModel_of_const {C X Y : Scheme.{u}}
   have hYs := isIntegralRegularSurface_of_isModel c hproj q eY hY.isModel hY.regular
   have := hXs.isIntegral
   have := hYs.isIntegral
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have := hXs.isNoetherian
   let : X.Over (Spec (.of R)) := ⟨p⟩
   let : Y.Over (Spec (.of R)) := ⟨q⟩

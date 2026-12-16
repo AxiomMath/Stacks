@@ -298,8 +298,8 @@ def restrictToChartFunctorIsoRestrictToChartSchemeFunctor (U : SmallEtale B S hS
   exact Functor.isoWhiskerLeft SheafOfModules.uliftForPresentationFunctor.{u + 1, u, u, m, u}
     (@Functor.isoWhiskerLeft _ _ _ catSpaceModules _ _ (SheafOfModules.forget _) _ _
       (@Functor.isoWhiskerRight _ catSpaceModules _ catChartModules _ _ _ _
-        (Stacks.PresheafOfModules.pushforwardIsoOfIndexIso.{max u m}
-          (eqToIso (chartOpens_eq_openChartFunctor B S hS U))
+        (PresheafOfModules.pushforwardCongr₂.{max u m} _
+          (eqToIso (chartOpens_eq_openChartFunctor B S hS U)).symm
           (chartRestrictionRingHom_comp_whiskerRight B S hS hX U))
         (PresheafOfModules.sheafification.{max u m}
           (𝟙 (etaleChartScheme B S hS U).ringCatSheaf.obj))))

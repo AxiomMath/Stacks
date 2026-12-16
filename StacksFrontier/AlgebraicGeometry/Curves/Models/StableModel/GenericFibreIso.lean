@@ -107,6 +107,7 @@ theorem isIso_genericFiberMap
   -- the quasi-finite locus of `c` meets the generic fibre
   have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   have : IsNoetherian S.X := S.isIntegralRegularSurface.isNoetherian
+  have := S.isCurve.toIsVariety.toIsIntegral
   have hneK : Nonempty S.genericFiber :=
     ⟨S.genericFiberIso.hom (Nonempty.some inferInstance)⟩
   have hfst := Scheme.Hom.isOpenEmbedding

@@ -273,11 +273,6 @@ variable {X X' Z E : Scheme.{u}}
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
 
-/-- Preimages of a cover of the target under a morphism of schemes cover the source. -/
-private theorem iSup_preimage_eq_top {A B : Scheme.{u}} (f : A ⟶ B) {J : Type*} (V : J → B.Opens)
-    (hV : ⨆ j, V j = ⊤) : ⨆ j, f ⁻¹ᵁ V j = ⊤ := by
-  rw [← Scheme.Hom.preimage_iSup, hV, Scheme.Hom.preimage_top]
-
 /-- The centre component of the restriction of a morphism to a smaller open. -/
 theorem frobeniusColimitLocResHom_fst {U U' : X.Opens} (h : U' ≤ U)
     {S S' : CategoricalPullback (frobeniusColimitVectorBundlesPullback p e hE hZ)
@@ -328,7 +323,7 @@ theorem exists_frobeniusColimitLocRestrict_fst_glue
     ∃ χ : S.fst ⟶ S'.fst, ∀ j, (frobeniusColimitVectorBundlesPullback p (z ⁻¹ᵁ V j).ι
       (isInCharacteristic_toScheme hZ _) hZ).map χ = (α j).fst := by
   obtain ⟨χ, hχ, -⟩ := existsUnique_frobeniusColimitVectorBundlesPullback_map_eq_of_inf p Z hZ
-    (fun j => z ⁻¹ᵁ V j) (iSup_preimage_eq_top z V hV) (fun j => (α j).fst) (fun j k => by
+    (fun j => z ⁻¹ᵁ V j) (z.iSup_preimage_eq_top hV) (fun j => (α j).fst) (fun j k => by
       have h := congrArg CategoricalPullback.Hom.fst (hα j k)
       rw [frobeniusColimitLocResHom_fst, frobeniusColimitLocResHom_fst] at h
       exact h)
@@ -346,7 +341,7 @@ theorem exists_frobeniusColimitLocRestrict_snd_glue
     ∃ χ : S.snd ⟶ S'.snd, ∀ j, (frobeniusColimitVectorBundlesPullback p (b ⁻¹ᵁ V j).ι
       (isInCharacteristic_toScheme hX' _) hX').map χ = (α j).snd := by
   obtain ⟨χ, hχ, -⟩ := existsUnique_frobeniusColimitVectorBundlesPullback_map_eq_of_inf p X' hX'
-    (fun j => b ⁻¹ᵁ V j) (iSup_preimage_eq_top b V hV) (fun j => (α j).snd) (fun j k => by
+    (fun j => b ⁻¹ᵁ V j) (b.iSup_preimage_eq_top hV) (fun j => (α j).snd) (fun j k => by
       have h := congrArg CategoricalPullback.Hom.snd (hα j k)
       rw [frobeniusColimitLocResHom_snd, frobeniusColimitLocResHom_snd] at h
       exact h)
@@ -367,7 +362,7 @@ theorem frobeniusColimitLocRestrict_glue_w
     (frobeniusColimitVectorBundlesPullback p e hE hZ).map χ₁ ≫ S'.iso.hom =
       S.iso.hom ≫ (frobeniusColimitVectorBundlesPullback p q hE hX').map χ₂ := by
   refine frobeniusColimitVectorBundlesPullback_map_injective p E hE (fun j => e ⁻¹ᵁ z ⁻¹ᵁ V j)
-    (iSup_preimage_eq_top e _ (iSup_preimage_eq_top z V hV)) _ _ fun j => ?_
+    (e.iSup_preimage_eq_top (z.iSup_preimage_eq_top hV)) _ _ fun j => ?_
   have hw' := (α j).w
   rw [← h₁ j, ← h₂ j] at hw'
   exact map_comp_iso_eq_of_restrict _ _ _ _ _ _ _ _ _ S.iso S'.iso χ₁ χ₂ hw'
@@ -392,8 +387,8 @@ theorem nonempty_iso_of_frobeniusColimitLocRestrict
       (by rw [← frobeniusColimitLocResHom_comp, Iso.hom_inv_id, frobeniusColimitLocResHom_id])
       (by rw [hι j k, ← frobeniusColimitLocResHom_comp, Iso.inv_hom_id,
         frobeniusColimitLocResHom_id])
-  have hWZ := iSup_preimage_eq_top z V hV
-  have hWX := iSup_preimage_eq_top b V hV
+  have hWZ := z.iSup_preimage_eq_top hV
+  have hWX := b.iSup_preimage_eq_top hV
   obtain ⟨χ₁, h₁⟩ := exists_frobeniusColimitLocRestrict_fst_glue p b z q e hX' hZ hE hw V hV S S'
     (fun j => (ι j).hom) hι
   obtain ⟨χ₁', h₁'⟩ := exists_frobeniusColimitLocRestrict_fst_glue p b z q e hX' hZ hE hw V hV S' S

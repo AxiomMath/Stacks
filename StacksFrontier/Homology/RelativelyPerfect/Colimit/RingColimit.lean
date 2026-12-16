@@ -323,7 +323,7 @@ private def isColimit_stageUnderCocone {R₀ : Type uR} [CommRing R₀]
       exact hΦ i x
     · refine Eq.trans ?_ (right i x).symm
       change Φ ((c.ι.app i).hom 1 ⊗ₜ[R₀] x) = α x
-      erw [Algebra.TensorProduct.lift_tmul, map_one (c.ι.app i).hom, map_one ψ, one_mul]
+      rw [Algebra.TensorProduct.lift_tmul, map_one (c.ι.app i).hom, map_one ψ, one_mul]
       rfl
   · intro n hn
     dsimp only [stageUnderCocone] at n

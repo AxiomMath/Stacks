@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Blowup.RegularCentreExceptionalSm
 public import StacksFrontier.AlgebraicGeometry.RegularImmersion.ConormalSequence
 public import StacksFrontier.AlgebraicGeometry.Conormal.SquareFlatIso
 public import StacksFrontier.AlgebraicGeometry.Chow.BivariantLemmas.VirtualNormalBundleClassOpenFactor
+import StacksFrontier.Topology.Sheaves.Functors.Module.PullbackCompSupplement
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!
@@ -178,7 +179,7 @@ theorem immersionConormalSheafMap_comp_id {Z₁ Z₂ X₁ X₂ X₃ : Scheme.{u}
     (Iso.hom_eq_inv ((modulePullbackComp (Scheme.Hom.toLRSHom (𝟙 Z₁)).toShHom
       f₂.toLRSHom.toShHom).app _)
       ((modulePullbackId Z₁.toLocallyRingedSpace.toRingedSpace).app _)).2
-      (modulePullbackComp_id_inv_app f₂.toLRSHom.toShHom _).symm
+      (modulePullbackComp_id_left_inv_app f₂.toLRSHom.toShHom _).symm
   rw [hic] at hc
   refine Eq.trans ?_ hc.symm
   have hn := (modulePullbackId Z₁.toLocallyRingedSpace.toRingedSpace).inv.naturality

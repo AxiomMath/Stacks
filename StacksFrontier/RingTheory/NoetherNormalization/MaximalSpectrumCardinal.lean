@@ -48,7 +48,7 @@ theorem Algebra.FiniteType.cardinalMk_le_maximalSpectrum {k T : Type u} [Field k
   let := ψ.toRingHom.toAlgebra
   have : Algebra.IsIntegral (MvPolynomial (Fin d) k) T := ⟨hfin.to_isIntegral⟩
   let P : k → Ideal (MvPolynomial (Fin d) k) := fun c =>
-    RingHom.ker (MvPolynomial.aeval (fun _ : Fin d => c) : MvPolynomial (Fin d) k →ₐ[k] k)
+    RingHom.ker (MvPolynomial.eval (fun _ : Fin d => c))
   have hPmax : ∀ c, (P c).IsMaximal := fun c =>
     RingHom.ker_isMaximal_of_surjective _ fun x => ⟨MvPolynomial.C x, by simp⟩
   have hQ : ∀ c, ∃ Q : Ideal T, Q.IsMaximal ∧ Q.comap (algebraMap _ T) = P c := by
@@ -68,8 +68,7 @@ theorem Algebra.FiniteType.cardinalMk_le_maximalSpectrum {k T : Type u} [Field k
     have hmem : MvPolynomial.X ⟨0, hd0⟩ - MvPolynomial.C c ∈ P c := by
       simp [P, RingHom.mem_ker]
     rw [h'] at hmem
-    simp only [P, RingHom.mem_ker, map_sub, MvPolynomial.aeval_X, MvPolynomial.aeval_C,
-      Algebra.algebraMap_self, RingHom.id_apply] at hmem
+    simp only [P, RingHom.mem_ker, map_sub, MvPolynomial.eval_X, MvPolynomial.eval_C] at hmem
     exact (sub_eq_zero.mp hmem).symm
   exact Cardinal.mk_le_of_injective hF
 

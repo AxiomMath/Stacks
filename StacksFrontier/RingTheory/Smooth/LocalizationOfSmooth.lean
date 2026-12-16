@@ -106,24 +106,26 @@ private theorem exists_atPrime_presentation (A : Type u) (B : Type v) [CommRing 
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     (inferInstance : Algebra.FiniteType A (Algebra.EssFiniteType.subalgebra A B))
   -- Replace `S₀` by an isomorphic quotient of a polynomial ring over `A`, in `A`'s universe.
-  let e := Ideal.quotientKerAlgEquivOfSurjective hf
-  let φ : (MvPolynomial (Fin n) A ⧸ RingHom.ker f) →ₐ[A] B :=
+  let I : Ideal (MvPolynomial (Fin n) A) := RingHom.ker (RingHomClass.toRingHom f)
+  let e : (MvPolynomial (Fin n) A ⧸ I) ≃ₐ[A] Algebra.EssFiniteType.subalgebra A B :=
+    Ideal.quotientKerAlgEquivOfSurjective hf
+  let φ : (MvPolynomial (Fin n) A ⧸ I) →ₐ[A] B :=
     (Algebra.EssFiniteType.subalgebra A B).val.comp e.toAlgHom
-  let _ : Algebra (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B := φ.toRingHom.toAlgebra
-  have hmap : algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B = φ := rfl
-  have hinj : Function.Injective (algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B) :=
+  let _ : Algebra (MvPolynomial (Fin n) A ⧸ I) B := φ.toRingHom.toAlgebra
+  have hmap : algebraMap (MvPolynomial (Fin n) A ⧸ I) B = φ := rfl
+  have hinj : Function.Injective (algebraMap (MvPolynomial (Fin n) A ⧸ I) B) :=
     hmap ▸ Subtype.val_injective.comp e.injective
-  have htower : IsScalarTower A (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B :=
+  have htower : IsScalarTower A (MvPolynomial (Fin n) A ⧸ I) B :=
     IsScalarTower.of_algebraMap_eq fun a => (φ.commutes a).symm
   -- Denominators: an element of `B` is a quotient by a unit coming from the subalgebra.
-  have hsurj : ∀ z : B, ∃ x s : MvPolynomial (Fin n) A ⧸ RingHom.ker f,
-      IsUnit (algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B s) ∧
-      z * algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B s =
-        algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B x := by
+  have hsurj : ∀ z : B, ∃ x s : MvPolynomial (Fin n) A ⧸ I,
+      IsUnit (algebraMap (MvPolynomial (Fin n) A ⧸ I) B s) ∧
+      z * algebraMap (MvPolynomial (Fin n) A ⧸ I) B s =
+        algebraMap (MvPolynomial (Fin n) A ⧸ I) B x := by
     intro z
     obtain ⟨⟨x₀, s₀⟩, hz⟩ := IsLocalization.surj (Algebra.EssFiniteType.submonoid A B) z
     have hval : ∀ y : Algebra.EssFiniteType.subalgebra A B,
-        algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker f) B (e.symm y) = (y : B) :=
+        algebraMap (MvPolynomial (Fin n) A ⧸ I) B (e.symm y) = (y : B) :=
       fun y => congrArg (fun w : Algebra.EssFiniteType.subalgebra A B => (w : B))
         (e.apply_symm_apply y)
     refine ⟨e.symm x₀, e.symm s₀, ?_, ?_⟩
@@ -131,9 +133,9 @@ private theorem exists_atPrime_presentation (A : Type u) (B : Type v) [CommRing 
       exact s₀.property
     · rw [hval, hval]
       simpa using hz
-  have hfp : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ RingHom.ker f) :=
+  have hfp : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ I) :=
     Algebra.FinitePresentation.of_finiteType.mp (Algebra.FiniteType.equiv inferInstance e.symm)
-  exact ⟨MvPolynomial (Fin n) A ⧸ RingHom.ker f, inferInstance, inferInstance, hfp, inferInstance,
+  exact ⟨MvPolynomial (Fin n) A ⧸ I, inferInstance, inferInstance, hfp, inferInstance,
     _, inferInstance, htower, isLocalization_primeCompl_comap_of_injective hinj hsurj⟩
 
 /-- **A formally smooth local algebra essentially of finite type is a localization of a smooth

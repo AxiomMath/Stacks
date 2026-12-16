@@ -75,7 +75,7 @@ theorem pow_le_comap_pow {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     {I : Ideal A} {J : Ideal B} (h : Ideal.map (algebraMap A B) I ≤ J) (n : ℕ) :
     I ^ n ≤ Ideal.comap (algebraMap A B) (J ^ n) := by
   rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
-  exact pow_le_pow_left' h n
+  exact pow_le_pow_left h n
 
 /-- The composite `AdicCompletion I A → A ⧸ I ^ n → B ⧸ J ^ n`, for an ideal `I` of `A` whose
 image is contained in the ideal `J` of `B`. -/

@@ -92,13 +92,6 @@ namespace Stacks.AdicCompletion.UnitsJacobson
 
 open _root_.AdicCompletion
 
-/-- A monoid homomorphism carries the inverse of a unit to the inverse of its image. -/
-private theorem map_ringInverse {A B F : Type*} [MonoidWithZero A] [MonoidWithZero B]
-    [FunLike F A B] [MonoidHomClass F A B] (f : F) {a : A} (ha : IsUnit a) :
-    f (Ring.inverse a) = Ring.inverse (f a) := by
-  rw [eq_comm, ← mul_one (Ring.inverse (f a)), Ring.inverse_mul_eq_iff_eq_mul _ _ _ (ha.map f),
-    ← map_mul, Ring.mul_inverse_cancel _ ha, map_one]
-
 /-- **Stacks 0AMG**, in quotient form: if some power of `J` is contained in `K`, then an element
 that is a unit modulo `J` is a unit modulo `K`. -/
 private theorem isUnit_quotient_mk_of_pow_le {A : Type*} [CommRing A] {J K : Ideal A} {n : ℕ}
@@ -136,7 +129,7 @@ private theorem isUnit_of_forall_isUnit_val {x : AdicCompletion I R}
     (h : ∀ n, IsUnit (x.val n)) : IsUnit x := by
   refine IsUnit.of_mul_eq_one ⟨fun n ↦ Ring.inverse (x.val n), fun {m n} hmn ↦ ?_⟩ ?_
   · change transitionMapₐ I hmn (Ring.inverse (x.val n)) = Ring.inverse (x.val m)
-    rw [map_ringInverse _ (h n), show transitionMapₐ I hmn (x.val n) = x.val m from x.property hmn]
+    rw [(h n).map_ringInverse _, show transitionMapₐ I hmn (x.val n) = x.val m from x.property hmn]
   · exact AdicCompletion.ext fun n ↦ Ring.mul_inverse_cancel _ (h n)
 
 /-- **Stacks 05GI (1)**, componentwise: if the image of `x : R^∧` in `R ⧸ I` is a unit, then so is

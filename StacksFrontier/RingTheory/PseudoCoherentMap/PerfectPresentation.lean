@@ -403,8 +403,10 @@ public theorem _root_.Algebra.Perfect.of_flat_of_finitePresentation (A : Type u)
     Algebra.Perfect A B := by
   obtain ⟨n, α, hα, -⟩ := Algebra.FinitePresentation.out (R := A) (A := B)
   let e := Ideal.quotientKerAlgEquivOfSurjective hα
-  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ ker α) := .of_linearEquiv e.toLinearEquiv
-  have : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ ker α) := .equiv e.symm
+  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ ker (α : MvPolynomial (Fin n) A →+* B)) :=
+    .of_linearEquiv e.toLinearEquiv
+  have : Algebra.FinitePresentation A
+      (MvPolynomial (Fin n) A ⧸ ker (α : MvPolynomial (Fin n) A →+* B)) := .equiv e.symm
   refine Algebra.Perfect.equiv ?_ e
   exact Algebra.perfect_iff_pseudoCoherent_and_exists_flat_roof.mpr
     ⟨.of_flat_of_finitePresentation _ _, 0, 0, _,

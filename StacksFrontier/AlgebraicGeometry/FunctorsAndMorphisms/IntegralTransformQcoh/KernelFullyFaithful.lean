@@ -66,26 +66,12 @@ theorem ModuleHomGlue.pullbackRestrictAlong_comp {T Z Z' Z'' : Scheme.{u}} {M N 
         (Stacks.AlgebraicGeometry.ModuleHomGlue.pullbackRestrictAlong b hb ψ) := by
   subst hb ha
   obtain rfl : hab = Category.assoc a b g := rfl
-  have kM := Scheme.Modules.pullbackComp_assoc_inv_app a b g M
-  have kN := Scheme.Modules.pullbackComp_assoc_inv_app a b g N
   have kN' : (Scheme.Modules.pullbackComp a b).hom.app ((Scheme.Modules.pullback g).obj N) ≫
       (Scheme.Modules.pullbackComp (a ≫ b) g).hom.app N ≫
       (Scheme.Modules.pullbackCongr (Category.assoc a b g)).hom.app N =
       (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp b g).hom.app N) ≫
         (Scheme.Modules.pullbackComp a (b ≫ g)).hom.app N := by
-    have : Epi ((Scheme.Modules.pullbackCongr (Category.assoc a b g)).inv.app N ≫
-        (Scheme.Modules.pullbackComp (a ≫ b) g).inv.app N ≫
-        (Scheme.Modules.pullbackComp a b).inv.app ((Scheme.Modules.pullback g).obj N)) :=
-      inferInstanceAs (Epi (((Scheme.Modules.pullbackCongr (Category.assoc a b g)).app N).symm ≪≫
-        ((Scheme.Modules.pullbackComp (a ≫ b) g).app N).symm ≪≫
-        ((Scheme.Modules.pullbackComp a b).app ((Scheme.Modules.pullback g).obj N)).symm).hom)
-    rw [← cancel_epi ((Scheme.Modules.pullbackCongr (Category.assoc a b g)).inv.app N ≫
-      (Scheme.Modules.pullbackComp (a ≫ b) g).inv.app N ≫
-      (Scheme.Modules.pullbackComp a b).inv.app ((Scheme.Modules.pullback g).obj N))]
-    conv_rhs => rw [kN]
-    simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app]
-    rw [← CategoryTheory.Functor.map_comp_assoc, Iso.inv_hom_id_app,
-      CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_app]
+    simpa using NatTrans.congr_app (congrArg Iso.hom (Scheme.Modules.pullback_assoc a b g)) N
   have nat := (Scheme.Modules.pullbackComp a b).inv.naturality ψ
   simp only [Functor.comp_map] at nat
   have e : (Scheme.Modules.pullback (a ≫ b)).map ψ =
@@ -100,6 +86,7 @@ theorem ModuleHomGlue.pullbackRestrictAlong_comp {T Z Z' Z'' : Scheme.{u}} {M N 
     Category.id_comp, Category.comp_id, kN']
   simp only [← Category.assoc]
   congr 3
+  simpa using NatTrans.congr_app (congrArg Iso.inv (Scheme.Modules.pullback_assoc a b g)) M
 
 /-- Given a functor `G : D ⥤ C`, isomorphisms `eK : Ak ≅ G.obj Bk` and `eL : Al ≅ G.obj Bl`
 factored as in `hK` and `hL`, and the commutations `hn`, `hχ`, `h1` and `hφ`, the conjugate

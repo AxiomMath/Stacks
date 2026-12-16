@@ -55,13 +55,6 @@ section PushoutOpenImmersion
 
 variable {W A B : Scheme.{u}} (i₁ : W ⟶ A) (i₂ : W ⟶ B) [IsOpenImmersion i₁] [IsOpenImmersion i₂]
 
-instance isOpenImmersion_span_map {a b : WalkingSpan} (f : a ⟶ b) :
-    IsOpenImmersion ((span i₁ i₂).map f) := by
-  rcases f with (_ | _ | _) <;>
-    simp only [WidePushoutShape.hom_id, CategoryTheory.Functor.map_id, span_zero, span_left,
-      span_right, span_map_fst, span_map_snd] <;>
-    infer_instance
-
 instance : HasPushout i₁ i₂ :=
   inferInstanceAs (HasColimit (span i₁ i₂))
 

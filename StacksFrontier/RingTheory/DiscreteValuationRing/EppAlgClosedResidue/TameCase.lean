@@ -359,7 +359,7 @@ private theorem formallySmooth_of_isWeaklyUnramified
     (h : IsDiscreteValuationRing.IsWeaklyUnramified A B) :
     RingHom.FormallySmoothNAdic.{max u v} (algebraMap A B) (IsLocalRing.maximalIdeal B) :=
   (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
-    A B).mpr ⟨h, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
+    A B).mpr ⟨h, inferInstance⟩
 
 /-- A map of localized DVRs of ramification index one computes the original prime's index. -/
 private theorem ramificationIdx_eq_one_of_localized_map

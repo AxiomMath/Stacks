@@ -205,32 +205,9 @@ private noncomputable def quotientSpanXAlgEquivTensor
     [Algebra (PowerSeries k) B] [Algebra k B] [IsScalarTower k (PowerSeries k) B] :
     (B ⧸ Ideal.span ({algebraMap (PowerSeries k) B PowerSeries.X} : Set B)) ≃ₐ[B]
       TensorProduct (PowerSeries k) B
-        (PowerSeries k ⧸ Ideal.span ({PowerSeries.X} : Set (PowerSeries k))) := by
-  classical
-  let I : Ideal (PowerSeries k) := Ideal.span {PowerSeries.X}
-  let e₁ := Algebra.TensorProduct.tensorQuotientEquiv
-      (R := PowerSeries k) (S := B) (T := PowerSeries k) (A := B) I
-  let e₂ : (TensorProduct (PowerSeries k) B (PowerSeries k)) ≃ₐ[B] B :=
-    Algebra.TensorProduct.rid (PowerSeries k) B B
-  have hJ :
-      Ideal.span ({algebraMap (PowerSeries k) B PowerSeries.X} : Set B) =
-        Ideal.map e₂.toRingHom (Ideal.map Algebra.TensorProduct.includeRight I) := by
-    have hcomp : e₂.toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom =
-        algebraMap (PowerSeries k) B := by
-      ext x
-      simp [e₂, Algebra.smul_def]
-    calc
-      Ideal.span ({algebraMap (PowerSeries k) B PowerSeries.X} : Set B) =
-          Ideal.map (algebraMap (PowerSeries k) B) I := by
-        simp only [I, Ideal.map_span, Set.image_singleton]
-      _ = Ideal.map e₂.toRingHom (Ideal.map Algebra.TensorProduct.includeRight I) := by
-        rw [← hcomp]
-        exact (Ideal.map_map Algebra.TensorProduct.includeRight.toRingHom
-          e₂.toRingHom).symm
-  let e₃ := Ideal.quotientEquivAlg
-    (Ideal.map Algebra.TensorProduct.includeRight I)
-    (Ideal.span ({algebraMap (PowerSeries k) B PowerSeries.X} : Set B)) e₂ hJ
-  exact (e₁.trans e₃).symm
+        (PowerSeries k ⧸ Ideal.span ({PowerSeries.X} : Set (PowerSeries k))) :=
+  (Ideal.quotientEquivAlgOfEq B (by rw [Ideal.map_span, Set.image_singleton])).trans
+    (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B (Ideal.span {PowerSeries.X}))
 
 /-- The `j`-th deformed equation after specializing the parameters along `φ`. -/
 private noncomputable def specializedEquation
@@ -566,7 +543,7 @@ private noncomputable def localizationAwayQuotientEquiv
   letI : IsLocalization.Away (algebraMap B (B ⧸ I) g) (C ⧸ J) := by
     change IsLocalization (Submonoid.powers (algebraMap B (B ⧸ I) g)) (C ⧸ J)
     rw [← Submonoid.map_powers]
-    exact IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+    exact IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
       (Submonoid.powers g) C I
   have hunit : IsUnit (algebraMap B (B ⧸ I) g) := by
     change IsUnit (Ideal.Quotient.mk I g)

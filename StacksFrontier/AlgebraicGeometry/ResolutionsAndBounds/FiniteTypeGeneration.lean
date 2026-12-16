@@ -333,21 +333,13 @@ theorem exists_generatedSubobject_restrict_isIso
     (fun i j f => generatedSubobjectRestrictDiagram_map_mono σ W i j f) hftcol
   exact ⟨J, isIso_of_comp_iso_eq e (IsColimit.comp_coconePointUniqueUpToIso_hom _ hcol J) hJ⟩
 
-/-- Restriction along an open immersion preserves quasi-coherence. -/
-lemma restrictFunctor_isQuasicoherent {Z : Scheme.{u}} (e : Y ⟶ Z) [IsOpenImmersion e]
-    (N : Z.Modules) [N.IsQuasicoherent] :
-    ((Scheme.Modules.restrictFunctor e).obj N).IsQuasicoherent :=
-  (SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback e).app N).symm
-    (Stacks.Modules.isQuasicoherent_pullback e N inferInstance)
-
 /-- A family of generating sections of a quasi-coherent module on an affine scheme, made of its
 global sections. -/
 noncomputable def generatingSectionsOfIsAffine [IsAffine Y] (N : Y.Modules)
     [N.IsQuasicoherent] : N.GeneratingSections := by
   have hoi : IsOpenImmersion Y.isoSpec.inv := IsOpenImmersion.of_isIso Y.isoSpec.inv
   have hqc : ((Scheme.Modules.restrictFunctor Y.isoSpec.inv).obj N).IsQuasicoherent :=
-    restrictFunctor_isQuasicoherent Y.isoSpec.inv N
+    Scheme.Modules.isQuasicoherent_restrictFunctor Y.isoSpec.inv N
   have hiso : IsIso ((Scheme.Modules.restrictFunctor Y.isoSpec.inv).obj N).fromTildeΓ :=
     (isQuasicoherent_iff_isIso_fromTildeΓ _).mp hqc
   refine Stacks.AlgebraicGeometry.CoherenceCriteria.generatingSectionsOfEquivalence

@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **The reduction modulo `ℓ` of `(j_! M)|_{X̄_k̄}` vanishes on every open subscheme of `X̄_k̄`
 disjoint from `X_k̄`**: `(j_! M)|_{X̄_k̄}` is the extension by zero of `M|_{X_k̄}` along the

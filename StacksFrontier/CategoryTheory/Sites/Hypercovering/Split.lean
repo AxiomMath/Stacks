@@ -409,14 +409,6 @@ private lemma truncatedDecompositionIndexEquiv_apply {r : ℕ}
   simp [truncatedDecompositionIndexEquiv, Equiv.trans_apply,
     truncatedComponentDecompositionEquiv_apply]
 
-private lemma truncatedHomMkEpi {r : ℕ} {a b : SimplexCategory.Truncated r}
-    (f : a.obj ⟶ b.obj) [Epi f] : Epi (ObjectProperty.homMk f : a ⟶ b) := by
-  refine ⟨?_⟩
-  intro Z g h gh
-  apply ObjectProperty.hom_ext (fun x : SimplexCategory => x.len ≤ r)
-  have gh' : f ≫ g.hom = f ≫ h.hom := congrArg (fun q => q.hom) gh
-  exact (cancel_epi f).1 gh'
-
 private structure ExtensionIndex (r : ℕ) (n : SimplexCategory) where
   vertex : SimplexCategory.Truncated r
   arrow : n ⟶ vertex.obj
@@ -775,8 +767,6 @@ private noncomputable def truncatedExtensionData {r : ℕ}
         rw [he]
         exact (extensionLowIndexEquiv K a).bijective
       · rintro ⟨⟨A⟩, x⟩
-        have : Epi (ObjectProperty.homMk A.arrow : a ⟶ A.vertex) :=
-          truncatedHomMkEpi A.arrow
         have hx := h (ObjectProperty.homMk A.arrow : a ⟶ A.vertex)
           ((truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.val)
         rwa [show (extensionLowHom K a).φ (⟨⟨A⟩, x⟩ :
@@ -1005,10 +995,6 @@ theorem truncated_components_of_epi_iff_components_of_degeneracy (r : ℕ)
           SimplexCategory.Truncated r)).op).φ i)) := by
   constructor
   · intro h n hn j i
-    have : Epi (ObjectProperty.homMk (SimplexCategory.σ j) :
-        (⟨SimplexCategory.mk (n + 1), hn⟩ : SimplexCategory.Truncated r) ⟶
-        (⟨SimplexCategory.mk n, Nat.le_of_succ_le hn⟩ :
-          SimplexCategory.Truncated r)) := truncatedHomMkEpi _
     exact h _ i
   · intro h m n φ hφ i
     rcases m with ⟨mobj, hm⟩

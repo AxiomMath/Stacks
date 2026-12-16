@@ -153,7 +153,7 @@ private lemma isPseudoCoherentFrom_restrictScalars_mvPolynomial_eval
       ext i
       · simpa only [RingHom.comp_apply, MvPolynomial.eval_C, MvPolynomial.algebraMap_eq,
           Algebra.algebraMap_self, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-          RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv] using
+          RingHom.coe_coe, AlgEquiv.coe_toRingEquiv] using
           ((MvPolynomial.isEmptyAlgEquiv R (Fin 0)).commutes i).symm
       · exact Fin.elim0 i
     rw [h]

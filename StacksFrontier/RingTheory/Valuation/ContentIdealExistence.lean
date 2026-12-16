@@ -115,7 +115,7 @@ private theorem smul_top_comap_ringEquiv_eq
     [Module R M] [Module S M] (e : R ≃+* S)
     (hsmul : ∀ (r : R) (x : M), r • x = (e r) • x) (I : Ideal R) :
     ∀ x, (x ∈ I • (⊤ : Submodule R M) ↔
-      x ∈ (I.comap e.symm) • (⊤ : Submodule S M)) := by
+      x ∈ (I.comap (e.symm : S →+* R)) • (⊤ : Submodule S M)) := by
   refine fun x => ⟨fun hx => ?_, fun hx => ?_⟩
   · refine Submodule.smul_induction_on hx ?_ fun _ _ => Submodule.add_mem _
     intro r hr m hm

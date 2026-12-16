@@ -139,15 +139,17 @@ theorem mem_span_nodalGen_zero_pow_of_mul_pow {h : R} [IsDomain (nodalChartRing 
       obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.1 hx1
       have hd' : nodalGen R h 1 * d ∈ Ideal.span {nodalGen R h 0 ^ p} := by
         obtain ⟨e, he⟩ := Ideal.mem_span_singleton'.1 hc
-        refine Ideal.mem_span_singleton'.2 ⟨e, ?_⟩
-        apply mul_left_cancel₀ hx
-        linear_combination he - nodalGen R h 1 * hd
+        refine Ideal.mem_span_singleton'.2 ⟨e, mul_left_cancel₀ hx ?_⟩
+        calc nodalGen R h 0 * (e * nodalGen R h 0 ^ p)
+            = e * nodalGen R h 0 ^ (p + 1) := by rw [mul_left_comm, ← pow_succ']
+          _ = nodalGen R h 1 ^ (q + 1) * c := he
+          _ = nodalGen R h 1 * (d * nodalGen R h 0) := by rw [hd, pow_succ', mul_assoc]
+          _ = nodalGen R h 0 * (nodalGen R h 1 * d) := by rw [mul_comm d, mul_left_comm]
       have hdp : d ∈ Ideal.span {nodalGen R h 0 ^ p} := ih 1 d (by simpa using hd')
       refine ihq c ?_
       obtain ⟨e, he⟩ := Ideal.mem_span_singleton'.1 hdp
       refine Ideal.mem_span_singleton'.2 ⟨e, ?_⟩
-      rw [← hd, ← he]
-      ring
+      rw [← hd, ← he, pow_succ, mul_assoc]
 
 section Normal
 

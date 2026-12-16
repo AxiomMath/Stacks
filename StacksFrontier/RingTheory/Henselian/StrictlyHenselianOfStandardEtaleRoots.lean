@@ -240,7 +240,7 @@ theorem exists_comap_eq_of_not_isNilpotent {A : Type u} [CommRing A] (P : Standa
     · rw [key]
       refine isUnit_iff_ne_zero.mpr ?_
       rwa [Ne, Ideal.algebraMap_residueField_eq_zero]
-  refine ⟨RingHom.ker (P.lift x hx), RingHom.ker_isPrime _, ?_⟩
+  refine ⟨RingHom.ker (P.lift x hx : P.Ring →+* T), RingHom.ker_isPrime _, ?_⟩
   have hcomp : (P.lift x hx : P.Ring →+* T).comp (algebraMap A P.Ring) =
       ((algebraMap B T).comp (algebraMap K B)).comp (algebraMap A K) :=
     (P.lift x hx).comp_algebraMap

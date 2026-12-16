@@ -55,7 +55,7 @@ public theorem constantCoeff_eq_one_of_toZModPow {ℓ : ℕ} [Fact ℓ.Prime] {c
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_map] at h
     rw [map_one, ← h, coeff_zero_eq_constantCoeff_apply]
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 

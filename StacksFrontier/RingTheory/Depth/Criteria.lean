@@ -96,21 +96,13 @@ private theorem isWeaklyRegular_cons_of_smul_eq_self {a : R} (ha : ∀ m : M, a 
       ha x ▸ Submodule.smul_mem_pointwise_smul x a ⊤ Submodule.mem_top
   exact .cons hreg (isWeaklyRegular_of_subsingleton _)
 
-/-- Nakayama's lemma in the form used here: if `N` is a finitely generated submodule with
-`N ≤ I • N`, then some element of `I` acts on `N` as the identity. -/
-private theorem exists_mem_and_smul_eq_self_of_fg_of_le_smul (I : Ideal R) (N : Submodule R M)
-    (hn : N.FG) (hin : N ≤ I • N) : ∃ a ∈ I, ∀ n ∈ N, a • n = n := by
-  obtain ⟨r, hr, hrN⟩ := Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul I N hn hin
-  refine ⟨1 - r, by simpa only [neg_sub] using (Ideal.neg_mem_iff I).mpr hr, fun n hn => ?_⟩
-  rw [sub_smul, one_smul, hrN n hn, sub_zero]
-
 /-- If `I • M = M` for a finite `R`-module `M`, then `I` contains weakly `M`-regular sequences
 of every length, so the supremum of their lengths is `⊤`. -/
 private theorem iSup_isWeaklyRegular_length_eq_top_of_smul_top_eq_top [Module.Finite R M]
     (I : Ideal R) (h : I • (⊤ : Submodule R M) = ⊤) :
     ⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ IsWeaklyRegular M rs}, (rs.length : ℕ∞) = ⊤ := by
   obtain ⟨a, haI, ha⟩ :=
-    exists_mem_and_smul_eq_self_of_fg_of_le_smul I ⊤ Module.Finite.fg_top h.ge
+    Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul I ⊤ Module.Finite.fg_top h.ge
   refine ENat.eq_top_iff_forall_ge.mpr fun n => ?_
   have hmem : List.replicate (n + 1) a ∈
       {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ IsWeaklyRegular M rs} := by

@@ -141,13 +141,12 @@ theorem exists_isRegular_ker_chartAugmentation_eq_span
     Stacks.Divisors.isRegular_ringEquiv Φ (Polynomial.monic_X_sub_C c).isRegular, ?_⟩
   have hker : RingHom.ker ψ = Ideal.span {Polynomial.X - Polynomial.C c} := by
     rw [hψ, Polynomial.ker_evalRingHom]
-  have hε : (chartAugmentation B S hS W F V).hom = ψ.comp Φ.symm.toRingHom := by
+  have hε : (chartAugmentation B S hS W F V).hom = ψ.comp (Φ.symm : _ →+* _) := by
     ext a
     change _ = (chartAugmentation B S hS W F V).hom (Φ (Φ.symm a))
     rw [RingEquiv.apply_symm_apply]
-  rw [hε, ← RingHom.comap_ker, hker]
-  change Ideal.comap Φ.symm _ = _
-  rw [Ideal.comap_symm, Ideal.map_span, Set.image_singleton]
+  rw [hε, ← RingHom.comap_ker, hker, Ideal.comap_symm, Ideal.map_span, Set.image_singleton,
+    RingHom.coe_coe]
 
 /-- **In rank one the zero section of a trivialized chart is an effective Cartier divisor.** -/
 theorem isEffectiveCartierDivisor_ker_toScheme_map_vectorBundleChartZeroSection

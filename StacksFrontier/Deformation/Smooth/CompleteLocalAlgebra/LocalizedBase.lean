@@ -357,7 +357,7 @@ private theorem formallySmoothNAdic_iff_comp_codomainRingEquiv
       RingHom.FormallySmoothNAdic.{max u v w} (e.toRingHom.comp φ) n := by
   have hmem : ∀ k x, x ∈ Ideal.comap e n ^ k ↔ e x ∈ n ^ k := fun k x => by
     rw [← Ideal.apply_mem_of_equiv_iff (f := e), Ideal.map_pow,
-      Ideal.map_comap_of_surjective e e.surjective n]
+      Ideal.map_comap_of_surjective (e : B →+* C) e.surjective n]
   constructor
   · intro h E _ J hJ f ψ hcomm ⟨k, hk, hpow⟩
     let ψB := ψ.comp e.toRingHom

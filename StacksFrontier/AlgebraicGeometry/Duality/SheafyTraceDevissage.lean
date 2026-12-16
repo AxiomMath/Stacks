@@ -213,12 +213,6 @@ def comparisonInverseCommShift :
 
 attribute [local instance] comparisonInverseCommShift
 
-/-- Shifts on the derived category are additive, for any model of the derived category. -/
-private theorem shiftFunctor_additive_derivedCategory {C : Type*} [Category C] [Abelian C]
-    (h : HasDerivedCategory C) (n : ℤ) : (shiftFunctor (@DerivedCategory C _ _ h) n).Additive := by
-  let := h
-  infer_instance
-
 /-- The comparison from the locally small model to the standard model is exact. -/
 theorem comparisonInverse_isTriangulated :
     letI : ∀ n : ℤ, (shiftFunctor (@DerivedCategory Z.Modules _ _
@@ -228,8 +222,10 @@ theorem comparisonInverse_isTriangulated :
         (HasDerivedCategory.standard Z.Modules)) n).Additive := by
       let := HasDerivedCategory.standard Z.Modules; infer_instance
     (StacksDraft.DerivedModel.schemeModulesComparison Z).inverse.IsTriangulated := by
-  have := shiftFunctor_additive_derivedCategory (Scheme.Modules.hasDerivedCategory Z)
-  have := shiftFunctor_additive_derivedCategory (HasDerivedCategory.standard Z.Modules)
+  have : ∀ n : ℤ, (shiftFunctor (@DerivedCategory Z.Modules _ _
+      (Scheme.Modules.hasDerivedCategory Z)) n).Additive := fun _ => inferInstance
+  have : ∀ n : ℤ, (shiftFunctor (@DerivedCategory Z.Modules _ _
+      (HasDerivedCategory.standard Z.Modules)) n).Additive := fun _ => inferInstance
   exact Functor.isTriangulated_of_precomp_iso
     (Localization.Lifting.iso
       (@DerivedCategory.Qh Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
@@ -356,7 +352,8 @@ theorem bijective_traceHomMap_of_isProper [IsProper f] [IsNoetherian X] [IsNoeth
       adj K M L.obj) := by
   obtain ⟨ι', Gen, hGc, hG⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory X
   have := Stacks.Duality.DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
-  have := shiftFunctor_additive_derivedCategory (Scheme.Modules.hasDerivedCategory X)
+  have : ∀ n : ℤ, (shiftFunctor (@DerivedCategory X.Modules _ _
+      (Scheme.Modules.hasDerivedCategory X)) n).Additive := fun _ => inferInstance
   have : ∀ n : ℤ, (shiftFunctor (QCohLS X) n).Additive := by
     let := Scheme.Modules.hasDerivedCategory X
     infer_instance

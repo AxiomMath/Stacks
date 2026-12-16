@@ -223,13 +223,6 @@ private theorem adicCompletionMapLinearMap_surjective {R S T : Type*} [CommRing 
   rw [(adicCompletionLinearEquivMap I S).symm_apply_apply, hx]
   exact (adicCompletionLinearEquivMap I T).apply_symm_apply y
 
-/-- An element of an adic completion is determined by its images in the quotient rings. -/
-private theorem completion_ext {R : Type*} [CommRing R] (I : Ideal R)
-    {x y : AdicCompletion I R} (h : ∀ n, AdicCompletion.evalₐ I n x =
-      AdicCompletion.evalₐ I n y) : x = y := by
-  refine AdicCompletion.ext fun n ↦ ?_
-  exact (Ideal.quotientEquivAlgOfEq R (by simp : I ^ n • (⊤ : Ideal R) = I ^ n)).injective (h n)
-
 /-- The map induced by an algebra homomorphism on the `n`-th stage of the adic completion for an
 extended ideal. -/
 private def completionQuotientMap {R S T : Type*} [CommRing R] [CommRing S]
@@ -303,7 +296,7 @@ private theorem completionRingMap_algebraMap
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] (I : Ideal R) (f : S →ₐ[R] T) (s : S) :
     completionRingMap I f (algebraMap S _ s) = algebraMap T _ (f s) := by
-  apply completion_ext
+  apply AdicCompletion.ext_evalₐ
   intro n
   rw [eval_completionRingMap]
   simp only [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
@@ -315,7 +308,7 @@ private theorem completionRingMap_id
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (I : Ideal R)
     (x : AdicCompletion (I.map (algebraMap R S)) S) :
     completionRingMap I (AlgHom.id R S) x = x := by
-  apply completion_ext
+  apply AdicCompletion.ext_evalₐ
   intro n
   rw [eval_completionRingMap]
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ _ n x)
@@ -440,7 +433,7 @@ private theorem tensorStageProjection_compatible (I : Ideal A) (J : Ideal C)
     {m n : ℕ} (h : J ^ n ≤ J ^ m) (x : tensorDoubleLimit (B := B) I J) :
     tensorStageRingMap I J h (tensorStageProjection I J n x) =
       tensorStageProjection I J m x := by
-  apply completion_ext
+  apply AdicCompletion.ext_evalₐ
   intro i
   rw [tensorStageRingMap, eval_completionRingMap, eval_tensorStageProjection,
     tensorQuotientPowEquiv_right, eval_tensorStageProjection]
@@ -491,7 +484,7 @@ private theorem tensorStageProjection_ofStages (I : Ideal A) (J : Ideal C)
     (x : ∀ n, tensorStage (B := B) I J n)
     (hx : ∀ m n (h : J ^ n ≤ J ^ m), tensorStageRingMap I J h (x n) = x m) (n : ℕ) :
     tensorStageProjection I J n (tensorDoubleOfStages I J x hx) = x n := by
-  apply completion_ext
+  apply AdicCompletion.ext_evalₐ
   intro m
   rw [eval_tensorStageProjection]
   exact (tensorQuotientPowEquiv I m).apply_symm_apply _
@@ -502,7 +495,7 @@ private theorem tensorStageRingMap_comp (I : Ideal A) (J : Ideal C)
     (x : tensorStage (B := B) I J n) :
     tensorStageRingMap I J h' (tensorStageRingMap I J h x) =
       tensorStageRingMap I J (h.trans h') x := by
-  apply completion_ext
+  apply AdicCompletion.ext_evalₐ
   intro i
   simp only [tensorStageRingMap, eval_completionRingMap]
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ _ i x)
@@ -551,7 +544,7 @@ private theorem completionRingMap_eq_linearMap
     [Algebra R S] [Algebra R T] (I : Ideal R) (f : S →ₐ[R] T)
     (x : AdicCompletion (I.map (algebraMap R S)) S) :
     completionRingMap I f x = adicCompletionMapLinearMap I f x := by
-  apply completion_ext
+  apply AdicCompletion.ext_evalₐ
   intro n
   rw [eval_completionRingMap]
   change completionQuotientMap I f n (Ideal.quotientEquivAlgOfEq S (by simp) (x.val n)) =
@@ -650,7 +643,7 @@ private theorem flat_of_tensorDoubleLimit
   let p (n : ℕ) : T →ₐ[C] tensorStage (B := B) I J n :=
     { __ := (tensorStageProjection I J n).comp e.toRingHom
       commutes' := fun c ↦ by
-        apply completion_ext
+        apply AdicCompletion.ext_evalₐ
         intro m
         change AdicCompletion.evalₐ _ m
           (tensorStageProjection I J n (e (algebraMap C T c))) = _

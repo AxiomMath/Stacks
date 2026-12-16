@@ -107,15 +107,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The precoverage of jointly surjective families of morphisms with a property stable under
-composition is stable under composition.
-
-This is stated for a variable morphism property on purpose.  At the fixed property
-`AlgebraicGeometry.Etale` the instance of Mathlib behind it fails to apply, because unifying the
-class-valued `AlgebraicGeometry.Etale` with the morphism-property argument of that instance is a
-unification of two terms which are definitionally equal and differ in binder information. -/
-private alias schemePrecoverage_isStableUnderComposition := schemePrecoverage_stableUnderComposition
-
 /-- A family of morphisms of schemes is an étale covering family exactly when it is jointly
 surjective with étale members.
 
@@ -148,7 +139,7 @@ theorem Scheme.etalePrecoverage_isStableUnderComposition :
     (inferInstance : MorphismProperty.IsMultiplicative
       (@Etale : MorphismProperty Scheme.{u})).toIsStableUnderComposition
   unfold Scheme.etalePrecoverage
-  exact schemePrecoverage_isStableUnderComposition _
+  exact schemePrecoverage_stableUnderComposition _
 
 /-- **The chosen étale precoverage of a big fppf site is the étale precoverage of schemes
 restricted along its inclusion.**  The size bound on the index types of the chosen families

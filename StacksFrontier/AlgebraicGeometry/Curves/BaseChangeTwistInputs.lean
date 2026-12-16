@@ -236,6 +236,7 @@ include hp
 omit [Field K] [Algebra k K] hp [IsProper f] in
 /-- A smooth curve over a separably closed field is geometrically integral. -/
 theorem geometricallyIntegral_of_isCurve_of_isSepClosed : GeometricallyIntegral f :=
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   have : GeometricallyReduced f := geometricallyReduced_of_smooth f
@@ -284,6 +285,7 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) :=
     isIso_globalSections_of_geometricallyIntegral K f'
   -- an ample module on `X`, and its pullback to `X_K`
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨A, hAinv, hAamp⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X hdimX
   have := hAinv
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property A :=

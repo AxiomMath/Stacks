@@ -89,7 +89,7 @@ theorem bijective_sectionsBaseChange_formalPullback
   have hIt : chartSectionIdeal B S hS F hF 𝓘 W ^ t ≤
       Ideal.map (chartRestrict (hF := hF) f) (chartSectionIdeal B S hS F hF 𝓘 U ^ t) := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' (chartIdeal_le_map_chartRestrict B S hS F hF 𝓘 f
+    exact pow_le_pow_left (chartIdeal_le_map_chartRestrict B S hS F hF 𝓘 f
       (hIcart U W hU.1 hW.1 f).2) t
   have hbcE : ∀ n : ℕ, Function.Bijective (sectionsBaseChange (E.obj (op n)) f) := fun n =>
     isCartesianOnAffineCharts_of_isCoherentAdicSystem B S hS F hF 𝓘 hE n U W hU.1 hW.1 f

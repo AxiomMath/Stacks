@@ -236,6 +236,7 @@ theorem ringKrullDim_stalk_prod_add_ringKrullDim_stalk [IsVariety k f]
   have hformX := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X gX ξ
   have hB2M := topologicalKrullDimAt_pullback k (iV ≫ f) (iW ≫ f) pt
   rw [hptfst, hptsnd] at hB2M
+  have := ‹IsVariety k f›.toIsIntegral
   have hdimX : topologicalKrullDim X = topologicalKrullDimAt X ξ :=
     topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X gX ξ
   rw [htQ] at hformQ

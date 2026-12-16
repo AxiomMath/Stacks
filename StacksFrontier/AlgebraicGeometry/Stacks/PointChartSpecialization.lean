@@ -106,7 +106,6 @@ theorem nonempty_iso_obj_of_isHomLift {V : BigFppfOver B S hS} {y₀ : 𝒳.val.
     simp only [m', Functor.map_comp, h2, Functor.comp_map] at h1 ⊢
     rw [h1]
     simp [β]
-    rfl
   exact ⟨Stacks.RepresentableMorphism.ClassifyingFunctor.vertIso 𝒳.val.val.p 𝒳.val.property a m m'
     inferInstance inferInstance⟩
 

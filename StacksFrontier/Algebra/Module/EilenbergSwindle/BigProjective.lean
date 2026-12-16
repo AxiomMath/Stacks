@@ -362,7 +362,7 @@ private theorem dual_mem_ideal_smul_top {R P : Type*} [CommRing R]
   have hsx : sec x ∈ Finsupp.submodule (fun _ : P => I) := by
     rw [Finsupp.mem_submodule_iff]
     intro i
-    exact h ((Finsupp.lapply i) ∘ₗ sec)
+    exact h (FunLike.evalLinearMap R (P →₀ R) i ∘ₗ sec)
   have heq : Finsupp.submodule (fun _ : P => I) =
       I • (⊤ : Submodule R (P →₀ R)) := by
     calc

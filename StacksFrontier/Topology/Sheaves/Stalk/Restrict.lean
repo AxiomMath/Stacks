@@ -67,7 +67,6 @@ lemma stalkRestrictIso_naturality (P Q : TopCat.Presheaf C X) (φ : P ⟶ Q)
     TopCat.Presheaf.stalkFunctor_map_germ]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A morphism of presheaves on `X` induces an isomorphism on the stalk at `u ∈ U` of the naive
 restrictions to `U` exactly when it induces one on the stalk at `j u`. -/
 lemma isIso_stalkFunctor_map_whiskerLeft_iff (P Q : TopCat.Presheaf C X) (φ : P ⟶ Q)

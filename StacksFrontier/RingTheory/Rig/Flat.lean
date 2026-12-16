@@ -98,7 +98,7 @@ public theorem RingHom.isAdic_map_of_isAdic {A B : Type*} [CommRing A] [CommRing
     refine Ideal.isOpen_of_isOpen_subideal (U := (J.map f) ^ (m * n)) ?_
       ((isAdic_iff.mp hJmap).1 (m * n))
     calc (J.map f) ^ (m * n) = ((J.map f) ^ m) ^ n := by rw [pow_mul]
-      _ ≤ (I.map f) ^ n := pow_le_pow_left' hpow n
+      _ ≤ (I.map f) ^ n := pow_le_pow_left hpow n
   · obtain ⟨m, -, hm⟩ := hJmap.hasBasis_nhds_zero.mem_iff.mp hU
     obtain ⟨n, hn⟩ := hI.exists_pow_le hJ m
     refine ⟨n, Set.Subset.trans (SetLike.coe_subset_coe.mpr ?_) hm⟩

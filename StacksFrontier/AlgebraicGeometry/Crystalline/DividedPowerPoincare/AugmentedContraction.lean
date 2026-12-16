@@ -561,7 +561,7 @@ private theorem dpSectorMap_differential (K : W →₀ ℕ) (n : ℕ)
 
 private def sectorFunctional (K : W →₀ ℕ) : Module.Dual A (K.support →₀ A) :=
   if h : K.support.Nonempty then
-    Finsupp.lapply (⟨h.choose, h.choose_spec⟩ : K.support)
+    FunLike.evalLinearMap A (K.support →₀ A) (⟨h.choose, h.choose_spec⟩ : K.support)
   else 0
 
 private theorem sectorFunctional_vector (K : W →₀ ℕ) (hK : K.support.Nonempty) :

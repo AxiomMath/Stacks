@@ -94,6 +94,7 @@ which the regular module is a compact generator and at which `ModuleCat.{u}` has
 open CategoryTheory CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
+open Algebra.TensorProduct (includeLeftRingHom includeRightRingHom)
 
 universe u w
 
@@ -208,26 +209,16 @@ variable {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
   [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
   [HasDerivedCategory.{w} (ModuleCat.{u} R')]
 
-/-- The right tensor inclusion `R' → A ⊗_R R'`, as a ring homomorphism. -/
-abbrev includeRightRingHom (R A R' : Type u) [CommRing R] [CommRing A] [CommRing R']
-    [Algebra R A] [Algebra R R'] : R' →+* A ⊗[R] R' :=
-  (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := R')).toRingHom
-
-/-- The left tensor inclusion `A → A ⊗_R R'`, as a ring homomorphism. -/
-abbrev includeLeftRingHom (R A R' : Type u) [CommRing R] [CommRing A] [CommRing R']
-    [Algebra R A] [Algebra R R'] : A →+* A ⊗[R] R' :=
-  (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := R')).toRingHom
-
 /-- **The `A ⊗_R R'`-valued cohomology functor, read over `R'`, is the cohomology of the derived
 base change.** The two are the same object with the same maps: only the action is forgotten. -/
 def baseChangeCohomologyFunctorRestrictIso (n : ℤ) :
     baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeRightRingHom R A R') ≅
+        ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R) (A := A) (B := R')) ≅
       derivedBaseChangeFunctor (R := R) (A := A) (R' := R') ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} R') n :=
   NatIso.ofComponents
     (fun K => (AddEquiv.toLinearEquiv
-      (M := (ModuleCat.restrictScalars.{u} (includeRightRingHom R A R')).obj
+      (M := (ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R) (A := A) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R') K n))
       (M₂ := baseChangeCohomologyOverBase (R := R) (R' := R') K n)
       (AddEquiv.refl _)
@@ -241,9 +232,10 @@ theorem isHomological_baseChangeCohomologyFunctor (n : ℤ) :
     (baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n).IsHomological := by
   have h := isHomological_derivedBaseChangeHomology (R := R) (A := A) (R' := R') n
   have : (baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-      ModuleCat.restrictScalars.{u} (includeRightRingHom R A R')).IsHomological :=
+      ModuleCat.restrictScalars.{u}
+        (includeRightRingHom (R := R) (A := A) (B := R'))).IsHomological :=
     Functor.IsHomological.of_iso (baseChangeCohomologyFunctorRestrictIso n).symm
-  exact isHomological_of_restrictScalars (includeRightRingHom R A R') _
+  exact isHomological_of_restrictScalars (includeRightRingHom (R := R) (A := A) (B := R')) _
 
 end Over
 
@@ -261,10 +253,11 @@ theorem preservesColimitsOfShape_baseChangeCohomologyFunctor (J : Type u) (n : �
   have h := preservesColimitsOfShape_derivedBaseChangeHomology (R := R) (A := A) (R' := R') J n
   have : PreservesColimitsOfShape (Discrete J)
       (baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeRightRingHom R A R')) :=
+        ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R) (A := A) (B := R'))) :=
     (preservesColimitsOfShape_iff_of_natIso
       (baseChangeCohomologyFunctorRestrictIso (R := R) (A := A) (R' := R') n)).2 h
-  exact preservesColimitsOfShape_of_restrictScalars (includeRightRingHom R A R') _
+  exact preservesColimitsOfShape_of_restrictScalars
+    (includeRightRingHom (R := R) (A := A) (B := R')) _
 
 end OverColimits
 
@@ -396,17 +389,17 @@ up to the comparison of the two readings over `R`. -/
 def baseChangeCohomologyRestrictNatTrans (n : ℤ) :
     (ModuleCat.restrictScalars.{u} (algebraMap A A₂)).mapDerivedCategory ⋙
         baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-          ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R') ⟶
+          ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R')) ⟶
       baseChangeCohomologyFunctor (R := R) (A := A₂) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R') ⋙
+        ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R')) ⋙
           ModuleCat.restrictScalars.{u} (algebraMap A A₂) where
   app L :=
     ModuleCat.ofHom
-      (X := (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+      (X := (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R')
           ((ModuleCat.restrictScalars.{u} (algebraMap A A₂)).mapDerivedCategory.obj L) n))
       (Y := (ModuleCat.restrictScalars.{u} (algebraMap A A₂)).obj
-        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).obj
+        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))).obj
           (baseChangeCohomology (R := R) (R' := R') L n)))
       { toFun := fun x =>
           (baseChangeCohomologyRestrictMap (R := R) (A := A) (A₂ := A₂) (R' := R') n L).hom x
@@ -509,7 +502,7 @@ base-change cohomology is the one the left tensor factor of `A ⊗_R R'` provide
 def localizedBaseChangeCohomologyFunctor (n : ℤ) :
     DerivedCategory (ModuleCat.{u} A) ⥤ ModuleCat.{u} A₂ :=
   baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-    ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R') ⋙
+    ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R')) ⋙
       ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)
 
 /-- `K ↦ H^n(((K ⊗ᴸ_A A₂)|_R) ⊗ᴸ_R R')`, the right-hand side of (L), read as an `A₂`-module
@@ -518,7 +511,7 @@ def baseChangeCohomologyExtendFunctor (n : ℤ) :
     DerivedCategory (ModuleCat.{u} A) ⥤ ModuleCat.{u} A₂ :=
   (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor ⋙
     baseChangeCohomologyFunctor (R := R) (A := A₂) (R' := R') n ⋙
-      ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')
+      ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))
 
 /-- The derived change-of-rings adjunction of [stacks 0GMT] at the model computed by K-flat
 resolutions: derived extension of scalars along `A → A₂` is left adjoint to derived restriction
@@ -537,12 +530,12 @@ change-of-rings adjunction, read through base-change cohomology and then identif
 base-change cohomology taken over `A₂`. -/
 def baseChangeCohomologyUnitNatTrans (n : ℤ) :
     baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R') ⟶
+        ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R')) ⟶
       baseChangeCohomologyExtendFunctor (R := R) (A := A) (A₂ := A₂) (R' := R') n ⋙
         ModuleCat.restrictScalars.{u} (algebraMap A A₂) :=
   Functor.whiskerRight (derivedExtendRestrictAdjunction (A := A) (A₂ := A₂)).unit
       (baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')) ≫
+        ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))) ≫
     Functor.whiskerLeft (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor
       (baseChangeCohomologyRestrictNatTrans (R := R) (A := A) (A₂ := A₂) (R' := R') n)
 
@@ -570,7 +563,7 @@ theorem isHomological_localizedBaseChangeCohomologyFunctor
   let := ModuleCat.preservesFiniteLimits_extendScalars_of_flat hflat
   have := isHomological_baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n
   exact isHomological_comp_of_exact (baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n)
-    (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R') ⋙
+    (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R')) ⋙
       ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂))
 
 omit [Algebra R A] [IsScalarTower R A A₂] in
@@ -582,12 +575,14 @@ theorem isHomological_baseChangeCohomologyExtendFunctor (n : ℤ) :
   let := (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).isTriangulated
   have := isHomological_baseChangeCohomologyFunctor (R := R) (A := A₂) (R' := R') n
   have : (baseChangeCohomologyFunctor (R := R) (A := A₂) (R' := R') n ⋙
-      ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).IsHomological :=
+      ModuleCat.restrictScalars.{u}
+        (includeLeftRingHom (R := R) (A := A₂) (B := R'))).IsHomological :=
     isHomological_comp_of_exact _ _
   exact inferInstanceAs
     (((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor ⋙
       baseChangeCohomologyFunctor (R := R) (A := A₂) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).IsHomological)
+        ModuleCat.restrictScalars.{u}
+          (includeLeftRingHom (R := R) (A := A₂) (B := R'))).IsHomological)
 
 /-- Restriction of scalars along a ring homomorphism preserves coproducts. -/
 private theorem preservesColimitsOfShape_restrictScalars_discrete {S T : Type u} [Ring S]
@@ -607,13 +602,14 @@ theorem preservesColimitsOfShape_localizedBaseChangeCohomologyFunctor (J : Type 
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)) :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A A₂)).leftAdjoint_preservesColimits
-  let := preservesColimitsOfShape_restrictScalars_discrete (includeLeftRingHom R A R') J
+  let := preservesColimitsOfShape_restrictScalars_discrete
+    (includeLeftRingHom (R := R) (A := A) (B := R')) J
   let : PreservesColimitsOfShape (Discrete J)
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)) :=
     hext.preservesColimitsOfShape
   exact inferInstanceAs (PreservesColimitsOfShape (Discrete J)
     (baseChangeCohomologyFunctor (R := R) (A := A) (R' := R') n ⋙
-      ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R') ⋙
+      ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R')) ⋙
         ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)))
 
 omit [Algebra R A] [IsScalarTower R A A₂] in
@@ -628,11 +624,12 @@ theorem preservesColimitsOfShape_baseChangeCohomologyExtendFunctor (J : Type u) 
   let : PreservesColimitsOfShape (Discrete J)
       (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor :=
     hder.preservesColimitsOfShape
-  let := preservesColimitsOfShape_restrictScalars_discrete (includeLeftRingHom R A₂ R') J
+  let := preservesColimitsOfShape_restrictScalars_discrete
+    (includeLeftRingHom (R := R) (A := A₂) (B := R')) J
   exact inferInstanceAs (PreservesColimitsOfShape (Discrete J)
     ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor ⋙
       baseChangeCohomologyFunctor (R := R) (A := A₂) (R' := R') n ⋙
-        ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')))
+        ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))))
 
 /-- **The two readings of a module in degree `d` over the two algebras.** For `N` an
 `A₂`-module, the derived base change of `N|_A` placed in degree `d` is the derived base change of
@@ -732,7 +729,7 @@ theorem baseChangeCohomologyUnitNatTrans_app_includeRight_smul (n : ℤ)
     (K : DerivedCategory (ModuleCat.{u} A)) (r : R')
     (m : baseChangeCohomology (R := R) (R' := R') K n) :
     ((baseChangeCohomologyUnitNatTrans (R := R) (A := A) (A₂ := A₂) (R' := R') n).app K).hom
-        (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+        (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
             (baseChangeCohomology (R := R) (R' := R') K n) from
           (Algebra.TensorProduct.includeRight r : A ⊗[R] R') • m) =
       (Algebra.TensorProduct.includeRight r : A₂ ⊗[R] R') •
@@ -740,14 +737,15 @@ theorem baseChangeCohomologyUnitNatTrans_app_includeRight_smul (n : ℤ)
             ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor.obj K) n from
           ((baseChangeCohomologyUnitNatTrans (R := R) (A := A) (A₂ := A₂) (R' := R') n).app
               K).hom
-            (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+            (show (ModuleCat.restrictScalars.{u}
+                (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
               (baseChangeCohomology (R := R) (R' := R') K n) from m)) := by
   set L := (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor.obj K with hL
   set v := baseChangeCohomologyMap (R := R) (R' := R') n
     ((derivedExtendRestrictAdjunction (A := A) (A₂ := A₂)).unit.app K) with hv
   have hcomp : ∀ z : baseChangeCohomology (R := R) (R' := R') K n,
       ((baseChangeCohomologyUnitNatTrans (R := R) (A := A) (A₂ := A₂) (R' := R') n).app K).hom
-          (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+          (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
             (baseChangeCohomology (R := R) (R' := R') K n) from z) =
         (baseChangeCohomologyRestrictMap (R := R) (A := A) (A₂ := A₂) (R' := R') n L).hom
           (show baseChangeCohomologyOverBase (R := R) (R' := R')
@@ -766,10 +764,11 @@ theorem localizedBaseChangeCohomologyComparison_app_includeRight_smul (n : ℤ)
     ((localizedBaseChangeCohomologyComparison (R := R) (A := A) (A₂ := A₂) (R' := R')
             n).app K).hom
         (x • (show (ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)).obj
-            ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+            ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
               (baseChangeCohomology (R := R) (R' := R') K n)) from
           (1 : A₂) ⊗ₜ[A, algebraMap A A₂]
-            (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+            (show (ModuleCat.restrictScalars.{u}
+                (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
               (baseChangeCohomology (R := R) (R' := R') K n) from
               (Algebra.TensorProduct.includeRight r : A ⊗[R] R') • m))) =
       (Algebra.TensorProduct.includeRight r : A₂ ⊗[R] R') •
@@ -778,17 +777,20 @@ theorem localizedBaseChangeCohomologyComparison_app_includeRight_smul (n : ℤ)
           ((localizedBaseChangeCohomologyComparison (R := R) (A := A) (A₂ := A₂) (R' := R')
                 n).app K).hom
             (x • (show (ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)).obj
-                ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+                ((ModuleCat.restrictScalars.{u}
+                    (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
                   (baseChangeCohomology (R := R) (R' := R') K n)) from
               (1 : A₂) ⊗ₜ[A, algebraMap A A₂]
-                (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+                (show (ModuleCat.restrictScalars.{u}
+                    (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
                   (baseChangeCohomology (R := R) (R' := R') K n) from m)))) := by
-  have hgen : ∀ z : (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+  have hgen : ∀ z : (ModuleCat.restrictScalars.{u}
+        (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R') K n),
       ((localizedBaseChangeCohomologyComparison (R := R) (A := A) (A₂ := A₂) (R' := R')
               n).app K).hom
           (x • (show (ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)).obj
-              ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+              ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
                 (baseChangeCohomology (R := R) (R' := R') K n)) from
             (1 : A₂) ⊗ₜ[A, algebraMap A A₂] z)) =
         (Algebra.TensorProduct.includeLeft (R := R) (S := R) x : A₂ ⊗[R] R') •
@@ -810,7 +812,7 @@ theorem isZero_localizedBaseChangeCohomologyFunctor_single (d n : ℤ) (hdn : d 
     IsZero ((localizedBaseChangeCohomologyFunctor (R := R) (A := A) (A₂ := A₂) (R' := R') n).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A))) := by
   change IsZero ((ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)).obj
-    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
       (baseChangeCohomology (R := R) (R' := R')
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A)) n)))
   refine CategoryTheory.Functor.map_isZero _ (CategoryTheory.Functor.map_isZero _ ?_)
@@ -825,7 +827,8 @@ omit [Algebra R A] [IsScalarTower R A A₂] in
 theorem isZero_baseChangeCohomologyExtendFunctor_single (d n : ℤ) (hdn : d < n) :
     IsZero ((baseChangeCohomologyExtendFunctor (R := R) (A := A) (A₂ := A₂) (R' := R') n).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A))) := by
-  change IsZero ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).obj
+  change IsZero ((ModuleCat.restrictScalars.{u}
+      (includeLeftRingHom (R := R) (A := A₂) (B := R'))).obj
     (baseChangeCohomology (R := R) (R' := R')
       ((totalDerivedExtensionScalars.{u, u, u, u, u} (algebraMap A A₂)).functor.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A))) n))
@@ -902,12 +905,12 @@ theorem smul_comp_towerBaseIso (a₂ : A₂) :
 /-- **The left-hand side of (L) at the regular module in degree `d` is `A₂ ⊗_A Tor`.** This is
 the `A`-linear identification of its source with `Tor_i^R(R', A)`. -/
 def generatorSourceHom (d n : ℤ) (i : ℕ) (h : n + (i : ℤ) = d) :
-    (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+    (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R')
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A)) n) ⟶
       torModule R A R' i :=
   ModuleCat.ofHom
-    (X := (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+    (X := (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
       (baseChangeCohomology (R := R) (R' := R')
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A)) n))
     (Y := torModule R A R' i)
@@ -964,12 +967,12 @@ instance isIso_generatorSourceHom (d n : ℤ) (i : ℕ) (h : n + (i : ℤ) = d) 
 degree `d`: from the base-change cohomology of the regular `A₂`-module in degree `d` to
 `Tor_i^R(R', A₂)`, as `A₂`-modules. -/
 def generatorTargetHom₀ (d n : ℤ) (i : ℕ) (h : n + (i : ℤ) = d) :
-    (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).obj
+    (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R')
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A₂) d).obj (ModuleCat.of A₂ A₂)) n) ⟶
       torModule R A₂ R' i :=
   ModuleCat.ofHom
-    (X := (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).obj
+    (X := (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))).obj
       (baseChangeCohomology (R := R) (R' := R')
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A₂) d).obj (ModuleCat.of A₂ A₂)) n))
     (Y := torModule R A₂ R' i)
@@ -1081,12 +1084,12 @@ instance isIso_generatorTargetHom₀ (d n : ℤ) (i : ℕ) (h : n + (i : ℤ) = 
 /-- **The right-hand side of (L) at the regular module in degree `d` is `Tor_i^R(R', A₂)`**, as
 `A₂`-modules. -/
 def generatorTargetHom (d n : ℤ) (i : ℕ) (h : n + (i : ℤ) = d) :
-    (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).obj
+    (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R')
           ((totalDerivedExtensionScalars.{u, u, u, u, u} (algebraMap A A₂)).functor.obj
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) d).obj (ModuleCat.of A A))) n) ⟶
       torModule R A₂ R' i :=
-  (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).map
+  (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))).map
       (baseChangeCohomologyMap (R := R) (A := A₂) (R' := R') n
         (singleRegularExtendIso (A := A) (A₂ := A₂) d).hom) ≫
     generatorTargetHom₀ (R := R) (A := A) (A₂ := A₂) (R' := R') d n i h
@@ -1206,9 +1209,9 @@ theorem isIso_localizedBaseChangeCohomologyComparison
 def localizedBaseChangeCohomologyIso (hflat : (algebraMap A A₂).Flat) (n : ℤ)
     (K : DerivedCategory (ModuleCat.{u} A)) :
     (ModuleCat.extendScalars.{u, u, u} (algebraMap A A₂)).obj
-        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A R')).obj
+        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := R'))).obj
           (baseChangeCohomology (R := R) (R' := R') K n)) ≅
-      (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A₂ R')).obj
+      (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A₂) (B := R'))).obj
         (baseChangeCohomology (R := R) (R' := R')
           ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A₂)).functor.obj K) n) :=
   letI := isIso_localizedBaseChangeCohomologyComparison (R := R) (A := A) (A₂ := A₂) (R' := R')

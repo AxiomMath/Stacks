@@ -76,15 +76,17 @@ theorem exists_algHom_sub_mem_map_of_fg {R : Type u} [CommRing R] [HenselianLoca
   obtain ⟨n, a, π, hπ, hπval⟩ := exists_surjective_aeval_of_fg hA
   -- the relations among the generators, finitely many by the Hilbert basis theorem
   obtain ⟨m, f, ht⟩ := Submodule.fg_iff_exists_fin_generating_family.1
-    (IsNoetherian.noetherian (RingHom.ker π))
-  have hf : ∀ j, f j ∈ RingHom.ker π := fun j => ht ▸ Ideal.subset_span ⟨j, rfl⟩
+    (IsNoetherian.noetherian (RingHom.ker (π : MvPolynomial (Fin n) R →+* A)))
+  have hf : ∀ j, f j ∈ RingHom.ker (π : MvPolynomial (Fin n) R →+* A) := fun j =>
+    ht ▸ Ideal.subset_span ⟨j, rfl⟩
   have ha : ∀ j, MvPolynomial.aeval a (f j) = 0 := fun j => by
-    rw [← hπval, RingHom.mem_ker.mp (hf j)]
+    rw [← hπval, ← RingHom.coe_coe π, RingHom.mem_ker.mp (hf j)]
     rfl
   -- the approximation property of G-rings
   obtain ⟨b, hb, hsol⟩ := exists_approximate_solution_of_henselian_isGRing hG f a ha 1
   let ψ : MvPolynomial (Fin n) R →ₐ[R] R := MvPolynomial.aeval b
-  have hker : RingHom.ker π ≤ RingHom.ker ψ := by
+  have hker : RingHom.ker (π : MvPolynomial (Fin n) R →+* A) ≤
+      RingHom.ker (ψ : MvPolynomial (Fin n) R →+* R) := by
     rw [← ht, Ideal.span_le]
     rintro _ ⟨j, rfl⟩
     exact hsol j

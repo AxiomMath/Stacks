@@ -1068,8 +1068,7 @@ private lemma h1Cotangent_map_liftBaseChange_injective
       ← Algebra.Extension.H1Cotangent.map_comp_apply]
     rw [Algebra.Extension.H1Cotangent.map_eq]
   apply Function.Injective.of_comp_right (g := a.baseChange (ResidueField S)) _ ha
-  change Function.Injective (d ∘ₗ a.baseChange (ResidueField S))
-  rw [hsquare]
+  rw [← LinearMap.coe_comp, hsquare]
   exact hS.comp hi
 
 private noncomputable abbrev residueExtension (R : Type*) [CommRing R] [IsLocalRing R] :
@@ -1141,8 +1140,7 @@ private lemma cotangent_map_injective_of_h1Cotangent_map_injective
         LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using congrArg (c • ·) (hsquare x)
     apply Function.Injective.of_comp_right (g := eR.toLinearMap.baseChange (ResidueField S))
       _ (LinearMap.baseChange_surjective _ eR.surjective)
-    change Function.Injective (d ∘ₗ eR.toLinearMap.baseChange (ResidueField S))
-    rw [heq]
+    rw [← LinearMap.coe_comp, heq]
     exact eS.injective.comp hinj
   let f := (residueCotangentEquiv S).toLinearMap ∘ₗ d ∘ₗ
     (residueCotangentEquiv R).symm.toLinearMap.baseChange (ResidueField S)
@@ -1209,16 +1207,17 @@ public theorem flat_localization_and_regular_quotient_of_basis_kaehlerDifferenti
     (hφ : ∀ i, residue A (φ (MvPolynomial.X i)) = algebraMap F (ResidueField A) (y i)) :
     letI : Algebra (MvPolynomial (Fin m) k) A := φ.toRingHom.toAlgebra
     ∀ (A₀ : Type w) [CommRing A₀] [Algebra (MvPolynomial (Fin m) k) A₀]
-      [IsLocalization.AtPrime A₀ ((maximalIdeal A).comap φ)] [Algebra A₀ A]
-      [IsScalarTower (MvPolynomial (Fin m) k) A₀ A],
+      [IsLocalization.AtPrime A₀ ((maximalIdeal A).comap (φ : MvPolynomial (Fin m) k →+* A))]
+      [Algebra A₀ A] [IsScalarTower (MvPolynomial (Fin m) k) A₀ A],
       Module.Flat A₀ A ∧
-        IsRegularLocalRing (A ⧸ Ideal.map φ ((maximalIdeal A).comap φ)) := by
+        IsRegularLocalRing (A ⧸ Ideal.map (φ : MvPolynomial (Fin m) k →+* A)
+          ((maximalIdeal A).comap (φ : MvPolynomial (Fin m) k →+* A))) := by
   classical
   let : Algebra (MvPolynomial (Fin m) k) A := φ.toRingHom.toAlgebra
   intro A₀ _ _ _ _ _
   let P := MvPolynomial (Fin m) k
   let q : Ideal P := (maximalIdeal A).comap φ
-  have : q.IsPrime := Ideal.IsPrime.comap φ
+  have : q.IsPrime := Ideal.IsPrime.comap _
   have : IsLocalRing A₀ := IsLocalization.AtPrime.isLocalRing A₀ q
   have : IsRegularLocalRing A₀ := IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q) A₀).toRingEquiv

@@ -202,6 +202,7 @@ public theorem curveDegree_tensorSheaf_eq_add
       (fun G _ _ _ _ hG p => forall_finiteDimensional_cohomologyOverField_of_isProper k f G hG p)
       (fun p => forall_finiteDimensional_cohomologyOverField_of_isProper k f _ hO p)
       V hcV
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank V m
     (genericPoint X)] at hchi
   have hchi' : @eulerCharacteristic k _ X f _

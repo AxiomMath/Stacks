@@ -578,6 +578,7 @@ theorem hasTheoremOfTheCube (k : Type u) [Field k] (A : Over (Spec (.of k))) [Gr
   intro N hN h₁ h₂ h₃
   have : IsProper A.hom := inferInstance
   have : GeometricallyIntegral A.hom := inferInstance
+  have := (‹IsAbelianVariety k A›).toIsProperVariety.toIsVariety.toIsIntegral
   have : ConnectedSpace A.left := inferInstance
   have : IsLocallyNoetherian A.left := LocallyOfFiniteType.isLocallyNoetherian A.hom
   obtain ⟨i₁⟩ := h₁

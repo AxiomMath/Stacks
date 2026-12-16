@@ -463,7 +463,8 @@ private lemma exists_algHom_pi_of_isogeny_eq_zero
       rw [pointOfAlgHom_comp_isogeny]
       exact hx
     exact congrArg DeformedPoint.coord hx'
-  have hI : I ≤ RingHom.ker f := (Ideal.span_singleton_le_iff_mem _).mpr hgen
+  have hI : I ≤ RingHom.ker (f : coordinateRing (ζ - 1) →+* R) :=
+    (Ideal.span_singleton_le_iff_mem _).mpr hgen
   let ψ : kernelCoordinateRing ℓ ζ hsplit →ₐ[A] R :=
     Ideal.Quotient.liftₐ I f (fun a ha ↦ hI ha)
   obtain ⟨e, he⟩ := kernelCoordinateRing_algEquiv_pi ℓ ζ hsplit hℓ

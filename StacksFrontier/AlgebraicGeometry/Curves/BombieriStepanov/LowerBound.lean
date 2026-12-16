@@ -53,7 +53,7 @@ private theorem exists_smul_eq_of_comp_eq {R B Ω : Type*} [CommRing R] [CommRin
     (hfin : Finite (B ⧸ RingHom.ker φ)) : ∃ g : G, ∀ b, φ' b = φ (g • b) := by
   let : Algebra R Ω := (φ.comp (algebraMap R B)).toAlgebra
   let a : B →ₐ[R] Ω := { φ with commutes' := fun _ => rfl }
-  have : Finite (B ⧸ RingHom.ker a) := hfin
+  have : Finite (B ⧸ RingHom.ker (a : B →+* Ω)) := hfin
   exact exists_smul_eq_of_algHom G a
     { φ' with commutes' := fun r => (congrArg (fun F : R →+* Ω => F r) hagree).symm }
 

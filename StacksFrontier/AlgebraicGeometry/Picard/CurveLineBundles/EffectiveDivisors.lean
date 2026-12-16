@@ -93,6 +93,7 @@ theorem exists_isEffectiveCartierDivisor_ofSchemeDegree_divisorPicardClass_eq_on
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) 1 ∧
         ofSchemeDegree k f hdim (Stacks.Divisors.picardClass D) = 1 := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨y, -, hys, hyc⟩ :=
     exists_closedPoint_smoothAt_mem k f isOpen_univ Set.univ_nonempty
   let D := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hyc⟩ : TopologicalSpace.Closeds X)
@@ -122,6 +123,7 @@ theorem exists_eq_picardClass_of_genus_le_ofSchemeDegree [IsAlgClosed k] [IsProp
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D) (d : ℕ),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) d ∧
         (d : ℤ) = ofSchemeDegree k f hdim x ∧ x = Stacks.Divisors.picardClass D := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
     isIso_globalSections_of_isAlgClosed k f
   set L := (picardRepresentative X.toRingedSpace x).obj

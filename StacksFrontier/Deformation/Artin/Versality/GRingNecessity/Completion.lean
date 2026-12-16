@@ -305,8 +305,8 @@ theorem residue_completion_surjective :
 agree. -/
 theorem algHom_ext_of_pow_le_ker {X : Type v} [CommRing X] [Algebra Λ X]
     (f g : Completion 𝔪 →ₐ[Λ] X) (n : ℕ)
-    (hf : maximalIdeal (Completion 𝔪) ^ n ≤ RingHom.ker f)
-    (hg : maximalIdeal (Completion 𝔪) ^ n ≤ RingHom.ker g) : f = g := by
+    (hf : maximalIdeal (Completion 𝔪) ^ n ≤ RingHom.ker (f : Completion 𝔪 →+* X))
+    (hg : maximalIdeal (Completion 𝔪) ^ n ≤ RingHom.ker (g : Completion 𝔪 →+* X)) : f = g := by
   ext r
   obtain ⟨l, hl⟩ := exists_sub_mem_pow_completion 𝔪 n r
   have h1 : f (r - algebraMap Λ (Completion 𝔪) l) = 0 := hf hl
@@ -326,13 +326,13 @@ theorem map_maximalIdeal_completion_le (f : Completion 𝔪 →ₐ[Λ] B) :
     (maximalIdeal (Completion 𝔪)).map f ≤ maximalIdeal B := by
   rw [maximalIdeal_completion_eq_map, Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap]
   intro l hl
-  rwa [Ideal.mem_comap, Ideal.mem_comap, AlgHom.commutes, ← Ideal.mem_comap, hB]
+  rwa [Ideal.mem_comap, Ideal.mem_comap, RingHom.coe_coe, AlgHom.commutes, ← Ideal.mem_comap, hB]
 
 include hB hN in
 /-- A `Λ`-algebra map from `Λ_𝔪^∧` to a local `Λ`-algebra lying over `𝔪` kills every power
 of the maximal ideal that vanishes in the target. -/
 theorem pow_le_ker_of_algHom (f : Completion 𝔪 →ₐ[Λ] B) :
-    maximalIdeal (Completion 𝔪) ^ N ≤ RingHom.ker f := by
+    maximalIdeal (Completion 𝔪) ^ N ≤ RingHom.ker (f : Completion 𝔪 →+* B) := by
   rw [RingHom.ker_eq_comap_bot, ← Ideal.map_le_iff_le_comap, Ideal.map_pow, ← hN]
   exact Ideal.pow_right_mono (map_maximalIdeal_completion_le 𝔪 hB f) N
 

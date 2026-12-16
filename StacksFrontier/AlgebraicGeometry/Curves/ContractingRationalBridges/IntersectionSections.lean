@@ -111,7 +111,7 @@ theorem exists_fin_algEquiv_pi_of_etale
     ((Pi.evalRingHom A i).comp (e.toRingEquiv.toRingHom.comp (algebraMap K L))).toAlgebra
   have hmapA : ∀ (i : ι) (c : K), algebraMap K (A i) c = e (algebraMap K L c) i := fun i c => by
     simp only [algKA, RingHom.algebraMap_toAlgebra, RingHom.comp_apply, Pi.evalRingHom_apply,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
+      RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, AlgEquiv.coe_toRingEquiv]
   let eK : L ≃ₐ[K] (∀ i, A i) :=
     AlgEquiv.ofCommutes e.toRingEquiv fun c => funext fun i => (hmapA i c).symm
   have htower : ∀ i, IsScalarTower k K (A i) := fun i =>

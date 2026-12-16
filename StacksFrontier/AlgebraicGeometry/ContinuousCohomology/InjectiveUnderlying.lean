@@ -211,7 +211,7 @@ theorem exists_zsmul_eq_of_injective [Injective J] (x : J.obj.obj.V) (m : ℤ) (
     congr 1
     ext c
     have := congrArg (fun F : Q ⧸ (U : Subgroup Q) →₀ ULift.{w} ℤ => (F c).down) h
-    simp only [Finsupp.coe_smul, Pi.smul_apply, ULift.smul_down, smul_eq_mul] at this
+    simp only [FunLike.coe_smul, Pi.smul_apply, ULift.smul_down, smul_eq_mul] at this
     exact mul_left_cancel₀ hm this)
   let ψ : P ⟶ J := Injective.factorThru φ ι
   have hψ : ι ≫ ψ = φ := Injective.comp_factorThru φ ι
@@ -221,19 +221,15 @@ theorem exists_zsmul_eq_of_injective [Injective J] (x : J.obj.obj.V) (m : ℤ) (
   change lin (Finsupp.single _ (ULift.up 1)) = x
   rw [lin_single, orbitMap_mk, one_zsmul, continuousModuleRho_one_apply]
 
-/-- The divisibility of an injective discrete module, as a `DivisibleBy` structure. -/
-@[reducible] noncomputable def divisibleByOfInjective [Injective J] :
-    DivisibleBy J.obj.obj.V ℤ where
-  div a n := if h : n = 0 then 0 else (exists_zsmul_eq_of_injective J a n h).choose
-  div_zero a := dite_eq_left rfl
-  div_cancel {n} a h := by
-    rw [dite_eq_right h]
-    exact (exists_zsmul_eq_of_injective J a n h).choose_spec
+/-- The divisibility of an injective discrete module, as Mathlib's `IsDivisibleBy`. -/
+theorem isDivisibleBy_of_injective [Injective J] : IsDivisibleBy J.obj.obj.V ℕ :=
+  AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.mp
+    ⟨fun x _ hm => exists_zsmul_eq_of_injective J x _ hm⟩
 
 /-- **The underlying abelian group of an injective discrete `Q`-module is injective.** -/
 theorem injective_forgetAb_of_injective [Injective J] : Injective ((forgetAb ℤ Q).obj J) := by
-  let := divisibleByOfInjective J
-  exact AddCommGrpCat.injective_of_divisible J.obj.obj.V
+  have := isDivisibleBy_of_injective J
+  exact AddCommGrpCat.injective_of_isDivisibleBy J.obj.obj.V
 
 end Divisible
 

@@ -641,8 +641,8 @@ public theorem restrictGermDerivedStalkSectionsIso_eq (ch : BaseChangeChart f g 
               (totalDerivedExtensionScalarsIsoRestrict
                   ((X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
                     ch.incU.stalkMap (Spec.map ch.c y)).hom (ch.stalkCompAIso y).inv.hom
-                  (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-                  (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))).app
+                  (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+                  (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))).app
                 ((derivedStalkFunctor (g' (ch.incU' y))).obj K)) ≪≫
         (RingTheory.TorIndependence.mapDerivedCategoryCompNatIso
           (ModuleCat.restrictScalars.{u} (ch.stalkCompAIso y).inv.hom)
@@ -664,8 +664,8 @@ public theorem restrictGermDerivedStalkSectionsIso_eq (ch : BaseChangeChart f g 
         ((derivedStalkFunctor (g' (ch.incU' y))).obj K))
     (derivedStalkAffineSectionsCongrIso_eq ch.incU (Spec.map ch.c y) (g' (ch.incU' y))
       (ch.apply_g'_incU' y) K hK (ch.stalkCompAIso y).inv.hom
-      (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-      (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y)))
+      (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+      (CommRingCat.hom_inv_apply (ch.stalkCompAIso y)))
 
 /-- **The chart's target corner, read over `𝒪_{X, g' x'}` instead of over
 `𝒪_{Spec 𝒪_X(U), Spec(c) y}`.** The unit of the derived change-of-rings adjunction along the germ

@@ -165,7 +165,7 @@ private lemma mem_pow_smul_top_iff (e : ℕ) (f : monomials p) :
   classical
   refine ⟨fun h n ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨g, rfl⟩ := exists_eq_pow_smul p h
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     exact pow_smul_mem p e (g n)
   · choose g hg using fun n ↦ exists_eq_pow_smul p (h n)
     have hp0 : ((p : ℤ_[p]) ^ e) ≠ 0 :=
@@ -177,7 +177,7 @@ private lemma mem_pow_smul_top_iff (e : ℕ) (f : monomials p) :
       exact smul_ne_zero hp0 hn
     have hf : f = (p : ℤ_[p]) ^ e • Finsupp.onFinset f.support g hsupp := by
       ext n
-      rw [Finsupp.smul_apply, Finsupp.onFinset_apply, ← hg n]
+      rw [smul_apply, Finsupp.onFinset_apply, ← hg n]
     rw [hf]
     exact pow_smul_mem p e _
 
@@ -207,7 +207,7 @@ public def differential : monomials p →ₗ[ℤ_[p]] monomials p where
     simp [Finsupp.onFinset_apply, mul_add]
   map_smul' c f := by
     ext m
-    simp only [Finsupp.onFinset_apply, Finsupp.smul_apply, smul_eq_mul, RingHom.id_apply]
+    simp only [Finsupp.onFinset_apply, smul_apply, smul_eq_mul, RingHom.id_apply]
     ring_nf
 
 /-- The `m`-th coefficient of `differential p f` is `(m + 1)` times the `(m + 1)`-st coefficient of
@@ -233,7 +233,7 @@ public theorem completedDifferential_of (f : monomials p) :
 /-- The `n`-th coefficient of an element of `(⨁_{n ≥ 0} 𝐙_p x^n)^∧`. -/
 public def coeff (n : ℕ) : completedMonomials p →ₗ[ℤ_[p]] ℤ_[p] :=
   (AdicCompletion.ofLinearEquiv (baseIdeal p) ℤ_[p]).symm.toLinearMap ∘ₗ
-    (AdicCompletion.map (baseIdeal p) (Finsupp.lapply (M := ℤ_[p]) (R := ℤ_[p]) n)).restrictScalars
+    (AdicCompletion.map (baseIdeal p) (FunLike.evalLinearMap ℤ_[p] (monomials p) n)).restrictScalars
       ℤ_[p]
 
 /-- The `n`-th coefficient of the image of `f` in the completion is the `n`-th coefficient of `f`.
@@ -244,11 +244,11 @@ public theorem coeff_of (n : ℕ) (f : monomials p) :
   simp only [coeff, LinearMap.comp_apply, LinearMap.coe_restrictScalars,
     LinearEquiv.coe_toLinearMap,
     AdicCompletion.map_of, AdicCompletion.ofLinearEquiv_symm_of,
-    Finsupp.lapply_apply]
+    FunLike.evalLinearMap_apply]
 
 private lemma of_coeff (n : ℕ) (x : completedMonomials p) :
     AdicCompletion.of (baseIdeal p) ℤ_[p] (coeff p n x)
-      = AdicCompletion.map (baseIdeal p) (Finsupp.lapply (M := ℤ_[p]) (R := ℤ_[p]) n) x := by
+      = AdicCompletion.map (baseIdeal p) (FunLike.evalLinearMap ℤ_[p] (monomials p) n) x := by
   simp only [coeff, LinearMap.comp_apply, LinearMap.coe_restrictScalars,
     LinearEquiv.coe_toLinearMap]
   exact AdicCompletion.of_ofLinearEquiv_symm _ _
@@ -347,7 +347,7 @@ public theorem completedDifferential_eq_zero_iff (x : completedMonomials p) :
         rcases mul_eq_zero.mp hc.symm with h' | h'
         · exact absurd h' hne
         · exact h'
-      rw [hz, Finsupp.single_apply, ite_eq_right (Nat.succ_ne_zero m).symm]
+      rw [hz, Finsupp.single_apply, ite_eq_right (Nat.succ_ne_zero m)]
   · rw [h]
     exact completedDifferential_of_single_zero p _
 
@@ -420,7 +420,7 @@ private lemma sum_single_pow_apply {u : ℕ → ℕ} (hu : Function.Injective u)
       (p ^ u e - 1) = (p : ℤ_[p]) ^ (e + 1) := by
   classical
   have hp : p.Prime := Fact.out
-  rw [Finsupp.finsetSum_apply, Finset.sum_eq_single_of_mem e (Finset.mem_range.mpr h)]
+  rw [sum_apply, Finset.sum_eq_single_of_mem e (Finset.mem_range.mpr h)]
   · exact Finsupp.single_eq_same
   · intro j _ hj
     refine Finsupp.single_eq_of_ne fun hcontra ↦ hj ?_
@@ -539,7 +539,7 @@ private lemma differential_single_one {m : ℕ} (hm : 1 ≤ m) :
   by_cases h : m = n + 1
   · subst h
     simp
-  · rw [ite_eq_right h, mul_zero, ite_eq_right (by omega)]
+  · rw [ite_eq_right (Ne.symm h), mul_zero, ite_eq_right (by omega)]
 
 /-- The `t`-th partial sum of `η` is the differential of `∑_{0 < e ≤ t} x^{p^e}`. -/
 private lemma differential_etaPoly (t : ℕ) : differential p (etaPoly p t) = etaPartial p t := by

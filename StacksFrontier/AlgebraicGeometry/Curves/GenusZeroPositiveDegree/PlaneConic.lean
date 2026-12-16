@@ -118,8 +118,8 @@ theorem eq_sum_monomial_of_isHomogeneous_one {σ R : Type*} [CommSemiring R] [Fi
   by_cases he : ∃ m, Finsupp.single m 1 = e
   · obtain ⟨m, rfl⟩ := he
     rw [Finset.sum_eq_single m (fun b _ hb => ite_eq_right fun h =>
-      hb (Finsupp.single_left_injective one_ne_zero h)) (by simp), ite_eq_left rfl]
-  · rw [Finset.sum_eq_zero (fun m _ => ite_eq_right fun h => he ⟨m, h⟩)]
+      hb (Finsupp.single_left_injective one_ne_zero h).symm) (by simp), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun m _ => ite_eq_right fun h => he ⟨m, Eq.symm h⟩)]
     by_contra hne
     have hdeg := hF hne
     have hmem : e ∈ {d : σ →₀ ℕ | d.degree = 1} := by

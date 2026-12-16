@@ -22,9 +22,10 @@ normalization of a scheme is computed by [Stacks, Tag 0C3B].
 
 ## Implementation notes
 
-The `A`-algebra structure on `Frac(A_red)` is `reductionFractionRingHom`, which is also the one
-used by [Stacks, Tag 0C3B], so the two integral closures are subalgebras of the same algebra and
-`isIntegral_trans` together with `IsIntegral.tower_top` identifies their underlying sets.
+The `A`-algebra structure on `Frac(A_red)` is Mathlib's, whose structure map is
+`reductionFractionRingHom`; it is also the one used by [Stacks, Tag 0C3B], so the two integral
+closures are subalgebras of the same algebra and `isIntegral_trans` together with
+`IsIntegral.tower_top` identifies their underlying sets.
 
 Local-ringness of the integral closure is part of the data of geometric unibranchness rather than
 an instance, and local-ringness of the target is in turn needed before its residue field and the
@@ -57,10 +58,7 @@ structure map is a local homomorphism, and the induced extension of residue fiel
 inseparable. -/
 public theorem exists_isLocalRing_of_algEquiv_integralClosure [IsLocalRing A]
     (hA : _root_.IsGeometricallyUnibranchRing A) {B : Type v} [CommRing B] [Algebra A B]
-    (eB :
-      letI : Algebra A (FractionRing (A ⧸ nilradical A)) :=
-        (reductionFractionRingHom A).toAlgebra
-      B ≃ₐ[A] integralClosure A (FractionRing (A ⧸ nilradical A))) :
+    (eB : B ≃ₐ[A] integralClosure A (FractionRing (A ⧸ nilradical A))) :
     ∃ hloc : IsLocalRing B, ∃ _ : IsLocalHom (algebraMap A B),
       letI := hloc
       IsPurelyInseparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) := by
@@ -70,11 +68,6 @@ public theorem exists_isLocalRing_of_algEquiv_integralClosure [IsLocalRing A]
   let : IsDomain Ared := hred
   let : IsLocalRing Ared := IsLocalRing.of_surjective' q Ideal.Quotient.mk_surjective
   let : IsLocalHom q := IsLocalHom.of_surjective q Ideal.Quotient.mk_surjective
-  let : Algebra A (FractionRing Ared) := (reductionFractionRingHom A).toAlgebra
-  let : SMul Ared (FractionRing Ared) := Algebra.toSMul
-  let : SMul A (FractionRing Ared) := Algebra.toSMul
-  let : IsScalarTower A Ared (FractionRing Ared) :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
   let : Algebra.IsIntegral A Ared :=
     ⟨RingHom.isIntegral_of_surjective q Ideal.Quotient.mk_surjective⟩
   let D := integralClosure Ared (FractionRing Ared)
@@ -92,7 +85,7 @@ public theorem exists_isLocalRing_of_algEquiv_integralClosure [IsLocalRing A]
       right_inv := fun _ => Subtype.ext rfl
       map_mul' := fun _ _ => Subtype.ext rfl
       map_add' := fun _ _ => Subtype.ext rfl
-      map_smul' := fun _ _ => Subtype.ext rfl }
+      map_smul' := fun a z => Subtype.ext (Algebra.smul_def a (z : FractionRing Ared)).symm }
   let eDB : D ≃ₐ[A] B := eDC.trans eB.symm
   have hloc : IsLocalRing B := eDB.toRingEquiv.isLocalRing
   refine ⟨hloc, ?_⟩

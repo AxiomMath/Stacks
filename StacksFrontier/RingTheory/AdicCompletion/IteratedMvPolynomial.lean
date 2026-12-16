@@ -151,7 +151,7 @@ public theorem le_comap_mvPolynomialMap (n : ℕ) :
         ((𝔟 ^ n).map (algebraMap R (MvPolynomial τ (AdicCompletion 𝔟 R)))) := by
   intro p hp
   rw [mem_map_algebraMap_mvPolynomial_iff] at hp
-  rw [Ideal.mem_comap, mem_map_algebraMap_mvPolynomial_completion_iff]
+  rw [Ideal.mem_comap, RingHom.coe_coe, mem_map_algebraMap_mvPolynomial_completion_iff]
   intro m
   rw [coeff_mvPolynomialMap]
   exact Ideal.mem_map_of_mem _ (hp m)
@@ -163,7 +163,7 @@ public theorem comap_mvPolynomialMap_le (hb : 𝔟.FG) (n : ℕ) :
         ((𝔟 ^ n).map (algebraMap R (MvPolynomial τ (AdicCompletion 𝔟 R)))) ≤
       ((𝔟 ^ n).map (algebraMap R (MvPolynomial τ R))) := by
   intro p hp
-  rw [Ideal.mem_comap, mem_map_algebraMap_mvPolynomial_completion_iff] at hp
+  rw [Ideal.mem_comap, RingHom.coe_coe, mem_map_algebraMap_mvPolynomial_completion_iff] at hp
   rw [mem_map_algebraMap_mvPolynomial_iff]
   intro m
   have hm := hp m
@@ -191,7 +191,7 @@ public theorem exists_mk_mvPolynomialMap_eq (hb : 𝔟.FG) (n : ℕ)
       rw [mvPolynomialMap_C, map_sub]
     rw [hC, mem_map_algebraMap_mvPolynomial_completion_iff]
     intro m
-    rcases eq_or_ne 0 m with rfl | hm
+    rcases eq_or_ne m 0 with rfl | hm
     · simpa [MvPolynomial.coeff_C, neg_sub] using Submodule.neg_mem _ ha
     · simp [MvPolynomial.coeff_C, hm]
   | add p q hp hq =>

@@ -64,11 +64,6 @@ universe u v w
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-/-- The `ULift` functor on modules is linear. -/
-instance moduleCatUliftFunctor_linear (R : Type u) [CommRing R] :
-    (ModuleCat.uliftFunctor.{w, u} R).Linear R where
-  map_smul _ _ := ModuleCat.hom_ext (LinearMap.ext fun _ ↦ rfl)
-
 section TangentOfInf
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}

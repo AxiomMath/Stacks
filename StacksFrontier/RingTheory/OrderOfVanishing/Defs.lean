@@ -673,7 +673,7 @@ theorem toLinearEquiv_det_coe {ι : Type*} [Fintype ι] [DecidableEq ι]
   ext i j
   rw [LinearMap.toMatrix_apply]
   simp only [LinearEquiv.coe_toLinearMap, Matrix.toLinearEquiv_apply, Matrix.toLin_self]
-  simp [map_sum, map_smul, Finsupp.single_apply, b.repr_self, Finset.sum_ite_eq']
+  simp [map_sum, map_smul, Finsupp.single_apply, b.repr_self]
 
 omit [FiniteDimensional K V] in
 /-- The matrix-to-equivalence map is multiplicative: the equivalence of a product

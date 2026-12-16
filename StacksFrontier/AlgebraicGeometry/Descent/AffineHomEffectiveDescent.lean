@@ -701,7 +701,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isAffineHom
     @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
   have _hd : MorphismProperty.DescendsAlong (@_root_.AlgebraicGeometry.IsAffineHom.{u})
       (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-    descendsAlong_fppf_of _
+    descendsAlong_fppf _
   refine isEffectiveDescentAlongSurjectiveEtale_of_affineBase_affineSource ?_
   intro X Y f hX hY a c h q ha hc hqs hqe _ A₀ m r sq hr
   obtain ⟨hqf, -, hqp⟩ := Etale.iff_flat_and_formallyUnramified.1 hqe

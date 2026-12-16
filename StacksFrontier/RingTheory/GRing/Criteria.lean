@@ -440,7 +440,7 @@ private theorem exists_finiteFree_residueField_algEquiv
     exact hh.trans (IsScalarTower.algebraMap_apply R q.ResidueField L r).symm
   let S' := ULift.{w} S
   let q' : Ideal S' := qS.comap ULift.ringEquiv.toRingHom
-  let : q'.IsPrime := Ideal.comap_isPrime _ qS
+  let : q'.IsPrime := Ideal.comap_isPrime qS _
   let e' : q'.ResidueField ≃ₐ[R] qS.ResidueField :=
     Ideal.residueFieldAlgEquiv q' qS ULift.algEquiv rfl
   exact ⟨S', inferInstance, inferInstance, inferInstance, inferInstance,

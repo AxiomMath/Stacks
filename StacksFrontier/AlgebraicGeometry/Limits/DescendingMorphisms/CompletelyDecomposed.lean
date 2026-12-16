@@ -386,7 +386,6 @@ theorem exists_isCompletelyDecomposed_baseChange_of_limitBaseChange
     have hpYlim : cD.π.app (a k) ≫ pY k =
         pullback.snd (c.π.app i₀) Y₀.hom := by
       dsimp [pY, cD]
-      dsimp [Over.conePost, Over.pullback]
       exact pullback.lift_snd _ _ _
     have hβfst : β.hom ≫ pullback.fst Y₀.hom (c.π.app i₀) =
         pullback.snd (c.π.app i₀) Y₀.hom := by

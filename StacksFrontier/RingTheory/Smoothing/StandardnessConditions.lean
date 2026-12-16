@@ -406,7 +406,7 @@ theorem isStandardSmooth_localizationAway_of_isElementaryStandard
   let Q := E ⧸ (Ideal.span ({1 - (1 - e)} : Set E))
   let _ : IsLocalization.Away (1 - e) Q :=
     IsLocalization.Away.quotient_of_isIdempotentElem (he.one_sub)
-  have hkerEq' : RingHom.ker qloc.toRingHom =
+  have hkerEq' : RingHom.ker (qloc : E →+* Localization.Away S.a) =
       Ideal.span ({1 - (1 - e)} : Set E) := by simpa using hkerEq
   have hEoverD : Algebra.IsStandardSmooth D E :=
     Algebra.IsStandardSmooth.localization_away (algebraMap C D d)
@@ -415,9 +415,10 @@ theorem isStandardSmooth_localizationAway_of_isElementaryStandard
   have hFoverE : Algebra.IsStandardSmooth E F :=
     Algebra.IsStandardSmooth.localization_away (1 - e)
   have hF : Algebra.IsStandardSmooth S.R F := Algebra.IsStandardSmooth.trans S.R E F
-  let equot : (E ⧸ RingHom.ker qloc.toRingHom) ≃ₐ[S.R] Q :=
+  let equot : (E ⧸ RingHom.ker (qloc : E →+* Localization.Away S.a)) ≃ₐ[S.R] Q :=
     Ideal.quotientEquivAlgOfEq S.R hkerEq'
-  let qtarget : (E ⧸ RingHom.ker qloc.toRingHom) ≃ₐ[S.R] Localization.Away S.a :=
+  let qtarget :
+      (E ⧸ RingHom.ker (qloc : E →+* Localization.Away S.a)) ≃ₐ[S.R] Localization.Away S.a :=
     Ideal.quotientKerAlgEquivOfSurjective hqloc_surj
   let qequiv : Q ≃ₐ[S.R] Localization.Away S.a := equot.symm.trans qtarget
   let locEquiv : F ≃ₐ[S.R] Q :=

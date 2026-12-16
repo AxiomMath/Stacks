@@ -879,7 +879,7 @@ private theorem unitSquare
     (unitCore B hS f s t J)) ?_
   rw [Stacks.DerivedFunctor.mapHomotopyCategory_whiskerLeft_app]
   simp only [Category.assoc]
-  erw [Iso.inv_hom_id_app_assoc]
+  rw [Iso.inv_hom_id_app_assoc]
 
 /-- **Stacks 0GJ9.** For `K` in `D(X_etale)` the specialization map on the stalk of `Rf_*K` at a
 geometric point `s` of `S`, and pullback along `id_X × c` on global sections over the base change

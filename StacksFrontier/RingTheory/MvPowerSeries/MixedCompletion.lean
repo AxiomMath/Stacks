@@ -215,7 +215,7 @@ public theorem mem_polyMixed_pow_of_coeff_mem {I : Ideal B} {n N : ℕ}
       intro hde
       rw [hde] at he
       exact lt_irrefl _ he
-    rw [MvPolynomial.coeff_monomial, ite_eq_right hne]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right hne.symm]
   have hC : (MvPolynomial.C (p.coeff d)) ∈ polyMixed I n ^ (N - ∑ i, d i) := by
     refine Ideal.pow_right_mono (map_C_le_polyMixed I n) _ ?_
     rw [← Ideal.map_pow]
@@ -436,7 +436,7 @@ private theorem exists_sub_map_mem_map_C (N : ℕ)
       p.coeff e = if e ∈ q.support then r e else 0 := by
     intro e
     rw [hpdef, MvPolynomial.coeff_sum]
-    simp [MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
+    simp [MvPolynomial.coeff_monomial]
   refine ⟨p, ?_⟩
   rw [MvPolynomial.mem_map_C_iff]
   intro e

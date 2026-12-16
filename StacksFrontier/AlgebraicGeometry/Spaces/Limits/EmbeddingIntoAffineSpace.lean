@@ -337,7 +337,7 @@ private theorem mk_approxIndex_le (A : Type u) [CommRing A]
     exact Subtype.ext ((hs i).symm.trans (by rw [h]; exact hs j))
   refine (Cardinal.mk_le_of_injective hinj).trans ?_
   rcases finite_or_infinite A with _ | _
-  · exact (Cardinal.lt_aleph0_of_finite (Finset A)).le.trans (le_max_right _ _)
+  · exact (Cardinal.mk_lt_aleph0 (Finset A)).le.trans (le_max_right _ _)
   · exact (Cardinal.mk_finset_of_infinite A).le.trans (le_max_left _ _)
 
 /-- The diagram of finite type subalgebras of `A` containing `R₀`, as rings. -/

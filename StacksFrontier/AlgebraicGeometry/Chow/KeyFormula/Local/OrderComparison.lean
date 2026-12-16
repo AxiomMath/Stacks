@@ -68,11 +68,6 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 
 /-! ### `Ring.ord` on the stalk and `Scheme.ord` on the function field -/
 
-/-- A nonzero element of the stalk stays nonzero in the function field. -/
-private theorem algebraMap_functionField_ne_zero {Y : Scheme.{u}} [IsIntegral Y] {ξ : Y}
-    {b : Y.presheaf.stalk ξ} (hb : b ≠ 0) : algebraMap (Y.presheaf.stalk ξ) Y.functionField b ≠ 0 :=
-  (map_ne_zero_iff _ (IsFractionRing.injective (Y.presheaf.stalk ξ) Y.functionField)).mpr hb
-
 /-- **The order of vanishing of a rational function coming from the local ring is its
 `Ring.ord`.** At a codimension-one point `ξ` of an integral, locally Noetherian scheme the
 function field is the fraction field of `B_ξ = 𝒪_{X, ξ}`, and `AlgebraicGeometry.Scheme.ord` is
@@ -88,7 +83,7 @@ theorem ord_algebraMap_eq_ringOrd {ξ : X} (hco : coheight ξ = 1)
     (hn : Ring.ord (X.presheaf.stalk ξ) b = n) :
     X.ord (algebraMap (X.presheaf.stalk ξ) X.functionField b) ξ = n := by
   have : Ring.KrullDimLE 1 (X.presheaf.stalk ξ) := krullDimLE_one_stalk_of_coheight_eq_one hco
-  rw [Scheme.ord_eq_iff hco (algebraMap_functionField_ne_zero hb)]
+  rw [Scheme.ord_eq_iff hco (Scheme.algebraMap_functionField_ne_zero hb)]
   change (Ring.ordFrac (X.presheaf.stalk ξ)) _ = _
   rw [Ring.ordFrac_eq_ord _,
     Ring.ordMonoidWithZeroHom_eq_coe _ (mem_nonZeroDivisors_of_ne_zero hb) hn]
@@ -104,8 +99,9 @@ theorem ord_eq_sub_ringOrd {ξ : X} (hco : coheight ξ = 1) {f : X.functionField
     {m k : ℕ} (hm : Ring.ord (X.presheaf.stalk ξ) b = m)
     (hk : Ring.ord (X.presheaf.stalk ξ) c = k) :
     X.ord f ξ = (m : ℤ) - k := by
-  have hcff := algebraMap_functionField_ne_zero hc
-  have hfne : f ≠ 0 := fun h => algebraMap_functionField_ne_zero hb (by rw [← hf, h, mul_zero])
+  have hcff := Scheme.algebraMap_functionField_ne_zero hc
+  have hfne : f ≠ 0 := fun h =>
+    Scheme.algebraMap_functionField_ne_zero hb (by rw [← hf, h, mul_zero])
   have hsum : X.ord (algebraMap (X.presheaf.stalk ξ) X.functionField c) ξ + X.ord f ξ =
       (m : ℤ) := by
     rw [← Scheme.ord_mul hcff hfne, hf, ord_algebraMap_eq_ringOrd hco hb hm]
@@ -125,7 +121,7 @@ theorem exists_ringOrd_presentation {ξ : X} (hco : coheight ξ = 1) {f : X.func
   have : Ring.KrullDimLE 1 (X.presheaf.stalk ξ) := krullDimLE_one_stalk_of_coheight_eq_one hco
   obtain ⟨b, c, hcmem, hbc⟩ := IsFractionRing.div_surjective (A := X.presheaf.stalk ξ) f
   have hcne : c ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hcmem
-  have hcff := algebraMap_functionField_ne_zero hcne
+  have hcff := Scheme.algebraMap_functionField_ne_zero hcne
   have hmul : algebraMap (X.presheaf.stalk ξ) X.functionField c * f =
       algebraMap (X.presheaf.stalk ξ) X.functionField b := by
     rw [← hbc, mul_div_cancel₀ _ hcff]

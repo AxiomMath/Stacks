@@ -307,7 +307,7 @@ theorem sheafIsom_constantSheaf_mem_essImage (M N : ModuleCat.{max (u + 1) v w} 
 /-- A sheaf of sets on `X_proétale` has a section over an object with empty underlying scheme. -/
 theorem nonempty_obj_of_isEmpty (T : Sheaf (Scheme.ProEt.topology X) (Type (max (u + 1) v)))
     {V : X.ProEt} (hV : IsEmpty V.left) : Nonempty (T.obj.obj (op V)) :=
-  ⟨(Sheaf.isTerminalOfBotCover T V (Scheme.ProEt.bot_mem_topology_of_isEmpty V hV)).from
+  ⟨(Sheaf.isTerminalOfBotCover T V (Scheme.ProEt.bot_mem_topology V)).from
     PUnit PUnit.unit⟩
 
 /-- The sieve of objects `W` of `X_étale` over `U` such that `F` is constant over `W` with a

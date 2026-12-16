@@ -151,7 +151,7 @@ theorem specialization_universalPolynomial
     have he := congrArg (fun m : Fin n →₀ ℕ => m i)
       (congrArg (multiIndexExponent n d) h)
     rw [multiIndexExponent_pure, multiIndexExponent_zero, Finsupp.single_apply] at he
-    simp only [Finsupp.coe_zero, Pi.zero_apply] at he
+    simp only [FunLike.coe_zero, Pi.zero_apply] at he
     exact (NeZero.ne d) he
   simp_rw [hsingle, hzero]
   have hsplit (E : MultiIndex n d) :
@@ -362,7 +362,7 @@ theorem specializedFiberRing_mem_universalQuasiFiniteOpen
       apply PrimeSpectrum.ext
       change Ideal.comap (algebraMap κ S) y.asIdeal = ⊥
       have _ : (Ideal.comap (algebraMap κ S) y.asIdeal).IsPrime :=
-        Ideal.comap_isPrime (algebraMap κ S) y.asIdeal
+        Ideal.comap_isPrime y.asIdeal (algebraMap κ S)
       exact Ideal.eq_bot_of_prime _
     have hpre : g ⁻¹' {z} = Set.univ := Set.eq_univ_of_forall hpoint
     let e := (g.fiberHomeo z).trans

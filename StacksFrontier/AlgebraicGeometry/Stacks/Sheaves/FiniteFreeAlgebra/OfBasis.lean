@@ -55,8 +55,8 @@ private theorem repr_mul (b : Module.Basis (Fin d) R A) (x y : A) (l : Fin d) :
     b.repr (x * y) l = ∑ i, ∑ j, b.repr x i * b.repr y j * b.repr (b i * b j) l := by
   conv_lhs => rw [← b.sum_repr x, ← b.sum_repr y]
   rw [Finset.sum_mul_sum]
-  simp only [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply, smul_mul_smul_comm,
-    map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, mul_assoc]
+  simp only [map_sum, FunLike.coe_sum, Finset.sum_apply, smul_mul_smul_comm,
+    map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_assoc]
 
 omit [NeZero d] in
 /-- The coordinates of a product with a basis vector, expanded in the basis. -/

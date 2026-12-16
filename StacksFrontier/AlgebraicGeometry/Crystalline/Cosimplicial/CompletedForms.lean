@@ -123,7 +123,7 @@ public lemma pow_smul_top_le_comap (g : P →ₛₗ[σ] Q) (h : I.map σ ≤ J) 
   have hr' : σ r ∈ (I.map σ) ^ n := by
     rw [← Ideal.map_pow]
     exact Ideal.mem_map_of_mem σ hr
-  exact (pow_le_pow_left' h n) hr'
+  exact (pow_le_pow_left h n) hr'
 
 /-- The map induced on the `n`-th stages of two adic completions by a semilinear map which
 carries the one adic ideal into the other. -/

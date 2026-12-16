@@ -119,24 +119,6 @@ private theorem exists_algebraCocone_rep {R : Type u} [CommRing R]
   obtain ⟨_, ⟨j, rfl⟩, y, hy⟩ := hx
   exact ⟨j, y, hy⟩
 
-private theorem exists_common_successor {J : Type v} [Category.{w} J] [IsFiltered J]
-    (s : Finset J) : ∃ j : J, ∀ i ∈ s, Nonempty (i ⟶ j) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      obtain ⟨j⟩ := IsFiltered.nonempty (C := J)
-      exact ⟨j, by simp⟩
-  | @insert i s hi ih =>
-      obtain ⟨j, hj⟩ := ih
-      obtain ⟨k, f, g, -⟩ := IsFilteredOrEmpty.cocone_objs i j
-      refine ⟨k, ?_⟩
-      intro x hx
-      simp only [Finset.mem_insert] at hx
-      rcases hx with rfl | hx
-      · exact ⟨f⟩
-      · obtain ⟨h⟩ := hj x hx
-        exact ⟨h ≫ g⟩
-
 private lemma eventually_eq_zero
     {A B' : Type u} [CommRing A] [CommRing B'] [Algebra A B']
     {I : Type (u + 1)} [Category.{u} I] [IsFiltered I]
@@ -275,9 +257,9 @@ private lemma exists_stage_surjective_to_apex
   choose ix yx hyx using fun x : T => exists_algebraCocone_rep
     (Cocone.mk (CommAlgCat.of A B') ι) hcol x.val
   let stages : Finset I := Finset.univ.image ix
-  obtain ⟨j, hj⟩ := exists_common_successor stages
+  obtain ⟨j, hj⟩ := IsFiltered.sup_objs_exists stages
   let fj : ∀ x : T, ix x ⟶ j := fun x =>
-    Classical.choice (hj (ix x) (Finset.mem_image.mpr ⟨x, Finset.mem_univ x, rfl⟩))
+    Classical.choice (hj (Finset.mem_image.mpr ⟨x, Finset.mem_univ x, rfl⟩))
   have hgens : ∀ x ∈ s, x ∈ algebraCoconeRange (Cocone.mk (CommAlgCat.of A B') ι) j := by
     intro x hx
     let x' : T := ⟨x, hx⟩

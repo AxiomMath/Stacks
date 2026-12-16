@@ -117,6 +117,7 @@ include gX hnc in
 theorem nontrivial_range_of_not_constant : (Set.range π).Nontrivial := by
   by_contra h
   rw [Set.not_nontrivial_iff] at h
+  have := (‹IsCurve k gX›).toIsVariety.toIsIntegral
   exact hnc ⟨π.base (genericPoint X), fun x => h ⟨x, rfl⟩ ⟨_, rfl⟩⟩
 
 omit [IsAlgClosed k] [Smooth gX] [IsProper gX] [IsProper gY] in
@@ -135,6 +136,8 @@ codimension one. -/
 theorem coheight_base_eq_of_not_constant (x : X) : coheight (π.base x) = coheight x := by
   have : LocallyOfFiniteType π := locallyOfFiniteType_of_isCurve_comp k gX gY π hπ
   have : IsDominant π := isDominant_of_not_constant k gX gY π hnc
+  have := (‹IsCurve k gX›).toIsVariety.toIsIntegral
+  have := (‹IsCurve k gY›).toIsVariety.toIsIntegral
   by_cases hx : x = genericPoint X
   · subst hx
     rw [map_genericPoint_of_not_constant k gX gY π hnc,
@@ -413,6 +416,7 @@ theorem closedPointDivisorSheafTopAddEquiv_curveDivisorRamifiedTop_ι (y : close
     exact Finset.sum_congr rfl fun x _ => by rw [map_zsmul, hB]
   rw [hC, map_sum]
   refine Finset.sum_congr rfl fun x _ => ?_
+  have := (‹IsCurve k gX›).toIsVariety.toIsIntegral
   rw [map_zsmul, closedPointDivisorSheafTopAddEquiv_ι,
     integerSkyscraperTopAddEquiv_ramifiedSummandMap π x.val y (hF y x.val x.property) t,
     Finsupp.smul_single, smul_eq_mul]
@@ -470,6 +474,7 @@ theorem curveClassGroupRamifiedPullback_single (y : closedPoints Y) :
       (op (Scheme.Etale.mk (𝟙 Y)))) := (integerSkyscraperTopAddEquiv.{u, u + 1} Y y.val).symm 1
   let sy := ((closedPointDivisorSheaf.ι.{u, u + 1} Y y).hom.app
     (op (Scheme.Etale.mk (𝟙 Y)))).hom t
+  have := (‹IsCurve k gY›).toIsVariety.toIsIntegral
   have hsy : closedPointDivisorSheafTopAddEquiv.{u, u + 1} Y sy = Finsupp.single y 1 := by
     refine (closedPointDivisorSheafTopAddEquiv_ι Y y t).trans ?_
     rw [AddEquiv.apply_symm_apply]
@@ -488,6 +493,10 @@ theorem curveClassGroupRamifiedPullback_single (y : closedPoints Y) :
   exact Finset.sum_congr rfl fun x _ => by rw [AddEquiv.apply_symm_apply, mul_one]
 
 end ClassGroup
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-! ### The line bundle of a divisor read off from local equations -/
 
@@ -634,7 +643,7 @@ theorem sum_single_ramificationLength_apply (y : closedPoints Y) (z : closedPoin
     (∑ x ∈ (curveClosedPointFibre gX gY π hπ hnc y).attach,
         Finsupp.single x.val (π.ramificationLength x.val.val : ℤ)) z =
       if π.base z.val = y.val then (π.ramificationLength z.val : ℤ) else 0 := by
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   split_ifs with hzy
   · have hz : z ∈ curveClosedPointFibre gX gY π hπ hnc y :=
       (mem_curveClosedPointFibre gX gY π hπ hnc y z).2 hzy

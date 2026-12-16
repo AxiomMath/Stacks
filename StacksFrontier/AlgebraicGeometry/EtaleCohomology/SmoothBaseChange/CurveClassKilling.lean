@@ -323,6 +323,7 @@ theorem exists_galoisCover_of_eq_one [IsCurve k f] [IsAffine X] (x : Spec (.of k
       (Z : Scheme.{u}) (p : Z ⟶ pullback (spectrumMap k k') f),
       IsGaloisCover p ∧ (∃ m : ℕ, Nat.card (Aut (Over.mk p)) ∣ n ^ m) ∧
         IsSplitOver p (basePoint f k' x hx) ∧ coverBaseChangeClass f K k' K' p F 1 ξ = 0 := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : ConnectedSpace X :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ X).isConnected
   have : GeometricallyConnected f := geometricallyConnected_of_connectedSpace_of_section f x hx

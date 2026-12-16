@@ -152,7 +152,8 @@ theorem openUnitDivisor_units_map_appTop (σ : C ⟶ C) (σS : S ⟶ S) [IsIso �
 closed points of `C ∖ S`. -/
 def boundaryUnitDivisor :
     Additive Γ(S, ⊤)ˣ →+ ({b : closedPoints C // b.val ∉ Set.range j.base} → ℤ) :=
-  AddMonoidHom.pi fun b => (Finsupp.applyAddHom b.val).comp (openUnitDivisor j)
+  AddMonoidHom.pi fun b =>
+    (FunLike.evalAddMonoidHom (closedPoints C →₀ ℤ) b.val).comp (openUnitDivisor j)
 
 /-- An invertible function on `S` whose divisor at infinity vanishes has trivial divisor. -/
 theorem openUnitDivisor_eq_zero_of_boundaryUnitDivisor_eq_zero (x : Additive Γ(S, ⊤)ˣ)

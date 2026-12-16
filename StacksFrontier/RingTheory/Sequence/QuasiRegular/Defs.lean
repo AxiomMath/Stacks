@@ -398,10 +398,10 @@ private theorem fpow_add_single_aux {c : ℕ} (f : Fin c → R) (e : Fin c →�
   have key : ∀ j : Fin c, f j ^ ((e + Finsupp.single i 1 : Fin c →₀ ℕ) j) =
       (if j = i then f i else 1) * f j ^ (e j) := by
     intro j
-    rw [Finsupp.add_apply, Finsupp.single_apply]
-    by_cases h : i = j
+    rw [add_apply, Finsupp.single_apply]
+    by_cases h : j = i
     · subst h; rw [ite_eq_left rfl, ite_eq_left rfl, pow_succ]; ring
-    · rw [ite_eq_right h, ite_eq_right (fun hh => h hh.symm), add_zero, one_mul]
+    · rw [ite_eq_right h, ite_eq_right h, add_zero, one_mul]
   rw [Finset.prod_congr rfl (fun j _ => key j), Finset.prod_mul_distrib]
   congr 1
   rw [Finset.prod_ite_eq' Finset.univ i (fun _ => f i)]
@@ -411,7 +411,7 @@ private theorem fpow_add_single_aux {c : ℕ} (f : Fin c → R) (e : Fin c →�
 private theorem qrMdeg_add_single_aux {c : ℕ} (e : Fin c →₀ ℕ) (i : Fin c) :
     qrMdeg (e + Finsupp.single i 1) = qrMdeg e + 1 := by
   unfold qrMdeg
-  simp [Finsupp.add_apply, Finset.sum_add_distrib]
+  simp [add_apply, Finset.sum_add_distrib]
 
 /-- For every variable `X_i` and every element `s` of the source `S`,
 `φ(X_i · s) = f̄_i · φ(s)`, where `X_i` acts on `T` by `tgtMul f i`. -/
@@ -561,8 +561,8 @@ theorem Jid_pow_eq_span {c : ℕ} (f : Fin c → R) (n : ℕ) :
       obtain ⟨i, hi⟩ := this
       have he' : e = (e - Finsupp.single i 1) + Finsupp.single i 1 := by
         ext j
-        rw [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_apply]
-        by_cases h : i = j
+        rw [add_apply, Finsupp.tsub_apply, Finsupp.single_apply]
+        by_cases h : j = i
         · subst h; rw [ite_eq_left rfl]; omega
         · rw [ite_eq_right h]; simp
       apply Ideal.subset_span
@@ -893,8 +893,8 @@ theorem eq_sum_srcMono (f : Fin c → R) (x : Source M f) (s : (Fin c →₀ ℕ
   apply (srcFinsuppEquiv M f).injective
   rw [map_sum, Finset.sum_congr rfl (fun e _ => srcFinsuppEquiv_srcMono f e (s e))]
   refine Finsupp.ext fun i => ?_
-  simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, hs]
-  rw [Finset.sum_ite_eq' (srcFinsuppEquiv M f x).support i (fun e => srcFinsuppEquiv M f x e)]
+  simp only [sum_apply, Finsupp.single_apply, hs]
+  rw [Finset.sum_ite_eq (srcFinsuppEquiv M f x).support i (fun e => srcFinsuppEquiv M f x e)]
   by_cases hi : i ∈ (srcFinsuppEquiv M f x).support
   · simp [hi]
   · simp [hi, Finsupp.notMem_support_iff.mp hi]
@@ -919,7 +919,7 @@ theorem sum_filter_mem_of_injective {f : Fin c → R}
     rwa [map_sum, Finset.sum_congr rfl (fun k _ => srcFinsuppEquiv_srcMono f (d k) (m k)),
       map_zero] at this
   have hev := congrArg (fun t : (Fin c →₀ ℕ) →₀ qrMbar M f => t e) hfs
-  simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, Finsupp.coe_zero, Pi.zero_apply] at hev
+  simp only [sum_apply, Finsupp.single_apply, zero_apply, eq_comm (a := e)] at hev
   rw [← Finset.sum_filter] at hev
   refine (Submodule.Quotient.mk_eq_zero _).mp ?_
   rw [← Submodule.mkQ_apply, map_sum]
@@ -1011,7 +1011,7 @@ theorem injective_of_mem_of_sum_fpow_smul_mem {f : Fin c → R}
     have hmem :=
       H (qrMdeg e) _ s (fun e' he' => (Finset.mem_filter.mp he').2) hrel e
         (Finset.mem_filter.mpr ⟨he, rfl⟩)
-    rw [← hs e, Finsupp.coe_zero, Pi.zero_apply, Submodule.Quotient.mk_eq_zero]
+    rw [← hs e, zero_apply, Submodule.Quotient.mk_eq_zero]
     exact hmem
   · simpa using Finsupp.notMem_support_iff.mp he
 

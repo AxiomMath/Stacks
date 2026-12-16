@@ -57,11 +57,12 @@ derived-functor unit on bounded-below complexes, and the cochain-level compatibi
 Every functor appearing here is a lift along a fully faithful inclusion of a full subcategory,
 so its commutation with the shift is `CategoryTheory.Functor.CommShift.ofComp` of
 `CategoryTheory.ObjectProperty.liftCompιIso` and instance search finds it after the lift has
-been exposed by `dsimp only`. The two comparison isomorphisms whose shift compatibility is not
-instance search — the factorization of the localization through the bounded-below homotopy
-category, and the junction of the two readings of a termwise image — are obtained with the
-reduction lemmas of `StacksFrontier.CategoryTheory.Shift.DetectingCommShift`, exactly as in
-`StacksFrontier.Algebra.Homology.HomotopyCategory.InducedCommShift`: whisker with the faithful
+been exposed by `dsimp only`. The factorization of the localization through the bounded-below
+homotopy category commutes with the shift by Mathlib's instance for
+`DerivedCategory.Plus.quotientCompQhIso`. The comparison isomorphism whose shift compatibility
+is not instance search — the junction of the two readings of a termwise image — is obtained
+with the reduction lemmas of `StacksFrontier.CategoryTheory.Shift.DetectingCommShift`, exactly as
+in `StacksFrontier.Algebra.Homology.HomotopyCategory.InducedCommShift`: whisker with the faithful
 inclusion of the subcategory, write the result out as an explicit composite of associators and
 whiskered `liftCompιIso`s, and identify the two by
 `CategoryTheory.NatTrans.commShift_of_eq`. Each such identification has identity components, and
@@ -201,43 +202,6 @@ instance commShiftPlusQ (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCat
     (DerivedCategory.Plus.Q (C := A)).CommShift ℤ := by
   dsimp only [DerivedCategory.Plus.Q]
   infer_instance
-
-/-- **The factorization of the localization of bounded-below complexes through the bounded-below
-homotopy category commutes with the shift.** The inclusion of the bounded-below derived category
-in the unbounded one is faithful and commutes with the shift, and after whiskering with it the
-comparison is the unbounded one, transported across the three presentations of the functors
-involved as lifts. -/
-instance natTransCommShiftPlusQuotientCompQhIso :
-    NatTrans.CommShift (DerivedCategory.Plus.quotientCompQhIso A).hom ℤ := by
-  refine NatTrans.commShift_of_whiskerRight _ DerivedCategory.Plus.ι ?_
-  let eQh : DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.ι ≅
-      HomotopyCategory.Plus.ι A ⋙ DerivedCategory.Qh := ObjectProperty.liftCompιIso ..
-  let eQuot : HomotopyCategory.Plus.quotient A ⋙ HomotopyCategory.Plus.ι A ≅
-      CochainComplex.Plus.ι A ⋙ HomotopyCategory.quotient A (ComplexShape.up ℤ) :=
-    ObjectProperty.liftCompιIso ..
-  let eQ : DerivedCategory.Plus.Q ⋙ DerivedCategory.Plus.ι ≅
-      CochainComplex.Plus.ι A ⋙ DerivedCategory.Q := ObjectProperty.liftCompιIso ..
-  have : NatTrans.CommShift eQh.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
-  have : NatTrans.CommShift eQuot.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
-  have : NatTrans.CommShift eQ.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
-  refine NatTrans.commShift_of_eq (θ :=
-    (Functor.associator (HomotopyCategory.Plus.quotient A) DerivedCategory.Plus.Qh
-        DerivedCategory.Plus.ι).hom ≫
-      Functor.whiskerLeft (HomotopyCategory.Plus.quotient A) eQh.hom ≫
-      (Functor.associator (HomotopyCategory.Plus.quotient A) (HomotopyCategory.Plus.ι A)
-        DerivedCategory.Qh).inv ≫
-      Functor.whiskerRight eQuot.hom DerivedCategory.Qh ≫
-      (Functor.associator (CochainComplex.Plus.ι A)
-        (HomotopyCategory.quotient A (ComplexShape.up ℤ)) DerivedCategory.Qh).hom ≫
-      Functor.whiskerLeft (CochainComplex.Plus.ι A) (DerivedCategory.quotientCompQhIso A).hom ≫
-      eQ.inv) ?_
-  ext K
-  simp only [NatTrans.comp_app, Functor.associator_hom_app, Functor.associator_inv_app,
-    Functor.whiskerRight_app, Functor.whiskerLeft_app, Category.id_comp]
-  rw [ι_map_quotientCompQhIso_hom_app]
-  change _ = 𝟙 _ ≫ DerivedCategory.Qh.map (𝟙 _) ≫ _ ≫ 𝟙 _
-  rw [CategoryTheory.Functor.map_id, Category.id_comp, Category.id_comp, Category.comp_id]
-  rfl
 
 /-- **The two readings of the termwise image of a bounded-below complex in the bounded-below
 homotopy category.** Applying an additive functor termwise and then passing to the homotopy

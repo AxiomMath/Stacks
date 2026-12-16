@@ -83,7 +83,7 @@ theorem pullbackCongr_hom_app_comp_pullbackComp_hom_app {A B D : Scheme.{u}} {c�
   rw [pullbackCongr_rfl_app, pullbackCongr_rfl_app, Category.id_comp, Category.comp_id]
 
 /-- The associativity coherence of pullbacks, in the direction splitting off the last factor
-inside the first. -/
+inside the first: Mathlib's `AlgebraicGeometry.Scheme.Modules.pullback_assoc` on components. -/
 @[reassoc]
 theorem pullback_map_pullbackComp_hom_app_comp_pullbackComp_hom_app {A B C D : Scheme.{u}}
     (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) (N : D.Modules) :
@@ -92,20 +92,7 @@ theorem pullback_map_pullbackComp_hom_app_comp_pullbackComp_hom_app {A B C D : S
       (Scheme.Modules.pullbackComp a b).hom.app ((Scheme.Modules.pullback c).obj N) ≫
           (Scheme.Modules.pullbackComp (a ≫ b) c).hom.app N ≫
         (Scheme.Modules.pullbackCongr (Category.assoc a b c)).hom.app N := by
-  have hε : Epi ((Scheme.Modules.pullbackComp a (b ≫ c)).inv.app N ≫
-      (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp b c).inv.app N)) :=
-    @IsIso.epi_of_iso _ _ _ _ _ (((Scheme.Modules.pullbackComp a (b ≫ c)).app N).symm ≪≫
-      (Scheme.Modules.pullback a).mapIso ((Scheme.Modules.pullbackComp b c).app N).symm).isIso_hom
-  rw [← @cancel_epi _ _ _ _ _ ((Scheme.Modules.pullbackComp a (b ≫ c)).inv.app N ≫
-    (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp b c).inv.app N)) hε]
-  have e1 : ((Scheme.Modules.pullbackComp a (b ≫ c)).inv.app N ≫
-      (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp b c).inv.app N)) ≫
-      (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp b c).hom.app N) ≫
-        (Scheme.Modules.pullbackComp a (b ≫ c)).hom.app N = 𝟙 _ := by
-    simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id_app,
-      CategoryTheory.Functor.map_id, Category.id_comp]
-  rw [e1, ← Scheme.Modules.pullbackComp_assoc_inv_app a b c N]
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app]
+  simpa using (NatTrans.congr_app (congrArg Iso.hom (Scheme.Modules.pullback_assoc a b c)) N).symm
 
 /-- **The comparison of two factorisations of a pullback is compatible with pulling back.** Let
 `a₁ ≫ b₁ = a₂ ≫ b₂`, and let `Θ` be the identification `a₁^* b₁^* ≅ a₂^* b₂^*` built from the two

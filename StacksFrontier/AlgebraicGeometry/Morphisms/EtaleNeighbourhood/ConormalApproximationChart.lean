@@ -66,10 +66,11 @@ that the fibre `Y_t` is cut out in the chart of `Y_σ` by the maximal ideal, the
 Stacks 0CAY read on one chart. -/
 theorem ker_tensorQuotientMap {C : Type u} {B : Type v} {D : Type w}
     [CommRing C] [CommRing B] [CommRing D] [Algebra C B] [Algebra C D] (I : Ideal D) :
-    RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ C I) (AlgHom.id C B)) =
+    RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ C I) (AlgHom.id C B) :
+        TensorProduct C D B →+* TensorProduct C (D ⧸ I) B) =
       I.map (algebraMap D (TensorProduct C D B)) := by
   rw [Algebra.TensorProduct.rTensor_ker (Ideal.Quotient.mkₐ C I) Ideal.Quotient.mk_surjective,
-    ← RingHom.ker_coe_toRingHom, Ideal.Quotient.mkₐ_ker]
+    Ideal.Quotient.mkₐ_ker]
   rfl
 
 /-- **The chart of `Y_σ` is `Spec(A ⧸ R)` with the fibre cut out by the image of `J`.**
@@ -132,10 +133,11 @@ def chartQuotientPresentationOfBaseChangeFibre {Z X : Scheme.{u}} (i : Z ⟶ X)
       (LinearMap.range (relationMapOfHom (algebraMap C D) P.relation)) :=
   chartQuotientPresentationOfBaseChange i V P I eq (by
     have key : Stacks.Conormal.chartIdeal i V =
-        (RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ C I)
-          (AlgHom.id C B))).comap (eq : Γ(X, V) →+* TensorProduct C D B) := by
+        (RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ C I) (AlgHom.id C B) :
+          TensorProduct C D B →+* TensorProduct C (D ⧸ I) B)).comap
+            (eq : Γ(X, V) →+* TensorProduct C D B) := by
       ext x
-      rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker,
+      rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker, AlgHom.coe_toRingHom,
         show (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ C I) (AlgHom.id C B))
             ((eq : Γ(X, V) →+* TensorProduct C D B) x) = eqZ ((i.app V).hom x) from (hres x).symm]
       exact (map_eq_zero_iff eqZ eqZ.injective).symm

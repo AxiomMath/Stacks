@@ -66,6 +66,7 @@ private theorem finite_globalSections_of_isProperVariety
     Module.Finite k Γ(X, ⊤) := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   rw [← RingHom.finite_algebraMap]
+  have := ‹IsProperVariety k f›.toIsVariety.toIsIntegral
   exact (finite_appTop_of_universallyClosed k f).comp
     (RingHom.Finite.of_surjective (Scheme.ΓSpecIso (.of k)).inv.hom fun x =>
       ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
@@ -79,6 +80,7 @@ theorem isSeparable_globalSections_of_isProperVariety
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Algebra.IsSeparable k Γ(X, ⊤) := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have := ‹IsProperVariety k f›.toIsVariety.toIsIntegral
   let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
   let : Module.Finite k Γ(X, ⊤) := finite_globalSections_of_isProperVariety k f
   obtain ⟨x⟩ : Nonempty X := inferInstance
@@ -97,6 +99,7 @@ theorem isPurelyInseparable_globalSections_of_isProperVariety
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     IsPurelyInseparable k Γ(X, ⊤) := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have := ‹IsProperVariety k f›.toIsVariety.toIsIntegral
   let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
   let : Module.Finite k Γ(X, ⊤) := finite_globalSections_of_isProperVariety k f
   have : GeometricallyConnected f := ⟨fun _ _ y Z fst snd h ↦

@@ -499,7 +499,7 @@ noncomputable def conormalResLE {U' U'' : T'.Opens} [IsAffine (U' : Scheme.{u})]
       have hsq : (T'.homOfLE h).appTop ≫ (i ∣_ U'').appTop
           = (i ∣_ U').appTop ≫ (T.homOfLE (show i ⁻¹ᵁ U'' ≤ i ⁻¹ᵁ U'
             from fun _ hx ↦ h hx)).appTop := by
-        rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, morphismRestrict_comp_homOfLE i h]
+        rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, morphismRestrict_homOfLE i _ _ h]
       rw [RingHom.mem_ker, ← CommRingCat.comp_apply, hsq, CommRingCat.comp_apply,
         RingHom.mem_ker.mp y.property, map_zero]⟩
     map_add' := fun x y ↦ Subtype.ext (by

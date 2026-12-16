@@ -113,7 +113,7 @@ theorem eq_of_comp_algebraMap_eq
   let a : B₁ →ₐ[B] Ω := { ψ.val with commutes' := fun _ => rfl }
   let a' : B₁ →ₐ[B] Ω :=
     { ψ'.val with commutes' := fun r => (congrArg (fun f : B →+* Ω => f r) h).symm }
-  have : Finite (B₁ ⧸ RingHom.ker a) := ‹Finite (B₁ ⧸ RingHom.ker ψ.val)›
+  have : Finite (B₁ ⧸ RingHom.ker (a : B₁ →+* Ω)) := ‹Finite (B₁ ⧸ RingHom.ker ψ.val)›
   obtain ⟨g, hg⟩ := exists_smul_eq_of_algHom Γ a a'
   have hgE : g ∈ constantFixing B₁ E₁ Γ :=
     mem_constantFixing_of_comp (φ := ψ) (φ' := ψ') (qE := Fintype.card E₁)

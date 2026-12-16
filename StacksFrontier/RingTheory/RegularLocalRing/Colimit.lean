@@ -87,7 +87,7 @@ private theorem map_maximalIdeal_pow_le {R S : Type*} [CommRing R] [CommRing S] 
     [IsLocalRing S] (g : R →+* S) [IsLocalHom g] (n : ℕ) :
     (maximalIdeal R ^ n).map g ≤ maximalIdeal S ^ n := by
   rw [Ideal.map_pow]
-  exact pow_le_pow_left' (map_maximalIdeal_le g) n
+  exact pow_le_pow_left (map_maximalIdeal_le g) n
 
 /-- In a Noetherian local ring whose maximal ideal needs at least one generator there is an
 element of the maximal ideal outside its square. -/

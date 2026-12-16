@@ -333,8 +333,8 @@ theorem finite_quotient_sq_sup_span [IsTopologicalGroup π]
     have e1 : ∀ k, μ k (b (ε k₁) : T) = b.coord (ε k) (b (ε k₁)) := fun k => by
       rw [← hμ k]; rfl
     rw [LinearMap.sub_apply, e1, e1, sub_eq_zero, Module.Basis.coord_apply,
-      Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply,
-      Finsupp.single_apply, ite_eq_left rfl, ite_eq_right (fun e => hne (ε.injective e))] at h1
+      Module.Basis.coord_apply, Module.Basis.repr_self_apply, Module.Basis.repr_self_apply,
+      ite_eq_left rfl, ite_eq_right (fun e => hne (ε.injective e))] at h1
     exact one_ne_zero h1
   -- conclude
   refine Finite.of_injective (fun t : T => (h.quotientReduce I₀ t,

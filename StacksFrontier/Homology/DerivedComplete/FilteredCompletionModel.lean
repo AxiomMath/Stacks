@@ -157,7 +157,7 @@ public lemma homStepMap_naturality (f : A) {H H' : CochainComplex (ModuleCat.{v}
   simp only [homStepMap, homStepConeMap]
   have hn : seqComplexEval.app H ≫ g = seqComplexFunctor.map g ≫ seqComplexEval.app H' :=
     (seqComplexEval.naturality g).symm
-  erw [Category.assoc, ← Functor.map_comp, hn, Functor.map_comp, ← Category.assoc, h,
+  rw [Category.assoc, ← Functor.map_comp, hn, Functor.map_comp, ← Category.assoc, h,
     Category.assoc]
 
 private lemma homStepConeMap_id (f : A) (H : CochainComplex (ModuleCat.{v} A) ℤ) :
@@ -870,7 +870,7 @@ private lemma bijective_comp_shift {Z X Y : DerivedCategory (ModuleCat.{v} A)} (
     funext k
     change _ = adj.homEquiv Z Y ((adj.homEquiv Z X).symm k ≫ u)
     rw [adj.homEquiv_naturality_right]
-    erw [Equiv.apply_symm_apply]
+    rw [Equiv.apply_symm_apply]
     rfl
   rw [e]
   exact (adj.homEquiv Z Y).bijective.comp (h.comp (adj.homEquiv Z X).symm.bijective)

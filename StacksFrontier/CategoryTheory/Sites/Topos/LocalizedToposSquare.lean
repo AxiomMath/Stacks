@@ -14,7 +14,8 @@ direct image `gStar`.
 
 ## Main results
 
-* `overPost_comp_forget`: the square of sites `j_{u(U)} ∘ u' = u ∘ j_U` commutes.
+* `CategoryTheory.Over.post_forget_eq_forget_comp` (in Mathlib): the square of sites
+  `j_{u(U)} ∘ u' = u ∘ j_U` commutes.
 * `isSpecialCocontinuous_overPost`: `u'` is again special cocontinuous.
 * `gInvOverSquareIso`, `gStarOverSquareIso`: the square of topoi commutes, on inverse images
   and on direct images.
@@ -44,11 +45,6 @@ theorem isSpecialCocontinuous_iff_isDenseSubsite :
     IsSpecialCocontinuous J K u ↔ u.IsDenseSubsite J K := by
   unfold IsSpecialCocontinuous
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨inferInstance, h⟩⟩
-
-/-- The square of sites of Stacks 03CH (as in Stacks 03EG) commutes on the nose:
-`j_{u(U)} ∘ u' = u ∘ j_U`. -/
-theorem overPost_comp_forget :
-    Over.post (X := U) u ⋙ Over.forget (u.obj U) = Over.forget U ⋙ u := rfl
 
 variable [u.IsDenseSubsite J K]
 
@@ -130,7 +126,7 @@ theorem isSpecialCocontinuous_overPost_and_isEquivalence :
       (gStar (Over U) (Over (u.obj U)) (J.over U) (K.over (u.obj U))
         (Over.post (X := U) u)).IsEquivalence :=
   haveI := Stacks.Sites.overPost_isDenseSubsite (J := J) (K := K) u U
-  ⟨overPost_comp_forget u U, isSpecialCocontinuous_overPost J K u U,
+  ⟨Over.post_forget_eq_forget_comp u U, isSpecialCocontinuous_overPost J K u U,
     ⟨gInvOverSquareIso J K u U⟩, ⟨gStarOverSquareIso J K u U⟩,
     gInv_isEquivalence_of_isDenseSubsite C D J K u,
     gStar_isEquivalence_of_isDenseSubsite C D J K u,

@@ -214,7 +214,7 @@ theorem Module.IsMaximalCohenMacaulay.exists_mem_notMem_minimalPrimes_of_ringKru
       (fun q hq => by
         obtain ⟨p, hp, rfl⟩ := hq
         have : p.IsPrime := hp.isPrime
-        exact Ideal.comap_isPrime u p)
+        exact Ideal.comap_isPrime p u)
       hnle
   exact ⟨f, hfI, fun p hp hmem => hf _ ⟨p, hp, rfl⟩ hmem⟩
 

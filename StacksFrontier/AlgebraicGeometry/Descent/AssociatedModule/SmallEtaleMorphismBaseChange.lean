@@ -324,12 +324,12 @@ square of ringed sites: over an open `V` of `Y` both composites are the map of g
 of `AlgebraicGeometry.SmallEtale.topIso_inv_appTop_baseChangeOpens`, with the commutativity of
 the sections forgotten. -/
 public theorem structureMap_comp_baseChangeOpensIso :
-    SheafOfModules.comparisonComp (structureMap B Y.obj Y.property)
+    SheafOfModules.pushforwardCompHom (structureMap B Y.obj Y.property)
           (smallEtaleStructureMapRing B a) ≫
         (Functor.sheafPushforwardContinuousNatTrans (baseChangeOpensIso B a).hom RingCat.{u}
           (Opens.grothendieckTopology ↥Y.obj) (topology B X.obj X.property)).app
           (structureSheaf B X.obj X.property) =
-      SheafOfModules.comparisonComp (schemeHom B a).toRingCatSheafHom
+      SheafOfModules.pushforwardCompHom (schemeHom B a).toRingCatSheafHom
         (structureMap B X.obj X.property) := by
   apply ObjectProperty.hom_ext
   refine NatTrans.ext (funext fun V ↦ ?_)

@@ -37,6 +37,10 @@ universe u
 
 namespace Stacks.Chow
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- On a normal curve `X` proper over a field `k` the degree of the principal divisor of every
 nonzero rational function vanishes. -/
 theorem principalDivisorDegree_eq_zero_of_isNormal (k : Type u) [Field k] (X : Scheme.{u})

@@ -278,14 +278,14 @@ private theorem trunc_universalChernClassSum (d : ℕ+ →₀ ℕ) :
     rw [coeff_universalChernClassSum_single]
     by_cases hi : i ∈ d.support
     · have hsum : (∑ x ∈ d.support,
-          if Finsupp.single x 1 = Finsupp.single i 1 then (1 : ℚ) else 0) = 1 := by
+          if Finsupp.single i 1 = Finsupp.single x 1 then (1 : ℚ) else 0) = 1 := by
         simp [Finsupp.single_eq_single_iff, hi]
       rw [hsum]
       simp [Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hi))]
     · have hnotle : ¬ Finsupp.single i 1 ≤ d := fun hle => hi (Finsupp.mem_support_iff.mpr
         (Nat.one_le_iff_ne_zero.mp (Finsupp.single_le_iff.1 hle)))
       have hsum : (∑ x ∈ d.support,
-          if Finsupp.single x 1 = Finsupp.single i 1 then (1 : ℚ) else 0) = 0 := by
+          if Finsupp.single i 1 = Finsupp.single x 1 then (1 : ℚ) else 0) = 0 := by
         simp [Finsupp.single_eq_single_iff, hi]
       rw [hsum]
       simp [hnotle]
@@ -293,8 +293,8 @@ private theorem trunc_universalChernClassSum (d : ℕ+ →₀ ℕ) :
       rintro rfl
       apply hm
       simp [exponentMass]
-    have hsum : (∑ i ∈ d.support, if Finsupp.single i 1 = e then (1 : ℚ) else 0) = 0 :=
-      Finset.sum_eq_zero fun i _ => by simp [hneq i]
+    have hsum : (∑ i ∈ d.support, if e = Finsupp.single i 1 then (1 : ℚ) else 0) = 0 :=
+      Finset.sum_eq_zero fun i _ => by simp [(hneq i).symm]
     have hc : MvPowerSeries.coeff e universalChernClassSum = 0 := by
       change (if exponentMass e = 1 then (1 : ℚ) else 0) = 0
       simp [hm]
@@ -454,7 +454,7 @@ private theorem coeff_powerSumPolynomialQ_gradedWeight (d : ℕ+ →₀ ℕ)
           MvPolynomial.X (Nat.succPNat (gradedWeight d - 1)) := by
     simpa [Nat.sub_add_cancel (Nat.one_le_of_lt hmpos)] using
       powerSumPolynomialQ_succ (gradedWeight d - 1)
-  simpa only [mul_assoc, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, Pi.add_apply,
+  simpa only [mul_assoc, AddMonoidAlgebra.coeff_add, add_apply, Pi.add_apply,
     MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_mul'] using
     congrArg (fun q => q.coeff d) hrec
 
@@ -526,7 +526,7 @@ private theorem coeff_X_succPNat_gradedWeight_pred (d : ℕ+ →₀ ℕ) :
       apply hu
       rw [← heq]
       simp [exponentMass]
-    rw [MvPolynomial.coeff_X, ite_eq_right hx]
+    rw [MvPolynomial.coeff_X, ite_eq_right hx.symm]
     change 0 = (if exponentMass d = 1 then 1 else 0)
     simp [hu]
 

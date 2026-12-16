@@ -230,8 +230,8 @@ def restrictRestrictEquivAux :
       OXMod.{u} ((X.restrict U.isOpenEmbedding).restrict V.isOpenEmbedding) :=
   SheafOfModules.pushforwardPushforwardEquivalence.{u} (opensEquiv X U V)
     (restrictRestrictRingHom X U V) (restrictRestrictRingInv X U V)
-    (by ext B : 2; exact structureSheafOfRings_map_eq_comp X _ _ _)
-    (by ext A : 2; exact structureSheafOfRings_mapComp3_eq_id X _ _ _)
+    (by ext B : 3; exact structureSheafOfRings_map_eq_comp X _ _ _)
+    (by ext A : 3; exact structureSheafOfRings_mapComp3_eq_id X _ _ _)
 
 /-- **The iterated-restriction transport.** Restricting `X` to `U` and then to `V` gives the
 same category of modules as restricting `X` to the image of `V`. -/

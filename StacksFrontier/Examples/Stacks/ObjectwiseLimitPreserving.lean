@@ -159,13 +159,6 @@ private theorem bigFppfSheavesHaveEnoughInjectives
 
 attribute [local instance] bigFppfSheavesHaveEnoughInjectives
 
-/-- A product of injective objects is injective. -/
-private lemma productOfInjectives_injective
-    {C : Type u} [Category.{v} C] {α : Type w} (F : α → C)
-    [HasProduct F] (hF : ∀ a, Injective (F a)) : Injective (∏ᶜ F) := by
-  let (a : α) : Injective (F a) := hF a
-  exact (inferInstance : Injective (∏ᶜ F))
-
 /-- Every torsor under an injective abelian sheaf `H` lies in the same isomorphism class as
 the trivial `H`-torsor, the first cohomology of `H` being zero. -/
 private lemma abelianTorsor_class_eq_trivial
@@ -864,7 +857,7 @@ private lemma exists_injective_sheaf_not_surjective_limit_sections
   let : Injective P.J := P.injective
   let : Mono P.f := P.mono
   let H := ∏ᶜ fun _ : ℕ => P.J
-  let : Injective H := productOfInjectives_injective _ (fun _ => P.injective)
+  let : Injective H := inferInstance
   obtain ⟨R, f, hR, hnt⟩ := exists_nontrivial_affine_over B S hS
   let : Nontrivial R := hnt
   let inc := AlgebraicGeometry.BigAffineFppf.inclusion B S hS

@@ -131,14 +131,28 @@ theorem toSheafify_comp_constantCoefficientRingComparison :
   apply toSheafify_comp_homEquiv_symm_hom
 
 /-- The first compatibility of the comparisons of constant coefficient ring sheaves with the
-adjunction `proetalePostcompose j ⊣ proetaleBaseChange j`: restriction along its counit is the
-composite of the two comparisons. -/
-theorem whiskerRight_counit_constantCoefficientRingedSite :
-    Functor.whiskerRight (NatTrans.op (proetalePostcomposeAdjunction j).counit)
+adjunction `proetalePostcompose j ⊣ proetaleBaseChange j`, in the form
+`SheafOfModules.pushforwardPushforwardAdj` takes it: restriction along its counit is the
+composite of the two comparisons. It is the image under `forget₂ CommRingCat RingCat` of the
+same equation for the comparisons of sheaves of commutative rings, which is checked after the
+sheafification map. -/
+theorem coefficientRestrictionComparison_counit :
+    haveI := Functor.isContinuous_comp (Scheme.proetaleBaseChange j) (proetalePostcompose j)
+      (Scheme.ProEt.topology X) (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    SheafOfModules.pushforwardIdHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O) ≫
+      (Functor.sheafPushforwardContinuousNatTrans (proetalePostcomposeAdjunction j).counit
+        _ _ _).app
+        (Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O) =
+      SheafOfModules.pushforwardCompHom (coefficientRingComparison.{u, r, w} Λ j)
+        (coefficientRestrictionComparison.{u, r, w} j Λ) := by
+  suffices h : Functor.whiskerRight (NatTrans.op (proetalePostcomposeAdjunction j).counit)
         (constantCoefficientRingedSite.{u, r, w} X Λ).O.obj =
       (constantCoefficientRingComparison.{u, r, w} Λ j).hom ≫
         Functor.whiskerLeft (Scheme.proetaleBaseChange j).op
-          (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom := by
+          (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom by
+    ext W : 3
+    exact (Category.id_comp _).trans (congrArg (forget₂ CommRingCat RingCat).map (congr_app h W))
   refine sheafify_hom_ext (Scheme.ProEt.topology X) _ _
     (((Scheme.proetaleBaseChange j).sheafPushforwardContinuous CommRingCat.{max (u + 1) r w}
       (Scheme.ProEt.topology X) (Scheme.ProEt.topology U)).obj
@@ -176,15 +190,31 @@ theorem whiskerRight_counit_constantCoefficientRingedSite :
     ((h2.symm.trans (congrArg (· ≫ _) h1.symm)).trans (Category.assoc _ _ _))
 
 /-- The second compatibility of the comparisons of constant coefficient ring sheaves with the
-adjunction `proetalePostcompose j ⊣ proetaleBaseChange j`: the composite of the two comparisons
-followed by restriction along its unit is the identity. -/
-theorem comparison_comp_whiskerRight_unit_constantCoefficientRingedSite :
-    (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom ≫
+adjunction `proetalePostcompose j ⊣ proetaleBaseChange j`, in the form
+`SheafOfModules.pushforwardPushforwardAdj` takes it: the composite of the two comparisons
+followed by restriction along its unit is the identity. As for
+`AlgebraicGeometry.ProEtale.coefficientRestrictionComparison_counit`, it is the image under
+`forget₂ CommRingCat RingCat` of the equation for sheaves of commutative rings. -/
+theorem coefficientRestrictionComparison_unit :
+    haveI := Functor.isContinuous_comp (proetalePostcompose j) (Scheme.proetaleBaseChange j)
+      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) (Scheme.ProEt.topology U)
+    SheafOfModules.pushforwardCompHom (coefficientRestrictionComparison.{u, r, w} j Λ)
+        (coefficientRingComparison.{u, r, w} Λ j) ≫
+      (Functor.sheafPushforwardContinuousNatTrans (proetalePostcomposeAdjunction j).unit
+        _ _ _).app
+        (Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} U Λ).O) =
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf
+        (constantCoefficientRingedSite.{u, r, w} U Λ).O) := by
+  suffices h : (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom ≫
         Functor.whiskerLeft (proetalePostcompose j).op
           (constantCoefficientRingComparison.{u, r, w} Λ j).hom ≫
         Functor.whiskerRight (NatTrans.op (proetalePostcomposeAdjunction j).unit)
           (constantCoefficientRingedSite.{u, r, w} U Λ).O.obj =
-      𝟙 _ := by
+      𝟙 _ by
+    ext V : 3
+    have h' := congrArg (forget₂ CommRingCat RingCat).map (congr_app h V)
+    simp only [NatTrans.comp_app, NatTrans.id_app, Functor.map_comp] at h'
+    exact (Category.assoc _ _ _).trans h'
   refine sheafify_hom_ext (Scheme.ProEt.topology U) _ _
     (constantCoefficientRingedSite.{u, r, w} U Λ).O.property ?_
   refine NatTrans.ext (funext fun V ↦ ?_)
@@ -245,17 +275,10 @@ theorem coefficientRestriction_obj_val_obj
 to the pushforward along the canonical comparison `\underline{Λ}_X ⟶ j_* \underline{Λ}_U`. -/
 def coefficientRestrictionAdjunction :
     coefficientRestriction.{u, r, w} j Λ ⊣
-      SheafOfModules.pushforward (coefficientRingComparison.{u, r, w} Λ j) := by
-  refine SheafOfModules.pushforwardPushforwardAdj (proetalePostcomposeAdjunction j) _ _ ?_ ?_
-  · refine NatTrans.ext (funext fun W ↦ ?_)
-    exact congrArg (forget₂ CommRingCat RingCat).map
-      (congr_app (whiskerRight_counit_constantCoefficientRingedSite.{u, r, w} j Λ) W)
-  · refine NatTrans.ext (funext fun V ↦ ?_)
-    have h := congrArg (forget₂ CommRingCat RingCat).map
-      (congr_app (comparison_comp_whiskerRight_unit_constantCoefficientRingedSite.{u, r, w}
-        j Λ) V)
-    simp only [NatTrans.comp_app, NatTrans.id_app, Functor.map_comp] at h
-    exact h
+      SheafOfModules.pushforward (coefficientRingComparison.{u, r, w} Λ j) :=
+  SheafOfModules.pushforwardPushforwardAdj (proetalePostcomposeAdjunction j) _ _
+    (coefficientRestrictionComparison_counit.{u, r, w} j Λ)
+    (coefficientRestrictionComparison_unit.{u, r, w} j Λ)
 
 theorem coefficientRestriction_preservesFiniteLimits :
     PreservesFiniteLimits (coefficientRestriction.{u, r, w} j Λ) :=

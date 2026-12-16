@@ -273,7 +273,8 @@ theorem existsUnique_leibniz (h : φ.IsUniversalFirstOrderThickening I) {N : Typ
 /-- A universal first order thickening of rings may be recognised on any surjection with kernel
 `I`, rather than on the quotient map by `I`. -/
 theorem of_ofSurjective [Algebra A B] (hφ : algebraMap A B = φ) {C : Type u} [CommRing C]
-    [Algebra A C] (q : B →ₐ[A] C) (hq : Function.Surjective q) (hker : RingHom.ker q = I)
+    [Algebra A C] (q : B →ₐ[A] C) (hq : Function.Surjective q)
+    (hker : RingHom.ker (q : B →+* C) = I)
     (h : (Algebra.Extension.ofSurjective q hq).IsUniversalFirstOrderThickening) :
     φ.IsUniversalFirstOrderThickening I := by
   subst hφ hker
@@ -281,13 +282,13 @@ theorem of_ofSurjective [Algebra A B] (hφ : algebraMap A B = φ) {C : Type u} [
     Algebra.algebra_ext _ _ fun _ => rfl
   unfold IsUniversalFirstOrderThickening
   rw [halg]
-  let e : C ≃ₐ[A] B ⧸ RingHom.ker q := (Ideal.quotientKerAlgEquivOfSurjective hq).symm
+  let e : C ≃ₐ[A] B ⧸ RingHom.ker (q : B →+* C) := (Ideal.quotientKerAlgEquivOfSurjective hq).symm
   refine ⟨?_, ?_⟩
-  · change (RingHom.ker (Ideal.Quotient.mk (RingHom.ker q))) ^ 2 = ⊥
+  · change (RingHom.ker (Ideal.Quotient.mk (RingHom.ker (q : B →+* C)))) ^ 2 = ⊥
     rw [Ideal.mk_ker]
     exact h.ker_sq_eq_bot
   · intro T _ _ J hJ a
-    have he : ∀ x : B, e (q x) = Ideal.Quotient.mk (RingHom.ker q) x := fun x => by
+    have he : ∀ x : B, e (q x) = Ideal.Quotient.mk (RingHom.ker (q : B →+* C)) x := fun x => by
       rw [← Ideal.quotientKerAlgEquivOfSurjective_mk hq x]
       exact e.apply_symm_apply _
     obtain ⟨a', ha', hu⟩ := h.existsUnique_lift J hJ (a.comp e.toAlgHom)

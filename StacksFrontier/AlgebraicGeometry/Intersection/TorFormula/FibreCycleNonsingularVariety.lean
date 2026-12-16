@@ -257,6 +257,10 @@ theorem sub_properPushforward_intersectionProductCycle_mem_rationalEquivalences_
   sub_properPushforward_intersectionProductCycle_mem_rationalEquivalences C p W k Kf hC
     (isRegular_projectiveLineProduct_of_eq p hC hX) hDim h₀ hInf hWD₀ hWDinf
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks 0B07, part (2) in full, for a nonsingular variety.** For an arbitrary
 `(k + 1)`-cycle `α` on `X ×_S ℙ¹_S` no component of which is contained in either distinguished
 section, `pr_{X,*}(α · X × 0 - α · X × ∞)` is rationally equivalent to zero. -/

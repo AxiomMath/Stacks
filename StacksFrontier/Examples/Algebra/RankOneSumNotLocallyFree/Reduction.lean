@@ -312,7 +312,7 @@ theorem not_isLocallyFree_pointSum : ¬ Module.IsLocallyFree (torus ℕ) pointSu
     have hle : Ideal.span (Set.range f) ≤ RingHom.ker (evalAll ℕ) :=
       Ideal.span_le.mpr (by
         rintro _ ⟨j, rfl⟩
-        exact RingHom.mem_ker.mpr (h j))
+        exact (RingHom.mem_ker (f := (evalAll ℕ : torus ℕ →+* ℚ))).mpr (h j))
     rw [hspan] at hle
     have h₁ : evalAll ℕ 1 = 0 := RingHom.mem_ker.mp (hle Submodule.mem_top)
     rw [map_one] at h₁

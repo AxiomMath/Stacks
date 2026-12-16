@@ -40,7 +40,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {W X : Scheme.{u}}
   (Φ : EtaleModules.{u, 0} (ZMod ℓ) W ⥤ EtaleModules.{u, 0} (ZMod ℓ) X) [Φ.Additive]

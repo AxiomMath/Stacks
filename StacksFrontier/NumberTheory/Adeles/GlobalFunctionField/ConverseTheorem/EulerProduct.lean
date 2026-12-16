@@ -141,7 +141,7 @@ public theorem heckeCoeff_rec {t u : Place K → Λ} (hq : ∀ v : Place K, (v.r
   have h₂ := h (E - Finsupp.single v 1) fun w hw => by simp [hw]
   rw [heckeCoeff_eq_mul t u E v, heckeCoeff_eq_mul t u (E + Finsupp.single v 1) v, h₁,
     heckeCoeff_eq_mul t u (E - Finsupp.single v 1) v, h₂]
-  simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply,
+  simp only [FunLike.coe_add, FunLike.coe_sub, Pi.add_apply, Pi.sub_apply,
     Finsupp.single_eq_same]
   obtain ⟨m, hm⟩ := Int.eq_ofNat_of_zero_le (hE v)
   rw [hm]
@@ -197,13 +197,13 @@ public theorem IsEigenform.whittakerDiv_sub_eq [NeZero (ringChar k : Λ)] (hf : 
       have h4 : D + Finsupp.single v 1 ≤ W₀ ↔ 1 ≤ (W₀ - D) v := by
         refine ⟨fun h => ?_, fun h w => ?_⟩
         · have := h v
-          simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply,
+          simp only [FunLike.coe_add, FunLike.coe_sub, Pi.add_apply, Pi.sub_apply,
             Finsupp.single_eq_same] at this ⊢
           omega
         · have := hD w
           by_cases hw : w = v
           · subst hw
-            simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply,
+            simp only [FunLike.coe_add, FunLike.coe_sub, Pi.add_apply, Pi.sub_apply,
               Finsupp.single_eq_same] at h ⊢
             omega
           · simp [Ne.symm hw, this]

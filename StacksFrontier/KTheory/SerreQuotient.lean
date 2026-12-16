@@ -278,7 +278,7 @@ private lemma perm_of_sum_eq {α : Type*} {l l' : List α}
     | nil => simp
     | cons b l ih =>
       simp only [List.map_cons, List.sum_cons, map_add, ih, List.count_cons]
-      simp [FreeAddCommGroup.coeff, Finsupp.single_apply, beq_iff_eq, add_comm]
+      simp [FreeAddCommGroup.coeff_of, beq_iff_eq, add_comm, @eq_comm _ a b]
   rw [List.perm_iff_count]
   intro a
   have := congrArg (FreeAddCommGroup.coeff a) h

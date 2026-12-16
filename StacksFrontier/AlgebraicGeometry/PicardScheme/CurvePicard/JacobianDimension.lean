@@ -46,6 +46,7 @@ theorem exists_jacobian_data_abelianVarietyDimension_eq_genus :
   have : IsCurve k (B.inclusion.map f) := ‹IsCurve k g›
   have : Smooth (B.inclusion.map f) := ‹Smooth g›
   have : IsProper (B.inclusion.map f) := ‹IsProper g›
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   have : IrreducibleSpace X := inferInstance
   have : GeometricallyIrreducible (B.inclusion.map f) :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g

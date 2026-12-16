@@ -182,10 +182,8 @@ theorem exists_normalizationUniformizer (hA : maximalIdeal A ≠ ⊥)
     have hteq : algebraMap _ R t =
         ϖ * (algebraMap _ R (s : ↥(integralClosure A F)) + ϖ * c) := by
       have : algebraMap _ R t = algebraMap _ R a + algebraMap _ R (t - a) := by
-        rw [map_sub]
-        ring
-      rw [this, has, ← hc]
-      ring
+        rw [map_sub, add_sub_cancel]
+      rw [this, has, ← hc, mul_add, sq, mul_comm c, mul_assoc]
     have hunit : IsUnit (algebraMap _ R (s : ↥(integralClosure A F)) + ϖ * c) := by
       by_contra hnu
       have h1 : algebraMap _ R (s : ↥(integralClosure A F)) + ϖ * c ∈

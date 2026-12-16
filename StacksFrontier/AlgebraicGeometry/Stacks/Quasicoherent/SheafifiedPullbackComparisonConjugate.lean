@@ -91,7 +91,7 @@ namespace AlgebraicGeometry.SmallEtale
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z)
   (hab : a ≫ b = ab)
 
-/-- `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp` at a morphism which
+/-- `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_pushforwardCompHom` at a morphism which
 is only provably the composite of the two given ones. -/
 public theorem smallEtaleStructureMapRing_factoredComparisonComp :
     smallEtaleStructureMapRing B ab ≫
@@ -99,9 +99,9 @@ public theorem smallEtaleStructureMapRing_factoredComparisonComp :
             (smallEtaleBaseChange_factoredCompIso B X Y Z a b ab hab).hom RingCat.{u}
             (topology B Z.obj Z.property) (topology B X.obj X.property)).app
           (structureSheaf B X.obj X.property) =
-      SheafOfModules.comparisonComp (smallEtaleStructureMapRing B b)
+      SheafOfModules.pushforwardCompHom (smallEtaleStructureMapRing B b)
         (smallEtaleStructureMapRing B a) := by
-  subst hab; exact smallEtaleStructureMapRing_comparisonComp B a b
+  subst hab; exact smallEtaleStructureMapRing_pushforwardCompHom B a b
 
 /-- `AlgebraicGeometry.SmallEtale.smallEtalePushforwardCompIso` at a morphism which is only
 provably the composite of the two given ones. -/

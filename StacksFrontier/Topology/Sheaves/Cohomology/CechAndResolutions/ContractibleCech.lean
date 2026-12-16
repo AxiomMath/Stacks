@@ -70,8 +70,6 @@ namespace Stacks.Cech
 -- neighbouring `FormalCoproduct.cech` `@[implicit_reducible]` for exactly this reason; naming
 -- the one remaining declaration here is the narrow form of that, in place of a file-scope
 -- `backward.isDefEq.respectTransparency` option.
-attribute [local implicit_reducible]
-  FormalCoproduct.evalOp
 
 /-- Insertion of the index `i` with `V i = U` in front: the map of Čech index objects
 `⦋n⦌ → ⦋n + 1⦌` sending a family `a` of indices to `i, a 0, …, a n`, together with the

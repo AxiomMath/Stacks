@@ -112,7 +112,7 @@ theorem shiftedPairing_singleSinglePairing (M : C₁) (N : C₂) (a b s : ℤ) {
       eqToHom (congrArg (fun k => (HomologicalComplex.single D (ComplexShape.up ℤ) k).obj H)
         (by omega))) := by
   refine mapBifunctor_single_single_hom_ext F M N (a - s) (b + s) ?_
-  erw [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc]
+  rw [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc]
   have key := Functor.ι_shiftedPairing_map₂CochainComplex_f F (singleSinglePairing F M N a b φ)
     s (-s) (by omega) (a - s) (b + s) _ rfl a b (by omega) (by omega)
   refine (congrArg (_ ≫ _ ≫ ·) key).trans ?_
@@ -161,7 +161,7 @@ theorem rightShift_singleSinglePairing (M : C₁) (N : C₂) (a b m : ℤ) {H : 
       eqToHom (congrArg (fun k => (HomologicalComplex.single D (ComplexShape.up ℤ) k).obj H)
         (by omega))) := by
   refine mapBifunctor_single_single_hom_ext F M N a (b - m) ?_
-  erw [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc]
+  rw [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc]
   have key := CochainComplex.ι_mapBifunctorShift₂Iso_hom_f
     ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
     ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F m a (b - m) (a + (b - m)) rfl b

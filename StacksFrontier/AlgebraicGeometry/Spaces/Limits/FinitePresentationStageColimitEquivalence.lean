@@ -43,12 +43,6 @@ universe u
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
 
-/-- A morphism whose composite with the forward direction of an isomorphism is the identity is its
-inverse. -/
-theorem iso_inv_eq_of_hom_comp_eq_id {C : Type*} [Category C] {P Q : C} (α : P ≅ Q) {g : Q ⟶ P}
-    (h : α.hom ≫ g = 𝟙 P) : g = α.inv := by
-  rw [← Category.id_comp g, ← α.inv_hom_id, Category.assoc, h, Category.comp_id]
-
 section
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -62,7 +56,7 @@ theorem glueingFunctorFactorIso_inv_app_hom_left {Zi Zj U' M' N' : BigFppfOver B
     (A : FinitePresentationSpacesOver B S hS Zi) :
     ((glueingFunctorFactorIso B S hS wi wj hU hM).inv.app A).hom.left =
       (baseChangeFactorIso B S hS hU).inv.app A := by
-  refine iso_inv_eq_of_hom_comp_eq_id (Iso.app (baseChangeFactorIso B S hS hU) A) ?_
+  refine Iso.inv_ext' (f := Iso.app (baseChangeFactorIso B S hS hU) A) ?_
   rw [Iso.app_hom, ← glueingFunctorFactorIso_hom_app_hom_left B S hS wi wj hU hM A]
   exact congrArg (fun m ↦ m.hom.left)
     ((glueingFunctorFactorIso B S hS wi wj hU hM).hom_inv_id_app A)
@@ -76,7 +70,7 @@ theorem glueingFunctorFactorIso_inv_app_hom_right {Zi Zj U' M' N' : BigFppfOver 
     (A : FinitePresentationSpacesOver B S hS Zi) :
     ((glueingFunctorFactorIso B S hS wi wj hU hM).inv.app A).hom.right =
       (baseChangeFactorIso B S hS hM).inv.app A := by
-  refine iso_inv_eq_of_hom_comp_eq_id (Iso.app (baseChangeFactorIso B S hS hM) A) ?_
+  refine Iso.inv_ext' (f := Iso.app (baseChangeFactorIso B S hS hM) A) ?_
   rw [Iso.app_hom, ← glueingFunctorFactorIso_hom_app_hom_right B S hS wi wj hU hM A]
   exact congrArg (fun m ↦ m.hom.right)
     ((glueingFunctorFactorIso B S hS wi wj hU hM).hom_inv_id_app A)

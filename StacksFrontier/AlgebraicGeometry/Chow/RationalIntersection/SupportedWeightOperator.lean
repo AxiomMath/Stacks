@@ -852,7 +852,7 @@ theorem mem_supportedCoherentKZeroLowerPart_of_cycle_eq_zero [IsNoetherian X] (Z
   have h := congrArg ev ha
   simp only [map_add, hb0, add_zero, map_zero, map_finsuppSum, map_zsmul, hev,
     smul_eq_mul] at h
-  simp only [Finsupp.coe_zero, Pi.zero_apply]
+  simp only [FunLike.coe_zero, Pi.zero_apply]
   by_contra hne
   simp [hne] at h
 

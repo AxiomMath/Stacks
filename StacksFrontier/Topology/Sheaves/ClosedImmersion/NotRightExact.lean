@@ -45,8 +45,7 @@ namespace ClosedImmersionSheaves
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
-  TopCat.Presheaf.stalkFunctor
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor
 
 /-- **A two-point set is not a one-point set.** If `A` is a terminal object of `Type u` then the
 coproduct `A ⨿ A` is not terminal: terminality of `A ⨿ A` would force the two coprojections

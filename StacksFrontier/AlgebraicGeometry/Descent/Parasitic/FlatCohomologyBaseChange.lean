@@ -313,9 +313,13 @@ public abbrev objZariskiStructureMap :
           Over.map T.hom).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology ↥(objScheme B S hS T)) (topology B S hS)).obj
         (structureSheaf B S hS) :=
-  SheafOfModules.comparisonComp
-    (structureMap B (objScheme B S hS T) (contains_objScheme B S hS T))
-    (Sheaf.pushforwardOverMapIso B.structureSheaf T.hom).inv
+  -- The continuity instances of the two factors are stated at the two spellings
+  -- `BigFppfOver B (objScheme B S hS T) _` and `Over T.left` of the middle site, which
+  -- `SheafOfModules.pushforwardCompHom` takes at one spelling: the second is passed explicitly.
+  @SheafOfModules.pushforwardCompHom _ _ _ _ _ _ _ _ _ _ _ _
+    (structureMap B (objScheme B S hS T) (contains_objScheme B S hS T)) _ _ _
+    (isContinuous_overMap_objHom B S hS T)
+    (Sheaf.pushforwardOverMapIso B.structureSheaf T.hom).inv _
 
 /-- **Restriction of a module on the big fppf site over `S` to the small Zariski site of the
 scheme `X` of `T`**, `𝒢 ↦ 𝒢|_{X_Zar}`: the pushforward of sheaves of modules along
@@ -372,7 +376,7 @@ public abbrev objPreimageCompStructureMap :
     S.ringCatSheaf ⟶
       ((objPreimageFunctor B S hS T).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology ↥S) (topology B S hS)).obj (structureSheaf B S hS) :=
-  SheafOfModules.comparisonComp (objHom B S hS T).toRingCatSheafHom
+  SheafOfModules.pushforwardCompHom (objHom B S hS T).toRingCatSheafHom
     (objZariskiStructureMap B S hS T)
 
 /-- **The two readings of the structure-sheaf comparison along `V ↦ (g^{-1}V ↪ X → S)` agree.**

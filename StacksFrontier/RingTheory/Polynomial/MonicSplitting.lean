@@ -182,8 +182,8 @@ theorem exists_finite_free_extension_quotient_split_polynomials
               ∏ j : Fin (roots i).toList.length,
                 (MvPolynomial.X i - MvPolynomial.C (roots i).toList[j])) → g q = 0 := by
           intro q hq
-          rw [← RingHom.mem_ker]
-          exact (Ideal.span_le.mpr fun q hq ↦ by obtain ⟨i, rfl⟩ := hq; exact hrel i) hq
+          exact (RingHom.mem_ker (f := (g : MvPolynomial (Fin n) R' →+* S ⊗[R] R'))).mp
+            ((Ideal.span_le.mpr fun q hq ↦ by obtain ⟨i, rfl⟩ := hq; exact hrel i) hq)
         let f := Ideal.Quotient.liftₐ _ g hspan
         refine ⟨n, (fun i ↦ (roots i).toList.length),
           (fun i j ↦ (roots i).toList[j]), f, ?_⟩

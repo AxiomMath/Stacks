@@ -133,8 +133,7 @@ def baseChangeOverBaseChangeNatIso (f : X ⟶ Y) (V : Over Y) :
             overBaseChangeMap f _) ≫ overInclusion f _
       simp only [Category.assoc, baseChangeOverBaseChangeIso_hom_inclusion,
         overBaseChangeMap_comp_inclusion, baseChangeOverBaseChangeIso_hom_inclusion_assoc]
-      exact (overBaseChangeMap_comp_inclusion (overInclusion f V)
-        ((schemesOverToOver V.left).map a)).trans rfl)
+      rfl)
 
 /-- **The relative derived Hom functor restricts along a base change.**  For an algebraic space
 `V` over `Y`, the functor `T ↦ Hom(K_{X_V,T}, E_{X_V,T})` of `X_V ⟶ V` at the restrictions

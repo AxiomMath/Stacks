@@ -221,11 +221,8 @@ maximal ideal, then so does `x`. -/
 private theorem mem_pow_maximalIdeal_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) {N : ℕ} {x : R}
     (h : e x ∈ maximalIdeal S ^ N) : x ∈ maximalIdeal R ^ N := by
-  have hmax : Ideal.map e (maximalIdeal R) = maximalIdeal S :=
-    IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e)
-  have hmem : e x ∈ Ideal.map e (maximalIdeal R ^ N) := by rwa [Ideal.map_pow, hmax]
-  obtain ⟨g, hg, hgx⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).1 hmem
-  simpa [e.injective hgx] using hg
+  rwa [← IsLocalRing.map_ringEquiv_maximalIdeal e, ← Ideal.map_pow,
+    Ideal.apply_mem_of_equiv_iff] at h
 
 /-- Membership of the `N`-th power of the maximal ideal of `MvPowerSeries (Fin d) A` is
 implied by finitely many coefficient conditions: there is a finite set `E` of exponents such

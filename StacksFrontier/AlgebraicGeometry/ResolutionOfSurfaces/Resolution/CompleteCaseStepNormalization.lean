@@ -61,13 +61,8 @@ the isomorphism of function fields induced by `g`.
 
 The composition rule `AlgebraicGeometry.functionFieldMap_comp` is proved where it is needed here
 and in `CompleteCaseStepDegree.lean`, from `AlgebraicGeometry.functionFieldMap_fromSpecStalk`,
-rather than imported from `StacksFrontier.AlgebraicGeometry.Curves.InseparableFactorizationChain`.
-That module brings in `AlgebraicGeometry.IsProjectiveVariety` and its instance
-`IsProjectiveVariety k f → IsProperVariety k f`, which solves `Field k` while `k` is still
-unknown. Reached from `IsVariety.toIsIntegral`, whose field is not determined by the scheme,
-it makes every `IsIntegral X` search that should fail enumerate all field instances, and the
-resolution-of-surfaces modules above this one then time out on searches such as
-`IsIso (f.stalkMap x)` for an open immersion `f`, or `Nontrivial X`.
+rather than imported from `StacksFrontier.AlgebraicGeometry.Curves.InseparableFactorizationChain`,
+a curves module whose imports are much larger than this file's.
 
 ## References
 

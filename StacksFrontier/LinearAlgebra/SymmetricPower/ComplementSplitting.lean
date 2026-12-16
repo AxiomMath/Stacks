@@ -135,10 +135,10 @@ private theorem isPrime_map_symAlgMap_subtype_of_isCompl (h : IsCompl N P)
     rfl
   have := hp
   have : (Ideal.map (equivMvPolynomial bN).toAlgHom.toRingHom p).IsPrime :=
-    Ideal.map_isPrime_of_equiv (equivMvPolynomial bN)
+    Ideal.map_isPrime_of_equiv (equivMvPolynomial bN).toRingEquiv
   have := MvPolynomial.isPrime_map_rename_inr (S₁ := ιP) this
   rw [hmap]
-  exact Ideal.map_isPrime_of_equiv (equivMvPolynomial bM).symm
+  exact Ideal.map_isPrime_of_equiv (equivMvPolynomial bM).symm.toRingEquiv
 
 end Splitting
 

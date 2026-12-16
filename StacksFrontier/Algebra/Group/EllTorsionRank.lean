@@ -23,7 +23,7 @@ of abelian groups whose left-hand term is `ℓ`-divisible: the sequence of `ℓ`
 `dim P[ℓ] = dim A[ℓ] + dim Q[ℓ]`.
 
 Divisibility of `A` is what makes the right-hand map surjective, and it enters as the
-hypothesis `∀ a : A, ∃ b : A, (ℓ : ℤ) • b = a` rather than through `DivisibleBy`, matching
+hypothesis `∀ a : A, ∃ b : A, (ℓ : ℤ) • b = a` rather than through `IsDivisibleBy`, matching
 `Stacks.Thickenings.surjOn_zsmul_of_exact`. Injectivity of `A ⟶ P` is what makes the sequence
 exact in the middle: without it a torsion class of `P` in the image of `A` need not come from a
 torsion class of `A`.

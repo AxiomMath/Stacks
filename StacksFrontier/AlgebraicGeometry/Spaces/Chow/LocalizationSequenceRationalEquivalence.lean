@@ -333,7 +333,7 @@ theorem embLiftOfOpenImmersion_closureImage_apply
     (Z'.pointsMap_genericPoint_closureImage D.site D.base D.base_mem hX hU hXdec hj)]
   show _ = _
   simp only [embTransportOfGenericPointEq, RingHom.coe_comp, Function.comp_apply,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+    RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
   rfl
 
 end EmbLift

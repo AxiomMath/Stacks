@@ -32,6 +32,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The structure map `k → k(X)` of a variety over `k`, obtained from the stalk map of the
 structure morphism at the generic point and the canonical map from `k` to the stalk of
 `Spec k` at the image point. -/

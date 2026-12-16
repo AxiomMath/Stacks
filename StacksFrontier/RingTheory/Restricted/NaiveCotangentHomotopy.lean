@@ -357,7 +357,7 @@ public noncomputable def completedSubstitutionQuotientLift
     apply le_antisymm
     · calc
         (Ideal.map φ.toRingHom KP) ^ n ≤ (Ideal.map (Ideal.Quotient.mk (KQ ^ n)) KQ) ^ n :=
-          pow_le_pow_left' hmap n
+          pow_le_pow_left hmap n
         _ = Ideal.map (Ideal.Quotient.mk (KQ ^ n)) (KQ ^ n) := (Ideal.map_pow _ _ _).symm
         _ = ⊥ := (Ideal.map_eq_bot_iff_le_ker _).2 (by simp)
     · exact bot_le

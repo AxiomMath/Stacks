@@ -383,8 +383,7 @@ public theorem presheafPushforwardCompCell_app_apply
           (smallEtalePushforwardComparisonCompIso B E h S hS p hp τ hτ φ ψ).inv).app M).app W m =
       M.map ((smallEtaleBaseChangeCompIso B E h S hS p φ ψ).inv.app W.unop).op m := by
   simp only [smallEtalePushforwardComparisonCompIso, NatTrans.comp_app,
-    PresheafOfModules.comp_app, CategoryTheory.comp_apply,
-    Stacks.PresheafOfModules.pushforwardIsoOfIndexIso_inv_app_app_apply]
+    PresheafOfModules.comp_app, CategoryTheory.comp_apply]
   rfl
 
 end AlgebraicGeometry.Stack

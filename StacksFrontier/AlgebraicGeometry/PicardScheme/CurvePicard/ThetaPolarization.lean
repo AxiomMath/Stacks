@@ -578,6 +578,7 @@ private theorem exists_comap_thetaDivisor_eq_zeroScheme
         (Stacks.PicardCurve.rep (classOnX B hX hk f
           (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s) := by
   obtain ⟨s, hs⟩ := exists_section_classOnX B hX hk f U hU hUaff _ hN
+  have : IsIntegral X := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
   exact ⟨s, hs, thetaDivisor_comap B hX hk f σ hσ U hU hUaff x z hz hzx hN s hs,
     AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ s hs⟩
 
@@ -590,7 +591,8 @@ theorem isEffectiveCartierDivisor_thetaDivisor
     (hN : NormalizedAt B hX hk f (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (thetaDivisorJ B hX hk f σ hσ U hU hUaff) := by
   have : IsIntegral (B.inclusion.obj (jacObj B hX hk f σ hσ).left) :=
-    (inferInstance : IsIntegral (jacobianGrp B hX hk f σ hσ).X.left)
+    (isAbelianVariety_jacobian B hX hk f σ hσ).toIsProperVariety.toIsVariety.toIsIntegral
+  have : IsIntegral X := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
   obtain ⟨s, hs, hcomap, this⟩ :=
     exists_comap_thetaDivisor_eq_zeroScheme B hX hk f σ hσ U hU hUaff x z hz hzx hN
   obtain ⟨c, hc⟩ := exists_not_mem_support (AlgebraicGeometry.zeroScheme X _ s)

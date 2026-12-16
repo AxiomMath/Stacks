@@ -337,30 +337,66 @@ universe v
 omit hg in
 /-- The two compatibilities between an adjunction `F ⊣ G` and the scalar identifications it
 induces, when the presheaf of commutative rings on the source is the restriction of the one on
-the target. -/
-theorem whiskerRight_counit_eq_of_eq {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
-    {G : D ⥤ C} (adj : F ⊣ G) {RC : Cᵒᵖ ⥤ CommRingCat.{u}} {RD : Dᵒᵖ ⥤ CommRingCat.{u}}
-    (h : RC = F.op ⋙ RD) :
-    Functor.whiskerRight (NatTrans.op adj.counit) (RD ⋙ forget₂ CommRingCat RingCat) =
-      Functor.whiskerRight (Functor.whiskerRight (NatTrans.op adj.counit) RD ≫
-        eqToHom (congrArg (fun K => G.op ⋙ K) h).symm) (forget₂ CommRingCat RingCat) ≫
-        G.op.whiskerLeft (eqToHom (congrArg (fun K => K ⋙ forget₂ CommRingCat RingCat) h)) ∧
-    eqToHom (congrArg (fun K => K ⋙ forget₂ CommRingCat RingCat) h) ≫
-      F.op.whiskerLeft (Functor.whiskerRight (Functor.whiskerRight (NatTrans.op adj.counit) RD ≫
-        eqToHom (congrArg (fun K => G.op ⋙ K) h).symm) (forget₂ CommRingCat RingCat)) ≫
+the target, on the underlying presheaves of the equations
+`SheafOfModules.pushforwardPushforwardAdj` takes. -/
+private theorem pushforwardIdHom_comp_whiskerRight_counit_of_eq {C D : Type*} [Category C]
+    [Category D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {RC : Cᵒᵖ ⥤ CommRingCat.{u}}
+    {RD : Dᵒᵖ ⥤ CommRingCat.{u}} (h : RC = F.op ⋙ RD) :
+    PresheafOfModules.pushforwardIdHom (RD ⋙ forget₂ CommRingCat RingCat) ≫
+        Functor.whiskerRight (NatTrans.op adj.counit) (RD ⋙ forget₂ CommRingCat RingCat) =
+      PresheafOfModules.pushforwardCompHom (F := G) (G := F)
+        (R := RC ⋙ forget₂ CommRingCat RingCat) (T := RD ⋙ forget₂ CommRingCat RingCat)
+        (Functor.whiskerRight (Functor.whiskerRight (NatTrans.op adj.counit) RD ≫
+          eqToHom (congrArg (fun K => G.op ⋙ K) h).symm) (forget₂ CommRingCat RingCat))
+        (eqToHom (congrArg (fun K => K ⋙ forget₂ CommRingCat RingCat) h)) ∧
+    PresheafOfModules.pushforwardCompHom (F := F) (G := G)
+        (R := RD ⋙ forget₂ CommRingCat RingCat) (T := RC ⋙ forget₂ CommRingCat RingCat)
+        (eqToHom (congrArg (fun K => K ⋙ forget₂ CommRingCat RingCat) h))
+        (Functor.whiskerRight (Functor.whiskerRight (NatTrans.op adj.counit) RD ≫
+          eqToHom (congrArg (fun K => G.op ⋙ K) h).symm) (forget₂ CommRingCat RingCat)) ≫
       Functor.whiskerRight (NatTrans.op adj.unit) (RC ⋙ forget₂ CommRingCat RingCat) =
-        𝟙 (RC ⋙ forget₂ CommRingCat RingCat) := by
+        PresheafOfModules.pushforwardIdHom (RC ⋙ forget₂ CommRingCat RingCat) := by
   subst h
   refine ⟨by ext; simp, ?_⟩
   ext X : 2
-  simp only [NatTrans.comp_app, eqToHom_refl, NatTrans.id_app, Category.id_comp,
-    Functor.whiskerLeft_app, Functor.whiskerRight_app, NatTrans.op_app, Category.comp_id,
-    Functor.comp_map, Functor.op_map]
+  simp only [NatTrans.comp_app, PresheafOfModules.pushforwardCompHom_app,
+    PresheafOfModules.pushforwardIdHom_app, eqToHom_refl, NatTrans.id_app, Category.id_comp,
+    Functor.whiskerRight_app, NatTrans.op_app, Category.comp_id, Functor.comp_map,
+    Functor.op_map]
   rw [← Functor.map_comp, ← RD.map_comp, ← op_comp]
   refine (congrArg (fun k => (forget₂ CommRingCat RingCat).map (RD.map k.op))
     (adj.left_triangle_components X.unop)).trans ?_
   rw [op_id, RD.map_id]
   exact CategoryTheory.Functor.map_id _ _
+
+/-- The first compatibility of the comorphisms of `g` and of its right adjoint `r` with the
+adjunction `g ⊣ r`, in the form `SheafOfModules.pushforwardPushforwardAdj` takes it: restriction
+along the counit is the comorphism `AlgebraicGeometry.Stack.pushforwardRingHom` of `r` followed by
+the comorphism `AlgebraicGeometry.Stack.pullbackRingHom` of `g`. -/
+theorem pushforwardRingHom_counit :
+    haveI := isContinuous_affineRightAdjoint g hg
+    haveI := Functor.isContinuous_comp (affineRightAdjoint g hg) g.hom.hom.toFunctor J[𝒳] J[𝒰]
+      J[𝒳]
+    SheafOfModules.pushforwardIdHom 𝒪[𝒳] ≫
+        (Functor.sheafPushforwardContinuousNatTrans (affineAdjunction g hg).counit _ _ _).app
+          𝒪[𝒳] =
+      SheafOfModules.pushforwardCompHom (pushforwardRingHom g hg) (pullbackRingHom g) :=
+  Sheaf.hom_ext (pushforwardIdHom_comp_whiskerRight_counit_of_eq (affineAdjunction g hg)
+    (structureSheaf_obj_eq_homFunctor g)).1
+
+/-- The second compatibility of the comorphisms of `g` and of its right adjoint `r` with the
+adjunction `g ⊣ r`, in the form `SheafOfModules.pushforwardPushforwardAdj` takes it: the
+comorphism of `g` followed by that of `r` and by restriction along the unit is the identity. -/
+theorem pushforwardRingHom_unit :
+    haveI := isContinuous_affineRightAdjoint g hg
+    haveI := Functor.isContinuous_comp g.hom.hom.toFunctor (affineRightAdjoint g hg) J[𝒰] J[𝒳]
+      J[𝒰]
+    SheafOfModules.pushforwardCompHom (pullbackRingHom g) (pushforwardRingHom g hg) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (affineAdjunction g hg).unit _ _ _).app
+          𝒪[𝒰] =
+      SheafOfModules.pushforwardIdHom 𝒪[𝒰] :=
+  Sheaf.hom_ext (pushforwardIdHom_comp_whiskerRight_counit_of_eq (affineAdjunction g hg)
+    (structureSheaf_obj_eq_homFunctor g)).2
 
 omit hg in
 /-- **The inverse image `g^*` of sheaves of modules along a 1-morphism of algebraic stacks**
@@ -381,11 +417,7 @@ noncomputable def affinePushforward : SheafOfModules.{v} 𝒪[𝒰] ⥤ SheafOfM
 noncomputable def affinePullbackPushforwardAdjunction :
     stackModulePullback.{u, w, v} g ⊣ affinePushforward.{u, w, v} g hg := by
   letI := isContinuous_affineRightAdjoint g hg
-  refine SheafOfModules.pushforwardPushforwardAdj (affineAdjunction g hg) (pullbackRingHom g)
-    (pushforwardRingHom g hg) ?_ ?_
-  · exact (whiskerRight_counit_eq_of_eq (affineAdjunction g hg)
-      (structureSheaf_obj_eq_homFunctor g)).1
-  · exact (whiskerRight_counit_eq_of_eq (affineAdjunction g hg)
-      (structureSheaf_obj_eq_homFunctor g)).2
+  exact SheafOfModules.pushforwardPushforwardAdj (affineAdjunction g hg) (pullbackRingHom g)
+    (pushforwardRingHom g hg) (pushforwardRingHom_counit g hg) (pushforwardRingHom_unit g hg)
 
 end AlgebraicGeometry.Stack

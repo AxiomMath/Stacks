@@ -326,8 +326,8 @@ private theorem exists_isLocalizationAway_mapIntegralClosure
     ∃ s : integralClosure R T, IsLocalization.Away s (integralClosure R E) := by
   classical
   let := f.mapIntegralClosure.toAlgebra
-  let m : MaximalSpectrum T := ⟨RingHom.ker f,
-    RingHom.ker_isMaximal_of_surjective f hf⟩
+  let m : MaximalSpectrum T := ⟨RingHom.ker (f : T →+* E),
+    RingHom.ker_isMaximal_of_surjective (f : T →+* E) hf⟩
   let d := (IsArtinianRing.equivPi T).restrictScalars R
   let c : T := d.symm (Pi.single m 1)
   have hc : IsIdempotentElem c := by
@@ -348,8 +348,8 @@ private theorem exists_isLocalizationAway_mapIntegralClosure
   change f.mapIntegralClosure a = f.mapIntegralClosure b ↔ s * a = s * b
   have hfm (a b : T) : f a = f b ↔ d a m = d b m := by
     let e := Ideal.quotientKerAlgEquivOfSurjective hf
-    change e (Ideal.Quotient.mk (RingHom.ker f) a) =
-      e (Ideal.Quotient.mk (RingHom.ker f) b) ↔ _
+    change e (Ideal.Quotient.mk (RingHom.ker (f : T →+* E)) a) =
+      e (Ideal.Quotient.mk (RingHom.ker (f : T →+* E)) b) ↔ _
     exact e.injective.eq_iff
   rw [Subtype.ext_iff, Subtype.ext_iff]
   change f (a : T) = f (b : T) ↔ c * (a : T) = c * (b : T)

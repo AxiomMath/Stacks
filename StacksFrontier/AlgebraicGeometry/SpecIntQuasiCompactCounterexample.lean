@@ -80,8 +80,8 @@ private theorem finite_of_diff_mem_ultrafilter_finite {α : Type*}
   obtain ⟨T, V, hTV, hd, hcard⟩ :=
     Set.Infinite.exists_union_disjoint_cardinal_eq_of_infinite hS
   have hfin : T.Finite ↔ V.Finite := by
-    rw [← Cardinal.lt_aleph0_iff_set_finite,
-      ← Cardinal.lt_aleph0_iff_set_finite, hcard]
+    rw [← Cardinal.mk_set_lt_aleph0_iff,
+      ← Cardinal.mk_set_lt_aleph0_iff, hcard]
   have hnT : T.Infinite := fun hf => hS (hTV ▸ hf.union (hfin.mp hf))
   have hnV : V.Infinite := fun hf => hnT (hfin.mpr hf)
   rcases U.mem_or_compl_mem T with hT | hT

@@ -56,7 +56,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
@@ -297,7 +297,7 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
   let π : A ⟶ T.obj := A ↘ T.obj
   let f : X.obj ⟶ T.obj := ι ≫ π
   have : SmoothOfRelativeDimension 1 π :=
-    Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver T.obj 1
+    AffineSpace.smoothOfRelativeDimension_fin (S := T.obj) 1
   have : Smooth π := smooth_affineSpace_over _ _
   have : IsAffineHom π := inferInstance
   have : IsSeparated π := inferInstance

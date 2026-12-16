@@ -19,10 +19,9 @@ trivialization of the exceptional ideal sheaf of a blowup lives.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.isIso_app_of_le_opensRange`: **an open immersion is an
-  isomorphism on sections over an open contained in its image.**
-* `Stacks.RelativeProj.Situation.chartSectionsIso`: that isomorphism for the chart of a relative
-  `Proj` over an affine open of the base.
+* `Stacks.RelativeProj.Situation.chartSectionsIso`: the isomorphism on sections over an open
+  contained in its image that the chart of a relative `Proj` over an affine open of the base
+  induces, as an open immersion (Mathlib's `AlgebraicGeometry.Scheme.Hom.isIso_app`).
 
 ## Main results
 
@@ -52,22 +51,6 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
 
 universe u
 
-namespace AlgebraicGeometry.Scheme.Hom
-
-/-- **An open immersion is an isomorphism on sections over an open contained in its image.** -/
-theorem isIso_app_of_le_opensRange {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
-    {V : Y.Opens} (hV : V ≤ f.opensRange) : IsIso (f.app V) := by
-  have h : op V = op (f.opensRange ⊓ V) := congrArg op (inf_eq_right.mpr hV).symm
-  have hmap : IsIso (Y.presheaf.map
-      (homOfLE (inf_le_right : f.opensRange ⊓ V ≤ V)).op) := by
-    rw [show (homOfLE (inf_le_right : f.opensRange ⊓ V ≤ V)).op = eqToHom h from
-      Subsingleton.elim _ _]
-    infer_instance
-  rw [← IsOpenImmersion.map_ΓIso_inv f V]
-  infer_instance
-
-end AlgebraicGeometry.Scheme.Hom
-
 namespace Stacks.RelativeProj.Situation
 
 variable (s : Situation.{u}) (W : s.base.affineOpens)
@@ -80,7 +63,7 @@ def chartSectionsIso {V : s.relativeProj.Opens}
     Γ(relativeProj s, V) ≅
       Γ(AlgebraicGeometry.Proj (s.sectionRingGrading W.val), relativeProjChart s W ⁻¹ᵁ V) :=
   @asIso _ _ _ _ ((relativeProjChart s W).app V)
-    (Scheme.Hom.isIso_app_of_le_opensRange (relativeProjChart s W) hV)
+    (Scheme.Hom.isIso_app (relativeProjChart s W) V hV)
 
 /-- The forward direction of `chartSectionsIso` is the chart's restriction map on sections. -/
 theorem chartSectionsIso_hom {V : s.relativeProj.Opens}

@@ -307,7 +307,7 @@ lemma l2_maximalIdeal_eq (q : Ideal (mCompletion R)) [q.IsPrime]
   -- Part 2: M is radical, using reducedness
   have hredQ : IsReduced (S ⧸ I) := hunr
   have : IsLocalization (Algebra.algebraMapSubmonoid (S ⧸ I) q.primeCompl) (L ⧸ M) :=
-    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap q.primeCompl L I
+    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap q.primeCompl L I
   have hredL : IsReduced (L ⧸ M) :=
     isReduced_localizationPreserves (Algebra.algebraMapSubmonoid (S ⧸ I) q.primeCompl) (L ⧸ M)
       hredQ
@@ -1115,7 +1115,7 @@ theorem Gpoly_stable (m : Ideal R) (f : Fin n → R) (hspan : Ideal.span (Set.ra
     intro h
     rcases Nat.lt_or_ge (mdeg d) (k + 1) with hlt | hge
     · change (Gpoly m f hspan a k + _) d = _
-      rw [Finsupp.add_apply, liftDeg_apply_eq_zero m f hspan (k + 1) _ d (by omega), add_zero]
+      rw [add_apply, liftDeg_apply_eq_zero m f hspan (k + 1) _ d (by omega), add_zero]
       exact ih (by omega)
     · have : mdeg d = k + 1 := by omega
       rw [this]

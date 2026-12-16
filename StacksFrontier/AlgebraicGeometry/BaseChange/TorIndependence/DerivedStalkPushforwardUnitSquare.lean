@@ -436,7 +436,7 @@ theorem derivedStalk_unit_comp_germSquare_comp_factors_of_kFlat
         (unit_app_Q_comp_pullbackComparison_comp_pushforwardFactors_of_kFlat i P hP)))
     ((Stacks.ModuleSkyscraper.modulesStalkFunctor X
       (i.toLRSHom.toShHom.hom.base z)).mapDerivedCategoryFactors.hom.naturality _)
-    (StacksDraft.DerivedStalkComponentChase.map_comp₂ DerivedCategory.Q _ _).symm
+    (CategoryTheory.Functor.map_comp DerivedCategory.Q _ _).symm
 
 end StalkPassage
 

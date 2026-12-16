@@ -63,7 +63,6 @@ theorem exists_approximation_of_lateStage_card {K : Type u} [Preorder K] [Nonemp
       (∀ k : K, ∃ j : A.indexType, k ≤ A.index j) ∧
         Cardinal.mk A.indexType ≤ max (Cardinal.mk K) S.size := by
   classical
-  have hne₂ : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have hdir₂ : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
   have hpv₂ : IsLimit (Cone.mk (V : Scheme.{u}) (laterPv pv k₁)) :=
     isLimitWhiskerOfCofinal (laterStages k₁) (exists_le_laterStages k₁) hpv
@@ -96,7 +95,6 @@ theorem exists_finiteTypeApproximation_of_sup_affine_card {I : Type u} [Preorder
   have hYaff : IsAffine (Y : Scheme.{u}) := hY
   -- step (i): the overlap descends to a compatible family of quasi-compact opens
   obtain ⟨i₀, V₀, hV₀c, hV₀⟩ := exists_stage_preimage_eq_inf D V p hp Y hY.isCompact
-  have hne₁ : Nonempty ↥(Set.Ici i₀) := Stacks.Order.nonempty_Ici i₀
   have hdir₁ : IsDirected ↥(Set.Ici i₀) (· ≤ ·) := Stacks.Order.isDirected_Ici i₀
   have hqs₁ : ∀ a : (↥(Set.Ici i₀))ᵒᵈ, QuasiSeparatedSpace ((laterDiagram D i₀).obj a) :=
     fun _ ↦ quasiSeparatedSpace_of_locallyOfFiniteType_terminal _

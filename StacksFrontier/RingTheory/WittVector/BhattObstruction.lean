@@ -117,8 +117,8 @@ theorem isEmpty_algHom_of_artinSchreierWitt_cocycle (R : Type*) [CommRing R] [Is
   set y : ι → T := fun j ↦ φ (w j)
   have hrad : ∀ i, xT i ∈ (Ideal.span (Set.range y)).radical := fun i ↦ by
     obtain ⟨n, hn⟩ := hxw i
-    have h := Ideal.mem_map_of_mem φ hn
-    rw [Ideal.map_span, ← Set.range_comp, map_pow, φ.commutes] at h
+    have h := Ideal.mem_map_of_mem (φ : S →+* T) hn
+    rw [Ideal.map_span, ← Set.range_comp, RingHom.coe_coe, map_pow, φ.commutes] at h
     exact ⟨n, h⟩
   have hsurj : ∀ z ∈ coeffSubring p (algebraMap T Ω).range,
       ∃ e ∈ coeffSubring p (algebraMap T Ω).range, frobenius e - e = z := by

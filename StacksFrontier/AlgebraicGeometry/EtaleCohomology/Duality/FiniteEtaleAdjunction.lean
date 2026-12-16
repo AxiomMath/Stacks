@@ -36,7 +36,7 @@ namespace Stacks.EtaleCohomology
 
 open AlgebraicGeometry.SmallEtale
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
   [IsFinite (B.inclusion.map U.obj.hom)] (Λ : Type v) [Ring Λ]
@@ -78,7 +78,7 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type v) [Ring Λ] {X Y : Scheme.{u}} (π : Y ⟶ X) [IsFinite π] [Etale π]
 

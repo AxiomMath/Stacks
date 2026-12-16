@@ -461,7 +461,8 @@ public theorem solution (k K S T : Type*) [Field k] [Field K]
   · have hk : RingHom.ker
         ((Algebra.IsPushout.equiv k K S T).toAlgHom.comp
           (Algebra.TensorProduct.map (AlgHom.id K K) φ)).toRingHom
-        = RingHom.ker (Algebra.TensorProduct.map (AlgHom.id k K) φ) := by
+        = RingHom.ker (Algebra.TensorProduct.map (AlgHom.id k K) φ :
+            K ⊗[k] MvPolynomial (Fin n) k →+* K ⊗[k] S) := by
       exact RingHom.ker_comp_of_injective _ (Algebra.IsPushout.equiv k K S T).injective
     rw [hk, Algebra.TensorProduct.lTensor_ker φ hφ]
     rfl

@@ -76,15 +76,14 @@ private theorem finite_of_complete_local
   let f : (S ⧸ J) →ₐ[R] ResidueField S :=
     (Ideal.Quotient.factorₐ S hle).restrictScalars R
   have hf : Function.Surjective f := Ideal.Quotient.factor_surjective hle
-  have hk : RingHom.ker f ≤ nilradical (S ⧸ J) := by
+  have hk : f.ker ≤ nilradical (S ⧸ J) := by
     intro x hx
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
     have hy : y ∈ maximalIdeal S := (Ideal.Quotient.eq_zero_iff_mem).mp hx
     obtain ⟨n, hn⟩ := hrad hy
     exact mem_nilradical.mpr ⟨n, by rwa [← map_pow, Ideal.Quotient.eq_zero_iff_mem]⟩
   have : Module.Finite R (S ⧸ J) :=
-    Module.finite_of_surjective_of_ker_le_nilradical f hf hk
-      (RingHom.ker f).fg_of_isNoetherianRing
+    Module.finite_of_surjective_of_ker_le_nilradical f hf hk f.ker.fg_of_isNoetherianRing
   have hfin : Module.Finite R (S ⧸ I • (⊤ : Submodule R S)) := by
     rw [Ideal.smul_top_eq_map]
     exact Module.Finite.equiv (Submodule.Quotient.restrictScalarsEquiv R J).symm
@@ -124,12 +123,12 @@ private theorem finite_frobenius_of_finite_residueField
     intro x hx
     change e (x ^ p) ∈ maximalIdeal S
     rw [← IsLocalRing.map_ringEquiv_maximalIdeal e]
-    exact Ideal.mem_map_of_mem e (Ideal.pow_mem_of_mem _ hx p (expChar_pos R p))
+    exact Ideal.apply_mem_of_equiv_iff.mpr (Ideal.pow_mem_of_mem _ hx p (expChar_pos R p))
   have hrad : maximalIdeal S ≤ ((maximalIdeal R).map f).radical := by
     intro x hx
     have hy : e.symm x ∈ maximalIdeal R := by
       rw [← IsLocalRing.map_ringEquiv_maximalIdeal e.symm]
-      exact Ideal.mem_map_of_mem e.symm hx
+      exact Ideal.apply_mem_of_equiv_iff.mpr hx
     refine ⟨p, ?_⟩
     convert Ideal.mem_map_of_mem f hy using 1
     simp [f, frobenius_def]

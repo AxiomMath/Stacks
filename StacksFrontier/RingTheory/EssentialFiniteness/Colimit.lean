@@ -129,13 +129,13 @@ Throughout fix a local homomorphism `φ : R → S` of local rings.
 the localization of `A` at the prime `A ∩ 𝔪_R`. -/
 noncomputable abbrev locAt (R : Type u) [CommRing R] [IsLocalRing R]
     (A : Subalgebra ℤ R) : Type u :=
-  Localization.AtPrime ((IsLocalRing.maximalIdeal R).comap A.val)
+  Localization.AtPrime ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R))
 
 /-- The canonical map `locAt R A → R`, extending the inclusion `A → R`. -/
 noncomputable def locAt.toRing (R : Type u) [CommRing R] [IsLocalRing R]
     (A : Subalgebra ℤ R) : locAt R A →+* R :=
-  IsLocalization.lift (M := ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl) (g := A.val)
-    fun y => IsLocalRing.notMem_maximalIdeal.mp y.property
+  IsLocalization.lift (M := ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl)
+    (g := (A.val : A →+* R)) fun y => IsLocalRing.notMem_maximalIdeal.mp y.property
 
 /-- The canonical map `locAt R A → R` restricts to the inclusion on `A`. -/
 @[simp]
@@ -147,7 +147,7 @@ theorem locAt.toRing_algebraMap (R : Type u) [CommRing R] [IsLocalRing R]
 theorem locAt.toRing_injective (R : Type u) [CommRing R] [IsLocalRing R]
     (A : Subalgebra ℤ R) : Function.Injective (locAt.toRing R A) :=
   lift_injective_of_injective (S := locAt R A)
-    (M := ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl) _ Subtype.val_injective
+    (M := ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl) _ Subtype.val_injective
 
 /-- Every `r : R` is the image of an element of `locAt R A` for some finitely generated `A`. -/
 private theorem exists_fg_toRing_eq (R : Type u) [CommRing R] [IsLocalRing R] (r : R) :
@@ -161,10 +161,11 @@ sub-`ℤ`-algebras of the local ring `R`. -/
 noncomputable def transMap (R : Type u) [CommRing R] [IsLocalRing R]
     (A A' : Subalgebra ℤ R) (h : A ≤ A') :
     locAt R A →+* locAt R A' :=
-  IsLocalization.lift (M := ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl)
+  IsLocalization.lift (M := ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl)
     (g := (algebraMap A' (locAt R A')).comp (Subalgebra.inclusion h)) fun y => by
       rw [RingHom.comp_apply]
-      exact IsLocalization.map_units (M := ((IsLocalRing.maximalIdeal R).comap A'.val).primeCompl)
+      exact IsLocalization.map_units
+        (M := ((IsLocalRing.maximalIdeal R).comap (A'.val : A' →+* R)).primeCompl)
         _ ⟨_, IsLocalRing.notMem_maximalIdeal.2
           ((IsLocalRing.notMem_maximalIdeal (x := A.val y)).mp y.property)⟩
 
@@ -179,14 +180,14 @@ theorem transMap_algebraMap (R : Type u) [CommRing R] [IsLocalRing R]
 /-- The transition map for `A ≤ A` is the identity. -/
 theorem transMap_self (R : Type u) [CommRing R] [IsLocalRing R] (A : Subalgebra ℤ R)
     (h : A ≤ A) : transMap R A A h = RingHom.id _ :=
-  IsLocalization.ringHom_ext ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl <| by
+  IsLocalization.ringHom_ext ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl <| by
     ext; simp
 
 /-- The transition maps compose. -/
 theorem transMap_comp_transMap (R : Type u) [CommRing R] [IsLocalRing R]
     (A A' A'' : Subalgebra ℤ R) (h : A ≤ A') (h' : A' ≤ A'') :
     (transMap R A' A'' h').comp (transMap R A A' h) = transMap R A A'' (h.trans h') :=
-  IsLocalization.ringHom_ext ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl <| by
+  IsLocalization.ringHom_ext ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl <| by
     ext; simp
 
 /-- The transition maps are compatible with the canonical maps to `R`. -/
@@ -195,8 +196,8 @@ theorem locAt.toRing_transMap (R : Type u) [CommRing R] [IsLocalRing R]
     (A A' : Subalgebra ℤ R) (h : A ≤ A') (x : locAt R A) :
     locAt.toRing R A' (transMap R A A' h x) = locAt.toRing R A x := by
   refine DFunLike.congr_fun (IsLocalization.ringHom_ext
-    ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl (j := (locAt.toRing R A').comp _)
-    (k := locAt.toRing R A) ?_) x
+    ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl
+    (j := (locAt.toRing R A').comp _) (k := locAt.toRing R A) ?_) x
   ext; simp
 
 /-- The induced local homomorphism `locAt R A → locAt S B` whenever `φ(A) ⊆ B`. -/
@@ -204,12 +205,13 @@ noncomputable def psiMap (R S : Type u) [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (φ : R →+* S) [IsLocalHom φ]
     (A : Subalgebra ℤ R) (B : Subalgebra ℤ S) (hc : ∀ x ∈ A, φ x ∈ B) :
     locAt R A →+* locAt S B :=
-  IsLocalization.lift (M := ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl)
+  IsLocalization.lift (M := ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl)
     (g := (algebraMap B (locAt S B)).comp
       ((φ.comp A.val).codRestrict B fun x => (hc x x.property : φ.comp A.val x ∈ B)))
     fun y => by
       rw [RingHom.comp_apply]
-      exact IsLocalization.map_units (M := ((IsLocalRing.maximalIdeal S).comap B.val).primeCompl)
+      exact IsLocalization.map_units
+        (M := ((IsLocalRing.maximalIdeal S).comap (B.val : B →+* S)).primeCompl)
         _ ⟨_, IsLocalRing.notMem_maximalIdeal.2
           ((IsLocalRing.notMem_maximalIdeal.mp y.property).map φ)⟩
 
@@ -229,11 +231,11 @@ theorem psiMap_algebraMap (x : A) :
 theorem psiMap_isLocalHom : IsLocalHom (psiMap R S φ A B hc) := by
   refine ⟨fun a ha => ?_⟩
   obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq
-    ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl a
+    ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl a
   rw [psiMap, IsLocalization.lift_mk'] at ha
   have hx := isUnit_of_mul_isUnit_left ha
   rw [RingHom.comp_apply, IsLocalization.AtPrime.isUnit_to_map_iff (locAt S B)
-    ((IsLocalRing.maximalIdeal S).comap B.val)] at hx
+    ((IsLocalRing.maximalIdeal S).comap (B.val : B →+* S))] at hx
   rw [IsLocalization.AtPrime.isUnit_mk'_iff]
   exact fun h => hx ((map_mem_nonunits_iff φ _).2 h)
 
@@ -241,8 +243,8 @@ theorem psiMap_isLocalHom : IsLocalHom (psiMap R S φ A B hc) := by
 theorem locAt.toRing_psiMap (x : locAt R A) :
     φ (locAt.toRing R A x) = locAt.toRing S B (psiMap R S φ A B hc x) := by
   refine DFunLike.congr_fun (IsLocalization.ringHom_ext
-    ((IsLocalRing.maximalIdeal R).comap A.val).primeCompl (j := φ.comp (locAt.toRing R A))
-    (k := (locAt.toRing S B).comp (psiMap R S φ A B hc)) ?_) x
+    ((IsLocalRing.maximalIdeal R).comap (A.val : A →+* R)).primeCompl
+    (j := φ.comp (locAt.toRing R A)) (k := (locAt.toRing S B).comp (psiMap R S φ A B hc)) ?_) x
   ext; simp
 
 end PsiMap
@@ -331,7 +333,7 @@ theorem psi_commutes :
     ∀ i j (h : i ≤ j),
       (psi R S φ j).comp (transR R S φ i j h) = (transS R S φ i j h).comp (psi R S φ i) :=
   fun i _ _ => IsLocalization.ringHom_ext
-    ((IsLocalRing.maximalIdeal R).comap i.val.fst.val).primeCompl <| by
+    ((IsLocalRing.maximalIdeal R).comap (i.val.fst.val : i.val.fst →+* R)).primeCompl <| by
       ext; simp [psi, transR, transS]
 
 omit [IsLocalRing S] [IsLocalHom φ] in
@@ -371,7 +373,7 @@ theorem liftR_bijective :
       (fun i => locAt.toRing R i.val.fst) (locAt.toRing_transR R S φ)) := by
   refine ⟨Ring.DirectLimit.lift_injective _ _ _ fun _ => locAt.toRing_injective R _, fun r => ?_⟩
   obtain ⟨A, hA, x, hx⟩ := exists_fg_toRing_eq R r
-  exact ⟨Ring.DirectLimit.of _ _ ⟨(A, A.map φ.toIntAlgHom), hA, hA.map _,
+  exact ⟨Ring.DirectLimit.of (locR R S φ) _ ⟨(A, A.map φ.toIntAlgHom), hA, hA.map _,
     fun x hx => Subalgebra.mem_map.2 ⟨x, hx, rfl⟩⟩ x, by rw [Ring.DirectLimit.lift_of]; exact hx⟩
 
 omit [IsLocalRing R] [IsLocalHom φ] in
@@ -382,7 +384,8 @@ theorem liftS_bijective :
       (fun i => locAt.toRing S i.val.snd) (locAt.toRing_transS R S φ)) := by
   refine ⟨Ring.DirectLimit.lift_injective _ _ _ fun _ => locAt.toRing_injective S _, fun s => ?_⟩
   obtain ⟨B, hB, x, hx⟩ := exists_fg_toRing_eq S s
-  exact ⟨Ring.DirectLimit.of _ _ ⟨(⊥, B), Subalgebra.fg_bot, hB, map_mem_of_mem_bot φ B⟩ x,
+  exact ⟨Ring.DirectLimit.of (locS R S φ) _
+    ⟨(⊥, B), Subalgebra.fg_bot, hB, map_mem_of_mem_bot φ B⟩ x,
     by rw [Ring.DirectLimit.lift_of]; exact hx⟩
 
 /-- `φ` intertwines the structure maps `locAt.toRing` with `psi`, pointwise at a stage. -/

@@ -139,10 +139,11 @@ public theorem ker_eq_comap_map_of_comp
     (restriction : MvPolynomial σ R₀ →ₐ[R₀] T)
     (hrestriction : ∀ polynomial, restriction polynomial =
       presentation (MvPolynomial.map (algebraMap R₀ R) polynomial)) :
-    RingHom.ker restriction =
-      (RingHom.ker presentation).comap (MvPolynomial.map (algebraMap R₀ R)) := by
+    RingHom.ker (restriction : MvPolynomial σ R₀ →+* T) =
+      (RingHom.ker (presentation : MvPolynomial σ R →+* T)).comap
+        (MvPolynomial.map (algebraMap R₀ R)) := by
   ext polynomial
-  simp only [RingHom.mem_ker, Ideal.mem_comap, hrestriction]
+  simp only [RingHom.mem_ker, Ideal.mem_comap, RingHom.coe_coe, hrestriction]
 
 /-- **The fibres of the descended algebra are the fibres of the original one.** Let
 `presentation : A[X] → B` be a surjection, let `restriction : A₀[X] → B` be its restriction to a
@@ -158,11 +159,12 @@ public noncomputable def tensorRangeEquiv
     (restriction : MvPolynomial σ R₀ →ₐ[R₀] T)
     (hrestriction : ∀ polynomial, restriction polynomial =
       presentation (MvPolynomial.map (algebraMap R₀ R) polynomial))
-    (hdescent : ((RingHom.ker presentation).comap
+    (hdescent : ((RingHom.ker (presentation : MvPolynomial σ R →+* T)).comap
         (MvPolynomial.map (algebraMap R₀ R))).map
           ((MvPolynomial.map (algebraMap R L)).comp
             (MvPolynomial.map (algebraMap R₀ R))) =
-        (RingHom.ker presentation).map (MvPolynomial.map (algebraMap R L))) :
+        (RingHom.ker (presentation : MvPolynomial σ R →+* T)).map
+          (MvPolynomial.map (algebraMap R L))) :
     L ⊗[R₀] restriction.range ≃ₐ[L] L ⊗[R] T :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl (R := L))
       (Ideal.quotientKerAlgEquivOfSurjective restriction.rangeRestrict_surjective).symm).trans
@@ -195,11 +197,12 @@ public theorem tensorRangeEquiv_tmul
     (restriction : MvPolynomial σ R₀ →ₐ[R₀] T)
     (hrestriction : ∀ polynomial, restriction polynomial =
       presentation (MvPolynomial.map (algebraMap R₀ R) polynomial))
-    (hdescent : ((RingHom.ker presentation).comap
+    (hdescent : ((RingHom.ker (presentation : MvPolynomial σ R →+* T)).comap
         (MvPolynomial.map (algebraMap R₀ R))).map
           ((MvPolynomial.map (algebraMap R L)).comp
             (MvPolynomial.map (algebraMap R₀ R))) =
-        (RingHom.ker presentation).map (MvPolynomial.map (algebraMap R L)))
+        (RingHom.ker (presentation : MvPolynomial σ R →+* T)).map
+          (MvPolynomial.map (algebraMap R L)))
     (scalar : L) (element : restriction.range) :
     tensorRangeEquiv presentation hsurjective restriction hrestriction hdescent
         (scalar ⊗ₜ[R₀] element) = scalar ⊗ₜ[R] (element : T) := by
@@ -227,11 +230,12 @@ public theorem tensorRangeEquiv_algebraMap
     (restriction : MvPolynomial σ R₀ →ₐ[R₀] T)
     (hrestriction : ∀ polynomial, restriction polynomial =
       presentation (MvPolynomial.map (algebraMap R₀ R) polynomial))
-    (hdescent : ((RingHom.ker presentation).comap
+    (hdescent : ((RingHom.ker (presentation : MvPolynomial σ R →+* T)).comap
         (MvPolynomial.map (algebraMap R₀ R))).map
           ((MvPolynomial.map (algebraMap R L)).comp
             (MvPolynomial.map (algebraMap R₀ R))) =
-        (RingHom.ker presentation).map (MvPolynomial.map (algebraMap R L)))
+        (RingHom.ker (presentation : MvPolynomial σ R →+* T)).map
+          (MvPolynomial.map (algebraMap R L)))
     (element : restriction.range) :
     tensorRangeEquiv presentation hsurjective restriction hrestriction hdescent
         (algebraMap restriction.range (L ⊗[R₀] restriction.range) element) =
@@ -387,7 +391,8 @@ public theorem zeroLocus_fiber_eq_sUnion_irreducibleComponents (g : B) (p : Prim
   obtain ⟨gPoly, hgPoly⟩ := hsurjective g
   obtain ⟨hPoly, hhPoly⟩ := hsurjective h
   obtain ⟨A₀, hA₀adjoin, hA₀fg, hA₀range, hgenericDescent, hfiberDescent⟩ :=
-    MvPolynomial.exists_fg_subalgebra_map_comap_eq (RingHom.ker presentation)
+    MvPolynomial.exists_fg_subalgebra_map_comap_eq
+      (RingHom.ker (presentation : MvPolynomial (Fin numVars) A →+* B))
       ((⊥ : Ideal A).ResidueField) p.asIdeal.ResidueField {gPoly, hPoly} (Set.toFinite _)
       (Algebra.adjoin ℤ {a}) (Subalgebra.fg_def.mpr ⟨{a}, Set.finite_singleton _, rfl⟩)
   have haA₀ : a ∈ A₀ := hA₀adjoin (Algebra.subset_adjoin (Set.mem_singleton a))

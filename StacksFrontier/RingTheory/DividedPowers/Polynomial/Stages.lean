@@ -207,7 +207,7 @@ public theorem finiteStageInclusion_existsUnique_lift (A : Type u) [CommRing A]
           a • restrictToStage x.support x (by simp) := by
         ext y
         change (a • x) y.val = a * x y.val
-        simp [Finsupp.smul_apply]
+        simp [smul_apply]
       rw [hres, DividedPowerAlgebra.dp_smul]
       simp [map_smul])
     (by

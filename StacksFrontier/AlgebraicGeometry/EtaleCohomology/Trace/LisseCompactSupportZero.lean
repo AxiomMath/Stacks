@@ -55,7 +55,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 section Level
 
@@ -183,7 +183,8 @@ theorem
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have : IsIntegral X.obj := isIntegral_of_smoothOfRelativeDimension_one f
   have : IsCurve k f :=
-    { topologicalKrullDim_eq_one :=
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one :=
         topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f }
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   have := compactSpace_etaleFundamentalGroup X.obj x

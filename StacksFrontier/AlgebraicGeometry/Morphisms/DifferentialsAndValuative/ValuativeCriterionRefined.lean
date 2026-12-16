@@ -196,7 +196,7 @@ private theorem exists_composite_valuation_subring
     refine ⟨(E (τ a)).property, ?_⟩
     change ResidueField.map E.symm.toRingHom (residue A₀ (E (τ a))) ∈ B
     simpa only [ResidueField.map_residue, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using hτ a
+      RingHom.coe_coe, RingEquiv.symm_apply_apply] using hτ a
   let t : T →+* C := ((algebraMap A K).comp τ).codRestrict C.toSubring ht
   refine ⟨C, ι, ρ, t, ?_, rfl, ?_⟩
   · ext c

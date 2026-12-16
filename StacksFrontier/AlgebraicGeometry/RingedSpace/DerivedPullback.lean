@@ -104,14 +104,6 @@ public def homotopyObjects
       (HomotopyCategory (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ)) :=
   fun K => ∃ L, P L ∧ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L = K
 
-/-- The quasi-isomorphisms of the homotopy category of cochain complexes in an abelian category
-have a right calculus of fractions, being the class attached to the triangulated subcategory of
-acyclic complexes. -/
-private lemma hasRightCalculusOfFractions_quasiIso (A : Type*) [Category A] [Abelian A] :
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).HasRightCalculusOfFractions := by
-  rw [HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
-  infer_instance
-
 /-- The class of objects of `K(𝒪_Y)` attached to a resolving class of complexes resolves every
 object of `K(𝒪_Y)`: the quotient functor is surjective on objects, and a morphism of complexes
 is a quasi-isomorphism exactly when its homotopy class is one. -/
@@ -176,7 +168,6 @@ public theorem pullbackToDerivedCategory_hasPointwiseLeftDerivedFunctor
       QuasiIso (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).map s)) :
     (pullbackToDerivedCategory f).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ)) :=
-  have := hasRightCalculusOfFractions_quasiIso (SheafOfModules.{u} (structureSheafRing Y))
   LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ (homotopyObjects P)
     (hasResolutions_homotopyObjects P hres) _
     (isIso_map_of_homotopyObjects f P hinv)
@@ -220,7 +211,6 @@ public theorem isIso_app_of_mem
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))]
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ) (hK : P K) :
     IsIso (α.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
-  have := hasRightCalculusOfFractions_quasiIso (SheafOfModules.{u} (structureSheafRing Y))
   LeftDerivedByResolutions.isIso_app_of_resolutions _ (homotopyObjects P)
     (hasResolutions_homotopyObjects P hres) _
     (isIso_map_of_homotopyObjects f P hinv)

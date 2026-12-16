@@ -331,16 +331,17 @@ private lemma not_isReduced_fiber_of_freeAway
   let q : Bf →ₗ[Rf] Df := (q₀.baseChange Sf).restrictScalars Rf
   have hseq := mulLiftOfAnnihilator_shortExact (R := B) h
   have hi : Function.Injective i := by
-    change Function.Injective (i₀.baseChange Sf)
-    rw [LinearMap.baseChange_eq_lTensor]
+    unfold i
+    rw [LinearMap.coe_restrictScalars, LinearMap.baseChange_eq_lTensor]
     exact Module.Flat.lTensor_preserves_injective_linearMap i₀ hseq.1
   have hExact : Function.Exact i q := by
-    change Function.Exact (i₀.baseChange Sf) (q₀.baseChange Sf)
-    rw [LinearMap.baseChange_eq_lTensor, LinearMap.baseChange_eq_lTensor]
+    unfold i q
+    rw [LinearMap.coe_restrictScalars, LinearMap.coe_restrictScalars,
+      LinearMap.baseChange_eq_lTensor, LinearMap.baseChange_eq_lTensor]
     exact Module.Flat.lTensor_exact Sf hseq.2.1
   have hsurj : Function.Surjective q := by
-    change Function.Surjective (q₀.baseChange Sf)
-    rw [LinearMap.baseChange_eq_lTensor]
+    unfold q
+    rw [LinearMap.coe_restrictScalars, LinearMap.baseChange_eq_lTensor]
     exact LinearMap.lTensor_surjective Sf hseq.2.2
   have : Module.Free Rf Cf := hC.2.2.2
   have : Module.Free Rf Df := hD.2.2.2

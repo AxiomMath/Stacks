@@ -67,7 +67,7 @@ theorem one_tmul_D_eq_zero_iff (b : Module.Basis ι P (Ω[P⁄R])) (I : Ideal P)
     rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, mul_one]
   rw [← (b.baseChange (P ⧸ I)).repr.map_eq_zero_iff, Finsupp.ext_iff]
   refine forall_congr' fun i ↦ ?_
-  rw [Finsupp.zero_apply, Module.Basis.baseChange_repr_tmul, hsmul,
+  rw [zero_apply, Module.Basis.baseChange_repr_tmul, hsmul,
     Ideal.Quotient.eq_zero_iff_mem]
 
 end Basis

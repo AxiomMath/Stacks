@@ -137,10 +137,10 @@ def mapQ0 : R6 K →ₐ[K] MvPolynomial (Fin 4) K := aeval ![X 0, X 1, X 2, 0, 0
 /-- The kernel of `aeval v` is an ideal `I` containing it as soon as substituting the `w j` back
 into the `v i` recovers each variable modulo `I`. -/
 theorem ker_aeval_eq {m : ℕ} (I : Ideal (R6 K)) (v : Fin 6 → MvPolynomial (Fin m) K)
-    (hI : I ≤ RingHom.ker (aeval v : R6 K →ₐ[K] MvPolynomial (Fin m) K))
+    (hI : I ≤ RingHom.ker (aeval (R := K) v : R6 K →+* MvPolynomial (Fin m) K))
     (w : Fin m → R6 K)
     (hw : ∀ i, aeval (fun j => Ideal.Quotient.mk I (w j)) (v i) = Ideal.Quotient.mk I (X i)) :
-    RingHom.ker (aeval v : R6 K →ₐ[K] MvPolynomial (Fin m) K) = I := by
+    RingHom.ker (aeval (R := K) v : R6 K →+* MvPolynomial (Fin m) K) = I := by
   refine ker_eq_of_comp_eq I _ hI
     (aeval (R := K) (fun j => Ideal.Quotient.mk I (w j))).toRingHom ?_
   have h : (aeval (R := K) (fun j => Ideal.Quotient.mk I (w j))).comp
@@ -161,7 +161,7 @@ theorem mk_eq_one_of_sub_one_mem {I : Ideal (R6 K)} {a : R6 K} (h : a - 1 ∈ I)
   exact I.neg_mem h
 
 /-- The kernel of `mapN` is `𝔫`. -/
-theorem ker_mapN : RingHom.ker (mapN K) = idealN K := by
+theorem ker_mapN : RingHom.ker (mapN K : R6 K →+* MvPolynomial (Fin 3) K) = idealN K := by
   refine ker_aeval_eq K _ _ ?_ ![X 3, X 4, X 5] ?_
   · refine Ideal.span_le.mpr ?_
     simp [Set.insert_subset_iff]
@@ -173,7 +173,7 @@ theorem ker_mapN : RingHom.ker (mapN K) = idealN K := by
         | exact mk_eq_one_of_sub_one_mem K (Ideal.subset_span (by simp))
 
 /-- The kernel of `mapW` is `W`. -/
-theorem ker_mapW : RingHom.ker (mapW K) = idealW K := by
+theorem ker_mapW : RingHom.ker (mapW K : R6 K →+* MvPolynomial (Fin 5) K) = idealW K := by
   refine ker_aeval_eq K _ _ ?_ ![X 1, X 2, X 3, X 4, X 5] ?_
   · refine Ideal.span_le.mpr ?_
     simp
@@ -184,7 +184,7 @@ theorem ker_mapW : RingHom.ker (mapW K) = idealW K := by
       | exact (mk_eq_zero_of_mem K (Ideal.subset_span (by simp))).symm
 
 /-- The kernel of `mapV` is `V`. -/
-theorem ker_mapV : RingHom.ker (mapV K) = idealV K := by
+theorem ker_mapV : RingHom.ker (mapV K : R6 K →+* MvPolynomial (Fin 4) K) = idealV K := by
   refine ker_aeval_eq K _ _ ?_ ![X 1, X 3, X 4, X 5] ?_
   · refine Ideal.span_le.mpr ?_
     simp [Set.insert_subset_iff]
@@ -196,7 +196,7 @@ theorem ker_mapV : RingHom.ker (mapV K) = idealV K := by
         | exact mk_eq_one_of_sub_one_mem K (Ideal.subset_span (by simp))
 
 /-- The kernel of `mapC` is `C`. -/
-theorem ker_mapC : RingHom.ker (mapC K) = idealC K := by
+theorem ker_mapC : RingHom.ker (mapC K : R6 K →+* MvPolynomial (Fin 4) K) = idealC K := by
   refine ker_aeval_eq K _ _ ?_ ![X 1, X 2, X 4, X 5] ?_
   · refine Ideal.span_le.mpr ?_
     simp [Set.insert_subset_iff]
@@ -207,7 +207,7 @@ theorem ker_mapC : RingHom.ker (mapC K) = idealC K := by
         | exact (mk_eq_zero_of_mem K (Ideal.subset_span (by simp))).symm
 
 /-- The kernel of `mapP` is `P`. -/
-theorem ker_mapP : RingHom.ker (mapP K) = idealP K := by
+theorem ker_mapP : RingHom.ker (mapP K : R6 K →+* MvPolynomial (Fin 3) K) = idealP K := by
   refine ker_aeval_eq K _ _ ?_ ![X 1, X 2, X 5] ?_
   · refine Ideal.span_le.mpr ?_
     simp [Set.insert_subset_iff]
@@ -218,7 +218,7 @@ theorem ker_mapP : RingHom.ker (mapP K) = idealP K := by
         | exact (mk_eq_zero_of_mem K (Ideal.subset_span (by simp))).symm
 
 /-- The kernel of `mapQ0` is `Q₀`. -/
-theorem ker_mapQ0 : RingHom.ker (mapQ0 K) = idealQ0 K := by
+theorem ker_mapQ0 : RingHom.ker (mapQ0 K : R6 K →+* MvPolynomial (Fin 4) K) = idealQ0 K := by
   refine ker_aeval_eq K _ _ ?_ ![X 0, X 1, X 2, X 5] ?_
   · refine Ideal.span_le.mpr ?_
     simp [Set.insert_subset_iff]
@@ -229,7 +229,7 @@ theorem ker_mapQ0 : RingHom.ker (mapQ0 K) = idealQ0 K := by
         | exact (mk_eq_zero_of_mem K (Ideal.subset_span (by simp))).symm
 
 /-- The kernel of `mapM` is `𝔪₁`. -/
-theorem ker_mapM : RingHom.ker (mapM K) = idealM K := by
+theorem ker_mapM : RingHom.ker (mapM K : R6 K →+* K) = idealM K := by
   refine ker_eq_of_comp_eq _ _ ?_ (algebraMap K (R6 K ⧸ idealM K)) ?_
   · refine Ideal.span_le.mpr ?_
     rintro _ ⟨i, rfl⟩
@@ -244,7 +244,7 @@ theorem ker_mapM : RingHom.ker (mapM K) = idealM K := by
 /-- `𝔪₁` is a maximal ideal. -/
 instance : (idealM K).IsMaximal := by
   rw [← ker_mapM]
-  exact RingHom.ker_isMaximal_of_surjective (mapM K) (fun a => ⟨C a, by simp [mapM]⟩)
+  exact RingHom.ker_isMaximal_of_surjective (mapM K : R6 K →+* K) (fun a => ⟨C a, by simp [mapM]⟩)
 
 /-- `𝔫` is a prime ideal. -/
 instance : (idealN K).IsPrime := by rw [← ker_mapN]; exact RingHom.ker_isPrime _

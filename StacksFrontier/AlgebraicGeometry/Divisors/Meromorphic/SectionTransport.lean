@@ -192,7 +192,6 @@ theorem stalkLinearMap_stalkSpecializes (L N : X.Modules) (f : L ⟶ N) {x y : X
     ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab y).map
       (Scheme.Modules.Hom.mapPresheaf f) ≫ N.presheaf.stalkSpecializes h) m
   rw [TopCat.Presheaf.stalkSpecializes_stalkFunctor_map]
-  rfl
 
 /-- The stalk map of a morphism of modules on a germ is the germ of the image. -/
 theorem stalkLinearMap_germ (L N : X.Modules) (f : L ⟶ N) (U : X.Opens) (x : X) (hx : x ∈ U)

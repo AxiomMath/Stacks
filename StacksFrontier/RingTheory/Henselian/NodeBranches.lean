@@ -237,7 +237,7 @@ public theorem eval_one_eq_eval_neg_one : eval k 1 = eval k (-1) := by
   | mul f g _ _ hf hg => simpa [eval] using congrArg₂ (· * ·) hf hg
 
 /-- The ideal of the node: the kernel of evaluation at `t = 1`. -/
-public noncomputable abbrev maximalIdeal : Ideal (ring k) := RingHom.ker (eval k 1)
+public noncomputable abbrev maximalIdeal : Ideal (ring k) := RingHom.ker (eval k 1 : ring k →+* k)
 
 public instance : (maximalIdeal k).IsMaximal :=
   RingHom.ker_isMaximal_of_surjective _ fun a => ⟨algebraMap k _ a, by simp⟩
@@ -260,12 +260,12 @@ public theorem isDomain_localization : IsDomain O :=
   IsLocalization.isDomain_of_le_nonZeroDivisors (M := (maximalIdeal k).primeCompl) O
     (fun _ hs => mem_nonZeroDivisors_of_ne_zero fun h => hs (h ▸ (maximalIdeal k).zero_mem))
 
-public instance (a : k) : (RingHom.ker (Polynomial.aeval a : k[X] →ₐ[k] k)).IsPrime :=
+public instance (a : k) : (RingHom.ker (Polynomial.aeval (R := k) a : k[X] →+* k)).IsPrime :=
   RingHom.ker_isPrime _
 
 /-- Localizing `k[t]` at the prime of `t = a`. -/
 noncomputable abbrev localPoly (a : k) :=
-  Localization.AtPrime (RingHom.ker (Polynomial.aeval a : k[X] →ₐ[k] k))
+  Localization.AtPrime (RingHom.ker (Polynomial.aeval (R := k) a : k[X] →+* k))
 
 /-- The map from the local ring of the node at the singular point to the local ring of `k[t]` at
 either preimage `t = ± 1`. -/
@@ -274,7 +274,7 @@ noncomputable def toLocalPoly (a : k) (ha : a = 1 ∨ a = -1) : O →+* localPol
     (g := (algebraMap k[X] (localPoly a)).comp (ring k).val.toRingHom) (by
       rintro ⟨s, hs⟩
       apply IsLocalization.map_units (localPoly a) (⟨(s : k[X]), ?_⟩ :
-        (RingHom.ker (Polynomial.aeval a : k[X] →ₐ[k] k)).primeCompl)
+        (RingHom.ker (Polynomial.aeval (R := k) a : k[X] →+* k)).primeCompl)
       intro hmem
       apply hs
       change eval k 1 s = 0
@@ -288,7 +288,7 @@ theorem toLocalPoly_algebraMap (a : k) (ha : a = 1 ∨ a = -1) (f : ring k) :
 
 /-- Evaluation at `t = a` on the local ring of `k[t]` there. -/
 noncomputable def evalLocalPoly (a : k) : localPoly a →+* k :=
-  IsLocalization.lift (M := (RingHom.ker (Polynomial.aeval a : k[X] →ₐ[k] k)).primeCompl)
+  IsLocalization.lift (M := (RingHom.ker (Polynomial.aeval (R := k) a : k[X] →+* k)).primeCompl)
     (g := (Polynomial.aeval a : k[X] →ₐ[k] k).toRingHom) (by
       rintro ⟨s, hs⟩
       exact isUnit_iff_ne_zero.mpr fun h => hs h)
@@ -314,7 +314,7 @@ public theorem y_not_mem_span_x (h2 : (2 : k) ≠ 0) :
     have hx0 : algebraMap k[X] (localPoly a) (X ^ 2 - 1) ≠ 0 := by
       rw [Ne, IsLocalization.to_map_eq_zero_iff (localPoly a)
         (Ideal.primeCompl_le_nonZeroDivisors
-          (RingHom.ker (Polynomial.aeval a : k[X] →ₐ[k] k)))]
+          (RingHom.ker (Polynomial.aeval (R := k) a : k[X] →+* k)))]
       intro h
       have := congrArg (Polynomial.eval 0) h
       simp at this

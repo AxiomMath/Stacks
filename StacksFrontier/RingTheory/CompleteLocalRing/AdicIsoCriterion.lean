@@ -181,7 +181,7 @@ theorem RingHom.exists_rightInverse_of_compatible_quotientHom {R : Type u} {A : 
   have key : AdicCompletion.liftRingHom I ψ hcompat (φ x) = e x :=
     AdicCompletion.ext_evalₐ fun n => (AdicCompletion.evalₐ_liftRingHom I ψ hcompat n (φ x)).trans
       (congr($(hsec n) x).trans (AdicCompletion.evalₐ_of I n x).symm)
-  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply, key,
-    RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply, key, RingHom.coe_coe,
+    RingEquiv.symm_apply_apply]
 
 end

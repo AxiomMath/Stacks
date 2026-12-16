@@ -210,7 +210,7 @@ theorem lifts_localizationFunctorData [Algebra.FiniteType k P]
       (algebraMap ((X.left.base : Type w)) X.left.fiber)
     have hle : RingHom.ker (algebraMap X.left.fiber P) ^ n ≤ ⊥ := by
       refine le_trans ?_ (le_of_eq (hn.trans Ideal.zero_eq_bot))
-      exact pow_le_pow_left' (deformationSpecialFiber_ker_le_map_maximalIdeal X) n
+      exact pow_le_pow_left (deformationSpecialFiber_ker_le_map_maximalIdeal X) n
     exact ⟨n, (le_bot_iff.mp hle).trans Ideal.zero_eq_bot.symm⟩
   have hSb : ∀ q : Ideal X.left.fiber, q.IsPrime → (J.comap X.hom.map.hom) ≤ q →
       ∀ s ∈ S.comap X.hom.map.hom, s ∉ q := by

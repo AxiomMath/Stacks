@@ -165,13 +165,6 @@ instance sectionsFunctorPreservesFiniteLimits (R : Sheaf J RingCat.{t}) (U : C�
 
 /-! ### Acyclicity and quasi-isomorphism are detected sectionwise -/
 
-/-- Evaluation at an object is left exact on any site: it is the forgetful functor to
-presheaves of modules, a right adjoint, followed by evaluation of a presheaf of modules. -/
-noncomputable instance evaluationPreservesFiniteLimits (R : Sheaf J RingCat.{t}) (U : Cᵒᵖ) :
-    Limits.PreservesFiniteLimits (_root_.SheafOfModules.evaluation.{a} R U) :=
-  inferInstanceAs (Limits.PreservesFiniteLimits
-    (_root_.SheafOfModules.forget.{a} R ⋙ PresheafOfModules.evaluation R.obj U))
-
 /-- Being exact, evaluation at an object of a chaotic site preserves homology. -/
 noncomputable instance evaluationPreservesHomology
     (R : Sheaf (⊥ : GrothendieckTopology C) RingCat.{t}) (U : Cᵒᵖ) :

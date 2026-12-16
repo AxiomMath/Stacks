@@ -206,9 +206,7 @@ theorem isIso_baseChangeAugmentationMap (V : Submonoid R₀) [IsLocalization V R
       hb.equiv.toLinearMap := by
     refine TensorProduct.AlgebraTensorModule.ext fun a r => ?_
     exact (baseChangeAugmentationMap_tmul a r).trans (IsBaseChange.equiv_tmul hb a r).symm
-  change Function.Bijective (baseChangeAugmentationMap (R₀ := R₀) (R₀₁ := R₀₁) (R' := R')
-    (R'₁ := R'₁)).hom
-  rw [this]
+  simp only [this]
   exact hb.equiv.bijective
 
 end Augmentation

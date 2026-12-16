@@ -136,9 +136,9 @@ theorem exists_ringEquiv_adicCompletion_stalk_origin_nodalSurface :
     ∃ e : AdicCompletion (maximalIdeal ((𝔸⁴).presheaf.stalk (AffineSpaceOrigin.origin ℂ 4)))
         ((𝔸⁴).presheaf.stalk (AffineSpaceOrigin.origin ℂ 4)) ≃+* MvPowerSeries (Fin 4) ℂ,
       ((IdealSheafData.stalk nodalSurface (AffineSpaceOrigin.origin ℂ 4)).map
-          (algebraMap _ (AdicCompletion _ _))).map e = unionOfPlanes ∧
+          (algebraMap _ (AdicCompletion _ _))).map (RingHomClass.toRingHom e) = unionOfPlanes ∧
         ((IdealSheafData.stalk transversePlane (AffineSpaceOrigin.origin ℂ 4)).map
-          (algebraMap _ (AdicCompletion _ _))).map e = diagonalPlane := by
+          (algebraMap _ (AdicCompletion _ _))).map (RingHomClass.toRingHom e) = diagonalPlane := by
   obtain ⟨E, hE⟩ := AffineSpaceOrigin.exists_ringEquiv_adicCompletion_stalk_origin ℂ 4
   let e := E.trans branchCoordEquiv.symm.toRingEquiv
   have hcomp : ((e : AdicCompletion (maximalIdeal originStalk) originStalk →+*
@@ -157,7 +157,8 @@ theorem exists_ringEquiv_adicCompletion_stalk_origin_nodalSurface :
       ((I.map (((𝔸⁴).presheaf.germ ⊤ (AffineSpaceOrigin.origin ℂ 4) trivial).hom.comp
         (Scheme.ΓSpecIso (CommRingCat.of P)).inv.hom)).map
           (algebraMap originStalk (AdicCompletion (maximalIdeal originStalk) originStalk))).map e =
-      ((I.map (polyToSeries : P →+* MvPowerSeries (Fin 4) ℂ)).map branchCoordEquiv.symm) := by
+      ((I.map (polyToSeries : P →+* MvPowerSeries (Fin 4) ℂ)).map
+        (branchCoordEquiv.symm : MvPowerSeries (Fin 4) ℂ →+* MvPowerSeries (Fin 4) ℂ)) := by
     intro I
     change ((I.map _).map _).map
         (e : AdicCompletion (maximalIdeal originStalk) originStalk →+*
@@ -193,10 +194,10 @@ theorem exists_isSmoothVariety_closedPoint_subvarieties_completion :
         IsIntegral V.subscheme ∧ IsIntegral W.subscheme ∧
         (∃ e : AdicCompletion (maximalIdeal (X.presheaf.stalk p)) (X.presheaf.stalk p) ≃+*
             MvPowerSeries (Fin 4) ℂ,
-          ((IdealSheafData.stalk V p).map (algebraMap _ (AdicCompletion _ _))).map e =
-              unionOfPlanes ∧
-            ((IdealSheafData.stalk W p).map (algebraMap _ (AdicCompletion _ _))).map e =
-              diagonalPlane) ∧
+          ((IdealSheafData.stalk V p).map (algebraMap _ (AdicCompletion _ _))).map
+                (RingHomClass.toRingHom e) = unionOfPlanes ∧
+            ((IdealSheafData.stalk W p).map (algebraMap _ (AdicCompletion _ _))).map
+                (RingHomClass.toRingHom e) = diagonalPlane) ∧
         Module.length (X.presheaf.stalk p)
             ((X.presheaf.stalk p) ⧸ IdealSheafData.stalk (V ⊔ W) p) = 3 ∧
           Stacks.Intersection.intersectionMultiplicity V W p = 2 := by

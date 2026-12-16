@@ -176,7 +176,8 @@ theorem exists_weightedGradedPresentation (grading : ℕ → Submodule k P)
         aeval x F ∈ grading e) ∧
       ∃ (r : ℕ) (e : Fin r → ℕ) (F : Fin r → MvPolynomial (Fin n) k),
         (∀ j, IsWeightedHomogeneous d (F j) (e j)) ∧
-        RingHom.ker (aeval x : MvPolynomial (Fin n) k →ₐ[k] P) = Ideal.span (Set.range F) := by
+        RingHom.ker (aeval (R := k) x : MvPolynomial (Fin n) k →+* P) =
+          Ideal.span (Set.range F) := by
   classical
   obtain ⟨n, x, d, hx, hgen⟩ := exists_fin_homogeneous_adjoin_eq_top grading
   let : GradedAlgebra (weightedHomogeneousSubmodule k d) :=
@@ -187,9 +188,9 @@ theorem exists_weightedGradedPresentation (grading : ℕ → Submodule k P)
       rw [← Algebra.adjoin_range_eq_range_aeval, hgen]; exact Algebra.mem_top
     exact this
   let f := aevalGradedRingHom grading x d hx
-  have hker : (RingHom.ker (aeval x : MvPolynomial (Fin n) k →ₐ[k] P)).IsHomogeneous
+  have hker : (RingHom.ker (aeval (R := k) x : MvPolynomial (Fin n) k →+* P)).IsHomogeneous
       (weightedHomogeneousSubmodule k d) := (HomogeneousIdeal.comap f ⊥).isHomogeneous
-  have hfg : (RingHom.ker (aeval x : MvPolynomial (Fin n) k →ₐ[k] P)).FG :=
+  have hfg : (RingHom.ker (aeval (R := k) x : MvPolynomial (Fin n) k →+* P)).FG :=
     IsNoetherian.noetherian _
   obtain ⟨S, hShom, hSspan⟩ := hker.exists_finset_homogeneous_span_eq hfg
   let eqv := S.equivFin

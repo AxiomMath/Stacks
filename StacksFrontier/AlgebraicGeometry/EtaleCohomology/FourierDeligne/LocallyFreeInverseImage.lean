@@ -32,7 +32,7 @@ namespace Stacks.EtaleCohomology
 
 variable (Λ : Type) [CommRing Λ]
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **The inverse image of an étale-locally free sheaf of finite rank is étale-locally free of
 finite rank**, with the same local values. -/
 theorem isLocallyFreeEtaleModule_inverseImage {X Y : Scheme.{u}} (a : X ⟶ Y)

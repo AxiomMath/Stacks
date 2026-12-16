@@ -70,6 +70,7 @@ theorem surjective_appTop_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] 
     (f : X ⟶ Spec (.of k)) [IsProperVariety k f] :
     Function.Surjective ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have := (‹IsProperVariety k f›).toIsVariety.toIsIntegral
   let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
   let : Module.Finite k Γ(X, ⊤) := by
     rw [← RingHom.finite_algebraMap]
@@ -84,6 +85,7 @@ constant, coming from a unit of the base field. -/
 theorem forall_units_mem_range_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProperVariety k f] (s : Γ(X, ⊤)ˣ) :
     s ∈ (Units.map (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range := by
+  have := (‹IsProperVariety k f›).toIsVariety.toIsIntegral
   let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
   obtain ⟨c, hc⟩ := surjective_appTop_of_isAlgClosed k f (s : Γ(X, ⊤))
   have hc0 : c ≠ 0 := by
@@ -102,6 +104,7 @@ theorem fg_units_quotient_opens_of_normal_properVariety (k : Type u) [Field k] [
         ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
   have : IsNoetherian Z := isNoetherian_of_locallyOfFiniteType g
+  have := (‹IsProperVariety k g›).toIsVariety.toIsIntegral
   have hgen : genericPoint Z ∈ V :=
     (genericPoint_spec (α := Z)).mem_open_set_iff V.isOpen |>.mpr (by simpa using hV)
   exact fg_units_quotient_of_constant_globalUnits hnorm _

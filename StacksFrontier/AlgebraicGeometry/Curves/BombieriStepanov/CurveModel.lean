@@ -31,6 +31,10 @@ universe u
 
 namespace Stacks.BombieriStepanov
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The structure map of the function field of a variety is the germ of the constants at the
 generic point. -/
 theorem functionFieldAlgebraMap_eq_fieldToStalk {F : Type u} [Field F] (V : Variety F) (c : F) :

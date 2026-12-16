@@ -33,7 +33,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- Pasting two commutative squares; stated on variables. -/
 theorem square_paste_twisted {D : Type*} [Category* D] {P Q P' Q' R S : D} {a : P ⟶ Q}

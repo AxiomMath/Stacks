@@ -58,9 +58,9 @@ private theorem evenCoefficientDifferential_coeff
   · subst k
     simp [evenCoefficientDifferential, EvenVariableAlgebra.monomialLinearMap_apply,
       EvenVariableAlgebra.coeff_monomial, LinearMap.comp_apply,
-      Finsupp.single_apply]
-  · have hsub : k - 1 = n ↔ k = n + 1 := by omega
-    simp [evenCoefficientDifferential, hk, hsub,
+      Finsupp.single_apply, @eq_comm _ 0 n]
+  · have hsub : n = k - 1 ↔ k = n + 1 := by omega
+    simp [evenCoefficientDifferential, hk, hsub, @eq_comm _ k n,
       EvenVariableAlgebra.monomialLinearMap_apply,
       EvenVariableAlgebra.coeff_monomial, LinearMap.comp_apply,
       LinearMap.mulRight_apply, gradingSignLinearMap, Finsupp.single_apply]

@@ -639,8 +639,7 @@ private theorem srcCoeff_srcMono {c : ℕ} (f : Fin c → R) (e e' : Fin c →�
   simp only [srcCoeff, srcMono, LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul,
     LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul, Module.Basis.coord_apply]
   rw [show (MvPolynomial.monomial e (1 : qrRbar f))
-      = (MvPolynomial.basisMonomials (Fin c) (qrRbar f)) e from rfl, Module.Basis.repr_self,
-    Finsupp.single_apply]
+      = (MvPolynomial.basisMonomials (Fin c) (qrRbar f)) e from rfl, Module.Basis.repr_self_apply]
   split_ifs with h <;> simp
 
 /-- **Quasi-regularity, degreewise and elementary.** If the canonical map of Stacks 061N is

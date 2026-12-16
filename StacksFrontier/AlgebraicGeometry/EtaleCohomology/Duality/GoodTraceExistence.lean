@@ -60,7 +60,7 @@ end Stacks.ExtAdjunction
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize comp_preservesFiniteLimits
+attribute [local instance] ModuleCat.hasLimitsOfSize comp_preservesFiniteLimits
   comp_preservesFiniteColimits
 
 -- `Scheme.etaleSheaves_enoughInjectives` leaves the module universe of `EtaleModules` free;

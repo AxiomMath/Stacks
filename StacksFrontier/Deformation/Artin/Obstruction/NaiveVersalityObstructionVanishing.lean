@@ -335,17 +335,19 @@ public theorem exists_algHom_section_of_cotangentComplex_comp_eq {ι : Type u}
   have hsurjP : Function.Surjective
       ⇑(MvPolynomial.aeval P.val : MvPolynomial ι Λ →ₐ[Λ] A) :=
     fun s => ⟨P.σ s, P.aeval_val_σ s⟩
-  have hkerEq : RingHom.ker (MvPolynomial.aeval P.val :
-      MvPolynomial ι Λ →ₐ[Λ] A) = P.ker :=
+  have hkerEq : RingHom.ker ((MvPolynomial.aeval P.val :
+      MvPolynomial ι Λ →ₐ[Λ] A) : MvPolynomial ι Λ →+* A) = P.ker :=
     (Algebra.Generators.ker_eq_ker_aeval_val P).symm
-  let τ : (MvPolynomial ι Λ ⧸ RingHom.ker (MvPolynomial.aeval P.val :
-      MvPolynomial ι Λ →ₐ[Λ] A)) →ₐ[Λ] A' :=
+  let τ : (MvPolynomial ι Λ ⧸ RingHom.ker ((MvPolynomial.aeval P.val :
+      MvPolynomial ι Λ →ₐ[Λ] A) : MvPolynomial ι Λ →+* A)) →ₐ[Λ] A' :=
     Ideal.Quotient.liftₐ
-      (RingHom.ker (MvPolynomial.aeval P.val : MvPolynomial ι Λ →ₐ[Λ] A))
+      (RingHom.ker ((MvPolynomial.aeval P.val : MvPolynomial ι Λ →ₐ[Λ] A) :
+        MvPolynomial ι Λ →+* A))
       (MvPolynomial.aeval b') (fun f hf => hkill f (hkerEq ▸ hf))
   have hτ : ∀ f : MvPolynomial ι Λ,
-      τ (Ideal.Quotient.mk (RingHom.ker (MvPolynomial.aeval P.val :
-        MvPolynomial ι Λ →ₐ[Λ] A)) f) = MvPolynomial.aeval b' f := fun _ => rfl
+      τ (Ideal.Quotient.mk (RingHom.ker ((MvPolynomial.aeval P.val :
+        MvPolynomial ι Λ →ₐ[Λ] A) : MvPolynomial ι Λ →+* A)) f) = MvPolynomial.aeval b' f :=
+    fun _ => rfl
   let σ : A →ₐ[Λ] A' :=
     τ.comp (Ideal.quotientKerAlgEquivOfSurjective hsurjP).symm.toAlgHom
   have hσ : ∀ s : A, algebraMap A' A (σ s) = s := by
@@ -353,8 +355,8 @@ public theorem exists_algHom_section_of_cotangentComplex_comp_eq {ι : Type u}
     obtain ⟨g, rfl⟩ := hsurjP s
     have hgo : (Ideal.quotientKerAlgEquivOfSurjective hsurjP).symm
         (MvPolynomial.aeval P.val g) =
-        Ideal.Quotient.mk (RingHom.ker (MvPolynomial.aeval P.val :
-          MvPolynomial ι Λ →ₐ[Λ] A)) g := by
+        Ideal.Quotient.mk (RingHom.ker ((MvPolynomial.aeval P.val :
+          MvPolynomial ι Λ →ₐ[Λ] A) : MvPolynomial ι Λ →+* A)) g := by
       rw [AlgEquiv.symm_apply_eq]
       rfl
     have hfin : algebraMap A' A (MvPolynomial.aeval b' g) = MvPolynomial.aeval P.val g := by

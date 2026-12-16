@@ -342,8 +342,9 @@ theorem aeval_cubicOf_eq_zero (hrel : SatisfiesCubic C (X ↘ Spec (.of k)) s)
 
 /-- **The Weierstrass model is the morphism given by the sections.** -/
 theorem weierstrassModelHom_eq_cubicHomOfSections (hL : Stacks.Ample.IsAmple X L)
-    (hker : RingHom.ker (MvPolynomial.aeval (fun j => degOneElt L (s j)) :
-      MvPolynomial (Fin 3) k →ₐ[k] sectionRing L) = Ideal.span {C.toProjective.polynomial})
+    (hker : RingHom.ker ((MvPolynomial.aeval (fun j => degOneElt L (s j)) :
+      MvPolynomial (Fin 3) k →ₐ[k] sectionRing L) : MvPolynomial (Fin 3) k →+* sectionRing L) =
+        Ideal.span {C.toProjective.polynomial})
     (hv : ∀ i, (MvPolynomial.aeval (fun j => degOneElt L (s j)) :
       MvPolynomial (Fin 3) k →ₐ[k] sectionRing L) (MvPolynomial.X i) ∈
         Stacks.AmpleFiniteAvoidance.grading L 1)

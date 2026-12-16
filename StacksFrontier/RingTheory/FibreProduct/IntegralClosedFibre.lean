@@ -188,14 +188,15 @@ noncomputable def pullbackEquivRangeSnd (hφ : Function.Injective φ) :
 /-- The kernel of the first projection `C' → l`.  When `ψ` is surjective this is the unique
 prime of `C'` lying over the point `v` of `Spec R` cut out by `ker(R → l)`, and its residue
 field is `l`. -/
-abbrev fibrePoint : Ideal (AlgHom.pullback φ ψ) := RingHom.ker (AlgHom.pullbackFst φ ψ)
+abbrev fibrePoint : Ideal (AlgHom.pullback φ ψ) :=
+  RingHom.ker (AlgHom.pullbackFst φ ψ : AlgHom.pullback φ ψ →+* l)
 
 /-- The distinguished prime lies over the point `v = ker(R → l)` of `Spec R`. -/
 theorem comap_fibrePoint :
     (fibrePoint φ ψ).comap (algebraMap R (AlgHom.pullback φ ψ))
       = RingHom.ker (algebraMap R l) := by
   ext r
-  simp only [Ideal.mem_comap, RingHom.mem_ker]
+  simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe]
   rw [show AlgHom.pullbackFst φ ψ (algebraMap R (AlgHom.pullback φ ψ) r) = algebraMap R l r from
     (AlgHom.pullbackFst φ ψ).commutes r]
 

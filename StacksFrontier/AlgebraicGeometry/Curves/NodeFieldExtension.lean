@@ -317,7 +317,7 @@ private lemma isNode_iff_isReduced_deltaInvariant_geometricBranches_of_isAlgClos
     isNodalAlgebra_stalk_iff_deltaInvariant_eq_one_and_two_geometricBranches k X hdim x
   rw [h12, h26]
   exact ⟨fun h => ⟨h.2.1, h.2.2⟩,
-    fun h => ⟨Algebra.isTranscendentalSeparable_of_perfectField k (X.residueField x), h.1, h.2⟩⟩
+    fun h => ⟨inferInstance, h.1, h.2⟩⟩
 
 /-- A flat morphism reflects reducedness of local rings. -/
 private lemma isReduced_stalk_of_flat {X Y : Scheme.{u}} (p : Y ⟶ X) [Flat p] (y : Y)
@@ -379,7 +379,7 @@ private lemma isNode_iff_baseChange_of_isAlgClosed
     let : Algebra k (Xnorm.residueField x') :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫
         Xnorm.Γevaluation x').hom.toAlgebra
-    exact Algebra.isTranscendentalSeparable_of_perfectField k _
+    exact inferInstance
   constructor
   · intro hnode
     have hx : IsClosed ({x} : Set X) := hnode.isClosed

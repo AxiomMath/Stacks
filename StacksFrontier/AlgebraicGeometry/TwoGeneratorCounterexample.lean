@@ -208,7 +208,8 @@ lemma liftedTwoGeneratorIdeal_eq (k : Type u) [Field k] :
       Ideal.span {(ULift.up (f k) : ULift.{u, u} (counterexampleRing k)),
         (ULift.up (g k) : ULift.{u, u} (counterexampleRing k))} := by
   change (Ideal.span {f k, g k}).comap
-      (ULift.ringEquiv : ULift.{u, u} (counterexampleRing k) ≃+* counterexampleRing k) = _
+      ((ULift.ringEquiv : ULift.{u, u} (counterexampleRing k) ≃+* counterexampleRing k) :
+        ULift.{u, u} (counterexampleRing k) →+* counterexampleRing k) = _
   rw [← Ideal.map_symm (ULift.ringEquiv :
     ULift.{u, u} (counterexampleRing k) ≃+* counterexampleRing k), Ideal.map_span]
   rw [Set.image_pair]

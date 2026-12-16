@@ -2,6 +2,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import StacksCore.Tactic.StacksAttribute
 
 /-!
 # The comparison of fibre products over two bases
@@ -16,17 +17,19 @@ is quasi-separated it is quasi-compact.
 
 ## Main results
 
-* `AlgebraicGeometry.isImmersion_pullbackMapDesc`: the comparison morphism is an immersion.
-* `AlgebraicGeometry.isClosedImmersion_pullbackMapDesc`: it is a closed immersion if `h` is
-  separated.
+* Mathlib's `AlgebraicGeometry.IsImmersion.instMapDescScheme`, tagged here: the comparison
+  morphism is an immersion.
+* Mathlib's `AlgebraicGeometry.IsSeparated.instIsClosedImmersionMapDescScheme`, tagged here: it is
+  a closed immersion if `h` is separated.
 * `AlgebraicGeometry.quasiCompact_pullbackMapDesc`: it is quasi-compact if `h` is
   quasi-separated.
 
 ## Implementation notes
 
-The first two statements are Mathlib's instances on `pullback.mapDesc`, restated here as named
-theorems; the third is deduced in the same way, from the quasi-compactness of the diagonal of a
-quasi-separated morphism and the stability of quasi-compact morphisms under base change.
+The first two statements are Mathlib's instances on `pullback.mapDesc`, on which the two clauses
+of Tag 01KR are registered here; the third is deduced in the same way, from the quasi-compactness
+of the diagonal of a quasi-separated morphism and the stability of quasi-compact morphisms under
+base change.
 
 ## References
 
@@ -43,17 +46,12 @@ namespace AlgebraicGeometry
 
 variable {X Y T S : Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T) (h : T ⟶ S)
 
-/-- The canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is an immersion. -/
-@[stacks 01KR "immersion"]
-theorem isImmersion_pullbackMapDesc : IsImmersion (pullback.mapDesc f g h) :=
-  inferInstance
-
-/-- If `h : T ⟶ S` is separated, the canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is a closed
-immersion. -/
-@[stacks 01KR "closed immersion if T → S is separated"]
-theorem isClosedImmersion_pullbackMapDesc [IsSeparated h] :
-    IsClosedImmersion (pullback.mapDesc f g h) :=
-  inferInstance
+-- The canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is an immersion, and a closed immersion if
+-- `h : T ⟶ S` is separated: Mathlib's instances `AlgebraicGeometry.IsImmersion.instMapDescScheme`
+-- and `AlgebraicGeometry.IsSeparated.instIsClosedImmersionMapDescScheme`.
+add_to_stacks 01KR "immersion" AlgebraicGeometry.IsImmersion.instMapDescScheme
+add_to_stacks 01KR "closed immersion if T → S is separated"
+  AlgebraicGeometry.IsSeparated.instIsClosedImmersionMapDescScheme
 
 /-- If `h : T ⟶ S` is quasi-separated, the canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is
 quasi-compact, being a base change of the quasi-compact diagonal of `h`. -/

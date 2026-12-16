@@ -477,7 +477,7 @@ private lemma exists_tupleExponent_of_sum {r : ℕ} :
     have hsum : ∑ i, e' i = m := by
       have h1 : ∑ i, (Finsupp.single i₀ (1 : ℕ) + e') i = ∑ i, e i := by
         rw [hcancel]
-      simp only [Finsupp.add_apply, Finset.sum_add_distrib] at h1
+      simp only [add_apply, Finset.sum_add_distrib] at h1
       have h2 : ∑ i, (Finsupp.single i₀ (1 : ℕ)) i = 1 := by
         simp [Finsupp.single_apply]
       rw [h2, he] at h1

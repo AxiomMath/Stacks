@@ -210,7 +210,7 @@ private noncomputable abbrev toResidueField : 𝔭.Fiber S →ₐ[𝔭.ResidueFi
 /-- The point `q̄` of the fibre `Spec (κ(𝔭) ⊗_R S)` corresponding to `𝔮`, as the kernel of
 `toResidueField`. -/
 private noncomputable abbrev qbar : Ideal (𝔭.Fiber S) :=
-  RingHom.ker (toResidueField 𝔭 𝔮)
+  RingHom.ker (toResidueField 𝔭 𝔮 : 𝔭.Fiber S →+* 𝔮.ResidueField)
 
 private instance isPrime_qbar : (qbar 𝔭 𝔮).IsPrime := RingHom.ker_isPrime _
 
@@ -579,7 +579,7 @@ theorem four_rings_quasiFiniteAt
     exact Function.Surjective.of_comp hcomp
   -- Let `P := q'.comap f'` be the corresponding prime of `R' ⊗[R] S`.
   let P : Ideal (R' ⊗[R] S) := q'.comap f'.toRingHom
-  have hP : P.IsPrime := Ideal.comap_isPrime f'.toRingHom q'
+  have hP : P.IsPrime := Ideal.comap_isPrime q' f'.toRingHom
   -- Step 1: `Algebra.QuasiFiniteAt R' P` follows from base change.
   -- We need `(q'.under S) = P.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] R' ⊗[R] S)`.
   have hPunder : (q'.under S) =

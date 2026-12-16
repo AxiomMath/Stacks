@@ -283,7 +283,7 @@ private theorem mapOpt_opY_coeff (i : ExIx) (j : ℤ) :
   | q n k =>
     by_cases hn : n = 0
     · subst n
-      simp [mapOpt, opYBasis, Finsupp.single_apply]
+      simp [mapOpt, opYBasis, Finsupp.single_apply, eq_comm]
     · simp [mapOpt, opYBasis, hn]
 
 private theorem proj0_opY (e : Ex) (j : ℤ) : proj0 (opY e) (j + 1) = proj0 e j := by
@@ -456,7 +456,7 @@ private theorem pBasis_p00Coeff (i : ℤ) (hi : i ≠ 0) : p00Coeff (pBasis i) =
     intro h
     injection h with h'
     exact hi h'
-  simp only [p00Coeff, p00, pBasis, Finsupp.single_apply, ite_eq_right hne]
+  simp only [p00Coeff, p00, pBasis, Finsupp.single_apply, ite_eq_right hne.symm]
 
 private theorem pBasis_pos_action_coeff (f : MvPolynomial (Fin 3) ℚ) :
     ∀ i : ℤ, 0 < i → p00Coeff (f • pBasis i) = 0 := by

@@ -110,7 +110,7 @@ theorem isAutoAssociated_quotient_of_radical_eq_maximalIdeal {R : Type u} [CommR
   have hle : IsLocalRing.maximalIdeal R ≤ J.comap (Ideal.Quotient.mk I) := by
     rw [← hI]
     exact (Ideal.radical_le_radical_iff.mpr (hcomap.trans Ideal.le_radical)).trans_eq
-      (Ideal.IsPrime.radical (Ideal.comap_isPrime (Ideal.Quotient.mk I) J))
+      (Ideal.IsPrime.radical (Ideal.comap_isPrime J (Ideal.Quotient.mk I)))
   intro x hx
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
   refine hle ?_

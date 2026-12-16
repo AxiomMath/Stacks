@@ -213,7 +213,7 @@ theorem isFormallySmooth_iff_formallySmoothNAdic.{u, v, w}
       have hmapJ : (n ^ k).map g ≤ J := (Ideal.map_le_iff_le_comap).mpr hJg
       have hzero : (n ^ (k * 2)).map g ≤ (⊥ : Ideal A) := by
         rw [pow_mul, Ideal.map_pow]
-        exact (pow_le_pow_left' hmapJ 2).trans_eq hJ
+        exact (pow_le_pow_left hmapJ 2).trans_eq hJ
       have hcont' : @Continuous S A n.adicTopology (⊥ : Ideal A).adicTopology g :=
         (RingHom.continuous_adic_iff g n ⊥).mpr ⟨k * 2, by omega,
           fun x hx => hzero (Ideal.mem_map_of_mem g hx)⟩
@@ -316,8 +316,9 @@ private def goodSubring (J : Ideal A) : Subring (A ⊗[R] R') where
       rw [map_mul]
       ring
     rw [heq]
-    exact Ideal.add_mem _ (Ideal.add_mem _ ((Ideal.map ι J).mul_mem_left (ι a) hb)
-      ((Ideal.map ι J).mul_mem_left (ι b) ha)) ((Ideal.map ι J).mul_mem_right (y - ι b) ha)
+    let I : Ideal (A ⊗[R] R') := Ideal.map (ι : A →+* A ⊗[R] R') J
+    exact Ideal.add_mem _ (Ideal.add_mem _ (I.mul_mem_left (ι a) hb)
+      (I.mul_mem_left (ι b) ha)) (I.mul_mem_right (y - ι b) ha)
   neg_mem' := by
     rintro x ⟨a, ha⟩
     refine ⟨-a, ?_⟩
@@ -343,11 +344,12 @@ private noncomputable def goodSubringRetract (p : R' →ₗ[R] R)
     have hjq : tensorRetract p j ∈ J := tensorRetract_map_mem p J ha
     have hkq : tensorRetract p k ∈ J := tensorRetract_map_mem p J hb
     have hjk : j * k = 0 := by
-      have hzero : Ideal.map ι J * Ideal.map ι J = 0 := by
+      have hzero : Ideal.map (ι : A →+* A ⊗[R] R') J * Ideal.map (ι : A →+* A ⊗[R] R') J = 0 := by
         rw [← pow_two, ← Ideal.map_pow, hJ]
         simp
-      simpa [hzero] using Submodule.mul_mem_mul (show j ∈ Ideal.map ι J from ha)
-        (show k ∈ Ideal.map ι J from hb)
+      simpa [hzero] using Submodule.mul_mem_mul
+        (show j ∈ Ideal.map (ι : A →+* A ⊗[R] R') J from ha)
+        (show k ∈ Ideal.map (ι : A →+* A ⊗[R] R') J from hb)
     change tensorRetract p (x * y) = tensorRetract p x * tensorRetract p y
     have : tensorRetract p j * tensorRetract p k = 0 := by
       have hz : J * J = 0 := by simpa [pow_two] using hJ

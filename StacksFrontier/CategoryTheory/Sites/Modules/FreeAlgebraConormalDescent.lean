@@ -129,7 +129,7 @@ theorem ker_mvPolynomialMap {R S : Type*} [CommRing R] [CommRing S] (f : R →+*
   · have hcoeff : ∀ s : σ →₀ ℕ, f (p.coeff s) = 0 := by
       intro s
       rw [← MvPolynomial.coeff_map, show MvPolynomial.map f p = 0 from hp,
-        AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+        AddMonoidAlgebra.coeff_zero, zero_apply]
     rw [p.as_sum]
     refine Ideal.sum_mem _ fun s _ ↦ ?_
     rw [MvPolynomial.monomial_eq]
@@ -710,13 +710,6 @@ instance isLocallySurjective_presentationConormalMap
   rw [← hs]
   exact imageSieve_presentationConormalMap_conormalClass_mem.{v, u, w, z} J u E a₂ e V c
 
-/-- A faithful functor reflects epimorphisms. -/
-private lemma reflectsEpimorphisms_of_faithful {D : Type*} [Category D] {D' : Type*}
-    [Category D'] (F : D ⥤ D') [F.Faithful] : F.ReflectsEpimorphisms where
-  reflects {X Y} f hf :=
-    ⟨fun {Z} g₁ g₂ hg ↦ F.map_injective (by
-      rw [← cancel_epi (F.map f), ← F.map_comp, ← F.map_comp, hg])⟩
-
 /-- **The conormal map of a base change of presentations is an epimorphism** of sheaves of
 `ℬ`-modules, as soon as `u : 𝒜₁ ⟶ 𝒜₂` is locally surjective. -/
 instance epi_presentationConormalMap
@@ -727,7 +720,7 @@ instance epi_presentationConormalMap
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf B)).map
         (presentationConormalMap.{v, u, w, z} J u E a₂ e)) :=
     isLocallySurjective_presentationConormalMap.{v, u, w, z} J u E a₂ e
-  have := reflectsEpimorphisms_of_faithful
+  have := Functor.reflectsEpimorphisms_of_faithful
     (SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf B))
   exact (SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf B)).epi_of_epi_map
     inferInstance

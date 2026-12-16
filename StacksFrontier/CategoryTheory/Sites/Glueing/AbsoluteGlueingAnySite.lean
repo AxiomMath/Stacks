@@ -656,9 +656,9 @@ noncomputable def overMapComp {W V U : C} (f : V ⟶ U) (g : W ⟶ V) :
     SheafOfModules.pushforwardCongr₂ _ (Over.mapComp g f)
       (by
         ext b : 3
-        dsimp
-        simp [Over.mapComp]
-        rfl)
+        simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardCompHom_hom,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom]
+        exact R.obj.map_id _)
 
 /-- The composition comparison of restrictions of sheaves of modules, read on sections: it is
 the restriction map of `M` along the comparison `CategoryTheory.Over.mapComp`. -/

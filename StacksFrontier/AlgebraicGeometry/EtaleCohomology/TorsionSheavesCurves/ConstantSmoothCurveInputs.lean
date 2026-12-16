@@ -282,6 +282,7 @@ theorem constantZModAb_of_smoothCurve_of_inputs
         · have : Finite ((rootsOfUnitySections ℓ).obj (Opposite.op (Spec (.of k)))) :=
             finite_rootsOfUnitySubtype
               (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv ℓ
+          have := (‹IsCurve k pD›).toIsVariety.toIsIntegral
           exact Finite.of_surjective _
             (baseRootsToEtaleH0_bijective_of_isIntegral B k D hD pD ℓ hℓ.pos).2
         · obtain ⟨Dbar, pbar, j, hj, hjp, hc, hs, hpv⟩ :=

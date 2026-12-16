@@ -668,8 +668,7 @@ theorem exists_algHom_tensorProduct_of_formallySmooth (R : Type u) [CommRing R] 
   have hΨ : ∀ a : A, Ψ (algebraMap A D a) = algebraMap A (T ⧸ J) a := by
     intro a
     apply e.injective
-    simp only [Ψ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingEquiv.apply_symm_apply]
+    simp only [Ψ, RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
     funext n
     have := congrArg (fun h : A →+* T ⧸ n.asIdeal => h a) (hφ n)
     simp only [RingHom.comp_apply] at this

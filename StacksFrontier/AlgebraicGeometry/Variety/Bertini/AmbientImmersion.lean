@@ -45,14 +45,6 @@ namespace Stacks.SectionsVanishingOnSubscheme
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   {L : X.Modules} [IsInvertibleModule X L]
 
-/-- The closed subscheme cut out by the unit ideal is empty. -/
-instance isEmpty_subscheme_top : IsEmpty (⊤ : X.IdealSheafData).subscheme := by
-  refine ⟨fun z => ?_⟩
-  have hz : (⊤ : X.IdealSheafData).subschemeι z ∈ Set.range (⊤ : X.IdealSheafData).subschemeι :=
-    ⟨z, rfl⟩
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_top] at hz
-  exact hz
-
 /-- **Every global section vanishes on the empty closed subscheme**: the space `V_n` attached to
 the unit ideal is all of `Γ(X, ℒ ^⊗ n)`. -/
 theorem vanishingSections_top_eq_top (n : ℤ) :

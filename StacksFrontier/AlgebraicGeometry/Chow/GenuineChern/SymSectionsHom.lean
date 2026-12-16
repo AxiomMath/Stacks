@@ -139,7 +139,8 @@ theorem ker_sectionHom_eq_span_of_split (t₀ : Γ(E₁, V))
     ext x
     rw [RingHom.mem_ker]
     change ((schemeSheafGradedAlgebraHom u hqc₁ hqc₂).sectionHom V) x = 0 ↔ _
-    rw [hcomp, map_eq_zero_iff _ e₂.symm.injective, ← RingHom.mem_ker, hker,
+    rw [hcomp, map_eq_zero_iff _ e₂.symm.injective,
+      ← AlgHom.coe_toRingHom (SymPow.symAlgMap (sectionsLinearMap u V)), ← RingHom.mem_ker, hker,
       Ideal.mem_span_singleton', Ideal.mem_span_singleton', e₁.symm.surjective.exists]
     simp only [← map_mul, RingEquiv.symm_apply_eq]
   · exact Stacks.Chow.GenuineChern.isRegular_ringEquiv e₁.symm hreg

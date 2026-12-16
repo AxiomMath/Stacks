@@ -140,7 +140,7 @@ theorem isZero_rightDerived_of_forall_not_isProper_of_lichtenbaum (k : Type u) [
   refine isZero_rightDerived_of_forall_integral_ideal X d ?_ F
   intro Z i _ _ I hI _
   by_contra hne
-  have : IsVariety k (i ≫ f) := {}
+  have : IsVariety k (i ≫ f) := { toIsIntegral := inferInstance }
   obtain ⟨hle, hproper⟩ := lichtenbaum Z (i ≫ f) I.toSheafOfModules hne
   have hZ : topologicalKrullDim Z = d :=
     le_antisymm (hd ▸ i.isClosedEmbedding.isInducing.topologicalKrullDim_le) hle

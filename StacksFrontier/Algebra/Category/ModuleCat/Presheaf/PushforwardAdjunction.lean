@@ -1,6 +1,6 @@
 module
 
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 
 /-!
 # Adjoint functors induce adjoint pushforwards of presheaves of modules
@@ -10,11 +10,13 @@ and `D`, and let `φ : S ⟶ F.op ⋙ R` and `ψ : R ⟶ G.op ⋙ S` be morphism
 compatible with the unit and the counit of the adjunction.  Then the pushforward of presheaves
 of modules along `φ` is left adjoint to the pushforward along `ψ`.
 
-This is the presheaf counterpart of Mathlib's `SheafOfModules.pushforwardPushforwardAdj`, which
-asks both functors to be continuous for two Grothendieck topologies.  On presheaves no topology
-is involved, and the statement applies to a left adjoint `F` which is not continuous — the
-situation of the image-open functor of a small étale site, left adjoint to the inclusion of the
-Zariski opens, along which the inverse image of presheaves is a precomposition.
+This is the presheaf counterpart of Mathlib's `SheafOfModules.pushforwardPushforwardAdj`, with
+the same compatibility hypotheses and the same construction, from
+`PresheafOfModules.pushforwardNatTrans` and `PresheafOfModules.pushforwardCongr`.  Mathlib's
+version asks both functors to be continuous for two Grothendieck topologies.  On presheaves no
+topology is involved, and the statement applies to a left adjoint `F` which is not continuous —
+the situation of the image-open functor of a small étale site, left adjoint to the inclusion of
+the Zariski opens, along which the inverse image of presheaves is a precomposition.
 
 ## Main definitions
 
@@ -35,8 +37,14 @@ namespace Stacks.PresheafOfModules
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {G : D ⥤ C} {S : Cᵒᵖ ⥤ RingCat.{t}} {R : Dᵒᵖ ⥤ RingCat.{t}}
   (adj : F ⊣ G) (φ : S ⟶ F.op ⋙ R) (ψ : R ⟶ G.op ⋙ S)
-  (H₁ : Functor.whiskerRight (NatTrans.op adj.counit) R = ψ ≫ G.op.whiskerLeft φ)
-  (H₂ : φ ≫ F.op.whiskerLeft ψ ≫ Functor.whiskerRight (NatTrans.op adj.unit) S = 𝟙 S)
+  -- `H₁` and `H₂` say that `φ` and `ψ` are compatible with the counit and the unit of `adj`, as
+  -- in Mathlib's `SheafOfModules.pushforwardPushforwardAdj`.
+  (H₁ : _root_.PresheafOfModules.pushforwardIdHom R ≫
+      Functor.whiskerRight (NatTrans.op adj.counit) R =
+    _root_.PresheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : _root_.PresheafOfModules.pushforwardCompHom φ ψ ≫
+      Functor.whiskerRight (NatTrans.op adj.unit) S =
+    _root_.PresheafOfModules.pushforwardIdHom S)
 
 /-- **If `F ⊣ G`, the pushforwards of presheaves of modules along `F` and `G` are adjoint**, for
 morphisms of presheaves of rings `φ : S ⟶ F.op ⋙ R` and `ψ : R ⟶ G.op ⋙ S` compatible with the
@@ -44,11 +52,14 @@ unit and the counit.  The unit at `M` is the restriction of `M` along the counit
 the counit at `N` is the restriction of `N` along the unit. -/
 def pushforwardPushforwardAdj :
     _root_.PresheafOfModules.pushforward.{w} φ ⊣ _root_.PresheafOfModules.pushforward.{w} ψ where
-  unit := pushforwardIndexMap.{w} (K := 𝟭 D) (L := G ⋙ F) (φ := 𝟙 R)
-    (ψ := ψ ≫ G.op.whiskerLeft φ) (NatTrans.op adj.counit) (by rw [Category.id_comp, H₁])
-  counit := pushforwardIndexMap.{w} (K := F ⋙ G) (L := 𝟭 C)
-    (φ := φ ≫ F.op.whiskerLeft ψ) (ψ := 𝟙 S) (NatTrans.op adj.unit)
-    (by rw [Category.assoc, H₂])
+  unit := (_root_.PresheafOfModules.pushforwardId R).inv ≫
+    _root_.PresheafOfModules.pushforwardNatTrans _ adj.counit ≫
+      (_root_.PresheafOfModules.pushforwardCongr H₁).hom ≫
+        (_root_.PresheafOfModules.pushforwardComp ψ φ).inv
+  counit := (_root_.PresheafOfModules.pushforwardComp φ ψ).hom ≫
+    _root_.PresheafOfModules.pushforwardNatTrans _ adj.unit ≫
+      (_root_.PresheafOfModules.pushforwardCongr H₂).hom ≫
+        (_root_.PresheafOfModules.pushforwardId S).hom
   left_triangle_components M := by
     refine _root_.PresheafOfModules.hom_ext fun X => ?_
     refine ModuleCat.hom_ext (@LinearMap.ext _ _ _ _ _ _ _ _ (_) (_) _ _ _ fun x => ?_)

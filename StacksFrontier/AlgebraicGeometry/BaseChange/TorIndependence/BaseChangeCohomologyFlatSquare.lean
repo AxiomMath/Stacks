@@ -49,6 +49,7 @@ is invertible because it factors a bijection through a surjection.
 open CategoryTheory CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
+open Algebra.TensorProduct (includeLeftRingHom includeRightRingHom)
 
 universe u
 
@@ -270,13 +271,13 @@ theorem rightComparison_apply (m : baseChangeCohomology (R := R') (R' := R' ⊗[
 def rightGen :
     baseChangeCohomologyOverBase (R := R') (R' := R' ⊗[R] B) N i ⟶
       (ModuleCat.restrictScalars.{u} (rightTensorHom R R' B B').toRingHom).obj
-        ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).obj
+        ((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).obj
           ((ModuleCat.extendScalars.{u, u, u} (topHom R R' B A' B')).obj
             (baseChangeCohomology (R := R') (R' := R' ⊗[R] B) N i))) :=
   ModuleCat.ofHom
     (X := (baseChangeCohomologyOverBase (R := R') (R' := R' ⊗[R] B) N i : Type u))
     (Y := ((ModuleCat.restrictScalars.{u} (rightTensorHom R R' B B').toRingHom).obj
-        ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).obj
+        ((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).obj
           ((ModuleCat.extendScalars.{u, u, u} (topHom R R' B A' B')).obj
             (baseChangeCohomology (R := R') (R' := R' ⊗[R] B) N i))) : Type u))
     { toFun := fun m => (1 : A' ⊗[R'] B') ⊗ₜ[A' ⊗[R'] (R' ⊗[R] B), topHom R R' B A' B']
@@ -299,7 +300,7 @@ def rightGen :
 def rightGenTranspose :
     (ModuleCat.extendScalars.{u, u, u} (rightTensorHom R R' B B').toRingHom).obj
         (baseChangeCohomologyOverBase (R := R') (R' := R' ⊗[R] B) N i) ⟶
-      (ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).obj
+      (ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).obj
         ((ModuleCat.extendScalars.{u, u, u} (topHom R R' B A' B')).obj
           (baseChangeCohomology (R := R') (R' := R' ⊗[R] B) N i)) :=
   ModuleCat.extendScalarsTranspose _ (rightGen N i)
@@ -334,11 +335,11 @@ def rightRestrictHom :
     ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R' B')).functor ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} B') i).obj
         ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.obj N) ⟶
-      (ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).obj
+      (ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).obj
         (baseChangeCohomology (R := R') (R' := B') N i) :=
   ModuleCat.ofHom
     (X := (baseChangeCohomologyOverBase (R := R') (R' := B') N i : Type u))
-    (Y := ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).obj
+    (Y := ((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).obj
         (baseChangeCohomology (R := R') (R' := B') N i) : Type u))
     { toFun := fun m => m
       map_add' := fun _ _ => rfl
@@ -348,7 +349,7 @@ def rightRestrictHom :
 omit [Algebra R A'] [IsScalarTower R R' A'] in
 theorem rightTranspose_rightGen
     (m : baseChangeCohomologyOverBase (R := R') (R' := R' ⊗[R] B) N i) :
-    ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).map
+    ((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).map
         (rightTranspose hB' N i)).hom ((rightGen (R := R) (R' := R') (B := B) (B' := B') N
             i).hom m) =
       (rightRestrictHom (R' := R') (B' := B') N i).hom
@@ -361,7 +362,7 @@ omit [Algebra R A'] [IsScalarTower R R' A'] in
 theorem rightTranspose_rightGenTranspose
     (x : (ModuleCat.extendScalars.{u, u, u} (rightTensorHom R R' B B').toRingHom).obj
       (baseChangeCohomologyOverBase (R := R') (R' := R' ⊗[R] B) N i)) :
-    ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).map
+    ((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).map
         (rightTranspose hB' N i)).hom
         ((rightGenTranspose (R := R) (R' := R') (B := B) (B' := B') N i).hom x) =
       (rightRestrictHom (R' := R') (B' := B') N i).hom
@@ -371,10 +372,11 @@ theorem rightTranspose_rightGenTranspose
   induction x using extendScalars_induction with
   | hadd x y hx hy => simp only [_root_.map_add, hx, hy]
   | htmul t m =>
-    refine (congrArg ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).map
+    refine (congrArg ((ModuleCat.restrictScalars.{u}
+          (includeRightRingHom (R := R') (A := A') (B := B'))).map
         (rightTranspose hB' N i)).hom (extendScalars_hom_tmul _
           (rightGenTranspose (R := R) (R' := R') (B := B) (B' := B') N i) t m)).trans ?_
-    refine (((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).map
+    refine (((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).map
         (rightTranspose hB' N i)).hom.map_smul t _).trans ?_
     refine Eq.trans ?_ (congrArg (rightRestrictHom (R' := R') (B' := B') N i).hom
       (extendScalars_hom_tmul _ ((rightFlatHomologyIso hB' i).inv.app
@@ -395,9 +397,9 @@ omit [Algebra R A'] [IsScalarTower R R' A'] [HasDerivedCategory.{u} (ModuleCat.{
 theorem tensor_tmul_eq_topHom_mul (a' : A') (b' : B') :
     (a' ⊗ₜ[R'] b' : A' ⊗[R'] B') =
       topHom R R' B A' B' (Algebra.TensorProduct.includeLeft (R := R') (S := R') a') *
-        includeRightRingHom R' A' B' b' := by
+        includeRightRingHom (R := R') (A := A') (B := B') b' := by
   rw [topHom_includeLeft]
-  simp [Algebra.TensorProduct.tmul_mul_tmul, includeRightRingHom]
+  simp [Algebra.TensorProduct.tmul_mul_tmul]
 
 omit [Algebra R A'] [IsScalarTower R R' A'] [HasDerivedCategory.{u} (ModuleCat.{u} B')] in
 theorem rightGenTranspose_surjective :
@@ -431,19 +433,21 @@ theorem rightGenTranspose_surjective :
             A' ⊗[R'] (R' ⊗[R] B)) • m)),
         (extendScalars_hom_tmul _ (rightGenTranspose (R := R) (R' := R') (B := B) (B' := B') N i)
             b' _).trans
-        ((congrArg (fun z : ((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).obj
+        ((congrArg (fun z : ((ModuleCat.restrictScalars.{u}
+            (includeRightRingHom (R := R') (A := A') (B := B'))).obj
           ((ModuleCat.extendScalars.{u, u, u} (topHom R R' B A' B')).obj
           (baseChangeCohomology (R := R') (R' := R' ⊗[R] B) N i)) : Type u) => b' • z)
           ((rightGenTranspose_one_tmul (R := R) (R' := R') (B := B) (B' := B') N i _).trans
             (rightGen_apply (R := R) (R' := R') (B := B) (B' := B') N i _))).trans
         ((restrict_extendScalars_smul_one_tmul (topHom R R' B A' B')
-            (includeRightRingHom R' A' B') b' _).trans
+            (includeRightRingHom (R := R') (A := A') (B := B')) b' _).trans
         ((TensorProduct.smul_tmul (R := A' ⊗[R'] (R' ⊗[R] B)) (M :=
             ↑((ModuleCat.restrictScalars.{u} (topHom R R' B A' B')).obj (ModuleCat.of (A' ⊗[R'] B')
                 (A' ⊗[R'] B'))))
             (Algebra.TensorProduct.includeLeft (R := R') (S := R') a')
             (show ↑((ModuleCat.restrictScalars.{u} (topHom R R' B A' B')).obj (ModuleCat.of (A'
-                ⊗[R'] B') (A' ⊗[R'] B'))) from includeRightRingHom R' A' B' b') m).symm.trans
+                ⊗[R'] B') (A' ⊗[R'] B'))) from
+              includeRightRingHom (R := R') (A := A') (B := B') b') m).symm.trans
           (congrArg (fun c : A' ⊗[R'] B' => c ⊗ₜ[A' ⊗[R'] (R' ⊗[R] B), topHom R R' B A' B'] m)
             (tensor_tmul_eq_topHom_mul (R := R) (R' := R') (B := B) a' b').symm))))⟩
 
@@ -459,7 +463,7 @@ theorem rightTranspose_bijective : Function.Bijective (rightTranspose hB' N i).h
   have hc := hr.comp hf
   have key := rightTranspose_rightGenTranspose hB' N i
   have hcomp : Function.Bijective
-      (((ModuleCat.restrictScalars.{u} (includeRightRingHom R' A' B')).map
+      (((ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R') (A := A') (B := B'))).map
         (rightTranspose hB' N i)).hom ∘ (rightGenTranspose (R := R) (R' := R') (B := B)
             (B' := B') N i).hom) :=
     ⟨fun x y hxy => hc.1 ((key x).symm.trans (hxy.trans (key y))),
@@ -486,7 +490,7 @@ omit [HasDerivedCategory.{u} (ModuleCat.{u} R)] [HasDerivedCategory.{u} (ModuleC
   [HasDerivedCategory.{u} (ModuleCat.{u} (R' ⊗[R] B))] in
 theorem baseSquare_comm :
     (algebraMap R' (R' ⊗[R] B)).comp (algebraMap R R') =
-      (includeRightRingHom R R' B).comp (algebraMap R B) := by
+      (includeRightRingHom (R := R) (A := R') (B := B)).comp (algebraMap R B) := by
   ext r
   simp [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_one_eq_one_tmul]
 
@@ -496,10 +500,11 @@ def baseSquareComparison :
     (ModuleCat.restrictScalars.{u} (algebraMap R R')).mapDerivedCategory ⋙
         (totalDerivedExtensionScalars.{u, u, u} (algebraMap R B)).functor ⟶
       (totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor ⋙
-        (ModuleCat.restrictScalars.{u} (includeRightRingHom R R' B)).mapDerivedCategory :=
+        (ModuleCat.restrictScalars.{u}
+          (includeRightRingHom (R := R) (A := R') (B := B))).mapDerivedCategory :=
   (@derivedBaseChangeComparison.{u, u, u, u, u, u, u, u, u} R R' B (R' ⊗[R] B) _ _ _ _ _ _ _ _
-    (algebraMap R R') (algebraMap R B) (algebraMap R' (R' ⊗[R] B)) (includeRightRingHom R R' B)
-    baseSquare_comm
+    (algebraMap R R') (algebraMap R B) (algebraMap R' (R' ⊗[R] B))
+    (includeRightRingHom (R := R) (A := R') (B := B)) baseSquare_comm
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R B)).functor
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R B)).comparison
@@ -535,7 +540,7 @@ variable [HasDerivedCategory.{u} (ModuleCat.{u} R)] [HasDerivedCategory.{u} (Mod
 /-- `H^i((N|_R) ⊗ᴸ_R B) ⟶ H^i((N|_{R'}) ⊗ᴸ_{R'} (R' ⊗_R B))|_B`, as a map of `B`-modules. -/
 def middleHom :
     baseChangeCohomologyOverBase (R := R) (R' := B) N i ⟶
-      (ModuleCat.restrictScalars.{u} (includeRightRingHom R R' B)).obj
+      (ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R) (A := R') (B := B))).obj
         (baseChangeCohomologyOverBase (R := R') (R' := R' ⊗[R] B) N i) :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).map
       ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R B)).functor.map
@@ -543,8 +548,8 @@ def middleHom :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).map
       ((baseSquareComparison (R := R) (R' := R') (B := B)).app
         ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.obj N)) ≫
-    ((ModuleCat.restrictScalars.{u} (includeRightRingHom R R' B)).mapDerivedCategoryHomologyIso
-      i).hom.app
+    ((ModuleCat.restrictScalars.{u}
+      (includeRightRingHom (R := R) (A := R') (B := B))).mapDerivedCategoryHomologyIso i).hom.app
       ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor.obj
         ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.obj N))
 
@@ -561,7 +566,7 @@ theorem middleHom_comm (a' : A') :
             (a' • 𝟙 N))) ≫
         middleHom (R := R) (R' := R') (B := B) N i =
       middleHom (R := R) (R' := R') (B := B) N i ≫
-        (ModuleCat.restrictScalars.{u} (includeRightRingHom R R' B)).map
+        (ModuleCat.restrictScalars.{u} (includeRightRingHom (R := R) (A := R') (B := B))).map
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} (R' ⊗[R] B)) i).map
             ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor.map
               ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.map
@@ -570,8 +575,8 @@ theorem middleHom_comm (a' : A') :
     (a' • 𝟙 N)
   have h2 := (baseSquareComparison (R := R) (R' := R') (B := B)).naturality
     ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.map (a' • 𝟙 N))
-  have h3 := ((ModuleCat.restrictScalars.{u} (includeRightRingHom R R'
-      B)).mapDerivedCategoryHomologyIso
+  have h3 := ((ModuleCat.restrictScalars.{u}
+      (includeRightRingHom (R := R) (A := R') (B := B))).mapDerivedCategoryHomologyIso
       i).hom.naturality
     ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor.map
       ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.map (a' • 𝟙 N)))
@@ -611,7 +616,7 @@ omit [HasDerivedCategory.{u} (ModuleCat.{u} R)] [HasDerivedCategory.{u} (ModuleC
   [HasDerivedCategory.{u} (ModuleCat.{u} (R' ⊗[R] B))] in
 theorem midHom_includeRight (b : B) :
     midHom R R' A B A' (Algebra.TensorProduct.includeRight b) =
-      Algebra.TensorProduct.includeRight (includeRightRingHom R R' B b) := by
+      Algebra.TensorProduct.includeRight (includeRightRingHom (R := R) (A := R') (B := B) b) := by
   simp [midHom, TorChangeOfRings.tensorProductMap, Algebra.TensorProduct.one_def]
 
 /-- `middleHom` is equivariant for the left tensor factor `A'`. -/
@@ -690,8 +695,8 @@ def leftComparison :
             b _).trans
         ((baseChangeCohomology_includeRight_smul (R := R') (R' := R' ⊗[R] B)
             ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj M) i
-            (includeRightRingHom R R' B b) (leftComparisonAdd (R := R) (R' := R') (B := B)
-                (A' := A') M i m)).symm.trans
+            (includeRightRingHom (R := R) (A := R') (B := B) b)
+            (leftComparisonAdd (R := R) (R' := R') (B := B) (A' := A') M i m)).symm.trans
           (congrArg (fun z => z • (show baseChangeCohomology (R := R') (R' := R' ⊗[R] B)
               ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj M) i from
               leftComparisonAdd (R := R) (R' := R') (B := B)
@@ -707,17 +712,19 @@ def leftTranspose :
 
 /-- `m ↦ 1 ⊗ m`, as a map of `A`-modules. -/
 def leftGen :
-    (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+    (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
         (baseChangeCohomology (R := R) (R' := B) M i) ⟶
       (ModuleCat.restrictScalars.{u} (algebraMap A A')).obj
-        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).obj
+        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A')
+            (B := R' ⊗[R] B))).obj
           ((ModuleCat.extendScalars.{u, u, u} (midHom R R' A B A')).obj
             (baseChangeCohomology (R := R) (R' := B) M i))) :=
   ModuleCat.ofHom
-    (X := ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+    (X := ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
         (baseChangeCohomology (R := R) (R' := B) M i) : Type u))
     (Y := ((ModuleCat.restrictScalars.{u} (algebraMap A A')).obj
-        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).obj
+        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A')
+            (B := R' ⊗[R] B))).obj
           ((ModuleCat.extendScalars.{u, u, u} (midHom R R' A B A')).obj
             (baseChangeCohomology (R := R) (R' := B) M i))) : Type u))
     { toFun := fun m => (1 : A' ⊗[R'] (R' ⊗[R] B)) ⊗ₜ[A ⊗[R] B, midHom R R' A B A']
@@ -734,26 +741,27 @@ def leftGen :
 /-- The `A'`-linear map `A' ⊗_A H ⟶ (A' ⊗_{R'} (R' ⊗_R B)) ⊗_{A ⊗_R B} H`. -/
 def leftGenTranspose :
     (ModuleCat.extendScalars.{u, u, u} (algebraMap A A')).obj
-        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
           (baseChangeCohomology (R := R) (R' := B) M i)) ⟶
-      (ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).obj
+      (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A') (B := R' ⊗[R] B))).obj
         ((ModuleCat.extendScalars.{u, u, u} (midHom R R' A B A')).obj
           (baseChangeCohomology (R := R) (R' := B) M i)) :=
   ModuleCat.extendScalarsTranspose _ (leftGen (R := R) (R' := R') (B := B) (A' := A') M i)
 
 /-- `middleHom` as a map of `A'`-modules. -/
 def middleLeftHom :
-    (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A' B)).obj
+    (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A') (B := B))).obj
         (baseChangeCohomology (R := R) (R' := B)
           ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj M) i) ⟶
-      (ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).obj
+      (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A') (B := R' ⊗[R] B))).obj
         (baseChangeCohomology (R := R') (R' := R' ⊗[R] B)
           ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj M) i) :=
   ModuleCat.ofHom
-    (X := ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A' B)).obj
+    (X := ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A') (B := B))).obj
         (baseChangeCohomology (R := R) (R' := B)
           ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj M) i) : Type u))
-    (Y := ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).obj
+    (Y := ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A')
+        (B := R' ⊗[R] B))).obj
         (baseChangeCohomology (R := R') (R' := R' ⊗[R] B)
           ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj M) i) : Type u))
     { toFun := fun z => (middleHom (R := R) (R' := R') (B := B)
@@ -771,7 +779,7 @@ theorem leftTranspose_one_tmul (m : baseChangeCohomology (R := R) (R' := B) M i)
 omit [HasDerivedCategory.{u} (ModuleCat.{u} R')] [HasDerivedCategory.{u} (ModuleCat.{u} A')]
   [HasDerivedCategory.{u} (ModuleCat.{u} (R' ⊗[R] B))] in
 theorem leftGenTranspose_one_tmul
-    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
       (baseChangeCohomology (R := R) (R' := B) M i)) :
     (leftGenTranspose (R := R) (R' := R') (B := B) (A' := A') M i).hom ((1 : A') ⊗ₜ[A, algebraMap A
         A'] m) =
@@ -779,7 +787,7 @@ theorem leftGenTranspose_one_tmul
   ModuleCat.extendScalarsTranspose_one_tmul _ _ m
 
 theorem localizedComparison_one_tmul
-    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
       (baseChangeCohomology (R := R) (R' := B) M i)) :
     ((localizedBaseChangeCohomologyComparison (R := R) (A := A) (A₂ := A') (R' := B) i).app
         M).hom ((1 : A') ⊗ₜ[A, algebraMap A A'] m) =
@@ -787,9 +795,9 @@ theorem localizedComparison_one_tmul
   ModuleCat.extendScalarsTranspose_one_tmul _ _ m
 
 theorem leftTranspose_leftGen
-    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
       (baseChangeCohomology (R := R) (R' := B) M i)) :
-    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).map
+    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A') (B := R' ⊗[R] B))).map
         (leftTranspose (R := R) (R' := R') (B := B) (A' := A') M i)).hom ((leftGen (R := R)
             (R' := R') (B := B) (A' := A') M i).hom m) =
       (middleLeftHom (R := R) (R' := R') (B := B) (A' := A') M i).hom
@@ -799,9 +807,9 @@ theorem leftTranspose_leftGen
 
 theorem leftTranspose_leftGenTranspose
     (x : (ModuleCat.extendScalars.{u, u, u} (algebraMap A A')).obj
-        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+        ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
           (baseChangeCohomology (R := R) (R' := B) M i))) :
-    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).map
+    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A') (B := R' ⊗[R] B))).map
         (leftTranspose (R := R) (R' := R') (B := B) (A' := A') M i)).hom ((leftGenTranspose
             (R := R) (R' := R') (B := B) (A' := A') M i).hom x) =
       (middleLeftHom (R := R) (R' := R') (B := B) (A' := A') M i).hom
@@ -812,7 +820,8 @@ theorem leftTranspose_leftGenTranspose
     have hl := (leftGenTranspose (R := R) (R' := R') (B := B) (A' := A') M i).hom.map_add x y
     have hr := ((localizedBaseChangeCohomologyComparison (R := R) (A := A) (A₂ := A') (R' := B)
       i).app M).hom.map_add x y
-    exact ((congrArg ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).map
+    exact ((congrArg ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A')
+        (B := R' ⊗[R] B))).map
         (leftTranspose (R := R) (R' := R') (B := B) (A' := A') M i)).hom hl).trans
         (_root_.map_add _ _ _)).trans
       ((congrArg₂ (· + ·) hx hy).trans
@@ -820,11 +829,13 @@ theorem leftTranspose_leftGenTranspose
           (_root_.map_add _ _ _)).symm)
   | htmul t m =>
     refine (congrArg ((ModuleCat.restrictScalars.{u}
-        (includeLeftRingHom R' A' (R' ⊗[R] B))).map (leftTranspose (R := R) (R' := R') (B := B) (A'
+        (includeLeftRingHom (R := R') (A := A')
+            (B := R' ⊗[R] B))).map (leftTranspose (R := R) (R' := R') (B := B) (A'
             := A') M i)).hom
       (extendScalars_hom_tmul _ (leftGenTranspose (R := R) (R' := R') (B := B) (A' := A') M i) t
           m)).trans ?_
-    refine (((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R] B))).map
+    refine (((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A')
+        (B := R' ⊗[R] B))).map
         (leftTranspose (R := R) (R' := R') (B := B) (A' := A') M i)).hom.map_smul t _).trans ?_
     refine Eq.trans ?_ (congrArg (middleLeftHom (R := R) (R' := R') (B := B) (A' := A') M i).hom
       (extendScalars_hom_tmul _ ((localizedBaseChangeCohomologyComparison (R := R) (A := A)
@@ -832,7 +843,8 @@ theorem leftTranspose_leftGenTranspose
     refine Eq.trans ?_ ((middleLeftHom (R := R) (R' := R') (B := B) (A' := A') M i).hom.map_smul t
         _).symm
     rw [leftGenTranspose_one_tmul, leftTranspose_leftGen]
-    exact congrArg (fun z : ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R]
+    exact congrArg (fun z : ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R') (A := A')
+        (B := R' ⊗[R]
         B))).obj
           (baseChangeCohomology (R := R') (R' := R' ⊗[R] B)
             ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj
@@ -843,7 +855,7 @@ theorem leftTranspose_leftGenTranspose
 omit [HasDerivedCategory.{u} (ModuleCat.{u} R')] [HasDerivedCategory.{u} (ModuleCat.{u} A')]
   [HasDerivedCategory.{u} (ModuleCat.{u} (R' ⊗[R] B))] in
 theorem leftGen_apply
-    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+    (m : (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
       (baseChangeCohomology (R := R) (R' := B) M i)) :
     (leftGen (R := R) (R' := R') (B := B) (A' := A') M i).hom m =
       (1 : A' ⊗[R'] (R' ⊗[R] B)) ⊗ₜ[A ⊗[R] B, midHom R R' A B A']
@@ -857,12 +869,12 @@ omit [HasDerivedCategory.{u} (ModuleCat.{u} R)] [HasDerivedCategory.{u} (ModuleC
 theorem d1_tmul_eq (a' : A') (r' : R') (b : B) :
     (a' ⊗ₜ[R'] (r' ⊗ₜ[R] b) : A' ⊗[R'] (R' ⊗[R] B)) =
       midHom R R' A B A' (Algebra.TensorProduct.includeRight b) *
-        includeLeftRingHom R' A' (R' ⊗[R] B) (algebraMap R' A' r' * a') := by
+        includeLeftRingHom (R := R') (A := A') (B := R' ⊗[R] B) (algebraMap R' A' r' * a') := by
   rw [midHom_includeRight]
   have : (r' ⊗ₜ[R] b : R' ⊗[R] B) = r' • ((1 : R') ⊗ₜ[R] b) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   rw [this, ← TensorProduct.smul_tmul, Algebra.smul_def]
-  simp [Algebra.TensorProduct.tmul_mul_tmul, includeRightRingHom, includeLeftRingHom]
+  simp [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.includeLeftRingHom_apply]
 
 omit [HasDerivedCategory.{u} (ModuleCat.{u} R')] [HasDerivedCategory.{u} (ModuleCat.{u} A')]
   [HasDerivedCategory.{u} (ModuleCat.{u} (R' ⊗[R] B))] in
@@ -902,12 +914,13 @@ theorem leftGenTranspose_surjective :
               (TensorProduct.tmul_add a' β β').symm)))⟩
       | tmul r' b =>
         exact ⟨(algebraMap R' A' r' * a') ⊗ₜ[A, algebraMap A A']
-          (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom R A B)).obj
+          (show (ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R) (A := A) (B := B))).obj
             (baseChangeCohomology (R := R) (R' := B) M i) from
             ((Algebra.TensorProduct.includeRight b : A ⊗[R] B) • m)),
           (extendScalars_hom_tmul _ (leftGenTranspose (R := R) (R' := R') (B := B) (A' := A') M i)
               _ _).trans
-          ((congrArg (fun z : ((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R' ⊗[R]
+          ((congrArg (fun z : ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R')
+              (A := A') (B := R' ⊗[R]
               B))).obj
           ((ModuleCat.extendScalars.{u, u, u} (midHom R R' A B A')).obj
           (baseChangeCohomology (R := R) (R' := B) M
@@ -915,14 +928,16 @@ theorem leftGenTranspose_surjective :
             ((leftGenTranspose_one_tmul (R := R) (R' := R') (B := B) (A' := A') M i _).trans
               (leftGen_apply (R := R) (R' := R') (B := B) (A' := A') M i _))).trans
           ((restrict_extendScalars_smul_one_tmul (midHom R R' A B A')
-              (includeLeftRingHom R' A' (R' ⊗[R] B)) (algebraMap R' A' r' * a') _).trans
+              (includeLeftRingHom (R := R') (A := A')
+                  (B := R' ⊗[R] B)) (algebraMap R' A' r' * a') _).trans
           ((TensorProduct.smul_tmul (R := A ⊗[R] B) (M := ↑((ModuleCat.restrictScalars.{u} (midHom
               R R' A B A')).obj
             (ModuleCat.of (A' ⊗[R'] (R' ⊗[R] B)) (A' ⊗[R'] (R' ⊗[R] B)))))
               (Algebra.TensorProduct.includeRight b)
               (show ↑((ModuleCat.restrictScalars.{u} (midHom R R' A B A')).obj
             (ModuleCat.of (A' ⊗[R'] (R' ⊗[R] B)) (A' ⊗[R'] (R' ⊗[R] B)))) from
-                includeLeftRingHom R' A' (R' ⊗[R] B) (algebraMap R' A' r' * a')) m).symm.trans
+                includeLeftRingHom (R := R') (A := A')
+                    (B := R' ⊗[R] B) (algebraMap R' A' r' * a')) m).symm.trans
             (congrArg (fun c : A' ⊗[R'] (R' ⊗[R] B) =>
                 c ⊗ₜ[A ⊗[R] B, midHom R R' A B A'] m)
               (d1_tmul_eq (R := R) (A := A) a' r' b).symm))))⟩
@@ -941,7 +956,8 @@ theorem leftTranspose_bijective [Module.Flat R R'] (hA : (algebraMap A A').Flat)
       inferInstance
   have hmc := hm.comp hc
   have key := leftTranspose_leftGenTranspose (R := R) (R' := R') (B := B) (A' := A') M i
-  have hcomp : Function.Bijective (((ModuleCat.restrictScalars.{u} (includeLeftRingHom R' A' (R'
+  have hcomp : Function.Bijective (((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := R')
+      (A := A') (B := R'
       ⊗[R] B))).map
         (leftTranspose (R := R) (R' := R') (B := B) (A' := A') M i)).hom ∘ (leftGenTranspose
             (R := R) (R' := R') (B := B) (A' := A') M i).hom) :=

@@ -47,7 +47,7 @@ lemma exists_nonzero_common_zero_of_isHomogeneous
   let I : Ideal (MvPolynomial (Fin n) k) := Ideal.span (Set.range f)
   let q : Ideal (MvPolynomial (Fin n) k) :=
     MvPolynomial.vanishingIdeal k ({(0 : Fin n → k)} : Set (Fin n → k))
-  have hIker : I ≤ RingHom.ker (MvPolynomial.aeval (0 : Fin n → k)) := by
+  have hIker : I ≤ RingHom.ker (MvPolynomial.aeval (0 : Fin n → k)).toRingHom := by
     change Ideal.span (Set.range f) ≤ _
     rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩

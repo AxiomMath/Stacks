@@ -184,6 +184,8 @@ theorem bijective_constantExtRestriction_of_smoothOfRelativeDimension_one
     show Nat.card (H ℓ Zs 1) ≠ 0
     rw [show Nat.card (H ℓ Zs 1) = ℓ ^ (2 * genus gs) from hs1]
     exact pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero)
+  have := hcs.toIsVariety.toIsIntegral
+  have := hct.toIsVariety.toIsIntegral
   have hgenus : genus gs = genus gt :=
     genus_eq_of_isPullback_of_smooth_of_isProper p xs xt i gs sqs h gt sqt
       (IsCurve.topologicalKrullDim_eq_one (f := gs)).le

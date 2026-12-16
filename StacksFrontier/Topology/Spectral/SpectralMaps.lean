@@ -143,22 +143,9 @@ lemma continuous_out_of_prespectralSpace
 
 /-! ## Separation in spectral spaces -/
 
-/-- In a T0 space, two distinct points can be separated by an open set. -/
-@[ega "0 2.1.3" "partial"]
-lemma exists_open_separating
-    {X : Type*} [TopologicalSpace X] [T0Space X]
-    {x y : X} (hxy : x ≠ y) :
-    ∃ V : Set X, IsOpen V ∧ ((x ∈ V ∧ y ∉ V) ∨ (y ∈ V ∧ x ∉ V)) := by
-  have hninsep : ¬ Inseparable x y := fun h => hxy (T0Space.t0 h)
-  by_contra! hcontra
-  refine hninsep (inseparable_iff_forall_isOpen.mpr fun U hU => ?_)
-  by_cases hx : x ∈ U
-  · by_cases hy : y ∈ U
-    · simp_all
-    · exact absurd (hcontra U hU) (by tauto)
-  · by_cases hy : y ∈ U
-    · exact absurd (hcontra U hU) (by tauto)
-    · simp_all
+-- In a T0 space, two distinct points can be separated by an open set: Mathlib's
+-- `exists_isOpen_xor_mem`, on which EGA 0 (2.1.3) ("partial") is registered in
+-- `StacksFrontier.EgaSgaIndex.EGA0.LocalizationNoetherianSpaces`.
 
 /-- In a prespectral space every point of an open set has a quasi-compact open neighbourhood
 contained in that set. -/
@@ -176,7 +163,7 @@ lemma exists_isCompact_isOpen_separating
     {x y : X} (hxy : x ≠ y) :
     ∃ U : Set X, IsOpen U ∧ IsCompact U ∧
       ((x ∈ U ∧ y ∉ U) ∨ (y ∈ U ∧ x ∉ U)) := by
-  obtain ⟨V, hVopen, hVsep⟩ := exists_open_separating hxy
+  obtain ⟨V, hVopen, hVsep⟩ := exists_isOpen_xor_mem hxy
   rcases hVsep with ⟨hxV, hyV⟩ | ⟨hyV, hxV⟩
   · obtain ⟨U, hUopen, hUcomp, hxU, hUV⟩ :=
       exists_isCompact_isOpen_subset_of_mem hVopen hxV

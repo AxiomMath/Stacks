@@ -42,8 +42,9 @@ theorem IsAbelianVariety.of_iso {k : Type u} [Field k] {A B : Over (Spec (.of k)
     [GrpObj B] (e : A ≅ B) [IsAbelianVariety k A] : IsAbelianVariety k B := by
   let e' : A.left ≅ B.left := (Over.forget _).mapIso e
   have hB : B.hom = e'.inv ≫ A.hom := (Over.w e.inv).symm
+  have : IsIntegral A.left := ‹IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have : Nonempty B.left := ⟨e'.hom (Nonempty.some inferInstance)⟩
-  have : IsIntegral B.left := isIntegral_of_isOpenImmersion e'.inv
+  have hint : IsIntegral B.left := isIntegral_of_isOpenImmersion e'.inv
   have : GeometricallyIntegral B.hom := by
     refine ⟨fun K _ y Z fst snd h => ?_⟩
     have hsq : IsPullback e'.inv B.hom A.hom (𝟙 _) :=
@@ -54,7 +55,7 @@ theorem IsAbelianVariety.of_iso {k : Type u} [Field k] {A B : Over (Spec (.of k)
   have : LocallyOfFiniteType B.hom := by rw [hB]; infer_instance
   have : QuasiCompact B.hom := by rw [hB]; infer_instance
   have : IsProper B.hom := by rw [hB]; infer_instance
-  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk))
+  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk hint))
 
 variable {X W : Scheme.{u}} (f : X ⟶ W) (G : Over W) [GrpObj G]
 

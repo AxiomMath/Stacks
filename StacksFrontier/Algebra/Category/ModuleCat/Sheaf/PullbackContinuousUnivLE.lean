@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import Mathlib.CategoryTheory.Comma.LocallySmall
 public import Mathlib.CategoryTheory.Sites.Over
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PullbackUnivLE
 import StacksCore.Tactic.StacksAttribute
@@ -115,12 +116,6 @@ instance small_over {C : Type u} [Category.{w} C] (U : C) [Small.{v} C] [Locally
     Small.{v} (Over U) :=
   small_of_surjective (f := fun p : Σ X : C, (X ⟶ U) ↦ Over.mk p.2)
     (fun A ↦ ⟨⟨A.left, A.hom⟩, rfl⟩)
-
-/-- A slice category is locally `v`-small as soon as its base is: a morphism of `C/U` is a
-morphism of `C` together with a commutation property. -/
-instance locallySmall_over {C : Type u} [Category.{w} C] (U : C) [LocallySmall.{v} C] :
-    LocallySmall.{v} (Over U) :=
-  ⟨fun _ _ ↦ small_of_injective (f := fun f ↦ f.left) (fun _ _ h ↦ Over.OverMorphism.ext h)⟩
 
 end CategoryTheory
 

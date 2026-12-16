@@ -44,7 +44,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
+attribute [local instance] ModuleCat.hasLimitsOfSize Sheaf.monoidalCategory
   etaleModuleInverseImageSheafPullbackMonoidal etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 

@@ -116,17 +116,18 @@ theorem Generators.ker_translate (P : Generators R S ι) (c : ι → R) :
   refine le_antisymm (fun f hf => ?_) ?_
   · rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at hf
     have hmem : (mvPolynomialShift R c).symm f ∈ P.ker := by
-      rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
+      rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe,
         ← Generators.aeval_translate_val P c ((mvPolynomialShift R c).symm f),
         AlgEquiv.apply_symm_apply]
       exact hf
-    have := Ideal.mem_map_of_mem (mvPolynomialShift R c) hmem
-    rwa [AlgEquiv.apply_symm_apply] at this
+    have := Ideal.mem_map_of_mem
+      (mvPolynomialShift R c : MvPolynomial ι R →+* MvPolynomial ι R) hmem
+    rwa [RingHom.coe_coe, AlgEquiv.apply_symm_apply] at this
   · rw [Ideal.map_le_iff_le_comap]
     intro g hg
     rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at hg
-    rw [Ideal.mem_comap, Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
-      Generators.aeval_translate_val P c g]
+    rw [Ideal.mem_comap, Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe,
+      RingHom.coe_coe, Generators.aeval_translate_val P c g]
     exact hg
 
 /-- Translate the generators of a presentation by constants. -/

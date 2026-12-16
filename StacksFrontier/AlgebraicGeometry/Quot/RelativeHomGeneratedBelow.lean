@@ -423,7 +423,7 @@ theorem isAffineRepresentedOver_baseChangeHomFunctor_colimit_partialSums
     rw [Cardinal.mk_congr (Opposite.equivToOpposite (α := Finset (Discrete A))).symm]
     have hfin : #(Finset (Discrete A)) ≤ max Cardinal.aleph0 #(Discrete A) := by
       cases finite_or_infinite (Discrete A) with
-      | inl _ => exact (Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _)
+      | inl _ => exact (Cardinal.mk_lt_aleph0 _).le.trans (le_max_left _ _)
       | inr _ => exact (Cardinal.mk_finset_of_infinite _).le.trans (le_max_right _ _)
     refine hfin.trans (max_le h0 ?_)
     rw [Cardinal.mk_congr (⟨Discrete.as, Discrete.mk, fun _ => rfl, fun _ => rfl⟩ :

@@ -63,7 +63,7 @@ Three ingredients from the library do the rest, all for an arbitrary morphism an
 hypothesis on it.
 
 * `Stacks.Smooth.isFirstOrderThickening_morphismRestrict` restricts the thickening to an open of
-  `T'`, and `Stacks.Smooth.morphismRestrict_comp_homOfLE` compares two such restrictions.
+  `T'`, and `AlgebraicGeometry.morphismRestrict_homOfLE` compares two such restrictions.
 * `Stacks.Smooth.exists_lift_of_isOpenCover` glues solutions over an open cover of `T'` that agree
   on pairwise intersections.
 * `Stacks.Smooth.lift_unique`, that is `AlgebraicGeometry.FormallyUnramified.hom_ext`, makes any
@@ -226,7 +226,7 @@ theorem formallyEtale_of_unramified_flat {X S : Scheme.{u}} (f : X ⟶ S) [Unram
     have hres : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
         (i ∣_ (V' j ⊓ V' k)) ≫ T'.homOfLE e ≫ b l = (i ⁻¹ᵁ (V' j ⊓ V' k)).ι ≫ g := by
       intro l e
-      rw [← Category.assoc, Stacks.Smooth.morphismRestrict_comp_homOfLE, Category.assoc, hba l,
+      rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba l,
         ← Category.assoc, Scheme.homOfLE_ι]
     have hresf : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
         (T'.homOfLE e ≫ b l) ≫ f = (V' j ⊓ V' k).ι ≫ p := by

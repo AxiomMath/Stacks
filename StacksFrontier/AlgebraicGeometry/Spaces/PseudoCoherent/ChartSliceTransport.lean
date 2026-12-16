@@ -65,51 +65,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
-/-- The first coherence identity of the two structure maps of Stacks 04M0 at a chart, in the
-spelling of the ringed sites. -/
-theorem chartSliceRingMap_counit (U : SmallEtale B S hS X.obj) :
-    Functor.whiskerRight (NatTrans.op
-        (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf
-          ((smallEtaleRingedSite B S hS X.obj X.property).over U).O).obj =
-      (chartSliceRingMapInverse B S hS X U).hom ≫
-        (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).inverse.op.whiskerLeft
-          (chartSliceRingMap B S hS X U).hom := by
-  apply NatTrans.ext
-  funext V
-  change ((structureRingSheaf B S hS X).over U).obj.map
-      ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit.app V.unop).op =
-    ((structureRingSheaf B S hS X).over U).obj.map
-        ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit.app V.unop).op ≫ 𝟙 _
-  exact (Category.comp_id _).symm
-
-/-- The second coherence identity of the two structure maps of Stacks 04M0 at a chart, in the
-spelling of the ringed sites. -/
-theorem chartSliceRingMap_unit (U : SmallEtale B S hS X.obj) :
-    (chartSliceRingMap B S hS X U).hom ≫
-        (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.op.whiskerLeft
-          (chartSliceRingMapInverse B S hS X U).hom ≫
-        Functor.whiskerRight
-          (NatTrans.op (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS (chartSpace B S hS X U).obj
-              (chartSpace B S hS X U).property).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS (chartSpace B S hS X U).obj
-          (chartSpace B S hS X U).property).O).obj := by
-  apply NatTrans.ext
-  funext V
-  change ((structureRingSheaf B S hS X).over U).obj.map
-        ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit.app
-          ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj V.unop)).op ≫
-      ((structureRingSheaf B S hS X).over U).obj.map
-        ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.map
-          ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unit.app V.unop)).op =
-    𝟙 _
-  rw [← ((structureRingSheaf B S hS X).over U).obj.map_comp, ← op_comp]
-  simp only [(SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor_unit_comp V.unop]
-  exact ((structureRingSheaf B S hS X).over U).obj.map_id _
-
 /-- The inverse structure map of Stacks 04M0 at a chart is invertible: it is the counit of the
 equivalence on regular functions. -/
 theorem isIso_chartSliceRingMapInverse (U : SmallEtale B S hS X.obj) :
@@ -312,7 +267,7 @@ theorem isPerfect_over_of_chart (U : (smallEtaleRingedSite B S hS X.obj X.proper
     (X := (smallEtaleRingedSite B S hS X.obj X.property).over U)
     (Y := smallEtaleRingedSite B S hS (chartSpace B S hS X U).obj (chartSpace B S hS X U).property)
     eqv (chartSliceRingMap B S hS X U) (chartSliceRingMapInverse B S hS X U)
-    (chartSliceRingMap_counit B S hS X U) (chartSliceRingMap_unit B S hS X U)
+    rfl (chartSliceRingMap_unit B S hS X U)
     (hψ := isIso_chartSliceRingMapInverse B S hS X U) _ hE
   exact ⟨K, hK, ⟨Iso.trans (C := DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -357,7 +312,7 @@ theorem isPseudoCoherentFrom_over_of_chart (U : (smallEtaleRingedSite B S hS X.o
     (X := (smallEtaleRingedSite B S hS X.obj X.property).over U)
     (Y := smallEtaleRingedSite B S hS (chartSpace B S hS X U).obj (chartSpace B S hS X U).property)
     eqv (chartSliceRingMap B S hS X U) (chartSliceRingMapInverse B S hS X U)
-    (chartSliceRingMap_counit B S hS X U) (chartSliceRingMap_unit B S hS X U)
+    rfl (chartSliceRingMap_unit B S hS X U)
     (hψ := isIso_chartSliceRingMapInverse B S hS X U) _ m hE
   exact ⟨K, hK, ⟨Iso.trans (C := DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf

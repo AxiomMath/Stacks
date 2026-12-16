@@ -575,6 +575,7 @@ theorem pos_topologicalKrullDim_of_not_isIso (A₀ : Over (Spec (.of k))) [GrpOb
     [IsAbelianVariety k A₀] (h : ¬ IsIso A₀.hom) : 0 < topologicalKrullDim A₀.left := by
   by_contra hle
   have hle : topologicalKrullDim A₀.left ≤ 0 := not_lt.mp hle
+  have := (‹IsAbelianVariety k A₀›).toIsProperVariety.toIsVariety.toIsIntegral
   have hsub : Subsingleton A₀.left := by
     refine ⟨fun x y => ?_⟩
     have hgen : ∀ z : A₀.left, IsGenericPoint z ⊤ := fun z => by

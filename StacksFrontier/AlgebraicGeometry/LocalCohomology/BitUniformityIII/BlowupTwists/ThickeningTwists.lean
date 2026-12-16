@@ -545,7 +545,7 @@ theorem unitToPushforwardObjUnit_comp_pushforwardUnitRestrict
 
 /-- `Yₙ ⊆ Yₘ` for `n ≤ m`: the ideal cutting out the larger thickening is the smaller ideal. -/
 theorem thickeningIdeal_le {n m : ℕ} (h : n ≤ m) : thickeningIdeal I m ≤ thickeningIdeal I n :=
-  pow_le_pow_right_of_le_one' (fun _ ⦃_⦄ _ ↦ trivial) h
+  pow_le_pow_right_of_le_one (fun _ ⦃_⦄ _ ↦ trivial) h
 
 /-- **The canonical surjection `𝒪_{Yₘ} ⟶ 𝒪_{Yₙ}`** for `n ≤ m`, the direct image of the
 structure-sheaf map of the closed immersion `Yₙ ↪ Yₘ`. For `n = 1` this is the restriction of

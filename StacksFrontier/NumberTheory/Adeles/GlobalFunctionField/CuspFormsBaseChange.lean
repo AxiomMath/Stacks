@@ -427,13 +427,13 @@ public theorem linearIndependent_cuspFormsMapWithChar (hψ : ∀ v, algebraMap F
       coe_cuspFormsMapWithChar, Stacks.Adeles.mapCoeffs, smul_eq_mul, Submodule.coe_zero,
       Pi.zero_apply] at h
     have h2 := congrArg (fun z => B.repr z j) h
-    simp only [map_sum, map_zero, Finsupp.coe_zero, Pi.zero_apply,
-      Finsupp.coe_finsetSum, Finset.sum_apply] at h2
+    simp only [map_sum, map_zero, FunLike.coe_zero, Pi.zero_apply,
+      FunLike.coe_sum, Finset.sum_apply] at h2
     simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
       smul_eq_mul, Submodule.coe_zero, Pi.zero_apply]
     rw [← h2]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mul_comm (c i), ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+    rw [mul_comm (c i), ← Algebra.smul_def, map_smul, smul_apply, smul_eq_mul, mul_comm]
   have : B.repr (c i) = 0 := Finsupp.ext fun j => hcoord j i hi
   simpa using this
 
@@ -532,9 +532,9 @@ public theorem exists_adeleLattice_le_of_isOpen {U : AddSubgroup (AdeleRing K)}
   set E : Place K →₀ ℤ := -(∑ v ∈ hI.toFinset, Finsupp.single v (m v : ℤ))
   have hE : ∀ v, -E v = if v ∈ I then (m v : ℤ) else 0 := by
     intro v
-    simp only [E, Finsupp.coe_neg, Pi.neg_apply, neg_neg, Finsupp.coe_finsetSum,
+    simp only [E, FunLike.coe_neg, Pi.neg_apply, neg_neg, FunLike.coe_sum,
       Finset.sum_apply, Finsupp.single_apply]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
     simp
   refine ⟨E, fun a ha => ?_⟩
   have hint : ∀ v, a v ∈ (v.integers : Set v.completion) := by
@@ -676,12 +676,12 @@ public theorem coord_mem_cuspFormsWithChar (hp : IsUnit (ringChar k : Λ))
     (fun γ x => by simp only [hW.2.1 γ x]) (fun x s hs => ?_), fun v a ha x => ?_⟩
   · have := hS x s hs
     have h2 := congrArg (fun z => B.repr z j) this
-    simp only [map_sum, map_zero, Finsupp.coe_finsetSum, Finset.sum_apply,
-      Finsupp.coe_zero, Pi.zero_apply] at h2
+    simp only [map_sum, map_zero, FunLike.coe_sum, Finset.sum_apply,
+      FunLike.coe_zero, Pi.zero_apply] at h2
     exact h2
   · have h := congrArg (fun z => B.repr z j) (hW.2.2.1 v a ha x)
     change φ v * B.repr (g (a * x)) j = B.repr (g x) j
-    rw [← h, ← hψ v, ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [← h, ← hψ v, ← Algebra.smul_def, map_smul, smul_apply, smul_eq_mul]
 
 /-- Only finitely many coordinates of an element of `C(Λ)` with central character `ψ` are
 nonzero, when `ψ_v` is the image of a unit `φ_v` of `F`. -/

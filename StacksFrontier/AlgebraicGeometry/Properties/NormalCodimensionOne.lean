@@ -258,8 +258,6 @@ theorem mem_range_algebraMap_stalk_of_forall_zero_le_ord [IsIntegral X] [IsLocal
 domain integral over the field. -/
 theorem isField_globalSections_of_isProper [IsIntegral X] {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] : IsField Γ(X, ⊤) := by
-  have : IsDomain Γ(X, ⊤) :=
-    Stacks.AlgebraicGeometry.UnitsNormalProper.isDomain_globalSections (X := X)
   let _ : Algebra k Γ(X, ⊤) :=
     (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom : k →+* Γ(X, ⊤)).toAlgebra
   have : Algebra.IsIntegral k Γ(X, ⊤) :=

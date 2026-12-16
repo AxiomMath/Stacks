@@ -748,7 +748,7 @@ public theorem smul_stalk_pushforward_eq_zero {Z X : Scheme.{u}} (i : Z ⟶ X)
   have hz1 : (X.presheaf.germ (U ⊓ W) (i.base z) hzV₁).hom b₁ •
       (TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj M).val.presheaf
         (U ⊓ W) (i.base z) hzV₁).hom m₁ = 0 :=
-    (Stacks.ModuleSkyscraper.germ_smul' (R := X.presheaf)
+    (PresheafOfModules.germ_smul (R := X.presheaf)
         ((Scheme.Modules.pushforward i).obj M).val (i.base z) (U ⊓ W) hzV₁ b₁ m₁).symm.trans
       ((congrArg (TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj M).val.presheaf
           (U ⊓ W) (i.base z) hzV₁).hom hsm).trans (map_zero _))
@@ -879,7 +879,7 @@ pushforward.** This is the input of the flat case of Stacks 0E23 that
 base-changed closed subscheme is cut out by the pulled-back ideal.
 
 A section is zero iff all its germs are, and the germ of `a • n` is the germ of `a` acting on the
-germ of `n` (`Stacks.ModuleSkyscraper.germ_smul'`), so it is enough to annihilate the stalk of
+germ of `n` (`PresheafOfModules.germ_smul`), so it is enough to annihilate the stalk of
 `f^*(i_*M)` at each point of the open; `Stacks.ModuleSkyscraper.pullbackStalkIso` presents that
 stalk as `𝒪_{X',x'} ⊗_{𝒪_{X,f x'}} (i_*M)_{f x'}` and
 `AlgebraicGeometry.smul_extendScalars_stalk_pushforward_eq_zero` annihilates it. -/
@@ -915,7 +915,7 @@ public theorem kernelAnnihilatesPullbackPushforward_of_isPullback (sq : IsPullba
         ((X'.presheaf.germ U x' hx').hom a) z).symm.trans
       ((congrArg (fun q => (ConcreteCategory.hom e.hom) q) hcore).trans (map_zero _))
   refine Eq.trans ?_ (map_zero _).symm
-  exact (Stacks.ModuleSkyscraper.germ_smul' (R := X'.presheaf)
+  exact (PresheafOfModules.germ_smul (R := X'.presheaf)
     ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj M)).val x' U hx'
     a n).trans (key _)
 

@@ -164,7 +164,7 @@ theorem exists_nilradical_pow_eq_bot (X : Scheme.{u}) [IsNoetherian X] :
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top V hV fun i => ?_
   change (nilradical Γ(X, V i)) ^ (Finset.sup Finset.univ n + 1) = ⊥
   refine le_antisymm ?_ bot_le
-  exact (pow_le_pow_right_of_le_one' (by simp)
+  exact (pow_le_pow_right_of_le_one (by simp)
     ((Finset.le_sup (Finset.mem_univ i)).trans (Nat.le_succ _))).trans_eq (hn i)
 
 /-- **The kernel of a high enough Frobenius power is the nilradical.** A section killed by

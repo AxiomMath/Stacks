@@ -258,7 +258,7 @@ lemma exists_mem_nIdeal_mul_eq (A' : Type u) (A : Type v) [CommRing A'] [CommRin
     exact Ideal.mem_map_of_mem _ hvM
   have hmkeq : Ideal.Quotient.mk (Ideal.span {g ^ n}) (b₁ * b₂)
       = Ideal.Quotient.mk (Ideal.span {g ^ n}) (g ^ t * d) := by
-    rw [map_mul, ← hu₁eq, ← hu₂eq, ← map_mul, hveq, map_mul, hφft, map_mul, hd]
+    rw [map_mul, ← hu₁eq, ← hu₂eq, ← map_mul, hveq, map_mul, RingHom.coe_coe, hφft, map_mul, hd]
   have hsub : b₁ * b₂ - g ^ t * d ∈ Ideal.span {g ^ n} := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero, hmkeq]
   rw [Ideal.mem_span_singleton] at hsub

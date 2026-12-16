@@ -71,13 +71,14 @@ theorem isCurve_scalarExtensionToSpec [IsSepClosed k] [IsCurve k f] [Smooth f] :
   have : IsNormal (scalarExtension k k' f) :=
     isNormal_of_isRegular _
       (isRegular_of_smooth_over_field (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f))
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have : GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   have : IrreducibleSpace (scalarExtension k k' f) :=
     GeometricallyIrreducible.irreducibleSpace
       (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) (Scheme.Hom.isOpenMap _)
   have : IsIntegral (scalarExtension k k' f) := isIntegral_of_irreducibleSpace_of_isReduced _
-  refine { topologicalKrullDim_eq_one := ?_ }
+  refine { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := ?_ }
   rw [topologicalKrullDim_baseChange k k' _ _ f
     (isPullback_scalarExtensionFst_scalarExtensionToSpec k' f)]
   exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)

@@ -546,7 +546,7 @@ public theorem exists_closedPoint_isFinite_etaleAt_toImage_projection [IsAlgClos
     · exact hUBne i
   obtain ⟨p, hpc, hpU, hpnot, j, hj, hfin⟩ :=
     exists_closedPoint_forall_mem_isFinite_projection k V iX hXP _ hUne
-  have : IsIntegral X := inferInstance
+  have : IsIntegral X := (‹IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k V)›).toIsIntegral
   have := hfin
   have hstage : ∀ t, ∃ R : (projectiveSpaceOfModule k ↥(pointSubmodule k V p)).Opens,
       (j ≫ projection k V (pointSubmodule k V p)).base (a t) ∈ R ∧
@@ -834,7 +834,7 @@ private theorem exists_first_submodule_family [IsAlgClosed k] [FiniteDimensional
   have hdimlt : topologicalKrullDim X + 1 < (N : WithBot ℕ∞) := by
     rw [hdim]
     exact natCast_add_one_lt (by omega)
-  have : IsIntegral X := inferInstance
+  have : IsIntegral X := (‹IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k V)›).toIsIntegral
   have himg : ∀ {S : Set X}, IsClosed S → IsClosed (iX.base '' S) ∧
       topologicalKrullDim ↥(iX.base '' S) ≤ topologicalKrullDim ↥S := fun {S} hS =>
     isClosed_image_and_topologicalKrullDim_image_le k iX
@@ -859,7 +859,8 @@ private theorem exists_first_submodule_family [IsAlgClosed k] [FiniteDimensional
     (j ≫ projection k V (pointSubmodule k V p)).image,
     (j ≫ projection k V (pointSubmodule k V p)).imageι,
     (j ≫ projection k V (pointSubmodule k V p)).toImage,
-    inferInstance, IsVariety.mk, hqfin, hqsurj, Scheme.Hom.toImage_imageι _, het, hsep⟩
+    inferInstance, IsVariety.mk inferInstance, hqfin, hqsurj, Scheme.Hom.toImage_imageι _,
+    het, hsep⟩
   · rw [linearSubspace_pointSubmodule k V p hpc]
     exact Set.disjoint_singleton_right.mpr hpnot
   · obtain ⟨E, hEcl, hEsub, hEdim, hEeq⟩ := hE i
@@ -949,7 +950,7 @@ private theorem exists_next_submodule_family [IsAlgClosed k] [FiniteDimensional 
             ∀ S : Set X, O ∩ q'.base ⁻¹' (q'.base '' S) ⊆ S := by
   obtain ⟨m, hm⟩ : ∃ m, Module.finrank k ↥W = m + 1 := ⟨N - s, by omega⟩
   have : Nontrivial ↥W := Module.nontrivial_of_finrank_pos (R := k) (by rw [hm]; omega)
-  have : IsIntegral Y := inferInstance
+  have : IsIntegral Y := (‹IsVariety k (iY ≫ projectiveSpaceOfModuleToSpec k ↥W)›).toIsIntegral
   have hfinπ : IsFinite (j ≫ projection k V W) := by rw [← hqiY]; infer_instance
   have hYdim : topologicalKrullDim Y = (n : WithBot ℕ∞) := by
     rw [← topologicalKrullDim_eq_of_isIntegralHom_of_surjective q, hdim]
@@ -997,7 +998,7 @@ private theorem exists_next_submodule_family [IsAlgClosed k] [FiniteDimensional 
     (jY ≫ projection k ↥W (pointSubmodule k ↥W p)).imageι ≫
       (mapOfLinearEquiv (mapSubtypeEquiv k V W (pointSubmodule k ↥W p))).inv,
     q ≫ (jY ≫ projection k ↥W (pointSubmodule k ↥W p)).toImage,
-    inferInstance, IsVariety.mk, inferInstance, inferInstance, ?_,
+    inferInstance, IsVariety.mk inferInstance, inferInstance, inferInstance, ?_,
     fun t => etaleAt_comp q _ (hq t) (hetY t), fun t => ?_⟩
   · obtain ⟨F, hFcl, hFdim, hFeq⟩ := hF i
     obtain ⟨E, hEcl, hEsub, hEdim, hEeq⟩ := hE i
@@ -1251,7 +1252,7 @@ public theorem exists_submodule_finrank_eq_isFinite_etaleAt_projection_family [I
           T i ∩ ((j ≫ projection k V W).base ⁻¹' ((j ≫ projection k V W).base '' Z)) =
             (T i ∩ Z) ∪ F := by
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := k) (by rw [hV]; omega)
-  have : IsIntegral X := inferInstance
+  have : IsIntegral X := (‹IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k V)›).toIsIntegral
   have hdimP : topologicalKrullDim (projectiveSpaceOfModule k V) = (N : WithBot ℕ∞) :=
     topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV
   have habreg : ∀ t : α ⊕ β, Sum.elim a b t ∈ regularLocus X := by
@@ -1297,7 +1298,7 @@ public theorem exists_submodule_finrank_eq_isFinite_etaleAt_projection_family [I
     have := hvY
     have := hfq
     have := hsq
-    have : IsIntegral Y := inferInstance
+    have : IsIntegral Y := hvY.toIsIntegral
     have hfinπ : IsFinite (j ≫ projection k V W) := by rw [← hqiY]; infer_instance
     have hm : Module.finrank k ↥W = (n + 1) + 1 := by omega
     have : Nontrivial ↥W := Module.nontrivial_of_finrank_pos (R := k) (by rw [hm]; omega)

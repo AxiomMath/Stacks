@@ -340,12 +340,10 @@ namespace CategoricalCech
 -- exactly the definitions whose unfolding that identification needs; naming them here makes
 -- the unfoldings available to `rfl`, `rw` and `simp` without switching off transparency
 -- altogether.
-attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  FormalCoproduct.power FormalCoproduct.cosimplicialObjectFunctor
-  FormalCoproduct.cochainComplexFunctor FormalCoproduct.evalOp
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj
-  HomologicalComplex.asFunctor
+attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor FormalCoproduct.power
+    FormalCoproduct.cosimplicialObjectFunctor FormalCoproduct.cochainComplexFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex AlgebraicTopology.AlternatingCofaceMapComplex.obj
+    HomologicalComplex.asFunctor
 
 variable {X : TopCat.{u}} {I : Type u} [LinearOrder I]
   (U : I → Opens X)
@@ -659,12 +657,10 @@ namespace CechTotalization
 
 -- The same list of definitional unfoldings as in `CategoricalCech` above; see the comment
 -- there for why each is needed.
-attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  FormalCoproduct.power FormalCoproduct.cosimplicialObjectFunctor
-  FormalCoproduct.cochainComplexFunctor FormalCoproduct.evalOp
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj
-  HomologicalComplex.asFunctor
+attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor FormalCoproduct.power
+    FormalCoproduct.cosimplicialObjectFunctor FormalCoproduct.cochainComplexFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex AlgebraicTopology.AlternatingCofaceMapComplex.obj
+    HomologicalComplex.asFunctor
 
 variable {X : Scheme.{u}} {R : Type u} [CommRing R]
   {I : Type u} [LinearOrder I] (U : I → X.Opens)

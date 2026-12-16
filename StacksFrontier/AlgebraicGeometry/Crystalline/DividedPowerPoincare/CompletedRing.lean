@@ -346,8 +346,8 @@ private theorem completedRing_idealMap_exists_polynomial_approximation
           (toCompletedRing p A W r₀) hxa)
 
 private theorem augmentationIdeal_eq_augmentationKer :
-    augmentationIdeal A W =
-      RingHom.ker (dividedPowerPolynomialAugmentation A W).toRingHom := by
+    augmentationIdeal A W = RingHom.ker
+      (dividedPowerPolynomialAugmentation A W : DividedPowerAlgebra A (W →₀ A) →+* A) := by
   change dividedPowerPolynomialIdeal (⊥ : Ideal A) W = _
   rw [dividedPowerPolynomialIdeal,
     dividedPowerPolynomialPositiveIdeal]
@@ -361,9 +361,9 @@ private theorem augmentationIdeal_pAdic_smul
       (augmentationIdeal A W : Submodule (dividedPowerPolynomialRing A W)
         (dividedPowerPolynomialRing A W)) := by
   let P := dividedPowerPolynomialRing A W
-  let ε := dividedPowerPolynomialAugmentation A W
-  have hεx : ε.toRingHom x = 0 := by
-    have hxker : x ∈ RingHom.ker ε.toRingHom := by
+  let ε : DividedPowerAlgebra A (W →₀ A) →+* A := dividedPowerPolynomialAugmentation A W
+  have hεx : ε x = 0 := by
+    have hxker : x ∈ RingHom.ker ε := by
       rw [← augmentationIdeal_eq_augmentationKer (A := A) (W := W)]
       exact hx
     exact (RingHom.mem_ker).mp hxker
@@ -373,24 +373,22 @@ private theorem augmentationIdeal_pAdic_smul
   rw [Submodule.ideal_span_singleton_smul] at hprincipal
   obtain ⟨y, hy, hEq⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hprincipal
   have hEqmul : (p : P) ^ e * y = x := by simpa [smul_eq_mul] using hEq
-  have hcoeff' : ε.toRingHom ((p : P) ^ e * y) = 0 := by
+  have hcoeff' : ε ((p : P) ^ e * y) = 0 := by
     rw [hEqmul]
     exact hεx
-  have hcoeff : (p : A) ^ e * ε.toRingHom y = 0 := by
+  have hcoeff : (p : A) ^ e * ε y = 0 := by
     simpa only [map_mul, map_pow, map_natCast] using hcoeff'
-  let y' : P := y - algebraMap A P (ε.toRingHom y)
+  let y' : P := y - algebraMap A P (ε y)
   have hy' : y' ∈ augmentationIdeal A W := by
     rw [augmentationIdeal_eq_augmentationKer (A := A) (W := W), RingHom.mem_ker]
-    simp only [y', ε, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub,
-      AlgHom.commutes]
+    simp only [y', ε, RingHom.coe_coe, map_sub, AlgHom.commutes]
     exact sub_eq_zero.mpr rfl
   have hfactor : (p : P) ^ e * y' = x := by
-    have hconst : (p : P) ^ e * algebraMap A P (ε.toRingHom y) = 0 := by
+    have hconst : (p : P) ^ e * algebraMap A P (ε y) = 0 := by
       calc
-        _ = algebraMap A P ((p : A) ^ e * ε.toRingHom y) := by simp [map_mul, map_pow]
+        _ = algebraMap A P ((p : A) ^ e * ε y) := by simp [map_mul, map_pow]
         _ = 0 := by rw [hcoeff]; simp
-    rw [show y' = y - algebraMap A P (ε.toRingHom y) from rfl, mul_sub, hEqmul, hconst,
-      sub_zero]
+    rw [show y' = y - algebraMap A P (ε y) from rfl, mul_sub, hEqmul, hconst, sub_zero]
   have hp : (p : P) ^ e ∈ pAdicIdeal (A := P) p ^ e := by
     rw [pAdicIdeal, Ideal.span_singleton_pow]
     exact Ideal.mem_span_singleton_self _
@@ -400,7 +398,7 @@ private theorem augmentationIdeal_pAdic_smul
 
 private theorem completedRing_eval_kills_pAdicPow (e : ℕ) :
     (pAdicIdeal (A := completedRing p A W) p) ^ e ≤
-      RingHom.ker (AdicCompletion.evalₐ
+      RingHom.ker (RingHomClass.toRingHom <| AdicCompletion.evalₐ
         (pAdicIdeal (A := dividedPowerPolynomialRing A W) p) e) := by
   let P := dividedPowerPolynomialRing A W
   let I : Ideal P := pAdicIdeal (A := P) p

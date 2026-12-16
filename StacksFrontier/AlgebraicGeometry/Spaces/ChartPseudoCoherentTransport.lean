@@ -239,13 +239,16 @@ variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
   (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op eqv.unit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-    𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
   [hφ : IsIso φ]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -265,12 +268,14 @@ theorem isPseudoCoherent_pushforwardPushforwardEquivalence_inverse
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (hE : Y.IsPseudoCoherent E) :
     X.IsPseudoCoherent
-      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+          H₁ H₂ :
           SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
             SheafOfModules.{w}
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse.mapDerivedCategory.obj E) :=
   isPseudoCoherent_mapDerivedCategory_of_hypotheses eqv.functor
-    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+        H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse
     (fun W => (Stacks.SheafOfModules.InternalHom.siteEquivModulesOver.{u, v, w, w}
@@ -296,14 +301,16 @@ theorem isPseudoCoherent_of_pushforwardPushforwardEquivalence_functor
     (hTop : X.J.CoversTop eqv.functor.obj)
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hE : Y.IsPseudoCoherent
-      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+          H₁ H₂ :
           SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
             SheafOfModules.{w}
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).functor.mapDerivedCategory.obj E)) :
     X.IsPseudoCoherent E := by
   obtain ⟨K, hK, ⟨e⟩⟩ :=
     isPseudoCoherent_pushforwardPushforwardEquivalence_inverse eqv φ ψ H₁ H₂ hTop _ hE
-  exact ⟨K, hK, ⟨e ≪≫ (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+  exact ⟨K, hK, ⟨e ≪≫ (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+      H₁ H₂ :
     SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
       SheafOfModules.{w}
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).mapDerivedCategoryInverseFunctorObjIso E⟩⟩
@@ -321,21 +328,19 @@ private theorem isPseudoCoherent_pushforwardPushforwardEquivalence_functor_iff
     (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
       (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-      ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-    (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-        Functor.whiskerRight (NatTrans.op eqv.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
-    (H₁' : Functor.whiskerRight (NatTrans.op eqv.symm.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom)
-    (H₂' : ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom ≫
-        Functor.whiskerRight (NatTrans.op eqv.symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
     [hφ : IsIso φ] [hψ : IsIso ψ]
+    (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+          (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+            (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+        SheafOfModules.pushforwardCompHom ψ φ)
+    (H₁' : haveI : eqv.symm.functor.IsContinuous X.J Y.J := c₂
+      haveI : eqv.symm.inverse.IsContinuous Y.J X.J := c₁
+      haveI := Functor.isContinuous_comp eqv.symm.inverse eqv.symm.functor Y.J X.J Y.J
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ≫
+          (Functor.sheafPushforwardContinuousNatTrans eqv.symm.counit _ _ _).app
+            (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+        SheafOfModules.pushforwardCompHom (F := eqv.symm.inverse) (G := eqv.symm.functor) φ ψ)
     [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     [∀ W : Y.C, HasSheafify (Y.J.over W) AddCommGrpCat.{w}]
@@ -347,12 +352,14 @@ private theorem isPseudoCoherent_pushforwardPushforwardEquivalence_functor_iff
     (∀ (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
         (m : ℤ),
       Y.IsPseudoCoherentFrom
-          ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂).functor
+          ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁
+              (Stacks.SheafOfModules.InternalHom.unit_of_counit eqv φ ψ H₁)).functor
             |>.mapDerivedCategory.obj E) m ↔
         X.IsPseudoCoherentFrom E m) ∧
     ∀ E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
       Y.IsPseudoCoherent
-          ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂).functor
+          ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁
+              (Stacks.SheafOfModules.InternalHom.unit_of_counit eqv φ ψ H₁)).functor
             |>.mapDerivedCategory.obj E) ↔
         X.IsPseudoCoherent E := by
   have : eqv.symm.functor.IsContinuous X.J Y.J := c₂
@@ -360,6 +367,8 @@ private theorem isPseudoCoherent_pushforwardPushforwardEquivalence_functor_iff
   have hTop := CategoryTheory.GrothendieckTopology.coversTop_functor_obj_of_equivalence eqv X.J
   have hTop' := CategoryTheory.GrothendieckTopology.coversTop_functor_obj_of_equivalence
     eqv.symm Y.J
+  have H₂ := Stacks.SheafOfModules.InternalHom.unit_of_counit eqv φ ψ H₁
+  have H₂' := Stacks.SheafOfModules.InternalHom.unit_of_counit eqv.symm ψ φ H₁'
   exact ⟨fun E m => ⟨isPseudoCoherentFrom_of_pushforwardPushforwardEquivalence_functor eqv φ ψ
       H₁ H₂ hTop E m, isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse eqv.symm ψ φ
       H₁' H₂' hTop' E m⟩, fun E => ⟨isPseudoCoherent_of_pushforwardPushforwardEquivalence_functor
@@ -446,55 +455,6 @@ theorem isIso_chartLocalizationSymmPhi : IsIso (chartLocalizationSymmPhi B S hS 
       ((smallEtaleRingedSite B S hS X.obj X.property).over U).O)))
 
 attribute [local instance] AlgebraicGeometry.Space.isIso_chartLocalizationSymmPhi
-
-/-- **The second compatibility of the two structure maps of Stacks 04M0.**  It is
-`Stacks.SheafOfModules.InternalHom.unit_of_counit`: the first compatibility — which holds by
-`rfl`, the inverse structure map being `Stacks.SheafOfModules.reindexBackSharp` — together with
-invertibility of the first structure map already determines it. -/
-theorem chartLocalizationPhi_unit :
-    (chartLocalizationPhi B S hS X U).hom ≫
-        (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.op.whiskerLeft
-          (@Stacks.SheafOfModules.reindexBackSharp _ _ _ _ _
-            (chartRingedSite B S hS X U).J
-            (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
-            (isContinuous_chartLocalization_ringedSite B S hS X U)
-            (isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
-            (Stacks.SheafOfModules.Tensor.ringSheaf
-              ((smallEtaleRingedSite B S hS X.obj X.property).over U).O)).hom ≫
-        Functor.whiskerRight
-          (NatTrans.op (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (chartRingedSite B S hS X U).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (chartRingedSite B S hS X U).O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u + 1, u, u}
-    ((smallEtaleRingedSite B S hS X.obj X.property).over U) (chartRingedSite B S hS X U)
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
-    (isContinuous_chartLocalization_ringedSite B S hS X U)
-    (isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
-    (chartLocalizationPhi B S hS X U) (isIso_chartLocalizationPhi B S hS X U) _ rfl
-
-/-- **The second compatibility of the two structure maps of Stacks 04M0, in the other
-orientation.**  Again `Stacks.SheafOfModules.InternalHom.unit_of_counit`. -/
-theorem chartLocalizationSymmPhi_unit :
-    (chartLocalizationSymmPhi B S hS X U).hom ≫
-        (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).inverse.op.whiskerLeft
-          (@Stacks.SheafOfModules.reindexBackSharp _ _ _ _ _
-            ((smallEtaleRingedSite B S hS X.obj X.property).over U).J
-            (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).symm
-            (isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
-            (isContinuous_chartLocalization_ringedSite B S hS X U)
-            (Stacks.SheafOfModules.Tensor.ringSheaf (chartRingedSite B S hS X U).O)).hom ≫
-        Functor.whiskerRight
-          (NatTrans.op (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf
-            ((smallEtaleRingedSite B S hS X.obj X.property).over U).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf
-        ((smallEtaleRingedSite B S hS X.obj X.property).over U).O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u + 1, u, u}
-    (chartRingedSite B S hS X U) ((smallEtaleRingedSite B S hS X.obj X.property).over U)
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).symm
-    (isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
-    (isContinuous_chartLocalization_ringedSite B S hS X U)
-    (chartLocalizationSymmPhi B S hS X U) (isIso_chartLocalizationSymmPhi B S hS X U) _ rfl
 
 /-! ### Pseudo-coherence across Stacks 04M0 -/
 
@@ -636,9 +596,15 @@ theorem isPseudoCoherentFrom_chartLocalizationReindex_iff
     (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
     (c₁ := isContinuous_chartLocalization_ringedSite B S hS X U)
     (c₂ := isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
-    (chartLocalizationPhi B S hS X U) _ rfl (chartLocalizationPhi_unit B S hS X U) rfl
-    (chartLocalizationSymmPhi_unit B S hS X U) (hφ := isIso_chartLocalizationPhi B S hS X U)
-    (hψ := isIso_chartLocalizationSymmPhi B S hS X U)).1 E m
+    (chartLocalizationPhi B S hS X U)
+    (@Stacks.SheafOfModules.reindexBackSharp _ _ _ _ _
+      (chartRingedSite B S hS X U).J (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
+      (isContinuous_chartLocalization_ringedSite B S hS X U)
+      (isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
+      (Stacks.SheafOfModules.Tensor.ringSheaf
+        ((smallEtaleRingedSite B S hS X.obj X.property).over U).O))
+    (hφ := isIso_chartLocalizationPhi B S hS X U)
+    (hψ := isIso_chartLocalizationSymmPhi B S hS X U) rfl rfl).1 E m
 
 /-- **Pseudo-coherence in all degrees crosses the equivalence of Stacks 04M0, in both
 directions.**  The all-degrees companion of
@@ -672,9 +638,15 @@ theorem isPseudoCoherent_chartLocalizationReindex_iff
     (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
     (c₁ := isContinuous_chartLocalization_ringedSite B S hS X U)
     (c₂ := isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
-    (chartLocalizationPhi B S hS X U) _ rfl (chartLocalizationPhi_unit B S hS X U) rfl
-    (chartLocalizationSymmPhi_unit B S hS X U) (hφ := isIso_chartLocalizationPhi B S hS X U)
-    (hψ := isIso_chartLocalizationSymmPhi B S hS X U)).2 E
+    (chartLocalizationPhi B S hS X U)
+    (@Stacks.SheafOfModules.reindexBackSharp _ _ _ _ _
+      (chartRingedSite B S hS X U).J (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
+      (isContinuous_chartLocalization_ringedSite B S hS X U)
+      (isContinuous_chartLocalizationInverse_ringedSite B S hS X U)
+      (Stacks.SheafOfModules.Tensor.ringSheaf
+        ((smallEtaleRingedSite B S hS X.obj X.property).over U).O))
+    (hφ := isIso_chartLocalizationPhi B S hS X U)
+    (hψ := isIso_chartLocalizationSymmPhi B S hS X U) rfl rfl).2 E
 
 
 /-! ### The small étale site of a representable algebraic space and of its scheme -/
@@ -757,67 +729,6 @@ theorem isIso_representedSmallEtaleSymmPhi :
 
 attribute [local instance] AlgebraicGeometry.Space.isIso_representedSmallEtaleSymmPhi
 
-/-- **The first compatibility of the two structure maps of the comparison.**  With both of them
-the identity it says that the structure sheaf of the small étale site of the scheme underlying
-`V` carries the counit of the comparison to the identity, which it does because the comparison
-does not change the underlying scheme of an object. -/
-theorem representedSmallEtalePhi_counit :
-    Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS V).counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS V).O).obj =
-      (representedSmallEtaleSymmPhi B S hS V).hom ≫
-        (representedSmallEtaleEquivalence B S hS V).inverse.op.whiskerLeft
-          (representedSmallEtalePhi B S hS V).hom :=
-  rfl
-
-/-- **The second compatibility of the two structure maps of the comparison.**  It is
-`Stacks.SheafOfModules.InternalHom.unit_of_counit`: the first compatibility together with
-invertibility of the first structure map already determines it. -/
-theorem representedSmallEtalePhi_unit :
-    (representedSmallEtalePhi B S hS V).hom ≫
-        (representedSmallEtaleEquivalence B S hS V).functor.op.whiskerLeft
-          (representedSmallEtaleSymmPhi B S hS V).hom ≫
-        Functor.whiskerRight
-          (NatTrans.op (representedSmallEtaleEquivalence B S hS V).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (representedRingedSite B S hS V).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (representedRingedSite B S hS V).O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u + 1, u, u}
-    (representedSchemeRingedSite B S hS V) (representedRingedSite B S hS V)
-    (representedSmallEtaleEquivalence B S hS V)
-    (isContinuous_representedSmallEtale_ringedSite B S hS V)
-    (isContinuous_representedSmallEtaleInverse_ringedSite B S hS V)
-    (representedSmallEtalePhi B S hS V) (isIso_representedSmallEtalePhi B S hS V)
-    (representedSmallEtaleSymmPhi B S hS V) (representedSmallEtalePhi_counit B S hS V)
-
-/-- **The first compatibility of the two structure maps of the comparison, in the other
-orientation**, for the same reason as `representedSmallEtalePhi_counit`. -/
-theorem representedSmallEtaleSymmPhi_counit :
-    Functor.whiskerRight
-        (NatTrans.op (representedSmallEtaleEquivalence B S hS V).symm.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf (representedRingedSite B S hS V).O).obj =
-      (representedSmallEtalePhi B S hS V).hom ≫
-        (representedSmallEtaleEquivalence B S hS V).functor.op.whiskerLeft
-          (representedSmallEtaleSymmPhi B S hS V).hom :=
-  rfl
-
-/-- **The second compatibility of the two structure maps of the comparison, in the other
-orientation.**  Again `Stacks.SheafOfModules.InternalHom.unit_of_counit`. -/
-theorem representedSmallEtaleSymmPhi_unit :
-    (representedSmallEtaleSymmPhi B S hS V).hom ≫
-        (representedSmallEtaleEquivalence B S hS V).inverse.op.whiskerLeft
-          (representedSmallEtalePhi B S hS V).hom ≫
-        Functor.whiskerRight
-          (NatTrans.op (representedSmallEtaleEquivalence B S hS V).symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS V).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS V).O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u + 1, u, u}
-    (representedRingedSite B S hS V) (representedSchemeRingedSite B S hS V)
-    (representedSmallEtaleEquivalence B S hS V).symm
-    (isContinuous_representedSmallEtaleInverse_ringedSite B S hS V)
-    (isContinuous_representedSmallEtale_ringedSite B S hS V)
-    (representedSmallEtaleSymmPhi B S hS V)
-    (isIso_representedSmallEtaleSymmPhi B S hS V)
-    (representedSmallEtalePhi B S hS V) (representedSmallEtaleSymmPhi_counit B S hS V)
-
 /-- **The equivalence of module categories of the comparison.**  The modules on the small étale
 site of the scheme underlying `V` are the `𝒪`-modules on the small étale site of the algebraic
 space represented by `V`.
@@ -833,8 +744,7 @@ noncomputable abbrev representedSchemeModulesEquivalence :
         (Stacks.SheafOfModules.Tensor.ringSheaf (representedRingedSite B S hS V).O) :=
   SheafOfModules.pushforwardPushforwardEquivalence
     (representedSmallEtaleEquivalence B S hS V)
-    (representedSmallEtalePhi B S hS V) (representedSmallEtaleSymmPhi B S hS V)
-    (representedSmallEtalePhi_counit B S hS V) (representedSmallEtalePhi_unit B S hS V)
+    (representedSmallEtalePhi B S hS V) (representedSmallEtaleSymmPhi B S hS V) rfl rfl
 
 /-- **Reindexing along the comparison.**  An `𝒪`-module on the small étale site of the algebraic
 space represented by `V`, read as a module on the small étale site of the scheme underlying
@@ -895,10 +805,8 @@ theorem isPseudoCoherentFrom_representedSchemeReindex_iff
     (c₁ := isContinuous_representedSmallEtaleInverse_ringedSite B S hS V)
     (c₂ := isContinuous_representedSmallEtale_ringedSite B S hS V)
     (representedSmallEtaleSymmPhi B S hS V) (representedSmallEtalePhi B S hS V)
-    (representedSmallEtaleSymmPhi_counit B S hS V) (representedSmallEtaleSymmPhi_unit B S hS V)
-    (representedSmallEtalePhi_counit B S hS V) (representedSmallEtalePhi_unit B S hS V)
     (hφ := isIso_representedSmallEtaleSymmPhi B S hS V)
-    (hψ := isIso_representedSmallEtalePhi B S hS V)).1 F m
+    (hψ := isIso_representedSmallEtalePhi B S hS V) rfl rfl).1 F m
 
 /-- **Pseudo-coherence in all degrees crosses the comparison between the small étale site of a
 representable algebraic space and the small étale site of its scheme, in both directions.**
@@ -925,10 +833,8 @@ theorem isPseudoCoherent_representedSchemeReindex_iff
     (c₁ := isContinuous_representedSmallEtaleInverse_ringedSite B S hS V)
     (c₂ := isContinuous_representedSmallEtale_ringedSite B S hS V)
     (representedSmallEtaleSymmPhi B S hS V) (representedSmallEtalePhi B S hS V)
-    (representedSmallEtaleSymmPhi_counit B S hS V) (representedSmallEtaleSymmPhi_unit B S hS V)
-    (representedSmallEtalePhi_counit B S hS V) (representedSmallEtalePhi_unit B S hS V)
     (hφ := isIso_representedSmallEtaleSymmPhi B S hS V)
-    (hψ := isIso_representedSmallEtalePhi B S hS V)).2 F
+    (hψ := isIso_representedSmallEtalePhi B S hS V) rfl rfl).2 F
 
 
 /-! ### The two comparisons composed: the slice at a chart and the chart's scheme -/

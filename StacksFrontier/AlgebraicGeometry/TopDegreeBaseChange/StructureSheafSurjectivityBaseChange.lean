@@ -134,7 +134,6 @@ private theorem unitToPushforwardUnit_congr {X S : Scheme.{u}} {h₁ h₂ : X �
   subst e
   ext U
   simp
-  rfl
 
 /-- **The degree-zero base-change comparison is compatible with the canonical maps out of the
 structure sheaves.** For a commuting square `g' ≫ f = f' ≫ g`, the canonical map

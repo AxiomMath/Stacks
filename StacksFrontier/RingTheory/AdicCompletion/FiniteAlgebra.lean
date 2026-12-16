@@ -118,7 +118,7 @@ private theorem factorₐ_evalₐ_eq {I K : Ideal S} {m n : ℕ} (h₁ : I ^ m �
 /-- If `I ^ a ≤ J` then `I ^ (a * t) ≤ J ^ t`. -/
 private theorem pow_mul_le_pow {I J : Ideal S} {a : ℕ} (hIJ : I ^ a ≤ J) (t : ℕ) :
     I ^ (a * t) ≤ J ^ t :=
-  (pow_mul I a t).symm ▸ pow_le_pow_left' hIJ t
+  (pow_mul I a t).symm ▸ pow_le_pow_left hIJ t
 
 /-- For `J ^ n ≤ J ^ m`, the level-`a * n` component, pushed into `S ⧸ J ^ n` and then into
 `S ⧸ J ^ m`, is the level-`a * m` component pushed into `S ⧸ J ^ m`. -/
@@ -712,11 +712,11 @@ private theorem bijective_algebraMap_pi_quotient_pow
       rw [h𝔫, Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]
       exact 𝔯.asIdeal.zero_mem
     have hRp : 𝔫.under Rp = maximalIdeal Rp := by
-      have : (𝔫.under Rp).IsPrime := Ideal.comap_isPrime (algebraMap Rp T) 𝔫
+      have : (𝔫.under Rp).IsPrime := Ideal.comap_isPrime 𝔫 (algebraMap Rp T)
       exact ((IsLocalRing.maximalIdeal.isMaximal Rp).eq_of_le (Ideal.IsPrime.ne_top inferInstance)
         ((Ideal.IsPrime.pow_le_iff hn).mp (Ideal.map_le_iff_le_comap.mp hJ𝔫))).symm
     have hR : 𝔫.under R = p := (under_eq_maximalIdeal_iff_under_eq p Rp 𝔫).mp hRp
-    have hqp : (𝔫.under S).IsPrime := Ideal.comap_isPrime (algebraMap S T) 𝔫
+    have hqp : (𝔫.under S).IsPrime := Ideal.comap_isPrime 𝔫 (algebraMap S T)
     have : (𝔫.under S).LiesOver p := ⟨by rw [Ideal.under_under (A := R) (B := S) 𝔫, hR]⟩
     have hmapback : (𝔫.under S).map (algebraMap S T) = 𝔫 :=
       IsLocalization.map_under (Algebra.algebraMapSubmonoid S p.primeCompl) T 𝔫

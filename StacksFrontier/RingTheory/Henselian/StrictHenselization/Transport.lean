@@ -160,7 +160,7 @@ public theorem exists_isStrictHenselization_of_ringEquiv {R : Type u} [CommRing 
   have halg : (algebraMap R' Rsh) = (algebraMap R Rsh).comp (e.symm : R' →+* R) :=
     RingHom.algebraMap_toAlgebra _
   have hpin : ∀ x : R, algebraMap R' Rsh (e x) = algebraMap R Rsh x := fun x => by
-    rw [halg, RingHom.comp_apply, RingEquiv.coe_toRingHom, e.symm_apply_apply]
+    rw [halg, RingHom.comp_apply, RingHom.coe_coe, e.symm_apply_apply]
   obtain ⟨algκ', hsep, hκ⟩ := QuotientDescent.exists_isSepClosure_of_ringEquiv (M := κsep)
     (residueFieldEquivOfRingEquiv e)
   let := algκ'

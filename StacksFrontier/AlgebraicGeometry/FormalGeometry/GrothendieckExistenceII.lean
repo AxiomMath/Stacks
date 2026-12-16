@@ -175,7 +175,7 @@ commutative ring. -/
 public theorem pow_le_pow_of_le_left {I K : X.IdealSheafData} (h : I ≤ K) (t : ℕ) :
     I ^ t ≤ K ^ t :=
   Scheme.IdealSheafData.le_def.2 fun U =>
-    pow_le_pow_left' (Scheme.IdealSheafData.le_def.1 h U) t
+    pow_le_pow_left (Scheme.IdealSheafData.le_def.1 h U) t
 
 /-- If `ℐ ᵐ ≤ 𝒦` then `ℐ ᵐᵗ ≤ 𝒦 ᵗ`, by `pow_mul` and
 `Stacks.Coherent.pow_le_pow_of_le_left`. -/

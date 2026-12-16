@@ -84,7 +84,7 @@ noncomputable def objRestrictPostIso :
         (topology B (objScheme B S hS U) (contains_objScheme B S hS U))
         (localizationEquivalence B S hS U) ((structureSheaf B S hS).over U)))
       (𝟙 ((structureSheaf B S hS).over U)) ≪≫
-    SheafOfModules.pushforwardCongr (Category.comp_id _)
+    SheafOfModules.pushforwardCongr rfl
 
 end Object
 
@@ -171,7 +171,7 @@ noncomputable def objRestrictPostComp :
         (objOver B S hS g))
       (G := postcompose B S hS U)
       (𝟙 _) (𝟙 _) ≪≫
-    SheafOfModules.pushforwardCongr (Category.comp_id _) ≪≫
+    SheafOfModules.pushforwardCongr rfl ≪≫
     SheafOfModules.pushforwardCongr₂ _ (postcomposeCompIso B S hS g).symm
       (Category.id_comp _)
 

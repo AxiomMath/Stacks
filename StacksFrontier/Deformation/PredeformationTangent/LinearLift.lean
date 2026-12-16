@@ -293,7 +293,7 @@ theorem rankOneTensorComparison_comp (V : FGModuleCat.{z} K) :
           (b.repr v i) • 𝟙 E := by
         refine FGModuleCat.hom_ext (LinearMap.ext fun r ↦ ?_)
         change eE (b.coord i (eE.symm r • v)) = b.repr v i • r
-        rw [Module.Basis.coord_apply, b.repr.map_smul, Finsupp.smul_apply,
+        rw [Module.Basis.coord_apply, b.repr.map_smul, smul_apply,
           smul_eq_mul, mul_comm, ← smul_eq_mul, eE.map_smul, eE.apply_symm_apply]
       have heq (i) : e ((L.map (FGModuleCat.ofHom
           (eE.symm.symm.toLinearMap.comp (b.coord i)))).hom

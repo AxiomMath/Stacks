@@ -135,8 +135,9 @@ theorem isIso_cubicHomOfSections {x : Γ(natTensorPow (pointDivisorSheaf p hp 1)
   have hC := aeval_cubicOf_eq_zero k hrel hcov
   have hsurj := Stacks.GenusOneSectionRing.aeval_surjective D (hmem 0) hXo (hmem 1) hYo
   rw [hvec] at hsurj
-  have hker : RingHom.ker (MvPolynomial.aeval (fun j => degOneElt _ (cubeSections p hp x y j)) :
-      MvPolynomial (Fin 3) k →ₐ[k] sectionRing (natTensorPow (pointDivisorSheaf p hp 1) 3)) =
+  have hker : RingHom.ker ((MvPolynomial.aeval (fun j => degOneElt _ (cubeSections p hp x y j)) :
+      MvPolynomial (Fin 3) k →ₐ[k] sectionRing (natTensorPow (pointDivisorSheaf p hp 1) 3)) :
+        MvPolynomial (Fin 3) k →+* sectionRing (natTensorPow (pointDivisorSheaf p hp 1) 3)) =
         Ideal.span {C.toProjective.polynomial} := by
     apply le_antisymm
     · intro q hq

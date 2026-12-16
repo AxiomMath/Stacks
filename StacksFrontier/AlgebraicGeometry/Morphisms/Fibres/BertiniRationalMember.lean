@@ -67,13 +67,13 @@ theorem linearFormPolynomial_ne_zero {ℓ : D.V →ₗ[D.k] D.k} (hℓ : ℓ ≠
     (fun p : MvPolynomial D.basisIndex D.k => p.coeff (Finsupp.single (ULift.up i) 1)) h0
   rw [linearFormPolynomial, MvPolynomial.coeff_sum] at hc
   simp only [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, AddMonoidAlgebra.coeff_zero,
-    Finsupp.zero_apply] at hc
+    zero_apply] at hc
   rw [Finset.sum_eq_single i] at hc
   · exact hi (by simpa using hc)
   · intro j _ hj
-    have : Finsupp.single (ULift.up j : D.basisIndex) 1 ≠ Finsupp.single (ULift.up i) 1 := by
+    have : Finsupp.single (ULift.up i) 1 ≠ Finsupp.single (ULift.up j : D.basisIndex) 1 := by
       intro h
-      exact hj (ULift.up_injective (Finsupp.single_left_injective one_ne_zero h))
+      exact hj (ULift.up_injective (Finsupp.single_left_injective one_ne_zero h)).symm
     simp [this]
   · simp
 

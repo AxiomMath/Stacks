@@ -98,7 +98,7 @@ type `ι`. -/
 theorem isHausdorff_finsupp {ι : Type*} (I : Ideal R) (hM : IsHausdorff I M) :
     IsHausdorff I (ι →₀ M) :=
   ⟨fun _ hx ↦ Finsupp.ext fun i ↦
-    map_eq_zero_of_forall_smodEq_zero I (Finsupp.lapply (M := M) (R := R) i) hM hx⟩
+    map_eq_zero_of_forall_smodEq_zero I (FunLike.evalLinearMap R (ι →₀ M) i) hM hx⟩
 
 end Transfer
 

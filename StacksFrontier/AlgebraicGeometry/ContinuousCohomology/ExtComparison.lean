@@ -301,10 +301,6 @@ def extFunctorIsoCohomologyInternalHom (n : ℕ) :
     Functor.isoWhiskerLeft (internalHomFunctor R G M)
       (rightDerivedInvariantsToAbIso.{u, v, w} R G n)
 
-/-- A composition of morphisms of abelian groups, evaluated at an element. -/
-lemma addCommGrpCat_comp_apply {A B C : AddCommGrpCat.{z}} (f : A ⟶ B) (g : B ⟶ C) (a : A) :
-    ConcreteCategory.hom (f ≫ g) a = ConcreteCategory.hom g (ConcreteCategory.hom f a) := rfl
-
 /-- Scalar multiplication on an `R`-module, read through the forgetful functor to abelian
 groups. -/
 lemma forget₂_map_smul_id_apply {X : ModuleCat.{z} R} (r : R) (x : (X : Type z)) :
@@ -371,9 +367,9 @@ lemma extAddEquivRightDerived_map_smul
       = r • extAddEquivRightDerived.{u, v, w} R G M N i x := by
   have hnat0 := ConcreteCategory.congr_hom
     ((extFunctorIsoCohomologyInternalHom.{u, v, w} R G M i).hom.naturality (r • 𝟙 N)) x
-  have h1 := addCommGrpCat_comp_apply ((extFunctorObj M i).map (r • 𝟙 N))
+  have h1 := AddCommGrpCat.comp_apply ((extFunctorObj M i).map (r • 𝟙 N))
     ((extFunctorIsoCohomologyInternalHom.{u, v, w} R G M i).hom.app N) x
-  have h2 := addCommGrpCat_comp_apply
+  have h2 := AddCommGrpCat.comp_apply
     ((extFunctorIsoCohomologyInternalHom.{u, v, w} R G M i).hom.app N)
     ((internalHomFunctor R G M ⋙
       (continuousModuleInvariants.{u, v, max u v w} R G).rightDerived i ⋙

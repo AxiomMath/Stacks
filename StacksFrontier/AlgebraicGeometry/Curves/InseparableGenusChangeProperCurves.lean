@@ -73,7 +73,7 @@ theorem isCurve_projToSpecCoeff_one (k : Type u) [Field k] :
     rw [projToSpecCoeff]; exact ⟨inferInstance, inferInstance⟩
   have := smooth_projToSpecCoeff k 1
   have : LocallyOfFiniteType (projToSpecCoeff k 1) := inferInstance
-  refine (isCurve_iff k _).mpr ⟨by constructor, ?_⟩
+  refine (isCurve_iff k _).mpr ⟨⟨inferInstance⟩, ?_⟩
   rw [Stacks.ProjectiveSpace.topologicalKrullDim_proj_fin k (r := 2) (by norm_num)]
   rfl
 

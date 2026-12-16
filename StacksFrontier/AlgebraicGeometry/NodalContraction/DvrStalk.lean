@@ -152,7 +152,7 @@ public theorem notMem_sq_of_isReduced_quotient
     ((Ideal.isRadical_iff_quotient_reduced _).mpr inferInstance)).squarefree ha
   refine ht (hsf t ?_)
   rw [← pow_two, ← Ideal.mem_span_singleton, ← Ideal.span_singleton_pow]
-  exact pow_le_pow_left' hI 2 (Ideal.map_pow φ I 2 ▸ Ideal.mem_map_of_mem φ h)
+  exact pow_le_pow_left hI 2 (Ideal.map_pow φ I 2 ▸ Ideal.mem_map_of_mem φ h)
 
 section
 

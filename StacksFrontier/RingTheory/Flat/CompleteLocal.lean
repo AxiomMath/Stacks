@@ -665,14 +665,14 @@ ideal of `A`. -/
 private abbrev localizationAtComap
     {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [IsLocalRing A]
     (B : Subalgebra R A) :=
-  Localization.AtPrime ((IsLocalRing.maximalIdeal A).comap B.val)
+  Localization.AtPrime ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A))
 
 /-- The canonical map from the localization of `B` at the induced prime into `A`, obtained by
 inverting the elements of `B` which are units in `A`. -/
 private noncomputable def localizationAtComapHom
     {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [IsLocalRing A]
     (B : Subalgebra R A) : localizationAtComap B →ₐ[R] A :=
-  IsLocalization.liftAlgHom (M := ((IsLocalRing.maximalIdeal A).comap B.val).primeCompl)
+  IsLocalization.liftAlgHom (M := ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A)).primeCompl)
     (f := B.val) fun s ↦
     IsLocalRing.notMem_maximalIdeal.mp s.property
 
@@ -688,7 +688,7 @@ private theorem localizationAtComapHom_injective
     {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [IsLocalRing A]
     (B : Subalgebra R A) : Function.Injective (localizationAtComapHom B) := by
   apply (IsLocalization.injective_iff_map_algebraMap_eq
-    ((IsLocalRing.maximalIdeal A).comap B.val).primeCompl
+    ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A)).primeCompl
     (localizationAtComapHom B).toRingHom).mpr
   intro x y
   constructor
@@ -705,7 +705,7 @@ private theorem localizationAtComapHom_isLocalHom
   constructor
   intro x hx
   obtain ⟨a, s, rfl⟩ := IsLocalization.exists_mk'_eq
-    ((IsLocalRing.maximalIdeal A).comap B.val).primeCompl x
+    ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A)).primeCompl x
   apply (IsLocalization.AtPrime.isUnit_mk'_iff _ _ a s).mpr
   change (a : A) ∉ IsLocalRing.maximalIdeal A
   apply IsLocalRing.notMem_maximalIdeal.mpr
@@ -748,14 +748,14 @@ private theorem localSubalgebra_mono
   intro B C hBC x hx
   obtain ⟨x, rfl⟩ := hx
   let f := Localization.localRingHom
-    ((IsLocalRing.maximalIdeal A).comap B.val)
-    ((IsLocalRing.maximalIdeal A).comap C.val)
+    ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A))
+    ((IsLocalRing.maximalIdeal A).comap (C.val : C →+* A))
     (Subalgebra.inclusion hBC).toRingHom (by ext; rfl)
   refine ⟨f x, ?_⟩
   have he : (localizationAtComapHom C).toRingHom.comp f =
       (localizationAtComapHom B).toRingHom := by
     apply IsLocalization.ringHom_ext
-      (M := ((IsLocalRing.maximalIdeal A).comap B.val).primeCompl)
+      (M := ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A)).primeCompl)
     ext b
     simp [f, localizationAtComapHom_algebraMap]
   exact DFunLike.congr_fun he x
@@ -787,7 +787,7 @@ private theorem localSubalgebra_isNoetherianRing
   let : Algebra.FiniteType R B := B.fg_iff_finiteType.mp hB
   let := Algebra.FiniteType.isNoetherianRing R B
   let := IsLocalization.isNoetherianRing
-    ((IsLocalRing.maximalIdeal A).comap B.val).primeCompl
+    ((IsLocalRing.maximalIdeal A).comap (B.val : B →+* A)).primeCompl
     (localizationAtComap B) inferInstance
   exact isNoetherianRing_of_ringEquiv _ (localSubalgebraEquiv B).toRingEquiv
 

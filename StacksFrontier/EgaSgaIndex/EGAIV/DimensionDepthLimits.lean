@@ -375,7 +375,7 @@ add_to_ega "IV 5.11.7" "C/r is a domain" Ideal.Quotient.isDomain
 add_to_ega "IV 5.11.7" "C/r is a domain" Ideal.Quotient.isDomain_iff_prime
 add_to_ega "IV 5.11.7" "A/p embeds in C/r" Ideal.algebraMap_quotient_injective
 add_to_ega "IV 5.11.7" "partial"
-  IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
 add_to_ega "IV 5.12.8" "height(p) ≤ 1" Ideal.height_le_height_add_one_of_mem
 add_to_ega "IV 5.12.8" "height(p) ≤ 1" Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes
 add_to_ega "IV 5.12.8" "more general" Ideal.height_span_singleton_eq_one_of_mem_nonZeroDivisors

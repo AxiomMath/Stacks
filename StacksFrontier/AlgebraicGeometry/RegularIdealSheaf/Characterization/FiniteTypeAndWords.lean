@@ -571,8 +571,8 @@ lemma tupleExponent_eq_iff {r n : ℕ} (a b : Fin n → Fin r) :
     have hc : ∀ i, Fintype.card {j // a j = i} = Fintype.card {j // b j = i} := by
       intro i
       have h' := congrArg (fun e : Fin r →₀ ℕ => e i) h
-      simpa only [tupleExponent, Finsupp.finsetSum_apply, Finsupp.single_apply,
-        Fintype.card_subtype, Finset.sum_boole, Nat.cast_id] using h'
+      simpa only [tupleExponent, sum_apply, Finsupp.single_apply, Fintype.card_subtype,
+        Finset.sum_boole, Nat.cast_id, eq_comm] using h'
     let e : ∀ i, {j // a j = i} ≃ {j // b j = i} :=
       fun i => Fintype.equivOfCardEq (hc i)
     let σ := (Equiv.sigmaFiberEquiv a).symm.trans
@@ -585,14 +585,14 @@ lemma tupleExponent_eq_iff {r n : ℕ} (a b : Fin n → Fin r) :
 private lemma tupleExponent_degree {r n : ℕ} (t : Fin n → Fin r) :
     qrMdeg (tupleExponent t) = n := by
   classical
-  simp only [qrMdeg, tupleExponent, Finsupp.finsetSum_apply]
+  simp only [qrMdeg, tupleExponent, sum_apply]
   rw [Finset.sum_comm]
   simp
 
 private lemma fpow_tupleExponent {R : Type u} [CommRing R] {r n : ℕ}
     (f : Fin r → R) (t : Fin n → Fin r) : fpow f (tupleExponent t) = ∏ j, f (t j) := by
   classical
-  simp only [fpow, tupleExponent, Finsupp.finsetSum_apply, ← Finset.prod_pow_eq_pow_sum]
+  simp only [fpow, tupleExponent, sum_apply, ← Finset.prod_pow_eq_pow_sum]
   rw [Finset.prod_comm]
   simp [Finsupp.single_apply]
 

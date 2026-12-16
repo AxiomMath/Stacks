@@ -175,7 +175,7 @@ structure EtaleChart (F : BoundedAlg R κ ⥤ Type u) where
   /-- The chart is formally étale. -/
   formallyEtale : ∀ ⦃Q P : BoundedAlg R κ⦄ (π : Q ⟶ P),
     Function.Surjective (BoundedAlg.toAlgHom π) →
-    RingHom.ker (BoundedAlg.toAlgHom π) ^ 2 = ⊥ →
+    RingHom.ker (BoundedAlg.toAlgHom π : Q.obj →+* P.obj) ^ 2 = ⊥ →
     ∀ (ρ₀ : C ⟶ P.obj) (ξ : F.obj Q), F.map π ξ = α.app P ρ₀ →
       ∃! ρ : C ⟶ Q.obj, ρ ≫ π.hom = ρ₀ ∧ α.app Q ρ = ξ
 
@@ -188,7 +188,7 @@ private lemma mul_eq_zero_of_sq_eq_bot {A : Type*} [CommRing A] {I : Ideal A} (h
 /-- A surjection of algebras whose kernel has square zero. -/
 structure IsSqZeroExt {Q P : BoundedAlg R κ} (π : Q ⟶ P) : Prop where
   surjective : Function.Surjective (BoundedAlg.toAlgHom π)
-  sq_eq_bot : RingHom.ker (BoundedAlg.toAlgHom π) ^ 2 = ⊥
+  sq_eq_bot : RingHom.ker (BoundedAlg.toAlgHom π : Q.obj →+* P.obj) ^ 2 = ⊥
 
 namespace IsSqZeroExt
 
@@ -240,7 +240,7 @@ the algebra maps `C ⟶ Q` lifting `ρ₀ : C ⟶ P` correspond under the chart 
 over `Q` lying over the chart point of `ρ₀`. -/
 theorem bijective_chartFibMap {Q P : BoundedAlg R κ} (π : Q ⟶ P)
     (hπ : Function.Surjective (BoundedAlg.toAlgHom π))
-    (hker : RingHom.ker (BoundedAlg.toAlgHom π) ^ 2 = ⊥) (ρ₀ : c.C ⟶ P.obj) :
+    (hker : RingHom.ker (BoundedAlg.toAlgHom π : Q.obj →+* P.obj) ^ 2 = ⊥) (ρ₀ : c.C ⟶ P.obj) :
     Function.Bijective (c.chartFibMap π ρ₀) := by
   refine ⟨fun ρ₁ ρ₂ h => ?_, fun ξ => ?_⟩
   · obtain ⟨ρ, -, hρ⟩ := c.formallyEtale π hπ hker ρ₀ (c.α.app Q ρ₁.val)
@@ -254,7 +254,7 @@ theorem bijective_chartFibMap {Q P : BoundedAlg R κ} (π : Q ⟶ P)
 it, along a surjection with square-zero kernel. -/
 noncomputable def chartFibEquiv {Q P : BoundedAlg R κ} (π : Q ⟶ P)
     (hπ : Function.Surjective (BoundedAlg.toAlgHom π))
-    (hker : RingHom.ker (BoundedAlg.toAlgHom π) ^ 2 = ⊥) (ρ₀ : c.C ⟶ P.obj) :
+    (hker : RingHom.ker (BoundedAlg.toAlgHom π : Q.obj →+* P.obj) ^ 2 = ⊥) (ρ₀ : c.C ⟶ P.obj) :
     c.ChartFib π ρ₀ ≃ Fib (F := F) π (c.α.app P ρ₀) :=
   Equiv.ofBijective _ (c.bijective_chartFibMap π hπ hker ρ₀)
 
@@ -362,9 +362,11 @@ lemma fibreProd.surjective_base (h₁ : Function.Surjective (BoundedAlg.toAlgHom
   exact ⟨⟨(a, b), ha.trans hb.symm⟩, ha⟩
 
 /-- The base map of a fibre product of two square-zero extensions has square-zero kernel. -/
-lemma fibreProd.ker_base_sq (h₁ : RingHom.ker (BoundedAlg.toAlgHom π₁) ^ 2 = ⊥)
-    (h₂ : RingHom.ker (BoundedAlg.toAlgHom π₂) ^ 2 = ⊥) :
-    RingHom.ker (BoundedAlg.toAlgHom (fibreProd.base π₁ π₂)) ^ 2 = ⊥ := by
+lemma fibreProd.ker_base_sq
+    (h₁ : RingHom.ker (BoundedAlg.toAlgHom π₁ : Q₁.obj →+* P.obj) ^ 2 = ⊥)
+    (h₂ : RingHom.ker (BoundedAlg.toAlgHom π₂ : Q₂.obj →+* P.obj) ^ 2 = ⊥) :
+    RingHom.ker (BoundedAlg.toAlgHom (fibreProd.base π₁ π₂) :
+      (fibreProd π₁ π₂).obj →+* P.obj) ^ 2 = ⊥ := by
   rw [eq_bot_iff, pow_two]
   intro z hz
   refine Submodule.mul_induction_on hz (fun x hx y hy => ?_) (fun _ _ h h' => ?_)
@@ -404,8 +406,8 @@ square-zero kernels, the sections over the fibre product lying over a chart poin
 pairs of sections over the two factors lying over it. -/
 theorem bijective_fibreProdFibMap (h₁ : Function.Surjective (BoundedAlg.toAlgHom π₁))
     (h₂ : Function.Surjective (BoundedAlg.toAlgHom π₂))
-    (k₁ : RingHom.ker (BoundedAlg.toAlgHom π₁) ^ 2 = ⊥)
-    (k₂ : RingHom.ker (BoundedAlg.toAlgHom π₂) ^ 2 = ⊥) (ρ₀ : c.C ⟶ P.obj) :
+    (k₁ : RingHom.ker (BoundedAlg.toAlgHom π₁ : Q₁.obj →+* P.obj) ^ 2 = ⊥)
+    (k₂ : RingHom.ker (BoundedAlg.toAlgHom π₂ : Q₂.obj →+* P.obj) ^ 2 = ⊥) (ρ₀ : c.C ⟶ P.obj) :
     Function.Bijective (fibreProdFibMap F (π₁ := π₁) (π₂ := π₂) (c.α.app P ρ₀)) := by
   -- the map on chart lifts
   let φ : c.ChartFib (fibreProd.base π₁ π₂) ρ₀ → c.ChartFib π₁ ρ₀ × c.ChartFib π₂ ρ₀ :=
@@ -434,8 +436,9 @@ property. -/
 theorem bijective_fibreProdFibMap_of_isChartPoint
     (h₁ : Function.Surjective (BoundedAlg.toAlgHom π₁))
     (h₂ : Function.Surjective (BoundedAlg.toAlgHom π₂))
-    (k₁ : RingHom.ker (BoundedAlg.toAlgHom π₁) ^ 2 = ⊥)
-    (k₂ : RingHom.ker (BoundedAlg.toAlgHom π₂) ^ 2 = ⊥) {x : F.obj P} (hx : c.IsChartPoint x) :
+    (k₁ : RingHom.ker (BoundedAlg.toAlgHom π₁ : Q₁.obj →+* P.obj) ^ 2 = ⊥)
+    (k₂ : RingHom.ker (BoundedAlg.toAlgHom π₂ : Q₂.obj →+* P.obj) ^ 2 = ⊥) {x : F.obj P}
+    (hx : c.IsChartPoint x) :
     Function.Bijective (fibreProdFibMap F (π₁ := π₁) (π₂ := π₂) x) := by
   obtain ⟨ρ₀, rfl⟩ := hx
   exact c.bijective_fibreProdFibMap h₁ h₂ k₁ k₂ ρ₀

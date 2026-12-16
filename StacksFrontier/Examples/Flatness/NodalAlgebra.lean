@@ -280,7 +280,7 @@ private noncomputable def quotientYEquiv (S : Type*) [CommRing S] :
   let J : Ideal (MvPolynomial (Fin 2) S) := Ideal.span {X 1}
   let f : MvPolynomial (Fin 2) S →ₐ[S] Polynomial S :=
     MvPolynomial.aeval (fun i => if i = 0 then Polynomial.X else 0)
-  have hf : J ≤ RingHom.ker f := by
+  have hf : J ≤ RingHom.ker (f : MvPolynomial (Fin 2) S →+* Polynomial S) := by
     apply Ideal.span_le.mpr
     intro z hz
     rcases hz with rfl

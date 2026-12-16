@@ -70,12 +70,10 @@ open Stacks.EtaleCohomology
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
 
--- In the import closure of Stacks 0F0W two global instances make unrelated searches time out:
--- every `IsIntegral Y` goal is sent through `IsVariety.toIsIntegral` over all fields and
--- morphisms, and `Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion` matches every
--- `IsIso` of a stalk map. Neither is used here.
-attribute [-instance] AlgebraicGeometry.IsVariety.toIsIntegral
-  Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion
+-- In the import closure of Stacks 0F0W a global instance makes unrelated searches costly:
+-- `Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion` matches every `IsIso` of a stalk
+-- map. It is not used here.
+attribute [-instance] Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion
 
 /-- The `K`-algebra structure on a residue field through a morphism to `Spec K` depends only on
 the morphism. -/

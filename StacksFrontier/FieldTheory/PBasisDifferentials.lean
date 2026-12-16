@@ -798,7 +798,7 @@ private lemma mvPowerSeries_expand_finite
       let q : σ →₀ ℕ := d.mapRange (· / p) (Nat.zero_div p)
       have hde : p • q + e r = d := by
         ext i
-        simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.mapRange_apply,
+        simp only [add_apply, smul_apply, Finsupp.mapRange_apply,
           smul_eq_mul, e, Finsupp.coe_equivFunOnFinite_symm, r, q]
         exact Nat.div_add_mod _ _
       rw [map_sum, Finset.sum_eq_single r]
@@ -1090,7 +1090,7 @@ private lemma adjoin_image_range_toSubfield
     (IntermediateField.adjoin (ZMod p) (j '' (f.range : Set A))).toSubfield =
       Subfield.closure (Set.range (j.comp f)) := by
   apply le_antisymm
-  · change Subfield.closure _ ≤ _
+  · rw [IntermediateField.adjoin_toSubfield]
     apply Subfield.closure_le.mpr
     rintro a (⟨z, rfl⟩ | ⟨b, ⟨c, rfl⟩, rfl⟩)
     · apply Subfield.subset_closure

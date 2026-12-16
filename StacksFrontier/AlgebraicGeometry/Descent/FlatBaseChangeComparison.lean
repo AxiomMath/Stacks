@@ -74,26 +74,17 @@ namespace Stacks.Modules
 
 variable {X Y Z : Scheme.{u}}
 
-/-- `AlgebraicGeometry.Scheme.Modules.pullbackCongr` at a reflexivity proof is the identity. -/
-lemma pullbackCongr_rfl (a : X ⟶ Y) :
-    Scheme.Modules.pullbackCongr (rfl : a = a) = Iso.refl _ := rfl
-
-/-- `AlgebraicGeometry.Scheme.Modules.pushforwardCongr` at a reflexivity proof is the
-identity. -/
-lemma pushforwardCongr_rfl (a : X ⟶ Y) :
-    Scheme.Modules.pushforwardCongr (rfl : a = a) = Iso.refl _ := by
-  ext M U; simp
-
 /-- The direct-image comparison attached to an equality of morphisms is the conjugate of the
-inverse-image comparison attached to the same equality. -/
+inverse-image comparison attached to the same equality: Mathlib's
+`AlgebraicGeometry.Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr`, read on the inverse
+morphisms. -/
 lemma conjugateEquiv_pullbackCongr_hom {a b : X ⟶ Y} (h : a = b) :
     conjugateEquiv (Scheme.Modules.pullbackPushforwardAdjunction a)
         (Scheme.Modules.pullbackPushforwardAdjunction b)
         (Scheme.Modules.pullbackCongr h.symm).hom =
-      (Scheme.Modules.pushforwardCongr h).hom := by
-  subst h
-  rw [pullbackCongr_rfl, pushforwardCongr_rfl]
-  simp
+      (Scheme.Modules.pushforwardCongr h).hom :=
+  congrArg Iso.inv ((Equiv.eq_symm_apply _).1
+    (Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr h).symm)
 
 section Bridge
 

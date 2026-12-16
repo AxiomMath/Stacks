@@ -764,8 +764,7 @@ theorem stalkStructureMap_smallerBase :
     (isEtaleLocalRingMap_stalkStructureMap B W hW f x')
   ext z
   have h2 := DFunLike.congr_fun huniq (pointStalkRingEquiv B W hW Z₂ (geometricPointMap f.hom x') z)
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom] at h2
+  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe] at h2
   have h3 := ((pointStalkRingEquiv B W hW Z₁ x').injective h2).symm
   have e := (pointStalkRingEquiv B W hW Z₂ (geometricPointMap f.hom x')).symm_apply_apply z
   exact (congrArg (fun w => (stalkStructureMap B W hW f x').hom w) e).symm.trans

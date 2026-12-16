@@ -2378,7 +2378,7 @@ private theorem exists_prime_between_zero_and_adjoinMaxIdeal (k : Type u) [Field
   have : (Ideal.span ({x} : Set P)).IsPrime :=
     Ideal.isPrime_span_singleton_of_prime MvPolynomial.prime_X
   have hq : q.IsPrime :=
-    Ideal.comap_isPrime R.subtype (Ideal.span {x})
+    Ideal.comap_isPrime (Ideal.span {x}) R.subtype
   have hx2 : x ^ 2 ∈ R := Algebra.subset_adjoin (by simp)
   have hy : y ∈ R := Algebra.subset_adjoin (by simp)
   have hx2q : (⟨x ^ 2, hx2⟩ : R) ∈ q := by

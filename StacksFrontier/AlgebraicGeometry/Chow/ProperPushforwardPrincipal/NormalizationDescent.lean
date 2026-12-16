@@ -150,6 +150,10 @@ theorem topologicalKrullDim_normalizationSchemeOverField {k : Type u} [Field k] 
 
 /-! ### Stacks 02RU -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 02RU.** Let `X` be an integral scheme of dimension one, proper over a
 field `k`. Then the degree of the principal divisor of a nonzero rational function `f` on `X`
 vanishes:

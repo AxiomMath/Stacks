@@ -268,7 +268,7 @@ public theorem exists_mem_mul_add_mul_eq_one_of_finite {A : Type v} {S : Type w}
     (by
       rintro p ⟨m, ⟨hm, -⟩, rfl⟩
       have := hm.isPrime
-      exact Ideal.comap_isPrime (algebraMap A S) m)
+      exact m.comap_isPrime (algebraMap A S))
     (by
       rintro p ⟨m, ⟨hm, hu⟩, rfl⟩
       exact hJ m hm hu)

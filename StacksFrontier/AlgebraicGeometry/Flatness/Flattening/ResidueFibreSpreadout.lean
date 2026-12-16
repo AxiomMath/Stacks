@@ -90,8 +90,9 @@ theorem injective_rTensor_baseChange_residue_of_surjective
     (hS : Function.Surjective (algebraMap S L)) (f : P →ₗ[R] Q)
     (hf : Function.Injective (f.rTensor L)) :
     Function.Injective ((f.baseChange S).rTensor (S ⧸ IsLocalRing.maximalIdeal S)) := by
-  have hker : RingHom.ker (Algebra.ofId S L) = IsLocalRing.maximalIdeal S :=
-    IsLocalRing.ker_eq_maximalIdeal _ hS
+  have hker : RingHom.ker (Algebra.ofId S L : S →+* L) = IsLocalRing.maximalIdeal S := by
+    rw [Algebra.toRingHom_ofId]
+    exact IsLocalRing.ker_eq_maximalIdeal _ hS
   exact injective_rTensor_baseChange_of_algEquiv
     ((Ideal.quotientEquivAlgOfEq S hker.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId S L) hS)) f hf

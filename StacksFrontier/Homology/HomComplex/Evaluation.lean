@@ -67,7 +67,6 @@ braiding on homogeneous summands, as hypotheses.
 * [Stacks Project, Tag 0A68](https://stacks.math.columbia.edu/tag/0A68)
 -/
 
-set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.Limits CochainComplex MonoidalCategory
   CochainComplex.HomComplex HomologicalComplex TensorProduct
 
@@ -154,7 +153,6 @@ theorem tensorHomEvaluation_bijective (K J I : Type*) [AddCommGroup K]
   rw [← h]
   exact (finiteProjectiveEvaluationEquiv (R := R) K J I).bijective
 
-set_option backward.isDefEq.respectTransparency true
 private noncomputable def evaluationCochain
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (t r : ℤ)
     (φ : Cochain L M t) (k : K.X r) :

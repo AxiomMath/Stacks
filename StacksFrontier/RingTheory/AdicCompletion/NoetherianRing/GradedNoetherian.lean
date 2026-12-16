@@ -27,7 +27,7 @@ private lemma sum_single_add_eq {t : ℕ} (i : Fin t) (b : ℕ) (μ : Fin t →�
 private lemma prod_pow_single_add {S : Type*} [CommRing S] {t : ℕ} (a : Fin t → S) (i : Fin t)
     (b : ℕ) (μ : Fin t →₀ ℕ) :
     (∏ k, a k ^ (Finsupp.single i b + μ) k) = a i ^ b * ∏ k, a k ^ μ k := by
-  simp_rw [Finsupp.add_apply, pow_add, Finset.prod_mul_distrib]
+  simp_rw [add_apply, pow_add, Finset.prod_mul_distrib]
   congr 1
   rw [Finset.prod_eq_single i]
   · rw [Finsupp.single_eq_same]

@@ -138,7 +138,7 @@ theorem isAffine_componentIdealSheafData (k : Type u) [Field k]
   have _ : LocallyOfFiniteType (r ≫ f) := locallyOfFiniteType_comp r f
   rcases eq_or_lt_of_le hdimC with hdim1 | hdim0
   · have hcurve : IsCurve k (r ≫ f) :=
-      { toIsVariety := { }
+      { toIsVariety := { toIsIntegral := inferInstance }
         topologicalKrullDim_eq_one := hdim1 }
     rcases isAffine_or_isProjectiveMorphism k (r ≫ f) with h | h
     · exact h

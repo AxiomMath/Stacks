@@ -165,7 +165,7 @@ lemma iota2Bar_apply (x : Γ) :
   simp [iota2Bar]
 
 variable [Algebra.FormallySmooth Γ Δ]
-variable (hψker : RingHom.ker ψ = J.map (algebraMap A Δ))
+variable (hψker : RingHom.ker (ψ : Δ →+* Γ₀ ⊗[B₀] Γ₀) = J.map (algebraMap A Δ))
   (hsψ : ∀ x, ψ (s x) = Algebra.TensorProduct.includeRight (algebraMap Γ Γ₀ x))
 
 omit [Algebra A B₀] [Algebra A Γ₀] [IsScalarTower A Γ Γ₀] [IsScalarTower A B₀ Γ₀]
@@ -175,7 +175,7 @@ include hσ hτ hψker hsψ in
 lemma iota2_sub_iota3_mem (x : Γ) (β : B₀) (hx : algebraMap Γ Γ₀ x = algebraMap B₀ Γ₀ β) :
     iota2 s τ x - algebraMap Γ T x ∈ idealJT (Γ := Γ) J (T := T) := by
   have hst : s x - algebraMap Γ Δ x ∈ J.map (algebraMap A Δ) := by
-    rw [← hψker, RingHom.mem_ker, map_sub, hsψ, AlgHom.commutes,
+    rw [← hψker, RingHom.mem_ker, RingHom.coe_coe, map_sub, hsψ, AlgHom.commutes,
       Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.includeRight_apply, hx,
       Algebra.algebraMap_eq_smul_one β, TensorProduct.smul_tmul, sub_self]
   have heq : iota2 s τ x - algebraMap Γ T x =

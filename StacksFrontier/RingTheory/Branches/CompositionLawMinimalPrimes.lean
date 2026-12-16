@@ -165,11 +165,11 @@ private theorem comap_comp_le_comap_of_retraction {A C : Type u} [CommRing A] [I
     q.comap comp ≤ q.comap l := by
   have : q.IsPrime := hq.1.1
   have hq_le : q ≤ (q.comap l).comap s := by
-    refine hsmallest _ (Ideal.comap_isPrime s _) ?_ ?_
+    refine hsmallest _ (Ideal.comap_isPrime _ s) ?_ ?_
     · refine Ideal.map_le_iff_le_comap.mpr fun x hx => ?_
       simpa [← RingHom.comp_apply, hs_l] using hx
     · refine Ideal.map_le_iff_le_comap.mpr fun x hx => ?_
-      have : s (r x) = 0 := hs_r x (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime r q).ne_top hx)
+      have : s (r x) = 0 := hs_r x (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime q r).ne_top hx)
       simp [Ideal.mem_comap, this]
   have := Ideal.comap_mono (f := comp) hq_le
   rwa [Ideal.comap_comap, hs_comp, Ideal.comap_id] at this

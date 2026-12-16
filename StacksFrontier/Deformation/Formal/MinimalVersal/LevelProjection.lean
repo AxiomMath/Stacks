@@ -60,11 +60,10 @@ noncomputable def stageBaseTowerFormalLevelProjection
     (Classical.choose (stageBaseTower_cotangent_bounded hp hS1 ξ hbound)).isLocal
   let π := inverseLimitProj A f n
   have hπ : Function.Surjective π := stageBaseTowerProjection_surjective hp hS1 ξ n
-  have hmax : (maximalIdeal S).map π.toRingHom = maximalIdeal (A n) :=
-    IsLocalRing.map_maximalIdeal_of_surjective π.toRingHom hπ
-  have hpow : maximalIdeal S ^ (n + 1) ≤ RingHom.ker π := by
+  have hmax : (maximalIdeal S).map (π : S →+* A n) = maximalIdeal (A n) :=
+    IsLocalRing.map_maximalIdeal_of_surjective (π : S →+* A n) hπ
+  have hpow : maximalIdeal S ^ (n + 1) ≤ RingHom.ker (π : S →+* A n) := by
     apply (Ideal.map_eq_bot_iff_le_ker _).mp
-    change Ideal.map π.toRingHom (maximalIdeal S ^ (n + 1)) = ⊥
     rw [Ideal.map_pow, hmax, stageBaseTower_maximalIdeal_pow_eq_bot hp hS1 ξ n]
   have hI : ∀ x : S, x ∈ maximalIdeal S ^ (n + 1) → (π : S →+* A n) x = 0 :=
     fun _ hx => RingHom.mem_ker.mp (hpow hx)

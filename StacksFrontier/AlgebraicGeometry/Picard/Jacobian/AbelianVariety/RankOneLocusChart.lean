@@ -99,7 +99,7 @@ theorem exists_rankOneChart
       (h : Y ⟶ Z) =>
     Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback E i r hE h
   have : IsProper f := inferInstance
-  have : Nonempty X := (inferInstance : IsIntegral X).nonempty
+  have : Nonempty X := (‹IsCurve k f›).toIsVariety.toIsIntegral.nonempty
   obtain ⟨σ, hσ, -⟩ := exists_section_of_isSepClosed f
   let Φ := BigFppfOver.toOver B (Spec (.of k)) hk
   let κ := fun T => kernelToPicardFunctor B hX hk f σ hσ T

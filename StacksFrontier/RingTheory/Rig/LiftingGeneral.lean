@@ -109,7 +109,7 @@ public theorem map_mem_pow_two_mul_of_mem_sq (JC : Ideal C) (Jid : Ideal Rs) (n 
     exact fun x hx => hψJ x hx
   have h1 : ψ g ∈ Ideal.map (ψ : Rs →+* C) (Jid ^ 2) := Ideal.mem_map_of_mem _ hg
   rw [Ideal.map_pow] at h1
-  have h2 := pow_le_pow_left' hmapJ 2 h1
+  have h2 := pow_le_pow_left hmapJ 2 h1
   rwa [← pow_mul, mul_comm n 2] at h2
 
 /-- **Stacks 0GAP**, the well-definedness of the obstruction map. Representatives of one class

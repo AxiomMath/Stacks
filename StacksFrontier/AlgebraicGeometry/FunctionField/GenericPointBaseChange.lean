@@ -161,7 +161,7 @@ theorem isPrime_nilradical_stalk_tensorProduct {W : Scheme.{u}}
     ext x
     simp only [Ideal.mem_comap, mem_nilradical, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
     exact ⟨fun h => by simpa using h.map ρ.symm.toRingHom, fun h => h.map ρ.toRingHom⟩
-  exact hcomap ▸ Ideal.comap_isPrime ρ.toRingHom _
+  exact hcomap ▸ Ideal.comap_isPrime _ ρ.toRingHom
 
 /-- **The function field of a base change depends only on the function field.** Let `W`, `W'` be
 integral geometrically irreducible schemes over a field `K` and `Ω/K` a field extension. A

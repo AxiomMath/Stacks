@@ -79,7 +79,8 @@ theorem maximalIdeal_eq_span_of_dualNumberRingEquiv {A : Type u} [CommRing A] [I
     (e : A ≃+* DualNumber k) :
     IsLocalRing.maximalIdeal A = Ideal.span {e.symm (DualNumber.eps (R := k))} := by
   rw [← IsLocalRing.map_ringEquiv_maximalIdeal e.symm,
-    DualNumber.maximalIdeal_eq_span_singleton_eps, Ideal.map_span, Set.image_singleton]
+    DualNumber.maximalIdeal_eq_span_singleton_eps, Ideal.map_span, Set.image_singleton,
+    RingHom.coe_coe]
 
 /-- **The maximal ideal of the dual-number object of `𝒞_Λ` is principal**, the coordinate
 hypothesis of `Deformation.Examples.maximalIdeal_eq_span_of_dualNumberRingEquiv` being discharged

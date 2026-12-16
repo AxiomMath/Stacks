@@ -190,7 +190,7 @@ lemma Scheme.Modules.pullbackUnitIso_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
     ← (Scheme.Modules.pushforwardComp f g).hom.naturality]
   simp only [Functor.comp_map]
   simp only [← Functor.map_comp_assoc]
-  erw [reassoc_of%
+  rw [reassoc_of%
     ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality
       (Scheme.Modules.pullbackUnitIso g).hom).symm]
   rw [hu f]

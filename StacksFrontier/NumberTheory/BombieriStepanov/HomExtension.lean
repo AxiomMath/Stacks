@@ -112,11 +112,11 @@ variable {R S Ω : Type*} [CommRing R] [CommRing S] [Field Ω] [Algebra R S] [Al
 /-- **Homomorphisms into a field differ by the Galois group.** Let a finite group `G` act on `S`
 with invariants `R`, and let `φ, φ' : S → Ω` be `R`-algebra homomorphisms into a field with
 `S / ker φ` finite. Then `φ' = φ ∘ g` for some `g ∈ G`. -/
-theorem exists_smul_eq_of_algHom (φ φ' : S →ₐ[R] Ω) [Finite (S ⧸ RingHom.ker φ)] :
+theorem exists_smul_eq_of_algHom (φ φ' : S →ₐ[R] Ω) [Finite (S ⧸ RingHom.ker (φ : S →+* Ω))] :
     ∃ g : G, ∀ s, φ' s = φ (g • s) := by
   classical
-  set Q := RingHom.ker φ
-  set Q' := RingHom.ker φ' with hQ'
+  set Q := RingHom.ker (φ : S →+* Ω)
+  set Q' := RingHom.ker (φ' : S →+* Ω) with hQ'
   have : Q.IsPrime := RingHom.ker_isPrime _
   have : Q'.IsPrime := RingHom.ker_isPrime _
   have hunder : Q.under R = Q'.under R := by
@@ -127,7 +127,7 @@ theorem exists_smul_eq_of_algHom (φ φ' : S →ₐ[R] Ω) [Finite (S ⧸ RingHo
   set ψ : S →+* Ω := (φ' : S →+* Ω).comp (MulSemiringAction.toRingHom G S g) with hψ
   have hkerψ : ∀ s, ψ s = 0 ↔ s ∈ Q := by
     intro s
-    change φ' (g • s) = 0 ↔ s ∈ Q
+    change (φ' : S →+* Ω) (g • s) = 0 ↔ s ∈ Q
     rw [← RingHom.mem_ker, ← hQ', hg, Ideal.smul_mem_pointwise_smul_iff]
   have : IsDomain (S ⧸ Q) := Ideal.Quotient.isDomain Q
   have : Q.IsMaximal := Ideal.Quotient.maximal_of_isField Q (Finite.isField_of_domain (S ⧸ Q))

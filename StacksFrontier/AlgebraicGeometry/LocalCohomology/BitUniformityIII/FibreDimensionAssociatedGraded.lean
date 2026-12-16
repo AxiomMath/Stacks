@@ -176,8 +176,9 @@ theorem irrelevant_le_comap_reesToGraded :
     (HomogeneousIdeal.irrelevant (Stacks.Blowup.reesGrading I)).toIdeal ≤
       (HomogeneousIdeal.irrelevant (grading I)).toIdeal.comap (reesToGraded I) := by
   intro f hf
-  rw [Ideal.mem_comap, HomogeneousIdeal.mem_iff, HomogeneousIdeal.mem_irrelevant_iff,
-    ← reesToGraded_proj, (HomogeneousIdeal.mem_irrelevant_iff _ f).1 hf, map_zero]
+  rw [Ideal.mem_comap, RingHom.coe_coe, HomogeneousIdeal.mem_iff,
+    HomogeneousIdeal.mem_irrelevant_iff, ← reesToGraded_proj,
+    (HomogeneousIdeal.mem_irrelevant_iff _ f).1 hf, map_zero]
 
 /-- The irrelevant ideal of `Gr_I(A)` is the image of the irrelevant ideal of `⨁ Iⁿ`; this is the
 hypothesis under which `π` induces a map `Proj(Gr_I(A)) → Proj(⨁ Iⁿ)`. -/
@@ -198,8 +199,8 @@ theorem irrelevant_le_map_reesToGraded :
     rw [HomogeneousIdeal.mem_irrelevant_iff, map_sub, GradedRing.proj_apply _ 0
       (GradedRing.proj (Stacks.Blowup.reesGrading I) 0 w),
       DirectSum.decompose_of_mem_same _ hw0, sub_self]
-  have := Ideal.mem_map_of_mem (reesToGraded I) hmem
-  rwa [map_sub, h0, sub_zero] at this
+  have := Ideal.mem_map_of_mem (reesToGraded I : reesAlgebra I →+* gradedRing I) hmem
+  rwa [RingHom.coe_coe, map_sub, h0, sub_zero] at this
 
 /-- An element of the Rees algebra of the form `x tⁿ` with `x ∈ I · Iⁿ` lies in every ideal
 containing the image of `I` in degree `0`. -/
@@ -227,13 +228,14 @@ theorem monomial_mem_of_mem_mul (J : Ideal (reesAlgebra I))
 every homogeneous ideal containing the image of `I` in degree `0`. -/
 theorem ker_reesToGraded_le (P : HomogeneousIdeal (Stacks.Blowup.reesGrading I))
     (hP : ∀ a ∈ I, algebraMap A (reesAlgebra I) a ∈ P) :
-    RingHom.ker (reesToGraded I) ≤ P.toIdeal := by
+    RingHom.ker (reesToGraded I : reesAlgebra I →+* gradedRing I) ≤ P.toIdeal := by
   intro f hf
+  rw [RingHom.mem_ker, RingHom.coe_coe] at hf
   rw [P.isHomogeneous.mem_iff]
   intro n
   set h := DirectSum.decompose (Stacks.Blowup.reesGrading I) f n
   have h0 : reesToGraded I (h : reesAlgebra I) = 0 := by
-    rw [(reesToGraded I).map_directSumDecompose, RingHom.mem_ker.1 hf]
+    rw [(reesToGraded I).map_directSumDecompose, hf]
     simp
   rw [reesToGraded_of_mem I h.property] at h0
   have h1 := DirectSum.of_injective n (h0.trans (map_zero _).symm)
@@ -252,8 +254,9 @@ theorem mem_of_reesToGraded_mem_map {P : HomogeneousIdeal (Stacks.Blowup.reesGra
     (hP : ∀ a ∈ I, algebraMap A (reesAlgebra I) a ∈ P) {f : reesAlgebra I}
     (hf : reesToGraded I f ∈ P.toIdeal.map (reesToGraded I)) : f ∈ P := by
   obtain ⟨x, hx, hxf⟩ := (Ideal.mem_map_iff_of_surjective _ (reesToGraded_surjective I)).1 hf
-  have hk : f - x ∈ RingHom.ker (reesToGraded I) := by
-    rw [RingHom.mem_ker, map_sub, hxf, sub_self]
+  have hk : f - x ∈ RingHom.ker (reesToGraded I : reesAlgebra I →+* gradedRing I) := by
+    rw [RingHom.mem_ker, map_sub]
+    exact sub_eq_zero.mpr hxf.symm
   have := P.toIdeal.add_mem hx (ker_reesToGraded_le I P hP hk)
   rwa [add_sub_cancel] at this
 
@@ -306,7 +309,8 @@ theorem grToBlowupCont_injective : Function.Injective (grToBlowupCont I) := by
   refine ProjectiveSpectrum.ext (HomogeneousIdeal.ext ?_)
   rw [← Ideal.map_comap_of_surjective _ (reesToGraded_surjective I) x.asHomogeneousIdeal.toIdeal,
     ← Ideal.map_comap_of_surjective _ (reesToGraded_surjective I) x'.asHomogeneousIdeal.toIdeal]
-  exact congrArg (fun z => (z.asHomogeneousIdeal.toIdeal).map (reesToGraded I)) h
+  exact congrArg (fun z => (z.asHomogeneousIdeal.toIdeal).map
+    (reesToGraded I : reesAlgebra I →+* gradedRing I)) h
 
 /-- Pulling back along the surjection `π` is a topological embedding of homogeneous spectra: the
 closed set `V₊(T)` of `Proj(Gr_I(A))` is the preimage of `V₊(π⁻¹ T)`. -/

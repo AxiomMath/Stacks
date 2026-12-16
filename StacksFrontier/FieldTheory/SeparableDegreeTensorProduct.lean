@@ -67,10 +67,10 @@ namespace AlgHom
 /-- Two `R`-algebra maps from `A` to the base ring `R` with the same kernel are equal: such a
 map is determined on `x` by the unique scalar with `x - algebraMap R A (f x)` in its kernel. -/
 theorem eq_of_ker_eq {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {f g : A →ₐ[R] R}
-    (h : RingHom.ker f = RingHom.ker g) : f = g := by
+    (h : RingHom.ker (f : A →+* R) = RingHom.ker (g : A →+* R)) : f = g := by
   ext x
-  have hx : x - algebraMap R A (f x) ∈ RingHom.ker f := by simp [RingHom.mem_ker]
-  rw [h, RingHom.mem_ker, map_sub, AlgHom.commutes, sub_eq_zero] at hx
+  have hx : x - algebraMap R A (f x) ∈ RingHom.ker (f : A →+* R) := by simp [RingHom.mem_ker]
+  rw [h, RingHom.mem_ker, RingHom.coe_coe, map_sub, AlgHom.commutes, sub_eq_zero] at hx
   exact hx.symm
 
 end AlgHom
@@ -100,15 +100,14 @@ noncomputable def algHomOfPrime (p : PrimeSpectrum A) : A →ₐ[L] L :=
 
 /-- The `L`-point attached to a prime `p` cuts out `p`. -/
 theorem ker_algHomOfPrime (p : PrimeSpectrum A) :
-    RingHom.ker (algHomOfPrime L p) = p.asIdeal := by
-  rw [algHomOfPrime, ← AlgHom.comap_ker, ← RingHom.ker_coe_toRingHom,
-    AlgEquiv.toAlgHom_toRingHom, AlgHom.ker_coe_equiv, ← RingHom.ker_eq_comap_bot,
-    ← RingHom.ker_coe_toRingHom, Ideal.Quotient.mkₐ_ker]
+    RingHom.ker (algHomOfPrime L p : A →+* L) = p.asIdeal := by
+  rw [algHomOfPrime, ← AlgHom.comap_ker, AlgEquiv.toAlgHom_toRingHom, AlgHom.ker_coe_equiv,
+    ← RingHom.ker_eq_comap_bot, Ideal.Quotient.mkₐ_ker]
 
 /-- For a finite-dimensional algebra `A` over an algebraically closed field `L`, taking the
 kernel is a bijection from the `L`-points of `A` to the points of `Spec A`. -/
 noncomputable def algHomEquivPrimeSpectrum : (A →ₐ[L] L) ≃ PrimeSpectrum A where
-  toFun f := ⟨RingHom.ker f, RingHom.ker_isPrime f⟩
+  toFun f := ⟨RingHom.ker (f : A →+* L), RingHom.ker_isPrime (f : A →+* L)⟩
   invFun p := algHomOfPrime L p
   left_inv f := AlgHom.eq_of_ker_eq (g := f) (ker_algHomOfPrime L _)
   right_inv p := PrimeSpectrum.ext (ker_algHomOfPrime L p)
@@ -116,7 +115,7 @@ noncomputable def algHomEquivPrimeSpectrum : (A →ₐ[L] L) ≃ PrimeSpectrum A
 /-- The prime corresponding to an `L`-point of `A` is its kernel. -/
 @[simp]
 theorem algHomEquivPrimeSpectrum_asIdeal (f : A →ₐ[L] L) :
-    (algHomEquivPrimeSpectrum L f).asIdeal = RingHom.ker f :=
+    (algHomEquivPrimeSpectrum L f).asIdeal = RingHom.ker (f : A →+* L) :=
   rfl
 
 end IsAlgClosed

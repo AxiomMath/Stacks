@@ -115,8 +115,7 @@ theorem sub_mem_completionIdeal_of_augmentation_eq
     x - y ∈ completionIdeal (presentationEnvelope s f).object.ideal s.p
       (presentationEnvelope_prime_nilpotent s f hf) := by
   rw [RingHom.mem_ker, map_sub, sub_eq_zero]
-  simp only [completedEnvelopeAugmentation, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom] at h
+  simp only [completedEnvelopeAugmentation, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe] at h
   exact (envelopeQuotientPresentationEquiv s f).injective
     ((RingHom.quotientKerEquivOfSurjective (f := f.toRingHom) hf).injective h)
 

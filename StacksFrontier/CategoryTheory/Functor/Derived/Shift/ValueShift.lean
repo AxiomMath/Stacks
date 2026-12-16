@@ -199,7 +199,6 @@ def leftFractionCatToOver (X : D) : LeftFractionCat S X ⥤ S.Over ⊤ X where
   obj A := MorphismProperty.Over.mk ⊤ A.obj.hom A.property
   map f := MorphismProperty.Over.homMk f.hom.left (Over.w f.hom)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The two presentations of `S/X` are equivalent. -/
 noncomputable def leftFractionCatEquiv (X : D) : LeftFractionCat S X ≌ S.Over ⊤ X :=
   letI : (leftFractionCatToOver S X).IsEquivalence :=

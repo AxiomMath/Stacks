@@ -145,7 +145,7 @@ theorem contains_scheme_obj (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)
     (max_le (le_max_left _ _) ?_)
   refine MvPolynomial.cardinalMk_le_max.trans (max_le (max_le (le_max_right _ _) ?_)
     (le_max_left _ _))
-  exact (Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _)
+  exact (Cardinal.mk_lt_aleph0 _).le.trans (le_max_left _ _)
 
 variable (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
 

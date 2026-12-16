@@ -61,8 +61,6 @@ Everything is in the namespace `Crystalline`, the crystalline material in its su
 
 ## Main results
 
-* `Crystalline.subsingleton_of_ringHom` — a ring receiving a map from the zero ring is the zero
-  ring.
 * `Crystalline.hasSum_of_subsingleton` — every family sums to everything in a subsingleton
   topological additive monoid.  This is what discharges the coordinate expansion of the zero
   connection.
@@ -73,7 +71,8 @@ Everything is in the namespace `Crystalline`, the crystalline material in its su
   object `(∅, ∅, ∅)` of `Cris(X/S)` is the zero ring.
 * `...SmallSite.subsingleton_sections_firstOrderThickening` — and so is the ring of sections over
   the first-order universal thickening of any object whose own section ring is zero, because the
-  first projection of [Stacks, Tag 07J2] restricts sections from the one to the other.
+  first projection of [Stacks, Tag 07J2] restricts sections from the one to the other
+  (`RingHom.codomain_trivial`).
 * `...SmallSite.subsingleton_levelRingLimit` and `...SmallSite.subsingleton_levelSectionsLimit` —
   the limits over a system of levels whose section rings and modules of sections all vanish
   vanish too, being subobjects of products of zero objects.  These are what make the two limit
@@ -267,13 +266,6 @@ def addMonoidHomOfSubsingleton (M : Type v) (N : Type w) [AddZeroClass M] [AddZe
   map_zero' := rfl
   map_add' _ _ := Subsingleton.elim _ _
 
-/-- **A ring that receives a homomorphism from the zero ring is the zero ring**, because `1` is
-the image of `0`. -/
-theorem subsingleton_of_ringHom {R : Type v} {T : Type w} [NonAssocSemiring R]
-    [NonAssocSemiring T] [Subsingleton R] (f : R →+* T) : Subsingleton T :=
-  subsingleton_of_zero_eq_one
-    (by rw [← f.map_zero, Subsingleton.elim (0 : R) 1, f.map_one])
-
 /-- **A module over the zero ring is the zero module**, stated for the carrier of an object of
 `ModuleCat`, which is the shape in which the sections of a sheaf of modules appear. -/
 theorem subsingleton_moduleCat {R : Type v} [Ring R] [Subsingleton R] (M : ModuleCat.{w} R) :
@@ -446,7 +438,7 @@ theorem subsingleton_sections_firstOrderThickening (B : CrystallineThickening S)
     (hB : Subsingleton ((structureSheaf S).obj.obj (op B))) :
     Subsingleton ((structureSheaf S).obj.obj (op (firstOrderThickeningCrysObject S B))) :=
   have := hB
-  subsingleton_of_ringHom ((structureSheaf S).obj.map (firstOrderThickeningCrysP₀ S B).op).hom
+  ((structureSheaf S).obj.map (firstOrderThickeningCrysP₀ S B).op).hom.codomain_trivial
 
 /-- **The sections of a crystal over an object of `Cris(X/S)` whose section ring is the zero ring
 form the zero module**, being a module over that ring. -/

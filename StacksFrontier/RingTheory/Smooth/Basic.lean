@@ -157,7 +157,7 @@ theorem finitePresentation_and_lifting_iff_smooth {R : Type u} {S : Type v} [Com
       Ideal.Quotient.lift_surjective_of_surjective _ _ hf
     have sqz : RingHom.ker f.kerSquareLift.toRingHom ^ 2 = ⊥ := by
       rw [AlgHom.ker_kerSquareLift, Ideal.cotangentIdeal_square]
-    dsimp only [AlgHom.toRingHom_eq_coe, RingHom.ker_coe_toRingHom] at sqz
+    dsimp only [AlgHom.toRingHom_eq_coe] at sqz
     obtain ⟨g, hg⟩ := exists_lift_of_uLift
       (B := MvPolynomial (Fin n) R ⧸ RingHom.ker f.toRingHom ^ 2)
       (fun I hI g ↦ H (ULift.{w} _) I hI g) _ sqz

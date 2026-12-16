@@ -203,7 +203,7 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
   let t₀ : A.diagram.obj k ⟶ YZ := A.diagram.map a ≫ t
   -- the stages above `a₀`
   let I' := ↥(Set.Ici a₀)
-  let : Nonempty I' := Stacks.Order.nonempty_Ici a₀
+  let : Nonempty I' := Set.nonempty_Ici_subtype (a := a₀)
   let : IsDirected I' (· ≤ ·) := Stacks.Order.isDirected_Ici a₀
   let ι : I'ᵒᵖ ⥤ A.Iᵒᵖ := (laterStages a₀).monotone.functor.op
   have hι : ι.Initial := by

@@ -725,7 +725,7 @@ private lemma maximalAmongPrimesAvoiding_of_quotientEquiv
     have hsprime : s.IsPrime := by
       let : r.IsPrime := hrprime
       dsimp [s]
-      exact Ideal.comap_isPrime φ r
+      exact Ideal.comap_isPrime r φ
     have hqle : q ≤ s := Ideal.map_le_iff_le_comap.mp (by rwa [hq'])
     have hJnot : ¬ J ≤ s := fun hle => hrnot (by rw [hI]; exact Ideal.map_le_iff_le_comap.mpr hle)
     have hsEq : s = q := hmax.2 s hsprime hqle hJnot
@@ -994,7 +994,7 @@ public theorem exists_isClosedPointAwayFrom_completedAway_comap_of_isAdic
     let I_hat := I_f.map (algebraMap (Localization.Away f) A_f)
     let J_hat' := J_f.map (algebraMap B_loc (CompletedAway J (φ f)))
     let p' := q'.comap ψ
-    have hpprime : p'.IsPrime := Ideal.comap_isPrime ψ q'
+    have hpprime : p'.IsPrime := Ideal.comap_isPrime q' ψ
     refine ⟨hpprime, ?_⟩
     refine ⟨hqprimeClosed, ?_⟩
     let : TopologicalSpace A_f := I_hat.adicTopology

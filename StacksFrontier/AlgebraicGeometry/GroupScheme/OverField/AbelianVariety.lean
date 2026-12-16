@@ -91,7 +91,7 @@ instance isAbelianVariety_pullbackObj (A : Over (Spec (.of k))) [GrpObj A]
     inferInstanceAs (IsProper (pullback.snd A.hom g))
   have hgeom : GeometricallyIntegral ((Over.pullback g).obj A).hom :=
     inferInstanceAs (GeometricallyIntegral (pullback.snd A.hom g))
-  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk))
+  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk hint))
 
 end AlgebraicGeometry
 

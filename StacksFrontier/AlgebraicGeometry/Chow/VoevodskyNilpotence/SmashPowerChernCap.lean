@@ -160,6 +160,7 @@ variable {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteT
 
 /-- `Spec k` is a variety over `k`. -/
 instance isVariety_id_spec : IsVariety k (𝟙 (Spec (.of k))) where
+  toIsIntegral := inferInstance
 
 /-- Over an algebraically closed field, the `n`-fold fibre power of a variety of dimension `d`
 is a variety of dimension `n d`. -/
@@ -384,6 +385,7 @@ theorem smashPointDifference_cycle_eq_iteratedChernCapOnChow [IsAlgClosed k] [Is
           invCap (fieldChowSituation k) (smashPointDifference k f x x' hx hx' n).Y.hom
             ((Scheme.Modules.pullback (smashProjection k f x x' hx hx' n i)).obj L)).length :
               ℤ))) := by
+  have := (‹IsVariety k f›).toIsIntegral
   have hdimX : schemeDeltaDimension (fieldChowSituation k) f ≤ (((0 : ℤ) + 1 : ℤ) : EInt) := by
     rw [zero_add, schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq f
       (n := 1) (by rw [hdim]; rfl)]

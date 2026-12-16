@@ -49,12 +49,10 @@ universe u
 
 namespace AlgebraicGeometry
 
--- In this import closure two global instances make unrelated searches time out: every
--- `IsIntegral Y` goal is sent through `IsVariety.toIsIntegral` over all fields and morphisms, and
+-- In this import closure a global instance makes unrelated searches costly:
 -- `Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion` matches every `IsIso` of a stalk
--- map and asks for `IsIntegral`. Neither is used here.
-attribute [-instance] AlgebraicGeometry.IsVariety.toIsIntegral
-  Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion
+-- map and asks for `IsIntegral`. It is not used here.
+attribute [-instance] Stacks.Chow.isIso_stalkMap_of_isDominant_of_isPreimmersion
 
 /-- The Krull dimension of a nontrivial finite type algebra over a field bounds below its
 transcendence degree, by Noether normalization. -/

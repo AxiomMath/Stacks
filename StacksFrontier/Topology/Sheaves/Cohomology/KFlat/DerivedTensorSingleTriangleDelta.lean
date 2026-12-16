@@ -122,14 +122,6 @@ private theorem Ψcoch_zero {K L : CochainComplex B ℤ} {n : ℤ} :
   simp only [Cochain.zero_v, Functor.map_zero, zero_comp, smul_zero, Cochain.zero_v]
   exact comp_zero.symm
 
-/-- The first summand of a mapping cone is killed by the projection to the third term of the
-short complex. -/
-private theorem inl_v_descShortComplex_f (S' : ShortComplex (CochainComplex D ℤ)) (p q : ℤ)
-    (h : p + (-1) = q) :
-    (CochainComplex.mappingCone.inl S'.f).v p q h ≫
-      (CochainComplex.mappingCone.descShortComplex S').f q = 0 := by
-  simp [CochainComplex.mappingCone.descShortComplex]
-
 /-- **The cone comparison `Tot(F(G, cone φ)) ≅ cone(Tot(F(G, φ)))` is compatible with the
 projections onto the third term** of a short complex. -/
 public theorem map_descShortComplex_eq_bifunctorMappingConeIso
@@ -158,8 +150,9 @@ public theorem map_descShortComplex_eq_bifunctorMappingConeIso
       rw [Ψcoch_ofHom, Cochain.ofHom_v]
     rw [e1, ← Cochain.comp_v _ _ (add_zero (-1)) (n + 1) n n (by omega) (by omega),
       ← Ψcoch_comp, hinl, Ψcoch_zero, Cochain.zero_v]
-    exact (inl_v_descShortComplex_f (S.map ((F.map₂HomologicalComplex (ComplexShape.up ℤ)
-      (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj G)) (n + 1) n (by omega)).symm
+    exact (CochainComplex.mappingCone.inl_v_descShortComplex_f
+      (S.map ((F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
+        (ComplexShape.up ℤ)).obj G)) (n + 1) n (by omega)).symm
   · rw [HomologicalComplex.comp_f, ← Category.assoc]
     simp only [bifunctorMappingConeIso]
     rw [CochainComplex.mappingCone.inr_f_desc_f, ← HomologicalComplex.comp_f,

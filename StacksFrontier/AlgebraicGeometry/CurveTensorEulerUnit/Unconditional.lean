@@ -54,6 +54,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **[Stacks, Tag 0AYV], with no hypothesis.** Let `k` be a field, let `X` be a proper curve
 over `k` with generic point `ξ`, let `ℰ` be finite locally free of rank `n` and let `ℱ` be
 coherent. Then

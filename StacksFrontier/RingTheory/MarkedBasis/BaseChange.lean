@@ -97,7 +97,8 @@ variable {C C' : Type u} [CommRing C] [Algebra R C] [CommRing C'] [Algebra R C']
 `C' ⊗[R] A` by the extended ideal, for every `R`-algebra map `C → C'`. -/
 theorem bijective_markedMap_map {J : Ideal (C ⊗[R] A)} (hJ : Function.Bijective (markedMap W C J))
     (φ : C →ₐ[R] C') :
-    Function.Bijective (markedMap W C' (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A)))) := by
+    Function.Bijective (markedMap W C'
+      (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A))) := by
   have hJD : chartIdeal C (chartDataOfIdeal J hJ) = J :=
     congrArg Subtype.val ((chartDataEquiv (W := W) C).apply_symm_apply ⟨J, hJ⟩)
   rw [← hJD, map_chartIdeal]
@@ -105,7 +106,8 @@ theorem bijective_markedMap_map {J : Ideal (C ⊗[R] A)} (hJ : Function.Bijectiv
 
 /-- The map `(C ⊗[R] A) ⧸ J → (C' ⊗[R] A) ⧸ J'` induced by an `R`-algebra map `C → C'`. -/
 def quotMap (φ : C →ₐ[R] C') (J : Ideal (C ⊗[R] A)) :
-    (C ⊗[R] A) ⧸ J →ₐ[R] (C' ⊗[R] A) ⧸ J.map (Algebra.TensorProduct.map φ (AlgHom.id R A)) :=
+    (C ⊗[R] A) ⧸ J →ₐ[R]
+      (C' ⊗[R] A) ⧸ J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A) :=
   Ideal.quotientMapₐ _ (Algebra.TensorProduct.map φ (AlgHom.id R A)) Ideal.le_comap_map
 
 /-- `quotMap` on classes. -/
@@ -124,20 +126,24 @@ theorem quotMap_smul (φ : C →ₐ[R] C') (J : Ideal (C ⊗[R] A)) (c : C) (q :
 /-- `quotMap` is compatible with the marked maps. -/
 theorem quotMap_markedMap (φ : C →ₐ[R] C') (J : Ideal (C ⊗[R] A)) (c : Fin d → C) :
     quotMap φ J (markedMap W C J c) =
-      markedMap W C' (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A))) (fun l ↦ φ (c l)) := by
+      markedMap W C' (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A))
+        (fun l ↦ φ (c l)) := by
   simp only [markedMap, LinearMap.coe_mk, AddHom.coe_mk, map_sum, quotMap_mk,
     Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
 
 /-- The classes of the elements `c' ⊗ a` span the base-changed quotient over `C'`, being
 `c'`-multiples of images of classes from `C ⊗[R] A`. -/
 theorem mem_span_range_quotMap (φ : C →ₐ[R] C') (J : Ideal (C ⊗[R] A))
-    (z : (C' ⊗[R] A) ⧸ J.map (Algebra.TensorProduct.map φ (AlgHom.id R A))) :
+    (z : (C' ⊗[R] A) ⧸
+      J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A)) :
     z ∈ Submodule.span C' (Set.range (quotMap φ J)) := by
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective z
   induction y using TensorProduct.inductionOn with
   | add x y hx hy => rw [map_add]; exact add_mem hx hy
   | tmul c' a =>
-    have : Ideal.Quotient.mk (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A))) (c' ⊗ₜ[R] a) =
+    have : Ideal.Quotient.mk
+          (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A))
+          (c' ⊗ₜ[R] a) =
         c' • quotMap φ J (Ideal.Quotient.mk J ((1 : C) ⊗ₜ a)) := by
       rw [quotMap_mk, Algebra.TensorProduct.map_tmul, map_one, AlgHom.id_apply,
         Algebra.smul_def]
@@ -151,9 +157,11 @@ multiplies `(C ⊗[R] A) ⧸ J` into the span of the marked elements, then its i
 multiplies the base-changed quotient into the span of the marked elements. -/
 theorem smul_mem_range_markedMap_map {J : Ideal (C ⊗[R] A)} {f : C}
     (hf : ∀ q : (C ⊗[R] A) ⧸ J, f • q ∈ LinearMap.range (markedMap W C J)) (φ : C →ₐ[R] C')
-    (z : (C' ⊗[R] A) ⧸ J.map (Algebra.TensorProduct.map φ (AlgHom.id R A))) :
+    (z : (C' ⊗[R] A) ⧸
+      J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A)) :
     φ f • z ∈
-      LinearMap.range (markedMap W C' (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A)))) := by
+      LinearMap.range (markedMap W C'
+        (J.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : C ⊗[R] A →+* C' ⊗[R] A))) := by
   induction mem_span_range_quotMap φ J z using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨q, rfl⟩ := hx
@@ -196,13 +204,15 @@ theorem fibreLift_map (J : Ideal (C ⊗[R] A)) (y : C ⊗[R] A) :
 with the tensor product. -/
 def fibreComparison (J : Ideal (C ⊗[R] A)) :
     (K ⊗[R] A) ⧸
-        J.map (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A)) →+*
+        J.map (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A) :
+          C ⊗[R] A →+* K ⊗[R] A) →+*
       K ⊗[C] ((C ⊗[R] A) ⧸ J) :=
   Ideal.Quotient.lift _ (fibreLift J).toRingHom <| by
     intro x hx
     refine (Ideal.map_le_iff_le_comap.mpr ?_ : _ ≤ RingHom.ker (fibreLift (K := K) J).toRingHom) hx
     intro y hy
-    change fibreLift J _ = 0
+    change fibreLift J
+      (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A) y) = 0
     rw [fibreLift_map, Ideal.Quotient.eq_zero_iff_mem.mpr hy, tmul_zero]
 
 /-- `fibreComparison` on the images of classes from `(C ⊗[R] A) ⧸ J`. -/
@@ -214,7 +224,8 @@ theorem fibreComparison_quotMap (J : Ideal (C ⊗[R] A)) (q : (C ⊗[R] A) ⧸ J
 /-- `fibreComparison` is `K`-linear. -/
 theorem fibreComparison_smul (J : Ideal (C ⊗[R] A)) (k : K)
     (z : (K ⊗[R] A) ⧸
-      J.map (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A))) :
+      J.map (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A) :
+        C ⊗[R] A →+* K ⊗[R] A)) :
     fibreComparison J (k • z) = k • fibreComparison J z := by
   rw [Algebra.smul_def, map_mul, Algebra.smul_def]
   congr 1
@@ -240,7 +251,8 @@ into the `C`-span of the marked elements. -/
 theorem exists_smul_mem_range_of_surjective {J : Ideal (C ⊗[R] A)}
     [Module.Finite C ((C ⊗[R] A) ⧸ J)]
     (hK : Function.Surjective (markedMap W K
-      (J.map (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A))))) :
+      (J.map (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R C K) (AlgHom.id R A) :
+        C ⊗[R] A →+* K ⊗[R] A)))) :
     ∃ f : C, algebraMap C K f ≠ 0 ∧
       ∀ q : (C ⊗[R] A) ⧸ J, f • q ∈ LinearMap.range (markedMap W C J) := by
   set N := LinearMap.range (markedMap W C J)

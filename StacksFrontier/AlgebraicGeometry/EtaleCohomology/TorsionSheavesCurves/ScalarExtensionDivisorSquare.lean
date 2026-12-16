@@ -39,6 +39,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec
 
 /-- A curve over `k`, extended to `k'`, is integral. -/
 instance isIntegral_scalarExtension' [IsCurve k g] : IsIntegral (scalarExtension k k' g) :=
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   isIntegral_scalarExtension k k' g
 
 /-- The extension `X_{k'} ⟶ Spec k'` of a curve over `k` is a curve over `k'`. -/
@@ -69,6 +70,10 @@ instance isLocallyNoetherian_scalarExtension :
 local instance isLocallyNoetherian_etale_left' {Y : Scheme.{u}} [IsLocallyNoetherian Y]
     (U : Y.Etale) : IsLocallyNoetherian U.left :=
   isLocallyNoetherian_etale_left Y U
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 omit [IsAlgClosed k] [Smooth g] in
 include g in

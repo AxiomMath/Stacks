@@ -171,7 +171,7 @@ theorem smallBaseChangeSharp_comp_etaleRestrictionRingMap :
           (etaleRestrictionSharp B S hS (selfFibreDiagonal B S hS f)
             (isEtale_selfFibreDiagonal B S hS f het)) =
       diagonalChartSharp B S hS f het hsep :=
-  Sheaf.hom_ext (smallBaseChangeSharp_counit B S hS (selfFibreDiagonal B S hS f)
+  (smallBaseChangeSharp_counit B S hS (selfFibreDiagonal B S hS f)
     (isEtale_selfFibreDiagonal B S hS f het)
     (relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).symm
 

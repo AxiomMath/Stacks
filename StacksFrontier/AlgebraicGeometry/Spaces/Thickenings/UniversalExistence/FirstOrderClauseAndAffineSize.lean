@@ -391,10 +391,10 @@ private lemma universal_extension_lift_of_squareZero_surjection
     (P : Algebra.Extension.{u} R S)
     (hP : P.IsUniversalFirstOrderThickening)
     (f : T →ₐ[R] S) (hf : Function.Surjective f)
-    (hI : RingHom.ker f ^ 2 = ⊥) :
+    (hI : RingHom.ker (f : T →+* S) ^ 2 = ⊥) :
     ∃ c : P.Ring →ₐ[R] T,
       f.comp c = IsScalarTower.toAlgHom R P.Ring S := by
-  let I : Ideal T := RingHom.ker f
+  let I : Ideal T := RingHom.ker (f : T →+* S)
   let e := Ideal.quotientKerAlgEquivOfSurjective hf
   obtain ⟨c, hc, _⟩ := hP.existsUnique_lift I hI e.symm.toAlgHom
   refine ⟨c, ?_⟩
@@ -402,7 +402,7 @@ private lemma universal_extension_lift_of_squareZero_surjection
   intro x
   have h := congrArg (fun k : P.Ring →ₐ[R] T ⧸ I => e (k x)) hc
   change (Ideal.quotientKerAlgEquivOfSurjective hf)
-      ((Ideal.Quotient.mk (RingHom.ker f)) (c x)) =
+      ((Ideal.Quotient.mk (RingHom.ker (f : T →+* S))) (c x)) =
     (Ideal.quotientKerAlgEquivOfSurjective hf)
       ((Ideal.quotientKerAlgEquivOfSurjective hf).symm
         ((IsScalarTower.toAlgHom R P.Ring S) x)) at h
@@ -423,7 +423,7 @@ private lemma ker_comp_subalgebra_val_sq_eq_bot
       (RingHom.ker (g.comp (Subalgebra.val A).toRingHom))) ^ 2 := by
     rw [← Ideal.map_pow]
     exact Ideal.mem_map_of_mem (Subalgebra.val A).toRingHom hx
-  have hm' := (pow_le_pow_left' hmap 2) hm
+  have hm' := (pow_le_pow_left hmap 2) hm
   rw [hg] at hm'
   exact Subtype.val_injective (Ideal.mem_bot.mp hm')
 
@@ -447,7 +447,7 @@ private lemma cardinalMk_universalExtension_le_max
     intro s
     refine ⟨⟨P.σ s, Algebra.subset_adjoin (Set.mem_range_self s)⟩, ?_⟩
     simp [f]
-  have hI : RingHom.ker f ^ 2 = ⊥ :=
+  have hI : RingHom.ker (f : A →+* S) ^ 2 = ⊥ :=
     ker_comp_subalgebra_val_sq_eq_bot A (algebraMap P.Ring S) hP.ker_sq_eq_bot
   obtain ⟨c, hfc⟩ := universal_extension_lift_of_squareZero_surjection P hP f hf hI
   have hsurj : Function.Surjective (Subalgebra.val A) := by
@@ -459,7 +459,7 @@ private lemma cardinalMk_universalExtension_le_max
       apply AlgHom.ext
       intro x
       apply eP.injective
-      change eP ((Ideal.Quotient.mk (RingHom.ker b)) (d x)) =
+      change eP ((Ideal.Quotient.mk (RingHom.ker (b : P.Ring →+* S))) (d x)) =
         eP (eP.symm (b x))
       rw [Ideal.quotientKerAlgEquivOfSurjective_mk, AlgEquiv.apply_symm_apply]
       exact congrArg (fun k : P.Ring →ₐ[R] S => k x) hd

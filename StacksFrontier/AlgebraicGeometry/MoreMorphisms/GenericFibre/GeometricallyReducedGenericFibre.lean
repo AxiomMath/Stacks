@@ -375,8 +375,8 @@ private theorem isPurelyInseparable_residueFieldMap_specMap
     apply eQ.injective
     have heval := congrArg (fun g => g (eP a)) hbridge'
     have heval' : eQ.toRingHom (((Spec.map f).residueFieldMap z).hom a) = idealMap (eP a) := by
-      simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using heval
+      simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+        using heval
     change eQ.toRingHom (((Spec.map f).residueFieldMap z).hom a) =
       eQ.toRingHom (eQ.symm.toRingHom (idealMap (eP.toRingHom a)))
     exact heval'.trans (eQ.apply_symm_apply (idealMap (eP a))).symm

@@ -176,6 +176,10 @@ theorem not_constant_relativeFrobenius_curve {k : Type u} [Field k] (p : ℕ) [F
   rw [IsCurve.topologicalKrullDim_eq_one pX] at hle
   norm_num at hle
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The relative Frobenius of a curve carries the generic point to the generic point.** It is
 a nonconstant morphism of curves over the field. -/
 theorem map_genericPoint_relativeFrobenius_curve {k : Type u} [Field k] (p : ℕ) [Fact p.Prime]

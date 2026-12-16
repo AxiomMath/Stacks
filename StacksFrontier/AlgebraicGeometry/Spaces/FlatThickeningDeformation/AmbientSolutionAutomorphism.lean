@@ -294,7 +294,6 @@ theorem exists_ambientSolutionIso_eq {D E : Deformation f}
   have := isIso_of_isIso_smallEtaleRingedToposHom k
   exact ⟨_, ambientSolutionIso_eq_of_twoIso hZ { hom := asIso k, hom_f' := hf, compat := hi } σ t⟩
 
-set_option maxHeartbeats 800000 in
 -- elaborating the `MulEquiv.ofBijective` term over `Aut D` and its solution groupoid is heavy
 /-- **The automorphism group of a flat deformation is the automorphism group of its solution**:
 an automorphism `φ : X' ⟶ X'` over `Y'` reducing to the identity on `X' ×_{Y'} Y` (an element

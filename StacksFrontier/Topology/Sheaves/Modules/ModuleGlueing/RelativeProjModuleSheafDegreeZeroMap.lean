@@ -330,16 +330,6 @@ public theorem degreeZeroSectionHom_apply (W : s.base.affineOpens)
     (m : (ℳ.piece 0).val.obj (op W.val)) :
     (degreeZeroSectionHom ℳ W).hom m = degreeZeroSection ℳ W m := rfl
 
-/-- An isomorphism of modules cancels its inverse on elements. -/
-public theorem iso_hom_inv_apply {R : Type u} [Ring R] {X Y : ModuleCat.{u} R} (e : X ≅ Y)
-    (y : Y) : e.hom.hom (e.inv.hom y) = y :=
-  congrArg (fun k : Y ⟶ Y => k.hom y) e.inv_hom_id
-
-/-- An isomorphism of modules cancels its forward map on elements. -/
-private theorem iso_inv_hom_apply {R : Type u} [Ring R] {X Y : ModuleCat.{u} R} (e : X ≅ Y)
-    (x : X) : e.inv.hom (e.hom.hom x) = x :=
-  congrArg (fun k : X ⟶ X => k.hom x) e.hom_inv_id
-
 /-- Two successive restrictions of a section of a sheaf of modules are one restriction. -/
 private theorem map_map_le {X : Scheme.{u}} (M : X.Modules) {A B C : X.Opens} (hAB : A ≤ B)
     (hBC : B ≤ C) (x : ToType (M.val.obj (op C))) :
@@ -378,7 +368,7 @@ public theorem degreeZeroSection_restrict {W W' : s.base.affineOpens} (h : W'.va
       (op (relativeProjToBase s ⁻¹ᵁ W'.val))).hom t) (hres.trans
         ((congrArg (((Scheme.Modules.pushforward (relativeProjChart s W)).obj
           (moduleChart ℳ W)).val.restrictₛₗ (homOfLE hle).op)
-          (iso_hom_inv_apply ((modulesDirectedGlueData ℳ).chartSectionsIso W hV)
+          (ModuleCat.hom_inv_apply ((modulesDirectedGlueData ℳ).chartSectionsIso W hV)
             (degreeZeroChartSection ℳ W m))).trans hstep))).trans ?_
     refine (modulePushforwardMap_degreeZeroToGlobalSections (ℳ := ℳ) (W := W') (W' := W) h
       (V := relativeProjToBase s ⁻¹ᵁ W'.val) (degreeZeroSectionElem ℳ W.val m)).trans ?_
@@ -387,7 +377,8 @@ public theorem degreeZeroSection_restrict {W W' : s.base.affineOpens} (h : W'.va
         (Subtype.ext ?_)
     exact sectionModuleRestrict_of ℳ h m
   exact (congrArg (fun y => ((modulesDirectedGlueData ℳ).chartSectionsIso W' hV').inv.hom y)
-    key).symm.trans (iso_inv_hom_apply ((modulesDirectedGlueData ℳ).chartSectionsIso W' hV') z)
+    key).symm.trans
+      (ModuleCat.inv_hom_apply ((modulesDirectedGlueData ℳ).chartSectionsIso W' hV') z)
 
 /-- **Read on the chart over `W`, the section `m / 1` of `ℳ̃` is the global section `m / 1`** of
 the sheaf attached to the graded module of sections of `ℳ` over `W`. -/
@@ -396,7 +387,7 @@ public theorem chartSectionsIso_hom_degreeZeroSection (W : s.base.affineOpens)
     ((modulesDirectedGlueData ℳ).chartSectionsIso W
         (preimage_le_opensRange_relativeProjChart W)).hom.hom (degreeZeroSection ℳ W m) =
       degreeZeroChartSection ℳ W m :=
-  iso_hom_inv_apply _ _
+  ModuleCat.hom_inv_apply _ _
 
 /-- The affine opens of the base, as a family of opens, form a basis of its topology. -/
 public theorem isBasis_range_affineOpens :

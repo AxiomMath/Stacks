@@ -54,7 +54,7 @@ theorem contraction_hom_app_val_app
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{w} K L).obj R'')
     {χ : R ⟶ (H.sheafPushforwardContinuous RingCat.{w} J L).obj R''} (e : H ≅ F ⋙ G)
-    (he : SheafOfModules.comparisonComp φ ψ ≫
+    (he : SheafOfModules.pushforwardCompHom φ ψ ≫
       (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{w} J L).app R'' = χ)
     (M : SheafOfModules.{w} R'') (W : C) (s : M.val.obj (op (G.obj (F.obj W))))
     {c : H.obj W ⟶ G.obj (F.obj W)} (hc : e.hom.app W = c) :
@@ -107,7 +107,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSit
 /-- **The contraction of the two base-change direct images.** Base change of charts along `g`
 followed by base change along `h`, and base change along `h ≫ g`, give the same direct image of
 modules: the two structure maps compose by
-`AlgebraicGeometry.Space.smallBaseChangeSharp_comparisonComp` over the comparison
+`AlgebraicGeometry.Space.smallBaseChangeSharp_pushforwardCompHom` over the comparison
 `AlgebraicGeometry.Space.smallBaseChangeChartCompIso` of the two base changes. -/
 noncomputable abbrev smallBaseChangeChartPushforwardCompIso :
     smallBaseChangeModulePushforward.{u, u} B S hS h hreph ⋙
@@ -117,7 +117,7 @@ noncomputable abbrev smallBaseChangeChartPushforwardCompIso :
       (smallBaseChangeSharp B S hS h hreph) ≪≫
     SheafOfModules.pushforwardCongr₂.{u} _
       (smallBaseChangeChartCompIso B S hS h g hreph hrepg hrephg)
-      (smallBaseChangeSharp_comparisonComp B S hS h g hreph hrepg hrephg)
+      (smallBaseChangeSharp_pushforwardCompHom B S hS h g hreph hrepg hrephg)
 
 /-! ### The composition coherence -/
 
@@ -161,7 +161,7 @@ theorem chartIso_comp_contraction_val_app (N : Modules.{u, u} B S hS D.obj D.pro
   have key := Stacks.ChartPushforwardContraction.contraction_hom_app_val_app
     (smallBaseChangeSharp B S hS g hrepg) (smallBaseChangeSharp B S hS h hreph)
     (smallBaseChangeChartCompIso B S hS h g hreph hrepg hrephg)
-    (smallBaseChangeSharp_comparisonComp B S hS h g hreph hrepg hrephg)
+    (smallBaseChangeSharp_pushforwardCompHom B S hS h g hreph hrepg hrephg)
     N V
     (chartModProj B S hS h hreph N ((smallBaseChange B S hS g hrepg).obj V)
       (chartModProj B S hS g hrepg ((modulePushforward B S hS h).obj N) V x))

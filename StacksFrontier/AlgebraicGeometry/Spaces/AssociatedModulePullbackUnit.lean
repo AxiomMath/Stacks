@@ -1,6 +1,6 @@
 module
 
-public import StacksFrontier.AlgebraicGeometry.Descent.AssociatedModulePullback
+public import StacksFrontier.AlgebraicGeometry.Descent.AssociatedModulePullbackUnit
 public import StacksFrontier.AlgebraicGeometry.Descent.AssociatedModule.SmallEtaleMorphismBaseChange
 
 /-!
@@ -31,13 +31,13 @@ scheme-level comparison `r^♯` to the small étale comparison `ε_a^♯`.
   the comparison of the two left adjoints.**  This is the handle on a comparison built by
   `CategoryTheory.Adjunction.leftAdjointUniq`: it cannot describe its own values, but a composite
   out of it has a computable transpose.
-* `SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp_map`,
-  `SheafOfModules.unitToPushforwardObjUnit_comp_natTrans` and
-  `SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr`: the three ways the structure
-  comparison at the unit module meets the three constructions
-  `SheafOfModules.pushforwardComp`, `SheafOfModules.pushforwardNatTrans` and
-  `SheafOfModules.pushforwardCongr` that `SheafOfModules.pullbackSquareIso` is assembled from.
-  Each holds on sections.
+* `SheafOfModules.unitToPushforwardObjUnit_comp_natTrans` and
+  `SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr`: how the structure comparison
+  at the unit module meets `SheafOfModules.pushforwardNatTrans` and
+  `SheafOfModules.pushforwardCongr`, two of the three constructions that
+  `SheafOfModules.pullbackSquareIso` is assembled from; for the third,
+  `SheafOfModules.pushforwardComp`, this is
+  `SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp`. Each holds on sections.
 * `SheafOfModules.pullbackSquareIso_hom_app_unit`: **the comparison of the two composite
   pullbacks is compatible with the canonical maps out of the pullback of the unit module.**
 * `AlgebraicGeometry.SmallEtale.pullbackObjUnitToUnit_associatedModuleBaseChangeIso`: that
@@ -105,18 +105,6 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {G : D ⥤ E} [F.IsContinuous J K] [G.IsContinuous K L] [(F ⋙ G).IsContinuous J L]
   {R : Sheaf J RingCat.{u}} {R' : Sheaf K RingCat.{u}} {R'' : Sheaf L RingCat.{u}}
 
-/-- **The structure comparison of a composite of two morphisms of ringed sites, read at the unit
-module, is the composite of the two structure comparisons.**  The direct image along a composite
-is the composite of the direct images on the nose, so the two sides have the same type, and on
-sections both are the composite of the two maps of rings. -/
-theorem unitToPushforwardObjUnit_comparisonComp_eq_comp_map
-    (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
-    (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
-    unitToPushforwardObjUnit (comparisonComp φ ψ) =
-      unitToPushforwardObjUnit φ ≫ (pushforward φ).map (unitToPushforwardObjUnit ψ) := by
-  ext X
-  rfl
-
 /-- **The structure comparison twisted by a natural transformation of the index functors, read at
 the unit module.**  On sections both sides are the map of rings followed by restriction along the
 component of the natural transformation. -/
@@ -171,9 +159,9 @@ Both sides are morphisms out of a composite pullback, hence determined by their 
 the corresponding composite adjunction, and those transposes are the structure comparisons of the
 two composite routes; the square's hypothesis says precisely that those agree. -/
 theorem pullbackSquareIso_hom_app_unit (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) :
+      pushforwardCompHom φa φb) :
     (pullback.{u} φb).map (pullbackObjUnitToUnit φa) ≫ pullbackObjUnitToUnit φb =
       (pullbackSquareIso.{u} φa φb φc φd e he).hom.app (unit RC) ≫
         (pullback.{u} φd).map (pullbackObjUnitToUnit φc) ≫ pullbackObjUnitToUnit φd := by
@@ -193,7 +181,7 @@ theorem pullbackSquareIso_hom_app_unit (e : a ⋙ b ≅ c ⋙ d)
     pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
     Adjunction.homEquiv_naturality_right,
     pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
-  simp only [← unitToPushforwardObjUnit_comparisonComp_eq_comp_map]
+  simp only [← unitToPushforwardObjUnit_pushforwardCompHom_eq_comp]
   rw [← unitToPushforwardObjUnit_comp_pushforwardCongr he,
     unitToPushforwardObjUnit_comp_natTrans]
   rfl

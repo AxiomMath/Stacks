@@ -219,7 +219,7 @@ public theorem repr_freeToCotangentSpace (n : ℕ) (y : Fin P.variableCount → 
     (j : Fin P.variableCount) :
     (P.reductionGenerators n).cotangentSpaceBasis.repr (P.freeToCotangentSpace n y) j
       = algebraMap B.carrier (B.reductionPow n) (y j) := by
-  simp [freeToCotangentSpace, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [freeToCotangentSpace, Finsupp.single_apply]
 
 /-- `⨁ᵢ B dxᵢ → ⨁ᵢ Bₙ dxᵢ` is surjective, because `B → Bₙ` is. -/
 public theorem surjective_freeToCotangentSpace (n : ℕ) :
@@ -247,7 +247,7 @@ public theorem ker_freeToCotangentSpace (n : ℕ) :
   ext y
   rw [LinearMap.mem_ker, ← (P.reductionGenerators n).cotangentSpaceBasis.repr.map_eq_zero_iff,
     DFunLike.ext_iff]
-  simp only [P.repr_freeToCotangentSpace, hmem, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [P.repr_freeToCotangentSpace, hmem, FunLike.coe_zero, Pi.zero_apply]
   constructor
   · exact mem_smul_top_of_forall_mem
   · intro h j

@@ -399,7 +399,8 @@ theorem exists_sum_smul_eq_of_flat {R : Type u} {M : Type v} {N : Type w}
     ∃ (n : ℕ) (f : Fin n → Module.Dual R M) (b : Fin n → N), ∀ x, ∑ i, f i x • b i = q x := by
   classical
   obtain ⟨n, a, y, h⟩ := Module.Flat.exists_factorization_of_finitePresentation q
-  refine ⟨n, fun i => (Finsupp.lapply i).comp a, fun i => y (Finsupp.single i 1), fun x => ?_⟩
+  refine ⟨n, fun i => (FunLike.evalLinearMap R (Fin n →₀ R) i).comp a,
+    fun i => y (Finsupp.single i 1), fun x => ?_⟩
   change ∑ i, a x i • y (Finsupp.single i 1) = q x
   simp_rw [← y.map_smul]
   rw [← map_sum, h]

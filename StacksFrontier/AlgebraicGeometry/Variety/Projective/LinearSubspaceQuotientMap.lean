@@ -136,9 +136,9 @@ private theorem mem_range_quotientMap_of_ker_le (p : projectiveSpaceOfModule k V
   have hcomap : (p.asHomogeneousIdeal.map (quotientGradedHom k V W)).comap
       (quotientGradedHom k V W) = p.asHomogeneousIdeal := by
     refine HomogeneousIdeal.ext ?_
-    rw [HomogeneousIdeal.toIdeal_comap, HomogeneousIdeal.toIdeal_map,
-      Ideal.comap_map_of_surjective _ hsurj, sup_eq_left]
-    exact hker
+    rw [HomogeneousIdeal.toIdeal_comap, HomogeneousIdeal.toIdeal_map]
+    exact (Ideal.comap_map_of_surjective' (quotientGradedHom k V W).toRingHom hsurj _).trans
+      (sup_eq_left.mpr hker)
   have hrel : ¬ irrelevant (fun n => SymPow.symmetricPower n k (V ⧸ W)) ≤
       p.asHomogeneousIdeal.map (quotientGradedHom k V W) := by
     intro hle

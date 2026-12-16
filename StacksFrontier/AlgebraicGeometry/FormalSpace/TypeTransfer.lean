@@ -450,7 +450,7 @@ private theorem isAdic_of_isIdealOfDefinition_of_isPreAdic {R : Type u} [CommRin
   refine Ideal.isOpen_of_isOpen_subideal (U := K ^ (m * n)) ?_
     ((isAdic_iff.mp hKadic).1 (m * n))
   rw [pow_mul]
-  exact pow_le_pow_left' (show K ^ m ≤ I from fun _ hx ↦ hm hx) n
+  exact pow_le_pow_left (show K ^ m ≤ I from fun _ hx ↦ hm hx) n
 
 /-! ### Stacks 0AKS, 0GXR, 0GXS, 0AKT and 0AKW -/
 

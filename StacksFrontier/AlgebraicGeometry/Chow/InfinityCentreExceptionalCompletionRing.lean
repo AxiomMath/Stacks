@@ -927,7 +927,7 @@ theorem centreChartRestrict_comp_exceptionalChartGradedHom {V : X.affineOpens} (
         (Stacks.ProjectiveCompletion.sectionRingEquiv
           (isAffineOpen_centrePreimage i U)).symm.toRingHom := by
     refine SymmetricAlgebra.ringHom_ext (fun s => ?_) (fun n => ?_)
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       rw [exceptionalChartSymEquiv_algebraMap,
         Stacks.SymTwistChart.symSectionRingEquiv_symm_algebraMap _ _
           (isAffineOpen_centrePreimage i U) s,
@@ -935,7 +935,7 @@ theorem centreChartRestrict_comp_exceptionalChartGradedHom {V : X.affineOpens} (
           (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).resRingHom_strHom,
         exceptionalChartRingEquiv_strHom]
       exact centreChartRestrict_algebraMap i h s
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       obtain ⟨x, hx, hκ⟩ := exists_conormalSymmetricSectionsEquiv_ι_eq i U hi
         ((Stacks.ProjectiveCompletion.sectionsSplitting
           (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle) (i ⁻¹ᵁ U.val)).p n)

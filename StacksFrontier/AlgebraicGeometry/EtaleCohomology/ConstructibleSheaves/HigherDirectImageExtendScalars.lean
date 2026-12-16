@@ -551,7 +551,7 @@ end Comparison
 
 section Constructible
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 variable (B : BigEtaleSite.{u}) (S : B.Scheme) {K A : Type} [CommRing K] [CommRing A]
@@ -581,7 +581,7 @@ end Constructible
 
 section ZeroGKW
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 variable (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [QuasiCompact f]

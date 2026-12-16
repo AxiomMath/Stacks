@@ -18,8 +18,6 @@ This is the relative form, over a fixed base, of the absolute statement
 
 ## Main results
 
-* `AlgebraicGeometry.isSeparated_of_isSeparated_source`: a morphism out of a separated scheme is
-  separated, whatever its target.
 * `AlgebraicGeometry.Scheme.IsSeparated.of_isSeparated`: a scheme separated over a separated
   scheme is separated.
 * `AlgebraicGeometry.exists_isSeparated_app_stage`: the relative statement for a cofiltered thin
@@ -95,10 +93,6 @@ section Bridge
 
 variable {X Y : Scheme.{u}}
 
-/-- A morphism out of a separated scheme is separated, whatever its target. -/
-lemma isSeparated_of_isSeparated_source (f : X ⟶ Y) [X.IsSeparated] : IsSeparated f :=
-  inferInstance
-
 /-- A scheme separated over a separated scheme is separated. -/
 lemma Scheme.IsSeparated.of_isSeparated (f : X ⟶ Y) [IsSeparated f] [Y.IsSeparated] :
     X.IsSeparated := by
@@ -134,7 +128,7 @@ private lemma isSeparated_of_iSup_preimage_eq_top (f : X ⟶ Y) {ι : Type*} (U 
           (IsOpenImmersion.lift V.ι f hrange ⁻¹ᵁ V.ι ⁻¹ᵁ U i).toScheme := by
         rw [← Scheme.Hom.comp_preimage, hgfac]
         exact h i
-      exact isSeparated_of_isSeparated_source _
+      infer_instance
   rw [← hgfac]
   infer_instance
 

@@ -173,6 +173,7 @@ theorem isIso_zeroSchemeComparison_of_hasPropertySk
   have := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree X E
   refine isIso_zeroSchemeComparison_of_isProper k fX L hL s E ((d : ℤ) - 1) (fun x _ => ?_) i
     (by omega)
+  have := (‹IsProperVariety k fX›).toIsVariety.toIsIntegral
   refine lt_of_lt_of_le ?_
     (intCast_le_sheafDepthAt_add_dimClosureAt_of_hasPropertySk k fX E d hSk hdim x)
   exact WithBotTop.coe_lt_coe.mpr (by omega)

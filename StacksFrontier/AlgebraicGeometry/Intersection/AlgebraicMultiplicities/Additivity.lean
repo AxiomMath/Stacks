@@ -177,7 +177,7 @@ theorem hilbertSamuelMultiplicity_additive_of_exact
       have hdeg : P'.degree ≤ (d : WithBot ℕ) := by
         change P'.degree.map (Nat.cast : ℕ → ℕ∞) ≤
           ((d : WithBot ℕ).map (Nat.cast : ℕ → ℕ∞)) at hdegMap
-        exact (WithBot.map_le_iff _ (fun {_ _} => Nat.cast_le)).mp hdegMap
+        exact (WithBot.map_le_map_iff _ (fun {_ _} => Nat.cast_le)).mp hdegMap
       have hz := Polynomial.coeff_eq_zero_of_degree_lt (herr.trans_le hdeg)
       simp only [coeff_sub] at hz
       linarith

@@ -184,29 +184,37 @@ public abbrev bigEtaleModulePushforward :
 `Over.map f ⊣ Over.pullback f`: the structure map of `f_{big,*}` *is* the counit of that
 adjunction read on global functions, the structure map of `f_big^*` being the identity. -/
 public theorem bigEtaleRingStructureSharp_counit :
-    Functor.whiskerRight (NatTrans.op (Over.mapPullbackAdj f).counit)
-        (BigEtaleOver.structureSheaf B S.obj S.property).obj =
-      (bigEtaleRingStructureSharp B T S f).hom ≫
-        (Over.pullback f).op.whiskerLeft
-          (Stacks.SheafOfModules.structureMap
-            (BigEtaleOver.topology B T.obj T.property)
-            (BigEtaleOver.topology B S.obj S.property) (Over.map f)
-            (BigEtaleOver.structureSheaf B S.obj S.property)).hom :=
-  rfl
+    haveI := Functor.isContinuous_comp (Over.pullback f) (Over.map f)
+      (BigEtaleOver.topology B S.obj S.property) (BigEtaleOver.topology B T.obj T.property)
+      (BigEtaleOver.topology B S.obj S.property)
+    SheafOfModules.pushforwardIdHom (BigEtaleOver.structureSheaf B S.obj S.property) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (Over.mapPullbackAdj f).counit _ _ _).app
+          (BigEtaleOver.structureSheaf B S.obj S.property) =
+      SheafOfModules.pushforwardCompHom (bigEtaleRingStructureSharp B T S f)
+        (Stacks.SheafOfModules.structureMap
+          (BigEtaleOver.topology B T.obj T.property)
+          (BigEtaleOver.topology B S.obj S.property) (Over.map f)
+          (BigEtaleOver.structureSheaf B S.obj S.property)) := by
+  ext W : 3
+  exact Category.id_comp _
 
 /-- The second compatibility of the two structure maps of `f_big` over the adjoint pair
 `Over.map f ⊣ Over.pullback f`: it is the triangle identity of that adjunction, read on global
 functions. -/
 public theorem bigEtaleRingStructureSharp_triangle :
-    (Stacks.SheafOfModules.structureMap
+    haveI := Functor.isContinuous_comp (Over.map f) (Over.pullback f)
+      (BigEtaleOver.topology B T.obj T.property) (BigEtaleOver.topology B S.obj S.property)
+      (BigEtaleOver.topology B T.obj T.property)
+    SheafOfModules.pushforwardCompHom
+        (Stacks.SheafOfModules.structureMap
           (BigEtaleOver.topology B T.obj T.property)
           (BigEtaleOver.topology B S.obj S.property) (Over.map f)
-          (BigEtaleOver.structureSheaf B S.obj S.property)).hom ≫
-        (Over.map f).op.whiskerLeft (bigEtaleRingStructureSharp B T S f).hom ≫
-          Functor.whiskerRight (NatTrans.op (Over.mapPullbackAdj f).unit)
-            (BigEtaleOver.structureSheaf B T.obj T.property).obj =
-      𝟙 (BigEtaleOver.structureSheaf B T.obj T.property).obj := by
-  refine NatTrans.ext (funext fun V => ?_)
+          (BigEtaleOver.structureSheaf B S.obj S.property))
+        (bigEtaleRingStructureSharp B T S f) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (Over.mapPullbackAdj f).unit _ _ _).app
+          (BigEtaleOver.structureSheaf B T.obj T.property) =
+      SheafOfModules.pushforwardIdHom (BigEtaleOver.structureSheaf B T.obj T.property) := by
+  ext V : 3
   have h : ((Over.map f).map ((Over.mapPullbackAdj f).unit.app V.unop)) ≫
       (Over.mapPullbackAdj f).counit.app ((Over.map f).obj V.unop) = 𝟙 _ :=
     (Over.mapPullbackAdj f).left_triangle_components _
@@ -217,7 +225,7 @@ public theorem bigEtaleRingStructureSharp_triangle :
       𝟙 _ := by
     rw [← Functor.map_comp, ← op_comp, h, CategoryTheory.op_id]
     exact (BigEtaleOver.structureSheaf B S.obj S.property).obj.map_id _
-  exact key
+  exact (Category.assoc _ _ _).trans key
 
 /-- On the big étale sites of schemes, the inverse image `f_big^* = f_big^{-1}` of sheaves of
 `𝒪`-modules of Stacks 04CC part (2) is left adjoint to the direct image `f_{big,*}`. -/
@@ -232,8 +240,7 @@ public def bigEtaleModuleInverseImageAdjunction :
       (BigEtaleOver.topology B S.obj S.property) (Over.map f)
       (BigEtaleOver.structureSheaf B S.obj S.property))
     (bigEtaleRingStructureSharp B T S f)
-    (bigEtaleRingStructureSharp_counit B T S f)
-    (bigEtaleRingStructureSharp_triangle B T S f)
+    (bigEtaleRingStructureSharp_counit B T S f) (bigEtaleRingStructureSharp_triangle B T S f)
 
 /-! ### The module form of Stacks 0759 for the big and small étale sites of schemes -/
 

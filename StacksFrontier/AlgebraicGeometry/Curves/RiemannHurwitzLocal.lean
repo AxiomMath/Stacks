@@ -269,6 +269,10 @@ theorem isClosed_map_of_isClosed (hx : IsClosed ({x} : Set X)) :
   have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace pY
   exact f.closedPoints_subset_preimage_closedPoints hx
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 include hf in
 /-- **The local rings at a closed point of a dominant morphism of smooth curves.** Both are
 discrete valuation rings, the stalk map is injective, and the residue field extension is

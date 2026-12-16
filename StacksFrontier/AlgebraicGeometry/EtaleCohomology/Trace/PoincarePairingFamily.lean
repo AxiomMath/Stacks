@@ -230,7 +230,6 @@ lemma exists_poincareCoeffacingEpi
     · have h := hprop i.M c.π i.I IP φ hφ
       rwa [show ((n + 1 : ℕ) : ℤ) = 2 - m by omega] at h
 
-set_option maxHeartbeats 400000 in
 -- elaborating the injective-resolution hypotheses and the `Γ^Gal` short exact sequences
 omit [IsCurve k f] [Smooth f] [GeometricallyConnected f] [IsAlgClosed kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)] in

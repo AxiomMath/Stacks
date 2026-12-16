@@ -103,7 +103,7 @@ subring, for any ideal of the base change lying above it. -/
 public theorem inertia_eq_inertia_baseChange
     (q : Ideal R)
     (q' : Ideal (TensorProduct (FixedPoints.subring R G) A R))
-    (hq' : q = q'.comap Algebra.TensorProduct.includeRight) :
+    (hq' : q = q'.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)) :
     let := baseChangeMulSemiringAction (G := G) (R := R) (A := A)
     q.inertia G = q'.inertia G := by
   let := baseChangeMulSemiringAction (G := G) (R := R) (A := A)
@@ -118,7 +118,8 @@ public theorem inertia_eq_inertia_baseChange
     | tmul a r =>
       rw [baseChange_smul_tmul, ← TensorProduct.tmul_sub]
       have hr : (1 : A) ⊗ₜ[FixedPoints.subring R G] (g • r - r) ∈ q' :=
-        show g • r - r ∈ q'.comap Algebra.TensorProduct.includeRight from hq' ▸ hg r
+        show g • r - r ∈ q'.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) from
+          hq' ▸ hg r
       simpa [Algebra.TensorProduct.tmul_mul_tmul] using
         q'.mul_mem_left (a ⊗ₜ[FixedPoints.subring R G] 1) hr
   · rw [hq', Ideal.mem_comap]

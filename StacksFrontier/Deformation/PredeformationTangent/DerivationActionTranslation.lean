@@ -52,13 +52,6 @@ theorem cast_symm_cancel_left {α β : Sort uT} (h : α = β) (x : α) :
   cases h
   rfl
 
-/-- Two successive casts along `h` and `h'` are the cast along `h.trans h'`. -/
-theorem cast_transitive {α β γ : Sort uT} (h : α = β) (h' : β = γ) (x : α) :
-    cast h' (cast h x) = cast (h.trans h') x := by
-  cases h
-  cases h'
-  rfl
-
 end
 
 section
@@ -190,7 +183,7 @@ theorem action_eq_add_gamma
       have h₁ := cast_symm_cancel_left (isomorphismClasses_obj 𝓕 h𝓕.cofibered
         ((squareZeroExtensionArtinian.{u, w, w} Λ k).obj W)) (classOf 𝓕 h𝓕.cofibered y)
       rwa [classOf_eq] at h₁
-    exact (cast_transitive (isomorphismClasses_obj 𝓕 h𝓕.cofibered
+    exact (cast_cast (isomorphismClasses_obj 𝓕 h𝓕.cofibered
       ((squareZeroExtensionArtinian.{u, w, w} Λ k).obj W)).symm hc.symm (toSkeleton y)).symm.trans
         (congrArg (cast hc.symm) hy)
   have hmapsk {W W' : FGModuleCat.{w} k} (f : W ⟶ W')
@@ -205,7 +198,7 @@ theorem action_eq_add_gamma
         (map_classOf 𝓕 h𝓕.cofibered ((squareZeroExtensionArtinian.{u, w, w} Λ k).map f) y y' φ))
   obtain ⟨γ, hγ⟩ := derivationMap_linear 𝓕 h𝓕 A₀ i₀ hi₀ x₀ hx₀ hS2 V hiV a
   have hγzero : cast (hW V) (a.gamma 0) = 0 :=
-    ((hγ 0).trans (cast_transitive _ _ _)).symm.trans (map_zero γ)
+    ((hγ 0).trans (cast_cast _ _ _)).symm.trans (map_zero γ)
   let P : FGModuleCat.{w} k := prodFGModule k V V
   let i₂ : V ⟶ P := FGModuleCat.ofHom (LinearMap.inr k (V : Type w) V)
   let p₁ : P ⟶ V := prodFst k V V

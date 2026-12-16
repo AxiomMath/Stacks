@@ -74,10 +74,10 @@ theorem monomial_one_dvd_iff_forall_le {d : σ →₀ ℕ} {f : MvPolynomial σ 
   · intro h n hn
     by_contra hle
     exact mem_support_iff.mp hn (by
-      rw [← coeff_modMonomial_of_not_le f hle, h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
+      rw [← coeff_modMonomial_of_not_le f hle, h, AddMonoidAlgebra.coeff_zero, zero_apply])
   · intro h
     ext n
-    rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [AddMonoidAlgebra.coeff_zero, zero_apply]
     by_cases hle : d ≤ n
     · exact coeff_modMonomial_of_le f hle
     · rw [coeff_modMonomial_of_not_le f hle]

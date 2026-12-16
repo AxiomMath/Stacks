@@ -133,6 +133,10 @@ theorem etaleAt_natCast_zpow_id_left_unit [AlgebraicGeometry.IsAbelianVariety k 
   have h14 := (etaleAt_tfae φ ((η[A]).left s)).out 1 4
   exact h14.2 ⟨hflat, hsub⟩
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- Multiplication by an integer invertible in the ground field on an abelian variety sends the
 generic point to the generic point. It is étale at the identity, hence étale on an open
 neighbourhood of it, whose image is therefore a nonempty open subset and so contains the generic

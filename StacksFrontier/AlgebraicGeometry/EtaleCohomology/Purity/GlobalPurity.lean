@@ -71,7 +71,7 @@ end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology.Purity
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-! ### Classes at zero objects -/
 

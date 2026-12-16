@@ -35,7 +35,6 @@ attribute [-instance] CochainComplex.DerivedTensor.instAdditiveModuleCatExtensio
 
 namespace ScalarDiagram
 
-set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.Bicategory
 
 attribute [local instance] HasDerivedCategory.standard

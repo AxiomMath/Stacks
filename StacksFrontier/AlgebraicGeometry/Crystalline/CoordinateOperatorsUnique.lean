@@ -140,7 +140,7 @@ the evaluation of that family at `j`.  It is `D`-linear, which is what lets it b
 `p`-adic completion. -/
 noncomputable def tensorCoordinate (b : Module.Basis ι D Omega) (j : ι) :
     (M ⊗[D] Omega) →ₗ[D] M :=
-  (Finsupp.lapply (M := M) (R := D) j).comp
+  (FunLike.evalLinearMap D (ι →₀ M) j).comp
     (TensorProduct.equivFinsuppOfBasisRight b).toLinearMap
 
 /-- The `j`-th coordinate of `x ⊗ b i` is `x` if `i = j` and `0` otherwise. -/
@@ -149,7 +149,8 @@ private theorem tensorCoordinate_tmul_basis (b : Module.Basis ι D Omega) (i j :
   rw [tensorCoordinate]
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.equivFinsuppOfBasisRight_apply_tmul, Module.Basis.repr_self,
-    Finsupp.mapRange_single, Finsupp.lapply_apply, one_smul, Finsupp.single_apply]
+    Finsupp.mapRange_single, FunLike.evalLinearMap_apply, one_smul, Finsupp.single_apply,
+    @eq_comm _ j i]
 
 /-- **The `j`-th coordinate of `x ⊗ b j` is `x`.**  Together with
 `Crystalline.tensorCoordinate_tmul_basis_of_ne` this is the one computation the uniqueness

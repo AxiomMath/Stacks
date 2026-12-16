@@ -44,7 +44,7 @@ Tag 062T]) are in `StacksFrontier.AlgebraicGeometry.Chow.AffineBundle.AffineSpac
 ## Implementation notes
 
 The ring-theoretic input, that a polynomial ring in `r` variables is standard smooth of relative
-dimension `r`, is `Stacks.Flatness.isStandardSmoothOfRelativeDimension_mvPolynomial`, and its
+dimension `r`, is `Algebra.IsStandardSmoothOfRelativeDimension.mvPolynomial_fin`, and its
 geometric form over an affine base is `Stacks.Flatness.smoothOfRelativeDimension_SpecMap_C`.
 Those are stated for the index type `Fin r`, while `AlgebraicGeometry.AffineSpace` is indexed by
 a type in the same universe as the schemes; the transport along

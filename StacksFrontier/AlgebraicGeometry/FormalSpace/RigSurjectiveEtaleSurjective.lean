@@ -163,7 +163,7 @@ theorem Cardinal.mk_le_max_aleph0_of_finiteType (R : Type u) [CommRing R] (A : T
     [CommRing A] [Algebra R A] [h : Algebra.FiniteType R A] : #A ≤ max ℵ₀ #R := by
   obtain ⟨ι, hfin, φ, hφ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial'.mp h
   refine (Cardinal.mk_le_of_surjective hφ).trans (MvPolynomial.cardinalMk_le_max.trans ?_)
-  have hι : #ι ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite ι).le
+  have hι : #ι ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 ι).le
   simp only [max_le_iff]
   exact ⟨⟨le_max_right _ _, hι.trans (le_max_left _ _)⟩, le_max_left _ _⟩
 
@@ -190,7 +190,7 @@ private theorem stageLe {I : Ideal R} (hRadic : IsAdic I) (f : R →+* A) (g : A
   have h1 : I.map (g.comp f) ≤ IsLocalRing.maximalIdeal W := by rwa [← Ideal.map_map]
   calc ((I ^ (n + 1)).map f).map g = (I ^ (n + 1)).map (g.comp f) := by rw [Ideal.map_map]
     _ = (I.map (g.comp f)) ^ (n + 1) := Ideal.map_pow _ _ _
-    _ ≤ IsLocalRing.maximalIdeal W ^ (n + 1) := pow_le_pow_left' h1 _
+    _ ≤ IsLocalRing.maximalIdeal W ^ (n + 1) := pow_le_pow_left h1 _
     _ ≤ IsLocalRing.maximalIdeal W ^ n := Ideal.pow_le_pow_right (Nat.le_succ n)
 
 /-- The `n`-th stage of a ring map to a local ring whose maximal ideal receives the defining

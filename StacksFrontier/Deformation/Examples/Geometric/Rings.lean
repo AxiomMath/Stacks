@@ -104,7 +104,7 @@ theorem ker_algebraMap_eq_map_ker_of_pushout
         (R := R) (A := S) (B := R)).toRingHom := by
     ext x
     simp [r, Algebra.smul_def]
-  rw [h4, h5, ← Ideal.map_map, Ideal.comap_coe, Ideal.map_coe, Ideal.comap_symm]
+  rw [h4, h5, ← Ideal.map_map, Ideal.comap_symm]
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 

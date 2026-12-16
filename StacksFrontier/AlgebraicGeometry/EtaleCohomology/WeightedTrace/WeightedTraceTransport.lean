@@ -140,11 +140,6 @@ public theorem forget₂_map_moduleFiberStalksIso_hom_fiberStalkOf (s : Geometri
 
 section Transport
 
-/-- Composing on the right is compatible with equality. -/
-private theorem comp_congr_left {A : Type*} [Category* A] {P Q R : A} {g h : P ⟶ Q}
-    (e : g = h) (k : Q ⟶ R) : g ≫ k = h ≫ k :=
-  congrArg (fun m => m ≫ k) e
-
 /-- A functor applied to equal morphisms gives equal morphisms. -/
 private theorem map_congr {A A' : Type*} [Category* A] [Category* A'] (Fn : A ⥤ A')
     {P Q : A} {g h : P ⟶ Q} (e : g = h) : Fn.map g = Fn.map h :=

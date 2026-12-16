@@ -127,7 +127,7 @@ public theorem condition1_of_isSmoothAt_fiber [LocallyOfFinitePresentation f]
     (hfib : letI := (f.appLE V.val U.val hUV).hom.toAlgebra
       ∃ (Q : Ideal ((V.property.primeIdealOf ⟨f x, hUV hxU⟩).asIdeal.Fiber Γ(X, U.val)))
         (_ : Q.IsPrime),
-        Ideal.comap Algebra.TensorProduct.includeRight Q
+        Ideal.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) Q
             = (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal ∧
           Algebra.IsSmoothAt
             (V.property.primeIdealOf ⟨f x, hUV hxU⟩).asIdeal.ResidueField Q) :

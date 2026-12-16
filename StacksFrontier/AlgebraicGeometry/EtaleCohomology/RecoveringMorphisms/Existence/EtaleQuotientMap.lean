@@ -35,7 +35,7 @@ theorem etale_quotient_map (f : R →+* A) (P : ι → MvPolynomial σ R)
   let I := Ideal.span (Set.range P)
   let e₁ := Algebra.TensorProduct.tensorQuotientEquiv (R := R) A (MvPolynomial σ R) A I
   let e₂ := MvPolynomial.algebraTensorAlgEquiv (σ := σ) R A
-  have hI : (I.map (Algebra.TensorProduct.includeRight (A := A) (R := R))).map
+  have hI : (I.map (Algebra.TensorProduct.includeRightRingHom (A := A) (R := R))).map
       (e₂ : A ⊗[R] MvPolynomial σ R →+* MvPolynomial σ A) =
       Ideal.span (Set.range (fun i => map f (P i))) := by
     rw [Ideal.map_span, Ideal.map_span, ← Set.range_comp, ← Set.range_comp]

@@ -88,10 +88,6 @@ scoped instance tilde_preservesFiniteLimits : PreservesFiniteLimits (tilde.funct
 scoped instance tilde_preservesFiniteColimits : PreservesFiniteColimits (tilde.functor A) :=
   Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor A
 
-/-- The functor `M ↦ M̃` from `A`-modules to `𝒪_{Spec A}`-modules is additive. -/
-scoped instance tilde_additive : (tilde.functor A).Additive :=
-  Functor.additive_of_preserves_binary_products _
-
 /-- `ε^*`, the associated module on the small étale site of `Spec A`. -/
 abbrev epsStar : (Spec A).Modules ⥤ Mod A B hX := SmallEtale.associatedModule B (Spec A) hX
 

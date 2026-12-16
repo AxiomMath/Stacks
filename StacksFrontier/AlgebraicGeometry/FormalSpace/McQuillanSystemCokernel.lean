@@ -231,7 +231,7 @@ theorem smul_quot_eq_zero {p : Ideal Λ} {a : Λ} (ha : a ∈ p) (c : Λ ⧸ p) 
 theorem smul_finsupp_quot_eq_zero {p : Ideal Λ} {a : Λ} (ha : a ∈ p) {α : Type u}
     (w : α →₀ (Λ ⧸ p)) : a • w = 0 := by
   ext g
-  rw [Finsupp.smul_apply, smul_quot_eq_zero ha, Finsupp.zero_apply]
+  rw [smul_apply, smul_quot_eq_zero ha, zero_apply]
 
 /-! ### The transition maps of the filled system -/
 

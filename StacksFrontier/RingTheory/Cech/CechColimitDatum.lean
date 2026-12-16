@@ -600,7 +600,7 @@ theorem colimitSelfHom_naturality (P : Pair.{u}) {M N : PairModule.{u}} (α : M 
   change colimitSelfHom P N ((colimitFunctor P.ideal_fg).map α (germAt P.ideal_fg M X m)) =
     PresheafOfModules.Hom.app α P.ix (colimitSelfHom P M (germAt P.ideal_fg M X m))
   rw [colimitSelfHom_germAt]
-  erw [germAt_naturality, colimitSelfHom_germAt]
+  rw [germAt_naturality, colimitSelfHom_germAt]
   exact (PairModule.naturality_apply α (Hom.toHom (toSelf X)) m).symm
 
 /-- **The colimit functor of a presented pair is evaluation at that pair.** -/

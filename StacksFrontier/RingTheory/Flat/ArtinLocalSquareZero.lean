@@ -87,7 +87,8 @@ maximal square-zero ideal, so the flatness criterion
 @[ega "IV 11.7.1" "partial"]
 theorem isMaximal_kerIdeal (k : Type u) [Field k] (V : Type u) [AddCommGroup V] [Module k V]
     [Module kᵐᵒᵖ V] [IsCentralScalar k V] : (kerIdeal k V).IsMaximal :=
-  RingHom.ker_isMaximal_of_surjective (fstHom k k V) fun c => ⟨inl c, fst_inl V c⟩
+  RingHom.ker_isMaximal_of_surjective (fstHom k k V : TrivSqZeroExt k V →+* k) fun c =>
+    ⟨inl c, fst_inl V c⟩
 
 end TrivSqZeroExt
 

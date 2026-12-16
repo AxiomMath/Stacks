@@ -184,6 +184,7 @@ theorem exists_finset_sheafH_zero_multiplicativeSheaf {ℓ : ℕ} (hℓ : ℓ �
     ∃ T : Finset (Sheaf.H.{w} (Stacks.Kummer.multiplicativeSheaf.{u, v} X) 0),
       ∀ x, ∃ t ∈ T, ∃ y, x = t + ℓ • y := by
   classical
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   have := finite_units_quotient_powMonoidHom_range k g hℓ
   have := Fintype.ofFinite (Γ(X, ⊤)ˣ ⧸ (powMonoidHom ℓ : Γ(X, ⊤)ˣ →* Γ(X, ⊤)ˣ).range)
   let e := Sheaf.H.equiv₀ (Stacks.Kummer.multiplicativeSheaf.{u, v} X) (isTerminalEtaleMkId X)

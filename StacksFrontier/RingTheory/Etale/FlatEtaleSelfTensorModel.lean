@@ -456,7 +456,7 @@ private theorem exists_finitePresentation_model (S : Submonoid B)
     Algebra.FinitePresentation.ker_fG_of_surjective (locAlgHom Φ S) hsurj
   obtain ⟨G, hG, hGspan⟩ := exists_finset_forall_mem_ker Φ S hK
   let I : Ideal (MvPolynomial t B) := Ideal.span (G : Set (MvPolynomial t B))
-  have hI : I ≤ RingHom.ker Φ := Ideal.span_le.2 fun g hg => hG g hg
+  have hI : I ≤ RingHom.ker (Φ : MvPolynomial t B →+* C) := Ideal.span_le.2 fun g hg => hG g hg
   refine ⟨MvPolynomial t B ⧸ I, inferInstance, inferInstance,
     Algebra.FinitePresentation.quotient ⟨G, rfl⟩, Ideal.Quotient.liftₐ I Φ hI, ?_, ?_⟩
   · intro y

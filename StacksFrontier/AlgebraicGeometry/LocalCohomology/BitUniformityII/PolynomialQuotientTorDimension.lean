@@ -171,7 +171,7 @@ theorem ker_quotientPowSucc_le (n : ℕ) :
   by_cases htn : t.degree = n
   · rw [Fintype.sum_eq_single ⟨t, mem_degreeMonomials.2 htn⟩]
     · simp
-    · exact fun s hs => ite_eq_right fun h => hs (Subtype.ext h)
+    · exact fun s hs => ite_eq_right fun h => hs (Subtype.ext h.symm)
   · rw [Finset.sum_eq_zero]
     · rw [(mem_pow_idealOfVars_iff' n q).1 hy t (by omega), sub_zero]
     · intro s _

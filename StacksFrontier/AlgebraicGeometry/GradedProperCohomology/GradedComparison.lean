@@ -112,7 +112,7 @@ theorem cmpAddEquiv_of (n : ℤ) (x : (cohomologyOf X p (pieceModule M n) : Type
         (D.coprodPushforwardIso M hqc).hom).hom w)) ?_
   exact Eq.trans (congrArg (fun w =>
     (Stacks.Cohomology.CoproductDirectSum.indexedCohomologyCoprodDirectSumIso X p
-      (fun m : ℤ => M.piece m)).inv.hom w) h3.symm) (moduleIso_inv_hom_apply _ _)
+      (fun m : ℤ => M.piece m)).inv.hom w) h3.symm) (ModuleCat.inv_hom_apply _ _)
 
 end GradedQcohAlgebra
 

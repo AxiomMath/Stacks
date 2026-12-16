@@ -213,7 +213,7 @@ theorem resolution_one_mul
   apply LinearMap.ext
   intro x
   change P.π.f 0 (μ.f 0 ((η ⊗ₘ 𝟙 P.complex).f 0 ((λ_ P.complex).inv.f 0 x))) = P.π.f 0 x
-  erw [leftUnitor_inv_f_apply, tensorHom_ι_apply η (𝟙 P.complex) 0 0 0 rfl _ _, hμ, hη]
+  rw [leftUnitor_inv_f_apply, tensorHom_ι_apply η (𝟙 P.complex) 0 0 0 rfl _ _, hμ, hη]
   exact one_mul (M := B) (P.π.f 0 x)
 
 theorem resolution_unit_exists
@@ -243,7 +243,7 @@ theorem resolution_mul_one
   apply LinearMap.ext
   intro x
   change P.π.f 0 (μ.f 0 ((𝟙 P.complex ⊗ₘ η).f 0 ((ρ_ P.complex).inv.f 0 x))) = P.π.f 0 x
-  erw [rightUnitor_inv_f_apply, tensorHom_ι_apply (𝟙 P.complex) η 0 0 0 rfl _ _, hμ, hη]
+  rw [rightUnitor_inv_f_apply, tensorHom_ι_apply (𝟙 P.complex) η 0 0 0 rfl _ _, hμ, hη]
   exact mul_one (M := B) (P.π.f 0 x)
 
 
@@ -449,9 +449,9 @@ private theorem product_comp_map_resolution
       HomologicalComplex.homologyMap
         (((extensionScalars (algebraMap R A)).mapHomologicalComplex
           (ComplexShape.down ℕ)).map (ProjectiveResolution.lift q T U)) (n + m) = _
-  erw [← Category.assoc, c.product_eq]
+  rw [← Category.assoc, c.product_eq]
   simp only [Functor.map_comp, HomologicalComplex.homologyMap_comp]
-  erw [Category.assoc, Category.assoc, Category.assoc]
+  rw [Category.assoc, Category.assoc, Category.assoc]
 
 
 theorem product_comp_map_resolution_of_normalized

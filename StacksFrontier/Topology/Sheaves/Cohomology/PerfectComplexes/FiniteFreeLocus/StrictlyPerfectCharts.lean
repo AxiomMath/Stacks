@@ -95,10 +95,13 @@ lemma pushforward_isLeftAdjoint
         (F.rightAdjoint.sheafPushforwardContinuous RingCat.{u} K J).map (inv φ) from rfl,
       Functor.map_comp, Category.assoc, shAdj.counit_naturality (inv φ),
       shAdj.left_triangle_components_assoc, IsIso.hom_inv_id]
-  have hu : (shAdj.unit.app R).hom = whiskerRight (NatTrans.op adj.counit) R.obj := rfl
   exact (SheafOfModules.pushforwardPushforwardAdj.{v} adj φ ψ
-    (hu.symm.trans (congrArg (fun α => α.hom) key₁.symm))
-    (congrArg (fun α => α.hom) key₂)).isLeftAdjoint
+    (by
+      ext X : 3
+      exact (Category.id_comp _).trans (congrArg (fun α ↦ α.hom.app X) key₁).symm)
+    (by
+      ext X : 3
+      exact (Category.assoc _ _ _).trans (congrArg (fun α ↦ α.hom.app X) key₂))).isLeftAdjoint
 
 /-- Restriction of `𝒪_X`-modules to an open subspace preserves homology. -/
 lemma restrictModules_preservesHomology (X : RingedSpace.{u, v}) (U : Opens X) :
@@ -282,10 +285,13 @@ def modulesEquivalence
       (e.functor.sheafPushforwardContinuous RingCat.{u} J K).map (adj.unit.app R) ≫
         adj.counit.app _ = 𝟙 _ := by
     rw [Category.id_comp, adj.left_triangle_components]
-  have hu : (adj.unit.app R).hom = whiskerRight (NatTrans.op e.counit) R.obj := rfl
   exact SheafOfModules.pushforwardPushforwardEquivalence e (𝟙 _) (adj.unit.app R)
-    (hu.symm.trans (congrArg (fun α => α.hom) key₁.symm))
-    (congrArg (fun α => α.hom) key₂)
+    (by
+      ext X : 3
+      exact (Category.id_comp _).trans (congrArg (fun α ↦ α.hom.app X) key₁).symm)
+    (by
+      ext X : 3
+      exact (Category.assoc _ _ _).trans (congrArg (fun α ↦ α.hom.app X) key₂))
 
 /-- Finite freeness of a stalk is preserved when a sheaf of modules is transported along a
 homeomorphism. -/

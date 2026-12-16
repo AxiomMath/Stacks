@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import StacksFrontier.Algebra.Homology.DerivedCategory.CanonicalDeltaFunctor
 public import StacksFrontier.Algebra.Homology.DerivedCategory.LeftDerivedRightTExact
 public import StacksFrontier.Cotangent.SurjectionSiteGlobalObjectwise
@@ -38,16 +39,6 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-
-namespace CategoryTheory.ProjectiveResolution
-
-/-- **The cochain complex of a projective resolution is K-projective**: it is a bounded above
-complex of projective objects. -/
-instance isKProjective_cochainComplex {C : Type*} [Category* C] [Abelian C] {X : C}
-    (R : ProjectiveResolution X) : R.cochainComplex.IsKProjective :=
-  CochainComplex.isKProjective_of_projective _ 0
-
-end CategoryTheory.ProjectiveResolution
 
 namespace Stacks.ChaoticSite
 

@@ -140,8 +140,8 @@ noncomputable def equivalence :
     _root_.SheafOfModules.{u} R ≌ _root_.SheafOfModules.{u} (R.over ⊤) :=
   _root_.SheafOfModules.pushforwardPushforwardEquivalence (R := R) (S := R.over ⊤)
     (siteEquivalence (C := C)) (𝟙 _) (𝟙 _)
-    (by ext U : 2; exact R.obj.map_id _)
-    (by ext Y : 2; exact (R.over (⊤ : C)).obj.map_id _)
+    (by ext U : 3; exact R.obj.map_id _)
+    (by ext Y : 3; exact (R.over (⊤ : C)).obj.map_id _)
 
 /-- The functor of `Stacks.ModuleSliceTop.equivalence` is restriction of sheaves of modules to the
 slice at the greatest object. -/

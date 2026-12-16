@@ -412,9 +412,9 @@ noncomputable def fgDesc (t : Cocone (fgDiagram M)) : M ⟶ t.pt :=
         rfl
       map_add' := fun x y => by
         have hx : x ∈ ((ℤ : Type) ∙ x) ⊔ ((ℤ : Type) ∙ y) :=
-          mem_sup_left (mem_span_singleton_self x)
+          Submodule.mem_sup_left (mem_span_singleton_self x)
         have hy : y ∈ ((ℤ : Type) ∙ x) ⊔ ((ℤ : Type) ∙ y) :=
-          mem_sup_right (mem_span_singleton_self y)
+          Submodule.mem_sup_right (mem_span_singleton_self y)
         set C : FGSub M :=
           ⟨((ℤ : Type) ∙ x) ⊔ ((ℤ : Type) ∙ y),
             (fg_span_singleton x).sup (fg_span_singleton y)⟩ with hC

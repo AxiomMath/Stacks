@@ -100,7 +100,7 @@ theorem maximalIdeal_le_map_sup_ofList_of_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
     funext i
     exact hψ (a i)
   rw [hlist, ← Ideal.map_ofList, RingEquiv.toRingHom_eq_coe, Ideal.map_comap_of_equiv,
-    Ideal.mem_comap, RingEquiv.symm_apply_apply] at hy'
+    Ideal.mem_comap, RingHom.coe_coe, RingEquiv.symm_apply_apply] at hy'
   have hy'' : Ideal.Quotient.mk I y ∈
       Ideal.map (Ideal.Quotient.mk I) (Ideal.ofList (List.ofFn a)) := by
     rwa [Ideal.map_ofList, List.map_ofFn]

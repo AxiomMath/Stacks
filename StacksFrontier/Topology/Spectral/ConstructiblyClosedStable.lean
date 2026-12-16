@@ -70,15 +70,6 @@ private lemma specializes_iff_forall_isCompact_isOpen [PrespectralSpace X] {x y 
   exact ⟨fun H U hU hcU hxU => H U ⟨⟨hU, hcU⟩, hxU⟩,
     fun H U ⟨⟨hUo, hUc⟩, hxU⟩ => H U hUo hUc hxU⟩
 
-/-- A compact open `U ⊆ X` is closed in the constructible topology, i.e. its
-complement is open in the constructible topology. -/
-private lemma isClosed_constructibleTopology_of_isCompact_isOpen
-    {U : Set X} (hUo : IsOpen U) (hUc : IsCompact U) :
-    IsClosed[constructibleTopology X] U := by
-  rw [← @isOpen_compl_iff _ U (constructibleTopology X)]
-  refine IsCompact.isOpen_constructibleTopology_of_isClosed ?_ hUo.isClosed_compl
-  simpa using hUc
-
 /-- Given `x ∈ closure E` with `E` closed in the constructible topology of a spectral space, there
 is a `y ∈ E` with `y ⤳ x`. -/
 private lemma exists_specializes_of_mem_closure
@@ -92,7 +83,7 @@ private lemma exists_specializes_of_mem_closure
   have h_closed_ctop : ∀ S ∈ 𝓕, IsClosed[constructibleTopology X] S := by
     rintro _ ⟨U, ⟨hUo, hUc, -⟩, rfl⟩
     exact @IsClosed.inter X U E (constructibleTopology X)
-      (isClosed_constructibleTopology_of_isCompact_isOpen hUo hUc) hE
+      (IsCompact.isClosed_constructibleTopology_of_isOpen hUc hUo) hE
   -- (b) Finite intersection property of `𝓕`: for each member of a finite subfamily choose a
   -- compact open `φ S` with `φ S ∩ E = S`; their intersection is an open neighbourhood of `x`,
   -- so it meets `E`.

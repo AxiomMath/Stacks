@@ -95,8 +95,9 @@ resolution does not see through the semireducible definitions in play — `IsPre
 needs them at, whereas in a generic context, where the instance is a variable, they resolve
 syntactically. So `exists_inv_of_vertical`, `isCartesian_of_isHomLift`, `isCartesian_pullbackMap`,
 `isHomLift_pullbackMap` and `nonempty_iso_pullbackFiber` each wrap one such resolution, and
-`map_congr` replaces the `congrArg`s whose function type the elaborator could not infer at the
-concrete terms; `CategoryTheory.eq_whisker` does the same for a composite's left factor.
+`CategoryTheory.Functor.congr_map` replaces the `congrArg`s whose function type the elaborator
+could not infer at the concrete terms; `CategoryTheory.eq_whisker` does the same for a composite's
+left factor.
 
 *The subtlety about `f(ũ) = v'`.* The point `v'` is produced by the cartesian lift `β`, hence
 before `ũ`, and the equality `f(ũ) = v'` is only available after it. It is eliminated by `subst`,
@@ -201,17 +202,6 @@ private theorem isHomLift_comp_id {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*}
   have h₂ : p.IsHomLift (f ≫ 𝟙 U) (g ≫ h) := inferInstance
   rwa [Category.comp_id] at h₂
 
-/- The inverse of an isomorphism is any one-sided inverse, over plain variables. -/
-private theorem iso_inv_eq {D : Type*} [Category* D] {X Y : D} (e : X ≅ Y) (g : Y ⟶ X)
-    (h : e.hom ≫ g = 𝟙 X) : e.inv = g := by
-  rw [← Category.id_comp g, ← e.inv_hom_id, Category.assoc, h, Category.comp_id]
-
-/- Congruence of a functor in its morphism argument, over plain variables: the shape in which the
-identities between morphisms of the quotient stacks below are transported, `rw` being unavailable
-on goals that mention the fibre inclusion of a `CoGrothendieck` category. -/
-private theorem map_congr {D : Type*} [Category* D] {E : Type*} [Category* E]
-    (F : D ⥤ E) {a b : D} {g g' : a ⟶ b} (h : g = g') : F.map g = F.map g' := by rw [h]
-
 /- Reassociating the image of a composite, over plain variables. -/
 private theorem map_comp_comp_aux {D : Type*} [Category* D] {E : Type*} [Category* E]
     (F : D ⥤ E) {a b c : D} (g : a ⟶ b) (h : b ⟶ c) {z : E} (k : F.obj c ⟶ z)
@@ -275,7 +265,7 @@ theorem functorialityComparison_obj_iso_inv (φ : Hom G G')
     ((functorialityComparison φ).obj w).iso.inv =
       (quotientStackMap_commutes φ).hom.toNatTrans.app
         ((pointwiseObjectInclusion G).obj ((liftedFibredCategoryDown G.objects).obj w)) :=
-  iso_inv_eq _ _
+  Iso.inv_ext
     (((eq_whisker (functorialityComparison_obj_iso_hom φ w)
       ((quotientStackMap_commutes φ).hom.toNatTrans.app
         ((pointwiseObjectInclusion G).obj ((liftedFibredCategoryDown G.objects).obj w))))).trans
@@ -421,10 +411,11 @@ private theorem exists_hom_of_presented (φ : Hom G G')
         (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor' V).map arr)))
       ((quotientStackMap φ).map ρinv) hstar
-      ((eq_whisker (map_congr (pointwiseToQuotientStack G')
+      ((eq_whisker (Functor.congr_map (pointwiseToQuotientStack G')
           ((quotientPointwiseMap_map_ι φ V arr).trans
-            (map_congr (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
-              Grpd.forgetToCat).toPseudofunctor' V) hid)))
+            (Functor.congr_map
+              (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
+                Grpd.forgetToCat).toPseudofunctor' V) hid)))
         ((functorialityComparison φ).obj (enlargedPoint G V ũ)).iso.inv).symm.trans
         (functorialityComparison_iso_inv_naturality φ V arr))
       (((functorialityComparison φ).obj (enlargedPoint G V u)).iso.hom_inv_id)

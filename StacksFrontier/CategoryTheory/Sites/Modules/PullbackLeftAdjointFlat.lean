@@ -87,7 +87,9 @@ def restrictionAdjunction :
       _root_.PresheafOfModules.pushforward.{w} (counitRingHom adj (O₀ := O₀)) :=
   Stacks.PresheafOfModules.pushforwardPushforwardAdj.{w} adj
     (𝟙 (L.op ⋙ O₀ ⋙ forget₂ CommRingCat RingCat)) (counitRingHom adj)
-    (by rw [Functor.whiskerLeft_id', Category.comp_id])
+    (by
+      ext U : 2
+      exact (Category.id_comp _).trans (Category.comp_id _).symm)
     (by
       ext V : 2
       have h := congrArg Quiver.Hom.op (adj.left_triangle_components V.unop)
@@ -148,14 +150,10 @@ def modelAdjunction
           (Stacks.PullbackModel.toRingCat (transposeRingHom adj φ)) ⋙
         _root_.PresheafOfModules.pushforward.{w} (counitRingHom adj (O₀ := O₀)) ≅
       _root_.PresheafOfModules.pushforward.{w} φ' from
-    Stacks.PresheafOfModules.pushforwardIsoOfIndexIso.{w} (Iso.refl F)
+    _root_.PresheafOfModules.pushforwardCongr
       (φ := counitRingHom adj (O₀ := O₀) ≫ Functor.whiskerLeft F.op
         (Stacks.PullbackModel.toRingCat (transposeRingHom adj φ))) (ψ := φ')
-      (by
-        rw [counitRingHom_comp_transposeRingHom, ← h]
-        refine NatTrans.ext (funext fun X => ?_)
-        change _ ≫ (O ⋙ forget₂ CommRingCat RingCat).map (𝟙 _) = _
-        rw [CategoryTheory.Functor.map_id, Category.comp_id]))
+      ((counitRingHom_comp_transposeRingHom adj φ).trans h))
 
 /-- **The counit of the concrete adjunction, on pure tensors**: `1 ⊗ n ↦ N(V ⟶ F (L V)) n` for
 `n ∈ N(F (L V))`. -/
@@ -172,13 +170,11 @@ theorem modelAdjunction_counit_app_app_tmul
       (transposeRingHom adj φ)).counit.app N).app V
         (Stacks.PullbackModel.tmul ((transposeRingHom adj φ).app V).hom 1 x) = x :=
     fun x => Stacks.PullbackModel.transposeApp_tmul (transposeRingHom adj φ) (𝟙 _) V x
-  have e2 : N.map (𝟙 (op (F.obj (L.obj V.unop)))) n = n :=
-    _root_.PresheafOfModules.map_id_apply N _ n
   change ((Stacks.PullbackModel.extendScalarsAdjunction
       (transposeRingHom adj φ)).counit.app N).app V
         (Stacks.PullbackModel.tmul ((transposeRingHom adj φ).app V).hom 1
-          (N.map (adj.unit.app V.unop).op (N.map (𝟙 (op (F.obj (L.obj V.unop)))) n))) = _
-  exact (e1 _).trans (congrArg (N.map (adj.unit.app V.unop).op) e2)
+          (N.map (adj.unit.app V.unop).op n)) = _
+  exact e1 _
 
 /-- The pushforward of presheaves of modules along `φ` is a right adjoint, with no smallness
 assumption on the two categories. -/

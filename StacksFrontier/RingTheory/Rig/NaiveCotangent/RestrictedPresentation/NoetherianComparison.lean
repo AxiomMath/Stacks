@@ -604,7 +604,7 @@ public theorem exists_noetherianPresentationComparison
   let f : T →ₐ[A] C := P.toAlgHom.comp e.symm.toAlgHom
   have hf : Function.Surjective f := P.toAlgHom_surjective.comp e.symm.surjective
   let Q : CompletedPolynomialPresentation I (AdicFiniteTypeAlgebra.of C hc) :=
-    ⟨P.variableCount, RingHom.ker f.toRingHom, Ideal.quotientKerAlgEquivOfSurjective hf⟩
+    ⟨P.variableCount, RingHom.ker (f : T →+* C), Ideal.quotientKerAlgEquivOfSurjective hf⟩
   have hQ (x : T) : Q.toAlgHom x = f x :=
     Ideal.quotientKerAlgEquivOfSurjective_mk hf x
   have he (x : P.ring) : Q.toAlgHom (e x) = P.toAlgHom x := by

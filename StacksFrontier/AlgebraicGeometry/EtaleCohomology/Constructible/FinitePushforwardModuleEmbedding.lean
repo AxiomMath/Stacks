@@ -194,7 +194,7 @@ end Presentation
 
 section Embedding
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- A monomorphism into a sheaf of `Λ`-modules on Mathlib's small étale site whose stalk at a
 point vanishes has a source with vanishing stalk there: the fibre functor of a point is left

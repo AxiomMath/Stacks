@@ -556,8 +556,8 @@ theorem baseChangeLinearMap_bijective
   intro q
   let qB : Ideal B := q.asIdeal.comap (algebraMap B B₁)
   let p : Ideal A := qB.comap (algebraMap A B)
-  have : qB.IsPrime := Ideal.comap_isPrime (algebraMap B B₁) q.asIdeal
-  have : p.IsPrime := Ideal.comap_isPrime (algebraMap A B) qB
+  have : qB.IsPrime := Ideal.comap_isPrime q.asIdeal (algebraMap B B₁)
+  have : p.IsPrime := Ideal.comap_isPrime qB (algebraMap A B)
   have : qB.LiesOver p := ⟨rfl⟩
   have hqLie : q.asIdeal.LiesOver p := by
     refine ⟨?_⟩

@@ -46,6 +46,17 @@ universe u v w
 
 namespace AdequateFunctor
 
+/-- The component at an algebra `X` of `(moduleExtensionFunctor A).map f` is injective exactly
+when the base change of `f` to `X` is: the two are the same map. It is stated as an equivalence of
+injectivity statements, so that `rw` turns the goals `Function.Injective (φ.app X)` of
+`PresheafOfModules.mono_of_injective` and `PresheafOfModules.injective_of_mono` into statements
+about `LinearMap.baseChange`. -/
+public lemma moduleExtensionFunctor_map_app_injective_iff {A : Type u} [CommRing A]
+    {M N : ModuleCat.{w} A} (f : M ⟶ N) (X : ((CommAlgCat.{max u v} A)ᵒᵖ)ᵒᵖ) :
+    Function.Injective (((moduleExtensionFunctor.{w, v} A).map f).app X) ↔
+      Function.Injective (f.hom.baseChange X.unop.unop) :=
+  Iff.rfl
+
 /-- The extension of a universally injective map of `A`-modules is a monomorphism of
 module-valued functors: base change to any `A`-algebra stays injective. -/
 public lemma mono_moduleExtension_map_of_universallyInjective {A : Type u} [CommRing A]
@@ -54,7 +65,7 @@ public lemma mono_moduleExtension_map_of_universallyInjective {A : Type u} [Comm
   apply PresheafOfModules.mono_of_injective
   intro X
   let B := (X.unop.unop : Type (max u v))
-  change Function.Injective (LinearMap.baseChange B f.hom)
+  rw [moduleExtensionFunctor_map_app_injective_iff]
   let Q : Type (max u v w) := ULift.{max u v w, max u v} B
   let eM : TensorProduct A B M ≃ₗ[A] TensorProduct A Q M :=
     TensorProduct.congr (ULift.moduleEquiv (R := A) (M := B)).symm (LinearEquiv.refl A M)
@@ -91,7 +102,7 @@ private lemma injective_lTensor_of_mono_moduleExtension_map
   have hbase : Function.Injective (LinearMap.lTensor B f.hom) := by
     have h := PresheafOfModules.injective_of_mono
       ((moduleExtensionFunctor.{max u v w, v} A).map f) X
-    change Function.Injective (LinearMap.baseChange B f.hom) at h
+    rw [moduleExtensionFunctor_map_app_injective_iff] at h
     simpa only [LinearMap.baseChange_eq_lTensor] using h
   let inc : Q →ₗ[A] B := TrivSqZeroExt.inrHom A Q
   let proj : B →ₗ[A] Q := TrivSqZeroExt.sndHom A Q

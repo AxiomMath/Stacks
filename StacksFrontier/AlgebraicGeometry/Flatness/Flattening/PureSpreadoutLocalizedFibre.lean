@@ -27,8 +27,9 @@ small inputs of steps 3 and 4 of the proof.
 * `IsLocalizedModule.of_comp_of_le` lets a localization at a submonoid be factored through a
   localization at a smaller submonoid: if `g ∘ f` is a localization at `S` and `f` one at
   `T ≤ S`, then `g` is a localization at `S`.
-* `Algebra.FinitePresentation.of_isLocalization_away` is step 4: a localization away from one
-  element of an algebra of finite presentation is again of finite presentation over the base.
+* Step 4 is Mathlib's `Algebra.FinitePresentation.of_isLocalizationAway`: a localization away
+  from one element of an algebra of finite presentation is again of finite presentation over the
+  base.
 * `Stacks.Flatness.small_of_module_finite_of_small` and
   `AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_quotient_iff` are the two remaining
   inputs of step 5: the smallness of the spreadout module, and the identification of the closed
@@ -107,15 +108,6 @@ theorem Stacks.Flatness.small_of_module_finite_of_small (A : Type v) [CommRing A
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := A) (M := M)
   exact small_of_surjective
     ((span_range_eq_top_iff_surjective_fintypeLinearCombination A s).mp hs)
-
-/-- **Step 4 of the proof of Stacks 0AT8.** A localization away from one element of an algebra of
-finite presentation is of finite presentation over the base. -/
-theorem Algebra.FinitePresentation.of_isLocalization_away (A : Type u) [CommRing A] (B : Type v)
-    [CommRing B] [Algebra A B] [Algebra.FinitePresentation A B] (t : B) (C : Type w) [CommRing C]
-    [Algebra B C] [Algebra A C] [IsScalarTower A B C] [IsLocalization.Away t C] :
-    Algebra.FinitePresentation A C :=
-  have : Algebra.FinitePresentation B C := IsLocalization.Away.finitePresentation t
-  Algebra.FinitePresentation.trans A B C
 
 namespace AlgebraicGeometry
 

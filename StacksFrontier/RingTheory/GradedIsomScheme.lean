@@ -140,7 +140,7 @@ def dualCoordIdeal {ι : Type*} (z : ι → A ⊗[R] Q) : Ideal A :=
 change. -/
 theorem dualCoordIdeal_le_ker_iff {ι : Type*} (z : ι → A ⊗[R] Q) {C : Type*} [CommRing C]
     [Algebra R C] (φ : A →ₐ[R] C) :
-    dualCoordIdeal z ≤ RingHom.ker φ ↔ ∀ i, φ.toLinearMap.rTensor Q (z i) = 0 := by
+    dualCoordIdeal z ≤ RingHom.ker (φ : A →+* C) ↔ ∀ i, φ.toLinearMap.rTensor Q (z i) = 0 := by
   rw [dualCoordIdeal, Ideal.span_le]
   simp only [Set.range_subset_iff, Prod.forall, SetLike.mem_coe, RingHom.mem_ker]
   refine forall_congr' fun i => ?_
@@ -574,7 +574,7 @@ def isomIdeal : Ideal (isomFreeAlgebra M N) :=
 /-- An algebra map out of `isomFreeAlgebra` kills `isomIdeal` iff its push-forwards of the
 universal families satisfy `IsIsoData`. -/
 theorem isomIdeal_le_ker_iff (φ : isomFreeAlgebra M N →ₐ[R] C) :
-    isomIdeal M N ≤ RingHom.ker φ ↔
+    isomIdeal M N ≤ RingHom.ker (φ : isomFreeAlgebra M N →+* C) ↔
       IsIsoData (pushData φ (univHom M N)) (pushData φ (univInv M N)) := by
   simp only [isomIdeal, sup_le_iff, iSup_le_iff, dualCoordIdeal_le_ker_iff, rTensor_mulDefect,
     rTensor_oneDefect, rTensor_compDefect, Prod.forall, forall_const, IsIsoData, and_assoc]
@@ -623,10 +623,12 @@ theorem isoOfAlgHom_bijective :
     · exact funext fun n => LinearMap.ext fun m => by
         simpa using congrArg (fun I : Iso _ _ => I.inv.app n (1 ⊗ₜ m)) h
   · intro I
-    have hker : isomIdeal M N ≤ RingHom.ker (freeLift (homData I.hom) (homData I.inv)) := by
+    have hker : isomIdeal M N ≤
+        RingHom.ker (freeLift (homData I.hom) (homData I.inv) : isomFreeAlgebra M N →+* C) := by
       rw [isomIdeal_le_ker_iff, pushData_freeLift_univHom, pushData_freeLift_univInv]
       exact isIsoData_homData I
-    refine ⟨Ideal.Quotient.liftₐ (isomIdeal M N) _ fun a ha => RingHom.mem_ker.1 (hker ha), ?_⟩
+    refine ⟨Ideal.Quotient.liftₐ (isomIdeal M N) (freeLift (homData I.hom) (homData I.inv))
+      fun a ha => RingHom.mem_ker.1 (hker ha), ?_⟩
     apply Iso.ext
     apply Hom.baseChange_ext
     intro n m

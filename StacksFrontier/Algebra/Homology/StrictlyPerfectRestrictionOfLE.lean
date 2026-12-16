@@ -168,9 +168,10 @@ def restrictSheafOfModulesAdj :
       (Opens.grothendieckTopology Y) := hf.functor_isContinuous
   refine _root_.SheafOfModules.pushforwardPushforwardAdj hf.isOpenMap.adjunction
     (𝟙 (restrictSheafOfRings hf R)) (pushforwardSheafOfRingsHom hf R) ?_ ?_
-  · exact NatTrans.ext (funext fun _ => (Category.comp_id _).symm)
-  · refine NatTrans.ext (funext fun W => ?_)
-    change 𝟙 _ ≫ R.obj.map _ ≫ R.obj.map _ = 𝟙 _
+  · ext W : 3
+    exact (Category.id_comp _).trans (Category.comp_id _).symm
+  · ext W : 3
+    change (𝟙 _ ≫ R.obj.map _) ≫ R.obj.map _ = 𝟙 _
     rw [Category.id_comp, ← Functor.map_comp]
     convert R.obj.map_id (hf.functor.op.obj W) using 2
 
@@ -318,12 +319,12 @@ def restrictSheafOfModulesOfLEAdj (h : V ≤ U) :
   refine _root_.SheafOfModules.pushforwardPushforwardAdj
     (isOpenEmbedding_inclusionOfLE h).isOpenMap.adjunction
     (restrictSheafOfRingsHomOfLE R h) (pushforwardSheafOfRingsHomOfLE R h) ?_ ?_
-  · refine NatTrans.ext (funext fun W => ?_)
-    change R.obj.map _ = R.obj.map _ ≫ R.obj.map _
-    rw [← Functor.map_comp]
+  · ext W : 3
+    change 𝟙 _ ≫ R.obj.map _ = R.obj.map _ ≫ R.obj.map _
+    rw [Category.id_comp, ← Functor.map_comp]
     congr 1
-  · refine NatTrans.ext (funext fun W => ?_)
-    change R.obj.map _ ≫ R.obj.map _ ≫ R.obj.map _ = 𝟙 _
+  · ext W : 3
+    change (R.obj.map _ ≫ R.obj.map _) ≫ R.obj.map _ = 𝟙 _
     rw [← Functor.map_comp, ← Functor.map_comp]
     convert R.obj.map_id _ using 2
 

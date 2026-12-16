@@ -205,10 +205,12 @@ public theorem isRegularLocalRing_quotient_of_isRegularRing_fibre
   obtain ⟨Q, hQp, hQ⟩ := Ideal.Fiber.exists_comap_includeRight_eq q p hpq
   have := hQp
   subst hQ
-  have hmap : (p.map (algebraMap A S)).map
-        (algebraMap S (Localization.AtPrime (Q.comap Algebra.TensorProduct.includeRight))) =
-      p.map (algebraMap A
-        (Localization.AtPrime (Q.comap Algebra.TensorProduct.includeRight))) := by
+  have hmap : (p.map (algebraMap A S)).map (algebraMap S (Localization.AtPrime
+        (Q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight :
+          S →ₐ[A] p.Fiber S))))) =
+      p.map (algebraMap A (Localization.AtPrime
+        (Q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight :
+          S →ₐ[A] p.Fiber S))))) := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   have := h.isRegularLocalRing_localization Q
   exact IsRegularLocalRing.of_ringEquiv

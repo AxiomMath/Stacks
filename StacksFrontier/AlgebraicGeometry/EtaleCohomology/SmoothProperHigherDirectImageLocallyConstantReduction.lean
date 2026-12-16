@@ -151,7 +151,7 @@ open AlgebraicGeometry Stacks.ConstantSheaf
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 attribute [local instance 2000] SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
   SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse smallEtaleHasSheafifyModuleMax

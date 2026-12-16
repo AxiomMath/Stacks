@@ -55,6 +55,10 @@ theorem functionFieldMap_eq_dominantFunctionFieldMap {X Y : Scheme.{u}} (h : X �
   (congrArg CommRingCat.Hom.hom
     (stalkMap_cast_target h (genericPoint X) (map_genericPoint_of_isDominant h))).symm
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **A dominant morphism of curves over `k` has positive degree.** -/
 theorem degreeOver_pos_of_isCurve {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
     (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] (f : X ⟶ Y) (hf : f ≫ pY = pX)

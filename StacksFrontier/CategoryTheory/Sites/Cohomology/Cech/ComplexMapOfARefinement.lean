@@ -281,7 +281,6 @@ theorem comp_objD_comm {A : Type u'} [Category.{v'} A] [Preadditive A]
     Preadditive.sum_comp]
   exact Finset.sum_congr rfl fun i _ ↦ hτ n i
 
-attribute [local implicit_reducible] CategoryTheory.Limits.FormalCoproduct.evalOp in
 /-- The degreewise maps of `cechComplexMapDegree` commute with each signed coface map of the
 cosimplicial objects whose alternating-coface complexes are the two Čech complexes. -/
 theorem cechComplexMapDegree_zsmul_δ_comm

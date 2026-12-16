@@ -408,6 +408,7 @@ private theorem exists_isOpen_forall_closedPoint_projection_restrict_of_isClosed
   have hXlt := topologicalKrullDim_lt_natCast_of_isClosedImmersion iX hX hPdim
   have : Nonempty X := ⟨e x⟩
   obtain ⟨d, hd, hdn⟩ := exists_nat_topologicalKrullDim_eq_of_lt hXlt
+  have := (‹IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k V)›).toIsIntegral
   have hZlt := topologicalKrullDim_lt_natCast_of_isClosedImmersion e hZX hd
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have hdimZ : topologicalKrullDim Z < (m : WithBot ℕ∞) :=

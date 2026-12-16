@@ -957,7 +957,7 @@ private lemma resolve_of_quotient_single_eighthPower
   · let H_A : Ideal S.Λ :=
       (Ideal.map (algebraMap S.A S.Λ) (singularIdeal S.R S.A)).radical
     let H_B : Ideal S.Λ :=
-      (Ideal.map G (singularIdeal S.R B')).radical
+      (Ideal.map G.toRingHom (singularIdeal S.R B')).radical
     let eAA : (S.A ⧸ IA) ≃ₐ[S.R ⧸ IR] (S.A ⧸ IA') :=
       AlgEquiv.ofCommutes eA (by
         intro r
@@ -1032,7 +1032,7 @@ private lemma resolve_of_quotient_single_eighthPower
     have hπ8 : (algebraMap S.R S.Λ π) ^ 8 ∈ H_B := by
       apply Ideal.mem_radical_iff.mpr
       refine ⟨1, ?_⟩
-      simpa [H_B] using Ideal.mem_map_of_mem G
+      simpa [H_B] using Ideal.mem_map_of_mem G.toRingHom
         (Ideal.pow_mem_of_mem (I := singularIdeal S.R B')
           (mem_singularIdeal_of_smoothAway (R := S.R) (B := B') π hAway)
           8 (by norm_num))

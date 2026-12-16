@@ -90,12 +90,6 @@ theorem isIso_derivedPullbackComparison_tilde {R R' : CommRingCat.{u}} (b : R �
   exact isIso_derivedPullbackComparison_of_isIso_complexComparison
     (Spec.map b).toLRSHom.toShHom _ h₃
 
-/-- The cartesian square of spectra of a pushout square of rings. -/
-theorem isPullback_specMap {R A R' A' : CommRingCat.{u}} {a : R ⟶ A} {b : R ⟶ R'} {c : A ⟶ A'}
-    {d : R' ⟶ A'} (h : IsPushout a b c d) :
-    IsPullback (Spec.map c) (Spec.map d) (Spec.map a) (Spec.map b) :=
-  isPullback_SpecMap_of_isPushout a b c d h
-
 /-- **The derived base change map over a pushout square of rings, at a K-flat complex.**  For a
 K-flat complex `M` of `A`-modules, the derived base change map of the square of spectra at `M̃` is
 invertible as soon as the comparison of derived with degreewise extension of scalars along
@@ -108,7 +102,7 @@ theorem isIso_derivedBaseChangeMap_specMap {R A R' A' : CommRingCat.{u}} {a : R 
         (ComplexShape.up ℤ)).obj M))) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
       (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-      (comp_toShHom_of_comm (isPullback_specMap h).w)
+      (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w)
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)))) := by
   have e := (NatIso.mapHomologicalComplex (asIso (pushforwardTildeNatTrans R A a))
@@ -117,7 +111,8 @@ theorem isIso_derivedBaseChangeMap_specMap {R A R' A' : CommRingCat.{u}} {a : R 
   have h₃ := (NatTrans.isIso_app_iff_of_iso
     (derivedPullbackComparison (Spec.map b).toLRSHom.toShHom)
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).mapIso e)).1 h₀
-  exact isIso_derivedBaseChangeMap_Qh_of_isIso_comparison (isPullback_specMap h) _
+  exact isIso_derivedBaseChangeMap_Qh_of_isIso_comparison
+    (isPullback_SpecMap_of_isPushout _ _ _ _ h) _
     (fun n => (inferInstance : ((tilde.functor A).obj (M.X n)).IsQuasicoherent))
     (Stacks.TildeStalk.kFlatComplex_tilde A M hM) h₃
 
@@ -151,7 +146,7 @@ theorem isIso_derivedBaseChangeMap_specMap_of_torIndependent {R A R' A' : CommRi
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec A).Modules n).obj E).IsQuasicoherent) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
       (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-      (comp_toShHom_of_comm (isPullback_specMap h).w) E) := by
+      (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w) E) := by
   obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory A E hE
   obtain ⟨Q, hQ, ⟨e'⟩⟩ := CochainComplex.KFlat.exists_kFlat_representative.{u, u} M
   let C := ((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj Q

@@ -102,9 +102,9 @@ complete for `σ(I)`. -/
 theorem isDerivedComplete_iff_functor_obj (E : C ≌ D) [E.functor.Additive] (σ : A ≃+* B)
     (hσ : ∀ (K : C) (a : A), E.functor.map (a • 𝟙 K) = σ a • 𝟙 (E.functor.obj K))
     (I : Ideal A) (K : C) :
-    IsDerivedComplete I K ↔ IsDerivedComplete (I.map σ) (E.functor.obj K) := by
-  refine ⟨fun h b hb ↦ ?_, fun h a ha ↦
-    (isDerivedCompleteAt_iff_obj E.functor (hσ K a)).2 (h _ (Ideal.mem_map_of_mem σ ha))⟩
+    IsDerivedComplete I K ↔ IsDerivedComplete (I.map (σ : A →+* B)) (E.functor.obj K) := by
+  refine ⟨fun h b hb ↦ ?_, fun h a ha ↦ (isDerivedCompleteAt_iff_obj E.functor (hσ K a)).2
+    (h _ (Ideal.mem_map_of_mem (σ : A →+* B) ha))⟩
   obtain ⟨a, ha, rfl⟩ := (Ideal.mem_map_of_equiv σ b).1 hb
   exact (isDerivedCompleteAt_iff_obj E.functor (hσ K a)).1 (h a ha)
 
@@ -129,7 +129,7 @@ def derivedCompleteEquivalence (E : C ≌ D) [E.functor.Additive] (σ : A ≃+* 
     (hσ : ∀ (K : C) (a : A), E.functor.map (a • 𝟙 K) = σ a • 𝟙 (E.functor.obj K))
     (I : Ideal A) :
     ObjectProperty.FullSubcategory (fun K : C => IsDerivedComplete I K) ≌
-      ObjectProperty.FullSubcategory (fun K : D => IsDerivedComplete (I.map σ) K) :=
+      ObjectProperty.FullSubcategory (fun K : D => IsDerivedComplete (I.map (σ : A →+* B)) K) :=
   E.congrFullSubcategory
     (funext fun K ↦ propext (isDerivedComplete_iff_functor_obj E σ hσ I K).symm)
 
@@ -148,7 +148,7 @@ theorem derivedCompleteEquivalence_inverse_obj_obj (E : C ≌ D) [E.functor.Addi
     (σ : A ≃+* B)
     (hσ : ∀ (K : C) (a : A), E.functor.map (a • 𝟙 K) = σ a • 𝟙 (E.functor.obj K))
     (I : Ideal A)
-    (Y : ObjectProperty.FullSubcategory (fun K : D => IsDerivedComplete (I.map σ) K)) :
+    (Y : ObjectProperty.FullSubcategory (fun K : D => IsDerivedComplete (I.map (σ : A →+* B)) K)) :
     ((derivedCompleteEquivalence E σ hσ I).inverse.obj Y).obj = E.inverse.obj Y.obj :=
   rfl
 
@@ -293,8 +293,8 @@ complete with respect to `I` if and only if its image in `D(R')` under the equiv
 `e : R ≃+* R'` is derived complete with respect to `e(I)`. -/
 theorem isDerivedComplete_iff_derivedEquivalenceOfRingEquiv (I : Ideal R)
     (K : DerivedCategory (ModuleCat.{w} R)) :
-    IsDerivedComplete I K ↔
-      IsDerivedComplete (I.map e) ((derivedEquivalenceOfRingEquiv.{w} e).functor.obj K) :=
+    IsDerivedComplete I K ↔ IsDerivedComplete (I.map (e : R →+* R'))
+      ((derivedEquivalenceOfRingEquiv.{w} e).functor.obj K) :=
   isDerivedComplete_iff_functor_obj _ e (derivedEquivalenceOfRingEquiv_map_smul_id e) I K
 
 /-- **The equivalence `D_comp(R, I) ≌ D_comp(R', e(I))`** of the full subcategories of derived
@@ -302,8 +302,8 @@ complete objects induced by a ring isomorphism `e : R ≃+* R'`. -/
 def derivedCompleteEquivalenceOfRingEquiv (I : Ideal R) :
     ObjectProperty.FullSubcategory
         (fun K : DerivedCategory (ModuleCat.{w} R) => IsDerivedComplete I K) ≌
-      ObjectProperty.FullSubcategory
-        (fun K : DerivedCategory (ModuleCat.{w} R') => IsDerivedComplete (I.map e) K) :=
+      ObjectProperty.FullSubcategory (fun K : DerivedCategory (ModuleCat.{w} R') =>
+        IsDerivedComplete (I.map (e : R →+* R')) K) :=
   derivedCompleteEquivalence (derivedEquivalenceOfRingEquiv.{w} e) e
     (derivedEquivalenceOfRingEquiv_map_smul_id e) I
 

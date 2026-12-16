@@ -232,6 +232,7 @@ theorem genus_sub_one_eq_of_isGalois (k : Type u) [Field k]
     obtain ⟨a', rfl⟩ := hsurj a
     obtain ⟨b', rfl⟩ := hsurj b
     exact hab ((hy a').trans (hy b').symm)
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hdeg := (Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank E d
     (genericPoint X)).symm.trans
     (fiberRank_pushforward_unit_genericPoint_eq_degreeOver k fZ f Z.hom rfl hnc)

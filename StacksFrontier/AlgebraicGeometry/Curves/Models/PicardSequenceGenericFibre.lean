@@ -179,7 +179,7 @@ theorem compl_coe_basicOpen_spec_eq_range {π : S.R} (hπ : Irreducible π) :
         (Spec (.of S.R)).Opens) : Set ↥(Spec (.of S.R)))ᶜ =
       Set.range (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))).base := by
   have hmap : algebraMap S.R S.k =
-      S.residueEquiv.toRingHom.comp (IsLocalRing.residue S.R) :=
+      (S.residueEquiv.toRingEquiv : _ →+* S.k).comp (IsLocalRing.residue S.R) :=
     RingHom.ext fun r => (S.residueEquiv.commutes r).symm
   have hker : RingHom.ker (algebraMap S.R S.k) = Ideal.span {π} := by
     rw [hmap, RingHom.ker_equiv_comp, IsLocalRing.ker_residue, hπ.maximalIdeal_eq]

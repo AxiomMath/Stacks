@@ -175,12 +175,6 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
-/-! ### Applying an equality of maps of types -/
-
-/-- An equality of morphisms of types, read on a point. -/
-theorem typeHom_congr_apply {A C : Type u} {g h : A ⟶ C} (e : g = h) (a : A) : g a = h a :=
-  congrArg (fun q : A ⟶ C => q a) e
-
 /-! ### The chart projections of the right Kan extension -/
 
 /-- The projection of the limit of chart sections to one chart, written out: restriction along
@@ -209,7 +203,7 @@ theorem ranChartCone_π_naturality (X : AlgebraicSpaces B S hS)
   refine Eq.trans (congrArg
     (((comparisonFunctor B S hS X).op.ranCounit.app F').app j.right)
     (NatTrans.naturality_apply ((comparisonFunctor B S hS X).op.ran.map ψ) j.hom a).symm) ?_
-  exact typeHom_congr_apply h (((comparisonFunctor B S hS X).op.ran.obj F).map j.hom a)
+  exact types_congr_hom h (((comparisonFunctor B S hS X).op.ran.obj F).map j.hom a)
 
 /-- The chart projections form a cone: the projection to a chart followed by restriction to a
 chart above it is the projection to the latter. -/
@@ -219,7 +213,7 @@ theorem ranChartCone_π_comp (X : AlgebraicSpaces B S hS)
     (a : ((comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
     F.map φ.right ((ranChartCone B S hS X F W).π.app j a) =
       (ranChartCone B S hS X F W).π.app j' a :=
-  typeHom_congr_apply ((ranChartCone B S hS X F W).w φ) a
+  types_congr_hom ((ranChartCone B S hS X F W).w φ) a
 
 /-! ### The base-changed chart as an initial index -/
 

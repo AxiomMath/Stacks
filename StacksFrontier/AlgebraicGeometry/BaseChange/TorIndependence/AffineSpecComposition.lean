@@ -198,11 +198,11 @@ theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
     (hq : QuasiIso κ₀) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w)
+        (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map (specPullbackDatum c M N ψ₀)) := by
-  have sq := isPullback_specMap h
+  have sq := isPullback_SpecMap_of_isPushout _ _ _ _ h
   have hf' : IsAffineHom (Spec.map d) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq inferInstance
   have := Stacks.AffineTilde.tildeFunctor_preservesHomology R'

@@ -188,7 +188,7 @@ noncomputable def redMap {B' : Type*} [CommRing B'] [Algebra R B'] (β : B →�
   Ideal.quotientMapₐ _ β (by
     rw [Ideal.map_le_iff_le_comap]
     intro n hn
-    simp only [Ideal.mem_comap, AlgHom.commutes]
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, AlgHom.commutes]
     exact Ideal.mem_map_of_mem _ hn)
 
 /-- `redMap β` sends the class of `b` to the class of `β b`. -/

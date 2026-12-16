@@ -250,7 +250,7 @@ theorem isGorensteinLocalRing_fiber_iff_invertible_dualizingModule
     hBunits
   have hJ : ∀ a ∈ J, σ a = 0 := by
     intro a ha
-    refine (Ideal.map_le_iff_le_comap.mpr ?_ ha : a ∈ RingHom.ker σ)
+    refine (Ideal.map_le_iff_le_comap.mpr ?_ ha : a ∈ RingHom.ker (σ : S →+* L))
     intro r hr
     change σ (algebraMap R S r) = 0
     rw [IsScalarTower.algebraMap_apply R B S, σ.commutes,

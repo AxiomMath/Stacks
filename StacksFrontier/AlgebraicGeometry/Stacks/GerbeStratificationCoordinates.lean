@@ -534,16 +534,13 @@ theorem specRingHom_lift_smul {W : Scheme.{u}} (m : W ⟶ multiplicativeGroupULi
         (MvPolynomial.isWeightedHomogeneous_C _ r)
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
       (action k p).μ_homogeneous 0 _ hC, gradedActionTensorMap_tmul_T,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      AlgEquiv.coe_toRingEquiv, Algebra.TensorProduct.comm_tmul, MvPolynomial.eval₂Hom_C]
+      RingEquiv.toRingHom_eq_coe, MvPolynomial.eval₂Hom_C]
     refine (specRingHom_lift_pullbackSpecIso_hom_tmul m q w _ _).trans ?_
     rw [LaurentPolynomial.T_zero, map_one, one_mul]
   · intro j
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, action_μ_X,
-      gradedActionTensorMap_tmul_T, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      AlgEquiv.coe_toRingEquiv,
-      Algebra.TensorProduct.comm_tmul, MvPolynomial.eval₂Hom_X', smulPoint_apply,
-      IsUnit.unit_spec]
+      gradedActionTensorMap_tmul_T, RingEquiv.toRingHom_eq_coe, MvPolynomial.eval₂Hom_X',
+      smulPoint_apply, IsUnit.unit_spec]
     refine (specRingHom_lift_pullbackSpecIso_hom_tmul m q w _ _).trans ?_
     rw [← map_pow, LaurentPolynomial.T_pow, mul_one]
     norm_cast

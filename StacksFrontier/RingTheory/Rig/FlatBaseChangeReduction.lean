@@ -411,7 +411,7 @@ theorem isAdic_of_isAdic_of_pow_le_of_pow_le {R : Type*} [CommRing R] [Topologic
   · obtain ⟨q, hq⟩ := hKcofinal U hU
     refine ⟨n * q, Set.Subset.trans (SetLike.coe_subset_coe.mpr ?_) hq⟩
     rw [pow_mul]
-    exact pow_le_pow_left' hn q
+    exact pow_le_pow_left hn q
 
 /-- **Every ideal of definition of `C` extends to one of `B ⊗[A] C`.** If `I` is an ideal of `A`
 whose extensions to `B` and `C` are ideals of definition and `J` is an ideal of definition of `C`,

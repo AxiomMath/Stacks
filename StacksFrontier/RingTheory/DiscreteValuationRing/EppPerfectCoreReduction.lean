@@ -334,7 +334,7 @@ private theorem exists_cohenRing_factorization
   have hfs : RingHom.FormallySmoothNAdic.{u} (algebraMap A C)
       (IsLocalRing.maximalIdeal C) :=
     (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A C).mpr
-      ⟨hweak, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
+      ⟨hweak, inferInstance⟩
   obtain ⟨g, hgf, hgres⟩ := exists_lift_to_residueField (algebraMap A C)
     (IsLocalRing.maximalIdeal C) hfs (algebraMap A B) (e.toRingHom.comp (residue C)) (by
       ext a
@@ -492,7 +492,7 @@ private theorem exists_powerSeries_factorization
   have hfs : RingHom.FormallySmoothNAdic.{u} (algebraMap A C)
       (IsLocalRing.maximalIdeal C) :=
     (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A C).mpr
-      ⟨hweak, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
+      ⟨hweak, inferInstance⟩
   obtain ⟨g, hgf, hg⟩ := exists_lift_to_residueField (algebraMap A C)
     (IsLocalRing.maximalIdeal C) hfs (algebraMap A B)
     (PowerSeries.constantCoeff : C →+* ResidueField B) (by

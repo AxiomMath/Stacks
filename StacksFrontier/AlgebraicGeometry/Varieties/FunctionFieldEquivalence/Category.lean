@@ -76,13 +76,25 @@ noncomputable instance {k : Type u} [Field k] : Category (Variety k) where
   id X :=
     { toRationalMap := Scheme.RationalMap.id X.toScheme
       isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Category.id_comp X.structureMap), rfl⟩ }
-  comp f g :=
+  comp {X Y Z} f g :=
+    haveI := X.isVariety.toIsIntegral
+    haveI := Y.isVariety.toIsIntegral
+    haveI := Z.isVariety.toIsIntegral
     { toRationalMap := f.toRationalMap.comp g.toRationalMap
       isOver := Scheme.RationalMap.isOver_comp _ f.isOver _ g.isOver }
-  id_comp f := Variety.Hom.ext _ _ (Scheme.RationalMap.id_comp f.toRationalMap)
-  comp_id f := Variety.Hom.ext _ _ (Scheme.RationalMap.comp_id f.toRationalMap)
-  assoc f g h := Variety.Hom.ext _ _
-    (Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
+  id_comp {X _} f :=
+    have := X.isVariety.toIsIntegral
+    Variety.Hom.ext _ _ (Scheme.RationalMap.id_comp f.toRationalMap)
+  comp_id {X Y} f :=
+    have := X.isVariety.toIsIntegral
+    have := Y.isVariety.toIsIntegral
+    Variety.Hom.ext _ _ (Scheme.RationalMap.comp_id f.toRationalMap)
+  assoc {W X Y _} f g h :=
+    have := W.isVariety.toIsIntegral
+    have := X.isVariety.toIsIntegral
+    have := Y.isVariety.toIsIntegral
+    Variety.Hom.ext _ _
+      (Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
 
 /-- The category of finitely generated field extensions of `k` and `k`-algebra maps. -/
 abbrev FinitelyGeneratedFieldExtension (k : Type u) [Field k] :=

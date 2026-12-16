@@ -415,15 +415,30 @@ theorem representedReindexSiteHom_fSharpRing_app (U : BigFppfOver B S hS)
 /-- The counit condition of `SheafOfModules.pushforwardPushforwardEquivalence` for the
 comparison of Stacks 04M0. -/
 theorem representedReindexRing_counit (U : BigFppfOver B S hS) :
-    Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS U).counit)
+    haveI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS U).inverse
+      (representedSmallEtaleEquivalence B S hS U).functor
+      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+        U.left.property).toRingedTopos.J
+      (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.RingedSite.mk.{u + 1, u, u} (SmallEtale B S hS (yoneda.obj U))
+          (SmallEtale.topology B S hS (yoneda.obj U))
+          (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))).J
+      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+        U.left.property).toRingedTopos.J
+    SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf
+        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+          U.left.property).toRingedTopos.O) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+        (representedSmallEtaleEquivalence B S hS U).counit _ _ _).app
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
-          U.left.property).toRingedTopos.O).obj =
-      (representedReindexSiteHom B S hS U).toRingedToposSiteHom.fSharpRing.hom ≫
-        (representedSmallEtaleEquivalence B S hS U).inverse.op.whiskerLeft
-          (representedReindexRingHom B S hS U).hom :=
-  NatTrans.ext (funext fun X =>
-    (representedReindexSiteHom_fSharpRing_app B S hS U X).symm.trans (Category.comp_id _).symm)
+          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+            U.left.property).toRingedTopos.O) =
+      SheafOfModules.pushforwardCompHom (F := (representedSmallEtaleEquivalence B S hS U).inverse)
+        (representedReindexSiteHom B S hS U).toRingedToposSiteHom.fSharpRing
+        (representedReindexRingHom B S hS U) := by
+  ext X : 3
+  exact (Category.id_comp _).trans
+    ((representedReindexSiteHom_fSharpRing_app B S hS U X).symm.trans (Category.comp_id _).symm)
 
 /-- The unit condition of `SheafOfModules.pushforwardPushforwardEquivalence` for the
 comparison of Stacks 04M0, at an object. -/
@@ -456,17 +471,35 @@ theorem representedReindexRing_unit_app (U : BigFppfOver B S hS)
 /-- The unit condition of `SheafOfModules.pushforwardPushforwardEquivalence` for the
 comparison of Stacks 04M0. -/
 theorem representedReindexRing_unit (U : BigFppfOver B S hS) :
-    (representedReindexRingHom B S hS U).hom ≫
-        (representedSmallEtaleEquivalence B S hS U).functor.op.whiskerLeft
-          (representedReindexSiteHom B S hS U).toRingedToposSiteHom.fSharpRing.hom ≫
-        Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS U).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.toRingedTopos
+    haveI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS U).functor
+      (representedSmallEtaleEquivalence B S hS U).inverse
+      (AlgebraicGeometry.RingedSite.toRingedTopos
         (AlgebraicGeometry.RingedSite.mk.{u + 1, u, u} (SmallEtale B S hS (yoneda.obj U))
           (SmallEtale.topology B S hS (yoneda.obj U))
-          (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))).O).obj =
-      𝟙 _ :=
-  NatTrans.ext (funext fun A =>
-    (Category.id_comp _).trans (representedReindexRing_unit_app B S hS U A))
+          (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))).J
+      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+        U.left.property).toRingedTopos.J
+      (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.RingedSite.mk.{u + 1, u, u} (SmallEtale B S hS (yoneda.obj U))
+          (SmallEtale.topology B S hS (yoneda.obj U))
+          (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))).J
+    SheafOfModules.pushforwardCompHom (G := (representedSmallEtaleEquivalence B S hS U).inverse)
+        (representedReindexRingHom B S hS U)
+        (representedReindexSiteHom B S hS U).toRingedToposSiteHom.fSharpRing ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+        (representedSmallEtaleEquivalence B S hS U).unit _ _ _).app
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.RingedSite.mk.{u + 1, u, u} (SmallEtale B S hS (yoneda.obj U))
+            (SmallEtale.topology B S hS (yoneda.obj U))
+            (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))).O) =
+      SheafOfModules.pushforwardIdHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.RingedSite.mk.{u + 1, u, u} (SmallEtale B S hS (yoneda.obj U))
+            (SmallEtale.topology B S hS (yoneda.obj U))
+            (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))).O) := by
+  ext A : 3
+  exact (Category.assoc _ _ _).trans
+    ((Category.id_comp _).trans (representedReindexRing_unit_app B S hS U A))
 
 /-- The equivalence of Stacks 04M0 of direct images along the comparison of sites. -/
 noncomputable abbrev representedReindexSitePushforwardEquivalence (U : BigFppfOver B S hS) :=
@@ -618,16 +651,24 @@ variable {e : D ≌ A} {e' : D' ≌ A'}
   {RA' : Sheaf JA' RingCat.{w}} {RD' : Sheaf JD' RingCat.{w}}
   {φe : RD ⟶ (e.functor.sheafPushforwardContinuous RingCat.{w} JD JA).obj RA}
   {ψe : RA ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} JA JD).obj RD}
-  {H₁ : Functor.whiskerRight (NatTrans.op e.counit) RA.obj =
-    ψe.hom ≫ e.inverse.op.whiskerLeft φe.hom}
-  {H₂ : φe.hom ≫ e.functor.op.whiskerLeft ψe.hom ≫
-    Functor.whiskerRight (NatTrans.op e.unit) RD.obj = 𝟙 RD.obj}
+  {H₁ : haveI := Functor.isContinuous_comp e.inverse e.functor JA JD JA
+    SheafOfModules.pushforwardIdHom RA ≫
+      (Functor.sheafPushforwardContinuousNatTrans e.counit _ _ _).app RA =
+        SheafOfModules.pushforwardCompHom ψe φe}
+  {H₂ : haveI := Functor.isContinuous_comp e.functor e.inverse JD JA JD
+    SheafOfModules.pushforwardCompHom φe ψe ≫
+      (Functor.sheafPushforwardContinuousNatTrans e.unit _ _ _).app RD =
+        SheafOfModules.pushforwardIdHom RD}
   {φe' : RD' ⟶ (e'.functor.sheafPushforwardContinuous RingCat.{w} JD' JA').obj RA'}
   {ψe' : RA' ⟶ (e'.inverse.sheafPushforwardContinuous RingCat.{w} JA' JD').obj RD'}
-  {H₁' : Functor.whiskerRight (NatTrans.op e'.counit) RA'.obj =
-    ψe'.hom ≫ e'.inverse.op.whiskerLeft φe'.hom}
-  {H₂' : φe'.hom ≫ e'.functor.op.whiskerLeft ψe'.hom ≫
-    Functor.whiskerRight (NatTrans.op e'.unit) RD'.obj = 𝟙 RD'.obj}
+  {H₁' : haveI := Functor.isContinuous_comp e'.inverse e'.functor JA' JD' JA'
+    SheafOfModules.pushforwardIdHom RA' ≫
+      (Functor.sheafPushforwardContinuousNatTrans e'.counit _ _ _).app RA' =
+        SheafOfModules.pushforwardCompHom ψe' φe'}
+  {H₂' : haveI := Functor.isContinuous_comp e'.functor e'.inverse JD' JA' JD'
+    SheafOfModules.pushforwardCompHom φe' ψe' ≫
+      (Functor.sheafPushforwardContinuousNatTrans e'.unit _ _ _).app RD' =
+        SheafOfModules.pushforwardIdHom RD'}
 
 /-- The inverse of the equivalence of pushforwards on sections of morphisms. -/
 theorem sections_inverse_map {M N : SheafOfModules.{w} RD} (f : M ⟶ N) (W : A)
@@ -695,9 +736,9 @@ omit [JA.HasSheafCompose (forget AddCommGrpCat)] [JD'.HasSheafCompose (forget Ad
 /-- The structural square of `s` followed by `χ` satisfies `SectionsSquareInv`. -/
 theorem sectionsSquareInv_of_squareIso [(e.functor ⋙ bc).IsContinuous JD JA']
     [(sbc ⋙ e'.functor).IsContinuous JD JA']
-    (he : SheafOfModules.comparisonComp φe ρ ≫
+    (he : SheafOfModules.pushforwardCompHom φe ρ ≫
       (Functor.sheafPushforwardContinuousNatTrans s.hom RingCat.{w} JD JA').app RA' =
-        SheafOfModules.comparisonComp σ φe') :
+        SheafOfModules.pushforwardCompHom σ φe') :
     SectionsSquareInv s χ (SheafOfModules.pushforwardComp.{w} φe ρ ≪≫
       SheafOfModules.pushforwardCongr₂.{w} _ s he ≪≫
       (SheafOfModules.pushforwardComp.{w} σ φe').symm ≪≫
@@ -885,12 +926,16 @@ variable {XD : AlgebraicGeometry.RingedSite.{u₂, v₂, w}} {YA : AlgebraicGeom
   (fs : YA.O ⟶ (e.inverse.sheafPushforwardContinuous CommRingCat.{w} YA.J XD.J).obj XD.O)
   (φe : (𝒪 (𝒯 XD).O) ⟶ (e.functor.sheafPushforwardContinuous RingCat.{w} (𝒯 XD).J (𝒯 YA).J).obj (𝒪
       (𝒯 YA).O))
-  {H₁ : Functor.whiskerRight (NatTrans.op e.counit) (𝒪 (𝒯 YA).O).obj =
-      (HomGeneral.mk (X := XD) (Y := YA) e.inverse hm fs).toRingedToposSiteHom.fSharpRing.hom ≫
-        e.inverse.op.whiskerLeft φe.hom}
-  {H₂ : φe.hom ≫ e.functor.op.whiskerLeft (HomGeneral.mk (X := XD) (Y := YA) e.inverse hm
-      fs).toRingedToposSiteHom.fSharpRing.hom ≫
-      Functor.whiskerRight (NatTrans.op e.unit) (𝒪 (𝒯 XD).O).obj = 𝟙 (𝒪 (𝒯 XD).O).obj}
+  {H₁ : haveI := Functor.isContinuous_comp e.inverse e.functor (𝒯 YA).J (𝒯 XD).J (𝒯 YA).J
+    SheafOfModules.pushforwardIdHom (𝒪 (𝒯 YA).O) ≫
+      (Functor.sheafPushforwardContinuousNatTrans e.counit _ _ _).app (𝒪 (𝒯 YA).O) =
+        SheafOfModules.pushforwardCompHom (F := e.inverse)
+          (HomGeneral.mk (X := XD) (Y := YA) e.inverse hm fs).toRingedToposSiteHom.fSharpRing φe}
+  {H₂ : haveI := Functor.isContinuous_comp e.functor e.inverse (𝒯 XD).J (𝒯 YA).J (𝒯 XD).J
+    SheafOfModules.pushforwardCompHom (G := e.inverse) φe
+        (HomGeneral.mk (X := XD) (Y := YA) e.inverse hm fs).toRingedToposSiteHom.fSharpRing ≫
+      (Functor.sheafPushforwardContinuousNatTrans e.unit _ _ _).app (𝒪 (𝒯 XD).O) =
+        SheafOfModules.pushforwardIdHom (𝒪 (𝒯 XD).O)}
   (e' : @CategoryTheory.Equivalence (𝒯 XD').C (𝒯 YA').C (𝒯 XD').category (𝒯 YA').category) [hc₃ :
       e'.functor.IsContinuous (𝒯 XD').J (𝒯 YA').J]
   [hc₄ : e'.inverse.IsContinuous (𝒯 YA').J (𝒯 XD').J] (hm' : IsMorphismOfSites.{w} e'.inverse YA'.J
@@ -898,12 +943,17 @@ variable {XD : AlgebraicGeometry.RingedSite.{u₂, v₂, w}} {YA : AlgebraicGeom
   (fs' : YA'.O ⟶ (e'.inverse.sheafPushforwardContinuous CommRingCat.{w} YA'.J XD'.J).obj XD'.O)
   (φe' : (𝒪 (𝒯 XD').O) ⟶ (e'.functor.sheafPushforwardContinuous RingCat.{w} (𝒯 XD').J (𝒯
       YA').J).obj (𝒪 (𝒯 YA').O))
-  {H₁' : Functor.whiskerRight (NatTrans.op e'.counit) (𝒪 (𝒯 YA').O).obj =
-      (HomGeneral.mk (X := XD') (Y := YA') e'.inverse hm' fs').toRingedToposSiteHom.fSharpRing.hom
-        ≫ e'.inverse.op.whiskerLeft φe'.hom}
-  {H₂' : φe'.hom ≫ e'.functor.op.whiskerLeft (HomGeneral.mk (X := XD') (Y := YA') e'.inverse hm'
-      fs').toRingedToposSiteHom.fSharpRing.hom ≫
-      Functor.whiskerRight (NatTrans.op e'.unit) (𝒪 (𝒯 XD').O).obj = 𝟙 (𝒪 (𝒯 XD').O).obj}
+  {H₁' : haveI := Functor.isContinuous_comp e'.inverse e'.functor (𝒯 YA').J (𝒯 XD').J (𝒯 YA').J
+    SheafOfModules.pushforwardIdHom (𝒪 (𝒯 YA').O) ≫
+      (Functor.sheafPushforwardContinuousNatTrans e'.counit _ _ _).app (𝒪 (𝒯 YA').O) =
+        SheafOfModules.pushforwardCompHom (F := e'.inverse)
+          (HomGeneral.mk (X := XD') (Y := YA') e'.inverse hm' fs').toRingedToposSiteHom.fSharpRing
+          φe'}
+  {H₂' : haveI := Functor.isContinuous_comp e'.functor e'.inverse (𝒯 XD').J (𝒯 YA').J (𝒯 XD').J
+    SheafOfModules.pushforwardCompHom (G := e'.inverse) φe'
+        (HomGeneral.mk (X := XD') (Y := YA') e'.inverse hm' fs').toRingedToposSiteHom.fSharpRing ≫
+      (Functor.sheafPushforwardContinuousNatTrans e'.unit _ _ _).app (𝒪 (𝒯 XD').O) =
+        SheafOfModules.pushforwardIdHom (𝒪 (𝒯 XD').O)}
   (g₀ : AlgebraicGeometry.RingedSite.HomGeneral YA' YA)
   [hc₅ : g₀.toRingedToposSiteHom.u.IsContinuous (𝒯 YA).J (𝒯 YA').J]
   {Φm φ₂r : SheafOfModules.{w} (𝒪 (𝒯 XD').O) ⥤ SheafOfModules.{w} (𝒪 (𝒯 XD).O)}

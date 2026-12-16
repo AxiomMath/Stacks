@@ -159,7 +159,6 @@ namespace Scheme.Modules
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
   AlgebraicGeometry.preservesFiniteColimits_modulesPullback
-  AlgebraicGeometry.pullback_additive
 
 /-- **The pullback square of an open restriction.** For a commutative square `i ≫ f = g ≫ j` of
 morphisms of schemes with `i` and `j` open immersions, restricting a pullback along `f` to the

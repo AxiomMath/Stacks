@@ -123,7 +123,6 @@ theorem exists_isPerfect_isIso_comp_eq_zero_ringedSite [CompactSpace X] [QuasiSe
     Stacks.Duality.Supported.exists_isPerfect_isIso_derivedRestrict_comp_eq_zero hT hTc K hKqc hKT ζ
   exact ⟨I, f, hIp, hIiso, hf⟩
 
-set_option maxRecDepth 8000 in
 /-- **[Stacks, Tag 0A9C].** Let `X` be a quasi-compact quasi-separated scheme, let `T ⊆ X` be
 closed with quasi-compact complement and write `U = X ∖ T`. Let `α : P ⟶ E` be a morphism of
 `D(𝒪_X)` with `E` having quasi-coherent cohomology supported on `T`, and with either `P` perfect

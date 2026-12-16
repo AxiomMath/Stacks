@@ -169,12 +169,6 @@ private theorem residueDatum_spec (φ : ResidueField A →+* K) :
   RingHom.ext fun x => by
     simp only [residueDatum, RingHom.comp_apply, Ideal.ResidueField.lift_algebraMap]
 
-/-- An `R`-algebra map between local rings is local exactly when it pulls the maximal ideal back
-to the maximal ideal. -/
-private theorem isLocalHom_algHom_iff (f : A →ₐ[R] S) :
-    IsLocalHom f ↔ maximalIdeal A = (maximalIdeal S).comap (f : A →+* S) := by
-  rw [Ideal.comap_coe]; exact isLocalHom_iff_maximalIdeal_eq_comap f
-
 /-- A factorization `τ` of `φ` through `A → κ(𝔪 A)` is a `κ(p)`-algebra map, for `p = R ∩ 𝔪 S`:
 on the image of `R` in `κ(𝔪 A)` this is exactly the compatibility of `φ` with the two structure
 maps. -/
@@ -232,7 +226,7 @@ private theorem comp_residue_map :
 
 /-- `map` is a local ring map: 08HR's condition `𝔪 Rsh = f⁻¹(𝔪 Ssh)` *is* locality. -/
 private theorem isLocalHom_map : IsLocalHom (map hind φ hφ) :=
-  (isLocalHom_algHom_iff _).mpr
+  (isLocalHom_iff_maximalIdeal_eq_comap _).mpr
     (Stacks.Henselian.EtaleLifting.comap_maximalIdeal_algHom hind _ rfl (maximalIdeal Rsh)
       (comap_maximalIdeal_eq_of_comp_residue_eq φ hφ) (residueDatum φ)
       (comp_residueFieldMapFib_eq (residueDatum_spec φ) hφ))
@@ -244,7 +238,7 @@ private theorem map_unique (f : Rsh →ₐ[R] Ssh) (hfloc : IsLocalHom f)
   Stacks.Henselian.EtaleLifting.algHom_unique hind _ rfl (maximalIdeal Rsh)
     (comap_maximalIdeal_eq_of_comp_residue_eq φ hφ) (residueDatum φ)
     (comp_residueFieldMapFib_eq (residueDatum_spec φ) hφ) f
-    ⟨(isLocalHom_algHom_iff f).mp hfloc,
+    ⟨(isLocalHom_iff_maximalIdeal_eq_comap f).mp hfloc,
       (inducesResidueMap_iff_comp_residue_eq (residueDatum_spec φ) (f : Rsh →+* Ssh)).mpr hf⟩
 
 end Map

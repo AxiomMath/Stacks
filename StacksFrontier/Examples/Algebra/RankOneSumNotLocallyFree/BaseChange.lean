@@ -289,7 +289,7 @@ theorem exists_linearEquiv_pi_prod {A κ : Type*} [CommRing A] [Algebra R A]
     rw [Finset.sum_eq_single j]
     · rw [Finsupp.single_apply, ite_eq_left rfl, smul_eq_mul, mul_one]
     · intro i _ hij
-      rw [Finsupp.single_apply, ite_eq_right (fun h => hij (he h)), smul_zero]
+      rw [Finsupp.single_apply, ite_eq_right (fun h => hij (he h).symm), smul_zero]
     · intro hj
       exact absurd (Finset.mem_univ j) hj
   let ex := (LinearMap.exact_subtype_ker_map t).splitSurjectiveEquiv

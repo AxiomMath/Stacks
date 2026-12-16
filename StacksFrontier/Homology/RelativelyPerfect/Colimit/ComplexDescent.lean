@@ -142,7 +142,6 @@ private theorem baseChange_cancelBaseChange_equivariant {B₁ B₂ R M N : Type*
   rw [LinearMap.baseChange_baseChange]
   simpa using hα (TensorProduct.AlgebraTensorModule.cancelBaseChange B₁ B₂ R R M x)
 
-set_option synthInstance.maxHeartbeats 200000 in
 -- the module structures on the stage tensor products are found through long scalar towers
 private theorem exists_directed_stage_complex_operators {R₀ : Type uR} [CommRing R₀]
     {I : Type uI} [Category.{uJ} I] [IsFiltered I] {F : I ⥤ CommAlgCat.{uR} R₀}

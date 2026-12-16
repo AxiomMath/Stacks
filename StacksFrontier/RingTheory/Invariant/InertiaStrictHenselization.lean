@@ -381,7 +381,7 @@ theorem fixedToLocalized_injective (q : Ideal (integralClosure A L)) [q.IsPrime]
 omit [IsDomain A] [IsIntegrallyClosed A] in
 /-- A denominator of `C` outside `p = q ∩ C` becomes a unit in `B_q`. -/
 theorem isUnit_fixedToLocalized (q : Ideal (integralClosure A L)) [q.IsPrime]
-    (t : (q.comap (inertiaFixedSubalgebra A K L q).val).primeCompl) :
+    (t : (q.comap (RingHomClass.toRingHom (inertiaFixedSubalgebra A K L q).val)).primeCompl) :
     IsUnit (fixedToLocalized A K L q t) :=
   IsLocalization.map_units (M := q.primeCompl) (localizedSubring q)
     ⟨((t : inertiaFixedSubalgebra A K L q) : integralClosure A L), t.property⟩
@@ -390,7 +390,7 @@ theorem isUnit_fixedToLocalized (q : Ideal (integralClosure A L)) [q.IsPrime]
 elements outside `p = q ∩ C`. -/
 noncomputable def localizationToLocalizedSubring (q : Ideal (integralClosure A L))
     [q.IsPrime] :
-    Localization.AtPrime (q.comap (inertiaFixedSubalgebra A K L q).val) →+*
+    Localization.AtPrime (q.comap (RingHomClass.toRingHom (inertiaFixedSubalgebra A K L q).val)) →+*
       localizedSubring q :=
   IsLocalization.lift (isUnit_fixedToLocalized A K L q)
 
@@ -398,7 +398,7 @@ omit [IsDomain A] [IsIntegrallyClosed A] in
 /-- The defining property of `C_p → B_q` on a fraction. -/
 theorem localizationToLocalizedSubring_mk'_spec (q : Ideal (integralClosure A L)) [q.IsPrime]
     (c : inertiaFixedSubalgebra A K L q) (v : localizedSubring q)
-    (t : (q.comap (inertiaFixedSubalgebra A K L q).val).primeCompl) :
+    (t : (q.comap (RingHomClass.toRingHom (inertiaFixedSubalgebra A K L q).val)).primeCompl) :
     localizationToLocalizedSubring A K L q (IsLocalization.mk' _ c t) = v
       ↔ fixedToLocalized A K L q c = fixedToLocalized A K L q t * v :=
   IsLocalization.lift_mk'_spec (isUnit_fixedToLocalized A K L q) c v t
@@ -433,8 +433,8 @@ theorem mem_range_localizationToLocalizedSubring (q : Ideal (integralClosure A L
   rw [mem_inertiaInvariants_iff]
   constructor
   · rintro ⟨z, hz⟩
-    obtain ⟨c, t, hzt⟩ :=
-      IsLocalization.exists_mk'_eq (q.comap (inertiaFixedSubalgebra A K L q).val).primeCompl z
+    obtain ⟨c, t, hzt⟩ := IsLocalization.exists_mk'_eq
+      (q.comap (RingHomClass.toRingHom (inertiaFixedSubalgebra A K L q).val)).primeCompl z
     rw [← hzt] at hz
     have hspec := (localizationToLocalizedSubring_mk'_spec A K L q c x t).mp hz
     refine (hcomm.mpr ⟨c, (t : inertiaFixedSubalgebra A K L q), t.property, ?_⟩).2
@@ -477,7 +477,7 @@ theorem coe_algebraMap_inertiaInvariants (q : Ideal (integralClosure A L)) [q.Is
 `q` is the ring of inertia invariants of `B_q`. -/
 noncomputable def localizationEquivInertiaInvariants (q : Ideal (integralClosure A L))
     [q.IsPrime] :
-    Localization.AtPrime (q.comap (inertiaFixedSubalgebra A K L q).val) ≃+*
+    Localization.AtPrime (q.comap (RingHomClass.toRingHom (inertiaFixedSubalgebra A K L q).val)) ≃+*
       inertiaInvariants A K L q :=
   RingEquiv.ofBijective
     ((localizationToLocalizedSubring A K L q).codRestrict (inertiaInvariants A K L q)
@@ -494,7 +494,8 @@ theorem localizationEquivInertiaInvariants_algebraMap (q : Ideal (integralClosur
     [q.IsPrime] (a : A) :
     localizationEquivInertiaInvariants A K L q
         (((algebraMap (inertiaFixedSubalgebra A K L q)
-            (Localization.AtPrime (q.comap (inertiaFixedSubalgebra A K L q).val))).comp
+            (Localization.AtPrime
+              (q.comap (RingHomClass.toRingHom (inertiaFixedSubalgebra A K L q).val)))).comp
           (algebraMap A (inertiaFixedSubalgebra A K L q))) a)
       = algebraMap A (inertiaInvariants A K L q) a := by
   refine Subtype.ext ?_

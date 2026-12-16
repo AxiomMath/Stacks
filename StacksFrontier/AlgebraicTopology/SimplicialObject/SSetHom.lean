@@ -1212,7 +1212,7 @@ private lemma finite_of_isPushout {U V W P : SSet.{w}} {a : U ⟶ V} {b : U ⟶ 
       Types.jointly_surjective_of_isColimit (h.map ((evaluation _ _).obj n)).isColimit x
     obtain (_ | _ | _) := j
     · exact (le_iSup (fun i : Bool ↦ cond i (Subcomplex.range f) (Subcomplex.range g)) true) n
-        ⟨a.app n y, by simp; rfl⟩
+        ⟨a.app n y, by simp⟩
     · exact (le_iSup (fun i : Bool ↦ cond i (Subcomplex.range f) (Subcomplex.range g)) true) n
         ⟨y, rfl⟩
     · exact (le_iSup (fun i : Bool ↦ cond i (Subcomplex.range f) (Subcomplex.range g)) false) n

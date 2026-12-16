@@ -454,6 +454,7 @@ theorem surjective_zpow_id_of_ne_zero
   have := isFiniteLocallyFreeOfRank_zpow_id_left_of_hasTheoremOfTheCube A hcube d hd
   obtain ⟨hfin, hflat, hfp⟩ := isFinite_flat_of_isFiniteLocallyFreeOfRank
     (((𝟙 A : A ⟶ A) ^ d).left) (d.natAbs ^ (2 * abelianVarietyDimension A))
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   exact surjective_of_isFinite_flat _
 private theorem Γevaluation_residueFieldCongr (X : Scheme.{u}) {x y : X} (h : x = y) :
     X.Γevaluation x ≫ (X.residueFieldCongr h).hom = X.Γevaluation y := by
@@ -507,6 +508,10 @@ private theorem genericResidueFieldEnd_spec
   simp only [CommRingCat.ofHom_hom]
   rw [Spec.map_comp, Category.assoc, Scheme.residueFieldCongr_fromSpecResidueField]
   exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f.left _
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 private theorem genericResidueFieldEnd_zpow_derivation_eq_zero
     {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]

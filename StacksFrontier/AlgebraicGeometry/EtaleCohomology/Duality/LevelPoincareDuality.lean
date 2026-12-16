@@ -48,7 +48,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- A homomorphism out of a group of prime order which is nonzero somewhere is injective. -/
 theorem injective_of_natCard_eq_prime {G H : Type*} [AddGroup G] [AddGroup H] (φ : G →+ H)

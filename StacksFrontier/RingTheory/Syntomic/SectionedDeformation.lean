@@ -132,8 +132,8 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.of_finite_syntomic
   exact Stacks.Smoothing.syntomic_freeConormal_isRelativeGlobalCompleteIntersection ⟨n, P, hfree⟩
 
 /-- The ideal spanned by elements killed by a ring homomorphism lies in its kernel. -/
-private theorem span_range_le_ker_of_forall_eq_zero {R S F ι : Type*} [CommRing R] [Semiring S]
-    [FunLike F R S] [RingHomClass F R S] (f : F) (g : ι → R) (h : ∀ i, f (g i) = 0) :
+private theorem span_range_le_ker_of_forall_eq_zero {R S ι : Type*} [CommRing R] [Semiring S]
+    (f : R →+* S) (g : ι → R) (h : ∀ i, f (g i) = 0) :
     Ideal.span (Set.range g) ≤ RingHom.ker f := by
   rw [Ideal.span_le]
   rintro _ ⟨i, rfl⟩
@@ -147,7 +147,7 @@ theorem Algebra.exists_square_presentation_section
     (σ : B →ₐ[C] C) :
     ∃ (n : ℕ) (val : Fin n → B) (g : Fin n → MvPolynomial (Fin n) C),
       Function.Surjective (MvPolynomial.aeval val : MvPolynomial (Fin n) C →ₐ[C] B) ∧
-      RingHom.ker (MvPolynomial.aeval val : MvPolynomial (Fin n) C →ₐ[C] B) =
+      RingHom.ker (MvPolynomial.aeval (R := C) val : MvPolynomial (Fin n) C →+* B) =
         Ideal.span (Set.range g) ∧
       σ.comp (MvPolynomial.aeval val) =
         (MvPolynomial.aeval (fun _ => 0) : MvPolynomial (Fin n) C →ₐ[C] C) := by
@@ -180,14 +180,14 @@ theorem Algebra.exists_square_presentation_section
       (P.relation r) = 0 := by
     intro r
     have h := P.relation_mem_ker r
-    rwa [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at h
+    rwa [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe] at h
   refine ⟨n, val, fun r => t0 (P.relation r), fun b => ⟨t0 (P.σ b), ?_⟩, ?_, ?_⟩
   · exact (hev _).trans (P.aeval_val_σ b)
   · apply le_antisymm
     · intro p hp
-      have hp1 : t1 p ∈ RingHom.ker (MvPolynomial.aeval P.val :
-          MvPolynomial (Fin n) C →ₐ[C] B) := by
-        rwa [RingHom.mem_ker, ← hev, ht10]
+      have hp1 : t1 p ∈ RingHom.ker (MvPolynomial.aeval (R := C) P.val :
+          MvPolynomial (Fin n) C →+* B) := by
+        rwa [RingHom.mem_ker, RingHom.coe_coe, ← hev, ht10]
       rw [← Algebra.Generators.ker_eq_ker_aeval_val, ← P.span_range_relation_eq_ker,
         Ideal.mem_span_range_iff_exists_fun] at hp1
       obtain ⟨c, hc⟩ := hp1
@@ -208,7 +208,7 @@ private theorem Algebra.exists_finite_syntomic_lift_of_square_presentation
     (hnil : IsNilpotent (RingHom.ker (algebraMap C' C)))
     (σ : B →ₐ[C] C) {n : ℕ} (val : Fin n → B) (g : Fin n → MvPolynomial (Fin n) C)
     (hevsurj : Function.Surjective (MvPolynomial.aeval val : MvPolynomial (Fin n) C →ₐ[C] B))
-    (hker : RingHom.ker (MvPolynomial.aeval val : MvPolynomial (Fin n) C →ₐ[C] B) =
+    (hker : RingHom.ker (MvPolynomial.aeval (R := C) val : MvPolynomial (Fin n) C →+* B) =
       Ideal.span (Set.range g))
     (hsecev : σ.comp (MvPolynomial.aeval val) =
       (MvPolynomial.aeval (fun _ => 0) : MvPolynomial (Fin n) C →ₐ[C] C)) :
@@ -228,8 +228,7 @@ private theorem Algebra.exists_finite_syntomic_lift_of_square_presentation
   have hψsurj : Function.Surjective ψ := MvPolynomial.map_surjective _ hsurj
   have hgker : ∀ r, (MvPolynomial.aeval val : MvPolynomial (Fin n) C →ₐ[C] B) (g r) = 0 := by
     intro r
-    rw [← RingHom.mem_ker, hker]
-    exact Ideal.subset_span ⟨r, rfl⟩
+    exact RingHom.mem_ker.mp (hker.ge (Ideal.subset_span ⟨r, rfl⟩))
   have hgconst : ∀ r, MvPolynomial.constantCoeff (g r) = 0 := by
     intro r
     have h1 := AlgHom.congr_fun hsecev (g r)
@@ -309,8 +308,8 @@ private theorem Algebra.exists_finite_syntomic_lift_of_square_presentation
     rw [hφdef, Ideal.ker_quotient_lift _ hJχ, hkerχ, Ideal.map_sup, Ideal.map_quotient_self,
       bot_sup_eq, Ideal.map_map]
     rfl
-  have hsecJ : J' ≤ RingHom.ker (MvPolynomial.aeval (fun _ => 0) :
-      MvPolynomial (Fin n) C' →ₐ[C'] C') :=
+  have hsecJ : J' ≤ RingHom.ker (RingHomClass.toRingHom (MvPolynomial.aeval (fun _ => 0) :
+      MvPolynomial (Fin n) C' →ₐ[C'] C')) :=
     span_range_le_ker_of_forall_eq_zero _ _ fun r => by simpa using hg'const r
   set sec : (MvPolynomial (Fin n) C' ⧸ J') →ₐ[C'] C' :=
     Ideal.Quotient.liftₐ J' (MvPolynomial.aeval (fun _ => 0)) fun _ ha => hsecJ ha with hsecdef

@@ -189,25 +189,25 @@ theorem exists_fieldStageRes_eq_of_fieldStageSection_eq [QuasiCompact Y.hom]
   have key : ∀ x : G.obj.obj (op W), Φ (EtaleLimitSections.limitSections (fieldStageSystem Y K)
       (fieldStageCone Y K) (fieldStageCone_π_comp_hom Y K) Gs (op i) x) =
         fieldStageSection Λ Y K G i x := fun x => by
-    have h2 := type_hom_congr ((eU.hom.app Gs).hom.naturality t.op)
+    have h2 := types_congr_hom ((eU.hom.app Gs).hom.naturality t.op)
       (((smallEtaleInverseImageAdjunction.{u, 0} p).unit.app Gs).hom.app (op W) x)
-    have h3 := type_hom_congr (congrArg (fun φ : Gs ⟶
+    have h3 := types_congr_hom (congrArg (fun φ : Gs ⟶
         ((smallEtaleBaseChange p).sheafPushforwardContinuous (Type (u + 1))
           Y.left.smallEtaleTopology (fieldBaseChange Y K).smallEtaleTopology).obj
           ((etaleTypeInverseImage p).obj Gs) => φ.hom.app (op W))
       (Adjunction.unit_leftAdjointUniq_hom_app (smallEtaleInverseImageAdjunction.{u, 0} p)
         (etaleTypeInverseImageAdj p) Gs)) x
-    have h4 := type_hom_congr (eF.hom.hom.naturality t.op)
+    have h4 := types_congr_hom (eF.hom.hom.naturality t.op)
       (((etaleTypeInverseImageAdj p).unit.app Gs).hom.app (op W) x)
     have h5 := etaleModuleInverseImageForgetIso_hom_typeUnitSection Λ p G (V := W) x
     exact (congrArg (eF.hom.hom.app T0) (h2.trans (congrArg (T.obj.map t.op) h3))).trans
       (h4.trans (congrArg (Hs.obj.map t.op) h5))
   have hΦ : ∀ y y', Φ y = Φ y' → y = y' := fun y y' hy => by
-    have b1 := fun y => type_hom_congr (congrArg
+    have b1 := fun y => types_congr_hom (congrArg
       (fun φ : (smallEtaleInverseImage.{u, 0} p).obj Gs ⟶
           (smallEtaleInverseImage.{u, 0} p).obj Gs =>
         φ.hom.app T0) (eU.hom_inv_id_app Gs)) y
-    have b2 := fun y => type_hom_congr (congrArg
+    have b2 := fun y => types_congr_hom (congrArg
       (fun φ : (etaleTypeInverseImage p).obj Gs ⟶ (etaleTypeInverseImage p).obj Gs =>
         φ.hom.app T0) eF.hom_inv_id) y
     have hy' := congrArg (fun w => (eU.inv.app Gs).hom.app T0 (eF.inv.hom.app T0 w)) hy

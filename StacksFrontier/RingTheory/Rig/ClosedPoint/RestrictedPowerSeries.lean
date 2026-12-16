@@ -197,7 +197,8 @@ public theorem denseRange_polynomialRingHom_adic
       adicCompletionEquiv_polynomialRingHom I σ p, AdicCompletion.evalₐ_of, ← hp]
     exact sub_self _
   have hker : e b - e y ∈ (J.map f) ^ n := by
-    have hx : e b - e y ∈ RingHom.ker (AdicCompletion.evalₐ J n).toRingHom :=
+    have hx : e b - e y ∈
+        RingHom.ker (AdicCompletion.evalₐ J n : AdicCompletion J P →+* P ⧸ J ^ n) :=
       RingHom.mem_ker.mpr hzero
     rw [AdicCompletion.ker_evalₐ J hJ n] at hx
     exact hx
@@ -393,7 +394,8 @@ private lemma adicCompletionMap_eq_of_comp_algebraMap
     refine Ideal.map_le_iff_le_comap.mp ?_
     rw [Ideal.map_pow]
     exact Ideal.pow_right_mono hf n
-  have hker : RingHom.ker (AdicCompletion.evalₐ J n).toRingHom ≤ RingHom.ker h := by
+  have hker : RingHom.ker (AdicCompletion.evalₐ J n : AdicCompletion J R →+* R ⧸ J ^ n) ≤
+      RingHom.ker h := by
     rw [AdicCompletion.ker_evalₐ J hJ, ← Ideal.map_pow, Ideal.map_le_iff_le_comap]
     intro r hr
     change AdicCompletion.evalₐ I n (g (algebraMap R (AdicCompletion J R) r)) = 0
@@ -402,7 +404,7 @@ private lemma adicCompletionMap_eq_of_comp_algebraMap
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hpow hr)
   obtain ⟨r, hr⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ J n x)
   have hsub : x - algebraMap R (AdicCompletion J R) r ∈
-      RingHom.ker (AdicCompletion.evalₐ J n).toRingHom := by
+      RingHom.ker (AdicCompletion.evalₐ J n : AdicCompletion J R →+* R ⧸ J ^ n) := by
     rw [RingHom.mem_ker, map_sub]
     change AdicCompletion.evalₐ J n x - Ideal.Quotient.mk (J ^ n) r = 0
     rw [hr, sub_self]

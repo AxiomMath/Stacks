@@ -43,10 +43,12 @@ preservation of colimits of shape `WalkingParallelPair` and of shape `WalkingSpa
 
 ## Main results
 
-* `CategoryTheory.Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair`
-  and `...walkingSpan`: a functor out of a category in which every epimorphism is regular which
-  commutes with coequalizers preserves epimorphisms, and so does any functor commuting with
-  pushouts. These are the reductions of alternatives (3) and (4) to alternative (1).
+* `CategoryTheory.Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair`:
+  a functor out of a category in which every epimorphism is regular which commutes with
+  coequalizers preserves epimorphisms. This is the reduction of alternative (3) to
+  alternative (1); that of alternative (4) is Mathlib's
+  `CategoryTheory.preservesEpimorphisms_of_preservesColimitsOfShape`, by which any functor
+  commuting with pushouts preserves epimorphisms.
 * `Stacks.Topos.AbelianPushforward.preservesEpimorphisms_abelianPushforward`: alternative (1)
   implies alternative (2) — if the direct image of sheaves of sets preserves epimorphisms then
   so does the direct image of abelian sheaves.
@@ -114,20 +116,6 @@ theorem preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair
     exact Cofork.IsColimit.epi
       (isColimitCoforkMapOfIsColimit F r.w r.isColimit :
         IsColimit (Cofork.ofπ (F.map f) (by simp only [← F.map_comp, r.w])))
-
-/-- A functor commuting with pushouts preserves epimorphisms: `f` is an epimorphism exactly when
-the square with both legs `f` and both coprojections the identity is a pushout square, and that
-description is preserved. -/
-theorem preservesEpimorphisms_of_preservesColimitsOfShape_walkingSpan
-    [PreservesColimitsOfShape WalkingSpan F] : F.PreservesEpimorphisms where
-  preserves {X Y} f hf := by
-    let : Epi f := hf
-    have hc : IsColimit (PushoutCocone.mk (𝟙 Y) (𝟙 Y) (by simp) : PushoutCocone f f) := by
-      refine PushoutCocone.IsColimit.mk _ (fun s => s.inl) (fun s => by simp) (fun s => ?_)
-        (fun s m hm₁ _ => by simpa using hm₁)
-      exact (cancel_epi f).1 (by simpa using s.condition)
-    exact PushoutCocone.epi_of_isColimitMkIdId (F.map f)
-      (by simpa using isColimitPushoutCoconeMapOfIsColimit F (by simp) hc)
 
 end CategoryTheory.Functor
 
@@ -265,7 +253,7 @@ theorem abelianPushforward_exact [HasSheafify J (Type w)]
   · exact h
   all_goals refine preservesEpimorphisms_abelianPushforward J f ?_
   · exact Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair _
-  · exact Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingSpan _
+  · exact preservesEpimorphisms_of_preservesColimitsOfShape _
 
 end Exactness
 

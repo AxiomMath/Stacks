@@ -129,7 +129,7 @@ theorem isUnit_of_surjective_pow_smul (bA : Module.Basis (Fin 1) R A) (g : R) (k
   obtain ⟨a, ha⟩ := h (E (bA 0))
   simp only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, ← map_smul] at ha
   have ha' := congrArg (fun v => bA.repr v 0) (E.injective ha)
-  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Module.Basis.repr_self,
+  simp only [map_smul, smul_apply, smul_eq_mul, Module.Basis.repr_self,
     Finsupp.single_eq_same] at ha'
   exact (isUnit_pow_iff (Nat.succ_ne_zero k)).mp (isUnit_iff_exists_inv.mpr ⟨_, ha'⟩)
 

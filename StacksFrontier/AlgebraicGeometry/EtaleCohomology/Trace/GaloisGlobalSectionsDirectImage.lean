@@ -462,15 +462,15 @@ theorem exists_map_eq_of_fieldStageSection_eq [QuasiCompact Y.hom] [QuasiSeparat
       (EtaleLimitSections.limitSections (fieldStageSystem Y K) (fieldStageCone Y K)
         (fieldStageCone_π_comp_hom Y K) Gs (op l) y)) = fieldStageSection R Y K G l y := by
     intro y
-    have h2 := type_hom_congr ((eU.hom.app Gs).hom.naturality t.op)
+    have h2 := types_congr_hom ((eU.hom.app Gs).hom.naturality t.op)
       (((smallEtaleInverseImageAdjunction.{u, 0} p).unit.app Gs).hom.app (op W) y)
-    have h3 := type_hom_congr (congrArg
+    have h3 := types_congr_hom (congrArg
       (fun φ : Gs ⟶ ((smallEtaleBaseChange p).sheafPushforwardContinuous
         (Type (u + 1)) Y.left.smallEtaleTopology (fieldBaseChange Y K).smallEtaleTopology).obj
           ((etaleTypeInverseImage p).obj Gs) => φ.hom.app (op W))
       (Adjunction.unit_leftAdjointUniq_hom_app (smallEtaleInverseImageAdjunction.{u, 0} p)
         (etaleTypeInverseImageAdj p) Gs)) y
-    have h4 := type_hom_congr (eF.hom.hom.naturality t.op)
+    have h4 := types_congr_hom (eF.hom.hom.naturality t.op)
       (((etaleTypeInverseImageAdj p).unit.app Gs).hom.app (op W) y)
     have h5 := etaleModuleInverseImageForgetIso_hom_typeUnitSection R p G (V := W) y
     exact (congrArg (eF.hom.hom.app T0) (h2.trans (congrArg (T.obj.map t.op) h3))).trans

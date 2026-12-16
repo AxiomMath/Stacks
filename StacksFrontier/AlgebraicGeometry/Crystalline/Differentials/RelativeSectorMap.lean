@@ -414,7 +414,7 @@ def finsetMultiIndex {iota : Type*} (s : Finset iota) : iota →₀ ℕ :=
 /-- The multi-index `1_s` takes the value `1` on `s` and `0` off `s`. -/
 theorem finsetMultiIndex_apply {iota : Type*} [DecidableEq iota] (s : Finset iota) (w : iota) :
     finsetMultiIndex s w = if w ∈ s then 1 else 0 := by
-  simp [finsetMultiIndex, Finset.sum_apply, Finsupp.single_apply]
+  simp [finsetMultiIndex, Finsupp.single_apply]
 
 /-- `1_s ≤ K` if and only if `s` is contained in the support of `K`. -/
 theorem finsetMultiIndex_le_iff {iota : Type*} (s : Finset iota) (K : iota →₀ ℕ) :

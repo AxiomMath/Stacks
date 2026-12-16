@@ -107,13 +107,13 @@ public noncomputable def surjectiveDividedPowerPolynomialMap
     { carrier := φ.toRingHom.range
       commRing := inferInstance
       ideal := QLarge.ideal.map eRange.toRingHom
-      dividedPowers := DividedPowers.ofRingEquiv rfl QLarge.dividedPowers }
+      dividedPowers := DividedPowers.ofRingEquiv (e := eRange) rfl QLarge.dividedPowers }
   let eDP : DividedPowers.DPMorphism QLarge.dividedPowers Q.dividedPowers := by
     refine DividedPowers.DPMorphism.mk' (f := eRange.toRingHom) ?_
     refine ⟨?_, ?_⟩
     · exact le_of_eq rfl
     · intro n x hx
-      exact DividedPowers.ofRingEquiv_dpow_apply heIdeal QLarge.dividedPowers
+      exact DividedPowers.ofRingEquiv_dpow_apply (e := eRange) heIdeal QLarge.dividedPowers
   let q : DividedPowers.DPMorphism δ Q.dividedPowers := eDP.comp qLarge
   have hQideal : Q.ideal = Ipoly.map q.toRingHom := by
     change (Ipoly.map (Ideal.Quotient.mk (RingHom.ker φ.toRingHom))).map

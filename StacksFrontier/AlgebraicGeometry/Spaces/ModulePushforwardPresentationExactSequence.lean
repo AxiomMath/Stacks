@@ -110,12 +110,6 @@ section HEq
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
-private theorem heq_comp {X Y Z X' Y' Z' : C} (a : X ⟶ Y) (b : Y ⟶ Z) (a' : X' ⟶ Y')
-    (b' : Y' ⟶ Z') (hX : X = X') (hY : Y = Y') (hZ : Z = Z') (ha : HEq a a') (hb : HEq b b') :
-    HEq (a ≫ b) (a' ≫ b') := by
-  subst hX hY hZ
-  cases ha; cases hb; rfl
-
 private theorem heq_map (G : C ⥤ D) {X Y X' Y' : C} (m : X ⟶ Y) (m' : X' ⟶ Y') (hX : X = X')
     (hY : Y = Y') (h : HEq m m') : HEq (G.map m) (G.map m') := by
   subst hX hY
@@ -213,7 +207,7 @@ theorem heq_moduleSheafFunctor_map_moduleChartDirectImageUnitArrow (f : X ⟶ Y)
         ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
   refine (heq_of_eq (map_eq_comp_of_eq (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)) _ _
       (moduleChartDirectImageUnitArrow.eq_1 B S hS f hτ F))).trans
-    (HEq.trans (heq_comp _ _ _ _ ?o1 ?o2 ?o3 ?ha ?hb)
+    (HEq.trans (heq_comp ?o1 ?o2 ?o3 ?ha ?hb)
       (heq_of_eq (chartDirectImageUnitArrow.eq_1 B S hS f hτ _).symm))
   case o1 => exact moduleSheaf_modulePushforward B S hS f F
   case o2 =>
@@ -246,7 +240,7 @@ theorem heq_moduleSheafFunctor_map_moduleRestrictionUnitArrow {τ : U ⟶ X}
   subst hfac
   refine (heq_of_eq (map_eq_comp_of_eq (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)) _ _
       (moduleRestrictionUnitArrow.eq_1 B S hS hτ hh hρ rfl F))).trans
-    (HEq.trans (heq_comp _ _ _ _ ?o1 ?o2 ?o3 ?ha ?hb)
+    (HEq.trans (heq_comp ?o1 ?o2 ?o3 ?ha ?hb)
       (heq_of_eq (restrictionUnitArrow.eq_1 B S hS hτ hh hρ rfl _).symm))
   case o1 => exact moduleSheaf_modulePushforward_etaleModulePullback B S hS τ τ hτ F
   case o2 =>
@@ -305,7 +299,7 @@ theorem heq_moduleSheafFunctor_map_moduleChartDirectImageParallelArrow (f : X �
           (Functor.comp_obj _ _ _).symm))
   refine (heq_of_eq (map_eq_comp_of_eq (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)) _ _
       (moduleChartDirectImageParallelArrow.eq_1 B S hS f hτ hh hρ hfac F))).trans
-    (HEq.trans (heq_comp _ _ _ _ ?o1 o2 ?o3 ?hinv ?hrest)
+    (HEq.trans (heq_comp ?o1 o2 ?o3 ?hinv ?hrest)
       (heq_of_eq (chartDirectImageParallelArrow.eq_1 B S hS f hτ hh hρ hfac _).symm))
   case o1 => exact moduleSheaf_modulePushforward_etaleModulePullback B S hS (τ ≫ f) τ hτ F
   case o3 => exact moduleSheaf_modulePushforward_etaleModulePullback B S hS (ρ ≫ f) ρ hρ F
@@ -315,7 +309,7 @@ theorem heq_moduleSheafFunctor_map_moduleChartDirectImageParallelArrow (f : X �
     · heq_congr
   case hrest =>
     heq_split_map_comp
-    refine (heq_comp _ _ _ _ o2 ?p2
+    refine (heq_comp o2 ?p2
         (moduleSheaf_modulePushforward_etaleModulePullback B S hS (ρ ≫ f) ρ hρ F) ?hm ?hhom)
     case p2 =>
       exact (moduleSheaf_modulePushforward B S hS f _).trans
@@ -374,7 +368,7 @@ private theorem heq_moduleSheafFunctor_map_comp (t : R ⟶
           (Over.w ((comparisonFunctor B S hS X).map t).hom)
           ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
   heq_split_map_comp
-  refine HEq.trans ?_ ((heq_comp _ _ _ _ (moduleSheaf_modulePushforward B S hS f F)
+  refine HEq.trans ?_ ((heq_comp (moduleSheaf_modulePushforward B S hS f F)
     (moduleSheaf_modulePushforward_etaleModulePullback B S hS _ _ _ F)
     (moduleSheaf_modulePushforward_etaleModulePullback B S hS _ _ _ F)
     (heq_moduleSheafFunctor_map_moduleChartDirectImageUnitArrow B S hS f

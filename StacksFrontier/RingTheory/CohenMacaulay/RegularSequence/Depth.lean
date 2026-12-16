@@ -210,7 +210,7 @@ theorem exists_mem_maximalIdeal_isSMulRegular_map {A B : Type*} [CommRing A] [Co
       have hqmem : q ∈ associatedPrimes B B := by
         rw [hsF] at hq; exact hfin.mem_toFinset.mp hq
       have : q.IsPrime := hqmem.isPrime
-      exact Ideal.comap_isPrime φ q
+      exact Ideal.comap_isPrime q φ
     have hiff :=
       Ideal.subset_union_prime (s := sF) (f := g) p0 p0 hprime (I := IsLocalRing.maximalIdeal A)
     have hnotex : ¬(∃ q ∈ sF, IsLocalRing.maximalIdeal A ≤ g q) := by

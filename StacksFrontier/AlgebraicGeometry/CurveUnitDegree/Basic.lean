@@ -167,6 +167,7 @@ space, and an affine open of a proper curve is a proper subset
 public theorem not_isAmple_unit_of_isCurve [IsProper f] [IsCurve k f] :
     ¬ Scheme.Modules.IsAmple X (unitModules X) := by
   rintro ⟨-, hpt⟩
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨x⟩ : Nonempty X := inferInstance
   obtain ⟨n, -, s, hxs, haff⟩ := hpt x
   rcases nonvanishingLocus_tensorPower_unit_eq_empty_or_univ k f n s with h | h

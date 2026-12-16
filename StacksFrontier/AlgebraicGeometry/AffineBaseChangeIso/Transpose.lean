@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 Let `β : A ⟶ A'` be a homomorphism of commutative rings, `M` an `A`-module and `P` an
 `A'`-module.  An `A`-linear map from `M` to `P`, the target read as an `A`-module by
 restriction of scalars along `β`, has a transpose `A' ⊗_A M ⟶ P`, which is `A'`-linear.  This
-file names that transpose and records the two properties it is used through.
+file names that transpose and records the two properties it is used through.  It also records
+how extension of scalars acts on maps.
 
 ## Main definitions
 
@@ -21,6 +22,9 @@ file names that transpose and records the two properties it is used through.
   `1 ⊗ m` to the value of the original map at `m`.
 * `Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_transposeExtend_comp`: precomposing with
   an invertible map of `A`-modules leaves the transpose invertible.
+* `ModuleCat.extendScalars_map_bijective_iff`, `ModuleCat.extendScalars_map_injective_iff`:
+  extension of scalars along `f` acts on a map `g` as the base change `g.hom.baseChange`, for the
+  algebra structure `f.toAlgebra`, read on bijectivity and on injectivity.
 
 ## Route
 
@@ -40,8 +44,8 @@ need an ambient `Algebra` instance, which a bare ring homomorphism does not supp
 ## What is not done
 
 **No assertion of any Stacks tag is proved here, and no project tag attribute is attached.**
-This file is bookkeeping for a hom-set bijection; it says nothing about schemes, and in
-particular nothing about when a transpose is invertible.
+This file is bookkeeping for a hom-set bijection and for how extension of scalars acts on maps;
+it says nothing about schemes, and in particular nothing about when a transpose is invertible.
 -/
 
 @[expose] public section
@@ -49,7 +53,7 @@ particular nothing about when a transpose is invertible.
 open CategoryTheory
 open scoped ChangeOfRings
 
-universe u
+universe u v u₁ u₂
 
 namespace Stacks.AlgebraicGeometry.AffineBaseChangeIso
 
@@ -80,5 +84,27 @@ lemma isIso_transposeExtend_comp {M₀ M : ModuleCat.{u} A} {P : ModuleCat.{u} A
   infer_instance
 
 end Stacks.AlgebraicGeometry.AffineBaseChangeIso
+
+/-- **Extension of scalars acts on maps as base change**, read on bijectivity: for a ring
+homomorphism `f : R →+* S`, `(ModuleCat.extendScalars f).map g` is bijective exactly when
+`g.hom.baseChange S` is, for the algebra structure `f.toAlgebra`, the two being the same map. It
+is stated as an equivalence of bijectivity statements, so that `rw` turns the goals
+`Function.Bijective φ` of `ConcreteCategory.isIso_iff_bijective` into statements about
+`LinearMap.baseChange`. -/
+theorem ModuleCat.extendScalars_map_bijective_iff {R : Type u₁} {S : Type u₂} [CommRing R]
+    [CommRing S] (f : R →+* S) {M N : ModuleCat.{v} R} (g : M ⟶ N) :
+    letI := f.toAlgebra
+    Function.Bijective ((ModuleCat.extendScalars f).map g) ↔
+      Function.Bijective (g.hom.baseChange S) :=
+  Iff.rfl
+
+/-- **Extension of scalars acts on maps as base change**, read on injectivity: the counterpart of
+`ModuleCat.extendScalars_map_bijective_iff` for injectivity statements. -/
+theorem ModuleCat.extendScalars_map_injective_iff {R : Type u₁} {S : Type u₂} [CommRing R]
+    [CommRing S] (f : R →+* S) {M N : ModuleCat.{v} R} (g : M ⟶ N) :
+    letI := f.toAlgebra
+    Function.Injective ((ModuleCat.extendScalars f).map g) ↔
+      Function.Injective (g.hom.baseChange S) :=
+  Iff.rfl
 
 end

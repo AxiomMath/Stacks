@@ -103,7 +103,7 @@ public theorem isFinite_fromNormalization_of_exists_etale_app
     IsFinite f.fromNormalization := by
   have := etale_fromNormalization_of_exists_etale_app f h
   exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f.fromNormalization).mpr
-    ⟨isIntegralHom_fromNormalization f, inferInstance⟩
+    ⟨inferInstance, inferInstance⟩
 
 end Cover
 

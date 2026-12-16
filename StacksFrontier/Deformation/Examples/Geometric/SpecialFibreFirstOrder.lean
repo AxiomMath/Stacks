@@ -86,15 +86,17 @@ zero.** The maximal ideal of `k[ε]` is the principal ideal `(ε)`, whose square
 with powers. -/
 theorem maximalIdeal_sq_eq_bot_of_dualNumberEquiv {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (e : A ≃ₐ[Λ] DualNumber k) : IsLocalRing.maximalIdeal (A : Type u) ^ 2 = ⊥ := by
-  have hmap : (IsLocalRing.maximalIdeal (A : Type u)).map e.toRingEquiv =
-      IsLocalRing.maximalIdeal (DualNumber k) :=
+  have hmap : (IsLocalRing.maximalIdeal (A : Type u)).map
+      (e.toRingEquiv : (A : Type u) →+* DualNumber k) = IsLocalRing.maximalIdeal (DualNumber k) :=
     IsLocalRing.map_ringEquiv_maximalIdeal e.toRingEquiv
   have hsq : (IsLocalRing.maximalIdeal (DualNumber k)) ^ 2 = ⊥ := by
     rw [DualNumber.maximalIdeal_eq_span_singleton_eps, Ideal.span_singleton_pow]
     simp
-  have h2 : (IsLocalRing.maximalIdeal (A : Type u) ^ 2).map e.toRingEquiv = ⊥ := by
+  have h2 : (IsLocalRing.maximalIdeal (A : Type u) ^ 2).map
+      (e.toRingEquiv : (A : Type u) →+* DualNumber k) = ⊥ := by
     rw [Ideal.map_pow, hmap, hsq]
-  exact (Ideal.map_eq_bot_iff_of_injective e.injective).mp h2
+  exact (Ideal.map_eq_bot_iff_of_injective
+    (f := (e.toRingEquiv : (A : Type u) →+* DualNumber k)) e.injective).mp h2
 
 /-- **The maximal ideal of the dual-number object of `𝒞_Λ` has square zero**, the coordinate
 hypothesis being discharged by `Deformation.Examples.artinianDualNumbersCoordinate`. -/

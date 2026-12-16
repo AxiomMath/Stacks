@@ -256,7 +256,7 @@ theorem exists_gram_zmodPow_of_pairing {M : Type*} [AddCommGroup M] [Module ℤ_
           _ = 0 := by rw [hj, mul_zero]
       obtain ⟨a', ha'⟩ := he0 a hzero
       funext i
-      rw [Pi.zero_apply, ← hx, ← hra, ha', map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul,
+      rw [Pi.zero_apply, ← hx, ← hra, ha', map_smul, smul_apply, smul_eq_mul, map_mul,
         toZModPow_p_pow_self, zero_mul]
     have hinj : Function.Injective fun v : ι → ZMod (p ^ n) => v ᵥ* G := by
       intro v w hvw

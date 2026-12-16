@@ -195,8 +195,8 @@ families `ℕ →₀ R` are **not** `I`-adically precomplete, even though `R` it
 The Cauchy family is `f n = (1, a, a², …, a^{n-1}, 0, 0, …)`: consecutive terms differ by
 `a^i e_i` with `i ≥ n`, which lies in `I^n • ⊤`.  A limit `L` would have to satisfy
 `L i = a^i` in every coordinate, because `a^i - L i` lies in `I^k • ⊤` for every `k` — read off
-the `i`-th coordinate of `f n - L` for `n` large, using
-`Crystalline.map_mem_pow_smul_top_of_mem` on `Finsupp.lapply i` — and `R` is separated.  But
+the `i`-th coordinate of `f n - L` for `n` large, using `Crystalline.map_mem_pow_smul_top_of_mem`
+on the evaluation `FunLike.evalLinearMap R (ℕ →₀ R) i` — and `R` is separated.  But
 `L` is finitely supported, so `L i = 0` for some `i`, forcing `a^i = 0`.
 
 This is what makes `Crystalline.isHausdorff_finsupp` and
@@ -240,11 +240,11 @@ theorem not_isPrecomplete_finsupp_of_forall_pow_ne_zero (a : R)
     have hin : i < max k (i + 1) := Nat.lt_of_lt_of_le (Nat.lt_succ_self i) (le_max_right _ _)
     refine Submodule.pow_smul_top_le _ _ hkn ?_
     have hproj : (f (max k (i + 1)) - L) i ∈ (I ^ max k (i + 1) • ⊤ : Submodule R R) := by
-      have hgen := map_mem_pow_smul_top_of_mem I (Finsupp.lapply (M := R) (R := R) i)
+      have hgen := map_mem_pow_smul_top_of_mem I (FunLike.evalLinearMap R (ℕ →₀ R) i)
         (max k (i + 1)) (SModEq.sub_mem.mp (hL (max k (i + 1))))
-      rwa [Finsupp.lapply_apply] at hgen
+      rwa [FunLike.evalLinearMap_apply] at hgen
     have hfn : (f (max k (i + 1))) i = a ^ i := by
-      rw [hfdef, Finsupp.finsetSum_apply,
+      rw [hfdef, sum_apply,
         Finset.sum_eq_single_of_mem (f := fun j ↦ (Finsupp.single j (a ^ j) : ℕ →₀ R) i) i
           (Finset.mem_range.mpr hin) fun j _ hji ↦ Finsupp.single_eq_of_ne hji.symm]
       exact Finsupp.single_eq_same

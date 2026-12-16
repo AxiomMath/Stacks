@@ -93,7 +93,7 @@ private theorem exists_finiteType_localizedAtPrime (A B : Type*) [CommRing A] [C
     Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
       (inferInstance : Algebra.FiniteType A S₀)
   let P := MvPolynomial (Fin n) A
-  let J : Ideal P := RingHom.ker F
+  let J : Ideal P := RingHom.ker (F : P →+* S₀)
   let T := P ⧸ J
   let e : T ≃ₐ[A] S₀ := Ideal.quotientKerAlgEquivOfSurjective hF
   let algTB : Algebra T B := ((algebraMap S₀ B).comp (e : T →+* S₀)).toAlgebra
@@ -155,7 +155,7 @@ private theorem finsupp_ideal_smul_top_eq_submodule {R : Type*} [CommRing R]
   refine ⟨fun hx i => ?_, fun hx => ?_⟩
   · refine Submodule.smul_induction_on hx ?_ fun _ _ => I.add_mem
     intro a ha y _
-    simpa only [Finsupp.smul_apply, smul_eq_mul] using I.mul_mem_right (y i) ha
+    simpa only [smul_apply, smul_eq_mul] using I.mul_mem_right (y i) ha
   · rw [← Finsupp.sum_single x]
     refine Submodule.sum_mem _ fun i _ => ?_
     simpa [Finsupp.smul_single] using

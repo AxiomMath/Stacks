@@ -103,7 +103,7 @@ theorem coeff_frobenius_mul_smul {σ k : Type*} [DecidableEq σ] [CommRing k] [C
       have hdvd2 : ∀ i, p ∣ x.2 i := by
         intro i
         have hi := congrArg (fun f => f i) hx
-        simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at hi
+        simp only [add_apply, smul_apply, smul_eq_mul] at hi
         exact (Nat.dvd_add_right (hdvd i)).mp (hi ▸ dvd_mul_right p (m i))
       let d : (σ →₀ ℕ) → (σ →₀ ℕ) := fun a => Finsupp.mapRange (· / p) (Nat.zero_div p) a
       have hd : ∀ a : σ →₀ ℕ, (∀ i, p ∣ a i) → p • d a = a := by

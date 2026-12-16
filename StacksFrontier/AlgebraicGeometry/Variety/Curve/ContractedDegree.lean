@@ -192,6 +192,10 @@ end Positive
 
 section NonContracted
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The degree of an invertible module on the image of a non-contracted curve.** Let
 `h : C ⟶ D` be a non-constant morphism of proper curves over `k`. For every invertible
 `𝒪_D`-module `L`, `deg(h^* L) = [R(C) : R(D)] · deg(L)`. This is [Stacks, Tag 0AYZ] in rank

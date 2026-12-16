@@ -82,7 +82,7 @@ public theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis
         let M' := N ⧸ Submodule.torsion' S' N
           (Submonoid.powers (algebraMap S S' (algebraMap R S a)))
         ∀ (p' : Ideal R') (_hp' : p'.IsPrime), ∃ g : S',
-          g ∉ Ideal.map Algebra.TensorProduct.includeRight p' ∧
+          g ∉ Ideal.map (Algebra.TensorProduct.includeRight : R' →ₐ[R] S') p' ∧
           Nonempty
             (LocalizedModule (Submonoid.powers g) M' ≃ₗ[Localization.Away g]
               (Fin r → Localization.Away g)) := by

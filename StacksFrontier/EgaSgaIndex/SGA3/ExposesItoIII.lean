@@ -425,7 +425,6 @@ add_to_sga "3 I 2.3.2" "special case" MulAction.fixedPoints
 add_to_sga "3 I 2.3.2" "special case" fixedPointsSubAddOfNormal
 add_to_sga "3 I 2.3.3" "special case" AddSubgroup.centralizer
 add_to_sga "3 I 2.3.3" "special case" AddSubgroup.mem_normalizer_iff_addConj_image_eq
-add_to_sga "3 I 2.3.3" "special case" AddSubgroup.mem_normalizer_iff_conj_image_eq
 add_to_sga "3 I 2.3.3" "special case" AddSubgroup.mem_normalizer_iff_map_addConj_eq
 add_to_sga "3 I 2.3.3" "special case" AddSubgroup.normalizer
 add_to_sga "3 I 2.3.3" "special case" ConjAct.stabilizer_eq_centralizer
@@ -445,7 +444,6 @@ add_to_sga "3 I 2.3.3.1" "special case" MulAction.stabilizer_finset_singleton
 add_to_sga "3 I 2.3.3.1" "special case" MulAction.stabilizer_singleton
 add_to_sga "3 I 2.3.5" "(a), special case" Action.ρAut
 add_to_sga "3 I 2.3.5" "Int for ordinary groups" AddAut.addConj
-add_to_sga "3 I 2.3.5" "Int for ordinary groups" AddAut.conj
 add_to_sga "3 I 2.3.5" "special case" AddSubgroup.centralizer
 add_to_sga "3 I 2.3.5" "partial" CategoryTheory.GrpObj.conj
 add_to_sga "3 I 2.3.5" "partial" ConjAct.instSMul

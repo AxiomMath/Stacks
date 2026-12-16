@@ -281,6 +281,7 @@ public theorem isIso_globalSections_model :
 /-- The total space of a regular model is nonempty, since it contains the generic fibre, which is
 the curve `C` and hence an integral scheme. -/
 public theorem nonempty_X : Nonempty S.X :=
+  have := S.isCurve.toIsVariety.toIsIntegral
   have : Nonempty S.genericFiber := ⟨S.genericFiberIso.hom (Classical.arbitrary S.C)⟩
   ⟨pullback.fst S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))
     (Classical.arbitrary _)⟩

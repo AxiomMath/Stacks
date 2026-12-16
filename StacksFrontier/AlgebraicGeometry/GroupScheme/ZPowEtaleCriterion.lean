@@ -234,6 +234,7 @@ theorem etale_zpow_id_iff_isUnit_intCast (k : Type u) [Field k] (A : Over (Spec 
     (d : ℤ) :
     Etale (((𝟙 A : A ⟶ A) ^ d).left) ↔ IsUnit ((d : ℤ) : k) := by
   refine ⟨fun h => ?_, etale_zpow_id_of_isUnit k A d⟩
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   exact (unramifiedAt_zpow_id_identity_iff_isUnit k A hA (IsLocalRing.closedPoint k) d).mp
     ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt _ _).mp
       ((AlgebraicGeometry.etale_iff_forall_etaleAt _).mp h _)).2

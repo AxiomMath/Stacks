@@ -115,7 +115,7 @@ public theorem adicCompletionMap_evalₐ {R S : Type*} [CommRing R] [CommRing S]
     (n : ℕ) (x : AdicCompletion I R) :
     AdicCompletion.evalₐ J n (adicCompletionMap f I J h x) =
       Ideal.quotientMap (J ^ n) f
-        (Ideal.map_le_iff_le_comap.mp (by rw [Ideal.map_pow]; exact pow_le_pow_left' h n))
+        (Ideal.map_le_iff_le_comap.mp (by rw [Ideal.map_pow]; exact pow_le_pow_left h n))
         (AdicCompletion.evalₐ I n x) := by
   rw [adicCompletionMap, AdicCompletion.evalₐ_liftRingHom]
   rfl

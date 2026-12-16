@@ -69,6 +69,7 @@ theorem isCurve_ι_of_ne_top {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [IsCurve
     (U : C.Opens) (hne : (U : Set C).Nonempty) (htop : U ≠ ⊤) :
     IsCurve k (U.ι ≫ pC) ∧ ¬ IsProper (U.ι ≫ pC) := by
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian pC
+  have := (‹IsCurve k pC›).toIsVariety.toIsIntegral
   have hnp : ¬ IsProper (U.ι ≫ pC) := by
     intro hp
     have := hp
@@ -95,7 +96,7 @@ theorem isCurve_ι_of_ne_top {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [IsCurve
   have hz : topologicalKrullDim (U : Scheme.{u}) ≠ 0 := fun hz => by
     have : IsFinite (U.ι ≫ pC) := isFinite_of_finiteType_of_dimension_zero k _ hz
     exact hnp inferInstance
-  exact { topologicalKrullDim_eq_one :=
+  exact { toIsIntegral := inferInstance, topologicalKrullDim_eq_one :=
     TorsionCurveAssertions.topologicalKrullDim_eq_one_of_ne_zero h0 hle hz }
 
 /-- A curve which is affine and proper over a field does not exist: it would be finite over the

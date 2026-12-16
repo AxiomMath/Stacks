@@ -124,7 +124,7 @@ theorem exists_mem_isUnit_of_map_eq_top {k A R : Type*} [Field k] [CommRing A] [
   let T : Ideal R₀ := Ideal.comap R₀.subtype J
   have hprime : ∀ q ∈ s, q ≠ ⊥ → q ≠ ⊥ → (Ideal.comap ψ q).IsPrime := fun q hq _ _ =>
     have : q.IsPrime := ((hmem_s q).mp hq).isPrime
-    Ideal.comap_isPrime ψ q
+    q.comap_isPrime ψ
   have hnotle : ¬ ∃ q ∈ s, T ≤ Ideal.comap ψ q := by
     rintro ⟨q, hq, hle⟩
     obtain ⟨a, hat, ha, haq⟩ := key q ((hmem_s q).mp hq)

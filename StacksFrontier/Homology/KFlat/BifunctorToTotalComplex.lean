@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
 public import StacksFrontier.Homology.KFlat.BifunctorOneSided
 
 /-!
@@ -43,9 +44,10 @@ existence of the natural transformation.
 Independence is a *refinement* statement: two morphisms to a common target `L`, one of them
 a quasi-isomorphism, are refined by a single K-flat complex mapping to both. The refinement
 is the Ore square of the **right** calculus of fractions for the quasi-isomorphisms of
-`K(B)` (`quasiIso_hasRightCalculusOfFractions`, the mirror of the left calculus that
-`Tag06YUPieces` already uses), followed by a K-flat resolution of the apex. Two consequences
-are worth recording:
+`K(B)` (Mathlib's instance
+`DerivedCategory.instHasRightCalculusOfFractionsHomotopyCategoryIntUpQuasiIso`, the mirror of the
+left calculus that `Tag06YUPieces` already uses), followed by a K-flat resolution of the apex.
+Two consequences are worth recording:
 
 * The square it produces commutes only **up to homotopy**, since it lives in `K(B)`. That is
   exactly enough: `Tot(F(K, -))` sends homotopic morphisms to homotopic ones
@@ -85,15 +87,6 @@ theorem Q_map_eq_of_quotient_map_eq {X Y : CochainComplex E ℤ} {f g : X ⟶ Y}
     DerivedCategory.Q.map f = DerivedCategory.Q.map g :=
   DerivedCategory.Q_map_eq_of_homotopy _ (HomotopyCategory.homotopyOfEq _ _ hq)
 
-omit [HasDerivedCategory E] in
-/-- The quasi-isomorphisms of `K(E)` admit a **right** calculus of fractions: they are the
-`trW` of the acyclic objects, which is a triangulated subcategory. This is the mirror of the
-left calculus of fractions, and it is what supplies the Ore square below. -/
-theorem quasiIso_hasRightCalculusOfFractions :
-    (HomotopyCategory.quasiIso E (ComplexShape.up ℤ)).HasRightCalculusOfFractions := by
-  rw [HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
-  infer_instance
-
 end Homotopy
 
 section
@@ -119,7 +112,6 @@ theorem exists_kFlat_refinement
       KFlat F M ∧ QuasiIso m₁ ∧
         (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (m₁ ≫ s) =
           (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (m₂ ≫ q) := by
-  let _ := quasiIso_hasRightCalculusOfFractions (E := B)
   obtain ⟨ψ, hsq⟩ :=
     MorphismProperty.HasRightCalculusOfFractions.exists_rightFraction
       (W := HomotopyCategory.quasiIso B (ComplexShape.up ℤ))

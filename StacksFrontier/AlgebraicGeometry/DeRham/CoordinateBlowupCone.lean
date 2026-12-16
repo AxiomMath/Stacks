@@ -166,7 +166,7 @@ abbrev topIdeal : Ideal Γ(Spec (.of (MvPolynomial (Fin m ⊕ Fin n) R)), ⊤) :
 theorem mem_topIdeal_pow_iff (d : ℕ) (x : Γ(Spec (.of (MvPolynomial (Fin m ⊕ Fin n) R)), ⊤)) :
     x ∈ topIdeal R m n ^ d ↔ (gammaEquiv R m n).symm x ∈ truncation (yGrading R m n) d := by
   rw [topIdeal, coordinateIdeal_ideal_top, ← Ideal.map_pow, Ideal.map_comap_of_equiv,
-    Ideal.mem_comap, ← mem_coordinateRingIdeal_pow_iff]
+    Ideal.mem_comap, RingHom.coe_coe, ← mem_coordinateRingIdeal_pow_iff]
 
 /-- The `d`-th summand of the truncation ring, sent to the monomial of degree `d` of the
 polynomial ring over the global functions. -/
@@ -204,7 +204,7 @@ theorem coeff_truncToPoly (x : TruncationRing (yGrading R m n)) (i : ℕ) :
     rw [truncToPoly_of, Polynomial.coeff_monomial_apply]
     obtain rfl | h := eq_or_ne d i
     · simp
-    · rw [ite_eq_right h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]
+    · rw [ite_eq_right h.symm, DirectSum.of_eq_of_ne _ _ _ h.symm]
       simp
   | add x y hx hy => simp [hx, hy]
 
@@ -255,7 +255,8 @@ theorem irrelevant_le_map_of_rightInverse {A B : Type*} [CommRing A] [CommRing B
   rw [HomogeneousIdeal.irrelevant_le]
   intro i hi x hx
   rw [← h x]
-  exact Ideal.mem_map_of_mem f (HomogeneousIdeal.mem_irrelevant_of_mem 𝒜 hi (g.map_mem hx))
+  exact (Submodule.mem_toAddSubmonoid _ _).mpr <| Ideal.mem_map_of_mem (f : A →+* B) <|
+    HomogeneousIdeal.mem_iff.mpr (HomogeneousIdeal.mem_irrelevant_of_mem 𝒜 hi (g.map_mem hx))
 
 /-- The isomorphism `⨁_d A_{≥ d} ≅ Γ(X, 𝒪_X)[I t]` preserves degrees. -/
 theorem truncReesEquiv_mem (d : ℕ) {x : TruncationRing (yGrading R m n)}
@@ -263,8 +264,7 @@ theorem truncReesEquiv_mem (d : ℕ) {x : TruncationRing (yGrading R m n)}
     truncReesEquiv R m n x ∈ Stacks.Blowup.reesGrading (topIdeal R m n) d := by
   obtain ⟨a, rfl⟩ := hx
   intro i hi
-  rw [coe_truncReesEquiv, truncToPoly_of, Polynomial.coeff_monomial_apply,
-    ite_eq_right (Ne.symm hi)]
+  rw [coe_truncReesEquiv, truncToPoly_of, Polynomial.coeff_monomial_apply, ite_eq_right hi]
 
 /-- The inverse of `truncReesEquiv` preserves degrees. -/
 theorem truncReesEquiv_symm_mem (d : ℕ) {f : reesAlgebra (topIdeal R m n)}

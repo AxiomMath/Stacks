@@ -185,7 +185,7 @@ theorem algOf {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮
   classical
   intro w' hw'
   rw [SheafOfModules.algOf, Finsupp.mem_support_iff, Finsupp.single_apply] at hw'
-  by_cases h : w = w'
+  by_cases h : w' = w
   · exact h ▸ hw
   · exact absurd (ite_eq_right h) hw'
 

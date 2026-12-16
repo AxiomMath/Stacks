@@ -606,6 +606,7 @@ theorem finiteCoverVertHomSiteEquiv_naturality (c₁ : Z₁ ⟶ V) (c₂ : Z₂ 
         (finiteCoverPointFunctor_backward_comp c₂ hc₂) h φ)
   change (siteHomEquiv a' (siteObject B V.left.obj V.left.property hI
       (Stacks.Morphisms.relativeIsomObj e₁ e₂ e₃ e₄).hom)).symm _ = _
+  simp only [Equiv.toFun_as_coe]
   rw [← hiso, Equiv.symm_apply_apply]
   exact siteHomEquiv_symm_comp h _
 

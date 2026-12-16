@@ -63,7 +63,6 @@ open DerivedFunctorBiprodComputes (mem_of_isIso)
 -- An index of `W/X` and its shift are the same object under two spellings, and the shift
 -- sections cross between them constantly; these are the structure literal and forgetful functors
 -- the crossings go through, as in `StacksFrontier.CategoryTheory.Functor.Derived.Subcategory`.
-attribute [local implicit_reducible] MorphismProperty.Over.mk MorphismProperty.Comma.forget
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

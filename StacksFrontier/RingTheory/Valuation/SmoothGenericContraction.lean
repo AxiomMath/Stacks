@@ -559,12 +559,12 @@ private theorem ideal_map_comap_localization
 theorem _root_.Ideal.invertible_comap_ringEquiv
     {A B : Type*} [CommRing A] [CommRing B]
     (e : A ≃+* B) (I : Ideal B) [Module.Invertible B I] :
-    Module.Invertible A (I.comap e) := by
+    Module.Invertible A (I.comap (e : A →+* B)) := by
   let : Algebra B A := e.symm.toRingHom.toAlgebra
   have : IsLocalization (IsUnit.submonoid B) A :=
     IsLocalization.of_le_isUnit_of_bijective
       Algebra.algebraMapSubmonoid_isUnit_le_isUnit e.symm.bijective
-  have h : I.map (algebraMap B A) = I.comap e :=
+  have h : I.map (algebraMap B A) = I.comap (e : A →+* B) :=
     Ideal.map_comap_of_equiv e.symm
   rw [← h]
   exact Ideal.invertible_map_of_isLocalization (IsUnit.submonoid B) I
@@ -612,10 +612,11 @@ private theorem invertible_localization_comap_generic
   have : Module.Invertible (T ⊗[R] K) J :=
     Ideal.invertible_map_of_isLocalization (Algebra.algebraMapSubmonoid (A ⊗[R] K) M) I
   let e := IsLocalization.algebraTensorEquiv S V T K
-  have : Module.Invertible (T ⊗[V] K) (J.comap e) :=
+  have : Module.Invertible (T ⊗[V] K) (J.comap (e : T ⊗[V] K →+* T ⊗[R] K)) :=
     Ideal.invertible_comap_ringEquiv e.toRingEquiv J
-  have h := invertible_comap_generic_of_smooth_localization M S (J.comap e)
-  have he : (J.comap e).comap (algebraMap T (T ⊗[V] K)) =
+  have h := invertible_comap_generic_of_smooth_localization M S
+    (J.comap (e : T ⊗[V] K →+* T ⊗[R] K))
+  have he : (J.comap (e : T ⊗[V] K →+* T ⊗[R] K)).comap (algebraMap T (T ⊗[V] K)) =
       J.comap (algebraMap T (T ⊗[R] K)) := by
     ext t
     change e (t ⊗ₜ[V] 1) ∈ J ↔ t ⊗ₜ[R] 1 ∈ J

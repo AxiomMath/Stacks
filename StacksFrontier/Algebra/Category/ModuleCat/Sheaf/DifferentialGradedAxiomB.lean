@@ -457,9 +457,6 @@ private theorem shiftedModule_action_map {X : AlgebraicGeometry.RingedSite.{u, u
       (M.mul (p + s) q)).app U) ((M.mul (p + s) q).app U)
   exact castBilinearMapTarget_app_heq _ _ U
 
-private lemma dependent_value_heq {ι : Type*} {B : ι → Sort*}
-    (f : ∀ i, B i) {i j : ι} (h : i = j) : HEq (f i) (f j) := by subst j; rfl
-
 private lemma module_ext {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     {M N : DifferentialGradedModule.{u, v, w} A}
@@ -492,7 +489,7 @@ private lemma shiftedModule_zero {X : AlgebraicGeometry.RingedSite.{u, u, u}}
       simp
   · intro p q U
     exact (shiftedModule_action_map M 0 p q U).trans
-      (dependent_value_heq (fun p => (M.mul p q).app U) (add_zero p))
+      (congr_arg_heq (fun p => (M.mul p q).app U) (add_zero p))
 
 private lemma shiftedModule_one {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -519,7 +516,7 @@ private lemma shiftedModule_add {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     have h := (shiftedModule_action_map (shiftedModule M m) n p q U).trans
       (shiftedModule_action_map M m (p + n) q U)
     exact (shiftedModule_action_map M (n + m) p q U).trans
-      ((h.trans (dependent_value_heq (fun p => (M.mul p q).app U) (add_assoc p n m))).symm)
+      ((h.trans (congr_arg_heq (fun p => (M.mul p q).app U) (add_assoc p n m))).symm)
 
 /-- Applying `eqToHom h` for an equality `h : P = Q` of sheaves of modules to a section `x` gives
 a section heterogeneously equal to `x`. -/

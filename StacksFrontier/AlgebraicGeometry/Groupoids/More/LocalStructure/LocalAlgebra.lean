@@ -286,7 +286,7 @@ theorem mapCotangent_inverse (x : G.identityIdeal) :
   have hj2 : G.pairIdeal ^ 2 ≤ (G.identityIdeal ^ 2).comap G.inversePair := by
     refine Ideal.map_le_iff_le_comap.mp ?_
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr hj) 2
+    exact pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr hj) 2
   have h := congrArg G.pairIdeal.cotangentToQuotientSquare (G.mapCotangent_comp x)
   simp only [map_add, Ideal.toCotangent_to_quotient_square] at h
   have hm : G.comp x - (G.first x + G.second x) ∈ G.pairIdeal ^ 2 :=

@@ -100,8 +100,6 @@ private theorem isTranscendentalSeparable_residueField_of_isSeparable (k : Type 
       (X.residueField x) := residueField_isScalarTower k f x
   let : Algebra.IsSeparable ((Spec (CommRingCat.of k)).residueField (f.base x))
       (X.residueField x) := h
-  have : Algebra.IsTranscendentalSeparable k k :=
-    Algebra.IsTranscendentalSeparable.of_isSeparable k k
   have : Algebra.IsTranscendentalSeparable k
       ((Spec (CommRingCat.of k)).residueField (f.base x)) :=
     Algebra.IsTranscendentalSeparable.of_algEquiv

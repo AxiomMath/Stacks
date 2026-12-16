@@ -130,7 +130,7 @@ noncomputable def basePrime : Ideal (MvPolynomial ι (Ideal.under R₀ Q).Residu
 
 /-- `q̄` is prime. -/
 instance : (basePrime Q).IsPrime :=
-  Ideal.comap_isPrime (ofResidueField Q) (IsLocalRing.maximalIdeal (FiberAtPrime Q))
+  Ideal.comap_isPrime (IsLocalRing.maximalIdeal (FiberAtPrime Q)) (ofResidueField Q)
 
 /-- An element of `Q` maps into the maximal ideal of `F`. -/
 theorem mk_mem_maximalIdeal {g : MvPolynomial ι R₀} (hg : g ∈ Q) :

@@ -118,9 +118,8 @@ theorem primeResidueDegree_comap_germ_eq_residueDegree [IsAffine X] [IsAffine Y]
   let := (f.residueFieldMap x).hom.toAlgebra
   refine Algebra.finrank_eq_of_equiv_equiv i j (Ideal.ResidueField.ringHom_ext ?_)
   ext a
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, hi, RingHom.algebraMap_toAlgebra, Ideal.ResidueField.map_algebraMap,
-    hj]
+  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom, hi,
+    RingHom.algebraMap_toAlgebra, Ideal.ResidueField.map_algebraMap, hj]
   exact Γevaluation_naturality_apply f x a
 
 end AlgebraicGeometry.Scheme

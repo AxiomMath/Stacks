@@ -42,8 +42,6 @@ namespace AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] isGrothendieckAbelian_proetale_ab_succ
-
 /-- Direct image of pro-étale abelian sheaves along a morphism of schemes
 (`AlgebraicGeometry.ProEtale.Abelian.proetaleDirectImage`). -/
 abbrev proetaleAbelianDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :

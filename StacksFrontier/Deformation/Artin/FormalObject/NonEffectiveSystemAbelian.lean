@@ -184,6 +184,10 @@ theorem not_isEffectiveSystem_quotientStack_of_not_isOfFinAddOrder {J : Type*} [
 
 end ClassComparison
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-! ### The class of `ξ_0`, for the group algebraic space of `A` -/
 
 section Free

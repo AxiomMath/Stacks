@@ -125,7 +125,7 @@ public theorem idealPowerMultiple_eq_bot_of_le_ideal {X : Scheme.{u}}
     (hM : idealPowerMultiple J' n M = ⊥) : idealPowerMultiple J n M = ⊥ :=
   idealPowerMultiple_eq_bot_of_affine_sections_annihilated fun U _ ha x =>
     affine_sections_annihilated_of_idealPowerMultiple_eq_bot hM U
-      (pow_le_pow_left' (Scheme.IdealSheafData.le_def.mp h U) n ha) x
+      (pow_le_pow_left (Scheme.IdealSheafData.le_def.mp h U) n ha) x
 
 end Stacks.Algebraization
 

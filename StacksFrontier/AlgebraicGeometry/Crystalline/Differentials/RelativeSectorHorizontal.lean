@@ -100,8 +100,8 @@ theorem sectorFunctional_single_eq_intCast (K : W →₀ ℕ) (u : (K.support : 
   · rw [sectorFunctional, dite_eq_left hK]
     by_cases hu : u = (⟨(Finsupp.support_nonempty_iff.mpr hK).choose,
         (Finsupp.support_nonempty_iff.mpr hK).choose_spec⟩ : (K.support : Type uW))
-    · exact ⟨1, by simp [Finsupp.lapply_apply, hu]⟩
-    · exact ⟨0, by simp [Finsupp.lapply_apply, hu]⟩
+    · exact ⟨1, by simp [FunLike.evalLinearMap_apply, hu]⟩
+    · exact ⟨0, by simp [FunLike.evalLinearMap_apply, hu]⟩
   · exact ⟨0, by rw [sectorFunctional, dite_eq_right hK]; simp⟩
 
 /-! ### The horizontal differential on wedges of standard generators -/

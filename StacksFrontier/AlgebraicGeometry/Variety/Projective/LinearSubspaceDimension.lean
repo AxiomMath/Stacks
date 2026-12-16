@@ -120,8 +120,10 @@ of degree-one equations cutting out `linearSubspace k V W`. -/
 public theorem linearSubspace_eq_zeroLocus_ker (W : Submodule k V) :
     linearSubspace k V W = ProjectiveSpectrum.zeroLocus
       (fun n => SymPow.symmetricPower n k V)
-      (RingHom.ker (SymPow.gradedSymAlgMap W.mkQ)) := by
-  have hker : RingHom.ker (SymPow.gradedSymAlgMap W.mkQ) =
+      (RingHom.ker (SymPow.gradedSymAlgMap W.mkQ :
+        SymmetricAlgebra k V →+* SymmetricAlgebra k (V ⧸ W))) := by
+  have hker : RingHom.ker (SymPow.gradedSymAlgMap W.mkQ :
+      SymmetricAlgebra k V →+* SymmetricAlgebra k (V ⧸ W)) =
       Ideal.span (Set.range ((SymmetricAlgebra.ι k V) ∘ ((↑) : W → V))) := by
     have h := Stacks.Chow.GenuineChern.ker_symAlgMap_eq_span W.mkQ W.mkQ_surjective
     rw [Submodule.ker_mkQ] at h

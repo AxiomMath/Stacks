@@ -96,8 +96,10 @@ public theorem comap_map_gradedSymAlgMap_subtype (W : Submodule k V)
     rw [← SymPow.gradedSymAlgMap_comp, hqw, SymPow.gradedSymAlgMap_id]
   have hfun : ∀ x, (SymPow.gradedSymAlgMap (W.projectionOnto U hU))
       ((SymPow.gradedSymAlgMap W.subtype) x) = x := fun x => DFunLike.congr_fun hret x
-  have hsub : Ideal.map (SymPow.gradedSymAlgMap W.subtype) p.toIdeal
-      ≤ Ideal.comap (SymPow.gradedSymAlgMap (W.projectionOnto U hU)) p.toIdeal := by
+  have hsub : Ideal.map (SymPow.gradedSymAlgMap W.subtype :
+        SymmetricAlgebra k ↥W →+* SymmetricAlgebra k V) p.toIdeal
+      ≤ Ideal.comap (SymPow.gradedSymAlgMap (W.projectionOnto U hU) :
+        SymmetricAlgebra k V →+* SymmetricAlgebra k ↥W) p.toIdeal := by
     refine Ideal.map_le_iff_le_comap.mpr fun x hx => ?_
     change (SymPow.gradedSymAlgMap (W.projectionOnto U hU))
       ((SymPow.gradedSymAlgMap W.subtype) x) ∈ p.toIdeal
@@ -105,7 +107,8 @@ public theorem comap_map_gradedSymAlgMap_subtype (W : Submodule k V)
   refine HomogeneousIdeal.toIdeal_injective
     (le_antisymm (fun a ha => ?_) Ideal.le_comap_map)
   have hmem : (SymPow.gradedSymAlgMap W.subtype) a
-      ∈ Ideal.map (SymPow.gradedSymAlgMap W.subtype) p.toIdeal := ha
+      ∈ Ideal.map (SymPow.gradedSymAlgMap W.subtype :
+        SymmetricAlgebra k ↥W →+* SymmetricAlgebra k V) p.toIdeal := ha
   have h2 : (SymPow.gradedSymAlgMap (W.projectionOnto U hU))
       ((SymPow.gradedSymAlgMap W.subtype) a) ∈ p.toIdeal := hsub hmem
   rwa [hfun a] at h2

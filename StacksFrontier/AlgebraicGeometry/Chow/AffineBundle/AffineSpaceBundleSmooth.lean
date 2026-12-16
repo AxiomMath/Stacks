@@ -14,7 +14,8 @@ An affine-space bundle of rank `r` is smooth of relative dimension `r`: smoothne
 dimension `r` is Zariski-local on the target, so by `Stacks.Chow.IsAffineSpaceBundle` it is
 enough to check the projection `𝔸(r; T) ⟶ T` of affine `r`-space over an arbitrary base, and
 that projection is the base change along `T ⟶ Spec ℤ` of the smooth morphism
-`Spec ℤ[x_1, …, x_r] ⟶ Spec ℤ`.
+`Spec ℤ[x_1, …, x_r] ⟶ Spec ℤ` (Mathlib's instance
+`AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension_fin`).
 
 The application is the first clause of [Stacks, Tag 0F96]. For an invertible module `ℒ` on a
 scheme `X` with total space `p : L ⟶ X`, the zero section `o : X ⟶ L` is a closed immersion and
@@ -27,8 +28,6 @@ Cartier divisor.
 
 ## Main results
 
-* `Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver`: the projection of affine `r`-space
-  over any scheme is smooth of relative dimension `r`.
 * `Stacks.Chow.smoothOfRelativeDimension_of_isAffineSpaceBundle`: **an affine-space bundle of
   rank `r` is smooth of relative dimension `r`.**
 * `Stacks.LineBundle.Situation.isRelativeEffectiveCartierDivisor_ker_zeroSection`: **the image of
@@ -50,36 +49,6 @@ universe u
 
 namespace Stacks.Chow
 
-/-- The projection of affine `r`-space over a scheme is smooth of relative dimension `r`: the
-polynomial ring in `r` variables over `ℤ` is standard smooth of relative dimension `r`, and
-smoothness of relative dimension `r` is stable under base change. -/
-theorem smoothOfRelativeDimension_affineSpaceOver (T : Scheme.{u}) (r : ℕ) :
-    SmoothOfRelativeDimension r (𝔸(ULift.{u} (Fin r); T) ↘ T) := by
-  set g := Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := ULift.{u} (Fin r))
-    (R := ULift.{u} ℤ))) with hg
-  have hC : SmoothOfRelativeDimension r g := by
-    rw [hg, HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension r)]
-    refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
-    change (algebraMap (ULift.{u} ℤ)
-      (MvPolynomial (ULift.{u} (Fin r)) (ULift.{u} ℤ))).IsStandardSmoothOfRelativeDimension r
-    rw [RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
-    exact Algebra.IsStandardSmoothOfRelativeDimension.of_algEquiv r
-      (MvPolynomial.renameEquiv (ULift.{u} ℤ) (Equiv.ulift.{u, 0} (α := Fin r)).symm)
-  have hterm : SmoothOfRelativeDimension r
-      (terminal.from (Spec (CommRingCat.of
-        (MvPolynomial (ULift.{u} (Fin r)) (ULift.{u} ℤ))))) := by
-    have _ := isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal
-      (terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ))))
-    have _ := hC
-    have h : SmoothOfRelativeDimension (r + 0)
-        (g ≫ terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ)))) := inferInstance
-    rwa [Nat.add_zero, terminal.comp_from] at h
-  have _ : MorphismProperty.IsStableUnderBaseChangeAlong
-      (@SmoothOfRelativeDimension r : MorphismProperty Scheme.{u}) (terminal.from T) :=
-    ⟨fun pb hpb ↦ (smoothOfRelativeDimension_isStableUnderBaseChange r).of_isPullback pb hpb⟩
-  exact MorphismProperty.pullback_fst
-    (P := (@SmoothOfRelativeDimension r : MorphismProperty Scheme.{u})) _ _ hterm
-
 /-- **An affine-space bundle of rank `r` is smooth of relative dimension `r`.** Smoothness of
 relative dimension `r` is Zariski-local on the target, so local triviality reduces the claim to
 the projection of affine `r`-space over a base. -/
@@ -90,7 +59,7 @@ theorem smoothOfRelativeDimension_of_isAffineSpaceBundle {X Y : Scheme.{u}} (f :
       (P := @SmoothOfRelativeDimension r)
       (Q := RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension r))
   exact morphismProperty_of_isAffineSpaceBundle (@SmoothOfRelativeDimension r) f r
-    (fun T ↦ smoothOfRelativeDimension_affineSpaceOver T r) h
+    (fun _ ↦ inferInstance) h
 
 end Stacks.Chow
 

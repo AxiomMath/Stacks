@@ -109,7 +109,7 @@ private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} 
   let : I.toSheafOfModules.IsQuasicoherent := hI
   let : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
   have : (Scheme.Modules.pushforward i).Additive :=
-    Stacks.SchemeCohomology.pushforward_additive i
+    Scheme.Modules.instAdditivePushforward i
   have := CoherenceCriteria.structureSheaf_isCoherent Z
   have hmono : Mono I.ι := _root_.SheafOfModules.Submodule.instMonoι I
   have hIc : I.toSheafOfModules.IsCoherent := CoherentSubquotients.isCoherent_of_mono I.ι

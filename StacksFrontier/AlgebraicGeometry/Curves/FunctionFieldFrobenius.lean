@@ -117,6 +117,10 @@ theorem charP_functionField (p : ℕ) [CharP k p] {X : Scheme.{u}} (pX : X ⟶ S
     ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom
   exact (ι.charP_iff_charP p).mp inferInstance
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Separability of the function field of a smooth variety, Tag 030O for `k(X)/k`.** A smooth
 variety over `k` is geometrically reduced, and by Tag 04KS geometric reducedness of an integral
 scheme over a field is separability of its function field over that field. -/

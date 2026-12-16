@@ -344,7 +344,7 @@ theorem isFirstOrderThickening_thickeningTestSchemeMap
     rw [RingHom.mem_ker] at ha ⊢
     rw [← f.overBase, RingHom.comp_apply, ha, map_zero]
   have hsq : RingHom.ker (CommRingCat.ofHom f.ringHom).hom ^ 2 = ⊥ :=
-    le_bot_iff.1 ((pow_le_pow_left' hle 2).trans T₁.squareZeroSurjection.2.le)
+    le_bot_iff.1 ((pow_le_pow_left hle 2).trans T₁.squareZeroSurjection.2.le)
   change Stacks.Thickenings.IsFirstOrderThickening
     (B.inclusion.map (thickeningOverMap f).left)
   exact Stacks.Smooth.isFirstOrderThickening_specMap (CommRingCat.ofHom f.ringHom) hf hsq

@@ -218,7 +218,7 @@ theorem mem_span_xA_of_mul_eq_zero {s : RingA R} (h : s * xA R = 0) :
     rw [mem_ideal_span_X_image]
     intro m hm
     have := h (m + Finsupp.single 0 1) (Finset.mem_map_of_mem _ hm)
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same] at this
+    simp only [add_apply, Finsupp.single_eq_same] at this
     exact ⟨0, rfl, by lia⟩
   rw [Set.image_singleton] at hq
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 hq

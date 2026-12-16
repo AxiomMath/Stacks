@@ -331,6 +331,47 @@ noncomputable def chartSliceRingMapInverse (U : SmallEtale B S hS X.obj) :
     (NatTrans.op (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit)
     ((structureRingSheaf B S hS X).over U).obj⟩
 
+/-- The second coherence identity of the two structure maps of Stacks 04M0 at a chart, in the form
+`SheafOfModules.pushforwardPushforwardEquivalence` asks for.
+
+The continuity instances are given at the topology of the chart space, over which the sheaves of
+rings live: instance search does not identify the chart space with the representable algebraic
+space that is the domain of the comparison. -/
+theorem chartSliceRingMap_unit (U : SmallEtale B S hS X.obj) :
+    haveI : (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.IsContinuous
+        (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
+        ((SmallEtale.topology B S hS X.obj).over U) :=
+      isContinuous_chartLocalization_chartSpace B S hS X U
+    haveI := Functor.isContinuous_comp
+      (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor
+      (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).inverse
+      (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
+      ((SmallEtale.topology B S hS X.obj).over U)
+      (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
+    haveI : Functor.IsContinuous
+        (𝟭 (SmallEtale B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))))
+        (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
+        (SmallEtale.topology B S hS (chartSpace B S hS X U).obj) :=
+      Functor.isContinuous_id _
+    SheafOfModules.pushforwardCompHom
+        (F := (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor)
+        (chartSliceRingMap B S hS X U) (chartSliceRingMapInverse B S hS X U) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+          (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unit _ _ _).app
+        (structureRingSheaf B S hS (chartSpace B S hS X U)) =
+      SheafOfModules.pushforwardIdHom (structureRingSheaf B S hS (chartSpace B S hS X U)) := by
+  ext V : 3
+  change (𝟙 _ ≫ ((structureRingSheaf B S hS X).over U).obj.map
+        ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit.app
+          ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj V.unop)).op) ≫
+      ((structureRingSheaf B S hS X).over U).obj.map
+        ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.map
+          ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unit.app V.unop)).op =
+    𝟙 _
+  rw [Category.id_comp, ← ((structureRingSheaf B S hS X).over U).obj.map_comp, ← op_comp]
+  simp only [(SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor_unit_comp V.unop]
+  exact ((structureRingSheaf B S hS X).over U).obj.map_id _
+
 /-- Modules on the slice of the small étale site of `X` at an étale scheme chart `U` are
 equivalent to modules on the small étale site of the chart, by restriction along the comparison
 functor of Stacks 04M0. -/
@@ -345,23 +386,8 @@ noncomputable def chartModuleSliceEquiv (U : SmallEtale B S hS X.obj) :
     (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
     (S := structureRingSheaf B S hS (chartSpace B S hS X U))
     (R := (structureRingSheaf B S hS X).over U)
-    (chartSliceRingMap B S hS X U) (chartSliceRingMapInverse B S hS X U)
-    (NatTrans.ext (funext fun _ => (Category.comp_id _).symm))
-    (by
-      apply NatTrans.ext
-      funext V
-      change ((structureRingSheaf B S hS X).over U).obj.map
-            ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).counit.app
-              ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj V.unop)).op ≫
-          ((structureRingSheaf B S hS X).over U).obj.map
-            ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.map
-              ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unit.app V.unop)).op =
-        𝟙 _
-      rw [← ((structureRingSheaf B S hS X).over U).obj.map_comp, ← op_comp,
-        Equivalence.counit_app_functor, ← Functor.map_comp,
-        (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).unitIso.hom_inv_id_app,
-        CategoryTheory.Functor.map_id, op_id]
-      exact ((structureRingSheaf B S hS X).over U).obj.map_id _)
+    (chartSliceRingMap B S hS X U) (chartSliceRingMapInverse B S hS X U) rfl
+    (chartSliceRingMap_unit B S hS X U)
 
 /-- The functor of `AlgebraicGeometry.Space.chartModuleSliceEquiv` is the reindexing
 `AlgebraicGeometry.Space.chartModuleSliceReindex`. -/

@@ -849,7 +849,7 @@ theorem map_ker_appLE_eq :
       (RingHom.ker (r'.appLE W₀' ⊤ hrW').hom).map (eD' : Γ(W', W₀') →+* D) := by
   rw [Ideal.map_comap_of_equiv eD, Ideal.map_comap_of_equiv eD']
   exact Ideal.ext fun d => by
-    simp only [Ideal.mem_comap, RingHom.mem_ker]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe]
     rw [hsource d]
 
 include hr hr' hfst hsnd hfst' hsnd' hT₀ hW₀ hW₀' hW₀T hW₀'T hrW hrW' eC hD hD' hI

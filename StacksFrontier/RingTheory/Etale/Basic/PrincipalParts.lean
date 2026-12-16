@@ -342,12 +342,14 @@ private lemma lmul'_diagonalMap (x : S ⊗[R] S) :
 
 /-- `diagonalMap` carries the diagonal ideal of `S` into the diagonal ideal of `S'`. -/
 private lemma ideal_map_diagonalMap_le :
-    (KaehlerDifferential.ideal R S).map (diagonalMap (R := R) (S' := S')) ≤
+    (KaehlerDifferential.ideal R S).map
+        (diagonalMap (R := R) (S := S) (S' := S') : S ⊗[R] S →+* S' ⊗[R] S') ≤
       KaehlerDifferential.ideal R S' := by
   rw [Ideal.map_le_iff_le_comap]
   intro x hx
-  rw [Ideal.mem_comap]
-  exact RingHom.mem_ker.mpr (by rw [lmul'_diagonalMap x, RingHom.mem_ker.mp hx, map_zero])
+  rw [RingHom.mem_ker, RingHom.coe_coe] at hx
+  rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe, lmul'_diagonalMap x, hx,
+    map_zero]
 
 /-- The additive map `S' ⊗[S] M → N`, `b ⊗ₜ m ↦ v (1 ⊗ₜ b) m`, attached to a jet `v`. The
 balancing hypothesis on `v` is exactly what makes it well defined over `S`. -/
@@ -597,7 +599,8 @@ private theorem exists_extension_of_jet [Algebra.FormallyEtale S S'] {f : M →�
       u (q * rho R S k s) m = u q (s • m)) :
     ∃ E' : M' →ₗ[R] N, E'.IsDifferentialOperatorOfOrderLE S' k ∧ ∀ m : M, E' (f m) = u 1 m := by
   have hcomap : KaehlerDifferential.ideal R S ^ (k + 1) ≤ Ideal.comap
-      (diagonalMap (R := R) (S' := S')) (KaehlerDifferential.ideal R S' ^ (k + 1)) := by
+      (diagonalMap (R := R) (S := S) (S' := S') : S ⊗[R] S →+* S' ⊗[R] S')
+        (KaehlerDifferential.ideal R S' ^ (k + 1)) := by
     rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
     exact Ideal.pow_right_mono ideal_map_diagonalMap_le _
   set φ : ((S ⊗[R] S) ⧸ KaehlerDifferential.ideal R S ^ (k + 1)) →ₐ[S]

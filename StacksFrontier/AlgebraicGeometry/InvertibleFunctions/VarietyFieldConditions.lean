@@ -264,6 +264,10 @@ private theorem mem_range_of_isIntegralElem_of_integralClosure_eq_bot
   rw [h] at hmem
   exact Algebra.mem_bot.mp hmem
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 04L8.** Let `k` be a field and let `X` be a variety over `k`.  Then the
 group of invertible global functions on `X` modulo the constants coming from `k` is finitely
 generated as soon as one of the following holds: the integral closure of `k` in `Γ(X, 𝒪_X)` is

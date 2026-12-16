@@ -57,6 +57,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The decomposition `hsum` of [Stacks, Tag 0CE5].**  For a proper curve `C` over a field `k`
 with field of global functions `κ = Γ(C, ⊤)`, the geometric genus of `C` over `k` is the sum, over
 the `k`-embeddings `t` of `κ` into an algebraic closure of `k`, of the geometric genera of the

@@ -138,8 +138,8 @@ theorem coord_d_exteriorBasis {q : ℕ} (φ : Module.Dual R (Fin r → R))
   have hiff : (eraseAt T k = S) ↔
       T.val.erase (T.val.orderEmbOfFin (Set.powersetCard.card_eq T) k) = S.val := Subtype.ext_iff
   by_cases h : T.val.erase (T.val.orderEmbOfFin (Set.powersetCard.card_eq T) k) = S.val
-  · rw [ite_eq_left (hiff.2 h), ite_eq_left h, cechSign_orderEmbOfFin, mul_one]
-  · rw [ite_eq_right (fun h' => h (hiff.1 h')), ite_eq_right h, mul_zero]
+  · rw [ite_eq_left (hiff.2 h).symm, ite_eq_left h, cechSign_orderEmbOfFin, mul_one]
+  · rw [ite_eq_right (fun h' => h (hiff.1 h'.symm)), ite_eq_right h, mul_zero]
 
 /-- A linear form is the combination of the coordinate forms of a basis with its values on the
 basis as coefficients. -/

@@ -153,7 +153,6 @@ private theorem exists_comp_eq_map_of_forall_fromIncl {Z U : FormalCoproduct.{ma
     FormalCoproduct.Hom.fromIncl p (𝟙 (Z.obj p)) ≫ v
   have hm (p : Z.I) : c.inj p ≫ iso.hom ≫ v = m p := by
     rw [← Category.assoc, FormalCoproduct.inj_comp_cofanPtIsoSelf_hom]
-    rfl
   refine ⟨gZ, (cancel_epi (D.map iso.hom)).1 (hC.hom_ext fun p => ?_)⟩
   have hfac : D.map (c.inj p.as) ≫ hC.desc d = q' p.as := by
     cases p with

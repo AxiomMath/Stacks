@@ -44,6 +44,10 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
   AlgebraicGeometry.schemePicardGroupAddCommGroup
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section Divisor
 
 variable {K : Type u} [Field K] {C : Scheme.{u}} (g : C ⟶ Spec (.of K)) [IsCurve K g] [Smooth g]
@@ -233,7 +237,7 @@ theorem exists_curveDivisorPicardHom_eq_of_schemePullbackClassHom_eq_zero
   refine ⟨D - closedPointDivisorOfUnit C f', ?_, ?_⟩
   · rintro b hb ⟨x', rfl⟩
     have h := DFunLike.congr_fun hres x'
-    rw [restrictCurveDivisor_apply, Finsupp.zero_apply] at h
+    rw [restrictCurveDivisor_apply, zero_apply] at h
     exact (Finsupp.mem_support_iff.1 hb) h
   · rw [map_sub, (curveDivisorPicardHom_eq_zero_iff g _).2 ⟨f', rfl⟩, sub_zero]
 
@@ -311,7 +315,7 @@ theorem encard_torsion_eigen_le_of_isOpenImmersion (σ : C ⟶ C) [IsIso σ] (σ
     rw [schemePullbackClassHom_curveDivisorPicardHom g gS]
     convert map_zero (curveDivisorPicardHom gS)
     ext x
-    rw [restrictCurveDivisor_apply, Finsupp.zero_apply]
+    rw [restrictCurveDivisor_apply, zero_apply]
     refine Finsupp.mapDomain_of_notMem_range _ _ ?_
     rintro ⟨b, hb⟩
     exact (hBiff _).2 (hb ▸ b.property) ⟨x, rfl⟩

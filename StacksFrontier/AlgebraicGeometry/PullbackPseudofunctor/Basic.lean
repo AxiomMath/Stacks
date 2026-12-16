@@ -41,10 +41,10 @@ In particular that map is an isomorphism.
   it.
 * `Stacks.PullbackPseudofunctor.modulePullbackCompIso_eq_pullbackComp_symm`: the
   isomorphism is Mathlib's `SheafOfModules.pullbackComp` for the two structure-sheaf
-  morphisms, so Mathlib's associativity coherence `SheafOfModules.pullback_assoc` applies to
-  it verbatim.
+  morphisms, so Mathlib's API for `SheafOfModules.pullbackComp` applies to it.
 * `Stacks.PullbackPseudofunctor.modulePullbackCompIso_assoc`: the associativity coherence of
-  the pseudofunctor structure, in component form.
+  the pseudofunctor structure, in component form: both ways of splitting a triple composite
+  transpose to the composite of the three units.
 
 ## Route
 
@@ -58,14 +58,15 @@ and the right-hand side is *definitionally* `modulePushforward (f' ≫ f)`: unwi
 `RingedSpaceModuleAdjunction.modulePushforward`, this is Mathlib's
 `SheafOfModules.pushforwardComp`, which is `Iso.refl _`, composed with the two facts
 `opensMap (f' ≫ f) = opensMap f ⋙ opensMap f'` and
-`structureSheafHom (f' ≫ f) = structureSheafHom f ≫ _ (structureSheafHom f')`, both of which
-hold by `rfl` here (`modulePushforward_comp` records the composite statement). So the two
-functors `modulePullback (f' ≫ f)` and `modulePullback f ⋙ modulePullback f'` are left
-adjoints of *the same* functor, and `CategoryTheory.Adjunction.leftAdjointUniq` identifies
-them. Mathlib's `Adjunction.homEquiv_leftAdjointUniq_hom_app` then says the components
-correspond, under the adjunction for `f' ≫ f`, to the unit of the composite adjunction,
-which by `Adjunction.comp_unit_app` is the composite of units that
-`modulePullbackComparison` was defined to be adjoint to.
+`structureSheafHom (f' ≫ f) = SheafOfModules.pushforwardCompHom (structureSheafHom f)
+(structureSheafHom f')`, both of which hold by `rfl` here (`modulePushforward_comp` records the
+composite statement). So the two functors `modulePullback (f' ≫ f)` and
+`modulePullback f ⋙ modulePullback f'` are left adjoints of *the same* functor, and
+`CategoryTheory.Adjunction.leftAdjointUniq` identifies them. Mathlib's
+`Adjunction.homEquiv_leftAdjointUniq_hom_app` then says the components correspond, under the
+adjunction for `f' ≫ f`, to the unit of the composite adjunction, which by
+`Adjunction.comp_unit_app` is the composite of units that `modulePullbackComparison` was
+defined to be adjoint to.
 
 ## What is not done
 
@@ -83,7 +84,8 @@ which by `Adjunction.comp_unit_app` is the composite of units that
 * The associativity coherence is stated only in component form
   (`modulePullbackCompIso_assoc`), not as an equality of composites of natural isomorphisms;
   the latter is `SheafOfModules.pullback_assoc` read through
-  `modulePullbackCompIso_eq_pullbackComp_symm`.
+  `modulePullbackCompIso_eq_pullbackComp_symm`, up to the `SheafOfModules.pullbackCongr₂`
+  factor with which Mathlib transports it along the associator of the functors on opens.
 * No bridge to the other ringed-space spelling.
   `StacksFrontier.Topology.Sheaves.RingedSpace.ModuleFunctors`
   independently builds `pullbackComp` and `pushforwardComp` (tagged `0097`) for its own
@@ -120,8 +122,9 @@ composite of the pushforwards, on the nose. Both functors send a sheaf `F` of
 the composite of the two structure-sheaf morphisms; Mathlib's
 `SheafOfModules.pushforwardComp` is `Iso.refl _`, and the two remaining identifications
 (`opensMap (f' ≫ f) = opensMap f ⋙ opensMap f'` on sites and
-`structureSheafHom (f' ≫ f) = structureSheafHom f ≫ _ (structureSheafHom f')` on structure
-sheaves) hold definitionally for a composite of morphisms of ringed spaces. -/
+`structureSheafHom (f' ≫ f) = SheafOfModules.pushforwardCompHom (structureSheafHom f)
+(structureSheafHom f')` on structure sheaves) hold definitionally for a composite of
+morphisms of ringed spaces. -/
 theorem modulePushforward_comp (f : X' ⟶ X) (f' : X'' ⟶ X') :
     modulePushforward f' ⋙ modulePushforward f = modulePushforward (f' ≫ f) :=
   rfl
@@ -278,6 +281,22 @@ theorem unit_comp_map_modulePullbackCompIso_hom_app :
   (Adjunction.unit_leftAdjointUniq_hom_app _ (compAdjunction f f') M).trans
     (compAdjunction_unit_app f f' M)
 
+/-- `unit_comp_map_modulePullbackCompIso_hom_app` followed by a further morphism `w` out of
+`f'^* (f^* M)`. -/
+private theorem unit_comp_map_modulePullbackCompIso_hom_app_comp
+    {N : SheafOfModules.{u} (structureSheafRing X'')}
+    (w : (modulePullback f').obj ((modulePullback f).obj M) ⟶ N) :
+    (modulePullbackPushforwardAdjunction (f' ≫ f)).unit.app M ≫
+        (modulePushforward (f' ≫ f)).map ((modulePullbackCompIso f f').hom.app M ≫ w) =
+      (modulePullbackPushforwardAdjunction f).unit.app M ≫
+        (modulePushforward f).map ((modulePullbackPushforwardAdjunction f').unit.app
+          ((modulePullback f).obj M) ≫ (modulePushforward f').map w) := by
+  refine (whisker_eq _ ((modulePushforward (f' ≫ f)).map_comp _ _)).trans ?_
+  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (eq_whisker (unit_comp_map_modulePullbackCompIso_hom_app f f' M) _).trans ?_
+  refine (Category.assoc _ _ _).trans (whisker_eq _ ?_)
+  exact ((modulePushforward f).map_comp _ ((modulePushforward f').map w)).symm
+
 /-- Compatibility with the counits: the comparison isomorphism at a pushed-forward sheaf,
 followed by the composite counit, is the counit of `(f' ≫ f)^* ⊣ (f' ≫ f)_*`. -/
 theorem modulePullbackCompIso_hom_app_comp_counit
@@ -318,34 +337,86 @@ theorem modulePullbackComparison_unique
 end Equations
 
 /-- `modulePullbackCompIso` is Mathlib's `SheafOfModules.pullbackComp` for the two
-structure-sheaf morphisms of the ringed spaces, read backwards. Stating this is what makes
-Mathlib's associativity coherence `SheafOfModules.pullback_assoc` available for
-`modulePullbackCompIso` without reproving it. -/
+structure-sheaf morphisms of the ringed spaces, read backwards: the components of both have the
+adjoint description of `modulePullbackComparison` (`modulePullbackComparison_unique` and
+`SheafOfModules.conjugateEquiv_pullbackComp_inv`). Stating this makes Mathlib's API for
+`SheafOfModules.pullbackComp` available for `modulePullbackCompIso`. -/
 theorem modulePullbackCompIso_eq_pullbackComp_symm (f : X' ⟶ X) (f' : X'' ⟶ X') :
     modulePullbackCompIso f f' =
       letI : (SheafOfModules.pushforward (structureSheafHom f)).IsRightAdjoint :=
         modulePushforward_isRightAdjoint f
       letI : (SheafOfModules.pushforward (structureSheafHom f')).IsRightAdjoint :=
         modulePushforward_isRightAdjoint f'
-      (SheafOfModules.pullbackComp (structureSheafHom f) (structureSheafHom f')).symm :=
-  rfl
+      (SheafOfModules.pullbackComp (structureSheafHom f) (structureSheafHom f')).symm := by
+  refine Iso.ext <| NatTrans.ext <| funext fun M => ?_
+  refine (modulePullbackCompIso_hom_app f f' M).trans
+    (modulePullbackComparison_unique f f' M _ ?_).symm
+  rw [Adjunction.homEquiv_unit, Iso.symm_hom]
+  have key := unit_conjugateEquiv
+    ((SheafOfModules.pullbackPushforwardAdjunction (structureSheafHom f)).comp
+      (SheafOfModules.pullbackPushforwardAdjunction (structureSheafHom f')))
+    (SheafOfModules.pullbackPushforwardAdjunction
+      (SheafOfModules.pushforwardCompHom (structureSheafHom f) (structureSheafHom f')))
+    (SheafOfModules.pullbackComp (structureSheafHom f) (structureSheafHom f')).inv M
+  rw [SheafOfModules.conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at key
+  exact key.symm.trans (Category.comp_id _)
+
+section Assoc
+
+variable {X''' : RingedSpace.{u, u}} (f : X' ⟶ X) (g : X'' ⟶ X') (h : X''' ⟶ X'')
+  (M : SheafOfModules.{u} (structureSheafRing X))
+
+/-- The adjoint description of splitting off `f` first: the composite
+`(h ≫ g ≫ f)^* M ⟶ (h ≫ g)^* (f^* M) ⟶ h^* (g^* (f^* M))` transposes to the composite of the
+three units. -/
+private theorem homEquiv_modulePullbackCompIso_hom_app_comp_hom_app :
+    (modulePullbackPushforwardAdjunction ((h ≫ g) ≫ f)).homEquiv M _
+      ((modulePullbackCompIso f (h ≫ g)).hom.app M ≫
+        (modulePullbackCompIso g h).hom.app ((modulePullback f).obj M)) =
+      (modulePullbackPushforwardAdjunction f).unit.app M ≫ (modulePushforward f).map
+        ((modulePullbackPushforwardAdjunction g).unit.app ((modulePullback f).obj M) ≫
+          (modulePushforward g).map ((modulePullbackPushforwardAdjunction h).unit.app
+            ((modulePullback g).obj ((modulePullback f).obj M)))) := by
+  refine (Adjunction.homEquiv_unit _ _ _ _).trans ?_
+  refine (unit_comp_map_modulePullbackCompIso_hom_app_comp f (h ≫ g) M
+    ((modulePullbackCompIso g h).hom.app ((modulePullback f).obj M))).trans ?_
+  exact whisker_eq _ (congrArg (modulePushforward f).map
+    (unit_comp_map_modulePullbackCompIso_hom_app g h ((modulePullback f).obj M)))
+
+/-- The adjoint description of splitting off `h` last: the composite
+`(h ≫ g ≫ f)^* M ⟶ h^* ((g ≫ f)^* M) ⟶ h^* (g^* (f^* M))` transposes to the composite of the
+three units. -/
+private theorem homEquiv_modulePullbackCompIso_hom_app_comp_map :
+    (modulePullbackPushforwardAdjunction (h ≫ g ≫ f)).homEquiv M _
+      ((modulePullbackCompIso (g ≫ f) h).hom.app M ≫
+        (modulePullback h).map ((modulePullbackCompIso f g).hom.app M)) =
+      (modulePullbackPushforwardAdjunction f).unit.app M ≫ (modulePushforward f).map
+        ((modulePullbackPushforwardAdjunction g).unit.app ((modulePullback f).obj M) ≫
+          (modulePushforward g).map ((modulePullbackPushforwardAdjunction h).unit.app
+            ((modulePullback g).obj ((modulePullback f).obj M)))) := by
+  refine (Adjunction.homEquiv_unit _ _ _ _).trans ?_
+  refine (unit_comp_map_modulePullbackCompIso_hom_app_comp (g ≫ f) h M
+    ((modulePullback h).map ((modulePullbackCompIso f g).hom.app M))).trans ?_
+  refine (whisker_eq _ (congrArg (modulePushforward (g ≫ f)).map
+    ((modulePullbackPushforwardAdjunction h).unit_naturality
+      ((modulePullbackCompIso f g).hom.app M)))).trans ?_
+  exact unit_comp_map_modulePullbackCompIso_hom_app_comp f g M
+    ((modulePullbackPushforwardAdjunction h).unit.app
+      ((modulePullback g).obj ((modulePullback f).obj M)))
 
 /-- **Associativity of the pullback pseudofunctor.** For `X''' ⟶ X'' ⟶ X' ⟶ X` the two ways
 of decomposing `(h ≫ g ≫ f)^* M` as `h^* (g^* (f^* M))` — splitting off `f` first, or `h`
-last — agree. -/
-theorem modulePullbackCompIso_assoc {X''' : RingedSpace.{u, u}} (f : X' ⟶ X) (g : X'' ⟶ X')
-    (h : X''' ⟶ X'') (M : SheafOfModules.{u} (structureSheafRing X)) :
+last — agree. Both transpose to the composite of the three units. -/
+theorem modulePullbackCompIso_assoc :
     (modulePullbackCompIso f (h ≫ g)).hom.app M ≫
         (modulePullbackCompIso g h).hom.app ((modulePullback f).obj M) =
       (modulePullbackCompIso (g ≫ f) h).hom.app M ≫
-        (modulePullback h).map ((modulePullbackCompIso f g).hom.app M) := by
-  have key := NatTrans.congr_app (congrArg Iso.inv (SheafOfModules.pullback_assoc.{u}
-    (structureSheafHom f) (structureSheafHom g) (structureSheafHom h))) M
-  simp only [Iso.trans_inv, NatTrans.comp_app, isoWhiskerLeft_inv, isoWhiskerRight_inv,
-    whiskerLeft_app, whiskerRight_app, Iso.symm_inv, Functor.associator_hom_app,
-    Category.comp_id, Category.assoc] at key
-  simp only [modulePullbackCompIso_eq_pullbackComp_symm, Iso.symm_hom]
-  exact key
+        (modulePullback h).map ((modulePullbackCompIso f g).hom.app M) :=
+  ((modulePullbackPushforwardAdjunction ((h ≫ g) ≫ f)).homEquiv _ _).injective
+    ((homEquiv_modulePullbackCompIso_hom_app_comp_hom_app f g h M).trans
+      (homEquiv_modulePullbackCompIso_hom_app_comp_map f g h M).symm)
+
+end Assoc
 
 end Stacks.PullbackPseudofunctor
 

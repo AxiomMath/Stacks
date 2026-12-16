@@ -118,10 +118,6 @@ lemma overOpenLE_comp_overOpenι (X : Over S) {V W : X.left.Opens} (h : V ≤ W)
   apply Over.OverMorphism.ext
   rw [Over.comp_left, overOpenLE_left, overOpenι_left, overOpenι_left, Scheme.homOfLE_ι]
 
-/-- Application of an equality of maps of types to an element. -/
-private lemma hom_apply_eq {A B : Type w} {f g : A ⟶ B} (h : f = g) (a : A) : f a = g a := by
-  rw [h]
-
 /-! ### The conditions of the source -/
 
 /-- **Condition (1) of Stacks 0EUW.** Every affine open of an object of the full subcategory is,
@@ -293,7 +289,7 @@ theorem hom_ext_of_app_eq_on_subcategory {P : ObjectProperty (Over S)}
     have hnat : θ'.app (op X) ≫ G.map (overOpenι X (V₀ x).val).op
         = θ.app (op X) ≫ G.map (overOpenι X (V₀ x).val).op := by
       rw [← θ.naturality, ← θ'.naturality, hopen x]
-    simpa using hom_apply_eq hnat u
+    simpa using types_congr_hom hnat u
   exact NatTrans.ext (funext fun Z => key Z.unop)
 
 /-- **Stacks 0EUW.** The extension of `F` to `Sch/S` is unique: a morphism between two extensions

@@ -202,7 +202,8 @@ theorem monicRel_mem_relIdeal (i : Index R A) (x : ↥i.gens) : monicRel i x ∈
   Ideal.subset_span (Or.inl ⟨x, rfl⟩)
 
 /-- The ideal of relations is contained in the kernel of evaluation. -/
-theorem relIdeal_le_ker (i : Index R A) : relIdeal i ≤ RingHom.ker (evalPoly i) := by
+theorem relIdeal_le_ker (i : Index R A) :
+    relIdeal i ≤ RingHom.ker (evalPoly i : Poly i →+* A) := by
   rw [relIdeal, Ideal.span_le]
   rintro F (⟨x, rfl⟩ | hF)
   · exact evalPoly_monicRel i x

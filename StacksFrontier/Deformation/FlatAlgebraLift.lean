@@ -116,12 +116,12 @@ theorem surjective_includeRight (hsurjA : Function.Surjective (algebraMap A' A))
 
 /-- For a surjection `A' → A` with kernel `I`, the kernel of `C → A ⊗_{A'} C` is `I · C`. -/
 theorem ker_includeRight (hsurjA : Function.Surjective (algebraMap A' A)) :
-    RingHom.ker (Algebra.TensorProduct.includeRight : C →ₐ[A'] A ⊗[A'] C) =
+    RingHom.ker ((Algebra.TensorProduct.includeRight : C →ₐ[A'] A ⊗[A'] C) : C →+* A ⊗[A'] C) =
       (RingHom.ker (algebraMap A' A)).map (algebraMap A' C) := by
   set I : Ideal A' := RingHom.ker (algebraMap A' A) with hIdef
-  have he : (A' ⧸ RingHom.ker (Algebra.ofId A' A)) ≃ₐ[A'] A :=
+  have he : (A' ⧸ RingHom.ker (Algebra.ofId A' A : A' →+* A)) ≃ₐ[A'] A :=
     Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId A' A) hsurjA
-  have hkereq : RingHom.ker (Algebra.ofId A' A) = I := rfl
+  have hkereq : RingHom.ker (Algebra.ofId A' A : A' →+* A) = I := rfl
   set e : (A' ⧸ I) ≃ₐ[A'] A := (Ideal.quotientEquivAlgOfEq A' hkereq).symm.trans he with hedef
   set Φ : (C ⧸ I.map (algebraMap A' C)) ≃ₗ[A'] A ⊗[A'] C :=
     ((Algebra.TensorProduct.quotIdealMapEquivQuotTensor C I).restrictScalars A').toLinearEquiv
@@ -135,7 +135,7 @@ theorem ker_includeRight (hsurjA : Function.Surjective (algebraMap A' A)) :
     change (e 1) ⊗ₜ[A'] c = (1 : A) ⊗ₜ[A'] c
     rw [map_one]
   ext c
-  rw [RingHom.mem_ker, ← hΦmk, ← Ideal.Quotient.eq_zero_iff_mem]
+  rw [RingHom.mem_ker, RingHom.coe_coe, ← hΦmk, ← Ideal.Quotient.eq_zero_iff_mem]
   exact EmbeddingLike.map_eq_zero_iff
 
 end Surjection
@@ -152,10 +152,12 @@ theorem ker_comp_includeRight {A' A : Type u} [CommRing A'] [CommRing A] [Algebr
     (B : Type u) [CommRing B] [Algebra A' B] (C : Type u) [CommRing C] [Algebra A' C]
     (hsurjA : Function.Surjective (algebraMap A' A)) (φ : (A ⊗[A'] C) ≃ₐ[A'] B) :
     RingHom.ker (φ.toAlgHom.comp
-        (Algebra.TensorProduct.includeRight : C →ₐ[A'] A ⊗[A'] C)) =
+        (Algebra.TensorProduct.includeRight : C →ₐ[A'] A ⊗[A'] C) : C →+* B) =
       (RingHom.ker (algebraMap A' A)).map (algebraMap A' C) := by
   rw [← ker_includeRight A' A C hsurjA]
-  exact RingHom.ker_comp_of_injective _ φ.injective
+  exact RingHom.ker_comp_of_injective
+    ((Algebra.TensorProduct.includeRight : C →ₐ[A'] A ⊗[A'] C) : C →+* A ⊗[A'] C)
+    (f := (φ.toAlgHom : A ⊗[A'] C →+* B)) φ.injective
 
 /-! ### From an algebra lift to a module lift -/
 
@@ -233,10 +235,10 @@ theorem exists_flatModuleLift_of_algebraLift
         exact hg x } with hβdef
   have hβ : ∀ b : B', βₐ b = eB (1 ⊗ₜ[A'] b) := fun _ => rfl
   -- the kernel of the reduction `B' → B` is `I · B'`
-  have hβker : RingHom.ker βₐ = I.map (algebraMap A' B') :=
+  have hβker : RingHom.ker (βₐ : B' →+* B) = I.map (algebraMap A' B') :=
     ker_comp_includeRight B B' hsurjA (eB.restrictScalars A')
   -- it is also `ker(P' → P) · B'`
-  have hJB : J.map (algebraMap P' B') = RingHom.ker βₐ := by
+  have hJB : J.map (algebraMap P' B') = RingHom.ker (βₐ : B' →+* B) := by
     rw [hβker, hkerP, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   -- the three isomorphisms
   have e₁ : (B' ⧸ J.map (algebraMap P' B')) ≃ₐ[P'] (P' ⧸ J) ⊗[P'] B' :=
@@ -337,14 +339,14 @@ theorem hasFlatAlgebraLift_of_exists_flatModuleLift
       (Ideal.map_eq_bot_iff_le_ker _).mpr (le_of_eq hJdef), bot_sup_eq]
   -- the three isomorphisms
   have E1 : (A ⊗[A'] (P' ⧸ J')) ≃ₐ[A]
-      ((A ⊗[A'] P') ⧸ J'.map (Algebra.TensorProduct.includeRight : P' →ₐ[A'] A ⊗[A'] P')) :=
+      ((A ⊗[A'] P') ⧸ J'.map (Algebra.TensorProduct.includeRightRingHom : P' →+* A ⊗[A'] P')) :=
     Algebra.TensorProduct.tensorQuotientEquiv A P' A J'
   have hcomp : ∀ x : P', (ePP : (A ⊗[A'] P') →+* P)
-      ((Algebra.TensorProduct.includeRight : P' →ₐ[A'] A ⊗[A'] P') x) = algebraMap P' P x :=
+      ((Algebra.TensorProduct.includeRightRingHom : P' →+* A ⊗[A'] P') x) = algebraMap P' P x :=
     fun x => hePP x
   have hmapideal : J'.map (algebraMap P' P) =
       Ideal.map (ePP : (A ⊗[A'] P') →+* P)
-        (J'.map (Algebra.TensorProduct.includeRight : P' →ₐ[A'] A ⊗[A'] P')) := by
+        (J'.map (Algebra.TensorProduct.includeRightRingHom : P' →+* A ⊗[A'] P')) := by
     refine le_antisymm ?_ ?_
     · rw [Ideal.map_le_iff_le_comap]
       intro x hx
@@ -355,7 +357,7 @@ theorem hasFlatAlgebraLift_of_exists_flatModuleLift
       rw [Ideal.mem_comap, Ideal.mem_comap, hcomp x]
       exact Ideal.mem_map_of_mem _ hx
   have E2 : ((A ⊗[A'] P') ⧸
-        J'.map (Algebra.TensorProduct.includeRight : P' →ₐ[A'] A ⊗[A'] P')) ≃ₐ[A]
+        J'.map (Algebra.TensorProduct.includeRightRingHom : P' →+* A ⊗[A'] P')) ≃ₐ[A]
       (P ⧸ J'.map (algebraMap P' P)) :=
     Ideal.quotientEquivAlg _ _ ePP hmapideal
   have E3 : (P ⧸ J'.map (algebraMap P' P)) ≃ₐ[A] B :=
@@ -403,18 +405,19 @@ theorem exists_algHom_of_formallySmooth [Algebra.FormallySmooth A' P']
   have hβ₀ : ∀ b : B', β₀ b = eB (1 ⊗ₜ[A'] b) := fun _ => rfl
   have hβsurj : Function.Surjective β₀ :=
     (eB.restrictScalars A').surjective.comp (surjective_includeRight A' A B' hsurjA)
-  have hβker : RingHom.ker β₀ = (RingHom.ker (algebraMap A' A)).map (algebraMap A' B') :=
+  have hβker : RingHom.ker (β₀ : B' →+* B) =
+      (RingHom.ker (algebraMap A' A)).map (algebraMap A' B') :=
     ker_comp_includeRight B B' hsurjA (eB.restrictScalars A')
-  have hnilβ : IsNilpotent (RingHom.ker β₀) := by
+  have hnilβ : IsNilpotent (RingHom.ker (β₀ : B' →+* B)) := by
     rw [hβker]
     exact isNilpotent_ideal_map hnilA _
-  set e₃ : (B' ⧸ RingHom.ker β₀) ≃ₐ[A'] B :=
+  set e₃ : (B' ⧸ RingHom.ker (β₀ : B' →+* B)) ≃ₐ[A'] B :=
     Ideal.quotientKerAlgEquivOfSurjective hβsurj with he₃def
-  have he₃ : ∀ b : B', e₃ (Ideal.Quotient.mk (RingHom.ker β₀) b) = β₀ b := fun _ => rfl
-  set g₀ : P' →ₐ[A'] (B' ⧸ RingHom.ker β₀) :=
+  have he₃ : ∀ b : B', e₃ (Ideal.Quotient.mk _ b) = β₀ b := fun _ => rfl
+  set g₀ : P' →ₐ[A'] (B' ⧸ RingHom.ker (β₀ : B' →+* B)) :=
     e₃.symm.toAlgHom.comp (IsScalarTower.toAlgHom A' P' B) with hg₀def
-  refine ⟨Algebra.FormallySmooth.lift (RingHom.ker β₀) hnilβ g₀, fun x => ?_⟩
-  rw [← hβ₀, ← he₃, Algebra.FormallySmooth.mk_lift (RingHom.ker β₀) hnilβ g₀ x, hg₀def]
+  refine ⟨Algebra.FormallySmooth.lift _ hnilβ g₀, fun x => ?_⟩
+  rw [← hβ₀, ← he₃, Algebra.FormallySmooth.mk_lift _ hnilβ g₀ x, hg₀def]
   change e₃ (e₃.symm (algebraMap P' B x)) = algebraMap P' B x
   rw [e₃.apply_symm_apply]
 

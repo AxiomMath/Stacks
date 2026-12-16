@@ -319,7 +319,7 @@ theorem exists_prime_eq_zeroDivisorsOn {R : Type u} [CommRing R]
     intro x y hxy; by_contra h
     exact hI.ne_top (I.eq_top_of_isUnit_mem hxy
       ((hunit x (not_or.mp h).1).mul (hunit y (not_or.mp h).2)))⟩
-  refine ⟨I.comap f, Ideal.comap_isPrime f I, ?_⟩
+  refine ⟨I.comap f, I.comap_isPrime f, ?_⟩
   ext r
   change f r ∈ I ↔ r ∈ {r : R | ∃ m : E, m ≠ 0 ∧ r • m = 0}
   rw [hker]
@@ -773,7 +773,7 @@ lemma injective_primaryComponent (J : Ideal R) :
         obtain ⟨n, hn⟩ := (mem_iSup_torsionBy_pow_iff I f x).mp (h f (by simpa using hf))
         exact ⟨n, hn⟩
       obtain ⟨n, hn⟩ := A.exists_radical_pow_le_of_fg A.radical.fg_of_isNoetherianRing
-      exact ⟨n, fun a ha => hn (pow_le_pow_left' hJA n ha)⟩
+      exact ⟨n, fun a ha => hn (pow_le_pow_left hJA n ha)⟩
   rw [heq]
   exact hfin S
 

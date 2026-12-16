@@ -556,13 +556,12 @@ theorem exists_of_mem_weightComponent_succ {p : ℕ}
 
 /-- The constant term of a Laurent polynomial, as an `A`-linear map. -/
 def constCoeff : A[T;T⁻¹] →ₗ[A] A :=
-  Finsupp.lapply 0 ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv A).toLinearMap
+  FunLike.evalLinearMap A (ℤ →₀ A) 0 ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv A).toLinearMap
 
 /-- The constant term of `1` is `1`. -/
 @[simp]
 theorem constCoeff_one : constCoeff A (1 : A[T;T⁻¹]) = 1 := by
-  rw [constCoeff, ← single_zero_one_eq_one]
-  simp
+  simp [constCoeff]
 
 /-- The constant term of the Laurent coefficient of a tensor. -/
 def constCoeffTensor (p : ℕ) :

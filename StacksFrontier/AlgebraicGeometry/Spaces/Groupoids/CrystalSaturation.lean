@@ -234,15 +234,15 @@ theorem mk_saturationStep_le (hg : ∀ i U W m, (g i U W m).Finite)
   have hte : Cardinal.mk (M.transExprIdx T) ≤ κ := mk_transExprIdx_le hκ hΦ hX hT
   have h1 : Cardinal.mk (⋃ q : M.restrIdx T p.1, M.restrPart T p q) ≤ κ :=
     mk_iUnion_le_of_forall_le hκ hr fun q =>
-      ((M.subsingleton_restrPart T p q).finite.lt_aleph0.le).trans hκ
+      ((M.subsingleton_restrPart T p q).finite.mk_lt_aleph0.le).trans hκ
   have h2 : Cardinal.mk (⋃ q : M.restrIdx T p.1, g p.1 p.2 q.1 q.2.val) ≤ κ :=
-    mk_iUnion_le_of_forall_le hκ hr fun q => ((hg p.1 p.2 q.1 q.2.val).lt_aleph0.le).trans hκ
+    mk_iUnion_le_of_forall_le hκ hr fun q => ((hg p.1 p.2 q.1 q.2.val).mk_lt_aleph0.le).trans hκ
   have h3 : Cardinal.mk (⋃ q : M.transIdx T, M.transPart T p q) ≤ κ :=
     mk_iUnion_le_of_forall_le hκ ht fun q =>
       M.mk_castPart_le _ _ _ (by simpa using Cardinal.one_le_aleph0.trans hκ)
   have h4 : Cardinal.mk (⋃ q : M.transExprIdx T, M.transExprPart gT T p q) ≤ κ :=
     mk_iUnion_le_of_forall_le hκ hte fun q =>
-      M.mk_castPart_le _ _ _ (((hgT q.1 q.2.1 q.2.2.1 q.2.2.2.val).lt_aleph0.le).trans hκ)
+      M.mk_castPart_le _ _ _ (((hgT q.1 q.2.1 q.2.2.1 q.2.2.2.val).mk_lt_aleph0.le).trans hκ)
   refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hκ ?_ h4)
   refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hκ ?_ h3)
   refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hκ ?_ h2)

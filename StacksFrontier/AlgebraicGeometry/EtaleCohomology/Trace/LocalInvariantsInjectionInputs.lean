@@ -48,7 +48,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **`H⁰_c(W_k̄, j_* G) = 0`** for a smooth affine curve `W` over a finite field, an open
 immersion `j : V ⟶ W` with `V_k̄` connected, and a finite type locally constant sheaf `G` of

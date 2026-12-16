@@ -359,7 +359,7 @@ def derivedLocalCohomologyMultiplicativeSystem
   obtain ⟨n, hn, hx⟩ := (((Dualizing.localCohomologyFunctor A (Ideal.span {(f : A)})
     (Submodule.fg_span (Set.finite_singleton (f : A)))).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M)).property i) x
-  exact ⟨n, hn, fun a ha => hx a (pow_le_pow_left' (hspan hfg) n ha)⟩
+  exact ⟨n, hn, fun a ha => hx a (pow_le_pow_left (hspan hfg) n ha)⟩
 
 /-- The augmentation of the system is the counit of the local-cohomology adjunction. -/
 theorem derivedLocalCohomologyMultiplicativeSystem_counit

@@ -75,6 +75,10 @@ theorem isMulCoboundary₂_separableClosure_of_essFiniteType_trdeg_eq_one
   isMulCoboundary₂_separableClosure_of_forall_brauer K
     (fun _ y _ => brauerGroup_eq_one_of_essFiniteType_trdeg_eq_one k K h y) f hloc hf
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- Every locally constant `2`-cocycle of the absolute Galois group of the function field of a
 curve over an algebraically closed field, with values in the units of a separable closure, is a
 coboundary. -/

@@ -6,6 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+public import Mathlib.RingTheory.TensorProduct.Quotient
 import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
@@ -233,23 +234,6 @@ def basechangeRel (P : Presentation R A) (R' : Type w) [CommRing R'] [Algebra R 
     Fin P.m → MvPolynomial (Fin P.n) R' :=
   fun j => MvPolynomial.map (algebraMap R R') (P.f j)
 
-/-- Base change of a quotient: `(R' ⊗ S)/(I·(R'⊗S)) ≃ R' ⊗ (S/I)` as `R'`-algebras. -/
-noncomputable def quotBaseChange {S : Type*} [CommRing S] [Algebra R S] (I : Ideal S) :
-    ((R' ⊗[R] S) ⧸ (Ideal.map (Algebra.TensorProduct.includeRight : S →ₐ[R] R' ⊗[R] S) I))
-      ≃ₐ[R'] R' ⊗[R] (S ⧸ I) := by
-  set g' := Algebra.TensorProduct.map (AlgHom.id R' R') (Ideal.Quotient.mkₐ R I) with hg'def
-  have hsurj : Function.Surjective (Ideal.Quotient.mkₐ R I) :=
-    Ideal.Quotient.mkₐ_surjective R I
-  have hg : Function.Surjective g' :=
-    Algebra.TensorProduct.map_surjective _ _ (fun x => ⟨x, rfl⟩) hsurj
-  have hker : Ideal.map (Algebra.TensorProduct.includeRight : S →ₐ[R] R' ⊗[R] S) I
-      = RingHom.ker g' := by
-    have hrfl : RingHom.ker g'
-        = RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R R') (Ideal.Quotient.mkₐ R I)) := rfl
-    rw [hrfl, Algebra.TensorProduct.lTensor_ker _ hsurj,
-      ← RingHom.ker_coe_toRingHom, Ideal.Quotient.mkₐ_ker]
-  exact (Ideal.quotientEquivAlgOfEq R' hker).trans (Ideal.quotientKerAlgEquivOfSurjective hg)
-
 /-- The base-change algebra iso `R' ⊗ A ≃ R'[x]/(f')`. -/
 @[ega "IV 1.4.1"]
 noncomputable def basechangeIso (P : Presentation R A) :
@@ -258,44 +242,33 @@ noncomputable def basechangeIso (P : Presentation R A) :
   have e1 : (R' ⊗[R] A) ≃ₐ[R']
       R' ⊗[R] (MvPolynomial (Fin P.n) R ⧸ Ideal.span (Set.range P.f)) :=
     Algebra.TensorProduct.congr (AlgEquiv.refl) P.iso
-  have e2 := (quotBaseChange (R := R) (R' := R') (Ideal.span (Set.range P.f))).symm
+  have e2 := Algebra.TensorProduct.tensorQuotientEquiv (R := R) R' (MvPolynomial (Fin P.n) R) R'
+    (Ideal.span (Set.range P.f))
   have hmap : Ideal.span (Set.range (P.basechangeRel R'))
-      = Ideal.map (MvPolynomial.algebraTensorAlgEquiv R R')
-          (Ideal.map (Algebra.TensorProduct.includeRight :
-              MvPolynomial (Fin P.n) R →ₐ[R] R' ⊗[R] MvPolynomial (Fin P.n) R)
-            (Ideal.span (Set.range P.f))) := by
+      = ((Ideal.span (Set.range P.f)).map
+          (Algebra.TensorProduct.includeRightRingHom (A := R') (R := R))).map
+        (MvPolynomial.algebraTensorAlgEquiv (σ := Fin P.n) R R' :
+          R' ⊗[R] MvPolynomial (Fin P.n) R →+* MvPolynomial (Fin P.n) R') := by
     rw [Ideal.map_span, Ideal.map_span]
     congr 1
     ext y
     constructor
     · rintro ⟨j, rfl⟩
-      refine ⟨Algebra.TensorProduct.includeRight (P.f j), ⟨P.f j, ⟨j, rfl⟩, rfl⟩, ?_⟩
-      rw [Algebra.TensorProduct.includeRight_apply, MvPolynomial.algebraTensorAlgEquiv_tmul,
-        one_smul]
+      refine ⟨_, ⟨P.f j, ⟨j, rfl⟩, rfl⟩, ?_⟩
+      rw [RingHom.coe_coe, Algebra.TensorProduct.includeRightRingHom_apply,
+        MvPolynomial.algebraTensorAlgEquiv_tmul, one_smul]
       rfl
     · rintro ⟨_, ⟨p, ⟨j, rfl⟩, rfl⟩, rfl⟩
       refine ⟨j, ?_⟩
-      rw [Algebra.TensorProduct.includeRight_apply, MvPolynomial.algebraTensorAlgEquiv_tmul,
-        one_smul]
+      rw [RingHom.coe_coe, Algebra.TensorProduct.includeRightRingHom_apply,
+        MvPolynomial.algebraTensorAlgEquiv_tmul, one_smul]
       rfl
   have e3 := Ideal.quotientEquivAlg
-      (Ideal.map (Algebra.TensorProduct.includeRight :
-          MvPolynomial (Fin P.n) R →ₐ[R] R' ⊗[R] MvPolynomial (Fin P.n) R)
-        (Ideal.span (Set.range P.f)))
+      ((Ideal.span (Set.range P.f)).map
+        (Algebra.TensorProduct.includeRightRingHom (A := R') (R := R)))
       (Ideal.span (Set.range (P.basechangeRel R')))
       (MvPolynomial.algebraTensorAlgEquiv R R') hmap
   exact e1.trans (e2.trans e3)
-
-/-- `quotBaseChange` sends the class of `x` to the image of `x` under
-`R' ⊗[R] S → R' ⊗[R] (S ⧸ I)`. -/
-theorem quotBaseChange_mk {S : Type*} [CommRing S] [Algebra R S] (I : Ideal S)
-    (x : R' ⊗[R] S) :
-    quotBaseChange (R := R) (R' := R') I (Ideal.Quotient.mk _ x)
-      = Algebra.TensorProduct.map (AlgHom.id R' R') (Ideal.Quotient.mkₐ R I) x := by
-  unfold quotBaseChange
-  simp only [AlgEquiv.trans_apply]
-  rw [Ideal.quotientEquivAlgOfEq_mk, Ideal.quotientKerAlgEquivOfSurjective_apply]
-  rfl
 
 /-- The canonical base-change presentation of `R' ⊗ A` over `R'`. -/
 @[ega "IV 1.4.1"]
@@ -317,12 +290,11 @@ theorem basechangeIso_includeRight (P : Presentation R A)
     unfold Presentation.lift
     rw [AlgEquiv.apply_symm_apply]; rfl
   rw [hlift]
-  have he2 : (quotBaseChange (R := R) (R' := R') (Ideal.span (Set.range P.f))).symm
+  have he2 : Algebra.TensorProduct.tensorQuotientEquiv (R := R) R' (MvPolynomial (Fin P.n) R) R'
+        (Ideal.span (Set.range P.f))
         ((1 : R') ⊗ₜ[R] (Ideal.Quotient.mk (Ideal.span (Set.range P.f)) p))
-      = Ideal.Quotient.mk _ (Algebra.TensorProduct.includeRight p) := by
-    rw [AlgEquiv.symm_apply_eq, quotBaseChange_mk, Algebra.TensorProduct.includeRight_apply]
-    simp only [Algebra.TensorProduct.map_tmul, map_one,
-      Ideal.Quotient.mkₐ_eq_mk]
+      = Ideal.Quotient.mk _ (Algebra.TensorProduct.includeRight p) :=
+    Algebra.TensorProduct.tensorQuotientEquiv_apply_tmul R' _ R' _ 1 p
   rw [he2, Ideal.quotientEquivAlg_mk]
   congr 1
   rw [Algebra.TensorProduct.includeRight_apply, MvPolynomial.algebraTensorAlgEquiv_tmul, one_smul]

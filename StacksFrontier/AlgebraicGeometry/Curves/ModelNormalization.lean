@@ -87,6 +87,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section Normalization
 
 variable (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsVariety K sZ]
@@ -347,7 +351,7 @@ public instance isCurve_reducedBaseChangeStructureMap
         (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
         (IsPullback.of_hasPullback _ _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := sX)
-  exact { topologicalKrullDim_eq_one := hdim }
+  exact { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdim }
 
 /-- The reduction of the base change of a geometrically irreducible curve along a field
 extension is a curve over the larger field: it is reduced by construction, irreducible because
@@ -398,7 +402,7 @@ public instance isCurve_reducedBaseChangeStructureMap'
         (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
         (IsPullback.of_hasPullback _ _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := sX)
-  exact { topologicalKrullDim_eq_one := hdim }
+  exact { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdim }
 
 /-- The normalization of the base change `X_K` is isomorphic to that of `(X_K)_red`, compatibly
 with the maps to `X_K`. -/

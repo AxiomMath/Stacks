@@ -11,7 +11,7 @@ The section `σ_λ : 𝐏(V) ⟶ ℓ ×_k 𝐏(V)` of
 along `𝐏(V) ⟶ Spec k` of the `k`-point `τ_λ : Spec k ⟶ ℓ` that a closed point `λ` of the line is.
 That square being cartesian, the image of `σ_λ` is exactly the fibre
 `(ℓ ×_k 𝐏(V) ⟶ ℓ)⁻¹(λ)`: the image of a projection of a fibre product of schemes is the preimage
-of the image of the opposite leg (`AlgebraicGeometry.range_pullback_fst_base`), and the image of
+of the image of the opposite leg (`AlgebraicGeometry.Scheme.Pullback.range_fst`), and the image of
 `τ_λ` is the single point `λ`.
 
 Since the other projection `ℓ ×_k 𝐏(V) ⟶ 𝐏(V)` is a continuous left inverse of `σ_λ`, this makes
@@ -108,7 +108,7 @@ public theorem range_lineSection (lam : movingLine k V L) (hlam : IsClosed ({lam
   · intro hx
     obtain ⟨z, hz⟩ : x ∈ Set.range (pullback.fst (ambLine k V L)
         (pointOfClosedPoint (movingLineToSpec k V L) lam hlam)).base := by
-      rwa [range_pullback_fst_base, range_pointOfClosedPoint_movingLine]
+      rwa [Scheme.Pullback.range_fst, range_pointOfClosedPoint_movingLine]
     exact ⟨_, (congrArg (fun m : pullback (ambLine k V L)
       (pointOfClosedPoint (movingLineToSpec k V L) lam hlam) ⟶ movingAmbient k V L =>
         m.base z) (isPullback_lineSection k V L lam hlam).isoPullback_inv_fst).trans hz⟩

@@ -1122,11 +1122,11 @@ private theorem isIntegral_of_ringEquiv
   have h1 : ((e : SB →+* B).comp (algebraMap SA SB)) =
       (algebraMap A B).comp (d : SA →+* A) := by
     ext s
-    simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hcomm s
+    simpa only [RingHom.comp_apply, RingHom.coe_coe] using hcomm s
   have h2 : ((e.symm : B →+* SB).comp (algebraMap A B)) =
       (algebraMap SA SB).comp (d.symm : A →+* SA) := by
     ext a
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingHom.coe_coe]
     apply e.injective
     simp only [RingEquiv.apply_symm_apply, hcomm]
   constructor

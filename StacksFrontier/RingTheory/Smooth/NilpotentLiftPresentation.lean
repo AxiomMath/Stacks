@@ -50,7 +50,7 @@ noncomputable def baseReduction : A₀ →+* AmbientReduced π g'' :=
 theorem baseReduction_apply (b : B') :
     baseReduction π hπ g'' (π b) = Ideal.Quotient.mk _ (algebraMap B' _ b) := by
   simp only [baseReduction, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingHom.quotientKerEquivOfSurjective_symm_apply,
+    RingHom.coe_coe, RingHom.quotientKerEquivOfSurjective_symm_apply,
     Ideal.Quotient.lift_mk]
 
 /-- The reduction `A₀[x] → M ⧸ J M`. -/
@@ -244,7 +244,7 @@ variable (hgI : ∀ x, σ x = 0 → map π g'' * x ∈ Ideal.span (Set.range fun
 /-- The map `λ : D → X` sends `σ x` to the image in `X` of the reduction of `x`. -/
 theorem lam_apply (x : MvPolynomial (Fin n) A₀) :
     lam π hπ g'' f'' σ hσ hgI (σ x) = toReduced π g'' f'' (reduction π hπ g'' x) := by
-  simp only [lam, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  simp only [lam, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     RingHom.quotientKerEquivOfSurjective_symm_apply, Ideal.Quotient.lift_mk]
 
 /-- **`X` is the localization of `D` at the image of `g`.** -/

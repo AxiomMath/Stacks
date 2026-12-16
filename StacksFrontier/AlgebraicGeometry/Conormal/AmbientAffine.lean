@@ -68,10 +68,6 @@ theorem hom_apply_congr {R : Type u} [Ring R] {A B : ModuleCat.{v} R} {f g : A �
     (x : A) : f.hom x = g.hom x :=
   congrArg (fun k : A ⟶ B => k.hom x) h
 
-/-- **Composition of morphisms of modules on an element**, through the `hom` projection. -/
-theorem hom_comp_apply {R : Type u} [Ring R] {A B C : ModuleCat.{v} R} (f : A ⟶ B) (g : B ⟶ C)
-    (x : A) : (f ≫ g).hom x = g.hom (f.hom x) := rfl
-
 end ModuleCat
 
 namespace Stacks.Immersion

@@ -121,6 +121,10 @@ public theorem isPrincipal_maximalIdeal_stalk_of_isEffectiveCartierDivisor {x : 
 
 variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- At a closed point `x` of a curve over a field the following are equivalent: `𝒪_{X,x}` is
 regular; `𝒪_{X,x}` is normal; `𝒪_{X,x}` is a discrete valuation ring; and the sheaf of ideals of
 the reduced closed subscheme `{x}` is an invertible `𝒪_X`-module, which is to say that `x` is an

@@ -192,8 +192,7 @@ theorem exists_nsmul_add_eq {e : ι →₀ ℤ} (he : e ∈ exponentMonoid (↑�
   refine ⟨m, Finsupp.mapRange Int.toNat (by simp) (e + m • natToInt δ), ?_⟩
   ext i
   have hk := key i
-  simp only [natToInt_apply, Finsupp.mapRange_apply, Finsupp.add_apply, Finsupp.smul_apply,
-    nsmul_eq_mul]
+  simp only [natToInt_apply, Finsupp.mapRange_apply, add_apply, smul_apply, nsmul_eq_mul]
   omega
 
 /-- `-δ` lies in `exponentMonoid δ.support`. -/
@@ -447,9 +446,9 @@ theorem support_sum_single [DecidableEq σ] (t : Finset κ) (s : κ → σ) :
     (∑ j ∈ t, Finsupp.single (s j) (1 : ℕ)).support = t.image s := by
   classical
   ext i
-  simp only [Finsupp.mem_support_iff, Finset.mem_image, ne_eq, Finsupp.finsetSum_apply,
+  simp only [Finsupp.mem_support_iff, Finset.mem_image, ne_eq, sum_apply,
     Finsupp.single_apply, Finset.sum_eq_zero_iff, not_forall]
-  simp
+  simp [eq_comm]
 
 variable {n r : ℕ}
 

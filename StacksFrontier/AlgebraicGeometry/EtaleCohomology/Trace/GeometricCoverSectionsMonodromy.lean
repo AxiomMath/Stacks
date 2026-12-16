@@ -157,6 +157,10 @@ def fieldBaseChangeCoverPoint (V : FiniteEtaleOver X.obj)
     change (y.hom ≫ s ≫ τ) ≫ V.hom = y.hom ≫ fieldBaseChangeProj (Over.mk f) kbar
     rw [Category.assoc, Category.assoc, hτ, hs]⟩
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 omit [GeometricallyConnected f] [IsAlgClosed kbar] in
 /-- **The monodromy of a path on the point of an `X`-morphism.** For an endomorphism `s` of `X_k̄`
 over `X` and an `X`-morphism `τ : X_k̄ ⟶ W`, the monodromy `selfMapPathAut` of a path from `η̄` to

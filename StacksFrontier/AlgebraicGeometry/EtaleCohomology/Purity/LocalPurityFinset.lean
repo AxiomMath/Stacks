@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.Purity
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {N : ℕ}
 

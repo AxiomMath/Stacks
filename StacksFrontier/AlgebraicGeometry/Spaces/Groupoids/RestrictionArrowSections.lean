@@ -144,7 +144,7 @@ theorem arrowSection_source (T : (BigFppfOver C S hS)ᵒᵖ)
   refine (app_comp_eq_of_comp_eq
     (restrictionArrowsIsoOfIso_hom_comp_source G C hS hU hR hP hX p U' g e he hA hB hRA)
     T ((yonedaSchemePointEquiv C hS hRA T).symm a)).trans ?_
-  erw [NatTrans.comp_app_apply, yonedaSchemePointEquiv_symm_comp]
+  rw [NatTrans.comp_app_apply, yonedaSchemePointEquiv_symm_comp]
 
 include he in
 /-- The target of `Stacks.Groupoids.GroupoidScheme.arrowSection` is the target of the
@@ -158,7 +158,7 @@ theorem arrowSection_target (T : (BigFppfOver C S hS)ᵒᵖ)
   refine (app_comp_eq_of_comp_eq
     (restrictionArrowsIsoOfIso_hom_comp_target G C hS hU hR hP hX p U' g e he hA hB hRA)
     T ((yonedaSchemePointEquiv C hS hRA T).symm a)).trans ?_
-  erw [NatTrans.comp_app_apply, yonedaSchemePointEquiv_symm_comp]
+  rw [NatTrans.comp_app_apply, yonedaSchemePointEquiv_symm_comp]
 
 /-! ### The open subscheme cut out by an open subspace -/
 

@@ -466,16 +466,17 @@ private theorem kernelImage_antitone
 private theorem projectionKernels_antitone
     (A : ℕ → ArtinianLocalAlgCat.{u, v, w} Λ k)
     (f : ∀ n, A (n + 1) ⟶ A n) :
-    Antitone (fun n ↦ RingHom.ker (inverseLimitProj A f n)) := by
+    Antitone (fun n ↦ RingHom.ker (inverseLimitProj A f n : inverseLimit A f →+* A n)) := by
   apply antitone_nat_of_succ_le
   intro n x hx
   apply RingHom.mem_ker.mpr
-  rw [← inverseLimitProj_compatible A f n x, RingHom.mem_ker.mp hx, map_zero]
+  have hx' : inverseLimitProj A f (n + 1) x = 0 := RingHom.mem_ker.mp hx
+  rw [AlgHom.coe_toRingHom, ← inverseLimitProj_compatible A f n x, hx', map_zero]
 
 private theorem projectionKernels_iInf_eq_bot
     (A : ℕ → ArtinianLocalAlgCat.{u, v, w} Λ k)
     (f : ∀ n, A (n + 1) ⟶ A n) :
-    (⨅ n, RingHom.ker (inverseLimitProj A f n)) = ⊥ := by
+    (⨅ n, RingHom.ker (inverseLimitProj A f n : inverseLimit A f →+* A n)) = ⊥ := by
   refine le_antisymm (fun x hx => (Submodule.mem_bot Λ).mpr (Subtype.ext (funext fun n =>
     RingHom.mem_ker.mp (Ideal.mem_iInf.mp hx n)))) bot_le
 
@@ -540,16 +541,12 @@ private theorem maximalIdeal_pow_le_projectionKernel
     (hsurj : ∀ n, Function.Surjective (f n).hom) (n : ℕ) :
     letI : IsLocalRing (inverseLimit A f) := inverseLimit_isLocalRing A f
     ∃ m, maximalIdeal (inverseLimit A f) ^ m ≤
-      RingHom.ker (inverseLimitProj A f n) := by
+      RingHom.ker (inverseLimitProj A f n : inverseLimit A f →+* A n) := by
   let : IsLocalRing (inverseLimit A f) := inverseLimit_isLocalRing A f
   obtain ⟨m, hm⟩ := (isArtinianRing_iff_isNilpotent_maximalIdeal (A n)).mp inferInstance
   refine ⟨m, (Ideal.map_eq_bot_iff_le_ker _).mp ?_⟩
-  rw [Ideal.map_pow]
-  change ((maximalIdeal (inverseLimit A f)).map
-    (inverseLimitProj A f n).toRingHom) ^ m = ⊥
-  rw [
-    IsLocalRing.map_maximalIdeal_of_surjective
-      (inverseLimitProj A f n).toRingHom (inverseLimitProj_surjective A f hsurj n)]
+  rw [Ideal.map_pow, IsLocalRing.map_maximalIdeal_of_surjective
+    (inverseLimitProj A f n : inverseLimit A f →+* A n) (inverseLimitProj_surjective A f hsurj n)]
   exact hm
 
 /-- An element of the inverse limit is in the maximal ideal iff its image in a term is. -/
@@ -1001,7 +998,7 @@ private theorem inverseLimit_isPrecomplete_of_fg
   let I : Ideal (inverseLimit A f) := maximalIdeal (inverseLimit A f)
   refine ⟨fun v hv => ?_⟩
   let e (j : ℕ) : ℕ := (maximalIdeal_pow_le_projectionKernel A f hsurj j).choose
-  have he (j : ℕ) : I ^ e j ≤ RingHom.ker (inverseLimitProj A f j) :=
+  have he (j : ℕ) : I ^ e j ≤ RingHom.ker (inverseLimitProj A f j : inverseLimit A f →+* A j) :=
     (maximalIdeal_pow_le_projectionKernel A f hsurj j).choose_spec
   have hconst (j m : ℕ) (hm : e j ≤ m) :
       inverseLimitProj A f j (v m) = inverseLimitProj A f j (v (e j)) := by
@@ -1035,7 +1032,7 @@ private theorem inverseLimit_isPrecomplete_of_fg
     rw [← ht, Ideal.map_span] at hmap
     have hxj : inverseLimitProj A f j x = inverseLimitProj A f j (v M) :=
       (hconst j M (le_max_right n (e j))).symm
-    simpa only [map_sub, hxj] using hmap
+    simpa only [map_sub, hxj, AlgHom.coe_toRingHom] using hmap
   exact hgoal
 
 private theorem inflatedProjectionKernels_iInf_eq_bot
@@ -1043,20 +1040,20 @@ private theorem inflatedProjectionKernels_iInf_eq_bot
     (f : ∀ n, A (n + 1) ⟶ A n)
     (hsurj : ∀ n, Function.Surjective (f n).hom) :
     letI : IsLocalRing (inverseLimit A f) := inverseLimit_isLocalRing A f
-    (⨅ n, RingHom.ker (inverseLimitProj A f n) ⊔
+    (⨅ n, RingHom.ker (inverseLimitProj A f n : inverseLimit A f →+* A n) ⊔
       maximalIdeal (inverseLimit A f) ^ n) = ⊥ := by
   let : IsLocalRing (inverseLimit A f) := inverseLimit_isLocalRing A f
   apply le_antisymm _ bot_le
   intro x hx
-  have hk : x ∈ (⨅ j, RingHom.ker (inverseLimitProj A f j)) := by
+  have hk : x ∈ (⨅ j, RingHom.ker (inverseLimitProj A f j : inverseLimit A f →+* A j)) := by
     apply Ideal.mem_iInf.mpr
     intro j
     obtain ⟨e, he⟩ := maximalIdeal_pow_le_projectionKernel A f hsurj j
-    have hK : RingHom.ker (inverseLimitProj A f (max j e)) ≤
-        RingHom.ker (inverseLimitProj A f j) :=
+    have hK : RingHom.ker (inverseLimitProj A f (max j e) : inverseLimit A f →+* A (max j e)) ≤
+        RingHom.ker (inverseLimitProj A f j : inverseLimit A f →+* A j) :=
       projectionKernels_antitone A f (le_max_left j e)
     have hM : maximalIdeal (inverseLimit A f) ^ (max j e) ≤
-        RingHom.ker (inverseLimitProj A f j) :=
+        RingHom.ker (inverseLimitProj A f j : inverseLimit A f →+* A j) :=
       (Ideal.pow_le_pow_right (le_max_right j e)).trans he
     exact (sup_le hK hM) (Ideal.mem_iInf.mp hx (max j e))
   rwa [projectionKernels_iInf_eq_bot A f] at hk
@@ -1100,11 +1097,11 @@ theorem kernel_projections_define_maximalIdeal_adicTopology
     (h : IsNoetherianCompleteLocalRing (inverseLimit A f)) :
     letI : IsLocalRing (inverseLimit A f) := h.isLocal
     Ideal.IsAdicFiltration (maximalIdeal (inverseLimit A f))
-      (fun n ↦ RingHom.ker (inverseLimitProj A f n)) := by
+      (fun n ↦ RingHom.ker (inverseLimitProj A f n : inverseLimit A f →+* A n)) := by
   let : IsLocalRing (inverseLimit A f) := h.isLocal
   refine ⟨fun n => ?_, fun n => maximalIdeal_pow_le_projectionKernel A f hsurj n⟩
   let K : ℕ → Ideal (inverseLimit A f) :=
-    fun j => RingHom.ker (inverseLimitProj A f j)
+    fun j => RingHom.ker (inverseLimitProj A f j : inverseLimit A f →+* A j)
   let H : ℕ → Ideal (inverseLimit A f) :=
     fun j => K j ⊔ maximalIdeal (inverseLimit A f) ^ j
   have hH : Antitone H := antitone_nat_of_succ_le fun j =>

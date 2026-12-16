@@ -82,13 +82,13 @@ public theorem single_one_add_single_one_inj {ι : Type*} (p r p₀ r₀ : ι) :
   classical
   refine ⟨fun h => ?_, ?_⟩
   · have hp : (Finsupp.single p₀ 1 + Finsupp.single r₀ 1 : ι →₀ ℕ) p ≠ 0 := by
-      rw [← h, Finsupp.add_apply, Finsupp.single_eq_same]
+      rw [← h, add_apply, Finsupp.single_eq_same]
       omega
     have hcase : p = p₀ ∨ p = r₀ := by
       by_contra hc
       push Not at hc
-      rw [Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply,
-        ite_eq_right (Ne.symm hc.1), ite_eq_right (Ne.symm hc.2)] at hp
+      rw [add_apply, Finsupp.single_apply, Finsupp.single_apply, ite_eq_right hc.1,
+        ite_eq_right hc.2] at hp
       exact hp rfl
     rcases hcase with rfl | rfl
     · exact Or.inl ⟨rfl, Finsupp.single_left_injective one_ne_zero (add_left_cancel h)⟩
@@ -143,7 +143,7 @@ public theorem coeff_quadraticFormPoly_eq_sum (a : Fin m → Fin m → R) (c : F
       = ∑ p, ∑ r, if Finsupp.single p 1 + Finsupp.single r 1 = c then a p r else 0 := by
   classical
   rw [quadraticFormPoly_eq_sum_monomial]
-  simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
+  simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, @eq_comm _ c]
 
 /-- **The coefficient of `tₚtᵩ` in the quadratic form, for `p ≠ q`:** it is `aₚᵩ + aᵩₚ`. -/
 public theorem coeff_quadraticFormPoly_of_ne (a : Fin m → Fin m → R) {p₀ r₀ : Fin m}
@@ -187,10 +187,10 @@ public theorem quadraticFormPoly_ne_zero {a : Fin m → Fin m → R}
   intro h0
   rcases eq_or_lt_of_le hpr with rfl | hlt
   · have hc := coeff_quadraticFormPoly_self a p
-    rw [h0, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hc
+    rw [h0, AddMonoidAlgebra.coeff_zero, zero_apply] at hc
     exact hane hc.symm
   · have hc := coeff_quadraticFormPoly_of_ne a (ne_of_lt hlt)
-    rw [h0, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, hupper r p hlt, add_zero] at hc
+    rw [h0, AddMonoidAlgebra.coeff_zero, zero_apply, hupper r p hlt, add_zero] at hc
     exact hane hc.symm
 
 /-! ### A good coordinate's variable does not divide the form -/
@@ -211,9 +211,9 @@ public theorem not_X_zero_dvd_quadraticFormPoly {a : Fin (m + 1) → Fin (m + 1)
   have hsupp : ∀ p r : Fin m, (0 : Fin (m + 1)) ∉
       (Finsupp.single p.succ 1 + Finsupp.single r.succ 1 : Fin (m + 1) →₀ ℕ).support := by
     intro p r
-    rw [Finsupp.mem_support_iff, not_not, Finsupp.add_apply, Finsupp.single_apply,
-      Finsupp.single_apply, ite_eq_right (Fin.succ_ne_zero p), ite_eq_right (Fin.succ_ne_zero r),
-      add_zero]
+    rw [Finsupp.mem_support_iff, not_not, add_apply, Finsupp.single_apply,
+      Finsupp.single_apply, ite_eq_right (Fin.succ_ne_zero p).symm,
+      ite_eq_right (Fin.succ_ne_zero r).symm, add_zero]
   have hzero : ∀ p r : Fin m,
       (quadraticFormPoly a).coeff (Finsupp.single p.succ 1 + Finsupp.single r.succ 1) = 0 := by
     intro p r
@@ -325,7 +325,7 @@ public theorem map_dehomogenizeFirst_eq_span_singleton {k : Type*} [CommRing k] 
     {I : Ideal (MvPolynomial (Fin (m + 1)) k)} {q : MvPolynomial (Fin (m + 1)) k}
     (hI : I = Ideal.span {q}) :
     Ideal.map (dehomogenizeFirst k m) I = Ideal.span {dehomogenizeFirst k m q} := by
-  rw [hI, Ideal.map_span, Set.image_singleton]
+  rw [hI, Ideal.map_span, Set.image_singleton, RingHom.coe_coe]
 
 /-- **The dehomogenization of a ternary quadratic form with upper triangular coefficient
 matrix:** `q(1, y₂, y₃) = ā₁₁ + ā₁₂y₂ + ā₁₃y₃ + ā₂₂y₂² + ā₂₃y₂y₃ + ā₃₃y₃²`.
@@ -384,7 +384,9 @@ public theorem map_dehomogenizeFirst_gradedRelationIdeal_eq_span [IsNoetherianRi
     (a : Fin 3 → Fin 3 → A) (hupper : ∀ p r, r < p → a p r = 0)
     (hunit : ∃ p r, p ≤ r ∧ a p r ∉ maximalIdeal A)
     (hrel : ∑ p, ∑ r, a p r * (x p * x r) ∈ maximalIdeal A ^ 3) :
-    Ideal.map (dehomogenizeFirst (ResidueField A) 2) (gradedRelationIdeal hx)
+    Ideal.map (dehomogenizeFirst (ResidueField A) 2 :
+        MvPolynomial (Fin 3) (ResidueField A) →+* MvPolynomial (Fin 2) (ResidueField A))
+        (gradedRelationIdeal hx)
       = Ideal.span {MvPolynomial.C (IsLocalRing.residue A (a 0 0)) +
           MvPolynomial.C (IsLocalRing.residue A (a 0 1)) * MvPolynomial.X 0 +
           MvPolynomial.C (IsLocalRing.residue A (a 0 2)) * MvPolynomial.X 1 +

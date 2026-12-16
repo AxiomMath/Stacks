@@ -282,7 +282,7 @@ is the quotient of `A_g` by the extension of `I`. -/
 private theorem exists_ringEquiv_localizationAway_quotient
     {R A S : Type*} [CommRing R] [CommRing A] [CommRing S] [Algebra R A] [Algebra R S]
     (I : Ideal R) (φ : A →ₐ[R] S) (hφ : Function.Surjective φ)
-    (hker : RingHom.ker φ = I.map (algebraMap R A)) (g : A) (hu : IsUnit (φ g)) :
+    (hker : RingHom.ker (φ : A →+* S) = I.map (algebraMap R A)) (g : A) (hu : IsUnit (φ g)) :
     ∃ e : S ≃+* Localization.Away g ⧸ I.map (algebraMap R (Localization.Away g)),
       ∀ r : R, e (algebraMap R S r) =
         Ideal.Quotient.mk _ (algebraMap R (Localization.Away g) r) := by
@@ -293,7 +293,8 @@ private theorem exists_ringEquiv_localizationAway_quotient
     intro x
     obtain ⟨a, rfl⟩ := hφ x
     exact ⟨algebraMap A (Localization.Away g) a, hψ a⟩
-  have hkerψ : RingHom.ker ψ = I.map (algebraMap R (Localization.Away g)) := by
+  have hkerψ : RingHom.ker (ψ : Localization.Away g →+* S) =
+      I.map (algebraMap R (Localization.Away g)) := by
     apply le_antisymm
     · intro x hx
       obtain ⟨k, y, hy⟩ := IsLocalization.Away.surj g x
@@ -301,13 +302,13 @@ private theorem exists_ringEquiv_localizationAway_quotient
         (IsLocalization.Away.algebraMap_isUnit g).pow k
       rw [← Ideal.mul_unit_mem_iff_mem _ hu', hy]
       have hyzero : φ y = 0 := by
-        rw [← hψ, ← hy, map_mul, RingHom.mem_ker.mp hx, zero_mul]
+        rw [← hψ, ← hy, map_mul, ← RingHom.coe_coe ψ, RingHom.mem_ker.mp hx, zero_mul]
       have hy' : y ∈ I.map (algebraMap R A) := hker ▸ RingHom.mem_ker.mpr hyzero
       have := Ideal.mem_map_of_mem (algebraMap A (Localization.Away g)) hy'
       rwa [Ideal.map_map, ← IsScalarTower.algebraMap_eq] at this
     · rw [Ideal.map_le_iff_le_comap]
       intro r hr
-      rw [Ideal.mem_comap, RingHom.mem_ker, AlgHom.commutes, ← φ.commutes]
+      rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes, ← φ.commutes]
       exact RingHom.mem_ker.mp (hker.ge (Ideal.mem_map_of_mem _ hr))
   rw [← hkerψ]
   refine ⟨(RingHom.quotientKerEquivOfSurjective hψsurj).symm, fun r => ?_⟩
@@ -420,12 +421,13 @@ theorem exists_relativeGlobalCompleteIntersection_lift
     intro p _ hIp hnt
     refine le_antisymm ?_ (Pn.baseChange p.ResidueField).natCard_le_ringKrullDim_add_natCard
     obtain ⟨x⟩ : Nonempty (PrimeSpectrum (p.Fiber B)) := inferInstance
-    set q := x.asIdeal.comap (Algebra.TensorProduct.includeRight : B →ₐ[R] p.Fiber B)
+    set q := x.asIdeal.comap
+      ((Algebra.TensorProduct.includeRight : B →ₐ[R] p.Fiber B) : B →+* p.Fiber B)
     have hunder : q.under R = p := by
       refine Eq.trans ?_ (Ideal.over_def x.asIdeal p).symm
       ext r
       rw [Ideal.under, Ideal.under, Ideal.mem_comap, Ideal.mem_comap,
-        Ideal.mem_comap, AlgHom.commutes]
+        Ideal.mem_comap, RingHom.coe_coe, AlgHom.commutes]
     have hcn := (key q (hunder ▸ hIp)).1
     have hle := Algebra.ringKrullDim_fiber_le_of_relativeDimensionAt_le (S := B) p
       (N := ((n - c : ℕ) : WithBot ℕ∞)) fun q _ hq => (key q (hq ▸ hIp)).2

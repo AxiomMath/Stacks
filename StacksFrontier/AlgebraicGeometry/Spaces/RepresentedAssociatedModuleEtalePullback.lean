@@ -182,7 +182,7 @@ attribute [local instance]
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAssociatedModule
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
-  AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
+  AlgebraicGeometry.preservesFiniteColimits_modulesPullback
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
 attribute [local instance 10000] HasDerivedCategory.standard

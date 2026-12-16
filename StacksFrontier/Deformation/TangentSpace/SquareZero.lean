@@ -392,12 +392,12 @@ noncomputable def squareZeroExtensionObject
   have hsurj : Function.Surjective (TrivSqZeroExt.fstHom k k V) := by
     intro r
     exact ⟨(r, 0), rfl⟩
-  have hker : RingHom.ker (TrivSqZeroExt.fstHom k k V).toRingHom =
+  have hker : RingHom.ker (TrivSqZeroExt.fstHom k k V : TrivSqZeroExt k V →+* k) =
       maximalIdeal T := IsLocalRing.ker_eq_maximalIdeal _ hsurj
   let e₁ : IsLocalRing.ResidueField T ≃ₐ[k]
-      T ⧸ RingHom.ker (TrivSqZeroExt.fstHom k k V).toRingHom :=
+      T ⧸ RingHom.ker (TrivSqZeroExt.fstHom k k V : TrivSqZeroExt k V →+* k) :=
     Ideal.quotientEquivAlgOfEq k hker.symm
-  let e₂ : (T ⧸ RingHom.ker (TrivSqZeroExt.fstHom k k V).toRingHom) ≃ₐ[k] k :=
+  let e₂ : (T ⧸ RingHom.ker (TrivSqZeroExt.fstHom k k V : TrivSqZeroExt k V →+* k)) ≃ₐ[k] k :=
     Ideal.quotientKerAlgEquivOfSurjective hsurj
   let eΛ : IsLocalRing.ResidueField T ≃ₐ[Λ] k := (e₁.trans e₂).restrictScalars Λ
   let hcomplete : IsNoetherianCompleteLocalRing T :=
@@ -415,7 +415,8 @@ noncomputable def squareZeroExtensionObject
     change (e₁.trans e₂) (IsLocalRing.residue T a) = a.fst
     calc
       (e₁.trans e₂) (IsLocalRing.residue T a) =
-          e₂ (Ideal.Quotient.mk (RingHom.ker (TrivSqZeroExt.fstHom k k V).toRingHom) a) := by
+          e₂ (Ideal.Quotient.mk
+            (RingHom.ker (TrivSqZeroExt.fstHom k k V : TrivSqZeroExt k V →+* k)) a) := by
         rw [AlgEquiv.trans_apply]
         rfl
       _ = (TrivSqZeroExt.fstHom k k V) a := by

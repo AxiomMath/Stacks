@@ -359,6 +359,10 @@ theorem connectedSpace_pullback_of_geometricallyIrreducible :
   have := geometricallyConnected_of_geometricallyIrreducible f
   connectedSpace_fieldBaseChange f K
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Frobenius elements in an open subgroup containing the geometric fundamental group.** Let
 `k` be a finite field, `K` an algebraically closed extension and `X` a geometrically irreducible
 curve over `k`, with base point the image of a geometric point `x̄` of `X_K`. For every `M > 0`

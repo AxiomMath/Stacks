@@ -500,7 +500,7 @@ theorem envelopeTaylorMonomial_mul (K L : ι →₀ ℕ) :
   rw [(tensorPowerEnvelope s f 1).object.dividedPowers.prod_dpow_mul_support
     (fun i ↦ coprojectionDifference_mem s f 1 (i, 0)) K L, dpMulCoeff, Finsupp.prod,
     Nat.cast_prod]
-  simp only [Finsupp.coe_add, Pi.add_apply]
+  simp only [FunLike.coe_add, Pi.add_apply]
 
 /-- `v^{[K]} · u^{[L]} = v^{[K]} u^{[L]}`. -/
 theorem envelopeTaylorMonomial₂_mul (K L : ι →₀ ℕ) :

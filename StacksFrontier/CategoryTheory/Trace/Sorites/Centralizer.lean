@@ -226,7 +226,7 @@ lemma restricted_module_projective (i : G →* Γ)
         right_inv := fun _ => rfl }
   have : Module.Projective Λ[H] Λ[G] :=
     MonoidAlgebra.projective_restrictScalars_subgroup Λ H
-  exact Module.Projective.trans_of_isScalarTower Λ[H] Λ[G] Q
+  exact Module.Projective.trans Λ[H] Λ[G] Q
 
 /-- The action of a commuting element as a centralizer-linear endomorphism. -/
 noncomputable def centralizerEndomorphism (i : G →* Γ) (γ : Γ) :

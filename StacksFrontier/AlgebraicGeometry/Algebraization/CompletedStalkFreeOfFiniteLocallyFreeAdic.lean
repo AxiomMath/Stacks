@@ -60,7 +60,8 @@ public theorem free_quotient_adicCompletion_of_linearEquiv {R : Type u} [CommRin
       Ideal.Quotient.mk (J ^ n) b := fun b => by
     rw [AlgHom.commutes]
     rfl
-  have hsurj : Function.Surjective (AdicCompletion.evalₐ J n).toRingHom := by
+  have hsurj : Function.Surjective
+      (AdicCompletion.evalₐ J n : AdicCompletion J R →+* R ⧸ J ^ n) := by
     intro c
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective c
     exact ⟨algebraMap R _ b, hev b⟩

@@ -775,8 +775,6 @@ end FullyFaithful
 -- cross between them constantly. These are the one-line alias and structure literal the
 -- crossings go through; Mathlib marks `Under.forget`, the analogous `CategoryTheory.Under.mk`
 -- and `Under` itself `@[implicit_reducible]` but has not marked these two, so we do it here.
-attribute [local implicit_reducible] MorphismProperty.Under.mk
-  MorphismProperty.Comma.forget
 
 section ShiftIndex
 

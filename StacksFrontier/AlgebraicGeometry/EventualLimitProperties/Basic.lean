@@ -291,8 +291,7 @@ lemma exists_map_eq_zero (harr_id : arr j₀ = 𝟙 j₀)
         ((F.map (arr j)).hom y) = Ideal.Quotient.mk _ y := by
       rw [RingEquiv.symm_apply_eq]
       rfl
-    simp only [ψ, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, h1]
+    simp only [ψ, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom, h1]
     rfl
   let e : Cocone F :=
     { pt := CommRingCat.of (F.obj j₀ ⧸ K)

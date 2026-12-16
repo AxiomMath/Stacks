@@ -73,6 +73,10 @@ namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)} [IsCurve k sX]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The comparison of function fields of a nonsingular projective model, as a ring isomorphism. -/
 def NonsingularProjectiveModel.functionFieldRingEquiv (M : NonsingularProjectiveModel k X sX) :
     letI : IsCurve k M.structureMap := M.isCurve

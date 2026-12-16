@@ -11,7 +11,7 @@ Let `F : C ⥤ D` and `G : D ⥤ D'` be continuous functors between sites, let
 and suppose both pushforward functors on sheaves of modules admit left adjoints.  Mathlib's
 `SheafOfModules.pullbackComp` contracts the iterated pullback,
 
-    `pullback φ ⋙ pullback ψ ≅ pullback (φ ≫ map ψ)`,
+    `pullback φ ⋙ pullback ψ ≅ pullback (pushforwardCompHom φ ψ)`,
 
 and `SheafOfModules.pushforwardComp` contracts the iterated pushforward in the other order.
 `CategoryTheory.conjugateIsoEquiv` is the bijection between isomorphisms of left adjoints and
@@ -86,8 +86,8 @@ public theorem conjugateIsoEquiv_pullbackComp
     [(_root_.SheafOfModules.pushforward.{v} φ).IsRightAdjoint]
     [(_root_.SheafOfModules.pushforward.{v} ψ).IsRightAdjoint] :
     conjugateIsoEquiv
-        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ))
+        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ))
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} ψ))
         (_root_.SheafOfModules.pullbackComp.{v} φ ψ) =
@@ -112,8 +112,8 @@ public theorem conjugateIsoEquiv_pullbackComp_symm
     conjugateIsoEquiv
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} ψ))
-        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ))
+        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ))
         (_root_.SheafOfModules.pullbackComp.{v} φ ψ).symm =
       _root_.SheafOfModules.pushforwardComp.{v} φ ψ :=
   Iso.ext (_root_.SheafOfModules.conjugateEquiv_pullbackComp_inv.{v} φ ψ)

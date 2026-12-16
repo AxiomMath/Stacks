@@ -179,19 +179,14 @@ private lemma finite_limit_homology_of_perfect_derivedLimit
   exact Module.Finite.of_surjective q.hom ((ModuleCat.epi_iff_surjective q).mp hs.epi_g)
 
 
--- The four data fields of `ShortComplex.LeftHomologyData.map`.  Mathlib derives `map_f'` but
--- leaves these implicit in the definition, so `((h.map F).map G).K` is `G.obj (F.obj h.K)` only
--- after `map` is unfolded -- and that is what makes a left homology map data between
--- `(h.map F).map G` and `h.map (F ⋙ G)` unreadable below.
+-- The data fields `i` and `π` of `ShortComplex.LeftHomologyData.map`, restated by `rfl`; its
+-- fields `K` and `H` are Mathlib's `ShortComplex.LeftHomologyData.map_K` and
+-- `ShortComplex.LeftHomologyData.map_H`.
 section LeftHomologyDataMap
 
 variable {C D : Type*} [Category C] [Category D] [HasZeroMorphisms C] [HasZeroMorphisms D]
   {S : ShortComplex C} (h : S.LeftHomologyData) (F : C ⥤ D) [F.PreservesZeroMorphisms]
   [h.IsPreservedBy F]
-
-private lemma leftHomologyData_map_K : (h.map F).K = F.obj h.K := rfl
-
-private lemma leftHomologyData_map_H : (h.map F).H = F.obj h.H := rfl
 
 private lemma leftHomologyData_map_i : (h.map F).i = F.map h.i := rfl
 

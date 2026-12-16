@@ -209,7 +209,7 @@ private lemma delta_surjective_equations (A : Rlim.InvSystemAb.{v})
         (Pi.π (fun n : ℕ => A.obj (Opposite.op n)) n).hom y -
           (A.map (homOfLE (Nat.le_succ n)).op).hom
             ((Pi.π (fun n : ℕ => A.obj (Opposite.op n)) (n + 1)).hom y)
-    erw [map_sub]
+    rw [map_sub]
     congr 1
     exact ConcreteCategory.congr_hom (Pi.lift_comp_π
       (fun n => Pi.π (fun n : ℕ => A.obj (Opposite.op n)) (n + 1) ≫

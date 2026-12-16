@@ -225,18 +225,19 @@ theorem exists_specializes_specializes [LocallyOfFiniteType f] (W : IrreducibleC
     (isMaximal_comap_germ hU hrU hr) (isMaximal_comap_germ hU' hrU' hr) (exists_germ_mul_eq hU hpU)
     (exists_germ_mul_eq hU' hqU') (exists_germ_mul_eq hU hrU) hgen hdim
   -- the point `η` of `Spec 𝒪_{Y,r}`
-  have hkerP : (RingHom.ker ρr).IsPrime := RingHom.ker_isPrime ρr
-  have hηP : Y.fromSpecStalk r ⟨RingHom.ker ρr, hkerP⟩ = η := by
+  have hkerP : (RingHom.ker (ρr : Y.presheaf.stalk r →+* Y.residueField η)).IsPrime :=
+    RingHom.ker_isPrime _
+  have hηP : Y.fromSpecStalk r ⟨_, hkerP⟩ = η := by
     have h1 := Scheme.SpecMap_stalkSpecializes_fromSpecStalk (hηx hrW)
     have h2 : (Spec.map (Y.presheaf.stalkSpecializes (hηx hrW))
         (closedPoint (Y.presheaf.stalk η)) : PrimeSpectrum (Y.presheaf.stalk r)) =
-          ⟨RingHom.ker ρr, hkerP⟩ := by
+          ⟨_, hkerP⟩ := by
       refine PrimeSpectrum.ext ?_
       ext x
       change Y.presheaf.stalkSpecializes (hηx hrW) x ∈ maximalIdeal _ ↔ ρr x = 0
       rw [← residue_eq_zero_iff]
       rfl
-    calc Y.fromSpecStalk r ⟨RingHom.ker ρr, hkerP⟩
+    calc Y.fromSpecStalk r ⟨_, hkerP⟩
         = Y.fromSpecStalk r (Spec.map (Y.presheaf.stalkSpecializes (hηx hrW))
             (closedPoint (Y.presheaf.stalk η))) := by rw [h2]
       _ = (Spec.map (Y.presheaf.stalkSpecializes (hηx hrW)) ≫ Y.fromSpecStalk r)
@@ -254,7 +255,7 @@ theorem exists_specializes_specializes [LocallyOfFiniteType f] (W : IrreducibleC
   have hne : closure ({t} : Set Y) ≠ (W : Set Y) := by
     intro h
     have htη : t = η := (show IsGenericPoint t (W : Set Y) from h).eq hη
-    have hPeq : P = ⟨RingHom.ker ρr, hkerP⟩ :=
+    have hPeq : P = ⟨_, hkerP⟩ :=
       (Y.fromSpecStalk r).isEmbedding.injective (by rw [hηP]; exact htη)
     apply hQker
     have := congrArg PrimeSpectrum.asIdeal hPeq

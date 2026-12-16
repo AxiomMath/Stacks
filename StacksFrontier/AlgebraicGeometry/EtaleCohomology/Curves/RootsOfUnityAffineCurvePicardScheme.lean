@@ -106,6 +106,7 @@ theorem exists_bigFppfSite_picardData {k : Type u} [Field k] [IsAlgClosed k] {Xb
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({Xbar, Spec (.of k)} : Set Scheme.{u})
   have hXb : B.Contains Xbar := hB _ (by simp)
   have hk : B.Contains (Spec (.of k)) := hB _ (by simp)
+  have := (‹IsCurve k fbar›).toIsVariety.toIsIntegral
   have : Nonempty Xbar := inferInstance
   refine ⟨B, hXb, hk, B.inclusion.preimage (X := B.obj hXb) (Y := B.obj hk) fbar,
     B.inclusion.map_preimage _, Stacks.AbelMap.exists_section_of_isSepClosed fbar, ?_⟩

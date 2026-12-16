@@ -126,14 +126,6 @@ public theorem homEquiv_symm_comp_leftAdjointUniq {L₁ L₂ : 𝒞 ⥤ 𝒟} {R
     Adjunction.unit_leftAdjointUniq_hom_app, ← Adjunction.homEquiv_unit,
     Equiv.apply_symm_apply]
 
-/-- Transposing along an adjunction whose right adjoint has been replaced by an isomorphic one
-is transposing along the original adjunction after correcting by the isomorphism. -/
-public theorem homEquiv_symm_ofNatIsoRight {L : 𝒞 ⥤ 𝒟} {R R' : 𝒟 ⥤ 𝒞} (adj : L ⊣ R)
-    (iso : R ≅ R') (Y : 𝒞) (X : 𝒟) (φ : Y ⟶ R'.obj X) :
-    ((adj.ofNatIsoRight iso).homEquiv Y X).symm φ =
-      (adj.homEquiv Y X).symm (φ ≫ iso.inv.app X) := by
-  simp [Adjunction.ofNatIsoRight, Adjunction.homEquiv_counit]
-
 end
 
 /-- **The inverse-image form of the structure map of `ε`, as the abstract morphism of ringed
@@ -152,9 +144,9 @@ public theorem toZariskiAbstractRingedToposHom_fSharpInverseImage :
       (pushCommRingIso B S hS))
     (inverseImageCommRingAdjunction B S hS) S.zariskiCommRingSheaf
     (commRingStructureSheaf B S hS) (commRingStructureMap B S hS)
-  have h2 := homEquiv_symm_ofNatIsoRight
+  have h2 := Adjunction.homEquiv_ofNatIsoRight_symm_apply
     (commRingImageAdjunction.{u, u, u, u + 1, u, u} (toposHom B S hS))
-    (pushCommRingIso B S hS) S.zariskiCommRingSheaf (commRingStructureSheaf B S hS)
+    (pushCommRingIso B S hS) (X := S.zariskiCommRingSheaf) (Y := commRingStructureSheaf B S hS)
     (commRingStructureMap B S hS)
   exact h2.symm.trans h
 

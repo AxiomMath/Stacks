@@ -85,10 +85,6 @@ lemma extendScalars_hom_ext (f : A →+* B) {M : ModuleCat.{r + 1} A}
     (h : ∀ m : M, x (tmul f 1 m) = y (tmul f 1 m)) : x = y :=
   ModuleCat.ExtendScalars.hom_ext h
 
-/-- The unit of `ModuleCat.extendRestrictScalarsAdj`, read through `tmul`. -/
-lemma adj_unit_apply (f : A →+* B) {M : ModuleCat.{r + 1} A} (m : M) :
-    (ModuleCat.extendRestrictScalarsAdj.{r + 1, r, r} f).unit.app M m = tmul f 1 m := rfl
-
 /-- The adjunction bijection of extension of scalars, evaluated on `1 ⊗ m`. -/
 lemma homEquiv_apply_tmul (f : A →+* B) {M : ModuleCat.{r + 1} A}
     {N : ModuleCat.{r + 1} B} (x : (ModuleCat.extendScalars.{r, r, r + 1} f).obj M ⟶ N)

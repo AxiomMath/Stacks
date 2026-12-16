@@ -150,7 +150,7 @@ omit [IsTopologicalGroup Q] [Finite Q] in
 /-- The coefficient of `Σ_q c_q q` at `q₀` is `c_{q₀}`. -/
 theorem coeffAt_sum_const_mul_of [Fintype Q] (c : Q → Λ) (q₀ : Q) :
     coeffAt (∑ q : Q, (const (c q) : CompletedGroupAlgebra Λ Q) * of q) q₀ = c q₀ := by
-  rw [coeffAt, map_sum, MonoidAlgebra.coeff_sum, Finset.sum_apply']
+  rw [coeffAt, map_sum, MonoidAlgebra.coeff_sum, sum_apply]
   simp only [map_mul, eval_const, eval_of, MonoidAlgebra.single_mul_single, one_mul, mul_one,
     MonoidAlgebra.coeff_single]
   rw [Finset.sum_eq_single q₀]

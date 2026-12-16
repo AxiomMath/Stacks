@@ -111,7 +111,7 @@ theorem inr_apply (x : Rb) :
     inr hK hψ (ψ.hom x) = Ideal.Quotient.mk (K.map φ.hom) (φ.hom x) := by
   have h : (baseEquiv hK hψ).symm (ψ.hom x) = Ideal.Quotient.mk K x :=
     (RingEquiv.symm_apply_eq _).mpr (baseEquiv_mk hK hψ x).symm
-  rw [inr, RingHom.comp_apply, RingEquiv.coe_toRingHom, h, Ideal.quotientMap_mk]
+  rw [inr, RingHom.comp_apply, RingHom.coe_coe, h, Ideal.quotientMap_mk]
 
 include hK hψ in
 /-- The quotient by the extended kernel is a cocone on the same span. -/

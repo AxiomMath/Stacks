@@ -704,14 +704,6 @@ private instance pushforwardRingCatSheafHom_isRightAdjoint {X Y : Scheme.{u}} (f
     PresheafOfModules.instIsRightAdjointPushforward _
   SheafOfModules.instIsRightAdjointPushforward f.toRingCatSheafHom
 
-/-- A composite of isomorphisms is an isomorphism. The two factors are arguments rather than
-instances, so that the ambient category is passed as a term. -/
-private theorem isIso_comp_of {C : Type*} [Category C] {A B D : C} {g : A ⟶ B} {h : B ⟶ D}
-    (hg : IsIso g) (hh : IsIso h) : IsIso (g ≫ h) :=
-  have := hg
-  have := hh
-  inferInstance
-
 /-- A morphism whose composite with an isomorphism is an isomorphism is itself an
 isomorphism. Both isomorphisms are arguments rather than instances, so that the ambient
 category is passed as a term. -/
@@ -912,7 +904,7 @@ private lemma isIso_closedCoverSection_over {ι : Type v} [Finite ι]
         ((L i).unitHomEquiv.symm (s i))).over (U ⊓ W) at he'
   have hi : IsIso ((closedCoverSection Z f L s).over (U ⊓ W) ≫
       (Pi.π A i).over (U ⊓ W)) :=
-    Eq.mpr (congrArg (fun q => IsIso q) he') (isIso_comp_of hu' hs')
+    Eq.mpr (congrArg (fun q => IsIso q) he') (IsIso.comp_isIso' hu' hs')
   exact (isIso_comp_right_iff _ _).mp hi
 
 /-- Over an open on which a morphism restricts to an isomorphism, the inclusion composed with

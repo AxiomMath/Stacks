@@ -89,10 +89,10 @@ at the derived categories of sheaves of modules exceeds the default heartbeat li
 not be raised; stating them where no derived category occurs avoids the problem, as in
 `Stacks.Perfect.SupportPushExcision`.
 
-**Why `preservesZeroMorphisms_of_natIso` is needed.**  `modulePullbackRestrictIso` is an
-isomorphism between two functors whose target categories — the modules on the ringed space
-underlying `W` and the modules on the scheme `W` — are the same category written two ways.  The
-isomorphism is recorded at one of the two spellings, and
+**Why `CategoryTheory.Functor.preservesZeroMorphisms_of_iso` is needed.**
+`modulePullbackRestrictIso` is an isomorphism between two functors whose target categories — the
+modules on the ringed space underlying `W` and the modules on the scheme `W` — are the same
+category written two ways.  The isomorphism is recorded at one of the two spellings, and
 `CategoryTheory.NatIso.mapHomologicalComplex` then asks for `Functor.PreservesZeroMorphisms` of
 *both* functors at that spelling, where instance search finds it only for one of them.
 Transporting the instance across the isomorphism supplies the other;
@@ -175,17 +175,9 @@ namespace Stacks.Perfect.CechDerivedSupportBaseChange
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-/-! ### Two general facts -/
+/-! ### General facts about extending complexes -/
 
 section General
-
-/-- **A functor isomorphic to one preserving zero morphisms preserves zero morphisms.**  The
-naturality square of the isomorphism at a zero morphism says that the image of that zero
-morphism, precomposed with an isomorphism, is zero. -/
-theorem preservesZeroMorphisms_of_natIso {C D : Type*} [Category* C] [Category* D]
-    [HasZeroMorphisms C] [HasZeroMorphisms D] {P R : C ⥤ D} [P.PreservesZeroMorphisms]
-    (α : P ≅ R) : R.PreservesZeroMorphisms :=
-  Functor.preservesZeroMorphisms_of_iso α
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {V V' : Type*} [Category* V] [Category* V'] [HasZeroObject V] [HasZeroObject V']
@@ -315,7 +307,7 @@ def restrictQNatIso :
     DerivedCategory.Q ⋙ derivedPullback (openIncl W) ≅
       (Scheme.Modules.restrictFunctor W.ι).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q :=
-  letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso W)
+  letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso W)
   Functor.isoWhiskerLeft DerivedCategory.Q
       (derivedPullbackOpenImmersionIso (openIncl W)) ≪≫
     (modulePullback (openIncl W)).mapDerivedCategoryFactors ≪≫

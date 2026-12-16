@@ -595,8 +595,10 @@ private theorem localQuotientMapULift_residueField_injective
   let g : Y.A →+* p.ResidueField := g₀.comp hbc.baseEquiv.toRingHom
   have hg : Function.Surjective g := hg₀.comp hbc.baseEquiv.surjective
   let : Algebra Y.A p.ResidueField := g.toAlgebra
-  have hker : RingHom.ker (Algebra.ofId Y.A p.ResidueField) = IsLocalRing.maximalIdeal Y.A :=
-    IsLocalRing.ker_eq_maximalIdeal _ hg
+  have hker : RingHom.ker (Algebra.ofId Y.A p.ResidueField : Y.A →+* p.ResidueField) =
+      IsLocalRing.maximalIdeal Y.A := by
+    rw [Algebra.toRingHom_ofId]
+    exact IsLocalRing.ker_eq_maximalIdeal _ hg
   have hAlg : (algebraMap Y.A p.ResidueField).comp (algebraMap X.A Y.A) =
       algebraMap X.A p.ResidueField := by
     ext a

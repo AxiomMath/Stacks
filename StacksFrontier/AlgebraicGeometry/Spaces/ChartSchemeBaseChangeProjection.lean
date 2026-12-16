@@ -160,12 +160,12 @@ identification is the compatibility of the two structure maps of
 `AlgebraicGeometry.Space.chartSchemeEquivalenceBaseChangeIso`, i.e. that
 
 ```
-SheafOfModules.comparisonComp (chartSchemeBaseChangeSharp B S hS f hrep V)
+SheafOfModules.pushforwardCompHom (chartSchemeBaseChangeSharp B S hS f hrep V)
     (chartSchemeEquivSharp B S hS X (baseChangeChart B S hS f hrep V)) ≫
   (Functor.sheafPushforwardContinuousNatTrans
       (chartSchemeEquivalenceBaseChangeIso B S hS f hrep V).hom RingCat …).app
     ((smallEtaleRingedSite B S hS X.1 X.2).over (baseChangeChart B S hS f hrep V)).ringSheaf =
-  SheafOfModules.comparisonComp (chartSchemeEquivSharp B S hS Y V)
+  SheafOfModules.pushforwardCompHom (chartSchemeEquivSharp B S hS Y V)
     (chartLocalizedSharp B S hS f hrep V)
 ```
 

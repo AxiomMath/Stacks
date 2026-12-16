@@ -38,7 +38,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits
 
 variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]

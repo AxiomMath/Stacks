@@ -186,12 +186,6 @@ public lemma heq_of_eqToHom_right {X : Scheme.{u}} {x y : X} {R : CommRingCat}
   cases h
   simpa using H
 
-/-- A dependent function takes heterogeneously equal values at equal arguments. -/
-public lemma heq_apply_of_eq {α : Sort u} {β : α → Sort v}
-    (f : ∀ a, β a) {x y : α} (h : x = y) : HEq (f x) (f y) := by
-  cases h
-  rfl
-
 private lemma homOfLE_stalkMap_stalkIso_eq {X : Scheme.{u}} (U V : X.Opens)
     (h : U ≤ V) (x : U) :
     HEq ((X.homOfLE h).stalkMap x ≫ (U.stalkIso x).hom)
@@ -232,7 +226,7 @@ private lemma homOfLE_stalkMap_stalkIso_eq {X : Scheme.{u}} (U V : X.Opens)
     simp only [Category.assoc]
   have hmap'' := heq_of_stalkCongr_eq hx hmap'
   have hiso : HEq (V.stalkIso (r x)).hom (V.stalkIso (X.homOfLE h x)).hom :=
-    heq_apply_of_eq (fun z => (V.stalkIso z).hom) hx
+    congr_arg_heq (fun z => (V.stalkIso z).hom) hx
   exact hmap''.symm.trans (hmain.trans hiso)
 
 /-- The stalk map of a partial map restricted to a smaller open, at a point over `x`, agrees

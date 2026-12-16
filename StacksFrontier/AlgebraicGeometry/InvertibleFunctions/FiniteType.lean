@@ -113,7 +113,7 @@ theorem exists_properVariety_model_of_isAffine (k : Type u) [Field k] {Y : Schem
   set q : i.image ⟶ Spec (.of k) :=
     i.imageι ≫ (ProjectiveSpace n (Spec (.of k)) ↘ Spec (.of k)) with hq
   have : IsProper q := by rw [hq]; infer_instance
-  have : IsVariety k q := IsVariety.mk
+  have : IsVariety k q := IsVariety.mk inferInstance
   refine ⟨i.image, q, IsProperVariety.mk, i.toImage, inferInstance, ?_⟩
   rw [hq, ← Category.assoc, Scheme.Hom.toImage_imageι]
   exact hig

@@ -68,8 +68,8 @@ theorem C1573.surjective_and_ker_eq_map_of_isPushout {B' B C' C : CommRingCat.{u
   have hinl : f ≫ inl = s ≫ mk := by
     ext x
     simp only [inl, mk, CommRingCat.comp_apply, CommRingCat.hom_ofHom, RingHom.comp_apply,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingHom.quotientKerEquivOfSurjective_symm_apply, Ideal.Quotient.lift_mk]
+      RingEquiv.coe_toRingHom, RingHom.quotientKerEquivOfSurjective_symm_apply,
+      Ideal.Quotient.lift_mk]
   let φ : C ⟶ Q := h.desc inl mk hinl
   have hφ : ρ ≫ φ = mk := h.inr_desc _ _ _
   let ψ : Q ⟶ C := CommRingCat.ofHom (Ideal.Quotient.lift J ρ.hom fun x hx ↦ hle hx)

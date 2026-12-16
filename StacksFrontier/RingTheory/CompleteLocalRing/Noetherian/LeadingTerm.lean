@@ -281,7 +281,7 @@ theorem reprMap_add_defect (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} 
     (fun α => residueSection R ((p + q).coeff α)
       - residueSection R (p.coeff α) - residueSection R (q.coeff α))
     (fun α _ => by
-      simpa only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] using
+      simpa only [AddMonoidAlgebra.coeff_add, add_apply] using
         residueSection_add_sub_sub_mem_maximalIdeal R _ _)
     hdeg
   simp only [sub_mul, Finset.sum_sub_distrib] at hdefect
@@ -323,7 +323,7 @@ theorem reprMap_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t d e : �
     obtain ⟨α, hα, rfl⟩ := hγ
     rw [show (∑ j, (β + α) j) = (∑ j, β j) + (∑ j, α j) from by
       rw [← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl (fun j _ => by rw [Finsupp.add_apply])]
+      exact Finset.sum_congr rfl (fun j _ => by rw [add_apply])]
     rw [hβ, sum_eq_of_isHomogeneous_of_mem_support R hf hα]
   have hsub : (MvPolynomial.monomial β b * f).support ⊆ s := by
     intro γ hγ
@@ -350,7 +350,7 @@ theorem reprMap_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t d e : �
     refine Finset.sum_congr rfl fun α _ => ?_
     rw [show (∏ j, ω j ^ ((β + α) j)) = (∏ j, ω j ^ (β j)) * (∏ j, ω j ^ (α j)) from by
       rw [← Finset.prod_mul_distrib]
-      exact Finset.prod_congr rfl (fun j _ => by rw [Finsupp.add_apply, pow_add])]
+      exact Finset.prod_congr rfl (fun j _ => by rw [add_apply, pow_add])]
     ring
   rw [hexp]
   have hdef := sum_mul_prod_pow_mem_pow_succ R ω hω f.support (fun α => β + α)
@@ -457,7 +457,7 @@ theorem leadingMem_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t : �
     ring
   · have hzero : MvPolynomial.homogeneousComponent n (MvPolynomial.monomial β b * f) = 0 := by
       ext γ
-      rw [MvPolynomial.coeff_homogeneousComponent, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      rw [MvPolynomial.coeff_homogeneousComponent, AddMonoidAlgebra.coeff_zero, zero_apply]
       split_ifs with hdeg
       · rw [MvPolynomial.coeff_monomial_mul']
         split_ifs with hβγ

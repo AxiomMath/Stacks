@@ -50,7 +50,7 @@ section
 private theorem map_map_algebraMap_algHom {A R S : Type*} [CommRing A] [CommRing R] [CommRing S]
     [Algebra A R] [Algebra A S] (f : R →ₐ[A] S) (I : Ideal A) :
     (I.map (algebraMap A R)).map f = I.map (algebraMap A S) := by
-  rw [← Ideal.map_coe f (Ideal.map _ I), Ideal.map_map, f.comp_algebraMap]
+  rw [Ideal.map_map, f.comp_algebraMap]
 
 /-- A presentation of `B` as a quotient of the adic completion of a polynomial algebra in
 finitely many variables. -/
@@ -132,7 +132,8 @@ public theorem exists_adicCompletion_mvPolynomial_quotient_equiv
           (MvPolynomial.comp_aeval_apply (φ := Ideal.Quotient.mkₐ A L) g z)
       _ = MvPolynomial.aeval (R := A) P.val z := by simp only [hg]
       _ = _ := (MvPolynomial.aeval_map_algebraMap (A := A ⧸ I) P.val z).symm
-  have hred : Function.Surjective ((Ideal.Quotient.mk L).comp F.toRingHom) := by
+  have hred : Function.Surjective ((Ideal.Quotient.mk L).comp
+      (F : AdicCompletion K (MvPolynomial (Fin r) A) →+* B.carrier)) := by
     intro b
     obtain ⟨x, hx⟩ := P.aeval_val_surjective b
     obtain ⟨z, hz⟩ := MvPolynomial.map_surjective
@@ -148,23 +149,23 @@ public theorem exists_adicCompletion_mvPolynomial_quotient_equiv
       rw [h']
       simp [fn]
     simpa [hFz, hqred, hz] using hx
-  have hF : Function.Surjective F.toRingHom := by
+  have hF : Function.Surjective (F : AdicCompletion K (MvPolynomial (Fin r) A) →+* B.carrier) := by
     let T := AdicCompletion K (MvPolynomial (Fin r) A)
     let M : Ideal T := K.map (algebraMap (MvPolynomial (Fin r) A) T)
     have hKfg : K.FG := hI.map (MvPolynomial.C : A →+* MvPolynomial (Fin r) A)
     have : IsAdicComplete K T := AdicCompletion.isAdicComplete hKfg
     have : IsPrecomplete M T :=
       (IsPrecomplete.map_algebraMap_iff).mpr inferInstance
-    have hML : M.map F.toRingHom = L := by
-      rw [show M = I.map (algebraMap A T) from
-        map_map_algebraMap_algHom (IsScalarTower.toAlgHom A (MvPolynomial (Fin r) A) T) I]
+    have hML : M.map (F : T →+* B.carrier) = L := by
+      have hM := map_map_algebraMap_algHom (IsScalarTower.toAlgHom A (MvPolynomial (Fin r) A) T) I
+      rw [IsScalarTower.coe_toAlgHom] at hM
+      rw [show M = I.map (algebraMap A T) from hM]
       exact map_map_algebraMap_algHom F I
-    have : IsHausdorff (M.map F.toRingHom) B.carrier := hML.symm ▸ inferInstance
-    apply surjective_of_mk_map_comp_surjective (I := M) (f := F.toRingHom)
-    change Function.Surjective ((Ideal.Quotient.mk (M.map F.toRingHom)).comp F.toRingHom)
+    have : IsHausdorff (M.map (F : T →+* B.carrier)) B.carrier := hML.symm ▸ inferInstance
+    apply surjective_of_mk_map_comp_surjective (I := M) (f := (F : T →+* B.carrier))
     rw [hML]
     exact hred
-  exact ⟨r, RingHom.ker F.toRingHom, ⟨Ideal.quotientKerAlgEquivOfSurjective hF⟩⟩
+  exact ⟨r, _, ⟨Ideal.quotientKerAlgEquivOfSurjective (f := F) hF⟩⟩
 
 /-- A chosen completed polynomial presentation of `B`.  Its `variableCount`, `ideal`, and
 `quotientEquiv` fields give the data asserted by
@@ -209,7 +210,7 @@ public def quotientPowMap (φ : A₁ →+* A₂) (I₁ : Ideal A₁) (I₂ : Ide
     A₁ ⧸ I₁ ^ (c * n) →+* A₂ ⧸ I₂ ^ n :=
   Ideal.quotientMap (I₂ ^ n) φ (by
     rw [← Ideal.map_le_iff_le_comap, pow_mul, Ideal.map_pow]
-    exact pow_le_pow_left' hφ n)
+    exact pow_le_pow_left hφ n)
 
 /-- The map induced on quotients sends the class of an element to the class of
 its image. -/
@@ -301,10 +302,14 @@ public theorem finiteType_quotient_adicCompletion_mvPolynomial (hI : I.FG) :
   let K := I.map (algebraMap A S)
   have hJ : J.FG := hI.map _
   have hK : K = J.map (algebraMap R S) := by
-    exact (map_map_algebraMap_algHom (IsScalarTower.toAlgHom A R S) I).symm
+    have h := map_map_algebraMap_algHom (IsScalarTower.toAlgHom A R S) I
+    rw [IsScalarTower.coe_toAlgHom] at h
+    exact h.symm
+  have hker : RingHom.ker (AdicCompletion.evalOneₐ J : S →+* R ⧸ J) = J.map (algebraMap R S) := by
+    rw [← AlgHom.toRingHom_eq_coe]
+    exact AdicCompletion.ker_evalOneₐ_eq_map J hJ
   have e : (S ⧸ K) ≃ₐ[R] R ⧸ J :=
-    (Ideal.quotientEquivAlgOfEq R
-      (hK.trans (AdicCompletion.ker_evalOneₐ_eq_map J hJ).symm)).trans
+    (Ideal.quotientEquivAlgOfEq R (hK.trans hker.symm)).trans
       (Ideal.quotientKerAlgEquivOfSurjective (AdicCompletion.evalOneₐ_surjective J))
   have hAS : Algebra.FiniteType A (S ⧸ K) :=
     (inferInstance : Algebra.FiniteType A R).trans ((Algebra.FiniteType.quotient R J).equiv e.symm)

@@ -588,7 +588,7 @@ def grIdeal : HomogeneousIdeal (reesGrading 𝔠) where
     rw [hdec, reesDecompose_apply, coe_reesComponent, coeff_monomial_apply]
     split_ifs with h
     · subst h
-      exact hy i
+      exact hy _
     · exact zero_mem _
 
 /-- **The quotient of the Rees algebra onto `Gr_𝔠(C) = ⨁ 𝔠ⁿ/𝔠ⁿ⁺¹`**, as a map of graded rings. -/

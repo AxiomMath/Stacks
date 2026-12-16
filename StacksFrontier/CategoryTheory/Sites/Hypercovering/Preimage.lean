@@ -15,8 +15,6 @@ of a hypercovering of an open `V` of `Y` is a hypercovering of `f⁻¹V`.
 
 ## Main results
 
-* `Stacks.CategoryTheory.Hypercovering.preservesFiniteLimits_opensMap`: the preimage functor on
-  opens preserves finite limits.
 * `Stacks.CategoryTheory.Hypercovering.opensMap_mapsCoveringsToCoverings`: the preimage of a
   covering family of opens is a covering family of opens.
 * `Stacks.CategoryTheory.Hypercovering.IsHypercovering.opensMap`: the preimage of a
@@ -30,8 +28,9 @@ of a hypercovering of an open `V` of `Y` is a hypercovering of `f⁻¹V`.
 
 The preimage functor is Mathlib's `TopologicalSpace.Opens.map`, which is by definition the
 functor attached to the frame homomorphism of preimages between the complete lattices of opens;
-preservation of finite limits is therefore the general fact that a map preserving finite infima
-and the top element preserves finite limits of the associated preorder categories. Because
+preservation of finite limits is therefore Mathlib's instance
+`PreservesFiniteLimits (Opens.map f)`, the general fact that a map preserving finite infima and
+the top element preserves finite limits of the associated preorder categories. Because
 `Opens.map` is defined through that order homomorphism, the index types of the formal coproducts
 and the comparison morphisms are left untouched, so the two identification lemmas hold by
 definition and finiteness of the index type in each degree transfers verbatim.
@@ -57,11 +56,6 @@ namespace Stacks.CategoryTheory.Hypercovering
 section Preimage
 
 variable {X Y : TopCat.{u}} (f : X ⟶ Y)
-
-/-- The preimage functor on opens preserves finite limits. -/
-instance preservesFiniteLimits_opensMap : PreservesFiniteLimits (Opens.map f) :=
-  inferInstanceAs
-    (PreservesFiniteLimits (OrderHom.ofClass f.frameHom).toFunctor)
 
 /-- **The covering clause of Tag 00WV for the preimage functor on opens.** The preimage of a
 covering family of an open `V` of `Y` is a covering family of `f⁻¹V`. -/

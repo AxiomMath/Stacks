@@ -249,10 +249,10 @@ def equivariantMaps (W : X.Etale) : Submodule Λ (LocallyConstant (G.fiberProd W
   carrier := {f | ∀ (h : H) (z : G.fiberProd W),
     f ((G.pullbackAct W h).base z) = ρ h (f z)}
   add_mem' {f g} hf hg h z := by
-    simp only [LocallyConstant.coe_add, Pi.add_apply, hf h z, hg h z, map_add]
+    simp only [FunLike.coe_add, Pi.add_apply, hf h z, hg h z, map_add]
   zero_mem' h z := by simp
   smul_mem' c f hf h z := by
-    simp only [LocallyConstant.coe_smul, Pi.smul_apply, hf h z, map_smul]
+    simp only [FunLike.coe_smul, Pi.smul_apply, hf h z, map_smul]
 
 variable {Λ N ρ} in
 /-- A locally constant map `W ×_X A → N` is equivariant when it intertwines the two actions. -/

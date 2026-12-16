@@ -51,12 +51,6 @@ private noncomputable def scalarQuotMap {A : Type u} [CommRing A] {M N : Type u}
     rw [← Submodule.map_le_iff_le_comap, Submodule.map_smul'']
     exact Submodule.smul_mono le_rfl le_top)
 
-/-- The functor carrying a module to the quasi-coherent module it generates is additive. -/
-private instance additive_tildeFunctor (R : CommRingCat.{u}) :
-    (tilde.functor R).Additive := by
-  have : (tilde.functor R).IsLeftAdjoint := (tilde.adjunction (R := R)).isLeftAdjoint
-  exact additive_of_isLeftAdjoint _
-
 private theorem scalarQuotMap_mk {A : Type u} [CommRing A] {M N : Type u}
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] (r : A) (g : M →ₗ[A] N)
     (x : M) :
@@ -247,7 +241,8 @@ private lemma ambient_refinement_mono
   have hzΓ : IsZero ((moduleSpecΓFunctor (R := .of A)).obj (kernel g)) :=
     ModuleCat.isZero_iff_subsingleton.mpr inferInstance
   have : (kernel g).IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have := additive_tildeFunctor (.of A)
+  have : (tilde.functor (.of A)).Additive :=
+    AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecFunctor
   have hzker : IsZero (kernel g) :=
     ((tilde.functor (.of A)).map_isZero hzΓ).of_iso (asIso (kernel g).fromTildeΓ).symm
   exact Abelian.mono_of_kernel_ι_eq_zero g (hzker.eq_of_src _ _)

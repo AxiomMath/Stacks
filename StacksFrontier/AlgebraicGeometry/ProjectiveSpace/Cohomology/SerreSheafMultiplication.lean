@@ -131,7 +131,7 @@ theorem monomial_smul_laurentFrac (R : Type u) [CommRing R] (n : ℕ) (s : Finse
     omega
   have hnum : laurentToNatExp a + numExp s k (clearDen s k) = numExp s (a + k) (clearDen s k) := by
     refine Finsupp.ext fun i => Nat.cast_injective (R := ℤ) ?_
-    rw [Finsupp.add_apply, Nat.cast_add, natCast_numExp_apply hk hkin,
+    rw [add_apply, Nat.cast_add, natCast_numExp_apply hk hkin,
       natCast_numExp_apply hak hakin, laurentToNatExp_apply, Int.toNat_of_nonneg (ha i)]
     simp only [Pi.add_apply]
     ring

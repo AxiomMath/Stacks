@@ -176,12 +176,7 @@ private theorem tensorIdealKernel_range_le_mul
           ((i : B) ⊗ₜ[R] (1 : P)) * ((1 : B) ⊗ₜ[R] (f : P)) by
         simp [Algebra.TensorProduct.tmul_mul_tmul]]
       exact Ideal.mul_mem_mul (tmul_one_mem_map_includeLeft i.property) hf
-  | add a b ha hb =>
-      simpa only [map_add] using
-        (Submodule.restrictScalars R
-          (I.map (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[R] P) *
-            (RingHom.ker q.toRingHom).map
-              (Algebra.TensorProduct.includeRight : P →ₐ[R] B ⊗[R] P))).add_mem ha hb
+  | add a b ha hb => simpa only [map_add] using add_mem ha hb
 
 private theorem baseChange_mapsTo
     {R : Type u} {R' : Type v} {A : Type w}

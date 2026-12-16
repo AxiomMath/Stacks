@@ -61,8 +61,8 @@ direct images, which is Stacks 03L5 (`sheafPushforwardCocontinuousCompIso`, in
 
 ## Main results
 
-* `overPost_comp_forget` (Stacks 03EG): the square of categories commutes,
-  `u' ⋙ j_V = j_U ⋙ u`.
+* `CategoryTheory.Over.post_forget_eq_forget_comp` (Mathlib, Stacks 03EG): the square of
+  categories commutes, `u' ⋙ j_V = j_U ⋙ u`.
 * `isCocontinuous_overPost` (Stacks 03EG): `u'` is cocontinuous for the localized topologies.
 * `sheafPushforwardCocontinuousOverPostIso` (Stacks 03EG): the square of topoi commutes,
   `f'_* ⋙ j_{V*} ≅ j_{U*} ⋙ f_*`.
@@ -95,14 +95,12 @@ variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable (u : C ⥤ D) [u.IsCocontinuous J K] (U : C)
 
-/-- **Stacks 03EG**, the square of categories.  With `V = u(U)`, the localized functor
+/- **Stacks 03EG**, the square of categories.  With `V = u(U)`, the localized functor
 `u' = Over.post u : C/U ⥤ D/V` and the localization functors `j_U = Over.forget U` and
 `j_V = Over.forget V` form a commutative square, `u' ⋙ j_V = j_U ⋙ u`.  Stacks calls this
-"clear"; in Lean the two composites are equal by `rfl`. -/
-@[stacks 03EG "the square of categories commutes: `u' ⋙ j_V = j_U ⋙ u`"]
-theorem overPost_comp_forget :
-    (Over.post u : Over U ⥤ Over (u.obj U)) ⋙ Over.forget (u.obj U) = Over.forget U ⋙ u :=
-  Over.post_forget_eq_forget_comp u U
+"clear"; it is Mathlib's `Over.post_forget_eq_forget_comp`, which holds by `rfl`. -/
+add_to_stacks 03EG "the square of categories commutes: `u' ⋙ j_V = j_U ⋙ u`"
+  CategoryTheory.Over.post_forget_eq_forget_comp
 
 /-- **Stacks 03EG**, the mathematical content.  If `u : C ⥤ D` is cocontinuous then so is the
 localized functor `u' = Over.post u : C/U ⥤ D/u(U)`, for the localized topologies `J.over U` and
@@ -127,8 +125,8 @@ topoi commutes: there is a natural isomorphism `f'_* ⋙ j_{V*} ≅ j_{U*} ⋙ f
 `Sh(C/U) ⥤ Sh(D)`.
 
 Both composites compute the direct image of one and the same functor `C/U ⥤ D`, since
-`u' ⋙ j_V = j_U ⋙ u` by `overPost_comp_forget`; the isomorphism is therefore obtained by
-comparing each side with that direct image using Stacks 03L5. -/
+`u' ⋙ j_V = j_U ⋙ u` by `Over.post_forget_eq_forget_comp`; the isomorphism is therefore
+obtained by comparing each side with that direct image using Stacks 03L5. -/
 @[stacks 03EG "the square of topoi commutes: `f'_* ⋙ j_{V*} ≅ j_{U*} ⋙ f_*`"]
 noncomputable def sheafPushforwardCocontinuousOverPostIso :
     (Over.post u : Over U ⥤ Over (u.obj U)).sheafPushforwardCocontinuous (Type u)

@@ -213,7 +213,7 @@ end Pullback
 
 section DirectImage
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **The fibre of a connected finite étale cover is transitive** (the converse of
 `AlgebraicGeometry.connectedSpace_left_of_exists_smul_eq`). -/

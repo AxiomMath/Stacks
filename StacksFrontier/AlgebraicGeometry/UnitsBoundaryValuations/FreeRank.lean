@@ -181,6 +181,10 @@ section Proper
 variable (k : Type u) [Field k] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k))
 variable [IsAlgClosed k] [AlgebraicGeometry.IsProperVariety k g] [AlgebraicGeometry.IsNormal Y]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **A unit on `V` with no pole on `Y` is a constant.**  If every boundary order of a unit of
 `Γ(Y, V)` is nonnegative then, being zero at the points of `V`, its order of vanishing is
 nonnegative at every codimension-one point of `Y`;  algebraic Hartogs makes it a global section,

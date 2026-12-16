@@ -80,14 +80,16 @@ namespace AlgebraicGeometry.SmallZariski
 
 variable (S : Scheme.{u})
 
-/-- The structure sheaf `𝒪_S` of the ringed site `(S_Zar, 𝒪_S)`, which is
-`AlgebraicGeometry.Scheme.ringCatSheaf` read at the site of opens of `S` rather than at
-`TopCat.Sheaf`.
+/-- The structure sheaf `𝒪_S` of the ringed site `(S_Zar, 𝒪_S)`:
+`AlgebraicGeometry.Scheme.ringCatSheaf` ascribed to the type of sheaves on the site of opens of
+`S`.
 
-The two differ only in that `TopCat.Sheaf` is a `def` wrapping `CategoryTheory.Sheaf` with a
-`deriving Category` instance of its own: instance search, which unfolds neither, then fails to
-see `𝟙 𝒪_S` as a morphism of sheaves of rings on a site, and with it every instance the
-pullback below needs. -/
+`TopCat.Sheaf` is an `abbrev` for that type, so the ascription is invisible to instance search,
+and the identity-reading functors below do not use it: they take the identity morphism of
+sheaves of rings as `SheafOfModules.pushforwardIdHom S.ringCatSheaf`, the morphism along which
+Mathlib's `SheafOfModules.pushforwardId` and `SheafOfModules.pullbackId` are stated. The
+ascription is the spelling in which `AlgebraicGeometry.SmallZariski.opensStructureSharp` is
+stated. -/
 public abbrev opensStructureSheaf : Sheaf (Opens.grothendieckTopology ↥S) RingCat.{u} :=
   S.ringCatSheaf
 
@@ -102,25 +104,25 @@ isomorphic to `𝒪_S` but not equal to it — and that functor is
 where the `03DU` attribute for `τ = Zariski` sits. -/
 public noncomputable abbrev associatedModuleOfIdentity :
     SheafOfModules.{u} S.ringCatSheaf ⥤ SheafOfModules.{u} S.ringCatSheaf :=
-  SheafOfModules.pullback.{u} (F := 𝟭 (Opens ↥S)) (𝟙 (opensStructureSheaf S))
+  SheafOfModules.pullback.{u} (SheafOfModules.pushforwardIdHom S.ringCatSheaf)
 
 /-- Restriction of a sheaf of modules along the identity morphism of ringed sites
 `(S_Zar, 𝒪_S) → (S_Zar, 𝒪_S)`, the right adjoint of
 `AlgebraicGeometry.SmallZariski.associatedModuleOfIdentity`. -/
 public noncomputable abbrev restrictModuleOfIdentity :
     SheafOfModules.{u} S.ringCatSheaf ⥤ SheafOfModules.{u} S.ringCatSheaf :=
-  SheafOfModules.pushforward.{u} (F := 𝟭 (Opens ↥S)) (𝟙 (opensStructureSheaf S))
+  SheafOfModules.pushforward.{u} (SheafOfModules.pushforwardIdHom S.ringCatSheaf)
 
 /-- Restriction along the identity morphism of ringed sites is the identity functor of
 `Mod(S_Zar, 𝒪_S)`. -/
 public noncomputable def restrictModuleIsoOfIdentity : restrictModuleOfIdentity S ≅ 𝟭 _ :=
-  SheafOfModules.pushforwardId.{u} (opensStructureSheaf S)
+  SheafOfModules.pushforwardId.{u} S.ringCatSheaf
 
 /-- The identity-reading functor is the identity functor of `Mod(S_Zar, 𝒪_S)`, the morphism of
 ringed sites it is the pullback along being the identity.  This is the isomorphism along which
 every statement below is transported, and the reason none of them is tagged. -/
 public noncomputable def associatedModuleIsoOfIdentity : associatedModuleOfIdentity S ≅ 𝟭 _ :=
-  SheafOfModules.pullbackId.{u} (opensStructureSheaf S)
+  SheafOfModules.pullbackId.{u} S.ringCatSheaf
 
 /-- The identity-reading functor is fully faithful, on all of `Mod(S_Zar, 𝒪_S)`: it is
 `CategoryTheory.Functor.FullyFaithful.id` read through

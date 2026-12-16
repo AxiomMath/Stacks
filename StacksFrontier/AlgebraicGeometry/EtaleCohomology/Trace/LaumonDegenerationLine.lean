@@ -53,7 +53,7 @@ public theorem coeff_coeff_aeval_line (D : MvPolynomial (Fin 2) k) {t j : ℕ} (
     by_cases hm : m = Finsupp.single 0 (t - j) + Finsupp.single 1 j
     · subst hm
       simp [hjt]
-    · rw [ite_eq_right hm]
+    · rw [ite_eq_right (Ne.symm hm)]
       split_ifs with ht
       · rw [coeff_C_mul_X_pow, ite_eq_right]
         intro hj
@@ -72,7 +72,7 @@ public theorem aeval_line_ne_zero {D : MvPolynomial (Fin 2) k} (hD : D ≠ 0) :
   ext m
   have := coeff_coeff_aeval_line D (Nat.le_add_left (m 1) (m 0))
   rw [h0, coeff_zero, coeff_zero, Nat.add_sub_cancel] at this
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, this]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply, this]
   congr 1
   ext i
   fin_cases i <;> simp

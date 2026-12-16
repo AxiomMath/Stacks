@@ -90,7 +90,7 @@ conditions pass from the structure morphism of `Y` to that of the image along th
 public theorem isVariety_image (k : Type u) [Field k] (f : X ⟶ Y) (gS : Y ⟶ Spec (.of k))
     [IsIntegral X] [QuasiCompact f] [IsSeparated gS] [LocallyOfFiniteType gS] [QuasiCompact gS] :
     IsVariety k (f.imageι ≫ gS) :=
-  IsVariety.mk
+  IsVariety.mk (isIntegral_image f)
 
 end AlgebraicGeometry.Scheme.Hom
 

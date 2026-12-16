@@ -99,7 +99,7 @@ public theorem comap_pow_vanishingIdeal_singleton_le_pow {X Y : Scheme.{u}}
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y) (m : ℕ) :
     ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ≤ D ^ m := by
   rw [Stacks.IdealSheaf.comap_pow]
-  exact pow_le_pow_left'
+  exact pow_le_pow_left
     (comap_vanishingIdeal_singleton_le_of_isReduced_subscheme D f y hy hmaps) m
 
 /-- **`X_y ⊆ Eₙ` for some `n`**, the second inclusion of step 3 of [Stacks, Tag 0C2L].
@@ -141,7 +141,7 @@ public theorem exists_forall_pow_le_comap_pow_vanishingIdeal_singleton {X Y : Sc
   obtain ⟨n, hn⟩ := exists_pow_le_comap_vanishingIdeal_singleton D f y hy hfib
   refine ⟨n, fun m => ⟨?_, comap_pow_vanishingIdeal_singleton_le_pow D f y hy hmaps m⟩⟩
   rw [pow_mul, Stacks.IdealSheaf.comap_pow]
-  exact pow_le_pow_left' hn m
+  exact pow_le_pow_left hn m
 
 end AlgebraicGeometry
 

@@ -111,7 +111,7 @@ theorem isVariety_Spec_map_algebraMap (k : Type u) [Field k] (A : Type u) [CommR
     IsVariety k (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
   have : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
     smooth_Spec_map_algebraMap k A
-  { }
+  { toIsIntegral := inferInstance }
 
 /-- **The `k`-rational points of a basic open of affine space over an infinite field are dense
 in its prime spectrum.** A `k`-rational point is recorded as a `k`-algebra homomorphism to `k`,

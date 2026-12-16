@@ -121,8 +121,7 @@ public theorem exists_flat_quasiSection_of_isClosed_asFiber {X S : Scheme.{u}} (
     intro a
     have h1 := inducedResidueMap_algebraMap φ₁ m₀ q₁ hpq a
     have h2 := RingHom.congr_fun hΦ (algebraMap A₀ (ResidueFieldAtPrime A₀ m₀) a)
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom] at h2
+    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe] at h2
     rw [h1] at h2
     change Φ (algebraMap S₁ (ResidueFieldAtPrime S₁ q₁) (φ₁ a)) = _
     rw [IsScalarTower.algebraMap_apply S₁ (S₁ ⧸ q₁) (ResidueFieldAtPrime S₁ q₁)]
@@ -376,9 +375,8 @@ public theorem exists_flat_powerSeries_chart {X S : Scheme.{u}} (f : X ⟶ S) [S
     have hpt : (Spec.map (σ.appLE V ⊤ hUV)) pA = ⟨mB, hmB.isPrime⟩ := by
       refine PrimeSpectrum.ext ?_
       change (maximalIdeal A).comap (σ.appLE V ⊤ hUV).hom = mB
-      rw [← hsec]
-      ext x
-      simp [mB, IsLocalRing.residue_eq_zero_iff]
+      rw [← hsec, ← IsLocalRing.ker_residue]
+      exact RingHom.comap_ker _ _
     rw [← hpt]
     exact (Scheme.Hom.comp_apply _ _ pA).symm.trans
       ((congrArg (fun g : Spec Γ(Spec A'', ⊤) ⟶ X'' => g pA) hsq6).trans

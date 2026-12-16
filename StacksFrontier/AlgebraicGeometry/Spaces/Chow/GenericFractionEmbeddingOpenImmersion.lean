@@ -153,7 +153,7 @@ theorem PrimeDivisor.ringEquivOfRingEquiv_neighborhoodTotalFractionRingToGeneric
       ((IsFractionRing.ringEquivOfRingEquiv σ :
         FractionRing Γ(U.scheme.left.obj, ⊤) ≃+* FractionRing Γ(V.scheme.left.obj, ⊤)) : _ →+* _))
     (fun a => ?_) x
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
     PrimeDivisor.neighborhoodTotalFractionRingToGeneric, IsLocalization.map_eq,
     IsFractionRing.ringEquivOfRingEquiv_algebraMap, hψ]
 
@@ -331,7 +331,7 @@ theorem toRationalMap_preimageOfMapGenericPoint
         ((residueFieldCongr B S hS hCint.2.1 hgen).symm
           (rationalFunctionsRingEquiv B S hS hC hCint (q.toRationalMap B S hS))) := by
     simp only [rationalFunctionMap, RingHom.coe_comp, Function.comp_apply,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+      RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.apply_symm_apply]
   rw [hLHS, hRHS, evalSitePartial_preimageOfMapGenericPoint B S hS hA hC hAint hCint f hgen hmA q,
     show evalSitePartial B S hS hC hmAf q =
       evalSiteRingHom B S hS hC hmAf (q.toRationalMap B S hS) from rfl, key, hts,

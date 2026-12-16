@@ -167,7 +167,6 @@ section PlumbingStalk
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable (A : Type w) [Category.{v} A] [HasColimits A]
 
@@ -195,7 +194,6 @@ section Square
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable (A : Type w) [Category.{v} A] {FA : A → A → Type*} {CA : A → Type v}
 variable [∀ P Q, FunLike (FA P Q) (CA P) (CA Q)] [ConcreteCategory.{v} A FA] [HasColimits A]

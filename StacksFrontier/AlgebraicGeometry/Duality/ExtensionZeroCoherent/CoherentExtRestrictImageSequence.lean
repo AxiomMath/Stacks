@@ -183,12 +183,6 @@ theorem mk₀_τ₃_comp_extClass_comp {S₁ S₂ : ShortComplex C} (h₁ : S₁
     ← ShortComplex.ShortExact.extClass_naturality h₁ h₂ f,
     Ext.comp_assoc_of_second_deg_zero]
 
-/-- Two degree-zero classes composed on the left of a class compose as morphisms. -/
-theorem mk₀_comp_mk₀_comp {A B D T : C} (a : A ⟶ B) (b : B ⟶ D) {i : ℕ} (θ : Ext.{w} D T i) :
-    (Ext.mk₀ a).comp ((Ext.mk₀ b).comp θ (zero_add i)) (zero_add i) =
-      (Ext.mk₀ (a ≫ b)).comp θ (zero_add i) := by
-  rw [← Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀]
-
 /-- A class recovered from its image under an isomorphism read backwards. -/
 theorem eq_mk₀_hom_comp {A B T : C} (ε : A ≅ B) {i : ℕ} (θ : Ext.{w} A T i)
     (ζ : Ext.{w} B T i) (h : (Ext.mk₀ ε.inv).comp θ (zero_add i) = ζ) :
@@ -521,15 +515,15 @@ theorem mk₀_inv_comp_mapExactFunctor_extClass_comp (R : C ⥤ D) [R.Additive]
           (Nat.add_comm 1 i)) (zero_add (i + 1)))) (zero_add (i + 1)) = η := by
   rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_comp,
     Ext.mapExactFunctor_extClass, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀, hξ,
-    mk₀_comp_mk₀_comp (R.map p) (R.map q) η', ← R.map_comp, hpq,
+    Ext.mk₀_comp_mk₀_assoc (R.map p) (R.map q) η', ← R.map_comp, hpq,
     ← mk₀_comp_extClass_comp_of_comm (h₁.map_of_exact R) (h₂.map_of_exact R)
       (R.map τ₁) (R.map τ₂) (R.map τ₃)
       (by simp only [ShortComplex.map_f, ← R.map_comp]; rw [comm₁₂])
       (by simp only [ShortComplex.map_g, ← R.map_comp]; rw [comm₂₃])
       (Nat.add_comm 1 i) η',
-    ← hη, mk₀_comp_mk₀_comp (R.map τ₃) (R.map c) η, ← R.map_comp,
-    mk₀_comp_mk₀_comp (R.map b) (R.map (τ₃ ≫ c)) η, ← R.map_comp, hb, ← hε,
-    mk₀_comp_mk₀_comp ε.inv ε.hom η, ε.inv_hom_id, Ext.mk₀_id_comp]
+    ← hη, Ext.mk₀_comp_mk₀_assoc (R.map τ₃) (R.map c) η, ← R.map_comp,
+    Ext.mk₀_comp_mk₀_assoc (R.map b) (R.map (τ₃ ≫ c)) η, ← R.map_comp, hb, ← hε,
+    Ext.mk₀_comp_mk₀_assoc ε.inv ε.hom η, ε.inv_hom_id, Ext.mk₀_id_comp]
 
 end ChaseCore
 

@@ -475,7 +475,7 @@ theorem mixedWildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime] :
       have htame : ringChar (ResidueField R) = 0 ∨
           Nat.Coprime (ringChar (ResidueField R)) (ramificationIndex R (T i)) ∧
             Algebra.IsTranscendentalSeparable (ResidueField R) (ResidueField (T i)) := by
-        refine Or.inr ⟨?_, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
+        refine Or.inr ⟨?_, inferInstance⟩
         rw [ringChar.eq (ResidueField R) p]
         rw [hram]
         exact hdegreeCoprime.of_dvd_right hd

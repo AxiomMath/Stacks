@@ -465,7 +465,7 @@ theorem exists_finset_span_reesAction_eq_top (hF : IsCoherent B S hS X.obj X.pro
       have hr : reesAction φ F I ((DirectSum.decomposeRingEquiv (reesGrading I)).symm
           (DirectSum.of _ n (reesGradingEquivPow I n ⟨a, ha⟩))) =
           End.of (reesShift φ F I n (reesGradingEquivPow I n ⟨a, ha⟩)) := by
-        rw [reesAction, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+        rw [reesAction, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
           RingEquiv.apply_symm_apply, reesActionHom_of]
       rw [hr, ← reesDegreeZero_reesShift φ F I n ha]
       rfl

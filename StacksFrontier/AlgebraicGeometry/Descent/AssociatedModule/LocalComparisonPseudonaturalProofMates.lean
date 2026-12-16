@@ -91,14 +91,22 @@ public theorem rightAdjointUniq_pushforwardPushforwardAdj (adj₁ : F ⊣ G₁) 
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
     (ψ₁ : R ⟶ (G₁.sheafPushforwardContinuous RingCat.{u} K J).obj S)
     (ψ₂ : R ⟶ (G₂.sheafPushforwardContinuous RingCat.{u} K J).obj S)
-    (H₁ : Functor.whiskerRight (NatTrans.op adj₁.counit) R.obj =
-      ψ₁.hom ≫ G₁.op.whiskerLeft φ.hom)
-    (H₂ : φ.hom ≫ F.op.whiskerLeft ψ₁.hom ≫
-      Functor.whiskerRight (NatTrans.op adj₁.unit) S.obj = 𝟙 S.obj)
-    (H₁' : Functor.whiskerRight (NatTrans.op adj₂.counit) R.obj =
-      ψ₂.hom ≫ G₂.op.whiskerLeft φ.hom)
-    (H₂' : φ.hom ≫ F.op.whiskerLeft ψ₂.hom ≫
-      Functor.whiskerRight (NatTrans.op adj₂.unit) S.obj = 𝟙 S.obj)
+    (H₁ : haveI := Functor.isContinuous_comp G₁ F K J K
+      SheafOfModules.pushforwardIdHom R ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₁.counit _ _ _).app R =
+        SheafOfModules.pushforwardCompHom ψ₁ φ)
+    (H₂ : haveI := Functor.isContinuous_comp F G₁ J K J
+      SheafOfModules.pushforwardCompHom φ ψ₁ ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₁.unit _ _ _).app S =
+        SheafOfModules.pushforwardIdHom S)
+    (H₁' : haveI := Functor.isContinuous_comp G₂ F K J K
+      SheafOfModules.pushforwardIdHom R ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₂.counit _ _ _).app R =
+        SheafOfModules.pushforwardCompHom ψ₂ φ)
+    (H₂' : haveI := Functor.isContinuous_comp F G₂ J K J
+      SheafOfModules.pushforwardCompHom φ ψ₂ ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₂.unit _ _ _).app S =
+        SheafOfModules.pushforwardIdHom S)
     (he : ψ₁ ≫ (Functor.sheafPushforwardContinuousNatTrans
         (Adjunction.rightAdjointUniq adj₁ adj₂).inv RingCat.{u} K J).app S = ψ₂) :
     Adjunction.rightAdjointUniq
@@ -139,28 +147,38 @@ public theorem rightAdjointUniq_comp_pushforwardPushforwardAdj (adj₁ : F₁ �
     (ψ₁ : RE ⟶ (G₁.sheafPushforwardContinuous RingCat.{u} L K).obj RD)
     (φ₂ : RC ⟶ (F₂.sheafPushforwardContinuous RingCat.{u} J K).obj RD)
     (ψ₂ : RD ⟶ (G₂.sheafPushforwardContinuous RingCat.{u} K J).obj RC)
-    (A₁ : Functor.whiskerRight (NatTrans.op adj₁.counit) RE.obj =
-      ψ₁.hom ≫ G₁.op.whiskerLeft φ₁.hom)
-    (A₂ : φ₁.hom ≫ F₁.op.whiskerLeft ψ₁.hom ≫
-      Functor.whiskerRight (NatTrans.op adj₁.unit) RD.obj = 𝟙 RD.obj)
-    (B₁ : Functor.whiskerRight (NatTrans.op adj₂.counit) RD.obj =
-      ψ₂.hom ≫ G₂.op.whiskerLeft φ₂.hom)
-    (B₂ : φ₂.hom ≫ F₂.op.whiskerLeft ψ₂.hom ≫
-      Functor.whiskerRight (NatTrans.op adj₂.unit) RC.obj = 𝟙 RC.obj)
-    (C₁ : Functor.whiskerRight (NatTrans.op (adj₂.comp adj₁).counit) RE.obj =
-      (ψ₁ ≫ (G₁.sheafPushforwardContinuous RingCat.{u} L K).map ψ₂).hom ≫
-        (G₁ ⋙ G₂).op.whiskerLeft
-          (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K).map φ₁).hom)
-    (C₂ : (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K).map φ₁).hom ≫
-      (F₂ ⋙ F₁).op.whiskerLeft (ψ₁ ≫
-          (G₁.sheafPushforwardContinuous RingCat.{u} L K).map ψ₂).hom ≫
-      Functor.whiskerRight (NatTrans.op (adj₂.comp adj₁).unit) RC.obj = 𝟙 RC.obj) :
+    (A₁ : haveI := Functor.isContinuous_comp G₁ F₁ L K L
+      SheafOfModules.pushforwardIdHom RE ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₁.counit _ _ _).app RE =
+        SheafOfModules.pushforwardCompHom ψ₁ φ₁)
+    (A₂ : haveI := Functor.isContinuous_comp F₁ G₁ K L K
+      SheafOfModules.pushforwardCompHom φ₁ ψ₁ ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₁.unit _ _ _).app RD =
+        SheafOfModules.pushforwardIdHom RD)
+    (B₁ : haveI := Functor.isContinuous_comp G₂ F₂ K J K
+      SheafOfModules.pushforwardIdHom RD ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₂.counit _ _ _).app RD =
+        SheafOfModules.pushforwardCompHom ψ₂ φ₂)
+    (B₂ : haveI := Functor.isContinuous_comp F₂ G₂ J K J
+      SheafOfModules.pushforwardCompHom φ₂ ψ₂ ≫
+          (Functor.sheafPushforwardContinuousNatTrans adj₂.unit _ _ _).app RC =
+        SheafOfModules.pushforwardIdHom RC)
+    (C₁ : haveI := Functor.isContinuous_comp (G₁ ⋙ G₂) (F₂ ⋙ F₁) L J L
+      SheafOfModules.pushforwardIdHom RE ≫
+          (Functor.sheafPushforwardContinuousNatTrans (adj₂.comp adj₁).counit _ _ _).app RE =
+        SheafOfModules.pushforwardCompHom (SheafOfModules.pushforwardCompHom ψ₁ ψ₂)
+          (SheafOfModules.pushforwardCompHom φ₂ φ₁))
+    (C₂ : haveI := Functor.isContinuous_comp (F₂ ⋙ F₁) (G₁ ⋙ G₂) J L J
+      SheafOfModules.pushforwardCompHom (SheafOfModules.pushforwardCompHom φ₂ φ₁)
+          (SheafOfModules.pushforwardCompHom ψ₁ ψ₂) ≫
+          (Functor.sheafPushforwardContinuousNatTrans (adj₂.comp adj₁).unit _ _ _).app RC =
+        SheafOfModules.pushforwardIdHom RC) :
     Adjunction.rightAdjointUniq
         ((SheafOfModules.pushforwardPushforwardAdj.{v} adj₁ φ₁ ψ₁ A₁ A₂).comp
           (SheafOfModules.pushforwardPushforwardAdj.{v} adj₂ φ₂ ψ₂ B₁ B₂))
         (SheafOfModules.pushforwardPushforwardAdj.{v} (adj₂.comp adj₁)
-          (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K).map φ₁)
-          (ψ₁ ≫ (G₁.sheafPushforwardContinuous RingCat.{u} L K).map ψ₂) C₁ C₂) =
+          (SheafOfModules.pushforwardCompHom φ₂ φ₁)
+          (SheafOfModules.pushforwardCompHom ψ₁ ψ₂) C₁ C₂) =
       SheafOfModules.pushforwardComp.{v} ψ₁ ψ₂ := by
   refine (Stacks.Mates.rightAdjointUniq_eq_of_counit _ _ _ fun M => ?_).symm
   ext U x

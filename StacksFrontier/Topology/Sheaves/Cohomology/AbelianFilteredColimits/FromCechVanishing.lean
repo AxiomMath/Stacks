@@ -48,7 +48,7 @@ this one combines.
 tag carries, even though the docstring of that tag records that its proof never uses it — the
 cofinality hypothesis already supplies every cover the proof needs.  Keeping it costs the
 consumer nothing here, because the only basis used is the quasi-compact opens and
-`Stacks.Cohomology.Vanishing.isBasis_compactOpens` supplies the hypothesis; and it means an
+Mathlib's `PrespectralSpace.isBasis_opens` supplies the hypothesis; and it means an
 eventual abelian 01EW can be stated as the tag states it.
 
 The Čech hypothesis is discharged at `p = m + 1` rather than at a general positive `p`, because
@@ -65,8 +65,8 @@ The Čech hypothesis is discharged at `p = m + 1` rather than at a general posit
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Cohomology.Basis (OpenCover compactOpens)
-open Stacks.Cohomology.Vanishing (compactCovers isBasis_compactOpens
-  compactCovers_mem_compactOpens exists_compactCover_refines)
+open Stacks.Cohomology.Vanishing (compactCovers compactCovers_mem_compactOpens
+  exists_compactCover_refines)
 
 universe u
 
@@ -122,7 +122,7 @@ theorem isZero_H'_succ_colimit_of_injective (h01EW : CechToCohomologyOnBasis X)
     (E : I ⥤ Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     (hE : ∀ i, Injective (E.obj i)) (n : ℕ) :
     IsZero (Sheaf.H'.{u, u, u} (colimit E) (n + 1) U) :=
-  h01EW (colimit E) (compactOpens X) (isBasis_compactOpens hBasis) (compactCovers X)
+  h01EW (colimit E) (compactOpens X) (@PrespectralSpace.isBasis_opens X _ hBasis) (compactCovers X)
     (compactCovers_mem_compactOpens hInter)
     (exists_compactCover_refines hBasis hInter)
     (fun W hW p hp => by

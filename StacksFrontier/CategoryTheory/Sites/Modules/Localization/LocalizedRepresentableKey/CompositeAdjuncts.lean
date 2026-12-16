@@ -27,20 +27,14 @@ factor has. -/
 theorem comp_comp_comp_id {C : Type*} [Category C] {W X Y Z : C} (a : W ⟶ X) (b : X ⟶ Y)
     (c : Y ⟶ Z) : a ≫ b ≫ (c ≫ 𝟙 Z) = (a ≫ b) ≫ c := by simp
 
-/-- Congruence in the first factor of a composite, with the second factor an argument rather
+/-- Congruence in the second factor of a composite, with the first factor an argument rather
 than part of a motive.
 
-This and `CategoryTheory.comp_left_of_eq` are what let one step of a long computation be applied
-with the surrounding factors left to unification. Writing those factors into a `congrArg` motive
+This and `CategoryTheory.eq_whisker` are what let one step of a long computation be applied with
+the surrounding factors left to unification. Writing those factors into a `congrArg` motive
 instead re-elaborates them, and a term elaborated in one place can carry a different instance
 argument from the same term elaborated in another — two subterms that print identically and do
 not match. -/
-theorem comp_right_of_eq {C : Type*} [Category C] {W X Y : C} {a b : W ⟶ X} (h : a = b)
-    (c : X ⟶ Y) : a ≫ c = b ≫ c :=
-  congrArg (fun z => z ≫ c) h
-
-/-- Congruence in the second factor of a composite, with the first factor an argument rather
-than part of a motive. -/
 theorem comp_left_of_eq {C : Type*} [Category C] {W X Y : C} (a : W ⟶ X) {b c : X ⟶ Y}
     (h : b = c) : a ≫ b = a ≫ c :=
   congrArg (fun z => a ≫ z) h
@@ -54,12 +48,6 @@ theorem comp₂_comp_right_of_eq {C : Type*} [Category C] {W X X' Y Z : C} {a : 
     a ≫ b ≫ c = d ≫ e ≫ c :=
   Eq.trans (Category.assoc a b c).symm
     (Eq.trans (congrArg (fun z => z ≫ c) h) (Category.assoc d e c))
-
-/-- Congruence under a functor, with the functor an argument rather than part of a motive: the
-same precaution as `CategoryTheory.comp_right_of_eq`, one level down. -/
-theorem map_of_eq {C : Type*} [Category C] {D : Type*} [Category D] (F : C ⥤ D) {X Y : C}
-    {a b : X ⟶ Y} (h : a = b) : F.map a = F.map b :=
-  congrArg F.map h
 
 /-- Reassociation of a composite whose last factor is followed by an identity, with the first
 two factors in the image of a functor: the shape the comparison of Stacks 04J7 has once its
@@ -128,11 +116,6 @@ theorem Over.forget_map_pullbackIsoMap_hom_app {E : Type*} [Category E] [Limits.
     (Over.mapPullbackAdj e.inv) (Over.mapIso e.symm).toAdjunction Z)
   simpa [Over.pullbackIsoMap, Over.mapPullbackAdj_counit_app,
     Over.mapIso_counit_app_left] using h
-
-/-- An isomorphism's inverse, recognised from a composite that is the identity. -/
-theorem eq_inv_of_hom_comp_eq_id {C : Type*} [Category C] {X Y : C} (α : X ≅ Y) {g : Y ⟶ X}
-    (h : α.hom ≫ g = 𝟙 X) : g = α.inv := by
-  rw [← Category.id_comp g, ← α.inv_hom_id, Category.assoc, h, Category.comp_id]
 
 /-- Naturality of a transformation out of a composite, with the composite's action written as
 two successive `Functor.map`s — the spelling a goal that applied the two functors in turn
@@ -259,8 +242,8 @@ end CategoryTheory.Equivalence
 namespace AlgebraicGeometry.RingedSite
 
 /-- Congruence in the transposed morphism, with the slice object and the target an argument
-rather than part of a motive: the same precaution as `CategoryTheory.map_of_eq`, for the fibre
-transpose. -/
+rather than part of a motive: the same precaution as `CategoryTheory.Functor.congr_map`, for the
+fibre transpose. -/
 theorem fibreTranspose_of_eq (X : RingedSite.{u, u, u}) (F : X.Topos) (T : Over F) (G : X.Topos)
     {β β' : T.left ⟶ G} (h : β = β') :
     fibreTranspose X F T G β = fibreTranspose X F T G β' :=
@@ -375,13 +358,13 @@ theorem map_inverseImageCompLocalizationIso_hom_app_comp_localizedInverseImageIs
         (f.toToposHom.inverseImageCompToOverIso G).hom.app A ≫
           (f.toToposHom.over G).inverseImage.map
             ((RingedSite.localizationInverseImageIso Y G).inv.app A) := by
-  refine Eq.trans (CategoryTheory.comp_right_of_eq (CategoryTheory.map_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker (CategoryTheory.Functor.congr_map
     (RingedSite.localizationEquivalence X (f.toToposHom.inverseImage.obj G)).functor
     (inverseImageCompLocalizationIso_hom_app f G A)) _) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _
     (localizedInverseImageIso_hom_app' f G _)) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.comp_id _)) ?_
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     ((RingedSite.localizationEquivalence X
       (f.toToposHom.inverseImage.obj G)).functor.map_comp _ _) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
@@ -389,7 +372,7 @@ theorem map_inverseImageCompLocalizationIso_hom_app_comp_localizedInverseImageIs
     ((RingedSite.localizationEquivalence X
       (f.toToposHom.inverseImage.obj G)).counit.naturality _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     (CategoryTheory.Equivalence.functor_unit_comp _ _) _) ?_
   exact Category.id_comp _
 
@@ -413,23 +396,22 @@ theorem map_inverseImageCompLocalizationIso_inv_app (A : Y.Topos) :
             (RingedSite.localizationInverseImageIso X
               (f.toToposHom.inverseImage.obj G)).inv.app
                 (f.toToposHom.inverseImage.obj A) := by
-  refine (CategoryTheory.eq_inv_of_hom_comp_eq_id
-    ((RingedSite.localizationEquivalence X
+  refine (Iso.inv_ext' (f := (RingedSite.localizationEquivalence X
       (f.toToposHom.inverseImage.obj G)).functor.mapIso
         ((f.inverseImageCompLocalizationIso G).app A)) ?_).symm
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     (map_inverseImageCompLocalizationIso_hom_app_comp_localizedInverseImageIso f G A) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.assoc _ _ _)) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_left_of_eq _
-    (Eq.trans (Category.assoc _ _ _).symm (CategoryTheory.comp_right_of_eq
+    (Eq.trans (Category.assoc _ _ _).symm (CategoryTheory.eq_whisker
       (CategoryTheory.map_inv_app_comp_map_hom_app _ _ _) _)))) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_left_of_eq _
     (Category.id_comp _))) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _
     (Eq.trans (Category.assoc _ _ _).symm
-      (CategoryTheory.comp_right_of_eq (Iso.hom_inv_id_app _ _) _))) ?_
+      (CategoryTheory.eq_whisker (Iso.hom_inv_id_app _ _) _))) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.id_comp _)) ?_
   exact Iso.hom_inv_id_app _ _
 

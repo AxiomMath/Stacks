@@ -57,7 +57,7 @@ public def representationSheaf :
     ObjectProperty.ι _ ⋙
     sheafCompose (SmallEtale.topology B X.obj X.property) (ModuleCat.uliftFunctor.{r, u + 1} Λ) ⋙
     (@SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ) _
-      (Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ)).functor
+      (ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ))).functor
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
 

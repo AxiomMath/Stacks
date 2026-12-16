@@ -147,12 +147,6 @@ private theorem epi_koszulPowerUnitChain_f_zero {r : ℕ} (f : Fin r → A) (n :
 
 /-! ### Morphisms out of the ring in degree zero -/
 
-/-- `CategoryTheory.epi_comp` with both epimorphism assumptions taken as explicit arguments, so
-that it can be applied without instance search. -/
-private theorem epi_comp' {C : Type*} [Category C] {X Y Z : C} (g : X ⟶ Y) (h : Y ⟶ Z)
-    (hg : Epi g) (hh : Epi h) : Epi (g ≫ h) :=
-  @epi_comp _ _ _ _ _ _ hg _ hh
-
 /-- The forward map of an isomorphism is an epimorphism, with the isomorphism explicit. -/
 private theorem epi_iso_hom {C : Type*} [Category C] {X Y : C} (e : X ≅ Y) : Epi e.hom :=
   IsIso.epi_of_iso _
@@ -216,7 +210,7 @@ private def koszulPowerUnitZero {r : ℕ} (f : Fin r → A) (n : ℕ) :
 /-- `Stacks.Koszul.PowerLift.koszulPowerUnitZero` is surjective. -/
 private theorem epi_koszulPowerUnitZero {r : ℕ} (f : Fin r → A) (n : ℕ) :
     Epi (koszulPowerUnitZero f n) :=
-  epi_comp' _ _ (epi_iso_hom _) (epi_koszulPowerUnitChain_f_zero f n)
+  epi_comp' (epi_iso_hom _) (epi_koszulPowerUnitChain_f_zero f n)
 
 /-- `Stacks.Koszul.PowerLift.koszulPowerUnitZero` is compatible with the transition maps. -/
 private theorem koszulPowerUnitZero_transition {r : ℕ} (f : Fin r → A) (m n : ℕ) (h : n ≤ m) :
@@ -240,7 +234,7 @@ private theorem koszulPowerUnit_f_zero {r : ℕ} (f : Fin r → A) (n : ℕ) :
 private theorem epi_koszulPowerUnit_f_zero {r : ℕ} (f : Fin r → A) (n : ℕ) :
     Epi ((AdicKoszul.koszulPowerUnit f n).f 0) := by
   rw [koszulPowerUnit_f_zero]
-  exact epi_comp' _ _ (epi_koszulPowerUnitZero f n) (epi_iso_inv _)
+  exact epi_comp' (epi_koszulPowerUnitZero f n) (epi_iso_inv _)
 
 /-- **The canonical map is surjective on degree-zero cohomology.** The Koszul complex is
 supported in nonpositive degrees, so its degree-zero cohomology is a quotient of its degree-zero
@@ -284,7 +278,7 @@ private theorem epi_derivedHomologyMap_koszulPowerUnit {r : ℕ} (f : Fin r → 
         ((ComplexShape.embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
           (Koszul.seqComplex (fun i ↦ f i ^ (n + 1))))) := by
     rw [DerivedCategory.homologyFunctorFactors_hom_naturality]
-    exact epi_comp' _ _ (IsIso.epi_of_iso _) (epi_homologyMap_koszulPowerUnit f n)
+    exact epi_comp' (IsIso.epi_of_iso _) (epi_homologyMap_koszulPowerUnit f n)
   have hfac : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).map
       (DerivedCategory.Q.map (AdicKoszul.koszulPowerUnit f n)) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).map
@@ -297,7 +291,7 @@ private theorem epi_derivedHomologyMap_koszulPowerUnit {r : ℕ} (f : Fin r → 
           (Koszul.seqComplex (fun i ↦ f i ^ (n + 1))))) := by
     rw [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   rw [hfac]
-  exact epi_comp' _ _ hepi (IsIso.epi_of_iso _)
+  exact epi_comp' hepi (IsIso.epi_of_iso _)
 
 /-- **Every morphism from `A[0]` to a Koszul power complex is a multiple of the canonical one.**
 The Koszul complex of `f^{n+1}` is supported in nonpositive degrees with `A` in degree `0`, so
@@ -318,7 +312,7 @@ public theorem exists_smul_koszulPowerUnit {r : ℕ} (f : Fin r → A) (n : ℕ)
         (Koszul.seqComplex (fun i ↦ f i ^ (n + 1))))) 0 A with hL
   have hepi : Epi (L U) := by
     rw [hL, DerivedCategory.homologyFromSingleLinearEquiv_apply]
-    exact epi_comp' _ _ (epi_natIso_inv_app _ _) (epi_derivedHomologyMap_koszulPowerUnit f n)
+    exact epi_comp' (epi_natIso_inv_app _ _) (epi_derivedHomologyMap_koszulPowerUnit f n)
   obtain ⟨c, hc⟩ := (ModuleCat.epi_iff_surjective (L U)).1 hepi
     ((ConcreteCategory.hom (L w)) (1 : A))
   refine ⟨c, L.injective ?_⟩

@@ -59,10 +59,6 @@ open Set Topology Filter
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- `OnePoint X` is compact (quasi-compact in Stacks/Bourbaki terminology),
-without any assumption on `X`. -/
-instance : CompactSpace (OnePoint X) := inferInstance
-
 /-- For Hausdorff weakly-locally-compact `X`, the space `OnePoint X` is
 Hausdorff. -/
 instance t2Space_onePoint [WeaklyLocallyCompactSpace X] [T2Space X] :

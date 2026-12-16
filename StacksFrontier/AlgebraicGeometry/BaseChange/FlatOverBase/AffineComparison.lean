@@ -118,7 +118,7 @@ theorem isIso_derivedBaseChangeMap_comp_comparison_specMap {R A R' A' : CommRing
       (ComplexShape.up ℤ)).obj T)) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w)
+        (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj T))) ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map
@@ -132,7 +132,8 @@ theorem isIso_derivedBaseChangeMap_comp_comparison_specMap {R A R' A' : CommRing
   have h₃ := (NatTrans.isIso_app_iff_of_iso
     (derivedPullbackComparison (Spec.map b).toLRSHom.toShHom)
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).mapIso e)).1 h₀
-  exact isIso_derivedBaseChangeMap_comp_comparison_of_isAffineHom (isPullback_specMap h) _
+  exact isIso_derivedBaseChangeMap_comp_comparison_of_isAffineHom
+    (isPullback_SpecMap_of_isPushout _ _ _ _ h) _
     (fun n => (inferInstance : ((tilde.functor A).obj (T.X n)).IsQuasicoherent)) h₃
 
 end Stacks.Cohomology.DerivedBaseChange

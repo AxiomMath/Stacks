@@ -40,15 +40,17 @@ unit isomorphisms and the unitors.
 ## Implementation notes
 
 The structure sheaf of a scheme is `AlgebraicGeometry.Scheme.ringCatSheaf`, whose type
-`TopCat.Sheaf` is a non-reducible `def` wrapping `CategoryTheory.Sheaf` with a `deriving
-Category` instance of its own; instance search unfolds neither, so every instance the pullback
-needs fails at that spelling. `AlgebraicGeometry.SmallZariski.opensStructureSheaf` and
-`AlgebraicGeometry.SmallZariski.opensStructureSharp` are the same sheaf and the same morphism
-ascribed to the `CategoryTheory.Sheaf (Opens.grothendieckTopology _) RingCat` spelling.
+`TopCat.Sheaf` is an `abbrev` for `CategoryTheory.Sheaf (Opens.grothendieckTopology _) RingCat`.
+`AlgebraicGeometry.SmallZariski.opensStructureSheaf` and
+`AlgebraicGeometry.SmallZariski.opensStructureSharp` are that sheaf and the morphism
+`AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f`, written with the sites of opens and their
+topologies explicit, so that `f_small^♯` reads as a morphism of sheaves of rings on the small
+Zariski sites.
 
 `AlgebraicGeometry.SmallZariski.pushforward_isRightAdjoint` restates, at that spelling, the
-Mathlib instance for `AlgebraicGeometry.Scheme.Modules.pushforward`; the two functors are equal
-by `rfl` but instance search does not unfold `AlgebraicGeometry.Scheme.Modules.pushforward`.
+Mathlib instance for `AlgebraicGeometry.Scheme.Modules.pushforward`: the two functors are equal
+by `rfl`, but instance search does not unfold the `def`
+`AlgebraicGeometry.Scheme.Modules.pushforward` and finds no other instance at this spelling.
 
 ## References
 

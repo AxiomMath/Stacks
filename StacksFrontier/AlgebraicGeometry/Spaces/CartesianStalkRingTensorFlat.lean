@@ -67,7 +67,7 @@ private theorem comp_symm_eq_of_comp_eq (e : A ≃+* A₁) (eR : R ≃+* R₁) (
     e.symm.toRingHom.comp u₁ = u.comp eR.symm.toRingHom := by
   ext r
   have := congrArg (fun k : R →+* A₁ => k (eR.symm r)) h
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     RingEquiv.apply_symm_apply] at this ⊢
   rw [← this, RingEquiv.symm_apply_apply]
 
@@ -238,7 +238,7 @@ theorem cartesian_stalkRing_tensor_flat {X' X Y' Y : AlgebraicSpaces B S hS}
   · ext a
     have h₁ := DFunLike.congr_fun hθl a
     have h₂ := DFunLike.congr_fun hl (eA a)
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h₁ h₂ ⊢
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe] at h₁ h₂ ⊢
     rw [h₁, h₂, ← pointStalkRingEquiv_smallEtaleStalkPullbackRingMap_apply,
       RingEquiv.symm_apply_apply]
   · ext a

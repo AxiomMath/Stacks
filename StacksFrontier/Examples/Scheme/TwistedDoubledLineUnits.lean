@@ -228,11 +228,11 @@ theorem eq_C_of_gradeDeriv_eq_zero {P : Coeff} (hP : gradeDeriv P = 0) :
   have h : (m : ℚ) * P.coeff m = 0 := by rw [← gradeDeriv_coeff, hP]; rfl
   rw [← single_eq_C (P.coeff 0)]
   simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
-  rcases eq_or_ne (0 : ℤ) m with rfl | hm
+  rcases eq_or_ne m 0 with rfl | hm
   · rw [ite_eq_left rfl]
   · rw [ite_eq_right hm]
     rcases mul_eq_zero.1 h with h' | h'
-    · exact absurd (Int.cast_injective (α := ℚ) (by rw [h', Int.cast_zero])) (Ne.symm hm)
+    · exact absurd (Int.cast_injective (α := ℚ) (by rw [h', Int.cast_zero])) hm
     · exact h'
 
 /-- **The counterexample to [Stacks, Tag 0C6S] as stated.**  No square times a global function

@@ -60,7 +60,7 @@ end AlgebraicGeometry.EtaleGaloisCovering
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
   AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
   AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
@@ -92,7 +92,7 @@ namespace Stacks.EtaleCohomology
 
 open AlgebraicGeometry
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
   AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 

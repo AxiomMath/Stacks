@@ -63,7 +63,7 @@ end AlgebraicGeometry.TorsorCover
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
-  moduleCat_hasLimitsOfSize
+  ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   (Λ : Type) [CommRing Λ] [Finite Λ]

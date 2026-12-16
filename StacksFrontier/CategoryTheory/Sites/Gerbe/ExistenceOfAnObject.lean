@@ -754,7 +754,6 @@ private lemma exists_pair_cochain_of_ext_vanishing
     rw [hq, hzq] at he
     simpa only [t, map_add, map_sub] using he
 
-attribute [local implicit_reducible] FormalCoproduct.incl
 
 private abbrev familyPresheaf {C : Type u} [Category.{v} C] {ι : Type w} (X : ι → C) :
     Cᵒᵖ ⥤ Type (max w v) :=

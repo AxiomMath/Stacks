@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
   preservesBinaryBiproducts_of_preservesBinaryProducts
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {X Y : Scheme.{u}} (N : ℕ) (D : EtaleModules.{u, 0} (ZMod ℓ) X)

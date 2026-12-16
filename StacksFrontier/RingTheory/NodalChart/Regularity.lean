@@ -448,8 +448,7 @@ public theorem nodalEquation_notMem_sq_localization_nodalOriginIdeal [IsDomain R
           (Localization.AtPrime (nodalOriginIdeal R π)) (X 0 * X 1)
         - algebraMap (MvPolynomial (Fin 2) R)
           (Localization.AtPrime (nodalOriginIdeal R π)) (nodalEquation R π) := by
-    rw [nodalEquation_def, map_sub]
-    ring
+    rw [nodalEquation_def, map_sub, sub_sub_cancel]
   rw [hCeq]
   exact sub_mem hXX hsq
 

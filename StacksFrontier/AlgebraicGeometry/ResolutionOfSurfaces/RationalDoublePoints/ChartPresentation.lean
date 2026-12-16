@@ -440,7 +440,7 @@ public theorem ker_chartPresentation (hx : ∀ i, x i ∈ maximalIdeal A)
         (by rw [hmapQ n hP, MvPolynomial.homogeneousComponent_eq_self hP])).mpr hv))
   · rw [Ideal.map_le_iff_le_comap, gradedRelationIdeal, Ideal.span_le]
     rintro P ⟨n, hP, hPzero⟩
-    simp only [SetLike.mem_coe, Ideal.mem_comap, RingHom.mem_ker]
+    simp only [SetLike.mem_coe, Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe]
     have hQ := isHomogeneous_homogeneousResidueLift (A := A) n P
     rw [chartPresentation_dehomogenizeFirst_eq_mk_fraction S hx hQ (hmapQ n hP),
       Ideal.Quotient.eq_zero_iff_mem]
@@ -454,7 +454,8 @@ public def chartQuotientEquiv (hx : ∀ i, x i ∈ maximalIdeal A)
     (hsup : ∀ (m : ℕ) (w : A), w ∈ maximalIdeal A ^ m →
       x 0 * w ∈ maximalIdeal A ^ (m + 2) → w ∈ maximalIdeal A ^ (m + 1)) :
     MvPolynomial (Fin 2) (ResidueField A) ⧸
-        Ideal.map (dehomogenizeFirst (ResidueField A) 2) (gradedRelationIdeal hx)
+        Ideal.map (RingHomClass.toRingHom (dehomogenizeFirst (ResidueField A) 2))
+          (gradedRelationIdeal hx)
       ≃+* chartExceptionalQuotient (maximalIdeal A) (x 0) S :=
   (Ideal.quotEquivOfEq (ker_chartPresentation S hx hsup).symm).trans
     (RingHom.quotientKerEquivOfSurjective (chartPresentation_surjective S hx hspan))

@@ -21,9 +21,10 @@ isomorphism realizes the given algebra isomorphism by conjugation.
 ## Implementation notes
 
 The given isomorphism of endomorphism algebra sheaves is an isomorphism of the underlying module
-sheaves preserving identity and composition on every open. The conclusion characterizes
-conjugation on pure local tensors; these generate the tensor-product sheaf locally. Positive rank
-is expressed by a finite locally free presentation whose local basis index types are inhabited.
+sheaves preserving composition on every open; being bijective, it then preserves identities too.
+The conclusion characterizes conjugation on pure local tensors; these generate the tensor-product
+sheaf locally. Positive rank is expressed by a finite locally free presentation whose local basis
+index types are inhabited.
 
 The twist is constructed, not guessed: `L` is the subsheaf of `SheafHom(F, G)` of sections that
 intertwine the two endomorphism sheaves along the given isomorphism, and the comparison map

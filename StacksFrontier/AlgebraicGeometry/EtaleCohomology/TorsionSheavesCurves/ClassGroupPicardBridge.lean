@@ -151,6 +151,7 @@ theorem curveClassGroupAddEquivSchemePicard_map_of_map_single_eq
         (curveClassGroupAddEquivSchemePicard g c) := by
   have := isLocallyNoetherian_of_isCurve g
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   have h : ((curveClassGroupAddEquivSchemePicard (scalarExtensionSnd k k' g)).toAddMonoidHom.comp
       φ) = (schemePicardPullbackHom (scalarExtensionFst k k' g)).comp
         (curveClassGroupAddEquivSchemePicard g).toAddMonoidHom := by
@@ -166,6 +167,7 @@ omit [Smooth g] in
 constants: the curve is geometrically integral (Tag 0BUG (8)). -/
 theorem isIso_globalSections_of_isCurve_of_isProper [IsProper g] :
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) := by
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   have : GeometricallyIrreducible g :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
   have : GeometricallyReduced g := geometricallyReduced_of_isReduced g

@@ -328,7 +328,7 @@ theorem quotientSectionsMap_mk {V : Scheme.{u}} (j : V ⟶ DividedPowerScheme.cl
     (a : baseSectionsRing S) :
     quotientSectionsMap j (Ideal.Quotient.mk _ a) =
       (j ≫ DividedPowerScheme.closedFiberι S.S).appTop.hom a := by
-  rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     closedFiberSectionsEquiv_symm_mk]
   exact (ConcreteCategory.congr_hom (Scheme.Hom.comp_appTop j
     (DividedPowerScheme.closedFiberι S.S)) a).symm

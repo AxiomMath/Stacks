@@ -112,9 +112,9 @@ private theorem exists_tensor_ringEquiv_quotient_map_ker {B A F F' B' : Type*} [
     [Algebra B B'] [Algebra B' F'] (ψ : F →ₐ[B] A) (hψ : Function.Surjective ψ)
     (eF : B' ⊗[B] F ≃ₐ[B'] F') (φ : F →+* F')
     (heF : ∀ b' p, eF (b' ⊗ₜ[B] p) = algebraMap B' F' b' * φ p) :
-    ∃ e : A ⊗[B] B' ≃+* F' ⧸ (RingHom.ker ψ).map φ,
+    ∃ e : A ⊗[B] B' ≃+* F' ⧸ (RingHom.ker (ψ : F →+* A)).map φ,
       ∀ p b', e (ψ p ⊗ₜ[B] b') = Ideal.Quotient.mk _ (φ p * algebraMap B' F' b') := by
-  let I : Ideal F := RingHom.ker ψ
+  let I : Ideal F := RingHom.ker (ψ : F →+* A)
   let K' : Ideal F' := I.map φ
   let q := Ideal.quotientKerAlgEquivOfSurjective hψ
   let e₁ : A ⊗[B] B' ≃ₐ[B] (F ⧸ I) ⊗[B] B' :=

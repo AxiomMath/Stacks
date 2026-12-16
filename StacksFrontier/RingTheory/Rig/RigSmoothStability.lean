@@ -640,7 +640,6 @@ private theorem completedTensorProduct_baseChange_core
         change I₂.map ((eT : T →+* (BC.functor.obj B₁).carrier).comp
           (algebraMap C T)) = (I₂.map (algebraMap C T)).map eT
         rw [← Ideal.map_map]
-        rfl
   have hCompleteT : IsAdicComplete J_T T :=
     (IsAdicComplete.congr_ringEquiv J_T eT).mp (hJmap ▸ (BC.functor.obj B₁).property.1)
   have hFiniteT : Algebra.FiniteType (C ⧸ I₂) (T ⧸ J_T) := by

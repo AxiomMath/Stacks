@@ -381,7 +381,7 @@ private lemma coeffFun_mul_of_monomial (s : Fin 4 →₀ ℕ) (hs : ∀ i, ¬ re
   rw [hz, ← map_mul, coeffFun_mk, coeffFun_mk, eps_mk]
   rcases ht with rfl | ht
   · simp [coeff_mul_monomial', coeff_monomial, constantCoeff_eq]
-  · simp [coeff_mul_monomial', coeff_monomial, ht, ne_of_not_le ht]
+  · simp [coeff_mul_monomial', coeff_monomial, ht, (ne_of_not_le ht).symm]
 
 /-- The value of a coefficient functional on a combination `A·x² + B·y² + C·u + D·v`, when
 each generator is either read off exactly or not seen at all. -/

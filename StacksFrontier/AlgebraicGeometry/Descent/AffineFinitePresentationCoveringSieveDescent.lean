@@ -75,10 +75,10 @@ theorem affineLocallyOfFinitePresentation_descendsAlong :
   have _ := isAffineHom_isZariskiLocalAtTarget'.{u}
   have _ := locallyOfFinitePresentation_isZariskiLocalAtTarget'.{u}
   have : MorphismProperty.DescendsAlong (@_root_.AlgebraicGeometry.IsAffineHom.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf_of _
+      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf _
   have : MorphismProperty.DescendsAlong
       (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf_of _
+      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf _
   MorphismProperty.DescendsAlong.inf
 
 /-- Being affine and locally of finite presentation is stable under base change. -/

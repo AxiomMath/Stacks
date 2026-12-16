@@ -160,9 +160,6 @@ theorem normalization_of_isLocallyNoetherian_dimension_one (X : Scheme.{u})
       (∀ x : X, IsClosed ({x} : Set X) →
         letI := normalizationPushforwardStalkAlgebra X
           (finite_irreducibleComponents_of_isCompact X) x
-        letI : Algebra (X.presheaf.stalk x)
-            (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-          (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
         Nonempty (normalizationPushforwardStalk X
               (finite_irreducibleComponents_of_isCompact X) x ≃ₐ[X.presheaf.stalk x]
             integralClosure (X.presheaf.stalk x)

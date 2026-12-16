@@ -73,6 +73,7 @@ theorem surjective_etaleCohomologyRestrictionMap_multiplicativeSheaf_opens {k : 
   have := uliftSheafCompose_preservesFiniteLimits.{u + 1, v} X.smallEtaleTopology
   have := uliftSheafCompose_preservesFiniteColimits.{u + 1, v} X.smallEtaleTopology
   let L := sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{v, u + 1}
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   let S := ShortComplex.mk
     (multiplicativeDirectImageComparison.{u, u + 1} (genericPointInclusion X))
     (divisorSequenceSecondMapOfCurve.{u, u + 1} g)

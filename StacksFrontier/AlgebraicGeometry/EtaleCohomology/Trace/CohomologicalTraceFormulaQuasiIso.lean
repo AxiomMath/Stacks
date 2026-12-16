@@ -36,7 +36,7 @@ namespace Stacks.EtaleCohomology
 
 section Standard
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable {Λ : Type} [Ring Λ]
 

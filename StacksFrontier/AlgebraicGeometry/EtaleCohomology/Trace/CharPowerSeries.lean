@@ -50,10 +50,10 @@ public theorem charPowerSeries_eq_localCharSeries {ι : Type*} [Fintype ι] [Dec
   congr 1
   have hb := LinearMap.toMatrix_baseChange (PowerSeries Λ) φ b b
   refine Matrix.ext fun i j => ?_
-  rw [LinearMap.toMatrix_apply, LinearMap.sub_apply, map_sub, Finsupp.sub_apply,
-    one_apply_eq_self, LinearMap.smul_apply, map_smul, Finsupp.smul_apply,
+  rw [LinearMap.toMatrix_apply, LinearMap.sub_apply, map_sub, sub_apply,
+    one_apply_eq_self, LinearMap.smul_apply, map_smul, smul_apply,
     ← LinearMap.toMatrix_apply, hb]
-  simp [Matrix.one_apply, Basis.repr_self, Finsupp.single_apply, eq_comm, Matrix.map_apply]
+  simp [Matrix.one_apply, Basis.repr_self, Finsupp.single_apply, Matrix.map_apply]
 
 /-- The local factor of an endomorphism of a finite free module is congruent to `1` modulo
 `T ^ d`. -/

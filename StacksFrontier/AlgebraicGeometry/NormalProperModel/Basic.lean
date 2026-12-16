@@ -194,6 +194,10 @@ theorem isJapaneseScheme_of_isNagataScheme (X : Scheme.{u}) [IsIntegral X]
     @IsIntegral.component_integral X _ (U : X.Opens) ⟨⟨x, hxU⟩⟩
   exact MonogenicN1.isJapaneseRing_of_isNagataRing hU
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 035B (variety case).** A variety over a field is Japanese: it is
 locally of finite type over the field, hence Nagata, and it is integral. -/
 theorem isJapaneseScheme_of_isVariety (k : Type u) [Field k] {X : Scheme.{u}}
@@ -208,6 +212,7 @@ theorem isFinite_normalization_of_isVariety (k : Type u) [Field k] {X : Scheme.{
     (f : X ⟶ Spec (.of k)) [IsVariety k f]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     IsFinite (X.normalization hX) :=
+  have := (‹IsVariety k f›).toIsIntegral
   normalization_isFinite X (isJapaneseScheme_of_isVariety k f)
 
 /-- Every open of an integral scheme has finitely many irreducible components: it has at
@@ -240,13 +245,14 @@ theorem exists_normal_properVariety_model (k : Type u) [Field k] {X Xbar : Schem
     ∃ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) (_ : IsProperVariety k g)
       (_ : ∀ V : Z.affineOpens, IsIntegrallyClosed Γ(Z, V.val)) (j : X ⟶ Z)
       (_ : IsOpenImmersion j), j ≫ g = i ≫ f := by
+  have := (‹IsProperVariety k f›).toIsVariety.toIsIntegral
   have hfin := finite_irreducibleComponents_of_isIntegral Xbar
   set ν := Xbar.normalization hfin with hνdef
   have hνfinite : IsFinite ν := isFinite_normalization_of_isVariety k f hfin
   obtain ⟨j, hj, hjν⟩ :=
     Scheme.exists_isOpenImmersion_normalization_of_isNormal hfin i
   refine ⟨Xbar.normalizationScheme hfin, ν ≫ f, ?_, fun V ↦ ?_, j, hj, ?_⟩
-  · exact { }
+  · exact { toIsIntegral := inferInstance }
   · exact (Scheme.isNormalRing_of_isNormal_of_affineOpen _ (Xbar.isNormal_normalizationScheme hfin)
       V).isIntegrallyClosed
   · rw [← Category.assoc, hjν]

@@ -940,8 +940,8 @@ theorem exists_chartData {x : Fin 3 → A} (hx : Ideal.span (Set.range x) = maxi
   · rw [hφκ, hφκ, ← map_mul, algebraMap_mul_affineBlowupFraction]
   · intro h0
     rw [hφκ] at h0
-    simp only [hκ, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, map_eq_zero_iff _ e.injective] at h0
+    simp only [hκ, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+      map_eq_zero_iff _ e.injective] at h0
     obtain ⟨⟨m, hm⟩, hm0⟩ := (IsLocalization.map_eq_zero_iff pz.primeCompl D _).mp h0
     simp only at hm0
     have : E.symm m = 0 := by

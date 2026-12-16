@@ -247,7 +247,7 @@ theorem exists_point_forall_isClosed_surjective_exists_ne_of_isMaximal
     change mk (torusFermat k) ∈ Q'
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))]
     exact Q'.zero_mem
-  have := hkey ⟨Q'.comap mk, Ideal.comap_isPrime mk Q'⟩ hFQ'
+  have := hkey ⟨Q'.comap mk, Ideal.comap_isPrime Q' mk⟩ hFQ'
   rw [show mk g ∈ Q' ↔ g ∈ Q'.comap mk from Iff.rfl, this, PrimeSpectrum.ext_iff]
   exact (Ideal.comap_injective_of_surjective mk hmk).eq_iff
 

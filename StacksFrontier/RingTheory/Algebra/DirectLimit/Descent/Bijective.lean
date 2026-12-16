@@ -130,6 +130,10 @@ private instance isDirected_subtype_le :
     obtain ⟨m, hjm, hkm⟩ := directed_of (· ≤ ·) j.val k.val
     exact ⟨⟨m, le_trans j.property hjm⟩, hjm, hkm⟩
 
+/-- The cofinal subtype `{i // i₀ ≤ i}` is nonempty: it contains `i₀`. -/
+private instance nonempty_subtype_le : Nonempty {i : ι // i₀ ≤ i} :=
+  ⟨⟨i₀, le_rfl⟩⟩
+
 open scoped Classical in
 /-- The module direct limit of the system `(A j)_{i₀ ≤ j}` over the cofinal subtype. -/
 @[reducible] noncomputable def ModColim : Type _ :=

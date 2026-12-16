@@ -89,7 +89,8 @@ theorem affineCurveDirectImageCompactSupportZeroInput :
   have : SmoothOfRelativeDimension 1 (jW ≫ fW) :=
     inferInstanceAs (SmoothOfRelativeDimension (0 + 1) (jW ≫ fW))
   have : IsCurve k (jW ≫ fW) :=
-    { topologicalKrullDim_eq_one :=
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one :=
         topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (jW ≫ fW) }
   have : IsNormal (Spec (CommRingCat.of k)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)

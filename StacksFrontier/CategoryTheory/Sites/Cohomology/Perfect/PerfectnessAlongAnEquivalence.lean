@@ -55,6 +55,16 @@ variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
   [hρ : IsIso ρ]
 
+/-- The functor of the inverse equivalence of sites is continuous. -/
+instance pushforwardEquivalenceOfIsIso_symm_functor_isContinuous :
+    eqv.symm.functor.IsContinuous Y.J X.J :=
+  inferInstanceAs (eqv.inverse.IsContinuous Y.J X.J)
+
+/-- The inverse of the inverse equivalence of sites is continuous. -/
+instance pushforwardEquivalenceOfIsIso_symm_inverse_isContinuous :
+    eqv.symm.inverse.IsContinuous X.J Y.J :=
+  inferInstanceAs (eqv.functor.IsContinuous X.J Y.J)
+
 /-- A presheaf of rings sends an isomorphism and its inverse to mutually inverse maps. -/
 private theorem map_op_hom_map_op_inv_apply {C : Type*} [Category C] (F : Cᵒᵖ ⥤ RingCat)
     {a b : C} (e : a ≅ b) (x : F.obj (op a)) : F.map e.hom.op (F.map e.inv.op x) = x := by
@@ -64,14 +74,17 @@ private theorem map_op_hom_map_op_inv_apply {C : Type*} [Category C] (F : Cᵒ�
 /-- The first compatibility of `pushforwardPushforwardEquivalence` for the inverse equivalence of
 sites, with structure maps `AnyUniverse.psiOfIso eqv ρ` and `ρ`. -/
 theorem pushforward_symm_counit :
-    Functor.whiskerRight (NatTrans.op eqv.symm.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-      ρ.hom ≫ eqv.symm.inverse.op.whiskerLeft (AnyUniverse.psiOfIso eqv ρ).hom := by
+    haveI := Functor.isContinuous_comp eqv.symm.inverse eqv.symm.functor X.J Y.J X.J
+    SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.symm.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      SheafOfModules.pushforwardCompHom (F := eqv.symm.inverse) (G := eqv.symm.functor) ρ
+        (AnyUniverse.psiOfIso eqv ρ) := by
   ext W x
   have key : ∀ y, (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map (eqv.unit.app W.unop).op
       ((AnyUniverse.psiOfIso eqv ρ).hom.app (op (eqv.functor.obj W.unop)) (ρ.hom.app W y)) = y :=
-    fun y =>
-    ConcreteCategory.congr_hom (NatTrans.congr_app (AnyUniverse.psiOfIso_unit eqv ρ) W) y
+    fun y => ConcreteCategory.congr_hom
+      (NatTrans.congr_app (Sheaf.hom_ext_iff.mp (AnyUniverse.psiOfIso_unit eqv ρ)) W) y
   have inj : Function.Injective
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map (eqv.unit.app W.unop).op) :=
     (ConcreteCategory.bijective_of_isIso _).1
@@ -82,15 +95,18 @@ theorem pushforward_symm_counit :
 /-- The second compatibility of `pushforwardPushforwardEquivalence` for the inverse equivalence of
 sites, with structure maps `AnyUniverse.psiOfIso eqv ρ` and `ρ`. -/
 theorem pushforward_symm_unit :
-    (AnyUniverse.psiOfIso eqv ρ).hom ≫ eqv.symm.functor.op.whiskerLeft ρ.hom ≫
-      Functor.whiskerRight (NatTrans.op eqv.symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-        𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj := by
+    haveI := Functor.isContinuous_comp eqv.symm.functor eqv.symm.inverse Y.J X.J Y.J
+    SheafOfModules.pushforwardCompHom (F := eqv.symm.functor) (G := eqv.symm.inverse)
+        (AnyUniverse.psiOfIso eqv ρ) ρ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.symm.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) := by
   ext V x
   have key : ∀ y,
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.map (eqv.counit.app V.unop).op y =
       ρ.hom.app (op (eqv.inverse.obj V.unop)) ((AnyUniverse.psiOfIso eqv ρ).hom.app V y) := fun y =>
-    ConcreteCategory.congr_hom (NatTrans.congr_app (AnyUniverse.psiOfIso_counit eqv ρ) V) y
+    ConcreteCategory.congr_hom
+      (NatTrans.congr_app (Sheaf.hom_ext_iff.mp (AnyUniverse.psiOfIso_counit eqv ρ)) V) y
   change (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.map (eqv.counitInv.app V.unop).op
     (ρ.hom.app (op (eqv.inverse.obj V.unop)) ((AnyUniverse.psiOfIso eqv ρ).hom.app V x)) = x
   rw [← key]
@@ -108,16 +124,6 @@ abbrev pushforwardEquivalenceOfIsIso :
 instance pushforwardEquivalenceOfIsIso_functor_additive :
     (pushforwardEquivalenceOfIsIso eqv ρ).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
-
-/-- The functor of the inverse equivalence of sites is continuous. -/
-instance pushforwardEquivalenceOfIsIso_symm_functor_isContinuous :
-    eqv.symm.functor.IsContinuous Y.J X.J :=
-  inferInstanceAs (eqv.inverse.IsContinuous Y.J X.J)
-
-/-- The inverse of the inverse equivalence of sites is continuous. -/
-instance pushforwardEquivalenceOfIsIso_symm_inverse_isContinuous :
-    eqv.symm.inverse.IsContinuous X.J Y.J :=
-  inferInstanceAs (eqv.functor.IsContinuous X.J Y.J)
 
 /-- The equivalence of slices `Mod(O_X|_{e⁻¹ W}) ≌ Mod(O_Y|_W)` localizing
 `pushforwardEquivalenceOfIsIso` at an object `W` of `Y`. -/

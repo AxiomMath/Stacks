@@ -175,10 +175,11 @@ def chartPieceRingEquiv (U : X.Opens) :
       refine Eq.trans (congrArg (freePieceEquiv (coordIndex n) (i + j) (op U)) ?_)
         (freePieceEquiv_mul (coordIndex n) i j (op U) _ _)
       refine Subtype.ext ?_
-      rw [coe_symmetricPowerEquivHomogeneousSubmodule_symm_toEquiv]
+      simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_toLinearMap]
+      rw [coe_symmetricPowerEquivHomogeneousSubmodule_symm]
       change _ = _ * _
-      rw [coe_symmetricPowerEquivHomogeneousSubmodule_symm_toEquiv,
-        coe_symmetricPowerEquivHomogeneousSubmodule_symm_toEquiv, SetLike.coe_gMul, map_mul])
+      rw [coe_symmetricPowerEquivHomogeneousSubmodule_symm,
+        coe_symmetricPowerEquivHomogeneousSubmodule_symm, SetLike.coe_gMul, map_mul])
 
 /-- **The graded ring of homogeneous sections of `Sym(𝒪_X^{n+1})` over an open is the polynomial
 ring in `n + 1` variables over the sections of the structure sheaf.** -/

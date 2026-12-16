@@ -114,7 +114,7 @@ public theorem map_eq_det_toMatrix_smul_basisEquiv (b : Module.Basis (Fin n) R M
       have hone : LinearMap.toMatrix b' b e.symm.toLinearMap = 1 := by
         ext i j
         rw [LinearMap.toMatrix_apply]
-        simp [he, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+        simp [he, Matrix.one_apply, Finsupp.single_apply]
       rw [hone, Matrix.one_mul]
     conv_lhs => rw [hef]
     rw [hcomp, map_eq_det_smul_id, det_eq_linearMap_det_of_basis b,

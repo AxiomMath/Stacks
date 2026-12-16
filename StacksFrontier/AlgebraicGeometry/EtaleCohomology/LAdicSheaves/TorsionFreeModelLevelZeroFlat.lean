@@ -54,7 +54,7 @@ variable [∀ n : ℕ, HasWeakSheafify
   (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
-attribute [local instance] moduleCat_hasLimitsOfSize underlyingLevelFunctor_additive
+attribute [local instance] ModuleCat.hasLimitsOfSize underlyingLevelFunctor_additive
   underlyingLevelFunctor_preservesMonomorphisms underlyingLevelFunctor_isLeftAdjoint
   underlyingLevelFunctor_preservesKernels underlyingLevelFunctor_full
 

@@ -77,7 +77,7 @@ private theorem exists_finiteType_subalgebra_localization
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     [IsLocalRing B] [Algebra.EssFiniteType A B] (s : Finset B) :
     ∃ C : Subalgebra A B, (↑s : Set B) ⊆ C ∧ Algebra.FiniteType A C ∧
-      IsLocalization.AtPrime B ((maximalIdeal B).comap C.val) := by
+      IsLocalization.AtPrime B ((maximalIdeal B).comap (C.val : C →+* B)) := by
   classical
   obtain ⟨t, ht⟩ := (Algebra.essFiniteType_iff A B).mp inferInstance
   let C := Algebra.adjoin A (↑(t ∪ s) : Set B)
@@ -89,7 +89,7 @@ private theorem exists_finiteType_subalgebra_localization
       exact ⟨d, hle hd, hunit, hle hbd⟩
   refine ⟨C, fun b hb ↦ Algebra.subset_adjoin (Finset.mem_union_right t hb),
     (Subalgebra.fg_iff_finiteType C).mp (Subalgebra.fg_adjoin_finset (t ∪ s)), ?_⟩
-  have heq : ((maximalIdeal B).comap C.val).primeCompl =
+  have heq : ((maximalIdeal B).comap (C.val : C →+* B)).primeCompl =
       (IsUnit.submonoid B).comap (algebraMap C B) := by
     ext b
     exact notMem_maximalIdeal
@@ -491,7 +491,7 @@ public theorem injective_quotient_of_dimension_add_trdeg_eq
   obtain ⟨C, hC, hft, hloc⟩ := exists_finiteType_subalgebra_localization
     (A := A) (B := B) {g, b}
   have : Algebra.FiniteType A C := hft
-  let q := (maximalIdeal B).comap C.val
+  let q := (maximalIdeal B).comap (C.val : C →+* B)
   have : IsLocalization.AtPrime B q := hloc
   let c : C := ⟨g, hC (by simp)⟩
   let d : C := ⟨b, hC (by simp)⟩

@@ -121,6 +121,10 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (q : Y ⟶ Sp
   [IsDominant j] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [NoetherianSpace X]
   [NoetherianSpace Y] [IsNormal X] [IsNormal Y]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 omit [IsAlgClosed k] [Smooth q] [IsLocallyNoetherian Y] [NoetherianSpace Y] [IsNormal Y] in
 include q in
 /-- A point of coheight one of a curve is not its generic point. -/

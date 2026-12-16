@@ -70,7 +70,7 @@ theorem exact_comp_of_exact (f : A →+ B) (g : B →+ C) (h : Function.Exact f 
     let χrange : g.range →+ AddCircle (1 : ℚ) :=
       gr.liftOfRightInverse (Function.surjInv hgr) (Function.rightInverse_surjInv hgr) ⟨χ, hker⟩
     obtain ⟨ψ, hψ⟩ :=
-      (Module.Baer.of_divisible (AddCircle (1 : ℚ))).extension_property_addMonoidHom
+      (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
         g.range.subtype Subtype.val_injective χrange
     refine ⟨ψ, ?_⟩
     apply CharacterModule.ext
@@ -106,7 +106,7 @@ theorem comp_injective_of_surjective (f : A →+ B) (hf : Function.Surjective f)
 /-- Precomposition with an injective map is surjective on characters (`ℚ/ℤ` is divisible). -/
 theorem comp_surjective_of_injective (f : A →+ B) (hf : Function.Injective f) :
     Function.Surjective (fun c : CharacterModule B ↦ (c.comp f : CharacterModule A)) :=
-  fun c ↦ (Module.Baer.of_divisible (AddCircle (1 : ℚ))).extension_property_addMonoidHom f hf c
+  fun c ↦ (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom f hf c
 
 end Exact
 

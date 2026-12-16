@@ -214,9 +214,10 @@ private theorem exists_algHom_localization_of_algebraLift
   have hrhoapp : ∀ y : C', rho y = eC (1 ⊗ₜ[A'] y) := fun _ => rfl
   have hrhosurj : Function.Surjective rho :=
     (eC.restrictScalars A').surjective.comp (surjective_includeRight A' A C' hsurjA)
-  have hrhoker : RingHom.ker rho = (RingHom.ker (algebraMap A' A)).map (algebraMap A' C') :=
+  have hrhoker :
+      RingHom.ker (rho : C' →+* C) = (RingHom.ker (algebraMap A' A)).map (algebraMap A' C') :=
     ker_comp_includeRight C C' hsurjA (eC.restrictScalars A')
-  have hrhonil : IsNilpotent (RingHom.ker rho) := by
+  have hrhonil : IsNilpotent (RingHom.ker (rho : C' →+* C)) := by
     rw [hrhoker]
     exact isNilpotent_ideal_map hnilA _
   -- the lift of the presentation
@@ -230,8 +231,8 @@ private theorem exists_algHom_localization_of_algebraLift
     obtain ⟨k, hk⟩ := hrhonil
     obtain ⟨v, hv⟩ := (hunit t.val t.property).exists_right_inv
     obtain ⟨w, hw⟩ := hrhosurj v
-    have hmem : eta t.val * w - 1 ∈ RingHom.ker rho := by
-      rw [RingHom.mem_ker, map_sub, map_mul, map_one, heta, hw, hv, sub_self]
+    have hmem : eta t.val * w - 1 ∈ RingHom.ker (rho : C' →+* C) := by
+      rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, map_mul, map_one, heta, hw, hv, sub_self]
     have hnilx : IsNilpotent (eta t.val * w - 1) := by
       refine ⟨k, ?_⟩
       have hp := Ideal.pow_mem_pow hmem k

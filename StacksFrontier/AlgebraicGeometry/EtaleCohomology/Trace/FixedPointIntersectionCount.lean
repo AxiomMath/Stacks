@@ -228,6 +228,7 @@ theorem isPullbackDefined_graph_diagonalDivisor [IsCurve k f] [Smooth f]
     Stacks.Divisors.IsPullbackDefined (graph f φ w) (diagonalDivisor f) := by
   refine Stacks.Divisors.isPullbackDefined_of_notMem_support_of_weaklyAssociated _ _
     inferInstance fun x hx hmem => ?_
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [weaklyAssociatedPointsOfScheme_eq_genericPoints, genericPoints_eq_singleton] at hx
   obtain ⟨c, hc⟩ := hmoved
   apply hc
@@ -265,6 +266,7 @@ theorem fixedPointIntersection_eq_finrank [IsCurve k f] [Smooth f] [IsProper f]
     ‹Stacks.Divisors.IsPullbackDefined (graph f φ w) (diagonalDivisor f)›
   rw [fixedPointIntersection_eq_picardDegree, Stacks.Divisors.schemePullbackClass_picardClass,
     Stacks.EtaleCohomology.picardModelAddEquiv_picardClass]
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   exact picardDegree_divisorSchemePicardClass k f hdim (fixedPointLocus f φ w)
 
 /-- **`V(φ)` counts the fixed points of `φ` when they are simple** ([Stacks, Tag 03UJ]). Over an

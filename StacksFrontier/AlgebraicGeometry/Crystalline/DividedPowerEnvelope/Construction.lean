@@ -701,7 +701,7 @@ private theorem cardinalMk_ringClosure_le_max {R : Type u} [CommRing R] (s : Set
   convert! WType.cardinalMk_le_max_aleph0_of_finite' using 1
   · rw [Cardinal.lift_uzero, Cardinal.mk_sum, Cardinal.lift_uzero]
     have hfin : Cardinal.lift.{u, 0} (Cardinal.mk (Fin 5)) < Cardinal.aleph0 :=
-      Cardinal.lift_lt_aleph0.mpr (Cardinal.lt_aleph0_of_finite _)
+      Cardinal.lift_lt_aleph0.mpr (Cardinal.mk_lt_aleph0 _)
     obtain h | h := lt_or_ge (Cardinal.mk s) Cardinal.aleph0
     · rw [max_eq_right h.le, max_eq_right]
       exact (Cardinal.add_lt_aleph0 hfin h).le

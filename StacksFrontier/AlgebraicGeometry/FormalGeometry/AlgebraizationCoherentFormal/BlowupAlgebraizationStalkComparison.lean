@@ -69,8 +69,8 @@ private theorem smul_sub_smul_mem_pow_smul_top {R : Type*} [CommRing R] (I : Ide
     (ho : AdicCompletion.evalₐ I n s = Ideal.Quotient.mk (I ^ n) o) (t : T) :
     s • t - o • t ∈ (I ^ n • ⊤ : Submodule R T) := by
   have hker : s - algebraMap R (AdicCompletion I R) o ∈
-      RingHom.ker (AdicCompletion.evalₐ I n).toRingHom := by
-    rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, ho,
+      RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I R →+* R ⧸ I ^ n) := by
+    rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, ho,
       show algebraMap R (AdicCompletion I R) o = AdicCompletion.of I R o from rfl,
       AdicCompletion.evalₐ_of, sub_self]
   rw [AdicCompletion.ker_evalₐ I hI, ← Ideal.map_pow] at hker

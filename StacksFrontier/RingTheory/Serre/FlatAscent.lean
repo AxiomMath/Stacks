@@ -263,23 +263,16 @@ noncomputable def fibreAlgEquivAux₁
         have hcomp : (↑(Localization.tensorLeftAlgEquiv p.primeCompl S).toRingEquiv :
               (S ⊗[R] Localization p.primeCompl) →+*
                 Localization (algebraMapSubmonoid S p.primeCompl)).comp
-              (Algebra.TensorProduct.includeRight (R := R) (A := S)
-                (B := Localization p.primeCompl)).toRingHom
+              (Algebra.TensorProduct.includeRightRingHom (R := R) (A := S)
+                (B := Localization p.primeCompl))
             = algebraMap (Localization p.primeCompl)
                 (Localization (algebraMapSubmonoid S p.primeCompl)) := by
           ext x
           simp [Localization.tensorLeftAlgEquiv_apply_one_tmul p.primeCompl S]
         rw [Ideal.map_map (algebraMap R S) (algebraMap S _),
           ← IsScalarTower.algebraMap_eq R S
-            (Localization (algebraMapSubmonoid S p.primeCompl))]
-        rw [show Ideal.map (Algebra.TensorProduct.includeRight (R := R) (A := S)
-              (B := Localization p.primeCompl)) (IsLocalRing.maximalIdeal (Localization
-                  p.primeCompl))
-            = Ideal.map (Algebra.TensorProduct.includeRight (R := R) (A := S)
-              (B := Localization p.primeCompl)).toRingHom
-              (IsLocalRing.maximalIdeal (Localization p.primeCompl)) from rfl,
-          Ideal.map_map, hcomp,
-          ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map,
+            (Localization (algebraMapSubmonoid S p.primeCompl)),
+          Ideal.map_map, hcomp, ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map,
           ← IsScalarTower.algebraMap_eq]))
       fun r => by
         change (Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl
@@ -434,7 +427,7 @@ theorem property_Rk_of_flat_of_fibre_of_base
         have h1 := PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply_coe
           (R := R) (S := S) (p := p) P
         apply SetLike.ext'
-        rw [Ideal.coe_comap, ← h1]
+        rw [Ideal.coe_comap, AlgHom.coe_toRingHom, ← h1]
         exact congrArg (fun (x : p.primesOver S) => ((x : Ideal S) : Set S)) hsymm
       rw [hq'_def, Ideal.comap_comap]
       have hcomp : e.toRingHom.comp
@@ -460,7 +453,7 @@ theorem property_Rk_of_flat_of_fibre_of_base
     -- `B` is the localization of `S/pS` at `qbar`.
     have : IsLocalization (algebraMapSubmonoid (S ⧸ pS) q.primeCompl)
         ((Localization.AtPrime q) ⧸ pS.map (algebraMap S (Localization.AtPrime q))) :=
-      IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+      IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
         q.primeCompl (Localization.AtPrime q) pS
     have hqbar_lo : qbar.LiesOver q := by
       refine ⟨?_⟩
@@ -695,20 +688,24 @@ public theorem solution {R : Type u} {S : Type v} [CommRing R] [CommRing S]
   -- the fibre ideal of `S_q`, computed as `𝔭 S_q`
   have hIeq := map_maximalIdeal_atPrime_eq_map (B := Localization.AtPrime q) (q.under R)
   have hmapE : (((q.under R).map (algebraMap R S)).map (algebraMap S
-        (Localization.AtPrime (Q.comap (Algebra.TensorProduct.includeRight :
-          S →ₐ[R] (q.under R).Fiber S))))).map (e2 : _ →+* Localization.AtPrime q) =
+        (Localization.AtPrime (Q.comap ((Algebra.TensorProduct.includeRight :
+          S →ₐ[R] (q.under R).Fiber S) : S →+* (q.under R).Fiber S))))).map
+        (e2 : _ →+* Localization.AtPrime q) =
       (q.under R).map (algebraMap R (Localization.AtPrime q)) := by
     have hcomp : (e2 : _ →+* Localization.AtPrime q).comp (algebraMap R (Localization.AtPrime
-        (Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] (q.under R).Fiber S)))) =
+        (Q.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] (q.under R).Fiber S) :
+          S →+* (q.under R).Fiber S)))) =
         algebraMap R (Localization.AtPrime q) :=
       RingHom.ext fun x => by
         rw [RingHom.comp_apply, IsScalarTower.algebraMap_apply R S (Localization.AtPrime q),
           IsScalarTower.algebraMap_apply R S (Localization.AtPrime
-            (Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] (q.under R).Fiber S)))]
+            (Q.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] (q.under R).Fiber S) :
+              S →+* (q.under R).Fiber S)))]
         exact e2.commutes _
     rw [Ideal.map_map, Ideal.map_map, RingHom.comp_assoc,
       ← IsScalarTower.algebraMap_eq R S (Localization.AtPrime
-        (Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] (q.under R).Fiber S))), hcomp]
+        (Q.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] (q.under R).Fiber S) :
+          S →+* (q.under R).Fiber S))), hcomp]
   have E := e1.toRingEquiv.trans
     (Ideal.quotientEquiv _ _ e2.toRingEquiv (hIeq.trans hmapE.symm))
   -- `R_p → S_q` is a flat local homomorphism of Noetherian local rings

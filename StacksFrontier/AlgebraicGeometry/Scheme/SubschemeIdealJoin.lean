@@ -222,7 +222,7 @@ in `V(K)`. -/
 public theorem pow_map_le_map_pow (K : X.IdealSheafData) (L : K.subscheme.IdealSheafData)
     (n : ℕ) : (L.map K.subschemeι) ^ n ≤ (L ^ n).map K.subschemeι := by
   rw [Scheme.IdealSheafData.le_map_iff_comap_le, Stacks.IdealSheaf.comap_pow]
-  exact pow_le_pow_left' (Scheme.IdealSheafData.comap_map_le L K.subschemeι) n
+  exact pow_le_pow_left (Scheme.IdealSheafData.comap_map_le L K.subschemeι) n
 
 end Stacks.IdealSheafData
 

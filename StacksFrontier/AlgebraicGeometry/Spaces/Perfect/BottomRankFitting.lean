@@ -433,7 +433,7 @@ theorem BottomModel.fittingIdeal_eq_top_of_forall_fieldValuedPoint {T : BigFppfO
   have hφ : (A.map φ).map ε.symm.toRingHom = A.map (repTheta p.value) := by
     ext i j
     simp only [Matrix.map_apply, φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+      RingHom.coe_coe, RingEquiv.symm_apply_apply]
   rw [hφ] at hsplit
   have hfree := isFiniteLocallyFreeOfIntRank_of_iso B S hS
     ((M.pullbackRep p.value).homologyIsoKernel ≪≫ kernelMatrixHomIsoFreeObj _ _ hsplit) (h p)

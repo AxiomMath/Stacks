@@ -62,7 +62,7 @@ attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-! ### Change of coefficients -/
 

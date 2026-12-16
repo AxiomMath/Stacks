@@ -125,19 +125,11 @@ private theorem quotientToAtPrimeFractionRing
       fun h => x.2.property (Ideal.Quotient.eq_zero_iff_mem.mp h)
   exact ⟨Ideal.Quotient.mk p x.1, Ideal.Quotient.mk p (x.2 : A), (eq_div_iff hsm).2 hx⟩
 
-/-- The `A`-algebra structure on an `A ⧸ I`-algebra, through the quotient map. -/
-private abbrev algebraOfQuotient {A : Type*} [CommRing A] (I : Ideal A) (S : Type*) [CommRing S]
-    [Algebra (A ⧸ I) S] : Algebra A S :=
-  ((algebraMap (A ⧸ I) S).comp (Ideal.Quotient.mk I)).toAlgebra
-
 /-- The total ring of fractions of a reduced ring with finitely many minimal primes is the
 product of the fraction fields of its minimal-prime quotients. -/
 @[stacks 035P "total_fraction_ring", ega "II 6.5.1" "partial"]
 theorem totalFractionRing_algEquiv_pi_fractionRing_quotient
     {A : Type*} [CommRing A] [IsReduced A] (hA : (minimalPrimes A).Finite) :
-    letI : (p : minimalPrimes A) → Algebra A (FractionRing (A ⧸ (p : Ideal A))) :=
-      fun p => ((algebraMap (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A)))).comp
-        (Ideal.Quotient.mk (p : Ideal A))).toAlgebra
     Nonempty (FractionRing A ≃ₐ[A]
       (∀ p : minimalPrimes A, FractionRing (A ⧸ (p : Ideal A)))) := by
   have : Finite (minimalPrimes A) := hA
@@ -207,28 +199,18 @@ integral closures of its minimal-prime quotients in their fraction fields. -/
 @[stacks 035P "integral_closure_product", ega "II 6.4.7" "integral closure product"]
 theorem integralClosure_fractionRing_algEquiv_pi_quotient
     {A : Type*} [CommRing A] [IsReduced A] (hA : (minimalPrimes A).Finite) :
-    letI : (p : minimalPrimes A) →
-        Algebra A
-          (integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A)))) :=
-      fun p =>
-        ((algebraMap (A ⧸ (p : Ideal A))
-          (integralClosure (A ⧸ (p : Ideal A))
-            (FractionRing (A ⧸ (p : Ideal A))))).comp
-          (Ideal.Quotient.mk (p : Ideal A))).toAlgebra
     Nonempty
       (integralClosure A (FractionRing A) ≃ₐ[A]
         (∀ p : minimalPrimes A,
           integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A))))) := by
   classical
   have : Finite (minimalPrimes A) := hA
-  let (p : minimalPrimes A) : Algebra A
-      (integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A)))) :=
-    algebraOfQuotient (p : Ideal A) _
   obtain ⟨e⟩ := totalFractionRing_algEquiv_pi_fractionRing_quotient hA
   let e' :=
     ((integralClosure A (FractionRing A)).equivMapOfInjective e.toAlgHom e.injective).trans
       (Subalgebra.equivOfEq _ _ (integralClosure_map_algEquiv e))
-  exact ⟨e'.trans ((integralClosurePiEquiv A _).trans
+  exact ⟨e'.trans
+    ((integralClosurePiEquiv A fun p : minimalPrimes A ↦ FractionRing (A ⧸ (p : Ideal A))).trans
     (AlgEquiv.piCongrRight fun p : minimalPrimes A ↦
       integralClosureQuotientEquiv A (FractionRing (A ⧸ (p : Ideal A))) (p : Ideal A)
         (fun _ ↦ rfl) (fun _ ↦ rfl)))⟩

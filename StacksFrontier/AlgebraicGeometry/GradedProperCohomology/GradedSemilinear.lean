@@ -194,8 +194,8 @@ theorem smul_cohomologyIsoPushforward_inv (f' : D.relSpec.left ⟶ Spec (.of B))
   have h := Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward_baseSmul
     (Over.mk f') D.relSpec.hom F' p r
     ((Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom F' p).inv.hom v)
-  rw [moduleIso_hom_inv_apply] at h
-  exact (moduleIso_inv_hom_apply
+  rw [ModuleCat.hom_inv_apply] at h
+  exact (ModuleCat.inv_hom_apply
       (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom F' p) _).symm.trans
     (congrArg (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward
       D.relSpec.hom F' p).inv.hom h)

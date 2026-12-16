@@ -124,13 +124,13 @@ private lemma nilpotent_ker_includeLeft
       rw [hf] at ha
       simpa only [RingHom.mem_ker, RingHom.comp_apply] using ha
     rw [hkerF] at hsa
-    have hmap := Ideal.mem_map_of_mem e.toAlgHom hsa
+    have hmap := Ideal.mem_map_of_mem (e.toAlgHom : A ⊗[R] R →+* A) hsa
     rw [Ideal.map_mapₐ] at hmap
     have he : e.toAlgHom.comp
         (Algebra.TensorProduct.includeRight : R →ₐ[R] A ⊗[R] R) = Algebra.ofId R A := by
       ext
     rw [he] at hmap
-    change a ∈ Ideal.map (Algebra.ofId R A) (RingHom.ker (algebraMap R S))
+    change a ∈ Ideal.map (Algebra.ofId R A : R →+* A) (RingHom.ker (algebraMap R S))
     simpa [s] using hmap
   refine ⟨hsurj', ?_⟩
   obtain ⟨n, hn⟩ := hnil

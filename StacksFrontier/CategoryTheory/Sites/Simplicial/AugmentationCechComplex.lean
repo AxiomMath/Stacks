@@ -97,22 +97,6 @@ open scoped Simplicial
 
 universe v₁ u₁ v₂ u₂ u
 
-namespace SimplexCategory
-
-/-- The first of the two cofaces `⦋0⦌ ⟶ ⦋1⦌` is the vertex `1` of the one-simplex. -/
-theorem δ_zero_eq_const_one : δ (0 : Fin 2) = const ⦋0⦌ ⦋1⦌ 1 := by
-  ext i
-  revert i
-  decide
-
-/-- The second of the two cofaces `⦋0⦌ ⟶ ⦋1⦌` is the vertex `0` of the one-simplex. -/
-theorem δ_one_eq_const_zero : δ (1 : Fin 2) = const ⦋0⦌ ⦋1⦌ 0 := by
-  ext i
-  revert i
-  decide
-
-end SimplexCategory
-
 namespace CategoryTheory.CosimplicialObject
 
 section Preadditive
@@ -139,8 +123,8 @@ theorem objD_zero_eq :
     AlternatingCofaceMapComplex.objD X 0 =
       X.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) - X.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 0) := by
   rw [AlternatingCofaceMapComplex.objD, Fin.sum_univ_two]
-  simp only [CosimplicialObject.δ, SimplexCategory.δ_zero_eq_const_one,
-    SimplexCategory.δ_one_eq_const_zero]
+  simp only [CosimplicialObject.δ, SimplexCategory.δ_zero_eq_const,
+    SimplexCategory.δ_one_eq_const]
   simp [sub_eq_add_neg]
 
 /-- The differential from degree `0` to degree `1` of the alternating-coface complex of a

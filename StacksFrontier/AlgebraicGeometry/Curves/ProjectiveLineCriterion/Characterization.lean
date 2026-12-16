@@ -114,6 +114,7 @@ theorem projectiveLine_tfae_of_degree_one [IsProper f] [IsCurve k f] :
     exact ⟨isIso_globalSections_of_geometricallyIntegral k f, hg, hL⟩
   tfae_have 3 → 1 := by
     rintro ⟨hiso, hg, L, hL, hdeg⟩
+    have := (‹IsCurve k f›).toIsVariety.toIsIntegral
     exact exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one f hdim hg L hdeg
   tfae_have 1 → 4 := by
     rintro ⟨e⟩

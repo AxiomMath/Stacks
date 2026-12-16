@@ -92,26 +92,12 @@ public theorem whiskerLeft_whiskerRight_transfer {A B Z Z' W : M} (f : A ⟶ B) 
   rw [MonoidalCategory.whiskerLeft_comp, Category.assoc, whisker_exchange, tensorHom_def',
     Category.assoc]
 
-/-- Absorbing a left whiskering into the second factor of a tensor product of morphisms. -/
-@[reassoc]
-public theorem whiskerLeft_comp_tensorHom {A B Z Z' W : M} (f : A ⟶ B) (x : Z ⟶ Z') (y : Z' ⟶ W) :
-    (A ◁ x) ≫ (f ⊗ₘ y) = f ⊗ₘ (x ≫ y) := by
-  rw [← MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_comp_tensorHom,
-    Category.id_comp]
-
 /-- Absorbing a right whiskering into the first factor of a tensor product of morphisms. -/
 @[reassoc]
 public theorem whiskerRight_comp_tensorHom {A A' B Z W : M} (x : A ⟶ A') (f : A' ⟶ B)
     (y : Z ⟶ W) : (x ▷ Z) ≫ (f ⊗ₘ y) = (x ≫ f) ⊗ₘ y := by
   rw [← MonoidalCategory.tensorHom_id, MonoidalCategory.tensorHom_comp_tensorHom,
     Category.id_comp]
-
-/-- Absorbing a left whiskering after a tensor product of morphisms. -/
-@[reassoc]
-public theorem tensorHom_comp_whiskerLeft {A B Z Z' W : M} (f : A ⟶ B) (g : Z ⟶ Z')
-    (k : Z' ⟶ W) : (f ⊗ₘ g) ≫ (B ◁ k) = f ⊗ₘ (g ≫ k) := by
-  rw [← MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_comp_tensorHom,
-    Category.comp_id]
 
 /-- A square `b ≫ t ≫ μ = c ≫ p` with `c = c₁ ≫ s`, a square for `s ≫ p`, a naturality square
 in the second slot and factorisations of `r` and `t` combine to
@@ -153,8 +139,9 @@ private theorem assocRight_transfer {S AB A B C A' B' C' BC K NK T S' S'' X Y Y'
   rw [← whiskerRight_comp_tensorHom]
   simp only [Category.assoc]
   rw [MonoidalCategory.associator_naturality_assoc, reassoc_of% hassoc,
-    tensorHom_comp_whiskerLeft_assoc, whiskerLeft_comp_tensorHom_assoc, hmk,
-    ← whiskerLeft_comp_tensorHom]
+    MonoidalCategory.tensorHom_comp_whiskerLeft_assoc,
+    MonoidalCategory.whiskerLeft_comp_tensorHom_assoc, hmk,
+    ← MonoidalCategory.whiskerLeft_comp_tensorHom]
   simp only [Category.assoc]
   rw [reassoc_of% hnat, reassoc_of% hn, hre]
 

@@ -617,8 +617,8 @@ theorem exists_bounded_invariant_compatible_family {κ : Cardinal.{u}}
     intro V a
     obtain V₀ | V₀ | p := a
     · exact fun x ↦ mk_le_of_subsingleton_of_aleph0_le hκ (by rintro y ⟨h1, rfl⟩ z ⟨h2, rfl⟩; rfl)
-    · exact fun y ↦ ((hgresfin V V₀ y).lt_aleph0.le).trans hκ
-    · exact fun n ↦ ((hgαfin p.1 V p.2 n).lt_aleph0.le).trans hκ
+    · exact fun y ↦ ((hgresfin V V₀ y).mk_lt_aleph0.le).trans hκ
+    · exact fun n ↦ ((hgαfin p.1 V p.2 n).mk_lt_aleph0.le).trans hκ
   obtain ⟨T, hTb, hT₀, hTcl⟩ :=
     exists_bounded_closure (fun _ : U.affineOpens ↦ invSrc U R)
       (invGen F gres gα) hκ

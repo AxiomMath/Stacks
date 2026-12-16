@@ -63,13 +63,6 @@ variable {x y z : B}
 
 /-! ### Bicategorical coherence identities -/
 
-/-- A pentagon-style coherence identity for reassociating whiskered composites. -/
-private theorem associator_inv_whiskerRight_associator {a b c d e : B}
-    (p : a ⟶ b) (q : b ⟶ c) (u : c ⟶ d) (gg : d ⟶ e) :
-    (α_ p (q ≫ u) gg).inv ≫ (α_ p q u).inv ▷ gg ≫ (α_ (p ≫ q) u gg).hom
-      = p ◁ (α_ q u gg).hom ≫ (α_ p q (u ≫ gg)).inv := by
-  bicategory
-
 /-- A coherence/naturality identity used to close the compatibility square of a
 composite cone morphism. -/
 private theorem whiskerLeft_associator_naturality {a b c d1 d2 e₁ : B}
@@ -166,7 +159,7 @@ def comp {T S U : TwoCommSq f g} (F : TwoCommSq.PreHom T S) (G : TwoCommSq.PreHo
     -- `whiskerLeftIso` is a plain `def`, so `dsimp` can no longer unfold its `hom`
     -- projection; name the `@[simps]` lemma explicitly.
     simp only [whiskerLeftIso_hom, comp_whiskerRight, whisker_assoc, Category.assoc]
-    rw [reassoc_of% hF, associator_inv_whiskerRight_associator F.hom G.hom U.snd g, reassoc_of% key,
+    rw [reassoc_of% hF, pentagon_inv_inv_hom_hom_inv F.hom G.hom U.snd g, reassoc_of% key,
       whiskerLeft_associator_naturality F.hom G.hom U.fst U.snd f g U.iso.hom]
 
 /-- Two pre-morphisms of cones are **equivalent** when they are related by an invertible

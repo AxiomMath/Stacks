@@ -8,8 +8,8 @@ public import StacksFrontier.CategoryTheory.DifferentialGraded.RightModule.Shift
 The shift `M⟦n⟧` of a right differential graded module replaces the degree-`i` part by the
 degree-`(i + n)` part, so every proof about it has to move a `+ n` past a `+ 1` or a `+ p`:
 the single arithmetic fact `(i + n) + 1 = (i + 1) + n`, and its companion
-`(i + n) + p = (i + p) + n`, occur in essentially every clause. This file names those two
-equalities and the three normalisations of
+`(i + n) + p = (i + p) + n`, occur in essentially every clause. This file names the first (the
+second is core's `Int.add_right_comm`) and the three normalisations of
 `StacksFrontier.CategoryTheory.DifferentialGraded.RightModule.Hom` specialised to them, so that a
 downstream proof cites a lemma instead of re-deriving the arithmetic with `omega` — which
 matters, because two invocations of `omega` do not produce the same proof term and a mismatched
@@ -31,8 +31,8 @@ None; this file only proves lemmas.
 
 ## Main results
 
-* `DGCategory.RightModule.shiftIndex_succ` and `DGCategory.RightModule.shiftIndex_add`: the two
-  reassociations of a degree shift, as named proofs.
+* `DGCategory.RightModule.shiftIndex_succ`: the reassociation of a degree shift past the
+  differential, as a named proof; the one past a degree-`p` morphism is `Int.add_right_comm`.
 * `DGCategory.RightModule.act_d_shift`, `DGCategory.RightModule.app_d_shift` and
   `DGCategory.RightModule.d_app_shift`: the normalisations of `DGCategory.RightModule.act_d`,
   `DGCategory.RightModule.app_d` and `DGCategory.RightModule.d_app` along those
@@ -67,16 +67,12 @@ universe w v u r
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
-/-! ### The two reassociations of a degree shift -/
+/-! ### Reassociating a degree shift -/
 
 /-- The reassociation `(i + n) + 1 = (i + 1) + n`: shifting a degree past the differential.
 Named rather than produced by `omega` at each use, so that the degree proofs of two
 matching clauses are the same term. -/
 theorem shiftIndex_succ (i n : ℤ) : i + n + 1 = i + 1 + n := by omega
-
-/-- The reassociation `(i + n) + p = (i + p) + n`: shifting a degree past a degree-`p`
-morphism or a degree-`p` action. -/
-theorem shiftIndex_add (i n p : ℤ) : i + n + p = i + p + n := by omega
 
 variable (M : RightModule.{w} C)
 
@@ -96,19 +92,14 @@ theorem app_d_shift (φ : HomogeneousMap M N p) {x : C.Obj} {i n j : ℤ}
     app φ h (M.d (shiftIndex_succ i n) a) = app φ h' (M.d rfl a) :=
   app_d φ (shiftIndex_succ i n) h h' a
 
-/-- `DGCategory.RightModule.d_app` along `DGCategory.RightModule.shiftIndex_add`: the
-differential of the value of a homogeneous morphism at a reassociated target degree is its
-value at the canonical one. -/
+/-- `DGCategory.RightModule.d_app` along `Int.add_right_comm`: the differential of the value of
+a homogeneous morphism at a reassociated target degree is its value at the canonical one. -/
 theorem d_app_shift (φ : HomogeneousMap M N p) {x : C.Obj} {i n l : ℤ}
     (h : i + p + n + 1 = l) (h' : i + n + p + 1 = l) (a : M.obj x (i + n)) :
-    N.d h (app φ (shiftIndex_add i n p) a) = N.d h' (app φ rfl a) :=
-  d_app φ (shiftIndex_add i n p) h h' a
+    N.d h (app φ (Int.add_right_comm i n p) a) = N.d h' (app φ rfl a) :=
+  d_app φ (Int.add_right_comm i n p) h h' a
 
 /-! ### Heterogeneous congruences for the differential and the action -/
-
-/-- The value of a dependent function at two equal indices, heterogeneously. -/
-theorem heq_apply_of_eq {ι : Sort*} {β : ι → Sort*} (f : ∀ i, β i) {i j : ι} (h : i = j) :
-    HEq (f i) (f j) := by subst h; rfl
 
 /-- The differential of heterogeneously equal elements at equal degrees agree. -/
 theorem d_heq (M : RightModule.{w} C) {x : C.Obj} {i i' j j' : ℤ} (hi : i = i') (hj : j = j')
@@ -171,9 +162,9 @@ theorem shift_zero (M : RightModule.{w} C) : shift M 0 = M := by
   · funext x i
     exact congrArg (M.obj x) (add_zero i)
   · intro x i
-    exact heq_apply_of_eq (fun t => M.addCommGroup x t) (add_zero i)
+    exact congr_arg_heq (fun t => M.addCommGroup x t) (add_zero i)
   · intro x i
-    exact heq_apply_of_eq (fun t => M.module x t) (add_zero i)
+    exact congr_arg_heq (fun t => M.module x t) (add_zero i)
   · intro x i j h a b hab
     change HEq ((-1 : R) ^ (0 : ℤ).natAbs •
       M.d (show i + 0 + 1 = j + 0 by omega) a) (M.d h b)
@@ -195,9 +186,9 @@ theorem shift_add (M : RightModule.{w} C) (n m : ℤ) :
   · funext x i
     exact congrArg (M.obj x) (e i)
   · intro x i
-    exact heq_apply_of_eq (fun t => M.addCommGroup x t) (e i)
+    exact congr_arg_heq (fun t => M.addCommGroup x t) (e i)
   · intro x i
-    exact heq_apply_of_eq (fun t => M.module x t) (e i)
+    exact congr_arg_heq (fun t => M.module x t) (e i)
   · intro x i j h a b hab
     change HEq ((-1 : R) ^ (n + m).natAbs •
         M.d (show i + (n + m) + 1 = j + (n + m) by omega) a)

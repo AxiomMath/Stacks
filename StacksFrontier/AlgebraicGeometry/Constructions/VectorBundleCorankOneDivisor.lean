@@ -119,7 +119,8 @@ include hS in
 the image `e` of a generator of `Γ(ℒ, V)`, and `e` is a nonzerodivisor of `Sym(Γ(ℱ, V))`. -/
 private theorem ker_symAlgMap_appₗ_eq_span_and_isRegular {r : ℕ} {V : X.Opens} (hV : IsAffineOpen V)
     (bL : Module.Basis (Fin 1) Γ(X, V) Γ(L, V)) (bQ : Module.Basis (Fin r) Γ(X, V) Γ(Q, V)) :
-    RingHom.ker (SymPow.symAlgMap (Stacks.AlgebraicGeometry.QcohLimits.appₗ b V)) =
+    RingHom.ker (SymPow.symAlgMap (Stacks.AlgebraicGeometry.QcohLimits.appₗ b V) :
+        SymmetricAlgebra Γ(X, V) Γ(F, V) →+* SymmetricAlgebra Γ(X, V) Γ(Q, V)) =
         Ideal.span {SymmetricAlgebra.ι Γ(X, V) Γ(F, V) (a.app V (bL 0))} ∧
       IsRegular (SymmetricAlgebra.ι Γ(X, V) Γ(F, V) (a.app V (bL 0))) := by
   have : Epi b := hS.epi_g
@@ -163,7 +164,8 @@ private theorem ker_symAlgMap_appₗ_eq_span_and_isRegular {r : ℕ} {V : X.Open
 generator of the kernel of `Sym(Γ(b))`. -/
 private theorem ideal_ker_vectorBundleMap_eq_span [Epi b] {V : X.Opens} (hV : IsAffineOpen V)
     {s : SymmetricAlgebra Γ(X, V) Γ(F, V)}
-    (hs : RingHom.ker (SymPow.symAlgMap (Stacks.AlgebraicGeometry.QcohLimits.appₗ b V)) =
+    (hs : RingHom.ker (SymPow.symAlgMap (Stacks.AlgebraicGeometry.QcohLimits.appₗ b V) :
+        SymmetricAlgebra Γ(X, V) Γ(F, V) →+* SymmetricAlgebra Γ(X, V) Γ(Q, V)) =
       Ideal.span {s}) :
     (vectorBundleMap X b).left.ker.ideal
         ⟨vectorBundleToBase X F ⁻¹ᵁ V, isAffineOpen_preimage_vectorBundleToBase X F ⟨V, hV⟩⟩ =
@@ -197,7 +199,8 @@ private theorem ideal_ker_vectorBundleMap_eq_span [Epi b] {V : X.Opens} (hV : Is
     exact (vectorBundleSections_bijective Q hV).1.eq_iff
   have hk' : SymPow.symAlgMap (Stacks.AlgebraicGeometry.QcohLimits.appₗ b V) t = 0 ↔
       t ∈ Ideal.span {s} := by
-    rw [← hs, RingHom.mem_ker]
+    rw [← hs]
+    exact RingHom.mem_ker.symm
   rw [hz, hk', Ideal.mem_span_singleton, Ideal.mem_span_singleton]
   change _ ↔ θF s ∣ θF t
   exact ⟨map_dvd θF, fun h => by simpa using map_dvd θF.symm h⟩

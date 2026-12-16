@@ -36,12 +36,16 @@ namespace Stacks.Zeta
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
   [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 omit [IsAlgClosed Ω] in
 /-- The divisor of a product of nonzero rational functions is the sum of their divisors. -/
 theorem divOf_mul {f f' : C.functionField} (hf : f ≠ 0) (hf' : f' ≠ 0) :
     divOf g (mul_ne_zero hf hf') = divOf g hf + divOf g hf' := by
   ext x
-  simp only [divOf_apply, Finsupp.coe_add, Pi.add_apply, Scheme.ord_mul hf hf']
+  simp only [divOf_apply, FunLike.coe_add, Pi.add_apply, Scheme.ord_mul hf hf']
 
 omit [IsAlgClosed Ω] in
 /-- A nonzero constant function has zero divisor. -/
@@ -50,7 +54,7 @@ theorem divOf_algebraMap {c : Ω} (hc : c ≠ 0) :
     divOf g ((map_ne_zero_iff _ (algebraMap Ω C.functionField).injective).2 hc) = 0 := by
   let := ffAlg g
   ext x
-  rw [divOf_apply, ord_algebraMap_const g hc x, Finsupp.coe_zero, Pi.zero_apply]
+  rw [divOf_apply, ord_algebraMap_const g hc x, FunLike.coe_zero, Pi.zero_apply]
 
 /-- **Two functions with the same divisor differ by a nonzero constant.** -/
 theorem exists_eq_smul_of_divOf_eq {f f' : C.functionField} (hf : f ≠ 0) (hf' : f' ≠ 0)
@@ -154,7 +158,7 @@ theorem natCard_stableDivisors_mul (c : Stacks.Picard.ofScheme C)
       (by rw [map_sub, hcE, sub_self])
     have hfV : f ∈ V := (mem_rrSpace g).2 (Or.inr fun y => by
       have := congrArg (fun F : ClosedPoint C →₀ ℤ => F y) hfE
-      simp only [divOf_apply, Finsupp.coe_sub, Pi.sub_apply] at this
+      simp only [divOf_apply, FunLike.coe_sub, Pi.sub_apply] at this
       have := hE y
       omega)
     have hv : (⟨f, hfV⟩ : V) ≠ 0 := fun h => hf (congrArg Subtype.val h)

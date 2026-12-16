@@ -33,6 +33,10 @@ universe u
 
 namespace Stacks.Intersection.RationalEquivalenceProduct
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 open scoped Classical in
 /-- **The degeneration of the cone.** In the situation above, the restriction to `Y`
 of `C · X̄` is `∑_{e ∈ S} b(e) [E_{e,0}]_s` for points `e` of `Y × ℙ¹` of dimension `s + 1` whose

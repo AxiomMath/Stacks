@@ -375,7 +375,7 @@ private noncomputable def quotientFunctionHom (k : Type u) [CommRing k]
 /-- The prime of the function ring consisting of the functions vanishing at a given point. -/
 private def evalSpectrum (k : Type u) [Field k]
     (T : Type v) [TopologicalSpace T] (t : T) : PrimeSpectrum (LocallyConstant T k) :=
-  PrimeSpectrum.comap (LocallyConstant.evalₐ k t).toRingHom ⟨⊥, inferInstance⟩
+  PrimeSpectrum.comap (FunLike.evalRingHom (LocallyConstant T k) t) ⟨⊥, inferInstance⟩
 
 private theorem mem_evalSpectrum (k : Type u) [Field k]
     (T : Type v) [TopologicalSpace T] (t : T) (f : LocallyConstant T k) :

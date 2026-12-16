@@ -189,8 +189,10 @@ private theorem irrelevant_le_map_of_zA {F : Type} [Field F] (φ : grading →+*
   rw [Ideal.span_le]
   rintro _ ⟨l, rfl⟩
   fin_cases l
-  · simpa [hi] using Ideal.mem_map_of_mem φ (zA_mem_irrelevant i)
-  · simpa [hj] using Ideal.mem_map_of_mem φ (zA_mem_irrelevant j)
+  · simpa [hi] using Ideal.mem_map_of_mem (φ : A →+* MvPolynomial (Fin (1 + 1)) F)
+      (HomogeneousIdeal.mem_iff.mpr (zA_mem_irrelevant i))
+  · simpa [hj] using Ideal.mem_map_of_mem (φ : A →+* MvPolynomial (Fin (1 + 1)) F)
+      (HomogeneousIdeal.mem_iff.mpr (zA_mem_irrelevant j))
 
 /-- The irrelevant ideal of `k[a, b]` is contained in the image under `φC₁` of the
 irrelevant ideal of `A`. -/

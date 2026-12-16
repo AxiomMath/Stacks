@@ -267,7 +267,7 @@ private theorem coefficientIdeal_baseChange_le {R S A : Type u} [CommRing R] [Co
     [CommRing A] [Algebra R S] [Algebra R A] [Module.Projective R S] (J : Ideal S) (I : Ideal R)
     (hcontent : ∀ K : Ideal R, J ≤ Ideal.map (algebraMap R S) K ↔ I ≤ K) (K : Ideal A)
     (hJ : Ideal.map (algebraMap S (S ⊗[R] A)) J ≤
-      Ideal.map Algebra.TensorProduct.includeRight K) :
+      Ideal.map (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A) K) :
     Ideal.map (algebraMap R A) I ≤ K := by
   classical
   let B := S ⊗[R] A
@@ -281,7 +281,7 @@ private theorem coefficientIdeal_baseChange_le {R S A : Type u} [CommRing R] [Co
   let K₀ : Ideal R := Ideal.comap (algebraMap R A) K
   refine Ideal.map_le_iff_le_comap.mpr ((hcontent K₀).1 fun j hj ↦ ?_)
   have hcoeff (i) : (s j) i ∈ K₀ := by
-    let φ : S →ₗ[R] R := (Finsupp.lapply i).comp s
+    let φ : S →ₗ[R] R := (FunLike.evalLinearMap R (S →₀ R) i).comp s
     let Φ : B →ₗ[A] A :=
       (TensorProduct.AlgebraTensorModule.rid R A A).toLinearMap.comp
         ((φ.baseChange A).comp eAB.symm.toLinearMap)
@@ -300,7 +300,7 @@ private theorem coefficientIdeal_baseChange_le {R S A : Type u} [CommRing R] [Co
       change (TensorProduct.AlgebraTensorModule.rid R A A)
         ((φ.baseChange A) (eAB.symm (algebraMap S B j))) = _
       rw [he, LinearMap.baseChange_tmul]
-      simp [φ, Finsupp.lapply_apply, Algebra.smul_def]
+      simp [φ, FunLike.evalLinearMap_apply, Algebra.smul_def]
     change algebraMap R A ((s j) i) ∈ K
     rw [← hΦj]
     exact hΦK _ hjB
@@ -810,7 +810,7 @@ theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis_of_projective
         let M' := N ⧸ Submodule.torsion' S' N
           (Submonoid.powers (algebraMap S S' (algebraMap R S a)))
         ∀ (p' : Ideal R') (_hp' : p'.IsPrime), ∃ g : S',
-          g ∉ Ideal.map Algebra.TensorProduct.includeRight p' ∧
+          g ∉ Ideal.map (Algebra.TensorProduct.includeRight : R' →ₐ[R] S') p' ∧
           Nonempty
             (LocalizedModule (Submonoid.powers g) M' ≃ₗ[Localization.Away g]
               (Fin r → Localization.Away g)) := by
@@ -1091,7 +1091,7 @@ theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis_of_good_halves
         let M' := N ⧸ Submodule.torsion' S' N
           (Submonoid.powers (algebraMap S S' (algebraMap R S a)))
         ∀ (p' : Ideal R') (_hp' : p'.IsPrime), ∃ g : S',
-          g ∉ Ideal.map Algebra.TensorProduct.includeRight p' ∧
+          g ∉ Ideal.map (Algebra.TensorProduct.includeRight : R' →ₐ[R] S') p' ∧
           Nonempty
             (LocalizedModule (Submonoid.powers g) M' ≃ₗ[Localization.Away g]
               (Fin r → Localization.Away g)) := by

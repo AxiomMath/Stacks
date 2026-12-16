@@ -91,7 +91,8 @@ theorem over_eq_toSpecΓ_comp :
 
 variable (hL : Stacks.Ample.IsAmple X L) (C : WeierstrassCurve k)
   (φ : MvPolynomial (Fin 3) k →ₐ[k] sectionRing L)
-  (hker : RingHom.ker φ = Ideal.span {C.toProjective.polynomial})
+  (hker : RingHom.ker (φ : MvPolynomial (Fin 3) k →+* sectionRing L) =
+    Ideal.span {C.toProjective.polynomial})
   (hv : ∀ i, φ (MvPolynomial.X i) ∈ Stacks.AmpleFiniteAvoidance.grading L 1)
   (hsurj : Function.Surjective φ)
 

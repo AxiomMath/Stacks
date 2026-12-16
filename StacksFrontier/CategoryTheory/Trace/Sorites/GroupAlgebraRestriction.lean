@@ -13,8 +13,8 @@ public import Mathlib.LinearAlgebra.StdBasis
 Let `Λ` be a ring, `G` a finite group and `H` a subgroup of `G`.  Choosing a system of
 representatives for the orbits of left multiplication by `H` exhibits `Λ[G]` as a direct
 summand of a free `Λ[H]`-module, so `Λ[G]` is projective over `Λ[H]`.  Projectivity then
-descends along the tower `Λ[H] ⊆ Λ[G]`: a module projective over `Λ[G]` stays projective
-after restricting scalars to `Λ[H]`.
+descends along the tower `Λ[H] ⊆ Λ[G]` by Mathlib's `Module.Projective.trans`: a module
+projective over `Λ[G]` stays projective after restricting scalars to `Λ[H]`.
 
 ## Main definitions
 
@@ -25,9 +25,6 @@ after restricting scalars to `Λ[H]`.
 
 * `Module.Projective.finsupp`: finitely supported functions into a projective module form a
   projective module.
-* `Module.Projective.trans_of_isScalarTower`: projectivity descends along a tower of rings
-  whose larger ring is projective over the smaller.  Unlike `Module.Projective.trans` this
-  needs no commutativity and no algebra structure, only a scalar tower.
 * `MonoidAlgebra.projective_restrictScalars_subgroup`: the group algebra of a finite group is
   projective over the group algebra of a subgroup.
 -/
@@ -46,17 +43,6 @@ theorem finsupp (ι : Type*) [Module.Projective R S] : Module.Projective R (ι �
   have : Module.Projective R (DirectSum ι fun _ : ι => S) :=
     Module.Projective.directSum_iff.2 fun _ => inferInstance
   exact Module.Projective.of_equiv' (finsuppLEquivDirectSum R S ι).symm
-
-/-- Projectivity descends along a tower of rings: if `M` is projective over `S` and `S` is
-projective over `R`, then `M` is projective over `R`. -/
-theorem trans_of_isScalarTower (M : Type*) [AddCommMonoid M] [Module S M] [Module R M]
-    [IsScalarTower R S S] [IsScalarTower R S M]
-    [Module.Projective S M] [Module.Projective R S] : Module.Projective R M := by
-  obtain ⟨s, hs⟩ := ‹Module.Projective S M›
-  have : Module.Projective R (M →₀ S) := finsupp R S M
-  exact Module.Projective.of_split (LinearMap.restrictScalars R s)
-    (LinearMap.restrictScalars R (Finsupp.linearCombination S (id : M → M)))
-    (LinearMap.ext fun m => hs m)
 
 end Module.Projective
 

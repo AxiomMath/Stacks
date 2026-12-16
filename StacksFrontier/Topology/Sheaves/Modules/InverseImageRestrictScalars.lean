@@ -183,7 +183,6 @@ noncomputable def inverseImageStalkHom (O : TopCat.Sheaf CommRingCat.{u} X)
       (inverseImageModule f O N).val.presheaf y
 
 section
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 /-- The map on stalks `M_{f y} ⟶ (f⁻¹M)_y` carries the germ at `f y` of a section `m` of `M`
 over `U` to the germ at `y` of the inverse-image section of `m` over `f⁻¹U`. -/

@@ -840,7 +840,7 @@ private theorem jointlyMono_overPost_map
     JointlyMono₂ ((Over.post (X := site.obj hS) site.inclusion).map ts)
       ((Over.post (X := site.obj hS) site.inclusion).map ss) := by
   let : Mono (prod.lift ts ss) := mono_prodLift_of_jointlyMono ts ss
-  have hmL : Mono ((prod.lift ts ss).left) := mono_left_of_mono_over _
+  have hmL : Mono ((prod.lift ts ss).left) := Over.mono_left_of_mono _
   have hmS : Mono (site.inclusion.map ((prod.lift ts ss).left)) :=
     mono_map_of_preservesPullback site.inclusion _
   have hcomp : ∀ (c : (Us ⨯ Us : AlgebraicGeometry.BigFppfOver site S hS) ⟶ Us)

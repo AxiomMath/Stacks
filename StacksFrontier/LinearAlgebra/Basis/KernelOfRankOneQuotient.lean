@@ -48,9 +48,9 @@ theorem exists_basis_of_ker (f : Module.Basis (ι ⊕ Unit) R P) (u : P →ₗ[R
     intro g hg i
     have h := congrArg (fun p => f.repr p (.inl i)) hg
     simp only [Function.comp_apply, hk, map_sum, map_smul, map_sub, Basis.repr_self,
-      Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, Finsupp.coe_sub,
+      FunLike.coe_sum, Finset.sum_apply, smul_apply, FunLike.coe_sub,
       Pi.sub_apply, Finsupp.single_apply, reduceCtorEq, ite_false, smul_eq_mul, mul_zero,
-      zero_sub, Sum.inl.injEq, map_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+      zero_sub, Sum.inl.injEq, map_zero, FunLike.coe_zero, Pi.zero_apply] at h
     simpa [Finset.sum_ite_eq'] using h
   have hsp : ⊤ ≤ Submodule.span R (Set.range k) := by
     intro x _

@@ -354,7 +354,7 @@ theorem isAdicComplete_of_le_of_fg_of_isAdicComplete
   have mono : ∀ (K L : Ideal A), K ≤ L → ∀ n,
       (K ^ n • (⊤ : Submodule A M)) ≤ (L ^ n • (⊤ : Submodule A M)) := by
     intro K L h n
-    exact Submodule.smul_mono (pow_le_pow_left' h n) le_rfl
+    exact Submodule.smul_mono (pow_le_pow_left h n) le_rfl
   rw [isAdicComplete_iff]
   refine ⟨⟨?_⟩, ⟨?_⟩⟩
   · intro x hx
@@ -485,7 +485,7 @@ theorem incl {R : Type*} [CommRing R] (I J : Ideal R)
     {c : ℕ} (hIJ : I ^ c ≤ J)
     (M : Type*) [AddCommGroup M] [Module R M] (n : ℕ) :
     (I ^ (c * n)) • (⊤ : Submodule R M) ≤ (J ^ n) • ⊤ :=
-  Submodule.smul_mono (by rw [pow_mul]; exact pow_le_pow_left' hIJ n) le_rfl
+  Submodule.smul_mono (by rw [pow_mul]; exact pow_le_pow_left hIJ n) le_rfl
 
 /-- The comparison `R`-linear map `M^_I → M^_J` induced by `I^c ⊆ J`: at level
 `n` we take the level-`c*n` component of the `I`-adic completion and push it

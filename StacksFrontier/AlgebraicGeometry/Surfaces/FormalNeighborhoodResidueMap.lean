@@ -45,7 +45,7 @@ public def formalNeighborhoodResidue (e : projectiveLineProj k ≅ D.subscheme) 
     formalNeighborhoodRing D →+* k :=
   (sectionsSubschemeRingEquivOfIso (D ^ 1) k
       (e ≪≫ (eqToIso (congrArg (fun J : X.IdealSheafData => J.subscheme)
-        (pow_one D))).symm)).toRingHom.comp
+        (pow_one D))).symm) : Γ((D ^ 1).subscheme, ⊤) →+* k).comp
     (formalNeighborhoodProjection D 0)
 
 /-- **The residue map is surjective** when the projection to the first thickening is, being that

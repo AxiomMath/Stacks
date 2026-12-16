@@ -55,7 +55,7 @@ theorem formallyUnramified_of_flat_lmul (A : Type u) (B : Type v)
   have hf : Function.Surjective f := fun b => ⟨1 ⊗ₜ[A] b, by simp [f]⟩
   have hflat : Module.Flat (B ⊗[A] B) B := by
     simpa [RingHom.Flat, f] using h
-  have hpure : (RingHom.ker f).Pure := Module.Flat.of_linearEquiv
+  have hpure : (KaehlerDifferential.ideal A B).Pure := Module.Flat.of_linearEquiv
     (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId (B ⊗[A] B) B) hf).toLinearEquiv
   exact ⟨(Ideal.cotangent_subsingleton_iff _).mpr (Ideal.isIdempotentElem_of_pure _)⟩
 

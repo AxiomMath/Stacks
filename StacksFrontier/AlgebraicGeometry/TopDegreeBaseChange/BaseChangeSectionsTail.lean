@@ -4738,11 +4738,6 @@ end OpenSections
 
 /-! ### The `ψ` side as the ordinary unit followed by a tail -/
 
-/-- **The first factor of a composite substituted.** At variables of an abstract category. -/
-private theorem comp_congr_left {C : Type*} [Category* C] {A B D : C} {a a' : A ⟶ B}
-    (ha : a = a') (b : B ⟶ D) : a ≫ b = a' ≫ b := by
-  rw [ha]
-
 /-- **A head factor shifted across a reassociation.** At variables of an abstract category. -/
 private theorem assoc_shift {C : Type*} [Category* C] {A B D E T : C} (a : A ⟶ B) (b : B ⟶ D)
     (c : D ⟶ E) (d : E ⟶ T) : (a ≫ b) ≫ c ≫ d = (a ≫ b ≫ c) ≫ d := by
@@ -4873,7 +4868,7 @@ theorem psi_side_eq_sections_unit_comp_tail
                     Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
                       ((Scheme.Modules.pullback h').obj F'), W)) := by
   refine (assoc_shift _ _ _ _).trans ?_
-  refine (comp_congr_left
+  refine (eq_whisker
     (affineOpenCohomologyIsoSectionsOf_inv_comp_restrictBase_comp S F' (V := V) _ _) _).trans ?_
   refine (map_arg_congr (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom) _
     (sections_pullbackMap_eq_unit_comp_tail S F' h' f'' h hsq hWV hr) _ _ _).trans ?_

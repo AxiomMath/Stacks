@@ -61,12 +61,12 @@ public def conjRestrictScalarsCoords : (Fin m → E) →ₗ[ℚ_[ℓ]] (Fin (m *
     rw [← Matrix.mulVec_add]
     congr 1
     funext p
-    simp only [restrictScalarsCoords, Pi.add_apply, map_add, Finsupp.add_apply]
+    simp only [restrictScalarsCoords, Pi.add_apply, map_add, add_apply]
   map_smul' c x := by
     rw [RingHom.id_apply, ← Matrix.mulVec_smul]
     congr 1
     funext p
-    simp only [restrictScalarsCoords, Pi.smul_apply, map_smul, Finsupp.smul_apply]
+    simp only [restrictScalarsCoords, Pi.smul_apply, map_smul, smul_apply]
 
 /-- `conjRestrictScalarsCoords b P x` is `P⁻¹` applied to the `b`-coordinates of `x`. -/
 public theorem conjRestrictScalarsCoords_apply (x : Fin m → E) :
@@ -107,9 +107,8 @@ private theorem square_paste {C : Type*} [Category* C] {a b c a' b' c' : C} (x :
     (h₁ : x ≫ s' = s ≫ y) (h₂ : y ≫ t' = t ≫ z) : x ≫ (s' ≫ t') = (s ≫ t) ≫ z := by
   rw [← Category.assoc, h₁, Category.assoc, h₂, Category.assoc]
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
-set_option maxHeartbeats 800000 in
 -- one long proof assembling the three inputs over many local instances and derived categories
 /-- **The local invariants inject into `H¹_c`** (Weil II 1.8, `H⁰_loc ⊆ H¹_c`), from
 `H⁰_c(W_k̄, j_* G) = 0` on an affine curve, the embedding of the stalk at a closed point of the

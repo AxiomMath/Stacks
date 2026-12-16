@@ -132,7 +132,7 @@ theorem smoothAt_zeroScheme_of_notMem_maximalSqSmul {k : Type u} [Field k] (s : 
 
 /-- **The Jacobian criterion over a perfect field**, with no separability side condition: over a
 perfect field every residue field extension is separable
-(`Algebra.isTranscendentalSeparable_of_perfectField`). This is the situation of the proof of
+(`instIsTranscendentalSeparableOfPerfectField`). This is the situation of the proof of
 [Stacks, Tag 0FD6] after the base field has been enlarged to an algebraic closure, an
 algebraically closed field being perfect.
 
@@ -155,8 +155,7 @@ theorem smoothAt_zeroScheme_of_notMem_maximalSqSmul_of_perfectField {k : Type u}
   let : Algebra k ((zeroScheme X L (s.eval (op ⊤))).subscheme.residueField z) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
       (zeroScheme X L (s.eval (op ⊤))).subscheme.Γevaluation z).hom.toAlgebra
-  exact smoothAt_zeroScheme_of_notMem_maximalSqSmul L s g z hs
-    (Algebra.isTranscendentalSeparable_of_perfectField k _)
+  exact smoothAt_zeroScheme_of_notMem_maximalSqSmul L s g z hs inferInstance
 
 /-- **The Jacobian criterion over an algebraically closed field**, with no separability side
 condition: over a perfect field every residue field extension is separable, and an

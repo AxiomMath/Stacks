@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Sheafification of presheaves of `Λ`-modules on the slices of the small model of the small
 étale site, at the module universe `u + 1`. -/

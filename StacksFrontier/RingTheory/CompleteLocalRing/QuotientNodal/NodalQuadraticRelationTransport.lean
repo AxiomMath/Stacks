@@ -76,7 +76,7 @@ theorem hasNodalQuadraticRelation_of_ker_le_sq
       ((ResidueField.map (algebraMap A B)).injective (by rw [hzero, map_zero]))
   · have hmap : Ideal.map (algebraMap A B) (maximalIdeal A ^ 3) ≤ maximalIdeal B ^ 3 := by
       rw [Ideal.map_pow]
-      exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.2
+      exact pow_le_pow_left (Ideal.map_le_iff_le_comap.2
         (le_of_eq (maximalIdeal_comap (algebraMap A B)).symm)) 3
     refine hmap ?_
     simpa using Ideal.mem_map_of_mem (algebraMap A B) hm

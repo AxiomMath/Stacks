@@ -97,9 +97,8 @@ private theorem exists_smul_cotangentMk_eq_sum_of_isStrictlyStandardFor {a : A}
   have hb' : ∑ i, b i * P.f (Fin.castLE hcm i) = x := hb
   have hm : eG (u * P.f k - ∑ i, b i * P.f (Fin.castLE hcm i)) ∈
       Q.toGenerators.toExtension.ker ^ 2 := by
-    rw [← generatorsToExtensionRingEquiv_map_ker, ← Ideal.map_pow]
-    refine Ideal.mem_map_of_mem eG ?_
-    rw [ker_toAlgebraPresentation, hb', ← hxy, add_sub_cancel_left]
+    rw [← generatorsToExtensionRingEquiv_map_ker, ← Ideal.map_pow, Ideal.apply_mem_of_equiv_iff,
+      ker_toAlgebraPresentation, hb', ← hxy, add_sub_cancel_left]
     exact hy
   have hua : algebraMap Q.toExtension.Ring A (eG u) = a := by
     rw [generatorsToExtensionRingEquiv_algebraMap]
@@ -107,7 +106,7 @@ private theorem exists_smul_cotangentMk_eq_sum_of_isStrictlyStandardFor {a : A}
     rw [aeval_toAlgebraPresentation, hu]
   have hfE (j : Fin P.m) : eG (P.f j) ∈ Q.toGenerators.toExtension.ker := by
     rw [← generatorsToExtensionRingEquiv_map_ker]
-    exact Ideal.mem_map_of_mem eG (Q.relation_mem_ker j)
+    exact Ideal.apply_mem_of_equiv_iff.mpr (Q.relation_mem_ker j)
   have hd (j : Fin P.m) : Algebra.Extension.Cotangent.mk
       (P := Q.toGenerators.toExtension) ⟨P.f j, Q.relation_mem_ker j⟩ =
       Algebra.Extension.Cotangent.mk ⟨eG (P.f j), hfE j⟩ :=

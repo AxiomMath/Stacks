@@ -351,7 +351,7 @@ public theorem coeff_mem_evenPart_of_mem_positiveEvenPart {d : ℕ} (hdeven : Ev
         simp [hy']
   | zero => simp
   | add y z _ _ ih ih' =>
-      rw [coeff_add, Finsupp.add_apply]
+      rw [coeff_add, add_apply]
       exact Submodule.add_mem _ ih ih'
 
 /-- The constant coefficient of an element of the positive even part of `A⟨T⟩` is positive
@@ -366,7 +366,7 @@ public theorem coeff_zero_mem_positiveEvenPart {d : ℕ}
       simpa using h
   | zero => simp
   | add y z _ _ ih ih' =>
-      rw [coeff_add, Finsupp.add_apply]
+      rw [coeff_add, add_apply]
       exact Submodule.add_mem _ ih ih'
 
 /-- The positive even part of `A⟨T⟩` described coefficientwise: a divided-power polynomial is

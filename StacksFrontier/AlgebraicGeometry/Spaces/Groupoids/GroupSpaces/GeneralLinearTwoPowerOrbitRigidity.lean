@@ -165,6 +165,8 @@ private theorem hasEtaleLocalProperty_isReduced_generalLinearTwoPower :
     HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk
       (generalLinearTwoPowerFunctor k B hk m) (fun W : Scheme.{u} => IsReduced W) :=
   let := isVariety_generalLinearTwoPowerSiteObject k B hk m
+  have : IsIntegral ((BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).obj
+      (generalLinearTwoPowerSiteObject k B hk m)) := this.toIsIntegral
   hasEtaleLocalProperty_of_representable B (Spec (CommRingCat.of k)) hk _ _
     (generalLinearTwoPowerSiteObject k B hk m) (Iso.refl _) inferInstance
 
@@ -195,6 +197,8 @@ theorem comp_orbitMap_eq_of_eq_on_openSubspace
     generalLinearTwoPowerOrbitMap k B hk m x ≫ f =
       generalLinearTwoPowerOrbitMap k B hk m y ≫ f := by
   let := isVariety_generalLinearTwoPowerSiteObject k B hk m
+  have : IsIntegral ((BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).obj
+      (generalLinearTwoPowerSiteObject k B hk m)) := this.toIsIntegral
   have hopen : IsOpen (Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι)) :=
     isOpen_range_pointsMap_of_isOpenImmersion B (Spec (CommRingCat.of k)) hk U.ι hU.2
   have hdense := dense_setOf_exists_rationalPoint_notMem B k hk

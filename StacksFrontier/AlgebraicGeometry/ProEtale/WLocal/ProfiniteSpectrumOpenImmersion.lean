@@ -85,7 +85,7 @@ theorem primeSpectrum_isProfinite_of_forall_exists_isOpenImmersion
     rw [hcomap, hcomap]
     dsimp only
     rw [hPq, hPq']
-    exact hinc _ _ (Ideal.comap_isPrime _ q) (Ideal.comap_isPrime _ q') (Ideal.comap_mono hle)
+    exact hinc _ _ (Ideal.comap_isPrime q _) (Ideal.comap_isPrime q' _) (Ideal.comap_mono hle)
   have hPP : q.map (algebraMap B L) = q'.map (algebraMap B L) :=
     congrArg PrimeSpectrum.asIdeal hpt
   rw [← hPq, ← hPq', hPP]

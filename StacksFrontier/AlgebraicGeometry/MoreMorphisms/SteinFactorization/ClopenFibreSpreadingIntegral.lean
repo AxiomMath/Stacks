@@ -354,7 +354,7 @@ theorem exists_etaleNeighborhood_isClopen_of_isProper_of_isAffine {X S : Scheme.
   let g := f.toNormalization
   let π := f.fromNormalization
   have hgπ : g ≫ π = f := Scheme.Hom.toNormalization_fromNormalization f
-  have : IsIntegralHom π := isIntegralHom_fromNormalization f
+  have : IsIntegralHom π := Scheme.Hom.instIsIntegralHomFromNormalization f
   have : IsProper g := isProper_toNormalization f
   have : GeometricallyConnected g := geometricallyConnected_toNormalization_of_isProper f
   have hgs : Function.Surjective g := (surjective_toNormalization f).surj

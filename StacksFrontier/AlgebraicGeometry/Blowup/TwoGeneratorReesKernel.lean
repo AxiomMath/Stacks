@@ -61,8 +61,8 @@ private theorem exists_isHomogeneous_eq_C_mul_X_pow_add_X_mul {n : ℕ}
   have hmod : r.modMonomial (Finsupp.single 0 1) = 0 := by
     ext d
     by_cases hle : Finsupp.single (0 : Fin 2) 1 ≤ d
-    · rw [coeff_modMonomial_of_le _ hle, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
-    · rw [coeff_modMonomial_of_not_le _ hle, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    · rw [coeff_modMonomial_of_le _ hle, AddMonoidAlgebra.coeff_zero, zero_apply]
+    · rw [coeff_modMonomial_of_not_le _ hle, AddMonoidAlgebra.coeff_zero, zero_apply]
       have hd0 : d 0 = 0 := by
         by_contra hne
         exact hle (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hne))
@@ -186,7 +186,7 @@ private theorem eval_homogeneousComponent_eq_zero_of_mem_ker {p : MvPolynomial (
     have h0 := congrArg (fun r : Polynomial A => r.coeff k) hcoe
     simp only [ZeroMemClass.coe_zero, Polynomial.coeff_zero, Polynomial.finsetSum_coeff,
       Polynomial.coeff_monomial_apply] at h0
-    rw [Finset.sum_ite_eq' (Finset.range (p.totalDegree + 1)) k
+    rw [Finset.sum_ite_eq (Finset.range (p.totalDegree + 1)) k
       (fun m => eval (centerGens A f₁ f₂) (homogeneousComponent m p))] at h0
     rw [ite_eq_left (Finset.mem_range.mpr (by omega))] at h0
     exact h0.symm

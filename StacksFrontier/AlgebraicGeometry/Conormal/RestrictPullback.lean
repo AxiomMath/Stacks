@@ -248,8 +248,19 @@ def moduleRestrictAdjunction :
     moduleRestrict X U ⊣ modulePushforward (X.ofRestrict U.isOpenEmbedding) :=
   SheafOfModules.pushforwardPushforwardAdj (restrictOpensAdjunction X U) (moduleRestrictData X U)
     (structureSheafHom (X.ofRestrict U.isOpenEmbedding))
-    (counit_whiskerRight_eq_structureSheafHom_ofRestrict X U)
-    (moduleRestrictData_whiskerLeft_structureSheafHom_comp X U)
+    (by
+      ext T : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardIdHom_hom,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom]
+      exact congrArg (fun t => NatTrans.app t T)
+        (counit_whiskerRight_eq_structureSheafHom_ofRestrict X U))
+    (by
+      ext T : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardCompHom_hom,
+        SheafOfModules.pushforwardIdHom_hom, Functor.sheafPushforwardContinuousNatTrans_app_hom,
+        PresheafOfModules.pushforwardIdHom_app]
+      exact congrArg (fun t => NatTrans.app t T)
+        (moduleRestrictData_whiskerLeft_structureSheafHom_comp X U))
 
 /-- **The unit of `(-)|_U ⊣ (ι_U)_*` on sections.** For a section of `M` over an open `A` of
 `X` it is restriction to `ι_U(ι_U⁻¹A)`, the largest open of `A` lying in `U`. -/

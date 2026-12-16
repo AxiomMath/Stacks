@@ -44,7 +44,7 @@ universe u w
 
 namespace Stacks.EtaleCohomology.LevelChange
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ} [NeZero m]
 

@@ -167,6 +167,7 @@ theorem exists_galoisCover_of_one_lt [IsCurve k f] [IsAffine X] (x : Spec (.of k
   let : Algebra k E := ((algebraMap K E).comp (algebraMap k K)).toAlgebra
   have : IsScalarTower k K E := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : IsScalarTower k k E := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : IrreducibleSpace X := inferInstance
   have : ConnectedSpace X :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ X).isConnected

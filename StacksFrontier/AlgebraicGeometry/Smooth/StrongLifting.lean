@@ -154,7 +154,7 @@ theorem strongLifting_specMap {R A : CommRingCat.{u}} {ψ : R ⟶ A} (hψ : Ring
   let aA : A →ₐ[R] A' := { a.hom with commutes' := fun r => congrArg (fun k => k.hom r) hcomm }
   let φA : R' →ₐ[R] A' := { φ.hom with commutes' := fun _ => rfl }
   have hφA : Function.Surjective φA := hφ
-  obtain ⟨f₀, hf₀⟩ := main_theorem07K4 R A R' (RingHom.ker φA) hnil
+  obtain ⟨f₀, hf₀⟩ := main_theorem07K4 R A R' (RingHom.ker (φA : R' →+* A')) hnil
     ((Ideal.quotientKerAlgEquivOfSurjective hφA).symm.toAlgHom.comp aA)
   refine ⟨Spec.map (CommRingCat.ofHom f₀.toRingHom), ?_, ?_⟩
   · rw [← Spec.map_comp, Spec.map_inj]
@@ -162,7 +162,7 @@ theorem strongLifting_specMap {R A : CommRingCat.{u}} {ψ : R ⟶ A} (hψ : Ring
     exact f₀.commutes r
   · rw [← Spec.map_comp, Spec.map_inj]
     ext x
-    have hx : Ideal.Quotient.mk (RingHom.ker φA) (f₀ x)
+    have hx : Ideal.Quotient.mk (RingHom.ker (φA : R' →+* A')) (f₀ x)
         = (Ideal.quotientKerAlgEquivOfSurjective hφA).symm (aA x) :=
       AlgHom.congr_fun hf₀ x
     have h2 := Ideal.quotientKerAlgEquivOfSurjective_mk hφA (f₀ x)

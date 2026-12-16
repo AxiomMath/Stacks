@@ -134,9 +134,8 @@ private theorem ker_tensorProduct_map_of_flat
     [CommRing B] [Algebra R B] [CommRing P] [Algebra R P]
     (φ : A →ₐ[R] B) [Module.Flat R B]
     [Module.Flat R (B ⧸ LinearMap.range φ.toLinearMap)] :
-    RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R P) φ) =
-      (RingHom.ker φ).map
-        (Algebra.TensorProduct.includeRight : A →ₐ[R] P ⊗[R] A) := by
+    RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R P) φ : P ⊗[R] A →+* P ⊗[R] B) =
+      (RingHom.ker (φ : A →+* B)).map Algebra.TensorProduct.includeRightRingHom := by
   rw [← Submodule.restrictScalars_inj R]
   change LinearMap.ker (LinearMap.lTensor P φ.toLinearMap) = _
   rw [Ideal.map_includeRight_eq, Module.Flat.ker_lTensor_eq_range_lTensor_ker_subtype]
@@ -182,7 +181,7 @@ theorem ker_eq_map_of_isPushout_of_flat
     (hB : IsPushout (CommRingCat.ofHom (algebraMap R B))
       (CommRingCat.ofHom (algebraMap R P)) (CommRingCat.ofHom b) (CommRingCat.ofHom pB))
     (ha : φ'.comp a = b.comp φ.toRingHom) (hp : φ'.comp pA = pB) :
-    RingHom.ker φ' = (RingHom.ker φ).map a := by
+    RingHom.ker φ' = (RingHom.ker (φ : A →+* B)).map a := by
   obtain ⟨eA, heAa, heAp⟩ := exists_iso_tensorProduct_of_isPushout a pA hA
   obtain ⟨eB, heBb, heBp⟩ := exists_iso_tensorProduct_of_isPushout b pB hB
   let ψ := Algebra.TensorProduct.map (AlgHom.id R P) φ
@@ -195,7 +194,7 @@ theorem ker_eq_map_of_isPushout_of_flat
     · rw [← Category.assoc, ← CommRingCat.ofHom_comp, hp, heBp, ← Category.assoc, heAp]
       ext x
       simp [ψ]
-  have hker : RingHom.ker φ' = (RingHom.ker ψ).comap eA.hom.hom := by
+  have hker : RingHom.ker φ' = (RingHom.ker (ψ : P ⊗[R] A →+* P ⊗[R] B)).comap eA.hom.hom := by
     ext x
     change φ' x = 0 ↔ ψ (eA.hom x) = 0
     have hx := congrArg (fun k : CommRingCat.of A' ⟶ _ ↦ k x) hw
@@ -204,10 +203,7 @@ theorem ker_eq_map_of_isPushout_of_flat
     exact (map_eq_zero_iff eB.hom.hom (ConcreteCategory.bijective_of_isIso eB.hom).1).symm
   rw [hker, ker_tensorProduct_map_of_flat φ]
   have hcomp := congrArg CommRingCat.Hom.hom heAa
-  change eA.hom.hom.comp a =
-    (Algebra.TensorProduct.includeRight : A →ₐ[R] P ⊗[R] A).toRingHom at hcomp
-  change ((RingHom.ker φ).map
-    (Algebra.TensorProduct.includeRight : A →ₐ[R] P ⊗[R] A).toRingHom).comap _ = _
+  change eA.hom.hom.comp a = Algebra.TensorProduct.includeRightRingHom at hcomp
   rw [← hcomp, ← Ideal.map_map]
   exact Ideal.comap_map_of_bijective _ (ConcreteCategory.bijective_of_isIso eA.hom)
 

@@ -260,12 +260,6 @@ theorem relativeUnit'_app_rfl (h : A' ⟶ A) (a : A ⟶ X) (M : X.Modules) :
     (relativeUnit' h a (h ≫ a) rfl).app M = (relativeUnit h a).app M := by
   rw [relativeUnit'_app, eqToHom_refl, Category.comp_id]
 
-/-- Composing with the component of `pushforwardCongr rfl` does nothing. -/
-theorem comp_pushforwardCongr_refl (p : A' ⟶ S) (Q : A'.Modules) {Z : S.Modules}
-    (x : Z ⟶ (pushforward p).obj Q) :
-    x ≫ (pushforwardCongr (rfl : p = p)).hom.app Q = x := by
-  rw [pushforwardCongr_refl, Category.comp_id]
-
 /-- Precomposing with the component of `pullbackCongr rfl` does nothing. -/
 theorem pullbackCongr_refl_comp (p : A' ⟶ X) (M : X.Modules) {Q : A'.Modules}
     (x : (Scheme.Modules.pullback p).obj M ⟶ Q) :
@@ -304,7 +298,8 @@ theorem restriction_lhs (h : A' ⟶ A) (a : A ⟶ X) (f : X ⟶ S) (M : X.Module
           ((Scheme.Modules.pullback a).obj M)) ≫
         (pushforward (h ≫ a ≫ f)).map ((pullbackComp h a).hom.app M ≫ ψ) := by
   refine (congrArg (fun t ↦ (pushforward f).map t ≫ _) (relativeUnit'_app_rfl h a M)).trans ?_
-  refine (congrArg (fun t ↦ _ ≫ t) (comp_pushforwardCongr_refl _ _ _)).trans ?_
+  simp only [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app]
+  refine (congrArg (fun t ↦ _ ≫ t) (Category.comp_id _)).trans ?_
   refine (congrArg (fun t ↦ (pushforward f).map t ≫ _) (relativeUnit_app h a M)).trans ?_
   exact restriction_tail h a f M Q ψ
 

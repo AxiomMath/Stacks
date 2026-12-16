@@ -505,14 +505,6 @@ theorem tensorMu_rightUnitor_step {D : Type w} [Category.{v} D] [MonoidalCategor
 
 /-! ### The unit pair is a right unit -/
 
-/-- The tensor product of two morphisms followed by whiskering the target of the first absorbs
-the whiskering into the second factor. -/
-theorem tensorHom_comp_whiskerLeft {D : Type w} [Category.{v} D] [MonoidalCategory D]
-    {A A' B B' B'' : D} (f : A ⟶ A') (g : B ⟶ B') (h : B' ⟶ B'') :
-    (f ⊗ₘ g) ≫ (A' ◁ h) = f ⊗ₘ (g ≫ h) := by
-  rw [← MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_comp_tensorHom,
-    Category.comp_id]
-
 /-- A tensor product whose second factor lands in the unit object, followed by the right unit
 constraint, is the whiskering of the second factor followed by the right unit constraint and the
 first factor. -/
@@ -534,7 +526,7 @@ theorem tensorMu_rightUnitor_whisker_step {D : Type w} [Category.{v} D] [Monoida
       (((P ◁ c) ≫ (ρ_ P).hom) ⊗ₘ (ρ_ Q).hom) ≫ sl := by
   have h1 : (sl ⊗ₘ su) ≫ (P' ◁ (suinv ≫ ((c ⊗ₘ 𝟙 (𝟙_ D)) ≫ (ρ_ (𝟙_ D)).hom))) =
       sl ⊗ₘ ((c ⊗ₘ 𝟙 (𝟙_ D)) ≫ (ρ_ (𝟙_ D)).hom) := by
-    rw [tensorHom_comp_whiskerLeft, ← Category.assoc, hs, Category.id_comp]
+    rw [MonoidalCategory.tensorHom_comp_whiskerLeft, ← Category.assoc, hs, Category.id_comp]
   calc tensorμ P A Q (𝟙_ D) ≫ (sl ⊗ₘ su) ≫
         (P' ◁ (suinv ≫ ((c ⊗ₘ 𝟙 (𝟙_ D)) ≫ (ρ_ (𝟙_ D)).hom))) ≫ (ρ_ P').hom
       = tensorμ P A Q (𝟙_ D) ≫ ((sl ⊗ₘ su) ≫

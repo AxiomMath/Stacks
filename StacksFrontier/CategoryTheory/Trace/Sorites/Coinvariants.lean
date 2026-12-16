@@ -645,7 +645,7 @@ private lemma exists_equivariant_coordinates [Fintype G]
         intro g
         have hj := congrArg (fun v : Fin n → Λ[G] => (v j).coeff g) h
         simpa only [Pi.smul_apply, smul_eq_mul, MonoidAlgebra.coeff_single_one_mul,
-          MonoidAlgebra.coeff_smul, Finsupp.smul_apply, RingHom.id_apply] using hj }
+          MonoidAlgebra.coeff_smul, _root_.smul_apply, RingHom.id_apply] using hj }
   refine ⟨n, b, c, ?_, ?_⟩
   · intro g x j
     have h := congrFun (i.map_smul (MonoidAlgebra.single g 1) x) j
@@ -693,7 +693,7 @@ private lemma subgroup_trace_coordinates [Fintype G]
         intro x y
         ext z h
         simp only [cosetCoefficients_coeff, map_add, Pi.add_apply,
-          MonoidAlgebra.coeff_add, Finsupp.add_apply]
+          MonoidAlgebra.coeff_add, add_apply]
       map_smul' := by
         intro a p
         induction a using MonoidAlgebra.induction_on with
@@ -708,7 +708,7 @@ private lemma subgroup_trace_coordinates [Fintype G]
           have h1 := congrArg (fun v : κ → Λ[H] => (v z).coeff h) ha
           have h2 := congrArg (fun v : κ → Λ[H] => (v z).coeff h) ha'
           simpa only [add_smul, map_add, Pi.add_apply, MonoidAlgebra.coeff_add,
-            Finsupp.add_apply] using congrArg₂ (· + ·) h1 h2
+            add_apply] using congrArg₂ (· + ·) h1 h2
         | smul r a ha =>
           rw [smul_eq_single_one_mul, mul_smul, hs, OneMemClass.coe_one, map_one]
           change (fun z : κ => cosetCoefficients H z.2.out (c (r • (a • p)) z.1)) = _
@@ -716,7 +716,7 @@ private lemma subgroup_trace_coordinates [Fintype G]
           ext z h
           have hh := congrArg (fun v : κ → Λ[H] => (v z).coeff h) ha
           simpa only [Pi.smul_apply, map_smul, MonoidAlgebra.coeff_smul,
-            Finsupp.smul_apply, smul_eq_mul, mul_smul,
+            _root_.smul_apply, smul_eq_mul, mul_smul,
             RingHom.id_apply, mul_assoc, MonoidAlgebra.coeff_single_one_mul]
             using congrArg (r * ·) hh }
   let p : (κ → Λ[H]) →ₗ[Λ[H]] V :=

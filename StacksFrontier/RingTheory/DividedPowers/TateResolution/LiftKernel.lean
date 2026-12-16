@@ -364,7 +364,7 @@ public theorem map_coefficient_eq_zero [LinearOrder GA.Variable] [LinearOrder GB
   rw [h.map_monomialSumMap hmono] at h0
   have hz := GA.eq_zero_of_monomialSumMap_eq_zero_of_mem_monomialSet n (h.reduceCoeff c)
     (fun _ hν => h.mem_monomialSet_of_mem_support_reduceCoeff hc hν) h0
-  rw [← h.reduceCoeff_apply c μ, hz, Finsupp.coe_zero, Pi.zero_apply]
+  rw [← h.reduceCoeff_apply c μ, hz, FunLike.coe_zero, Pi.zero_apply]
 
 /-! ### The kernel of the comparison morphism -/
 
@@ -471,7 +471,7 @@ public theorem map_mem_annihilatorSMul_of_mem_grade {n : ℕ} {b : B} (hb : b �
     intro μ ex
     refine (Submodule.mem_annihilator_span_singleton f _).2 ?_
     have hco := congrArg (fun p : MvPolynomial σ R' => p.coeff ex) (hCf μ)
-    rw [MvPolynomial.coeff_C_mul, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hco
+    rw [MvPolynomial.coeff_C_mul, AddMonoidAlgebra.coeff_zero, zero_apply] at hco
     rw [smul_eq_mul, mul_comm]
     exact hco
   rw [← hcb, h.map_monomialSumMap_sum hmono]

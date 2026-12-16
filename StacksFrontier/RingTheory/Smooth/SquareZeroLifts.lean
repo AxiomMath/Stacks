@@ -59,7 +59,7 @@ def IsSqZero (π : E →ₐ[R] F) : Prop :=
 
 /-- A square-zero kernel is nilpotent. -/
 theorem isNilpotent_ker_of_isSqZero {π : E →ₐ[R] F} (hsq : IsSqZero π) :
-    IsNilpotent (RingHom.ker π) := by
+    IsNilpotent (RingHom.ker (π : E →+* F)) := by
   refine ⟨2, ?_⟩
   rw [pow_two, Ideal.zero_eq_bot, eq_bot_iff, Ideal.mul_le]
   exact fun a ha b hb => (Ideal.mem_bot).2 (hsq a b ha hb)

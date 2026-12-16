@@ -487,9 +487,6 @@ theorem res_mul_eq_zero_of_res_eq_zero (n : ℕ) {V W : Opens ↥X} (fW : W ⟶ 
   rw [map_zero]
   rfl
 
-/-- The degree shift `n + 1` read as an equality of integer degrees. -/
-theorem natCast_add_one (n : ℕ) : (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) := by push_cast; ring
-
 /-- **Every germ of the right-hand product of an exterior annihilated section with a degree-one
 section vanishes**, for `E'` finite locally free. -/
 theorem germ_mul_exteriorGenerator_eq_zero
@@ -499,7 +496,7 @@ theorem germ_mul_exteriorGenerator_eq_zero
     (hω : A'.IsExteriorAnnihilated n ω) (a : ToType (E'.val.obj (op V))) :
     Stacks.SheafOfModules.germ (A'.exteriorPower (n + 1)) x hx
       (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast
-        (fun l : ℤ => A'.exterior.piece l) (op V) (natCast_add_one n)
+        (fun l : ℤ => A'.exterior.piece l) (op V) (Int.natCast_add_one n).symm
         ((A'.exterior.mul (n : ℤ) 1).app (op V) ω
           (A'.exteriorGenerator.val.app (op V) a))) = 0 := by
   obtain ⟨r, ⟨e⟩⟩ := exists_nonempty_stalkLinearEquiv_finsupp E' x
@@ -514,17 +511,17 @@ theorem germ_mul_exteriorGenerator_eq_zero
       hres.trans (Stacks.SheafOfModules.res_zero (A'.exteriorPower n) fW)
     have hzero : Stacks.SheafOfModules.res (A'.exteriorPower (n + 1)) fW
         (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast
-          (fun l : ℤ => A'.exterior.piece l) (op V) (natCast_add_one n)
+          (fun l : ℤ => A'.exterior.piece l) (op V) (Int.natCast_add_one n).symm
           ((A'.exterior.mul (n : ℤ) 1).app (op V) ω
             (A'.exteriorGenerator.val.app (op V) a))) = 0 := by
       refine Eq.trans (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_res
-        (P := fun l : ℤ => A'.exterior.piece l) (natCast_add_one n) fW.op _) ?_
+        (P := fun l : ℤ => A'.exterior.piece l) (Int.natCast_add_one n).symm fW.op _) ?_
       refine Eq.trans (congrArg
         (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast
-          (fun l : ℤ => A'.exterior.piece l) (op W) (natCast_add_one n))
+          (fun l : ℤ => A'.exterior.piece l) (op W) (Int.natCast_add_one n).symm)
         (res_mul_eq_zero_of_res_eq_zero A' n fW ω hω0 _)) ?_
       exact _root_.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_zero
-        (natCast_add_one n)
+        (Int.natCast_add_one n).symm
     refine Eq.trans (Stacks.SheafOfModules.germ_res x fW hxW _).symm ?_
     exact Eq.trans (congrArg (Stacks.SheafOfModules.germ (A'.exteriorPower (n + 1)) x hxW)
       hzero) (Stacks.SheafOfModules.germ_zero x hxW)
@@ -539,7 +536,7 @@ theorem mul_exteriorGenerator_eq_zero_of_annihilated
     (A'.exterior.mul (n : ℤ) 1).app (op V) ω
       (A'.exteriorGenerator.val.app (op V) a) = 0 := by
   refine (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_eq_zero_iff
-    (P := fun l : ℤ => A'.exterior.piece l) (natCast_add_one n) _).mp ?_
+    (P := fun l : ℤ => A'.exterior.piece l) (Int.natCast_add_one n).symm _).mp ?_
   refine TopCat.Presheaf.IsSheaf.section_ext
     (F := (A'.exteriorPower (n + 1)).val.presheaf) (A'.exteriorPower (n + 1)).isSheaf ?_
   intro x hx

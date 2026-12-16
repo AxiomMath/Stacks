@@ -518,7 +518,7 @@ public noncomputable def localQuotientMap
     (f : R →+* T) [IsLocalHom f] (n : ℕ) :
     R ⧸ maximalIdeal R ^ (n + 1) →+* T ⧸ maximalIdeal T ^ (n + 1) := by
   have hpow : (maximalIdeal R).map f ^ (n + 1) ≤ maximalIdeal T ^ (n + 1) :=
-    pow_le_pow_left' (IsLocalRing.map_maximalIdeal_le f) _
+    pow_le_pow_left (IsLocalRing.map_maximalIdeal_le f) _
   have h : maximalIdeal R ^ (n + 1) ≤ (maximalIdeal T ^ (n + 1)).comap f := by
     have hpow' : (maximalIdeal R ^ (n + 1)).map f ≤ maximalIdeal T ^ (n + 1) := by
       simpa only [Ideal.map_pow] using hpow

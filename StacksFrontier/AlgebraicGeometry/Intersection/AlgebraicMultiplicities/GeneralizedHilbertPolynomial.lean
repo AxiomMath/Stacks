@@ -98,7 +98,7 @@ theorem exists_computesGeneralizedHilbertPoly_degree_le
         ((d : WithBot ℕ).map (Nat.cast : ℕ → ℕ∞)) := by
       rw [Ideal.degree_eq_supportDim_of_computesGeneralizedHilbertPoly I h0 hP]
       simpa using hd
-    exact (WithBot.map_le_iff _ (fun {_ _} => Nat.cast_le)).mp hmap
+    exact (WithBot.map_le_map_iff _ (fun {_ _} => Nat.cast_le)).mp hmap
 
 /-- **Stacks Project, Tag 0B00, asymptotics of the generalized Hilbert function.** Let `M` be
 a finite module over a Noetherian local ring and let `I` be an ideal with `M / IM` of finite

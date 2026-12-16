@@ -245,7 +245,7 @@ private theorem relativeFormsRetraction_decompositionGenerator_zero_apply (n : â
       DirectSum.component.lof_self]
   simp only [relativeFormsRetraction, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, hcomp,
-    LinearEquiv.apply_symm_apply, Finsupp.lapply_apply]
+    LinearEquiv.apply_symm_apply, FunLike.evalLinearMap_apply]
   rw [hJ, Finsupp.single_eq_same]
 
 /-- **The retraction reads off the coefficient form of the generator with no variable

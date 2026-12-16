@@ -143,7 +143,7 @@ private lemma exists_algEquiv_prod_of_etale_retraction
     Algebra.FinitePresentation.ker_fG_of_surjective τ hsurj
   obtain ⟨e₀, he₀, hspan⟩ :=
     (Ideal.isIdempotentElem_iff_of_fg _ hfg).mp hidem
-  have hspan' : RingHom.ker τ = Ideal.span {e₀} := hspan
+  have hspan' : RingHom.ker (τ : A →+* R) = Ideal.span {e₀} := hspan
   let qeq : (A ⧸ Ideal.span {e₀}) ≃ₐ[R] R :=
     (Ideal.quotientEquivAlgOfEq R hspan'.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective hsurj)

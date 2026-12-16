@@ -1624,7 +1624,7 @@ public theorem exists_fg_obstructionIdeal_with_finiteProjective_etaHomology
     let B := D ⧸ Ideal.map (algebraMap A D) (Ideal.span {f})
     let : IsLocalization (p.primeCompl.map (algebraMap A (A ⧸ Ideal.span {f}))) B := by
       change IsLocalization (Algebra.algebraMapSubmonoid (A ⧸ Ideal.span {f}) p.primeCompl) B
-      exact IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+      exact IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
         p.primeCompl D (Ideal.span {f})
     apply localizedModule_subsingleton_of_le_ker (B := B) p.primeCompl J
     rw [hsup]

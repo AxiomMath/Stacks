@@ -131,10 +131,6 @@ def isColimitYonedaPointCocone (W : C) : IsColimit (yonedaPointCocone (C := C) W
     ext ⟨⟩
     exact ConcreteCategory.congr_hom (w (op W)) (𝟙 W)
 
-/-- The free abelian group functor is a left adjoint. -/
-instance : AddCommGrpCat.free.{u}.IsLeftAdjoint :=
-  AddCommGrpCat.adj.isLeftAdjoint
-
 /-- **`π_!j_{W!}ℤ_W = ℤ`**: the colimit over `Cᵒᵖ` of the free abelian presheaf on a
 representable is the free abelian group on a singleton. -/
 def colimitFreeRepresentablePresheafIso (W : C) :

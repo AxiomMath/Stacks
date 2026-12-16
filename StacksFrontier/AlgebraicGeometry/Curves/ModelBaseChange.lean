@@ -99,11 +99,15 @@ public theorem isCurve_pullback_snd_of_smooth (k K : Type u) [Field k] [Field K]
   have : IrreducibleSpace (pullback f g : Scheme.{u}) := inferInstance
   have : IsIntegral (pullback f g : Scheme.{u}) :=
     (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
-  have : IsVariety K (pullback.snd f g) := {}
+  have : IsVariety K (pullback.snd f g) := { toIsIntegral := inferInstance }
   exact ⟨(topologicalKrullDim_baseChange k K (pullback.fst f g) (pullback.snd f g) f
     (IsPullback.of_hasPullback f g)).trans (IsCurve.topologicalKrullDim_eq_one f)⟩
 
 /-! ### Birationality over a field and isomorphism of function fields -/
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- The `k`-algebra structure map of the function field of a curve over `k`, read through
 stalks: it is the map to the stalk of `Spec k` at the image of the generic point, followed by

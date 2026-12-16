@@ -105,8 +105,8 @@ public lemma mem_idealPowerMultiple_restrict_affine_iff {X Y : Scheme.{u}}
   let e := (f.appIso U.val).commRingCatIsoToRingEquiv
   have hp : Ideal.comap (f.appIso U.val).inv.hom (I.ideal W) ^ n =
       Ideal.comap (f.appIso U.val).inv.hom (I.ideal W ^ n) := by
-    change Ideal.comap e.symm (I.ideal W) ^ n =
-      Ideal.comap e.symm (I.ideal W ^ n)
+    change Ideal.comap (e.symm : Γ(Y, U.val) →+* Γ(X, f ''ᵁ U.val)) (I.ideal W) ^ n =
+      Ideal.comap (e.symm : Γ(Y, U.val) →+* Γ(X, f ''ᵁ U.val)) (I.ideal W ^ n)
     rw [← Ideal.map_comap_of_equiv e, ← Ideal.map_comap_of_equiv e, Ideal.map_pow]
   rw [hp]
   let eM : Γ(M.restrict f, U.val) ≃+ Γ(M, f ''ᵁ U.val) :=

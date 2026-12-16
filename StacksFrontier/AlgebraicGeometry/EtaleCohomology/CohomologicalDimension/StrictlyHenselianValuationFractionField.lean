@@ -103,7 +103,7 @@ theorem exists_pow_eq_of_valuation_eq_one {ℓ : ℕ} (hℓ : IsUnit (ℓ : V)) 
   obtain ⟨b, hb⟩ :=
     Stacks.StrictlyHenselianKummer.exists_pow_eq_of_isUnit (integralClosure V E) hℓR hXu
   refine ⟨((b : E) : Ω), ?_, ?_⟩
-  · rw [RingHom.coe_fieldRange]
+  · rw [RingHom.coe_fieldRange, ← IntermediateField.adjoin_toSubfield]
     exact (b : E).property
   · exact congrArg (fun z : integralClosure V E ↦ ((z : E) : Ω)) hb
 
@@ -121,7 +121,7 @@ theorem eq_one_of_pow_eq_one {γ : Γ₀} {ℓ : ℕ} (hℓ : ℓ ≠ 0) (h : γ
   · exfalso
     have : γ ^ (k + 1) < 1 := by
       rw [pow_succ]
-      calc γ ^ k * γ ≤ 1 * γ := mul_le_mul_left (pow_le_one' hlt.le k) γ
+      calc γ ^ k * γ ≤ 1 * γ := mul_le_mul_left (pow_le_one hlt.le k) γ
         _ = γ := one_mul γ
         _ < 1 := hlt
     exact this.ne h
@@ -131,7 +131,7 @@ theorem eq_one_of_pow_eq_one {γ : Γ₀} {ℓ : ℕ} (hℓ : ℓ ≠ 0) (h : γ
       rw [pow_succ]
       calc 1 < γ := hgt
         _ = 1 * γ := (one_mul γ).symm
-        _ ≤ γ ^ k * γ := mul_le_mul_left (one_le_pow_of_one_le' hgt.le k) γ
+        _ ≤ γ ^ k * γ := mul_le_mul_left (one_le_pow_of_one_le hgt.le k) γ
     exact this.ne' h
 
 end ValueGroup

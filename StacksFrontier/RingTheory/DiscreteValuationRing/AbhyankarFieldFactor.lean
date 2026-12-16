@@ -197,8 +197,8 @@ private theorem Algebra.TensorProduct.exists_algEquiv_factor_of_surjective
       ∀ a : F, g (algebraMap F (H i) a) = algebraMap F E a := by
   have hnil : ∀ z ∈ nilradical (L ⊗[K] F), t z = 0 := by
     intro z hz
-    have : (RingHom.ker t).IsPrime := RingHom.ker_isPrime t
-    exact nilradical_le_prime (RingHom.ker t) hz
+    have : (RingHom.ker (t : L ⊗[K] F →+* E)).IsPrime := RingHom.ker_isPrime _
+    exact nilradical_le_prime (RingHom.ker (t : L ⊗[K] F →+* E)) hz
   let t₀ := Ideal.Quotient.liftₐ (nilradical (L ⊗[K] F)) t hnil
   have ht₀ : Function.Surjective t₀ := by
     intro e

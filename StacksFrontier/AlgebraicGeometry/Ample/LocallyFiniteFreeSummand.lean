@@ -287,21 +287,15 @@ private noncomputable def siteRestrictAdjunction (X : RingedSpace.{u, w})
   let S := ringSheaf (X.restrict U.isOpenEmbedding)
   let φ : S ⟶ (F.sheafPushforwardContinuous RingCat _ _).obj R := 𝟙 _
   let ψ : R ⟶ (G.sheafPushforwardContinuous RingCat _ _).obj S := toRingSheafHom j
-  have h1 : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
-      ψ.hom ≫ G.op.whiskerLeft φ.hom := by
-    ext V x
+  change _root_.SheafOfModules.pushforward φ ⊣ _root_.SheafOfModules.pushforward ψ
+  refine _root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ ?_ ?_
+  · ext V x
     rfl
-  have h2 : φ.hom ≫ F.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op adj.unit) S.obj = 𝟙 S.obj := by
-    ext V x
+  · ext V x
     change (R.obj.map (adj.counit.app (F.obj V.unop)).op ≫
       R.obj.map (F.map (adj.unit.app V.unop)).op) x = x
-    rw [← Functor.map_comp, ← op_comp]
-    have htri := adj.left_triangle_components V.unop
-    rw [htri]
+    rw [← Functor.map_comp, ← op_comp, adj.left_triangle_components V.unop]
     exact CategoryTheory.Functor.map_id_apply R.obj (Opposite.op (F.obj V.unop)) x
-  change _root_.SheafOfModules.pushforward φ ⊣ _root_.SheafOfModules.pushforward ψ
-  exact _root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ h1 h2
 
 /-- Pushforward of sheaves of modules along the inclusion of an open subspace is a right
 adjoint: restriction to the open subspace is its left adjoint, by

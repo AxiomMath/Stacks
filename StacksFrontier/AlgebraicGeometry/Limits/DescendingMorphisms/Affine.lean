@@ -109,21 +109,13 @@ private noncomputable def preimageStageConeIsLimit [IsCofiltered J] (E : J ⥤ S
       simp [φ, cF, cG, α, preimageStageCone, preimageStageDiagram,
         ← Scheme.Hom.comp_preimage]) hcG
 
-/-- Restricting a morphism to opens of its source and target does not move the underlying
-points. -/
-private lemma val_resLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {S : Y.Opens} {T : X.Opens}
-    (e : T ≤ f ⁻¹ᵁ S) (x : T.toScheme) : ((f.resLE S T e) x).val = f x.val := by
-  have h := congrArg (fun q : T.toScheme ⟶ Y => q x) (Scheme.Hom.resLE_comp_ι f e)
-  simp only [Scheme.Hom.comp_apply] at h
-  exact h
-
 /-- A point of the restricted source lies in an open of the restricted target exactly when its
 image under the unrestricted morphism does. -/
 private lemma mem_resLE_apply_iff {X Y : Scheme.{u}} (f : X ⟶ Y) {S : Y.Opens} {T : X.Opens}
     (e : T ≤ f ⁻¹ᵁ S) (x : T.toScheme) (hx : f x.val ∈ S) (W : S.toScheme.Opens) :
     (f.resLE S T e) x ∈ W ↔ (⟨f x.val, hx⟩ : S.toScheme) ∈ W := by
   rw [show (f.resLE S T e) x = (⟨f x.val, hx⟩ : S.toScheme) from
-    Subtype.ext (val_resLE_apply f e x)]
+    Subtype.ext (f.coe_resLE_apply e x)]
   exact Iff.rfl
 
 /-- If the inverse image in the limit of a quasi-compact open of one stage is affine, then its

@@ -330,7 +330,6 @@ theorem coeff_totalRationalChernCharacter (F : X.Modules) (r : ℕ)
       = rationalChernCharacter C sX F r p :=
   PowerSeries.coeff_mk p _
 
-set_option synthInstance.maxHeartbeats 200000 in
 -- instance search for `IsFiniteLocallyFreeOfRank` on the modules in the statement
 /-- **Stacks 0F9D in the commutative subring.** `Stacks.Chow.powerSumChernElem_tensorObj` read
 back inside `Stacks.Chow.chernSubring`, where the identity was proved before being pushed into
@@ -460,7 +459,6 @@ theorem powerSumChernElem_eq_add_of_shortExact (S : ShortComplex X.Modules)
       powerSumChernElem_eq_powerSumFamily_of_pos C sX S.X₃ r₂ hp,
       GenuineChern.powerSumFamily_chernFamily_eq_add_of_shortExact C sX S exact_S r₁ r₂ p]
 
-set_option synthInstance.maxHeartbeats 200000 in
 -- instance search for `IsFiniteLocallyFreeOfRank` on the modules in the statement
 /-- **The additivity in the commutative subring.**
 `Stacks.Chow.powerSumChernElem_eq_add_of_shortExact`

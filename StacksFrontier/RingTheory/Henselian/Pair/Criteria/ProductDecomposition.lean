@@ -175,7 +175,7 @@ theorem exists_quotient_algEquiv_prod_of_etale_section
   let R := A ⧸ I
   have hkill : ∀ x ∈ I.map (algebraMap A A'), retraction x = 0 := by
     intro x hx
-    rw [← RingHom.mem_ker]
+    rw [← RingHom.coe_coe, ← RingHom.mem_ker]
     exact (Ideal.map_le_iff_le_comap.mpr (by
       intro a ha
       rw [Ideal.mem_comap, RingHom.mem_ker]
@@ -223,11 +223,11 @@ theorem exists_quotient_algEquiv_prod_of_etale_section
     obtain ⟨b, rfl⟩ := hsurj r
     exact ⟨Ideal.Quotient.mk _ b, hfirst_mk b⟩
   have hfirstInj : Function.Injective firstHom := by
-    rw [RingHom.injective_iff_ker_eq_bot]
+    rw [← RingHom.coe_coe, RingHom.injective_iff_ker_eq_bot]
     apply le_antisymm _ bot_le
     intro x hx
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
-    rw [RingHom.mem_ker, hfirst_mk] at hx
+    rw [RingHom.mem_ker, RingHom.coe_coe, hfirst_mk] at hx
     rw [Ideal.mem_bot, Ideal.Quotient.eq_zero_iff_mem]
     have hbker : b ∈ RingHom.ker (sigma : B →+* R) := hx
     rw [hspan] at hbker
@@ -496,7 +496,7 @@ theorem exists_integral_factor_decomposition_of_gabber_root_condition
       (e : A' ≃ₐ[A] A₁ × A₂) (q : A₁ →ₐ[A] A ⧸ I),
       Algebra.IsIntegral A A₁ ∧
         Function.Surjective q ∧
-        RingHom.ker q = I.map (algebraMap A A₁) ∧
+        RingHom.ker (q : A₁ →+* A ⧸ I) = I.map (algebraMap A A₁) ∧
         q.comp ((AlgHom.fst A A₁ A₂).comp e.toAlgHom) = σ := by
   classical
   obtain ⟨C, hC, hAC, ε, hε⟩ :=
@@ -530,7 +530,7 @@ theorem exists_integral_factor_decomposition_of_gabber_root_condition
   have haq : Ideal.Quotient.mk I a = 1 := (Ideal.Quotient.mk_eq_mk_iff_sub_mem a 1).mpr ha
   have hσb : σ b = 1 := by
     rw [← hε b, hb]
-  have hKσ : K ≤ RingHom.ker σ := by
+  have hKσ : K ≤ RingHom.ker (σ : A' →+* A ⧸ I) := by
     apply Ideal.span_le.mpr
     rintro z rfl
     change σ (b - algebraMap A A' a) = 0
@@ -571,7 +571,7 @@ theorem exists_integral_factor_decomposition_of_gabber_root_condition
         rfl
       have hpz : p (b * z) ∈ I.map (algebraMap A Q) := by
         rw [← hmap]
-        exact Ideal.mem_map_of_mem p hmem
+        exact Ideal.mem_map_of_mem p.toRingHom hmem
       have hmul := (I.map (algebraMap A Q)).mul_mem_left (algebraMap A Q (↑u⁻¹ : A)) hpz
       change p z ∈ I.map (algebraMap A Q)
       convert hmul using 1

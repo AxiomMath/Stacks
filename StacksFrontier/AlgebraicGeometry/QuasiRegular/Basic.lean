@@ -107,7 +107,7 @@ theorem polynomialGerm_eq_zero_iff (U : Opens X) (x : X) (hx : x ∈ U)
         X.presheaf.germ U x hx (p.coeff e) ∈ Jid (germSequence X f x) := by
   rw [MvPolynomial.ext_iff]
   refine forall_congr' fun e => ?_
-  rw [polynomialGerm, MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+  rw [polynomialGerm, MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply,
     RingHom.comp_apply,
     Ideal.Quotient.eq_zero_iff_mem]
 

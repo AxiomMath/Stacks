@@ -376,7 +376,7 @@ theorem partialSup_pointIdeal (r : ℕ) : ∀ m, m ≤ r →
 theorem partialSup_pointIdeal_eq_ker (r : ℕ) :
     ModTwoInvariant.partialSup
         (fun i => if h : i < r then pointIdeal (⟨i, h⟩ : Fin r) else ⊤) r =
-      RingHom.ker (evalAll (Fin r)) := by
+      RingHom.ker (evalAll (Fin r) : torus (Fin r) →+* ℚ) := by
   rw [partialSup_pointIdeal r r le_rfl, ker_evalAll]
   refine iSup_congr fun j => ?_
   rw [iSup_pos j.isLt, iSup_pos (Set.mem_univ j)]
@@ -391,13 +391,14 @@ theorem eulerCharModTwo_point (r : ℕ) :
     ⟨algebraMap ℚ (torus (Fin r)) c,
       (AlgHom.commutes (evalAll (Fin r)) c).trans (Algebra.algebraMap_self_apply c)⟩
   let e := (Ideal.quotientKerAlgEquivOfSurjective hsurj).toLinearEquiv
-  have : Module.Finite ℚ (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r))) :=
+  have : Module.Finite ℚ (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r) : torus (Fin r) →+* ℚ)) :=
     Module.Finite.equiv e.symm
-  have h1 : finrank ℚ (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r))) = 1 :=
+  have h1 : finrank ℚ (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r) : torus (Fin r) →+* ℚ)) = 1 :=
     e.finrank_eq.trans (Module.finrank_self ℚ)
-  change eulerCharAux (torusData r) (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r))) = 1
+  change eulerCharAux (torusData r)
+    (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r) : torus (Fin r) →+* ℚ)) = 1
   rw [eulerCharAux_eq_finrank (torusData r) not_isSquare_neg_one_rat
-    (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r))), h1, Nat.cast_one]
+    (torus (Fin r) ⧸ RingHom.ker (evalAll (Fin r) : torus (Fin r) →+* ℚ)), h1, Nat.cast_one]
 
 /-- The value at the point, with the ideal written as `⨆ i, pointIdeal i`. -/
 theorem eulerCharModTwo_point_iSup (r : ℕ) :

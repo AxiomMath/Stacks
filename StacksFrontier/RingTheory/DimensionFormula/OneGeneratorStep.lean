@@ -524,7 +524,7 @@ private theorem single_generator_step_alg {A : Type u} [CommRing A]
 theorem height_comap_ringEquiv {A : Type u} {B : Type v} [CommRing A] [CommRing B]
     (e : A ≃+* B) (Q : Ideal B) [hQ : Q.IsPrime] :
     (Ideal.comap (e : A →+* B) Q).height = Q.height := by
-  have : (Ideal.comap (e : A →+* B) Q).IsPrime := Ideal.comap_isPrime (e : A →+* B) Q
+  have : (Ideal.comap (e : A →+* B) Q).IsPrime := Ideal.comap_isPrime Q (e : A →+* B)
   rw [PrimeSpectrum.height_eq_orderHeight ⟨Ideal.comap (e : A →+* B) Q, inferInstance⟩,
     PrimeSpectrum.height_eq_orderHeight ⟨Q, hQ⟩]
   change Order.height (⟨Ideal.comap (e : A →+* B) Q, inferInstance⟩ : PrimeSpectrum A)
@@ -621,7 +621,7 @@ theorem single_generator_step
   have hsurj : Function.Surjective (Polynomial.aeval x : Polynomial A →ₐ[A] A') := by
     rwa [← AlgHom.range_eq_top, ← Algebra.adjoin_singleton_eq_range_aeval]
   set n : Ideal (Polynomial A) :=
-    RingHom.ker (Polynomial.aeval x : Polynomial A →ₐ[A] A').toRingHom with hn
+    RingHom.ker (Polynomial.aeval (R := A) x : Polynomial A →+* A') with hn
   let e : (Polynomial A ⧸ n) ≃ₐ[A] A' := Ideal.quotientKerAlgEquivOfSurjective hsurj
   have hnp : n.IsPrime := RingHom.ker_isPrime _
   have hncap : Ideal.comap (algebraMap A (Polynomial A)) n = ⊥ := by
@@ -629,17 +629,18 @@ theorem single_generator_step
     simp only [Ideal.mem_comap, RingHom.mem_ker, Ideal.mem_bot]
     constructor
     · intro h
-      have hcc : (Polynomial.aeval x : Polynomial A →ₐ[A] A').toRingHom
+      have hcc : (Polynomial.aeval (R := A) x : Polynomial A →+* A')
             (algebraMap A (Polynomial A) a) = algebraMap A A' a := by
         rw [Polynomial.algebraMap_eq]; simp [Polynomial.aeval_C]
       rw [hcc] at h
       exact hinj (by rw [h, map_zero])
     · rintro rfl; simp
   set Q'' : Ideal (Polynomial A ⧸ n) := Ideal.comap (e : (Polynomial A ⧸ n) →+* A') Q with hQ''
-  have hQ''p : Q''.IsPrime := Ideal.comap_isPrime (e : (Polynomial A ⧸ n) →+* A') Q
+  have hQ''p : Q''.IsPrime := Ideal.comap_isPrime Q (e : (Polynomial A ⧸ n) →+* A')
   have hcompmap : (e : (Polynomial A ⧸ n) →+* A').comp (algebraMap A (Polynomial A ⧸ n))
       = algebraMap A A' := by ext a; exact e.commutes a
-  have hQ''LO : Q''.LiesOver P := Ideal.LiesOver.of_eq_comap P e rfl
+  have hQ''LO : Q''.LiesOver P :=
+    Ideal.LiesOver.of_eq_comap P (e : (Polynomial A ⧸ n) →ₐ[A] A') rfl
   have hheight : Q.height = Q''.height :=
     (height_comap_ringEquiv (e : (Polynomial A ⧸ n) ≃+* A') Q).symm
   let := Ideal.ResidueField.algebraOfLiesOver P Q
@@ -659,8 +660,9 @@ theorem single_generator_step
     set Q''' : Ideal (Polynomial A) :=
       Ideal.comap (e3 : Polynomial A →+* (Polynomial A ⧸ n)) Q'' with hQ'''
     have hQ'''p : Q'''.IsPrime :=
-      Ideal.comap_isPrime (e3 : Polynomial A →+* (Polynomial A ⧸ n)) Q''
-    have hQ'''LO : Q'''.LiesOver P := Ideal.LiesOver.of_eq_comap P e3 rfl
+      Ideal.comap_isPrime Q'' (e3 : Polynomial A →+* (Polynomial A ⧸ n))
+    have hQ'''LO : Q'''.LiesOver P :=
+      Ideal.LiesOver.of_eq_comap P (e3 : Polynomial A →ₐ[A] (Polynomial A ⧸ n)) rfl
     have hheight3 : Q''.height = Q'''.height :=
       (height_comap_ringEquiv (e3 : Polynomial A ≃+* (Polynomial A ⧸ n)) Q'').symm
     have htrdegA3 : Algebra.trdeg A (Polynomial A ⧸ n) = Algebra.trdeg A (Polynomial A) :=

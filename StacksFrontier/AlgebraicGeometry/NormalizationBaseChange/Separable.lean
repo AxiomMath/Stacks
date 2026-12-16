@@ -82,13 +82,6 @@ theorem isNormalRing_integralClosure_fractionRing_of_finite_minimalPrimes
     {A : Type*} [CommRing A] [IsReduced A] (hA : (minimalPrimes A).Finite) :
     IsNormalRing (integralClosure A (FractionRing A)) := by
   have : Finite (minimalPrimes A) := hA
-  -- The `A`-algebra structures on the factors are the ones fixed in the statement of Tag 035P(3).
-  let _ : ∀ p : minimalPrimes A,
-      Algebra A (integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A)))) :=
-    fun p =>
-      ((algebraMap (A ⧸ (p : Ideal A))
-        (integralClosure (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A))))).comp
-        (Ideal.Quotient.mk (p : Ideal A))).toAlgebra
   obtain ⟨e⟩ := minimalPrimes.integralClosure_fractionRing_algEquiv_pi_quotient hA
   refine IsNormalRing.congr e.symm.toRingEquiv (isNormalRing_pi fun p ↦ ?_)
   have : (p : Ideal A).IsPrime := p.property.1.1

@@ -41,8 +41,8 @@ variable {R : Type*} [CommSemiring R] (F I : Ideal R)
 theorem pow_sup_pow_le_sup_pow_min (m n : ℕ) :
     F ^ m ⊔ I ^ n ≤ (F ⊔ I) ^ min m n :=
   sup_le
-    ((pow_le_pow_right (min_le_left m n)).trans (pow_le_pow_left' le_sup_left _))
-    ((pow_le_pow_right (min_le_right m n)).trans (pow_le_pow_left' le_sup_right _))
+    ((pow_le_pow_right (min_le_left m n)).trans (pow_le_pow_left le_sup_left _))
+    ((pow_le_pow_right (min_le_right m n)).trans (pow_le_pow_left le_sup_right _))
 
 /-- **Every member of the two-parameter system contains a power of the sum.** Taking `k = m + n`
 works, by `Ideal.sup_pow_add_le_pow_sup_pow`. -/

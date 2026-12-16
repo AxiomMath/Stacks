@@ -50,7 +50,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 section Bridge
 
@@ -419,7 +419,7 @@ public theorem levelAdjunctPadicStalkMap_inverseImageMap_comp {F₁ F : LAdicShe
   have hsec := congrArg (fun g => (g.hom.app _).hom x) e
   change P₀.hom _ = P₁.hom ((finiteLevelStalkMap ζ s n).hom _)
   rw [levelAdjunctPadicStalkMap_germ f s F₁ F' _ n j]
-  erw [hsec]
+  rw [hsec]
   exact (levelAdjunctPadicStalkMap_germ f s F F' χ n j _).symm.trans (congrArg P₁.hom hm.symm)
 
 /-- **`Stacks.EtaleCohomology.levelAdjunctPadicStalkMap` commutes with the endomorphisms of the

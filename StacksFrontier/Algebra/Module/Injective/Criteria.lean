@@ -47,8 +47,7 @@ linear Yoneda functor at `J`; since rings are commutative here it takes values i
 the same ring. Exactness is `CategoryTheory.exactFunctor`, i.e. preservation of finite limits
 and finite colimits. Vanishing of an `Ext` group is expressed by its being a subsingleton.
 
-Divisibility of an abelian group is Mathlib's `DivisibleBy _ ℕ`, a structure rather than a
-proposition, so the criterion asserts that it is inhabited.
+Divisibility of an abelian group is Mathlib's `IsDivisibleBy _ ℕ`.
 
 ## References
 
@@ -109,10 +108,10 @@ if and only if it is divisible.
 
 Divisibility is Baer's criterion over `ℤ`: an injective group is Baer, and dividing `x` by `n`
 is extending to `ℤ` the map `nℤ → J` determined by `n ↦ x`. Conversely a divisible group is
-injective, which is Mathlib's `AddCommGrpCat.injective_of_divisible`. -/
+injective, which is Mathlib's `AddCommGrpCat.injective_of_isDivisibleBy`. -/
 @[stacks 01D7]
 theorem AddCommGrpCat.injective_iff_divisible (J : Type u) [AddCommGroup J] :
-    Injective (C := AddCommGrpCat) (AddCommGrpCat.of J) ↔ Nonempty (DivisibleBy J ℕ) := by
+    Injective (C := AddCommGrpCat) (AddCommGrpCat.of J) ↔ IsDivisibleBy J ℕ := by
   constructor
   · intro h
     have _ : Injective (ModuleCat.of ℤ J) :=
@@ -120,7 +119,7 @@ theorem AddCommGrpCat.injective_iff_divisible (J : Type u) [AddCommGroup J] :
     have _ : Module.Injective ℤ J :=
       Module.injective_module_of_injective_object ℤ J
     have hbaer : Module.Baer ℤ J := Module.Baer.of_injective inferInstance
-    let _ : DivisibleBy J ℤ := divisibleByOfSMulRightSurj J ℤ fun {n} hn x ↦ by
+    have hZ : IsDivisibleBy J ℤ := (isDivisibleBy_iff_smul_surjective J ℤ).mpr fun {n} hn x ↦ by
       let I : Ideal ℤ := Ideal.span {n}
       let e : ℤ ≃ₗ[ℤ] I := LinearEquiv.toSpanNonzeroSingleton ℤ ℤ n hn
       let f : I →ₗ[ℤ] J := (LinearMap.toSpanSingleton ℤ J x) ∘ₗ e.symm
@@ -136,10 +135,9 @@ theorem AddCommGrpCat.injective_iff_divisible (J : Type u) [AddCommGroup J] :
         _ = g n := by simp
         _ = f ⟨n, hnI⟩ := hg n hnI
         _ = x := by simp [f, he, LinearMap.toSpanSingleton_apply]
-    exact ⟨AddGroup.divisibleByNatOfDivisibleByInt J⟩
-  · rintro ⟨h⟩
-    let _ : DivisibleBy J ℤ := AddGroup.divisibleByIntOfDivisibleByNat J
-    exact AddCommGrpCat.injective_of_divisible J
+    exact AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.mp hZ
+  · intro _
+    exact AddCommGrpCat.injective_of_isDivisibleBy J
 
 /-- **Stacks 0AVE.** An `R`-module `J` is injective if and only if `Ext¹_R(M, J)` vanishes for
 every `R`-module `M`.

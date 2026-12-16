@@ -106,32 +106,6 @@ instance isDenseSubsite_smallEtaleIsoEquivalence_functor :
 
 /-! ### The equivalence of module categories -/
 
-/-- The first compatibility of the two comparisons of structure sheaves, for the inverse
-equivalence of small étale sites. -/
-theorem smallEtaleIsoStructureMap_symm_counit :
-    Functor.whiskerRight (NatTrans.op (smallEtaleIsoEquivalence B S hS e).symm.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X.obj X.property).O).obj =
-      (smallEtaleIsoStructureMap B S hS e).hom ≫
-        (smallEtaleIsoEquivalence B S hS e).symm.inverse.op.whiskerLeft
-          (smallEtaleIsoStructureMapInverse B S hS e).hom := by
-  ext : 2
-  exact rfl
-
-/-- The second compatibility of the two comparisons of structure sheaves, for the inverse
-equivalence of small étale sites. -/
-theorem smallEtaleIsoStructureMap_symm_unit :
-    (smallEtaleIsoStructureMapInverse B S hS e).hom ≫
-        (smallEtaleIsoEquivalence B S hS e).symm.functor.op.whiskerLeft
-          (smallEtaleIsoStructureMap B S hS e).hom ≫
-        Functor.whiskerRight (NatTrans.op (smallEtaleIsoEquivalence B S hS e).symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj := by
-  ext : 2
-  exact rfl
-
 /-- **The modules on isomorphic algebraic spaces correspond**: transport along the equivalence of
 small étale sites, the structure sheaves matching on the nose. -/
 def smallEtaleIsoModuleEquivalence :
@@ -140,7 +114,7 @@ def smallEtaleIsoModuleEquivalence :
   haveI := isContinuous_smallEtaleIsoEquivalence_inverse_ringedSite B S hS e
   SheafOfModules.pushforwardPushforwardEquivalence (smallEtaleIsoEquivalence B S hS e)
     (smallEtaleIsoStructureMap B S hS e) (smallEtaleIsoStructureMapInverse B S hS e)
-    (smallEtaleIsoStructureMap_counit B S hS e) (smallEtaleIsoStructureMap_unit B S hS e)
+    rfl rfl
 
 /-- Transport of modules from `Y` to `X`. -/
 abbrev isoModulePushforward :
@@ -249,7 +223,7 @@ theorem isPseudoCoherentFrom_isoQcohTransport
     (hFc := isContinuous_smallEtaleIsoEquivalence_functor_ringedSite B S hS e)
     (hIc := isContinuous_smallEtaleIsoEquivalence_inverse_ringedSite B S hS e)
     (smallEtaleIsoStructureMap B S hS e) (smallEtaleIsoStructureMapInverse B S hS e)
-    (smallEtaleIsoStructureMap_counit B S hS e) (smallEtaleIsoStructureMap_unit B S hS e)
+    rfl rfl
     (hψ := isIso_smallEtaleIsoStructureMapInverse B S hS e) E.obj m h
   exact this
 
@@ -266,8 +240,7 @@ theorem isPerfect_isoModulePushforward (P : DerivedCategory
     (hFc := isContinuous_smallEtaleIsoEquivalence_functor_ringedSite B S hS e.symm)
     (hIc := isContinuous_smallEtaleIsoEquivalence_inverse_ringedSite B S hS e.symm)
     (smallEtaleIsoStructureMap B S hS e.symm) (smallEtaleIsoStructureMapInverse B S hS e.symm)
-    (smallEtaleIsoStructureMap_counit B S hS e.symm)
-    (smallEtaleIsoStructureMap_unit B S hS e.symm)
+    rfl rfl
     (hψ := isIso_smallEtaleIsoStructureMapInverse B S hS e.symm) P h
 
 /-- **Approximation is carried along an isomorphism of algebraic spaces.**  If approximation

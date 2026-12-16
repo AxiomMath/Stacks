@@ -72,7 +72,7 @@ variable {K : Type u} [Field K]
 nor a unit. -/
 theorem ne_zero_and_not_isUnit_of_coeff_ne_zero {f : MvPolynomial (Fin 2) K} {m : Fin 2 →₀ ℕ}
     (hm : m ≠ 0) (hf : f.coeff m ≠ 0) : f ≠ 0 ∧ ¬ IsUnit f := by
-  refine ⟨fun h => hf (by rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]), fun h => ?_⟩
+  refine ⟨fun h => hf (by rw [h, AddMonoidAlgebra.coeff_zero, zero_apply]), fun h => ?_⟩
   obtain ⟨r, -, rfl⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp h
   exact hf (coeff_C_of_ne_zero hm r)
 
@@ -315,7 +315,7 @@ theorem isIntegral_scheme (ha : a ≠ 0) (h2 : (2 : K) ≠ 0) : IsIntegral (sche
 /-- **The conic `V(T₁² + T₂² - aT₀²)` is a curve over `K`.** -/
 theorem isCurve_toSpec (ha : a ≠ 0) (h2 : (2 : K) ≠ 0) : IsCurve K (toSpec a) :=
   have := isIntegral_scheme ha h2
-  { toIsVariety := { }
+  { toIsVariety := { toIsIntegral := inferInstance }
     topologicalKrullDim_eq_one := topologicalKrullDim_scheme a }
 
 /-- **The conic `V(T₁² + T₂² - aT₀²)` is projective over `K`**: it is a closed subscheme of

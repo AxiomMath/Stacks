@@ -500,11 +500,11 @@ private theorem elements_pullback_isLimit {𝒞 : Type u} [Category.{v} 𝒞] (G
     refine hinj (Prod.ext ?_ ?_)
     · dsimp only
       rw [hz₁]
-      erw [← Functor.map_comp_apply, hc.fac _ WalkingCospan.left]
+      rw [← Functor.map_comp_apply, hc.fac _ WalkingCospan.left]
       exact s.fst.map_val
     · dsimp only
       rw [hz₂]
-      erw [← Functor.map_comp_apply, hc.fac _ WalkingCospan.right]
+      rw [← Functor.map_comp_apply, hc.fac _ WalkingCospan.right]
       exact s.snd.map_val
   refine ⟨PullbackCone.isLimitAux ce
     (fun s => Functor.Elements.homMk (x := s.pt) (y := ez) (hc.lift (sC s)) (key s))

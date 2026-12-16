@@ -78,8 +78,8 @@ theorem relocalizeDirectImageRanIso_hom_π
   rw [h₁, ranChartCone_π_apply]
   refine (congrArg (((comparisonFunctor B T hT X).op.ranCounit.app
     ((SmallEtale.relocalize B hT hS g X.obj X.property).functor.op ⋙ G.obj)).app j.right)
-      (typeHom_congr_apply hnat _).symm).trans ?_
-  refine (typeHom_congr_apply hfac _).trans ?_
+      (types_congr_hom hnat _).symm).trans ?_
+  refine (types_congr_hom hfac _).trans ?_
   simp only [relocalizeRanCounit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Functor.associator_hom_app, Functor.associator_inv_app,
     types_comp_apply, types_id_apply, Functor.comp_map]

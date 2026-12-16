@@ -385,7 +385,7 @@ public theorem splitPoly_relation (j : Unit) : splitPoly k d lam (relation k d l
 public def split : ring k d lam →ₐ[k] Splitting k d lam :=
   Ideal.Quotient.liftₐ _ (splitPoly k d lam) (fun a ha => by
     have hle : Stacks.WeightedQuotient.relationIdeal (relation k d lam) ≤
-        RingHom.ker (splitPoly k d lam) :=
+        RingHom.ker (splitPoly k d lam : MvPolynomial Vars k →+* Splitting k d lam) :=
       Ideal.span_le.mpr (Set.range_subset_iff.mpr fun j => splitPoly_relation k d lam j)
     exact hle ha)
 

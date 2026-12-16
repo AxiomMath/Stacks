@@ -256,7 +256,7 @@ associated-module functor of `X`, the target by
 `AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction` composed with
 `AlgebraicGeometry.BigFppfOver.objRestrictAdjunction` — and this is its mate: the composite of
 the comparison of pushforwards that the square of ringed sites of
-`AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso` supplies with the mate of
+`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_objStarIso` supplies with the mate of
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictIso`, joined by the structural
 associators.  Every factor is a comparison of pushforwards of sheaves of modules, hence the
 identity on sections.
@@ -281,7 +281,7 @@ public theorem conjugateIsoEquiv_associatedModuleObjRestrictNatIso :
             (SheafOfModules.pushforwardComp.{u} (structureMap B S hS)
                 (SheafOfModules.pushforwardOver T) ≪≫
               SheafOfModules.pushforwardCongr₂.{u} _ (objStarIso B S hS T)
-                  (comparisonComp_objStarIso B S hS T) ≪≫
+                  (pushforwardCompHom_objStarIso B S hS T) ≪≫
                 (SheafOfModules.pushforwardComp.{u} (objHom B S hS T).toRingCatSheafHom
                   (objSliceStructureMap B S hS T)).symm) ≪≫
           (Functor.associator (Stacks.SheafOfModules.reindexEquivalence

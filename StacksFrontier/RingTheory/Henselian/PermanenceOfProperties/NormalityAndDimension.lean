@@ -301,8 +301,8 @@ public lemma ringKrullDim_le_of_ind_etale
     change (CommAlgCat.Hom.hom (ψ ≫ pres.ι.app j)) Polynomial.X = x
     rw [hψ]
     exact Polynomial.aeval_X x
-  let Q : Ideal (pres.diag.obj j) := q.val.asIdeal.comap (pres.ι.app j).hom
-  let Q' : Ideal (pres.diag.obj j) := q'.val.asIdeal.comap (pres.ι.app j).hom
+  let Q : Ideal (pres.diag.obj j) := q.val.asIdeal.comap (pres.ι.app j).hom.toRingHom
+  let Q' : Ideal (pres.diag.obj j) := q'.val.asIdeal.comap (pres.ι.app j).hom.toRingHom
   have : Q.IsPrime := Ideal.comap_isPrime _ _
   have : Q'.IsPrime := Ideal.comap_isPrime _ _
   have hQle : Q ≤ Q' := Ideal.comap_mono hqq'
@@ -671,7 +671,7 @@ private theorem finsupp_mem_smul_top_iff
     x ∈ I • (⊤ : Submodule R (ι →₀ R)) ↔ ∀ i, x i ∈ I := by
   constructor
   · intro hx i
-    have h := Submodule.smul_top_le_comap_smul_top I (Finsupp.lapply i) hx
+    have h := Submodule.smul_top_le_comap_smul_top I (FunLike.evalLinearMap R (ι →₀ R) i) hx
     simpa using h
   · intro hx
     rw [← Finsupp.sum_single x]
@@ -689,7 +689,7 @@ private noncomputable def finsuppQuotientEquiv
   have hk : f.ker = I • ⊤ := by
     ext x
     simp only [LinearMap.mem_ker, f, Finsupp.mapRange.linearMap_apply,
-      Finsupp.ext_iff, Finsupp.mapRange_apply, Finsupp.zero_apply, Submodule.mkQ_apply,
+      Finsupp.ext_iff, Finsupp.mapRange_apply, zero_apply, Submodule.mkQ_apply,
       Submodule.Quotient.mk_eq_zero,
       finsupp_mem_smul_top_iff]
   have hs : Function.Surjective f :=

@@ -552,13 +552,15 @@ theorem exists_isSeparable_solution_of_isPurelyInseparable_finrank_eq_prime
     rw [hBr, hAr]
     exact congrArg qL (DFunLike.congr_fun hE x)
   have : IsSemisimpleRing (L ⊗[K] Kalg) := IsArtinianRing.isSemisimpleRing_of_isReduced _
-  obtain ⟨ε, hε, hkε⟩ := IsSemisimpleRing.ideal_eq_span_idempotent (RingHom.ker qL)
+  obtain ⟨ε, hε, hkε⟩ :=
+    IsSemisimpleRing.ideal_eq_span_idempotent (RingHom.ker (qL : L ⊗[K] Kalg →+* L ⊗[K] K₃))
   obtain ⟨εB, hεB, hkεB⟩ := ker_mapIntegralClosure_eq_span_idempotent qL hε hkε
-  have hkC : RingHom.ker bC = Ideal.span {eBr.symm εB} := by
+  have hkC : RingHom.ker bC.toRingHom = Ideal.span {eBr.symm εB} := by
     change RingHom.ker (eBt.symm.toRingHom.comp
       (qL.mapIntegralClosure.toRingHom.comp eBr.toRingHom)) = _
     rw [RingHom.ker_comp_of_injective _ eBt.symm.injective]
-    change (RingHom.ker qL.mapIntegralClosure).comap eBr.toRingHom = _
+    change (RingHom.ker (qL.mapIntegralClosure :
+      integralClosure B (L ⊗[K] Kalg) →+* integralClosure B (L ⊗[K] K₃))).comap eBr.toRingHom = _
     rw [hkεB]
     calc
       _ = (Ideal.span {εB}).map eBr.symm.toRingEquiv :=
@@ -601,12 +603,12 @@ theorem exists_isSeparable_solution_of_isPurelyInseparable_finrank_eq_prime
     have hiD₃ : Function.Injective (Localization.localRingHom p' q' (algebraMap D₃.A₁ D₃.B₁) rfl) :=
       localRingHom_injective_of_finite_of_nonZeroDivisor A D₃.A₁ D₃.B₁ q' hπmem
         (by simpa only [← IsScalarTower.algebraMap_apply] using hregπBD₃)
-    have hkq : RingHom.ker bC ≤ q := by
+    have hkq : RingHom.ker bC.toRingHom ≤ q := by
       intro x hx
       change bC x ∈ q'
       rw [show bC x = 0 from hx]
       exact q'.zero_mem
-    have hkq₂ : RingHom.ker bC ≤ q ^ 2 := by
+    have hkq₂ : RingHom.ker bC.toRingHom ≤ q ^ 2 := by
       rw [hkC]
       apply Ideal.span_le.mpr
       rintro _ rfl

@@ -122,7 +122,7 @@ public theorem eq_C_mul_X_pow {d : ℕ} {y : MvPolynomial (Fin 1) B}
       have hds : (Finsupp.single (0 : Fin 1) (m 0)).degree = d := by
         rw [← hsingle m]; exact hdeg
       rwa [Finsupp.degree_single] at hds
-    exact hm (by rw [← hm0]; exact (hsingle m).symm)
+    exact hm (by rw [← hm0]; exact hsingle m)
 
 /-! ### The graded homomorphism to the polynomial ring -/
 

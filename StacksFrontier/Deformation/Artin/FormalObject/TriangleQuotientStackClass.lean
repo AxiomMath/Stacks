@@ -86,6 +86,10 @@ variable {k : Type u} [Field k] {𝒞 : BigFppfSite.{u}} {hk : 𝒞.Contains (Sp
 instance isCommutative_siteGroupSpace : (siteGroupSpace (hk := hk) A hA).IsCommutative :=
   GroupAlgebraicSpace.isCommutative_ofGroupScheme_of_isAbelianVariety A hA
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The class of `ξ_0` has infinite order.** Let `A` be a nonzero abelian variety over an
 infinite field `k` and `K = k(A)`. The object `ξ_0` of `[Spec(k)/A]` over the reduced triangle
 `X_0` over `K`, glued along the generic point of `A`, has a class of infinite order in

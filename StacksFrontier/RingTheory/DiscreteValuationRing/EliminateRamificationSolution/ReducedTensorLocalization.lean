@@ -50,11 +50,11 @@ theorem reducedTensorProduct_map_injective (K L : Type*) {E F : Type*}
 private theorem reductionMap_bijective_of_surjective_of_ker_le_nilradical
     {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (hker : RingHom.ker f ≤ nilradical A) :
+    (hker : RingHom.ker (f : A →+* B) ≤ nilradical A) :
     Function.Bijective (ReducedTensorTower.reductionMap f) := by
-  have hnil := nilradical_le_comap f.toRingHom
-  have hanti : (nilradical B).comap f.toRingHom ≤ nilradical A := by
-    change (Ideal.comap f.toRingHom (⊥ : Ideal B).radical) ≤ (⊥ : Ideal A).radical
+  have hnil := nilradical_le_comap (f : A →+* B)
+  have hanti : (nilradical B).comap (f : A →+* B) ≤ nilradical A := by
+    change (Ideal.comap (f : A →+* B) (⊥ : Ideal B).radical) ≤ (⊥ : Ideal A).radical
     rw [Ideal.comap_radical]
     exact (Ideal.radical_mono hker).trans_eq (Ideal.radical_idem ⊥)
   exact ⟨Ideal.quotientMap_injective' (H := hnil) hanti,
@@ -64,10 +64,10 @@ private theorem reductionMap_bijective_of_surjective_of_ker_le_nilradical
 private theorem ker_map_quotient_nilradical
     (R A B : Type*) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] :
     RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R A)
-      (Ideal.Quotient.mkₐ R (nilradical B))) =
+      (Ideal.Quotient.mkₐ R (nilradical B)) : A ⊗[R] B →+* A ⊗[R] (B ⧸ nilradical B)) =
       (nilradical B).map (Algebra.TensorProduct.includeRight : B →ₐ[R] A ⊗[R] B).toRingHom := by
-  rw [Algebra.TensorProduct.lTensor_ker _ Ideal.Quotient.mk_surjective]
-  exact congrArg (Ideal.map _) (Ideal.mk_ker (I := nilradical B))
+  rw [Algebra.TensorProduct.lTensor_ker _ Ideal.Quotient.mk_surjective, Ideal.Quotient.mkₐ_ker]
+  rfl
 
 /-- Reducing a tensor factor does not change the reduction of the tensor product. -/
 theorem reductionMap_tensorProduct_quotient_nilradical_bijective
@@ -79,7 +79,7 @@ theorem reductionMap_tensorProduct_quotient_nilradical_bijective
   · exact Algebra.TensorProduct.map_surjective _ _ Function.surjective_id
       Ideal.Quotient.mk_surjective
   · change RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R A)
-      (Ideal.Quotient.mkₐ R (nilradical B))) ≤ _
+      (Ideal.Quotient.mkₐ R (nilradical B)) : A ⊗[R] B →+* A ⊗[R] (B ⧸ nilradical B)) ≤ _
     rw [ker_map_quotient_nilradical, Ideal.map_le_iff_le_comap]
     exact nilradical_le_comap _
 
@@ -138,9 +138,10 @@ theorem isReduced_tensorProduct_reduction_of_nilradical_map_eq
   let f := Algebra.TensorProduct.map (AlgHom.id S S) (Ideal.Quotient.mkₐ R (nilradical A))
   have hf : Function.Surjective f := Algebra.TensorProduct.map_surjective _ _
     Function.surjective_id Ideal.Quotient.mk_surjective
-  apply (RingHom.ker_isRadical_iff_reduced_of_surjective hf).mp
+  apply (RingHom.ker_isRadical_iff_reduced_of_surjective
+    (f := (f : S ⊗[R] A →+* S ⊗[R] (A ⧸ nilradical A))) hf).mp
   change (RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R S)
-    (Ideal.Quotient.mkₐ R (nilradical A)))).IsRadical
+    (Ideal.Quotient.mkₐ R (nilradical A)) : S ⊗[R] A →+* S ⊗[R] (A ⧸ nilradical A))).IsRadical
   rw [ker_map_quotient_nilradical, hn]
   exact Ideal.radical_isRadical ⊥
 

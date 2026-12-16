@@ -33,11 +33,13 @@ theorem isVariety_opens_ι [IsVariety k s] (U : P.Opens) [Nonempty U] : IsVariet
   have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian s
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace s
   have : IsNoetherian P := ⟨⟩
-  exact { }
+  have := (‹IsVariety k s›).toIsIntegral
+  exact { toIsIntegral := inferInstance }
 
 /-- **A nonempty open subscheme of a variety has the dimension of the variety.** -/
 theorem topologicalKrullDim_opens [IsVariety k s] (U : P.Opens) [Nonempty U] :
     topologicalKrullDim U = topologicalKrullDim P := by
+  have := (‹IsVariety k s›).toIsIntegral
   have h := ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k s U.ι
     isClosed_univ
     (IrreducibleSpace.isIrreducible_univ U)
@@ -153,6 +155,10 @@ section ZeroSectionSum
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
   [IsVariety k p]
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 open scoped Classical in
 /-- **A cycle meeting `X × 0` properly has no component inside `X × 0`.** -/

@@ -201,19 +201,15 @@ noncomputable def openInclusionSiteRestrictionAdjunction (X : RingedSpace.{u, u}
   let S := structureSheafRing (X.restrict U.isOpenEmbedding)
   let φ : S ⟶ (F.sheafPushforwardContinuous RingCat _ _).obj R := 𝟙 _
   let ψ : R ⟶ (G.sheafPushforwardContinuous RingCat _ _).obj S := structureSheafHom j
-  have h1 : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
-      ψ.hom ≫ G.op.whiskerLeft φ.hom := by
-    ext V x
+  change SheafOfModules.pushforward φ ⊣ SheafOfModules.pushforward ψ
+  refine SheafOfModules.pushforwardPushforwardAdj adj φ ψ ?_ ?_
+  · ext V x
     rfl
-  have h2 : φ.hom ≫ F.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op adj.unit) S.obj = 𝟙 S.obj := by
-    ext V x
+  · ext V x
     change (R.obj.map (adj.counit.app (F.obj V.unop)).op ≫
       R.obj.map (F.map (adj.unit.app V.unop)).op) x = x
     rw [← Functor.map_comp, ← op_comp, adj.left_triangle_components V.unop]
     exact CategoryTheory.Functor.map_id_apply R.obj (Opposite.op (F.obj V.unop)) x
-  change SheafOfModules.pushforward φ ⊣ SheafOfModules.pushforward ψ
-  exact SheafOfModules.pushforwardPushforwardAdj adj φ ψ h1 h2
 
 /-- Restriction to an open subspace is the pullback of sheaves of modules along the open
 inclusion: both are left adjoint to the pushforward. -/
@@ -628,7 +624,7 @@ noncomputable def openImmersionRestrictionData
   let φ := inv ρ
   refine ⟨SheafOfModules.pushforward φ,
     SheafOfModules.pushforwardPushforwardAdj a φ ψ ?_ ?_⟩
-  · ext W : 2
+  · ext W : 3
     have hρ : IsIso ρ.hom := inferInstanceAs (IsIso ((sheafToPresheaf _ _).map ρ))
     have hρW : IsIso (ρ.hom.app (G.op.obj W)) := inferInstance
     have hcancel : φ.hom.app (G.op.obj W) ≫ ρ.hom.app (G.op.obj W) = 𝟙 _ := by
@@ -653,7 +649,8 @@ noncomputable def openImmersionRestrictionData
       ψ.hom.app W ≫ φ.hom.app (G.op.obj W) ≫ ρ.hom.app (G.op.obj W)
     rw [hcancel]
     exact hmain.trans (Category.comp_id _).symm
-  · change (inv ρ).hom ≫ ρ.hom = 𝟙 _
+  · ext1
+    change (inv ρ).hom ≫ ρ.hom = 𝟙 _
     simp
 
 /-- The counit of the restriction adjunction along an open immersion is an isomorphism. -/

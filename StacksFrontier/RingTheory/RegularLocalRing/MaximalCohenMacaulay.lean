@@ -491,7 +491,7 @@ theorem quotient_regular_of_param_avoiding_minimalPrimes
         rw [Submodule.FG.spanRank_eq_spanFinrank hmfg]
         exact Cardinal.natCast_lt_aleph0
       rw [← hs0card] at hlt
-      exact Cardinal.lt_aleph0_iff_set_finite.mp hlt
+      exact Cardinal.mk_set_lt_aleph0_iff.mp hlt
     have := hs0fin.fintype
     set G := hs0fin.toFinset with hG
     have hGspan : Ideal.span (G : Set R) = m := by rwa [hG, Set.Finite.coe_toFinset]

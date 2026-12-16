@@ -37,6 +37,10 @@ namespace Stacks.Zeta
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
   [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-! ### Functions without poles -/
 
 /-- **A rational function without poles is a nonzero constant.** -/
@@ -93,7 +97,7 @@ theorem mem_rrSpace_add_divOf_iff {D : ClosedPoint C →₀ ℤ} {f : C.function
   by_cases ha : a = 0
   · simp [ha]
   have hfa : f * a ≠ 0 := mul_ne_zero hf ha
-  simp only [ha, hfa, false_or, Finsupp.coe_add, Pi.add_apply, divOf_apply,
+  simp only [ha, hfa, false_or, FunLike.coe_add, Pi.add_apply, divOf_apply,
     Scheme.ord_mul hf ha]
   constructor <;> intro h x <;> have := h x <;> omega
 

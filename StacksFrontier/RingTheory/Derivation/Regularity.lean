@@ -1378,15 +1378,15 @@ private lemma isJ2_of_isPrecomplete_maximalIdeal (R : Type u) [CommRing R]
 /-- Being J-1 is invariant under ring isomorphisms. -/
 public lemma isJ1_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) (h : IsJ1 R) : IsJ1 S := by
-  have hopen := h.preimage (PrimeSpectrum.continuous_comap e.toRingHom)
+  have hopen := h.preimage (PrimeSpectrum.continuous_comap (e : R →+* S))
   change IsOpen {p : PrimeSpectrum S | IsRegularLocalRing (Localization.AtPrime p.asIdeal)}
   convert hopen using 1
   ext p
   let f := IsLocalization.ringEquivOfRingEquiv
-    (Localization.AtPrime (p.asIdeal.comap e)) (Localization.AtPrime p.asIdeal)
+    (Localization.AtPrime (p.asIdeal.comap (e : R →+* S))) (Localization.AtPrime p.asIdeal)
     e (e.map_primeCompl_comap_eq p.asIdeal)
   change IsRegularLocalRing (Localization.AtPrime p.asIdeal) ↔
-    IsRegularLocalRing (Localization.AtPrime (p.asIdeal.comap e))
+    IsRegularLocalRing (Localization.AtPrime (p.asIdeal.comap (e : R →+* S)))
   exact ⟨fun _ => IsRegularLocalRing.of_ringEquiv f.symm,
     fun _ => IsRegularLocalRing.of_ringEquiv f⟩
 

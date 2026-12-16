@@ -127,6 +127,10 @@ end IsLocalRing.IsHenselization
 
 namespace AlgebraicGeometry.IsCurve
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The generic fibre of the strict henselisation of a local ring of a smooth curve is the
 fraction field of that discrete valuation ring.** Let `k` be a field, let `X` be a curve over `k`
 which is smooth over `k`, let `x` be a closed point of `X`, and let `Ash` be a strict

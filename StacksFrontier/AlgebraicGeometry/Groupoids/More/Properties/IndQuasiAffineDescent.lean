@@ -293,14 +293,12 @@ theorem sectionsRingOnSubset_preimage_iInter_iso_pushout
               Under.Hom.right ((Under.pushout ψ).map (DY.map m)) =
             Under.Hom.right (DY.map m) ≫ pushout.inl (DY.obj t).hom ψ
           dsimp [Under.pushout, DY]
-          simp only [Under.homMk_right, Under.lift_map]
           exact pushout.inl_desc _ _ _
         have hinr : inrP s ≫ PY.map m = inrP t := by
           change pushout.inr (DY.obj s).hom ψ ≫
               Under.Hom.right ((Under.pushout ψ).map (DY.map m)) =
             pushout.inr (DY.obj t).hom ψ
           dsimp [Under.pushout, DY]
-          simp only [Under.homMk_right, Under.lift_map]
           exact pushout.inr_desc _ _ _
         refine homExtP ?_ ?_
         · rw [reassoc_of% hinl, hpInl t, hfLEnat m, ← hpInl s, Category.assoc]

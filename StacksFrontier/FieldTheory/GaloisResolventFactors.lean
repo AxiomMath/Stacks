@@ -382,7 +382,7 @@ theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X]
       show ψ (resolventDisc f c') ^ (Ψ π₀).natDegree =
           ψ (resolventDisc f c') ^ ((Ψ π₀).natDegree - k) * ψ (resolventDisc f c') ^ k by
         rw [← pow_add, Nat.sub_add_cancel hk']]
-    simp only [RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_coe]
     ring
   have hT : ∀ π₀, (Finset.univ.filter fun τ : Equiv.Perm (Fin m) ↦
       Ψ π₀ ∣ twistedComp (fr : K →+* K) (Ψ π₀) (resolventPerm f c' τ) (resolventDisc f c')) =

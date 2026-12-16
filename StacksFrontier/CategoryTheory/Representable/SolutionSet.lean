@@ -99,7 +99,7 @@ lemma exists_surjective_pair
   obtain ⟨i, φᵢ, hφ⟩ := hsurj Y g
   refine ⟨limit.π D i ≫ φᵢ, ?_⟩
   have hπ := map_limit_π_preservesLimitIso_inv_mk F D f coh i
-  erw [Functor.map_comp_apply, hπ, hφ]
+  rw [Functor.map_comp_apply, hπ, hφ]
 
 /-- The wide equalizer of all endomorphisms fixing `fLim` absorbs any such endomorphism. -/
 lemma wide_equalizer_comp_self

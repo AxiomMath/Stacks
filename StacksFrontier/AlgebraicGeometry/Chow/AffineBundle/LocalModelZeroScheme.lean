@@ -103,7 +103,7 @@ theorem isLocalModelBundle_zeroScheme_of_charts {Y T : Scheme.{u}} (q : T ⟶ Y)
           (Ideal.Quotient.mk (Ideal.span ({a} : Set Γ(T, q ⁻¹ᵁ V)))) :=
     CommRingCat.hom_ext (RingHom.ext fun c ↦ by
       simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
-        Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+        Function.comp_apply, RingEquiv.coe_toRingHom]
       rw [← hψ c, ψ.symm_apply_apply])
   -- Push `q` past `fromSpec` on the affine open.
   have hpush : hW.fromSpec ≫ q = Spec.map (q.appLE V (q ⁻¹ᵁ V) le_rfl) ≫ hV.fromSpec :=

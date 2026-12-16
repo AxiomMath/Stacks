@@ -379,7 +379,7 @@ theorem externalTensorProductMap_smul_left (c : R) {E E' : X.left.Modules}
     ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).map ψ)
   refine Eq.trans ?_ key
   dsimp only [externalTensorProductMap]
-  erw [Functor.map_smul]
+  rw [Functor.map_smul]
   rfl
 
 /-- **The external tensor product of maps is `R`-linear in its second variable**: `a ⊠ (c • b)`
@@ -401,7 +401,7 @@ theorem externalTensorProductMap_smul_right (c : R) {E E' : X.left.Modules}
     ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).map ψ)
   refine Eq.trans ?_ key
   dsimp only [externalTensorProductMap]
-  erw [Functor.map_smul]
+  rw [Functor.map_smul]
   rfl
 
 /-- **A scalar passes from either factor of an external tensor product of maps to the other**:

@@ -121,7 +121,7 @@ namespace Stacks.EtaleCohomology
 
 open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SmallEtale
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ]
 

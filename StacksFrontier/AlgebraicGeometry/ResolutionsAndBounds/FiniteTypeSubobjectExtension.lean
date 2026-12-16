@@ -643,7 +643,7 @@ theorem exists_subobject_step {X : Scheme.{u}} [QuasiSeparatedSpace X]
     (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp (hYc.isRetrocompact Y.is_open'))
   have hCqc' : (C : X.Modules).IsQuasicoherent := hCqc
   have hNY : ((Scheme.Modules.restrictFunctor Y.ι).obj (C : X.Modules)).IsQuasicoherent :=
-    restrictFunctor_isQuasicoherent Y.ι (C : X.Modules)
+    Scheme.Modules.isQuasicoherent_restrictFunctor Y.ι (C : X.Modules)
   have hWc : IsCompact ((Y.ι ⁻¹ᵁ V : Y.toScheme.Opens) : Set Y.toScheme) :=
     isCompact_preimage_ι_of_quasiSeparatedSpace V Y hVc hYc
   have hft : ((Scheme.Modules.restrictFunctor (Y.ι ⁻¹ᵁ V).ι).obj

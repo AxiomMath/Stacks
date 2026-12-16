@@ -180,19 +180,6 @@ section Mates
 
 variable {A B C : Scheme.{u}}
 
-/-- The identifications of direct images along a reflexive equality are identities. -/
-private theorem pushforwardCongr_rfl_app (f : A ⟶ B) (N : A.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : f = f)).hom.app N = 𝟙 _ ∧
-      (Scheme.Modules.pushforwardCongr (rfl : f = f)).inv.app N = 𝟙 _ := by
-  have hself : ∀ {V : A.Opens} (e : V = V), N.presheaf.map (eqToHom e).op = 𝟙 _ := by
-    intro V e
-    obtain rfl : e = rfl := Subsingleton.elim _ _
-    simp
-  exact ⟨Scheme.Modules.hom_ext _ _ fun U =>
-      (Scheme.Modules.pushforwardCongr_hom_app_app _ U).trans ((hself _).trans (by simp)),
-    Scheme.Modules.hom_ext _ _ fun U =>
-      (Scheme.Modules.pushforwardCongr_inv_app_app _ U).trans ((hself _).trans (by simp))⟩
-
 /-- **The transpose of a composite of maps into direct images.** For `u : M ⟶ g_* N'` and
 `v : N' ⟶ f_* N`, the transpose of `u ≫ g_* v`, read into `(f ≫ g)_* N` through the compositor
 of direct images, is the inverse compositor of pullbacks followed by `f^*` of the transpose of
@@ -245,8 +232,8 @@ theorem homEquiv_symm_pushforwardComp_congr (f : A ⟶ B) (g : B ⟶ C) (k : A �
           (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _).symm u) ≫
           ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm v := by
   subst h
-  have e := (pushforwardCongr_rfl_app (f ≫ g) N).1
-  rw [e, Category.comp_id, homEquiv_symm_pushforwardComp]
+  rw [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app, Category.comp_id,
+    homEquiv_symm_pushforwardComp]
   simp [pullbackPasteOfEq, Scheme.Modules.pullbackCongr]
 
 /-- **The transpose of the unit of direct images.** For a morphism `e` equal to an identity, the
@@ -257,8 +244,8 @@ theorem homEquiv_symm_pushforwardId {e : A ⟶ A} (he : e = 𝟙 A) (M : A.Modul
           (Scheme.Modules.pushforwardCongr he).inv.app M) =
       (Scheme.Modules.pullbackCongr he).hom.app M ≫ (Scheme.Modules.pullbackId A).hom.app M := by
   subst he
-  have e := (pushforwardCongr_rfl_app (𝟙 A) M).2
-  rw [e, Category.comp_id, Equiv.symm_apply_eq]
+  rw [Scheme.Modules.pushforwardCongr_refl, Iso.refl_inv, NatTrans.id_app, Category.comp_id,
+    Equiv.symm_apply_eq]
   have key := unit_conjugateEquiv Adjunction.id
     (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 A)) (Scheme.Modules.pullbackId A).hom M
   rw [Scheme.Modules.conjugateEquiv_pullbackId_hom] at key

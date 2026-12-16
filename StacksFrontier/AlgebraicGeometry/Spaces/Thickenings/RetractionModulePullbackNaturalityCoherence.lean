@@ -41,12 +41,6 @@ namespace AlgebraicGeometry.Space
 attribute [local instance 20000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   hasSheafCompose_smallEtale_forget₂_ringCat
 
-/-- Solving `e⁻¹⁻¹ ≫ f = 𝟙` for `f`, with the objects abstract. -/
-theorem eq_inv_of_symm_inv_comp_eq_id {E : Type*} [Category E] {A B : E} (e : A ≅ B) {f : B ⟶ A}
-    (h : e.symm.inv ≫ f = 𝟙 A) : f = e.inv := by
-  rw [← Iso.hom_comp_eq_id]
-  exact h
-
 section Retraction
 
 variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
@@ -171,7 +165,7 @@ theorem conjugateEquiv_pullbackModulesCompIso_symm_trans_transport_hom :
     ((RingedToposHom.pullbackAdjPushforwardModules
         (smallEtaleRingedToposHom B S hS (iW ≫ H))).ofNatIsoRight
       (pushforwardModulesCompTransport B S hS iW H).symm)
-  have h3 := eq_inv_of_symm_inv_comp_eq_id (pushforwardModulesCompTransport B S hS iW H)
+  have h3 := Iso.inv_ext' (f := pushforwardModulesCompTransport B S hS iW H)
     ((Stacks.CategoryTheory.conjugateEquiv_ofNatIsoRight_left
       (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS (iW ≫ H)))
       (pushforwardModulesCompTransport B S hS iW H).symm

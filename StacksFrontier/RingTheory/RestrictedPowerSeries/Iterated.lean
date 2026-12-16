@@ -140,13 +140,13 @@ public theorem iteratedLevelEquiv_transition (I : Ideal A) (hI : I.FG) (σ τ : 
       (iteratedLevelEquiv I hI σ τ m).toRingHom.comp
         (coefficientTransition I (τ ⊕ σ) hmn) := by
     refine MvPolynomial.ringHom_ext (fun a => ?_) (fun i => ?_)
-    · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
+    · simp only [RingHom.coe_comp, Function.comp_apply,
         RingEquiv.coe_toRingHom, iteratedLevelEquiv_C, coefficientTransition_C,
         factorPow_quotientCoefficientIdealPowEquiv_symm]
     · obtain j | i := i
-      · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
+      · simp only [RingHom.coe_comp, Function.comp_apply,
           RingEquiv.coe_toRingHom, iteratedLevelEquiv_X_inl, coefficientTransition_X]
-      · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
+      · simp only [RingHom.coe_comp, Function.comp_apply,
           RingEquiv.coe_toRingHom, iteratedLevelEquiv_X_inr, coefficientTransition_C,
           coefficientTransition_X, factorPow_quotientCoefficientIdealPowEquiv_symm]
   exact DFunLike.congr_fun h p

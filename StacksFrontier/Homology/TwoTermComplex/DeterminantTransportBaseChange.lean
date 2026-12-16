@@ -345,9 +345,11 @@ theorem determinantTransport_baseChange
       LinearMap.baseChange A
         (isoSurjectiveDeterminant s.middle Q s.right s.right_surjective).toLinearMap y := by
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, spanEquiv_comp_left]
-  exact ((((congrArg (spanEquiv (s.baseChange φ)) (hl y)).symm.trans
-        (spanEquiv_apply_left (s.baseChange φ) _)).trans (hr y)).trans
-      (congrArg (fun z => presentationDeterminantBaseChange φ hφ Q z) hD).symm)
+  have hl' := hl y
+  have hr' := hr y
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hl' hr'
+  rw [← hl', hD, ← hr']
+  exact spanEquiv_apply_left (s.baseChange φ) _
 
 /-- **The transport between the determinant lines of two-term presentations of isomorphic objects
 commutes with flat base change.** The form of

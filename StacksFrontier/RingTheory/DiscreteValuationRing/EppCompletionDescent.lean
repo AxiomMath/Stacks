@@ -98,10 +98,10 @@ theorem nonempty_algEquiv_l₁_of_tensorProduct_algEquiv
   let _ := D.algebraKL₁
   -- Being isomorphic to a field, the tensor product is reduced, so its nilradical is zero.
   have hker : nilradical (L ⊗[K] K₁) =
-      RingHom.ker (e.toAlgHom : (L ⊗[K] K₁) →ₐ[L] M) := by
+      RingHom.ker (e.toAlgHom : (L ⊗[K] K₁) →+* M) := by
     rw [nilradical_eq_bot_iff.mpr (isReduced_of_injective e.toRingHom e.injective)]
     exact ((RingHom.injective_iff_ker_eq_bot
-      (e.toAlgHom : (L ⊗[K] K₁) →ₐ[L] M).toRingHom).mp e.injective).symm
+      (e.toAlgHom : (L ⊗[K] K₁) →+* M)).mp e.injective).symm
   -- `D.eL₁` is only recorded as a `K`-algebra equivalence; `D.eL₁_left` upgrades it to `L`.
   have hcomm : ∀ x : L, D.eL₁.toRingEquiv (algebraMap L D.L₁ x) =
       algebraMap L ((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) x := by

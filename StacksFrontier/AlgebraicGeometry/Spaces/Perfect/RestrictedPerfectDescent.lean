@@ -100,7 +100,7 @@ theorem chartsBounded_laterStages (hb : ChartsBounded B S hS D.system) :
     (mk_over_lt_of_mk_lt B.aleph0_lt_cutoff (mk_laterStages_op_lt D hb)
       (fun k k' =>
         have : Finite (k ⟶ k') := Finite.of_subsingleton
-        (lt_aleph0_of_finite _).le))
+        (mk_lt_aleph0 _).le))
 
 variable {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU₀ : IsAlgebraicSpace B S hS U₀)
   (hU₀qc : IsQuasiCompactSpace B S hS U₀) (hU₀qs : IsAbsolutelyQuasiSeparated B S hS hZ U₀)

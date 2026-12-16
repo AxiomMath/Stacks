@@ -363,6 +363,7 @@ theorem smoothOfRelativeDimension_one_of_isCurve [IsCurve k g] [Smooth g] :
     Set.eq_univ_of_forall fun _ => Subsingleton.elim _ _
   let e : g.fiber (g x) ≃ₜ X :=
     (g.fiberHomeo (g x)).trans ((Homeomorph.setCongr heq).trans (Homeomorph.Set.univ X))
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   rw [topologicalKrullDimAt_eq_of_homeomorph e,
     ← AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X g]
   exact_mod_cast IsCurve.topologicalKrullDim_eq_one g
@@ -408,6 +409,7 @@ theorem SheafDerivationOf.encard_setOf_fixes_le [IsAlgClosed k] [IsCurve k g] [S
       {x : X | ∃ hx : IsClosed ({x} : Set X), D.Fixes x hx}.encard ≤
         ((-invertibleCurveDegree k g (topologicalKrullDim_le_one_of_isCurve g)
           (Scheme.Hom.relativeDifferentials g)).toNat : ℕ∞) := by
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   obtain ⟨h0, h1⟩ := encard_supp_cokernel_toUnit_le k g (topologicalKrullDim_le_one_of_isCurve g)
     D.differentialsHom (SheafDerivationOf.differentialsHom_ne_zero hD)
   exact ⟨h0, le_trans (Set.encard_le_encard fun x ⟨hcl, hfix⟩ =>

@@ -119,8 +119,8 @@ theorem chartPoint_ratio {B : Type u} [CommRing B] [Algebra (ULift.{u} ℤ) B] {
         rw [← Fin.succAbove_last]
         simp [Stacks.ProjectiveChart.chartRingEquiv, Stacks.ProjectiveChart.chartRingEquivDeg0,
           Stacks.ProjectiveChart.chartHom]
-      rw [← hX, chartPoint, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+      rw [← hX, chartPoint, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+        RingEquiv.symm_apply_apply]
       simp
 
 /-- The morphism `Spec B ⟶ ℙᴺ_ℤ` through the last chart, with ratios `w`. -/

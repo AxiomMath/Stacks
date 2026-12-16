@@ -170,9 +170,9 @@ theorem exists_algHom_approx
     rfl
   let J : Ideal E₀ := Ideal.span (Set.range fun i => ιD (α (e i)) - algebraMap B E₀ (b i))
   have hJ : ∀ x ∈ J, v₀ x = 0 := fun x hx => by
-    refine (Ideal.span_le (I := RingHom.ker v₀)).2 ?_ hx
+    refine (Ideal.span_le (I := RingHom.ker (v₀ : E₀ →+* Bh))).2 ?_ hx
     rintro _ ⟨i, rfl⟩
-    rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, hv₀D, AlgHom.commutes, ← hb i,
+    rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, map_sub, hv₀D, AlgHom.commutes, ← hb i,
       show β (α (e i)) = τ (e i) from DFunLike.congr_fun hαβ (e i), sub_self]
   let E := E₀ ⧸ J
   let v : E →ₐ[B] Bh := Ideal.Quotient.liftₐ J v₀ hJ
@@ -203,14 +203,14 @@ theorem exists_algHom_approx
     rw [Ideal.map_pow, hmax, AdicCompletion.maximalIdeal_eq_map, ← Ideal.map_pow]
   have hkerle : RingHom.ker ρ ≤ maximalIdeal R :=
     IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top ρ)
-  let eρ : (R ⧸ RingHom.ker ρₐ) ≃ₐ[R₀] Bh := Ideal.quotientKerAlgEquivOfSurjective hρ
-  obtain ⟨φ₁, hφ₁⟩ := exists_lift_of_smooth_of_henselianPair (RingHom.ker ρₐ)
+  let eρ : (R ⧸ RingHom.ker (ρₐ : R →+* Bh)) ≃ₐ[R₀] Bh := Ideal.quotientKerAlgEquivOfSurjective hρ
+  obtain ⟨φ₁, hφ₁⟩ := exists_lift_of_smooth_of_henselianPair (RingHom.ker (ρₐ : R →+* Bh))
     (henselianPair_of_le_maximalIdeal _ hkerle) (eρ.symm.toAlgHom.comp ψ)
   have hρφ₁ : ∀ y, ρ (φ₁ y) = ψ y := by
     intro y
-    have h1 : Ideal.Quotient.mk (RingHom.ker ρₐ) (φ₁ y) = eρ.symm (ψ y) :=
+    have h1 : Ideal.Quotient.mk (RingHom.ker (ρₐ : R →+* Bh)) (φ₁ y) = eρ.symm (ψ y) :=
       DFunLike.congr_fun hφ₁ y
-    have h2 : eρ (Ideal.Quotient.mk (RingHom.ker ρₐ) (φ₁ y)) = ρ (φ₁ y) := rfl
+    have h2 : eρ (Ideal.Quotient.mk (RingHom.ker (ρₐ : R →+* Bh)) (φ₁ y)) = ρ (φ₁ y) := rfl
     rw [← h2, h1, AlgEquiv.apply_symm_apply]
   have hsup : ∀ y, φ₁ y - β y ∈ RingHom.ker ρ ⊔ maximalIdeal R ^ n := by
     intro y

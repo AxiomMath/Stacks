@@ -88,7 +88,7 @@ private theorem finiteType_of_cardinalGenerated {X : Scheme.{u}} (M : X.Modules)
   have hσfinite : σ.IsFiniteType := by
     constructor
     intro i
-    exact ⟨Cardinal.lt_aleph0_iff_finite.mp ((hσ i).trans_lt hκ)⟩
+    exact ⟨Cardinal.mk_lt_aleph0_iff.mp ((hσ i).trans_lt hκ)⟩
   exact SheafOfModules.IsFiniteType.mk (C := TopologicalSpace.Opens X) (M := M) ⟨σ, hσfinite⟩
 
 /-- Pad a family of generating sections along an embedding of its index type into a larger type,

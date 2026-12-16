@@ -153,7 +153,7 @@ private def idealPowerActionPresheafOfSize
     let JV : Ideal ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj V) := I.toSubmodule.obj V
     have hI : Ideal.map φ JU ≤ JV := Ideal.map_le_iff_le_comap.mpr (I.toSubmodule.map f)
     have hn : Ideal.map φ (JU ^ n) ≤ JV ^ n :=
-      (Ideal.map_pow φ JU n).trans_le (pow_le_pow_left' hI n)
+      (Ideal.map_pow φ JU n).trans_le (pow_le_pow_left hI n)
     intro x hx
     change x ∈ JU ^ n • (⊤ : Submodule _ _) at hx
     change F.val.restrictₛₗ f x ∈ JV ^ n •

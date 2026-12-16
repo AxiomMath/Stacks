@@ -478,22 +478,10 @@ theorem additive_forget₂_topModuleCat (R : Type r) [Ring R] [TopologicalSpace 
     (forget₂ (TopModuleCat.{v} R) (ModuleCat.{v} R)).Additive where
   map_add := rfl
 
-/-- The forgetful functor from modules to abelian groups is additive. -/
-theorem additive_forget₂_moduleCat (R : Type r) [Ring R] :
-    (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).Additive := inferInstance
-
-/-- The universe lift of abelian groups is additive. -/
-theorem additive_uliftFunctor : (AddCommGrpCat.uliftFunctor.{v', v}).Additive where
-  map_add := rfl
-
 /-- The forgetful functor from topological modules to modules preserves homology. -/
 theorem preservesHomology_forget₂_topModuleCat (R : Type r) [Ring R]
     [TopologicalSpace R] : (forget₂ (TopModuleCat.{v} R) (ModuleCat.{v} R)).PreservesHomology :=
   inferInstance
-
-/-- The forgetful functor from modules to abelian groups preserves homology. -/
-theorem preservesHomology_forget₂_moduleCat (R : Type r) [Ring R] :
-    (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).PreservesHomology := inferInstance
 
 /-- The universe lift of abelian groups preserves homology. -/
 theorem preservesHomology_uliftFunctor :
@@ -502,8 +490,6 @@ theorem preservesHomology_uliftFunctor :
 /-- The functor `underlyingAb Λ` is additive. -/
 instance additive_underlyingAb : (underlyingAb.{u, r, max u w} Λ).Additive := by
   have := additive_forget₂_topModuleCat.{r, max u w} Λ
-  have := additive_forget₂_moduleCat.{r, max u w} Λ
-  have := additive_uliftFunctor.{max (u + 1) r, max u w}
   unfold underlyingAb
   infer_instance
 
@@ -517,10 +503,7 @@ def underlyingAbHomologyIso (C : CochainComplex (TopModuleCat.{max u w} Λ) ℕ)
     (((underlyingAb.{u, r, max u w} Λ).mapHomologicalComplex _).obj C).homology n ≅
       (underlyingAb.{u, r, max u w} Λ).obj (C.homology n) :=
   haveI := preservesHomology_forget₂_topModuleCat.{r, max u w} Λ
-  haveI := preservesHomology_forget₂_moduleCat.{r, max u w} Λ
   haveI := preservesHomology_uliftFunctor.{max (u + 1) r, max u w}
-  haveI := additive_forget₂_moduleCat.{r, max u w} Λ
-  haveI := additive_uliftFunctor.{max (u + 1) r, max u w}
   (((C.sc n).map (forget₂ (TopModuleCat Λ) (ModuleCat Λ))).map
       (forget₂ (ModuleCat Λ) AddCommGrpCat)).mapHomologyIso
         AddCommGrpCat.uliftFunctor.{max (u + 1) r} ≪≫

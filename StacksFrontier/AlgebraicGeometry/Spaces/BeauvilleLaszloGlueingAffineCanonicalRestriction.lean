@@ -86,14 +86,6 @@ universe u
 
 namespace BeauvilleLaszlo.Space
 
-/-- **The underlying morphism of a canonical cast in a full subcategory** is the canonical cast
-of the underlying objects. -/
-theorem fullSubcategory_eqToHom_hom {C : Type*} [Category C] {P : ObjectProperty C}
-    {Y Z : P.FullSubcategory} (h : Y = Z) :
-    (eqToHom h).hom = eqToHom (congrArg ObjectProperty.FullSubcategory.obj h) := by
-  subst h
-  rfl
-
 section Canonical
 
 /-- The canonical morphism `U' ⟶ U` of the Beauville--Laszlo square. -/

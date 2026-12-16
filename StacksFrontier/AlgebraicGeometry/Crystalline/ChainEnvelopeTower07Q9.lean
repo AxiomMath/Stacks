@@ -537,8 +537,8 @@ theorem envelopeQuotient07Q9_apply (x : MvPolynomial κ s.A) :
   have h : (g.toRingHom.quotientKerEquivOfSurjective hg).symm (g.toRingHom x) =
       Ideal.Quotient.mk (RingHom.ker g.toRingHom) x :=
     RingHom.quotientKerEquivOfSurjective_symm_apply hg x
-  rw [envelopeQuotient07Q9, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, show g x = g.toRingHom x from rfl, h, Ideal.Quotient.lift_mk]
+  rw [envelopeQuotient07Q9, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    show g x = g.toRingHom x from rfl, h, Ideal.Quotient.lift_mk]
   rfl
 
 end EnvelopeQuotient

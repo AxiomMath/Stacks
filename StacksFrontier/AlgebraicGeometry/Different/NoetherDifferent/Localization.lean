@@ -167,7 +167,8 @@ private theorem diagonalIdeal_map_eq [Algebra.IsEpi B' B] :
   let g : (B' ⊗[A] B') →ₐ[A] (B ⊗[A] B) :=
     Algebra.TensorProduct.map
       (IsScalarTower.toAlgHom A B' B) (IsScalarTower.toAlgHom A B' B)
-  let K : Ideal (B ⊗[A] B) := Ideal.map g (KaehlerDifferential.ideal A B')
+  let K : Ideal (B ⊗[A] B) :=
+    Ideal.map (g : B' ⊗[A] B' →+* B ⊗[A] B) (KaehlerDifferential.ideal A B')
   change K = KaehlerDifferential.ideal A B
   apply le_antisymm
   · refine Ideal.map_le_iff_le_comap.mpr fun x hx => ?_
@@ -187,7 +188,8 @@ private theorem diagonalIdeal_map_eq [Algebra.IsEpi B' B] :
       ext r
       refine Ideal.Quotient.eq.mpr ?_
       have hrK : g ((1 : B') ⊗ₜ[A] r - r ⊗ₜ[A] (1 : B')) ∈ K :=
-        Ideal.mem_map_of_mem g (KaehlerDifferential.one_smul_sub_smul_one_mem_ideal A r)
+        Ideal.mem_map_of_mem (g : B' ⊗[A] B' →+* B ⊗[A] B)
+          (KaehlerDifferential.one_smul_sub_smul_one_mem_ideal A r)
       simpa [g, p, q, q₀] using hrK
     exact Ideal.Quotient.eq.mp (congrArg (fun z : B →+* Q => z b) (ringHom_ext_of_isEpi p q hpq'))
 
@@ -205,7 +207,7 @@ private theorem diagonalAnnihilator_map_eq
     RingHom.flat_algebraMap_iff.mp (flat_tensorSquare A B' B)
   have : Module.Finite (B' ⊗[A] B')
       ↥(KaehlerDifferential.ideal A B') := finite_diagonalIdeal A B'
-  change Ideal.map g (KaehlerDifferential.ideal A B').annihilator =
+  change Ideal.map (g : B' ⊗[A] B' →+* B ⊗[A] B) (KaehlerDifferential.ideal A B').annihilator =
     (KaehlerDifferential.ideal A B).annihilator
   rw [← diagonalIdeal_map_eq A B' B]
   exact annihilator_map_eq_of_flat (S := B ⊗[A] B)
@@ -406,7 +408,7 @@ theorem range_diagonalAnnihilatorBaseChange
         have hj : g j.val ∈ J := by
           change g j.val ∈ diagonalAnnihilator A B
           rw [← diagonalAnnihilator_map_eq A B' B]
-          exact Ideal.mem_map_of_mem g j.property
+          exact Ideal.mem_map_of_mem (g : B' ⊗[A] B' →+* B ⊗[A] B) j.property
         simpa [f, diagonalAnnihilatorBaseChange, LinearMap.toSpanSingleton]
           using (J.restrictScalars B).smul_mem b hj
       | add x y hx hy => simpa only [map_add] using J.add_mem hx hy

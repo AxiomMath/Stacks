@@ -55,6 +55,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **[Stacks, Tag 030K] for a morphism of proper curves, through [Stacks, Tag 0BY1].** A
 nonconstant morphism `f : X ⟶ Y` of proper curves over `k` with `X` normal factors as
 `X ⟶ Z ⟶ Y` through a proper nonsingular curve `Z` over `k` so that the extension of function

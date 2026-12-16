@@ -115,12 +115,12 @@ instance (priority := 100000) tensorRight_preservesFiniteColimits (N : ModuleCat
     adj.leftAdjoint_preservesColimits
   exact hpc.preservesFiniteColimits _
 
-/-- For a flat module `N`, `tensorRight N = - ⊗ N` preserves finite limits. -/
-@[ega "III 6.1.1" "special case", sga "3 VIIB 3.3.3" "Clause"]
-instance (priority := 100000) tensorRight_preservesFiniteLimits (N : ModuleCat.{u} R)
-    [Module.Flat R N] :
-    Limits.PreservesFiniteLimits (MonoidalCategory.tensorRight N) :=
-  Limits.preservesFiniteLimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight N)
+-- For a flat module `N`, `tensorRight N = - ⊗ N` preserves finite limits: Mathlib's instance
+-- `Module.Flat.instPreservesFiniteLimitsModuleCatTensorRightOfCarrier`.
+add_to_ega "III 6.1.1" "special case"
+  Module.Flat.instPreservesFiniteLimitsModuleCatTensorRightOfCarrier
+add_to_sga "3 VIIB 3.3.3" "Clause"
+  Module.Flat.instPreservesFiniteLimitsModuleCatTensorRightOfCarrier
 
 /-! ### Factoring the comparison through `Tor'`
 
@@ -397,7 +397,8 @@ theorem lesShift.ses (S : ShortComplex (ModuleCat.{u} R)) (hS : S.ShortExact)
   have hflat : Module.Flat R ((projectiveResolution N).complex.X q) := by infer_instance
   exact @ShortComplex.ShortExact.map_of_exact _ _ _ _ _ _ _ hS
     (tensorRight ((projectiveResolution N).complex.X q)) _
-    (tensorRight_preservesFiniteLimits R ((projectiveResolution N).complex.X q))
+    (Module.Flat.instPreservesFiniteLimitsModuleCatTensorRightOfCarrier
+      ((projectiveResolution N).complex.X q))
     (tensorRight_preservesFiniteColimits R ((projectiveResolution N).complex.X q))
 
 /-- Naturality of `S.mapNatTrans` composed with `mapShortComplex`: a commuting square. -/

@@ -72,11 +72,6 @@ private lemma sections_ext_of_terminal {C : Type*} [Category C]
     congrArg (ConcreteCategory.hom (M.map f)) h
   exact (s.property f).symm.trans (hm.trans (t.property f))
 
-private lemma sectionsMap_eval {C : Type*} [Category C]
-    {R : Cᵒᵖ ⥤ RingCat.{u}} {M N : PresheafOfModules.{u} R}
-    (f : M ⟶ N) (s : M.sections) (Y : Cᵒᵖ) :
-    (PresheafOfModules.sectionsMap f s).eval Y = f.app Y (s.eval Y) := rfl
-
 private lemma sheaf_unitHomEquiv_symm_app_one
     {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} [HasWeakSheafify J AddCommGrpCat.{u}]
@@ -208,13 +203,14 @@ private lemma epi_overMap_of_generators_lift
     apply sections_ext_of_terminal (H.obj ((colimit F).over U)).val
       (Over.mk (𝟙 W)) hT
     simp only [SheafOfModules.freeHomEquiv_comp_apply]
-    rw [sectionsMap_eval]
+    rw [PresheafOfModules.sections.eval, PresheafOfModules.sectionsMap_coe]
     simp only [θ, Equiv.apply_symm_apply]
     refine Eq.trans (congrArg
       (ConcreteCategory.hom (m.val.app (op (Over.mk (𝟙 W)))))
       (sectionsOfTerminalValue_eval (H.obj ((F.obj i).over U)).val
         (Over.mk (𝟙 W)) hT (lift j))) ?_
-    rw [SheafOfModules.freeHomEquiv_apply, sectionsMap_eval]
+    rw [SheafOfModules.freeHomEquiv_apply, PresheafOfModules.sections.eval,
+      PresheafOfModules.sectionsMap_coe]
     change (ConcreteCategory.hom (m.val.app (op (Over.mk (𝟙 W)))) (lift j)) =
       (ConcreteCategory.hom ((H.map ψ).val.app (op (Over.mk (𝟙 W)))))
         ((ConcreteCategory.hom

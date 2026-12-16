@@ -499,7 +499,7 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
       rw [hψl]
       exact isPullback_pullback_lift_of_comp (Z x).hom V₀.hom (D.map e) (D.map φ) (D.map ef)
         hef.symm _ _
-    obtain ⟨y', -, hy'⟩ := AlgebraicGeometry.IsPullback.exists_preimage_scheme hsq z y hz
+    obtain ⟨y', -, hy'⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq z y hz
     exact Set.mem_iUnion.2 ⟨x, y', hy'⟩
   -- The local sections glue.
   obtain ⟨tg, htg⟩ := exists_glue_smallEtale FK (fun x => Zk x) ψk hcovk tk fun x x' =>

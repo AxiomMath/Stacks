@@ -152,7 +152,7 @@ lemma pushforwardUnitStalkAddEquiv_germ_smul (V : X.Opens) (hx : x ∈ V) (r : �
         pushforwardUnitStalkAddEquiv U x ((pushforwardUnitGerm U x V hx).hom m) := by
   have hsmul : (pushforwardUnitGerm U x V hx).hom (r • m) =
       (X.presheaf.germ V x hx).hom r • (pushforwardUnitGerm U x V hx).hom m :=
-    Stacks.ModuleSkyscraper.germ_smul' (pushforwardUnit U).val x V hx r m
+    PresheafOfModules.germ_smul (pushforwardUnit U).val x V hx r m
   have hgerm : (U.ι.pushforwardGerm V x hx).hom ((U.ι.app V).hom r) =
       (U.ι.pushforwardStalkMap x).hom ((X.presheaf.germ V x hx).hom r) :=
     (ConcreteCategory.congr_hom (TopCat.Presheaf.stalkFunctor_map_germ V x hx U.ι.c) r).symm
@@ -172,7 +172,7 @@ corresponds, under the comparison, to multiplication by the image of `r` in the 
 
 Both sides are pinned by their effect on germs.  Refining `r` and the element of the stalk to a
 common neighbourhood of `x`, the left side is the germ of `j^♯(r) · m` by
-`Stacks.ModuleSkyscraper.germ_smul'` and `smul_pushforwardUnit_eq`, and the right side is the
+`PresheafOfModules.germ_smul` and `smul_pushforwardUnit_eq`, and the right side is the
 same because the germ map into `(j_*𝒪_U)_x` is a ring homomorphism and
 `TopCat.Presheaf.stalkFunctor_map_germ` identifies the germ of `j^♯(r)` with the
 image of the germ of `r`. -/

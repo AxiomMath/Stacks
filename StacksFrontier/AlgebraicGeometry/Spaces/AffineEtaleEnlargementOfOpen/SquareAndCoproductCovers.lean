@@ -288,14 +288,6 @@ private lemma bot_mem_of_isEmpty
   simpa [E, PreZeroHypercover.sieve₀, Sieve.ofArrows, Presieve.ofArrows_of_isEmpty] using
     sieve_mem_of_fppf B S hS E he
 
-
-/-- The images of the two coproduct inclusions of schemes are disjoint. -/
-private theorem coprod_inl_apply_ne_inr_apply {X Y : Scheme.{u}} (x : X) (y : Y) :
-    (coprod.inl : X ⟶ X ⨿ Y) x ≠ (coprod.inr : Y ⟶ X ⨿ Y) y := fun h => by
-  have h' : (Sum.inl x : X ⊕ Y) = Sum.inr y :=
-    (coprodMk X Y).injective (by simpa only [coprodMk_inl, coprodMk_inr] using h)
-  cases h'
-
 /-- The two inclusions into a coproduct in the big fppf site are monomorphisms, generate a
 covering sieve, and are disjoint: any object mapping to both over the coproduct is covered by
 the empty sieve. -/
@@ -371,8 +363,8 @@ theorem binary_coproduct_cover
           simpa only [Scheme.Hom.comp_apply, Scheme.Hom.homeomorph_apply] using heq)
       cases b <;> cases c
       · exact hbc rfl
-      · exact coprod_inl_apply_ne_inr_apply _ _ hh.symm
-      · exact coprod_inl_apply_ne_inr_apply _ _ hh
+      · exact inl_ne_inr _ _ _ _ hh.symm
+      · exact inl_ne_inr _ _ _ _ hh
       · exact hbc rfl
     let := hempty
     exact bot_mem_of_isEmpty B S hS Y

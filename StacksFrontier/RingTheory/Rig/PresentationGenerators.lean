@@ -295,7 +295,7 @@ public noncomputable def ofGenerators (hI : I.FG)
         MvPolynomial (Fin r) (A ⧸ I) →ₐ[A ⧸ I] B.reduction)) :
     CompletedPolynomialPresentation I B where
   variableCount := r
-  ideal := RingHom.ker (completedAeval B r g).toRingHom
+  ideal := RingHom.ker (completedAeval B r g : completedPolynomialAlgebra I r →+* B.carrier)
   quotientEquiv :=
     Ideal.quotientKerAlgEquivOfSurjective (completedAeval_surjective B r g hI hgen)
 
@@ -313,7 +313,7 @@ public noncomputable def ofGenerators (hI : I.FG)
       (fun i ↦ Ideal.Quotient.mk B.adicIdeal (g i)) :
         MvPolynomial (Fin r) (A ⧸ I) →ₐ[A ⧸ I] B.reduction)) :
     (ofGenerators B r g hI hgen).ideal =
-      RingHom.ker (completedAeval B r g).toRingHom := rfl
+      RingHom.ker (completedAeval B r g : completedPolynomialAlgebra I r →+* B.carrier) := rfl
 
 /-- The presenting equivalence of `Rig.CompletedPolynomialPresentation.ofGenerators` sends
 the class of a restricted power series to its image under `Rig.completedAeval`. -/

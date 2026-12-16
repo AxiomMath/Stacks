@@ -243,6 +243,10 @@ theorem etale_left_of_comp_tangent_eq_zpow [IsAlgClosed k] : Etale β.left := by
     (mulRight_identity_point A point (IsLocalRing.closedPoint k)).trans hpoint
   exact hy (htranslatePoint ▸ htranslation)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- Such a homomorphism fixes the generic point: it is étale, hence open, near the identity, so
 its image contains the generic point, and a generization of the generic point is the generic
 point. -/

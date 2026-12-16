@@ -83,14 +83,8 @@ proofs cross the boundary by passing terms rather than through instance search. 
 the inverse of an isomorphism no local lemma is needed: the Mathlib instances
 `CategoryTheory.Iso.isIso_hom` and `CategoryTheory.Iso.isIso_inv` are applied as terms, which
 fixes the category instance from the isomorphism, and `CategoryTheory.IsIso.epi_of_iso` is then
-read off them by dot notation. -/
-
-/-- A composite of epimorphisms is an epimorphism. -/
-private theorem epi_comp' {C : Type*} [Category C] {A B D : C} (a : A ⟶ B) (b : B ⟶ D)
-    (ha : Epi a) (hb : Epi b) : Epi (a ≫ b) :=
-  have := ha
-  have := hb
-  inferInstance
+read off them by dot notation. Composites need no local lemma either: Mathlib's
+`CategoryTheory.epi_comp'` already takes both epimorphism hypotheses explicitly. -/
 
 /-- Pulling back a module along a morphism of schemes preserves epimorphisms: it is a left
 adjoint. -/
@@ -111,7 +105,7 @@ is an epimorphism. -/
 private theorem epi_iso_inv_comp_pullback_map {X Y : Scheme.{u}} (g : Y ⟶ X) {M N : X.Modules}
     {A : Y.Modules} (e : (Scheme.Modules.pullback g).obj M ≅ A) (f : M ⟶ N) (hf : Epi f) :
     Epi (e.inv ≫ (Scheme.Modules.pullback g).map f) :=
-  epi_comp' _ _ e.isIso_inv.epi_of_iso (epi_pullback_map g f hf)
+  epi_comp' e.isIso_inv.epi_of_iso (epi_pullback_map g f hf)
 
 /-! ### An epimorphism of free modules does not raise the index cardinality -/
 
@@ -206,7 +200,7 @@ theorem rank_le_of_epi_from_free {X : Scheme.{u}} (M : X.Modules) (x : X) (r : �
   have hle := free_rank_le_of_epi (X := V.toScheme) ⟨⟨x, hxU⟩, hxV⟩
     ((heI.inv ≫ (Scheme.Modules.pullback V.ι).map
       ((Scheme.Modules.pullback U.ι).map f)) ≫ eV.hom)
-    (epi_comp' _ _ (epi_iso_inv_comp_pullback_map V.ι heI _ h1) eV.isIso_hom.epi_of_iso)
+    (epi_comp' (epi_iso_inv_comp_pullback_map V.ι heI _ h1) eV.isIso_hom.epi_of_iso)
   simpa using hle
 
 /-! ### The epimorphism from the free module on a family of local generators -/
@@ -237,9 +231,9 @@ private noncomputable def generatorsEpi {X : Scheme.{u}} (M : X.Modules) (U : X.
 
 private theorem epi_generatorsEpi {X : Scheme.{u}} (M : X.Modules) (U : X.Opens)
     (σ : (M.over U).GeneratingSections.{u}) : Epi (generatorsEpi M U σ) :=
-  epi_comp' _ _ (freeOverIsoOpen U σ.I).isIso_hom.epi_of_iso
-    (epi_comp' _ _ (epi_overEquiv_map U σ.π σ.epi)
-      (epi_comp' _ _ ((Scheme.Modules.overFunctorEquiv U).app M).isIso_hom.epi_of_iso
+  epi_comp' (freeOverIsoOpen U σ.I).isIso_hom.epi_of_iso
+    (epi_comp' (epi_overEquiv_map U σ.π σ.epi)
+      (epi_comp' ((Scheme.Modules.overFunctorEquiv U).app M).isIso_hom.epi_of_iso
         ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).isIso_hom.epi_of_iso))
 
 /-- At a point of a pullback lying over an open carrying generating sections, the rank of local

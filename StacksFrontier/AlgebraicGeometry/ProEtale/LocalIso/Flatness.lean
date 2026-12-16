@@ -49,7 +49,7 @@ theorem flat_of_identifiesLocalRings (R : Type u) (S : Type v) [CommRing R] [Com
   intro P hP
   have : P.IsPrime := hP.isPrime
   let p : Ideal R := P.comap (algebraMap R S)
-  have : p.IsPrime := Ideal.comap_isPrime (algebraMap R S) P
+  have : p.IsPrime := Ideal.comap_isPrime P (algebraMap R S)
   let g : Localization.AtPrime p →+* Localization.AtPrime P :=
     Localization.localRingHom p P (algebraMap R S) rfl
   let : Algebra (Localization.AtPrime p) (Localization.AtPrime P) := g.toAlgebra

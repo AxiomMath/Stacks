@@ -430,7 +430,7 @@ private theorem valuation_mul_pow_cyclotomic_add_le
             rw [mul_left_comm, mul_max, mul_one]
         _ ≤ v w * 1 := mul_le_mul_right (max_le (pow_le_one₀ zero_le hπ) hEn) _
         _ = v π ^ e := by rw [mul_one, hwv]
-        _ ≤ v π ^ m := pow_le_pow_right_of_le_one' hπ hme
+        _ ≤ v π ^ m := pow_le_pow_right_of_le_one hπ hme
     · rw [map_mul, map_mul, map_pow, hwv, ← pow_mul]
       have hsplit2 : v π ^ (e * p) = v π ^ (e * p - n) * v π ^ n := by
         rw [← pow_add]; congr 1; rw [Nat.mul_comm]; omega
@@ -443,7 +443,7 @@ private theorem valuation_mul_pow_cyclotomic_add_le
             gcongr
         _ ≤ v π ^ m := by
             rw [mul_one, mul_one]
-            exact pow_le_pow_right_of_le_one' hπ (by rw [Nat.mul_comm]; omega)
+            exact pow_le_pow_right_of_le_one hπ (by rw [Nat.mul_comm]; omega)
   have hsplit3 : π ^ n = π ^ m * π ^ (n - m) := by rw [← pow_add]; congr 1; omega
   rw [hsplit3, mul_assoc, map_mul, map_pow] at hX
   have hπm : v π ^ m ≠ 0 := pow_ne_zero _ hπ0

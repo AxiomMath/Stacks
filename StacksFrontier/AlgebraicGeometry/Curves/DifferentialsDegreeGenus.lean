@@ -84,6 +84,10 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
   [IsProper pX] [IsProper pY] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)]
   [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop)] (f : X ⟶ Y)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 0C1D (Riemann–Hurwitz).** Let `f : X ⟶ Y` be a morphism of smooth
 proper curves over a field `k` satisfying the equivalent conditions of Tag 0C1C (here (4): `f` is
 étale on a nonempty open), with `k = H⁰(Y, 𝒪_Y) = H⁰(X, 𝒪_X)`, and let `X`, `Y` have genus

@@ -81,7 +81,7 @@ private theorem witnessSeries_coeff_diag (T : CountableVarLocalization) {j : ℕ
   exact ite_eq_left_of_eq_true _ _ (eq_true ⟨n, rfl⟩)
 
 private theorem n_map_completion_eq_span (T : CountableVarLocalization) :
-    T.n.map (AdicCompletion.of T.n T.A) =
+    T.n.map (algebraMap T.A T.S) =
       Ideal.span (Set.range (fun i : ℕ => AdicCompletion.of T.n T.A
         (algebraMap T.P T.A (MvPolynomial.X i))) : Set T.S) := by
   change Ideal.map (algebraMap T.A T.S)
@@ -92,7 +92,7 @@ private theorem n_map_completion_eq_span (T : CountableVarLocalization) :
 
 /-- The maximal ideal of the completion of `A` is not extended from `A`. -/
 theorem maximalIdeal_ne_map (T : CountableVarLocalization) :
-    T.m' ≠ T.n.map (AdicCompletion.of T.n T.A) := by
+    T.m' ≠ T.n.map (algebraMap T.A T.S) := by
   classical
   obtain ⟨s, hs⟩ :=
     T.existsUnique_series_of_degreewise_finite (witnessSeries T) (witnessSeries_finite T)
@@ -101,7 +101,7 @@ theorem maximalIdeal_ne_map (T : CountableVarLocalization) :
     rw [T.constantTerm_eq_coeff_zero, hs.1]
     exact witnessSeries_coeff_zero T
   intro heq
-  have hs_ext : s ∈ T.n.map (AdicCompletion.of T.n T.A) := heq ▸ hs_mem
+  have hs_ext : s ∈ T.n.map (algebraMap T.A T.S) := heq ▸ hs_mem
   rw [n_map_completion_eq_span T] at hs_ext
   obtain ⟨c, hc⟩ := Finsupp.mem_ideal_span_range_iff_exists_finsupp.mp hs_ext
   let j := c.support.sup id + 1
@@ -147,7 +147,7 @@ theorem completion_not_adically_complete (T : CountableVarLocalization) :
   intro hcomplete
   have hpow := (AdicCompletion.isAdicComplete_iff_pow_smul_top_eq_ker_eval T.n T.A).mp
     hcomplete 1 (by omega)
-  have heq : T.m' = T.n.map (AdicCompletion.of T.n T.A) := by
+  have heq : T.m' = T.n.map (algebraMap T.A T.S) := by
     ext x
     rw [← T.maximalIdeal_eq_ker_constantTerm, ← evalₐ_one_ker_eq_maximalIdeal T,
       RingHom.mem_ker]

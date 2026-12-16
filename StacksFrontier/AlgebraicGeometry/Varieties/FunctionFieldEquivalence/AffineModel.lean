@@ -118,11 +118,16 @@ lemma affineModel_functionFieldAlgebraMap {k : Type u} [Field k]
   let : Algebra.EssFiniteType k L := K.property.2
   let A : Subalgebra k L := Algebra.EssFiniteType.subalgebra k L
   let X : Variety k := affineModelOfFieldExtension K
+  have := X.isVariety.toIsIntegral
   let η := genericPoint X.toScheme
   let g : CommRingCat.of k ⟶ CommRingCat.of A := CommRingCat.ofHom (algebraMap k A)
   have hp : X.structureMap η = PrimeSpectrum.comap g.hom (genericPoint (Spec (.of A))) := rfl
   cases hp
   exact congrArg CommRingCat.Hom.hom (stalkMap_toStalk g (genericPoint (Spec (.of A))))
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- The function field of the affine model of a finitely generated field extension `K/k` is `K`,
 as a `k`-algebra.

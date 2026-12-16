@@ -133,7 +133,7 @@ def representedSquareSharpInverse :
         RingCat.{u} (representedSchemeSmallEtaleTopology B S hS U)
         (SmallEtale.topology B S hS (yoneda.obj U'))).obj
         (representedStructureRingSheaf B S hS U') :=
-  SheafOfModules.comparisonComp (representedStructureMapInverse B S hS U)
+  SheafOfModules.pushforwardCompHom (representedStructureMapInverse B S hS U)
     (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk)
 
 /-- The structure map of the route that base changes the scheme first. -/
@@ -144,7 +144,7 @@ def representedSquareSharpScheme :
         RingCat.{u} (representedSchemeSmallEtaleTopology B S hS U)
         (SmallEtale.topology B S hS (yoneda.obj U'))).obj
         (representedStructureRingSheaf B S hS U') :=
-  SheafOfModules.comparisonComp (representedSchemeStructureMapRing B S hS k)
+  SheafOfModules.pushforwardCompHom (representedSchemeStructureMapRing B S hS k)
     (representedStructureMapInverse B S hS U')
 
 /-- `AlgebraicGeometry.Space.representedSquareInverseNat` is the inverse of the comparison. -/

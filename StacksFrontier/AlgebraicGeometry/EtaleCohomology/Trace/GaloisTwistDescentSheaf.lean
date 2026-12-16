@@ -46,7 +46,7 @@ constant**: the map `w ↦ (d ↦ φ(d)(w))` is locally constant. -/
 theorem isLocallyConstant_evalₗ_comp {A : Type*} [Ring A] {D M W : Type*} [AddCommGroup D]
     [Module A D] [Module.Finite A D] [AddCommGroup M] [Module A M] [TopologicalSpace W]
     (φ : D →ₗ[A] LocallyConstant W M) :
-    IsLocallyConstant fun w : W => (LocallyConstant.evalₗ A w) ∘ₗ φ := by
+    IsLocallyConstant fun w : W => (FunLike.evalLinearMap A (LocallyConstant W M) w) ∘ₗ φ := by
   classical
   rw [IsLocallyConstant.iff_eventually_eq]
   intro x
@@ -83,7 +83,7 @@ def coinductionEvalPoint {W : Type u} [TopologicalSpace W] (N₀ : ModuleCat.{u 
     (φ : (groupRingCoinduction k₀ G).obj (ModuleCat.of k₀ (LocallyConstant W N₀))) (w : W) :
     (groupRingCoinduction k₀ G).obj N₀ :=
   (ModuleCat.CoextendScalars.equiv _ N₀).symm
-    ((LocallyConstant.evalₗ k₀ w) ∘ₗ ModuleCat.CoextendScalars.equiv _ _ φ)
+    ((FunLike.evalLinearMap k₀ (LocallyConstant W N₀) w) ∘ₗ ModuleCat.CoextendScalars.equiv _ _ φ)
 
 /-- **Locally constant maps into a coinduced module are the coinduction of locally constant
 maps**: `LC(W, Hom_{k₀}(k₀[G], N₀)) ≅ Hom_{k₀}(k₀[G], LC(W, N₀))`. -/

@@ -166,7 +166,7 @@ equivalence. -/
 public noncomputable def dividedPowerEnvelope (A : DividedPowerRing.{u}) {B : Type v}
     [CommRing B] (f : A →+* B) (J : Ideal B) (hJ : A.ideal.map f ≤ J) :
     DividedPowerEnvelope A f J hJ :=
-  envelopeOfLift A f J hJ (envelopeConstruction _ _ _ (liftedMap_ideal A f J hJ))
+  envelopeOfLift A f J hJ (envelopeConstruction _ _ _ _)
 
 /-- **A divided power morphism out of an envelope is determined by its restrictions.**  Two
 divided power morphisms out of `D_{B, γ}(J)` which agree on the base and on `B` are equal. -/

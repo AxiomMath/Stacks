@@ -48,15 +48,9 @@ theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime (X : Sche
         (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))),
       Nonempty ((X.normalizationScheme hX).presheaf.stalk y ≃+*
         Localization.AtPrime p.asIdeal) := by
-  have hinst : (minimalPrimes.residueFieldProductHom (X.presheaf.stalk x)).toAlgebra =
-      (inferInstance :
-        Algebra (X.presheaf.stalk x)
-          (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))) :=
-    Algebra.algebra_ext _ _ fun _ ↦ rfl
   obtain ⟨w, hw, hiso⟩ :=
     exists_point_pullback_fromSpecStalk_isIso_stalkMap (normalization X hX) x y hy
   obtain ⟨e, -⟩ := exists_iso_pullback_normalization_fromSpecStalk X hX x
-  rw [hinst] at e
   subst hw
   refine ⟨e.hom.base w, ⟨((asIso ((pullback.fst (normalization X hX)
     (X.fromSpecStalk x)).stalkMap w)).trans

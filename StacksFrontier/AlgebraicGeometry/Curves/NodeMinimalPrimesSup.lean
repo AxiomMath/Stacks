@@ -29,9 +29,9 @@ at most two geometric branches, but that is not used.)
 
 ## Implementation notes
 
-The `A`-algebra structures on the factors of the product decomposition are the ones the statement
-of `minimalPrimes.integralClosure_fractionRing_algEquiv_pi_quotient` fixes, so they are
-introduced here in the same shape before that result is invoked.
+The factors of the product decomposition carry Mathlib's `A`-algebra structures, the ones the
+statement of `minimalPrimes.integralClosure_fractionRing_algEquiv_pi_quotient` uses: each
+`integralClosure (A ⧸ p) (FractionRing (A ⧸ p))` is an `A`-algebra through `Subalgebra.algebra'`.
 
 ## References
 
@@ -66,14 +66,6 @@ theorem sup_eq_maximalIdeal_of_isNodalAlgebra
   have hdomain : ∀ s : minimalPrimes A, IsDomain (A ⧸ (s : Ideal A)) := fun s =>
     have := hprime s
     Ideal.Quotient.isDomain (s : Ideal A)
-  let (s : minimalPrimes A) : Algebra A (FractionRing (A ⧸ (s : Ideal A))) :=
-    ((algebraMap (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A)))).comp
-      (Ideal.Quotient.mk (s : Ideal A))).toAlgebra
-  let (s : minimalPrimes A) : Algebra A
-      (integralClosure (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A)))) :=
-    ((algebraMap (A ⧸ (s : Ideal A))
-      (integralClosure (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A))))).comp
-        (Ideal.Quotient.mk (s : Ideal A))).toAlgebra
   obtain ⟨e⟩ := minimalPrimes.integralClosure_fractionRing_algEquiv_pi_quotient (A := A) hfin
   -- the quotients inject into their normalizations
   have hcompinj : ∀ s : minimalPrimes A, Function.Injective

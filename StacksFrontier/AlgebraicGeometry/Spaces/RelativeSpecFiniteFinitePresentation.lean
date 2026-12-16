@@ -311,7 +311,7 @@ theorem isAlgebraicSpace_isFinite_isFinitePresentation_relativeSpecPointsπ
       fun V _ => isFinite_specChartMap B S hS A V hAfin
   have hlfploc : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FinitePresentation)
-  have _hlfpd := descendsAlong_fppf_of (@LocallyOfFinitePresentation.{u})
+  have _hlfpd := descendsAlong_fppf (@LocallyOfFinitePresentation.{u})
   have hlfp : (MorphismProperty.inverseImage
       (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (relativeSpecPointsπ B S hS A) :=

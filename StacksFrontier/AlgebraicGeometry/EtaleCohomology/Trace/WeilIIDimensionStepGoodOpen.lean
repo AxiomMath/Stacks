@@ -56,7 +56,7 @@ theorem ker_le_nilradical_localization_map {S T : Type u} [CommRing S] [CommRing
   have h2 : (algebraMap S (Localization M) r) ^ N = 0 := (hu.pow N).mul_right_eq_zero.1 h1
   rw [IsLocalization.mk'_eq_mul_mk'_one, mul_pow, h2, zero_mul]
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),

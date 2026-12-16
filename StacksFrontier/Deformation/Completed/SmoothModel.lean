@@ -212,9 +212,9 @@ public noncomputable def completionObjectOfSurjection
     {Λ k T : Type*} [CommRing Λ] [Field k] [CommRing T]
     [Algebra Λ k] [Algebra Λ T]
     (q : T →ₐ[Λ] k) (hq : Function.Surjective q)
-    (hfg : (RingHom.ker q.toRingHom).FG) : CompleteLocalAlgCat Λ k := by
-  let I : Ideal T := RingHom.ker q.toRingHom
-  have hmax : I.IsMaximal := RingHom.ker_isMaximal_of_surjective q.toRingHom hq
+    (hfg : (RingHom.ker (q : T →+* k)).FG) : CompleteLocalAlgCat Λ k := by
+  let I : Ideal T := RingHom.ker (q : T →+* k)
+  have hmax : I.IsMaximal := RingHom.ker_isMaximal_of_surjective (q : T →+* k) hq
   have hmapmax : (I.map (algebraMap T (AdicCompletion I T))).IsMaximal :=
     AdicCompletion.isMaximal_map_of_le I I le_rfl hfg
   let Ic : Ideal (AdicCompletion I T) := I.map (algebraMap T (AdicCompletion I T))
@@ -237,16 +237,17 @@ public noncomputable def completionObjectOfSurjection
     exact hfg.map (algebraMap T (AdicCompletion I T))
   have hnoeth : IsNoetherianRing (AdicCompletion I T) :=
     complete_local_ring_noetherian _ hcomplete hmaxfg
-  let : IsLocalRing (AdicCompletion (RingHom.ker q.toRingHom) T) := by
+  let : IsLocalRing (AdicCompletion (RingHom.ker (q : T →+* k)) T) := by
     change IsLocalRing (AdicCompletion I T)
     infer_instance
   let qhat : AdicCompletion I T →ₐ[Λ] k := AdicCompletion.kerProj hq
   have hqhat : Function.Surjective qhat := AdicCompletion.kerProj_surjective hq
-  have hker : RingHom.ker qhat.toRingHom = maximalIdeal (AdicCompletion I T) := by
-    change RingHom.ker qhat.toRingHom =
-      maximalIdeal (AdicCompletion (RingHom.ker q.toRingHom) T)
-    exact IsLocalRing.ker_eq_maximalIdeal qhat.toRingHom hqhat
-  let : (RingHom.ker qhat.toRingHom).IsTwoSided := inferInstance
+  have hker : RingHom.ker (qhat : AdicCompletion I T →+* k) =
+      maximalIdeal (AdicCompletion I T) := by
+    change RingHom.ker (qhat : AdicCompletion I T →+* k) =
+      maximalIdeal (AdicCompletion (RingHom.ker (q : T →+* k)) T)
+    exact IsLocalRing.ker_eq_maximalIdeal (qhat : AdicCompletion I T →+* k) hqhat
+  let : (RingHom.ker (qhat : AdicCompletion I T →+* k)).IsTwoSided := inferInstance
   have hres : (AdicCompletion I T ⧸ maximalIdeal (AdicCompletion I T)) ≃ₐ[Λ] k :=
     (Ideal.quotientEquivAlgOfEq Λ hker.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective hqhat)
@@ -263,12 +264,12 @@ public theorem completionObjectOfSurjection_maximalIdeal
     {Λ k T : Type*} [CommRing Λ] [Field k] [CommRing T]
     [Algebra Λ k] [Algebra Λ T]
     (q : T →ₐ[Λ] k) (hq : Function.Surjective q)
-    (hfg : (RingHom.ker q.toRingHom).FG) :
+    (hfg : (RingHom.ker (q : T →+* k)).FG) :
     maximalIdeal (completionObjectOfSurjection q hq hfg) =
-      (RingHom.ker q.toRingHom).map
-        (algebraMap T (AdicCompletion (RingHom.ker q.toRingHom) T)) := by
-  let I : Ideal T := RingHom.ker q.toRingHom
-  let : I.IsMaximal := RingHom.ker_isMaximal_of_surjective q.toRingHom hq
+      (RingHom.ker (q : T →+* k)).map
+        (algebraMap T (AdicCompletion (RingHom.ker (q : T →+* k)) T)) := by
+  let I : Ideal T := RingHom.ker (q : T →+* k)
+  let : I.IsMaximal := RingHom.ker_isMaximal_of_surjective (q : T →+* k) hq
   let : (I.map (algebraMap T (AdicCompletion I T))).IsMaximal :=
     AdicCompletion.isMaximal_map_of_le I I le_rfl hfg
   let : IsAdicComplete (I.map (algebraMap T (AdicCompletion I T)))
@@ -289,17 +290,17 @@ public theorem mapBaseChange_bijective_of_completion
     [Algebra T k] [IsScalarTower Λ T k]
     (q : T →ₐ[Λ] k) (hq : Function.Surjective q)
     (hqmap : q.toRingHom = algebraMap T k)
-    (hfg : (RingHom.ker q.toRingHom).FG)
+    (hfg : (RingHom.ker (q : T →+* k)).FG)
     (hbij : Function.Bijective (KaehlerDifferential.mapBaseChange Λ T k)) :
-    let C := AdicCompletion (RingHom.ker q.toRingHom) T
+    let C := AdicCompletion (RingHom.ker (q : T →+* k)) T
     let qhat : C →ₐ[Λ] k := AdicCompletion.kerProj hq
     letI : Algebra C k := qhat.toRingHom.toAlgebra
     let : IsScalarTower Λ C k :=
       IsScalarTower.of_algebraMap_eq' qhat.comp_algebraMap.symm
     Function.Bijective (KaehlerDifferential.mapBaseChange Λ C k) := by
-  let I : Ideal T := RingHom.ker q.toRingHom
-  let C := AdicCompletion (RingHom.ker q.toRingHom) T
-  let : I.IsMaximal := RingHom.ker_isMaximal_of_surjective q.toRingHom hq
+  let I : Ideal T := RingHom.ker (q : T →+* k)
+  let C := AdicCompletion (RingHom.ker (q : T →+* k)) T
+  let : I.IsMaximal := RingHom.ker_isMaximal_of_surjective (q : T →+* k) hq
   let : (I.map (algebraMap T C)).IsMaximal :=
     AdicCompletion.isMaximal_map_of_le I I le_rfl hfg
   let : IsAdicComplete (I.map (algebraMap T C)) C :=
@@ -635,7 +636,7 @@ public structure SmoothModelPrecompletion (Λ : Type u) (k : Type w)
   /-- Its kernel is finitely generated. -/
   kernelFG : (letI : CommRing carrier := commRing
     letI : Algebra Λ carrier := algebra
-    (RingHom.ker residue.toRingHom).FG)
+    (RingHom.ker (residue : carrier →+* k)).FG)
   /-- The algebra is formally smooth over `Λ`. -/
   formallySmooth : (letI : CommRing carrier := commRing
     letI : Algebra Λ carrier := algebra
@@ -698,7 +699,7 @@ public noncomputable def smoothModelPrecompletionOfSmoothAlgebra
       inferInstance hSTinstance inferInstance inferInstance
       inferInstance hbijS
   let : IsNoetherianRing T := isNoetherianRing_of_ringEquiv S eST.toRingEquiv
-  have hfgT : (RingHom.ker qT.toRingHom).FG := IsNoetherian.noetherian _
+  have hfgT : (RingHom.ker (qT : T →+* k)).FG := IsNoetherian.noetherian _
   exact
     { carrier := T
       commRing := inferInstance
@@ -814,7 +815,6 @@ public noncomputable def smoothModelPrecompletion
     intro b
     obtain ⟨a, rfl⟩ := hq₀ b
     exact ⟨algebraMap A₀ S a, by simp [qS, q₁]⟩
-  have hfg : (RingHom.ker qS.toRingHom).FG := IsNoetherian.noetherian _
   have hformal : Algebra.FormallySmooth Λ S := by
     let Q : Algebra.PreSubmersivePresentation Λ S (Unit ⊕ Fin n) (Unit ⊕ Fin m) :=
       (Algebra.PreSubmersivePresentation.localizationAway S P₀.jacobian).comp P₀
@@ -856,7 +856,9 @@ public noncomputable def smoothModelPackage :
   by_cases h : IsNoetherianRing Λ ∧ Module.Finite Λ k
   · let : IsNoetherianRing Λ := h.1
     let : Module.Finite Λ k := h.2
-    let D := smoothModelPrecompletion (Λ := Λ) (k := k)
+    -- only the fields of `D` are used: an opaque `have` keeps the construction of the
+    -- precompletion out of the elaboration and the kernel check of the rest of the body
+    have D := smoothModelPrecompletion (Λ := Λ) (k := k)
     let : CommRing D.carrier := D.commRing
     let : Algebra Λ D.carrier := D.algebra
     let R := completionObjectOfSurjection D.residue D.surjective D.kernelFG
@@ -865,8 +867,8 @@ public noncomputable def smoothModelPackage :
       (IsScalarTower.toAlgHom Λ R (ResidueField R))
     have hqhat : Function.Surjective qhat :=
       AdicCompletion.kerProj_surjective D.surjective
-    have hker : RingHom.ker qhat.toRingHom = maximalIdeal R :=
-      IsLocalRing.ker_eq_maximalIdeal qhat.toRingHom hqhat
+    have hker : RingHom.ker (qhat : R →+* k) = maximalIdeal R :=
+      IsLocalRing.ker_eq_maximalIdeal (qhat : R →+* k) hqhat
     have hqR : qR = qhat := by
       ext x
       change ((Ideal.quotientEquivAlgOfEq Λ hker.symm).trans
@@ -880,7 +882,7 @@ public noncomputable def smoothModelPackage :
     have hformal : RingHom.FormallySmoothNAdic.{max u w}
         (algebraMap Λ R) (maximalIdeal R) := by
       let : Algebra.FormallySmooth Λ D.carrier := D.formallySmooth
-      let I : Ideal D.carrier := RingHom.ker D.residue.toRingHom
+      let I : Ideal D.carrier := RingHom.ker (D.residue : D.carrier →+* k)
       change RingHom.FormallySmoothNAdic.{max u w}
         (algebraMap Λ (completionObjectOfSurjection D.residue D.surjective D.kernelFG))
         (maximalIdeal (completionObjectOfSurjection D.residue D.surjective D.kernelFG))
@@ -899,7 +901,7 @@ public noncomputable def smoothModelPackage :
         IsScalarTower.of_algebraMap_eq' D.residue.comp_algebraMap.symm
       have hbij := mapBaseChange_bijective_of_completion D.residue D.surjective
         rfl D.kernelFG D.mapBaseChangeBijective
-      let C := AdicCompletion (RingHom.ker D.residue.toRingHom) D.carrier
+      let C := AdicCompletion (RingHom.ker (D.residue : D.carrier →+* k)) D.carrier
       let qhatC : C →ₐ[Λ] k := AdicCompletion.kerProj D.surjective
       let : Algebra C k := qhatC.toRingHom.toAlgebra
       let : IsScalarTower Λ C k :=
@@ -933,7 +935,7 @@ public noncomputable def smoothModelPackage :
     let q : T →ₐ[Λ] k := e.symm.toAlgHom
     have hq : Function.Surjective q := e.symm.surjective
     let : IsNoetherianRing T := isNoetherianRing_of_ringEquiv k e.toRingEquiv
-    have hfg : (RingHom.ker q.toRingHom).FG := IsNoetherian.noetherian _
+    have hfg : (RingHom.ker (q : T →+* k)).FG := IsNoetherian.noetherian _
     let R := completionObjectOfSurjection q hq hfg
     refine ⟨R, ?_⟩
     intro _ hn hf

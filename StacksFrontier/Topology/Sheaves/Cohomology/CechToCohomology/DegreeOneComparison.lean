@@ -300,10 +300,6 @@ theorem cycles_ext {K : CochainComplex AddCommGrpCat.{t} ℕ} {n : ℕ} {x y : T
     (h : ConcreteCategory.hom (K.iCycles n) x = ConcreteCategory.hom (K.iCycles n) y) : x = y :=
   iCycles_injective K n h
 
-/-- The zero morphism of abelian groups annihilates every element. -/
-theorem hom_zero_apply {A B : AddCommGrpCat.{t}} (x : ToType A) :
-    ConcreteCategory.hom (0 : A ⟶ B) x = 0 := rfl
-
 /-- **Cycles differing by a boundary have the same homology class.** -/
 theorem homologyπ_eq_of_sub_eq_d {K : CochainComplex AddCommGrpCat.{t} ℕ}
     (x y : ToType (K.cycles 1)) (c : ToType (K.X 0))
@@ -316,7 +312,7 @@ theorem homologyπ_eq_of_sub_eq_d {K : CochainComplex AddCommGrpCat.{t} ℕ}
   have h0 : ConcreteCategory.hom (K.homologyπ 1)
       (ConcreteCategory.hom (K.toCycles 0 1) c) = 0 := by
     rw [← ConcreteCategory.comp_apply, K.toCycles_comp_homologyπ]
-    exact hom_zero_apply c
+    exact AddCommGrpCat.zero_apply _ _ c
   have hsub := congrArg (ConcreteCategory.hom (K.homologyπ 1)) hxy
   rw [map_sub, h0, sub_eq_zero] at hsub
   exact hsub

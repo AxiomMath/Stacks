@@ -471,13 +471,15 @@ private theorem rotateFinSuccPowerSeriesEquiv_X_seven (k : Type u) [Field k] :
 
 private theorem rotateFinSuccPowerSeriesEquiv_map_eightVariableIdeal
     (k : Type u) [Field k] :
-    Ideal.map (rotateFinSuccPowerSeriesEquiv k).toRingHom (eightVariableIdeal k) =
+    Ideal.map (rotateFinSuccPowerSeriesEquiv k :
+        powerSeriesRing k 8 →+* PowerSeries (powerSeriesRing k 7)) (eightVariableIdeal k) =
       Ideal.span {(PowerSeries.X : PowerSeries (powerSeriesRing k 7)) ^ 2} ⊔
         Ideal.map PowerSeries.C (sevenVariableIdeal k) := by
-  let E := (rotateFinSuccPowerSeriesEquiv k).toRingHom
+  let E : powerSeriesRing k 8 →+* PowerSeries (powerSeriesRing k 7) :=
+    rotateFinSuccPowerSeriesEquiv k
   have hX (i : Fin 7) : E (MvPowerSeries.X (sevenToEight i)) =
       PowerSeries.C (MvPowerSeries.X i) := by
-    simpa only [E, RingEquiv.coe_toRingHom, MvPowerSeries.rename_X] using!
+    simpa only [E, RingHom.coe_coe, MvPowerSeries.rename_X] using!
       rotateFinSuccPowerSeriesEquiv_rename k (MvPowerSeries.X i)
   have h0 : E (MvPowerSeries.X 0) = _ := hX 0
   have h1 : E (MvPowerSeries.X 1) = _ := hX 1
@@ -567,7 +569,8 @@ private theorem exampleToPowerSeriesQuotientMap_ker (k : Type u) [Field k] :
   have hq : RingHom.ker q = sevenVariableIdeal k := by
     ext p
     simp [q]
-  have hmap : Ideal.map E.toRingHom (eightVariableIdeal k) =
+  have hmap : Ideal.map (E : powerSeriesRing k 8 →+* PowerSeries (powerSeriesRing k 7))
+      (eightVariableIdeal k) =
       Ideal.span {(PowerSeries.X : PowerSeries (powerSeriesRing k 7)) ^ 2} ⊔
         Ideal.map PowerSeries.C (RingHom.ker q) := by
     rw [hq]
@@ -580,9 +583,7 @@ private theorem exampleToPowerSeriesQuotientMap_ker (k : Type u) [Field k] :
     rw [← powerSeries_map_quotient_X_sq_ker q]
     rfl
   rw [hF, ← hmap]
-  change E p ∈ Ideal.map E (eightVariableIdeal k) ↔ _
-  rw [Ideal.mem_map_of_equiv]
-  exact ⟨fun ⟨x, hx, hxp⟩ => E.injective hxp ▸ hx, fun hp => ⟨p, hp, rfl⟩⟩
+  exact Ideal.apply_mem_of_equiv_iff
 
 private theorem exampleToPowerSeriesQuotientMap_surjective (k : Type u) [Field k] :
     Function.Surjective (exampleToPowerSeriesQuotientMap k) :=

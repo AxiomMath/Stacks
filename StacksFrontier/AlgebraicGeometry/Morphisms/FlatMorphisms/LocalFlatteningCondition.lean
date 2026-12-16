@@ -339,7 +339,7 @@ private lemma exists_tensorPrime_over_pullback_point
   let Q := TensorProduct A B R
   let : Algebra Q C := φ.toAlgebra
   let q : Ideal Q := (IsLocalRing.maximalIdeal C).comap φ
-  have : q.IsPrime := Ideal.comap_isPrime φ _
+  have : q.IsPrime := Ideal.comap_isPrime _ φ
   let : IsLocalization N C := hN
   let : IsLocalization q.primeCompl C :=
     isLocalization_primeCompl_of_comap_maximalIdeal N q rfl

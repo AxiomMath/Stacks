@@ -495,9 +495,8 @@ theorem isCoherentOnSite_over
     (overObjIso (R := R) (M := M) A V).hom.hom (s j)
   have hbase := hM.kernel_isFiniteType V.left n s'
   let e := (Over.iteratedSliceEquiv V).symm
-  let : e.functor.IsDenseSubsite (J.over V.left) ((J.over A).over V) := by
-    dsimp [e]
-    infer_instance
+  let : e.functor.IsDenseSubsite (J.over V.left) ((J.over A).over V) :=
+    inferInstanceAs ((Over.iteratedSliceEquiv V).inverse.IsDenseSubsite _ _)
   have hpush := isFiniteType_pushforward_of_equiv
     (J := J.over V.left) (K := (J.over A).over V) e hbase
   exact isFiniteType_of_presheafIso

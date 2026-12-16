@@ -448,7 +448,7 @@ public theorem exists_algHom_adicCompletion_of_map_le
     ∃ F : AdicCompletion I R →ₐ[A] S,
       ∀ r : R, F (algebraMap R (AdicCompletion I R) r) = f r := by
   have hpow (n : ℕ) : (I ^ n).map f.toRingHom ≤ K ^ n := by
-    rw [Ideal.map_pow]; exact pow_le_pow_left' h n
+    rw [Ideal.map_pow]; exact pow_le_pow_left h n
   let fam : (n : ℕ) → AdicCompletion I R →ₐ[A] S ⧸ K ^ n := fun n =>
     (Ideal.quotientMapₐ (K ^ n) f (Ideal.map_le_iff_le_comap.mp (hpow n))).comp
       ((AdicCompletion.evalₐ I n).restrictScalars A)

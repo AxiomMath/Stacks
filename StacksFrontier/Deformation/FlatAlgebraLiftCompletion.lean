@@ -440,19 +440,18 @@ private theorem ker_includeRight_eq_map_of_ker_eq_map (A' A P' P Q' : Type u) [C
 
 /-- Let `A' → A` be a surjection with kernel `K` and let `P' → P` be a surjection over it with
 kernel `K · P'`. For a `P'`-algebra `Q'`, the base change of `Q'` along `A' → A` agrees with its
-base change along `P' → P`: both are the quotient of `Q'` by `K · Q'`. -/
+base change along `P' → P`: both are the quotient of `Q'` by `K · Q'`. The equivalence is one of
+`A`-algebras, `A` acting on `P ⊗_{P'} Q'` through `P` (`Algebra.TensorProduct.leftAlgebra`). -/
 theorem exists_algEquiv_tensorBaseChange
     (A' A P' P Q' : Type u) [CommRing A'] [CommRing A] [CommRing P'] [CommRing P] [CommRing Q']
     [Algebra A' A] [Algebra A' P'] [Algebra A' P] [Algebra A' Q'] [Algebra A P]
     [Algebra P' P] [Algebra P' Q'] [IsScalarTower A' A P] [IsScalarTower A' P' P]
-    [IsScalarTower A' P' Q'] [iAPQ : Algebra A (P ⊗[P'] Q')]
+    [IsScalarTower A' P' Q']
     (hsurjA : Function.Surjective (algebraMap A' A))
     (hsurjP : Function.Surjective (algebraMap P' P))
     (hkerP : RingHom.ker (algebraMap P' P) =
-      (RingHom.ker (algebraMap A' A)).map (algebraMap A' P'))
-    (hAPQ : ∀ a : A, algebraMap A (P ⊗[P'] Q') a =
-      algebraMap P (P ⊗[P'] Q') (algebraMap A P a)) :
-    ∃ e : @AlgEquiv A (A ⊗[A'] Q') (P ⊗[P'] Q') _ _ _ _ _ iAPQ.toSMul,
+      (RingHom.ker (algebraMap A' A)).map (algebraMap A' P')) :
+    ∃ e : (A ⊗[A'] Q') ≃ₐ[A] (P ⊗[P'] Q'),
       ∀ x : Q', e (1 ⊗ₜ[A'] x) = algebraMap Q' (P ⊗[P'] Q') x := by
   have hs1 : Function.Surjective (algebraMap Q' (A ⊗[A'] Q')) :=
     surjective_includeRight A' A Q' hsurjA
@@ -479,7 +478,8 @@ theorem exists_algEquiv_tensorBaseChange
   refine ⟨AlgEquiv.ofCommutes e ?_, fun x => hcompat x⟩
   intro a
   obtain ⟨a', rfl⟩ := hsurjA a
-  rw [algebraMap_tensorProduct_comm A' A Q', hcompat, hAPQ, IsScalarTower.algebraMap_apply A' P' Q',
+  rw [algebraMap_tensorProduct_comm A' A Q', hcompat,
+    IsScalarTower.algebraMap_apply A P (P ⊗[P'] Q'), IsScalarTower.algebraMap_apply A' P' Q',
     ← IsScalarTower.algebraMap_apply A' A P, IsScalarTower.algebraMap_apply A' P' P]
   exact (algebraMap_tensorProduct_comm P' P Q' _).symm
 
@@ -740,7 +740,6 @@ public theorem hasFlatAlgebraLift_imp_baseChange_of_presentation
   have := isScalarTower_tensorProduct_right A' P' P Q'
   -- the comparison of the two base changes of `Q'`
   obtain ⟨eQQ, heQQ⟩ := exists_algEquiv_tensorBaseChange A' A P' P Q' hsurjA hsurjP hkerP
-    (fun a => IsScalarTower.algebraMap_apply A P (P ⊗[P'] Q') a)
   -- the presentation of the base change of `B`
   have hfinPB : Module.Finite P B :=
     Module.Finite.of_surjective (Algebra.linearMap P B) hsurjB
@@ -867,43 +866,44 @@ private theorem exists_algHom_adicCompletion_of_algebraLift
   have hrhoapp : ∀ y : C', rho y = eC (1 ⊗ₜ[A'] y) := fun _ => rfl
   have hrhosurj : Function.Surjective rho :=
     (eC.restrictScalars A').surjective.comp (surjective_includeRight A' A C' hsurjA)
-  have hrhoker : RingHom.ker rho = (RingHom.ker (algebraMap A' A)).map (algebraMap A' C') :=
+  have hrhoker :
+      RingHom.ker (rho : C' →+* C) = (RingHom.ker (algebraMap A' A)).map (algebraMap A' C') :=
     ker_comp_includeRight C C' hsurjA (eC.restrictScalars A')
-  have hrhonil : IsNilpotent (RingHom.ker rho) := by
+  have hrhonil : IsNilpotent (RingHom.ker (rho : C' →+* C)) := by
     rw [hrhoker]
     exact isNilpotent_ideal_map hnilA _
-  have hrhofg : (RingHom.ker rho).FG := by
+  have hrhofg : (RingHom.ker (rho : C' →+* C)).FG := by
     rw [hrhoker]
     exact Ideal.FG.map (IsNoetherian.noetherian (RingHom.ker (algebraMap A' A))) _
   -- `C'` is Noetherian, being a nilpotent thickening of the Noetherian ring `C`
-  have hkercomplete : IsAdicComplete (RingHom.ker rho) C' :=
+  have hkercomplete : IsAdicComplete (RingHom.ker (rho : C' →+* C)) C' :=
     IsAdicComplete.of_isNilpotent _ hrhonil
-  set eρ : (C' ⧸ RingHom.ker rho) ≃ₐ[A'] C :=
+  set eρ : (C' ⧸ RingHom.ker (rho : C' →+* C)) ≃ₐ[A'] C :=
     Ideal.quotientKerAlgEquivOfSurjective hrhosurj with heρdef
-  have hquotnoeth : IsNoetherianRing (C' ⧸ RingHom.ker rho) :=
+  have hquotnoeth : IsNoetherianRing (C' ⧸ RingHom.ker (rho : C' →+* C)) :=
     isNoetherianRing_of_ringEquiv C eρ.symm.toRingEquiv
   have hC'noeth : IsNoetherianRing C' :=
-    noetherian_of_isAdicComplete_fg C' (RingHom.ker rho) hrhofg hkercomplete hquotnoeth
+    noetherian_of_isAdicComplete_fg C' (RingHom.ker (rho : C' →+* C)) hrhofg hkercomplete hquotnoeth
   -- and `C'` is complete along the preimage of `c`, by Stacks 0DYC
   set c' : Ideal C' := Ideal.comap rho.toRingHom c with hc'def
-  have hmapc : Ideal.map eρ.toRingEquiv (c'.map (algebraMap C' (C' ⧸ RingHom.ker rho)))
+  have hmapc : Ideal.map eρ.toRingEquiv (c'.map (algebraMap C' (C' ⧸ RingHom.ker (rho : C' →+* C))))
       = c := by
     have hcomp : eρ.toRingEquiv.toRingHom.comp
-        (algebraMap C' (C' ⧸ RingHom.ker rho)) = rho.toRingHom :=
+        (algebraMap C' (C' ⧸ RingHom.ker (rho : C' →+* C))) = rho.toRingHom :=
       RingHom.ext fun x => Ideal.quotientKerAlgEquivOfSurjective_mk hrhosurj x
     change Ideal.map eρ.toRingEquiv.toRingHom
-      (c'.map (algebraMap C' (C' ⧸ RingHom.ker rho))) = c
+      (c'.map (algebraMap C' (C' ⧸ RingHom.ker (rho : C' →+* C)))) = c
     rw [Ideal.map_map, hcomp]
     exact Ideal.map_comap_of_surjective rho.toRingHom hrhosurj c
-  have hc'quotmap : IsAdicComplete (c'.map (algebraMap C' (C' ⧸ RingHom.ker rho)))
-      (C' ⧸ RingHom.ker rho) := by
+  have hc'quotmap : IsAdicComplete (c'.map (algebraMap C' (C' ⧸ RingHom.ker (rho : C' →+* C))))
+      (C' ⧸ RingHom.ker (rho : C' →+* C)) := by
     refine (IsAdicComplete.congr_ringEquiv _ eρ.toRingEquiv).mp ?_
     rw [hmapc]
     exact hc
-  have hc'quot : IsAdicComplete c' (C' ⧸ RingHom.ker rho) :=
-    (IsAdicComplete.map_algebraMap_iff c' (C' ⧸ RingHom.ker rho)).mp hc'quotmap
+  have hc'quot : IsAdicComplete c' (C' ⧸ RingHom.ker (rho : C' →+* C)) :=
+    (IsAdicComplete.map_algebraMap_iff c' (C' ⧸ RingHom.ker (rho : C' →+* C))).mp hc'quotmap
   have hc'complete : IsAdicComplete c' C' :=
-    IsAdicComplete.of_quotient (RingHom.ker rho) c' hc'quot
+    IsAdicComplete.of_quotient (RingHom.ker (rho : C' →+* C)) c' hc'quot
   -- the lift of the presentation, extended across the completion
   set η₀ : P' →ₐ[A'] C' := Algebra.FormallySmooth.liftOfSurjective
     (IsScalarTower.toAlgHom A' P' C) rho hrhosurj hrhonil with hη₀def

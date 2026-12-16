@@ -180,7 +180,7 @@ theorem dualizingQuotientAt_blowUpToBase_of_eq (A : Type u) [CommRing A] (ωA : 
       (stalkAlgebraOfSpec _ (blowUpToBase (maximalIdealSheaf (W.presheaf.stalk w))) z) = ψ := by
     ext a
     apply ε.injective
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
       RingEquiv.apply_symm_apply]
     rw [show stalkAlgebraOfSpec _ (blowUpToBase (maximalIdealSheaf (W.presheaf.stalk w))) z =
       maximalIdealBlowUpStalkHom _ z from (maximalIdealBlowUpStalkHom_eq _ z).symm,

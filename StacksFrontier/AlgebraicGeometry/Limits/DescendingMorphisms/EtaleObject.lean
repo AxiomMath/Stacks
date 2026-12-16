@@ -53,16 +53,6 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
-/-- A pair of points with the same image in the base comes from a point of any pullback
-square. -/
-lemma IsPullback.exists_preimage_scheme {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
-    {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (x : X) (y : Y) (hxy : f x = g y) :
-    ∃ z : P, fst z = x ∧ snd z = y := by
-  obtain ⟨w, hw₁, hw₂⟩ := Scheme.Pullback.exists_preimage_pullback x y hxy
-  refine ⟨h.isoPullback.inv w, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_fst, hw₁]
-  · rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_snd, hw₂]
-
 /-- **Base changes of a morphism over a stage.** Let `ζ : Z ⟶ W` be a morphism over `S_i`, from
 `p ≫ e : Z ⟶ S_l ⟶ S_i` to `w : W ⟶ S_i`. Base changing along `φ : S_{l'} ⟶ S_l` gives a
 pullback square

@@ -74,15 +74,6 @@ theorem exists_chart {T : Scheme.{u}} (a : T ⟶ Spec (.of k)) (O : T.Opens) (t 
   · change Spec.map (CommRingCat.ofHom φ.hom) = _
     rw [CommRingCat.ofHom_hom, Spec.map_preimage]
 
-/-- A point of the corner of a cartesian square of schemes over two compatible points. -/
-theorem exists_preimage_of_isPullback {P X' Y Z : Scheme.{u}} {fst : P ⟶ X'} {snd : P ⟶ Y}
-    {f : X' ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (x : X') (y : Y) (hxy : f x = g y) :
-    ∃ p : P, fst p = x ∧ snd p = y := by
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x y hxy
-  refine ⟨h.isoPullback.inv z, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_fst, hz₁]
-  · rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_snd, hz₂]
-
 /-- **The kernel of the residue map at a point is the image point.** For `g : Y ⟶ Spec R` and a
 point `y`, the kernel of the ring map `R → κ(y)` corresponding to `Spec κ(y) ⟶ Y ⟶ Spec R` is
 the prime `g(y)`. -/
@@ -173,7 +164,7 @@ theorem eq_of_picardClass_eq_add {T : Scheme.{u}} (a : T ⟶ Spec (.of k)) {d : 
   have hcov : ⋃ t, Set.range (q t).base = Set.univ := by
     refine Set.eq_univ_of_forall fun x => Set.mem_iUnion.2 ⟨fT x, ?_⟩
     obtain ⟨z, hz⟩ := htι (fT x)
-    obtain ⟨p, hp, -⟩ := exists_preimage_of_isPullback (hq (fT x)) x z hz.symm
+    obtain ⟨p, hp, -⟩ := Scheme.exists_preimage_of_isPullback (hq (fT x)) x z hz.symm
     exact ⟨p, hp⟩
   refine eq_of_comap_eq_of_isOpenImmersion q hcov fun t => ?_
   let := instR t

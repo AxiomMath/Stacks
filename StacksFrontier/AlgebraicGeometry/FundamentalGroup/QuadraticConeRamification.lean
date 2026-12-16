@@ -85,7 +85,7 @@ theorem coeff_negVars (f : MvPolynomial σ k) (m : σ →₀ ℕ) :
       rw [negVars_monomial]
       by_cases h : m' = m
       · subst h; simp [coeff_monomial]
-      · simp [coeff_monomial, h]
+      · simp [coeff_monomial, Ne.symm h]
   | add p q hp hq => simp [hp, hq, mul_add]
 
 /-- The `±1`-action is an involution. -/
@@ -132,7 +132,7 @@ private def evenSupport (k : Type u) [Field k] (σ : Type v) : Subalgebra k (MvP
       classical
       by_contra hne
       rw [algebraMap_eq, mem_support_iff, coeff_C] at hm
-      simp [Ne.symm hne] at hm
+      simp [hne] at hm
     simp [hm0]
 
 private theorem exists_add_single {m : σ →₀ ℕ} (h : m ≠ 0) :

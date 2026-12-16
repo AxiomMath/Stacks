@@ -106,7 +106,8 @@ private theorem ringKrullDim_node (k : Type*) [Field k] : ringKrullDim (node k) 
     | monomial n a =>
       refine ⟨C a * X 0 ^ n, ?_⟩
       simp [f, Polynomial.C_mul_X_pow_eq_monomial]
-  have hker : Ideal.span ({X 0 * X 1} : Set (MvPolynomial (Fin 2) k)) ≤ RingHom.ker f := by
+  have hker : Ideal.span ({X 0 * X 1} : Set (MvPolynomial (Fin 2) k)) ≤
+      RingHom.ker (f : MvPolynomial (Fin 2) k →+* Polynomial k) := by
     rw [Ideal.span_le]
     simp [Set.singleton_subset_iff, RingHom.mem_ker, f]
   let g := Ideal.Quotient.liftₐ _ f hker
@@ -125,7 +126,7 @@ private noncomputable def nodeTensorEquiv (k K : Type*) [CommRing k] [CommRing K
   (Algebra.TensorProduct.tensorQuotientEquiv K (MvPolynomial (Fin 2) k) K _).trans
     (Ideal.quotientEquivAlg _ _ (MvPolynomial.algebraTensorAlgEquiv k K) (by
       simp only [Ideal.map_span, Set.image_singleton]
-      simp [Algebra.TensorProduct.includeRight_apply]))
+      simp))
 
 /-- The node over a field is a global complete intersection. -/
 private theorem isGlobalCompleteIntersection_node (k : Type*) [Field k] :
@@ -203,13 +204,14 @@ private theorem nodalRelationIdeal_map (k R S : Type*) [CommRing k] [CommRing R]
   constructor
   · rintro (rfl | ⟨j, rfl⟩)
     · exact ⟨X 0 * X 1, Or.inl rfl, by simp⟩
-    · have hj : (j : S) ∈ I.map e := h ▸ j.property
-      obtain ⟨i, hi, he⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).mp hj
+    · have hj : (j : S) ∈ I.map (e : R →+* S) := h ▸ j.property
+      obtain ⟨i, hi, he⟩ := (Ideal.mem_map_iff_of_surjective (e : R →+* S) e.surjective).mp hj
+      rw [RingHom.coe_coe] at he
       exact ⟨C i * X 1, Or.inr ⟨⟨i, hi⟩, rfl⟩, by simp [he]⟩
   · rintro ⟨q, hq, rfl⟩
     rcases hq with rfl | ⟨i, rfl⟩
     · exact Or.inl (by simp)
-    · exact Or.inr ⟨⟨e i, h.symm ▸ Ideal.mem_map_of_mem e i.property⟩, by simp⟩
+    · exact Or.inr ⟨⟨e i, h.symm ▸ Ideal.mem_map_of_mem (e : R →+* S) i.property⟩, by simp⟩
 
 /-- The affine nodal algebra transports along an algebra equivalence of base rings. -/
 private noncomputable def nodalAlgebra_congr (k R S : Type*) [CommRing k] [CommRing R]
@@ -238,14 +240,14 @@ theorem exists_flat_finiteType_not_finitePresentation_of_curve_fibers :
   let A := ULift.{v} (nodalAlgebra D.R D.I)
   let : Algebra R D.R := ULift.algebra' D.R D.R
   let e : R ≃ₐ[R] D.R := AlgEquiv.ofCommutes ULift.ringEquiv fun _ => rfl
-  let I := D.I.comap e
-  have hI : D.I = I.map e := (Ideal.map_comap_of_surjective e e.surjective D.I).symm
+  let I := D.I.comap (e : R →+* D.R)
+  have hI : D.I = I.map e := (Ideal.map_comap_of_surjective (e : R →+* D.R) e.surjective D.I).symm
   let eQ : (R ⧸ I) ≃ₐ[R] (D.R ⧸ D.I) := Ideal.quotientEquivAlg I D.I e hI
   have : Module.Flat R D.R := Module.Flat.of_linearEquiv e.symm.toLinearEquiv
   have := D.flat
   have : Module.Flat R (D.R ⧸ D.I) := Module.Flat.trans R D.R (D.R ⧸ D.I)
   have hflatI : Module.Flat R (R ⧸ I) := Module.Flat.of_linearEquiv eQ.toLinearEquiv
-  have hnfg : ¬ I.FG := fun h ↦ D.not_fg (hI ▸ h.map e.toRingHom)
+  have hnfg : ¬ I.FG := fun h ↦ D.not_fg (hI ▸ h.map (e : R →+* D.R))
   let eA : nodalAlgebra R I ≃ₐ[R] A :=
     (nodalAlgebra_congr R R D.R e I D.I hI).trans ULift.algEquiv.symm
   have := nodalAlgebra_flat R I hflatI

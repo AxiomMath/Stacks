@@ -174,7 +174,7 @@ private theorem localized_inf_sq_eq_mul_of_isRegular
       (RingHom.ker φ).map (algebraMap R (Localization.AtPrime q)) *
         K.map (algebraMap R (Localization.AtPrime q)) := by
   let q := p.comap φ
-  have : q.IsPrime := Ideal.comap_isPrime φ p
+  have : q.IsPrime := Ideal.comap_isPrime p φ
   have hM : q.primeCompl.map φ = p.primeCompl := by
     ext s
     constructor
@@ -641,7 +641,7 @@ public theorem exists_pow_adicIdeal_le_annihilator_ker_onH₁_chainMapInl
     have hle : RingHom.ker φ ≤ Kbig := Ideal.ker_le_comap φ
     let p' : Ideal (AdicCompletion.completedMvPolynomial B.adicIdeal (Fin s)) :=
       p.comap ψ.toRingHom
-    have hp' : p'.IsPrime := Ideal.comap_isPrime _ p
+    have hp' : p'.IsPrime := Ideal.comap_isPrime p _
     have hpdef' : ¬ B.adicIdeal.map (algebraMap B.carrier
         (AdicCompletion.completedMvPolynomial B.adicIdeal (Fin s))) ≤ p' := by
       intro h
@@ -665,7 +665,7 @@ public theorem exists_pow_adicIdeal_le_annihilator_ker_onH₁_chainMapInl
       (by rw [hmap]; exact hgspan)
     let q : Ideal (AdicCompletion.completedMvPolynomial I (Fin (P.variableCount + s))) :=
       p'.comap φ
-    have hq : q.IsPrime := Ideal.comap_isPrime _ p'
+    have hq : q.IsPrime := Ideal.comap_isPrime p' _
     let α : AdicCompletion.completedMvPolynomial I (Fin (P.variableCount + s)) →+*
       Localization.AtPrime q := algebraMap _ _
     have hiLocal : α i ∈ (RingHom.ker φ).map α ⊓ (Kbig.map α) ^ 2 := by

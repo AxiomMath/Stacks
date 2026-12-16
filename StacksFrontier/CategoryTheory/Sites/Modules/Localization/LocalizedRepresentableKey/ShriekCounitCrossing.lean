@@ -155,13 +155,13 @@ theorem shriek_inverseCompShriekIso_comp_counit_eq (Z : RingedSite.{u, u, u}) (U
   -- The same chain as a term, taken one step at a time: elaborated as a single term, the
   -- unifier meets the factors in an order that exhausts the heartbeat budget.
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     (shriek_sheafFunctorToOverForgetIso_comp_inverseCompShriekIso Z U _) _) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _
     (RingedSite.forget_localizationInverseImageIso_hom_app Z.ringedTopos
       (representableSheaf Z U) A).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  exact CategoryTheory.comp_right_of_eq
+  exact CategoryTheory.eq_whisker
     ((Over.forget (representableSheaf Z U)).map_comp _ _).symm _
 
 attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
@@ -185,7 +185,7 @@ theorem Hom.map_localizedSourceEquivalenceFunctorIso_inv_app
           (representableSheaf X (f.u.obj V))).functor.map
         ((f.localizedSourceEquivalenceFunctorIso V).inv.app W) =
       (f.localizedSourceEquivalenceWhiskerIso V).inv.app W := by
-  refine Eq.trans (CategoryTheory.map_of_eq
+  refine Eq.trans (CategoryTheory.Functor.congr_map
     (X.ringedTopos.localizationEquivalence (representableSheaf X (f.u.obj V))).functor
     (CategoryTheory.Functor.fullyFaithfulCancelRight_inv_app
       (f.localizedSourceEquivalenceWhiskerIso V) W)) ?_
@@ -211,14 +211,14 @@ theorem Hom.left_sliceInverseImageIso_hom_app_comp_map (Gs : Sheaf (Y.J.over V) 
             (X.J.over (f.u.obj V))).obj Gs) ≫
         (CategoryTheory.sheafPullbackOverPostIso Y.J X.J f.u V (Type u)).hom.app Gs ≫
           (f.u.sheafPullback (Type u) Y.J X.J).map γ := by
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     (f.left_sliceInverseImageIso_hom_app_eq V Gs) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine CategoryTheory.comp_left_of_eq _ ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine CategoryTheory.comp_left_of_eq _ ?_
   refine Eq.trans ((f.u.sheafPullback (Type u) Y.J X.J).map_comp _ _).symm ?_
-  refine CategoryTheory.map_of_eq (f.u.sheafPullback (Type u) Y.J X.J) ?_
+  refine CategoryTheory.Functor.congr_map (f.u.sheafPullback (Type u) Y.J X.J) ?_
   exact Iso.inv_hom_id_app_assoc _ _ _
 
 /-- **The 04J0 side of the residue, as a morphism of `Sh(C)/h_U^#` followed by `f^{-1}` of a
@@ -268,12 +268,12 @@ theorem Hom.shriek_sliceInverseImageIso_comp_counit (A : Sheaf Y.J (Type u)) :
           ((CategoryTheory.forgetAdjToOver (representableSheaf Y V)).counit.app A) := by
   refine Eq.trans (f.left_sliceInverseImageIso_hom_app_comp_map V _ _).symm ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _
-    (CategoryTheory.map_of_eq (f.u.sheafPullback (Type u) Y.J X.J)
+    (CategoryTheory.Functor.congr_map (f.u.sheafPullback (Type u) Y.J X.J)
       (Y.shriek_inverseCompShriekIso_comp_counit_eq V A))) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _
     ((f.u.sheafPullback (Type u) Y.J X.J).map_comp _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine CategoryTheory.comp_right_of_eq ?_ _
+  refine CategoryTheory.eq_whisker ?_ _
   exact ((Over.forget (representableSheaf X (f.u.obj V))).map_comp
     ((f.sliceInverseImageIso V).hom.app
       ((Y.representableLocalizationEquivalence V).inverse.obj
@@ -372,8 +372,8 @@ theorem Hom.localizedRepresentableSliceInverseImageIso_hom_app_comp
   refine CategoryTheory.comp_left_of_eq _ ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Iso.inv_hom_id_app_assoc _ _ _)) ?_
-  exact CategoryTheory.comp_right_of_eq
-    (CategoryTheory.map_of_eq (Over.post f.toposHom.inverseImage ⋙
+  exact CategoryTheory.eq_whisker
+    (CategoryTheory.Functor.congr_map (Over.post f.toposHom.inverseImage ⋙
       Over.map (f.inverseImageRepresentableSheafIso V).hom) (Category.comp_id _)) _
 
 /-- **Stacks 04D3's identification of the two localizations of the source, on morphisms.** The
@@ -431,7 +431,7 @@ theorem Hom.localizedSourceEquivalenceWhiskerIso_inv_app_comp_counit
         (Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
           ((RingedSite.localizationEquivalence X.ringedTopos
             (f.inverseImageRepresentableSheaf V)).functor.obj W) := by
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     (f.localizedSourceEquivalenceWhiskerIso_inv_app' V W) _) ?_
   simp only [Category.id_comp, Category.comp_id]
   refine Eq.trans (Category.assoc _ _ _) ?_
@@ -461,16 +461,16 @@ theorem representableLocalizationEquivalence_counitInv_comp (Z : RingedSite.{u, 
   simp only [representableLocalizationEquivalence,
     CategoryTheory.Equivalence.trans_counitInv_app,
     CategoryTheory.Equivalence.symm_counitInv_app]
-  refine Eq.trans (CategoryTheory.comp_right_of_eq (Functor.map_comp _ _ _) _) ?_
+  refine Eq.trans (CategoryTheory.eq_whisker (Functor.map_comp _ _ _) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.assoc _ _ _).symm) ?_
-  refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.eq_whisker
     (CategoryTheory.map_naturality_toId _ _
       (RingedSite.localizationEquivalence Z.ringedTopos
         (representableSheaf Z U)).counit _) _)) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.assoc _ _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (CategoryTheory.comp_right_of_eq
+  refine Eq.trans (CategoryTheory.eq_whisker
     (CategoryTheory.Equivalence.functor_unit_comp _ _) _) ?_
   refine Eq.trans (Category.id_comp _) ?_
   exact Iso.inv_hom_id_app _ _

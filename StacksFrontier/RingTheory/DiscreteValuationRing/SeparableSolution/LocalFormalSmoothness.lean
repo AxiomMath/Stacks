@@ -22,10 +22,10 @@ open scoped TensorProduct
 private theorem mapIntegralClosure_surjective_of_ker_eq_span_idempotent
     {A S T : Type*} [CommRing A] [CommRing S] [CommRing T]
     [Algebra A S] [Algebra A T] (f : S →ₐ[A] T) (hf : Function.Surjective f)
-    {e : S} (he : IsIdempotentElem e) (hker : RingHom.ker f = Ideal.span {e}) :
+    {e : S} (he : IsIdempotentElem e) (hker : RingHom.ker (f : S →+* T) = Ideal.span {e}) :
     Function.Surjective f.mapIntegralClosure := by
-  let e₀ : (S ⧸ RingHom.ker f) ≃ₐ[A] T :=
-    AlgEquiv.ofCommutes (f.toRingHom.quotientKerEquivOfSurjective hf) fun a => f.commutes a
+  let e₀ : (S ⧸ RingHom.ker (f : S →+* T)) ≃ₐ[A] T :=
+    AlgEquiv.ofCommutes ((f : S →+* T).quotientKerEquivOfSurjective hf) fun a => f.commutes a
   let e₁ : (S ⧸ Ideal.span {e}) ≃ₐ[A] T :=
     (Ideal.quotientEquivAlgOfEq A hker.symm).trans e₀
   let d := AlgEquiv.prodQuotientOfIsIdempotentElem A he he.one_sub (by simp)
@@ -50,15 +50,16 @@ theorem mapIntegralClosure_surjective_of_isArtinianRing
     (f : S →ₐ[A] T) (hf : Function.Surjective f) :
     Function.Surjective f.mapIntegralClosure := by
   have : IsSemisimpleRing S := IsArtinianRing.isSemisimpleRing_of_isReduced S
-  obtain ⟨e, he, hker⟩ := IsSemisimpleRing.ideal_eq_span_idempotent (RingHom.ker f)
+  obtain ⟨e, he, hker⟩ := IsSemisimpleRing.ideal_eq_span_idempotent (RingHom.ker (f : S →+* T))
   exact mapIntegralClosure_surjective_of_ker_eq_span_idempotent f hf he hker
 
 theorem ker_mapIntegralClosure_eq_span_idempotent
     {A S T : Type*} [CommRing A] [CommRing S] [CommRing T]
     [Algebra A S] [Algebra A T] (f : S →ₐ[A] T)
-    {e : S} (he : IsIdempotentElem e) (hker : RingHom.ker f = Ideal.span {e}) :
+    {e : S} (he : IsIdempotentElem e) (hker : RingHom.ker (f : S →+* T) = Ideal.span {e}) :
     ∃ e' : integralClosure A S, IsIdempotentElem e' ∧
-      RingHom.ker f.mapIntegralClosure = Ideal.span {e'} := by
+      RingHom.ker (f.mapIntegralClosure : integralClosure A S →+* integralClosure A T) =
+        Ideal.span {e'} := by
   have hei : IsIntegral A e := by
     refine ⟨Polynomial.X ^ 2 - Polynomial.X, Polynomial.monic_X_pow_sub ?_, ?_⟩
     · exact (Polynomial.degree_X_le).trans_lt (by decide)
@@ -80,7 +81,7 @@ theorem ker_mapIntegralClosure_eq_span_idempotent
     rintro _ rfl
     apply Subtype.ext
     change f e = 0
-    exact (hker.symm ▸ Ideal.subset_span (Set.mem_singleton e) : e ∈ RingHom.ker f)
+    exact (hker.symm ▸ Ideal.subset_span (Set.mem_singleton e) : e ∈ RingHom.ker (f : S →+* T))
 
 /-- If `a / s` dies under the localized surjection, some lift `t'` of a unit kills `a`. -/
 private theorem exists_lift_notMem_mul_eq_zero_of_localRingHom_mk'_eq_zero

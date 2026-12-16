@@ -56,12 +56,16 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}} (eqv : Y.C ≌ 
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 variable
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      _root_.SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- **Sheaves of modules on the slice `X.C/e(W)` and on the slice `Y.C/W` agree**, along the
 equivalence of slices `Y.C/W ≌ X.C/e(W)` induced by `e`, for ringed sites in independent
@@ -74,11 +78,11 @@ def siteEquivModulesOverHet (W : Y.C) :
     (Stacks.SheafOfModules.InternalHom.AnyUniverse.siteEquivPhiOver eqv φ W)
     (siteEquivPsiOverHet eqv ψ W)
     (by
-      ext T : 2
-      exact congrArg (fun t => NatTrans.app t (op T.unop.left)) H₁)
+      ext T : 3
+      exact NatTrans.congr_app (Sheaf.hom_ext_iff.mp H₁) (op T.unop.left))
     (by
-      ext T : 2
-      exact congrArg (fun t => NatTrans.app t (op T.unop.left)) H₂)
+      ext T : 3
+      exact NatTrans.congr_app (Sheaf.hom_ext_iff.mp H₂) (op T.unop.left))
 
 end Stacks.SheafOfModules.InternalHom
 
@@ -94,12 +98,16 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}} (eqv : Y.C ≌ 
   (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      _root_.SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 end AlgebraicGeometry.RingedSite
 

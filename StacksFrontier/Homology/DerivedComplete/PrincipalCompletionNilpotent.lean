@@ -156,7 +156,7 @@ theorem iInf_powers_pow_two_pow_eq_bot_of_isDerivedComplete
         exact map_iInf_pow_le_of_pow_eq_bot φ K P t hPt
       have hz : ((⨅ n : ℕ, I ^ n) ^ (2 ^ r)).map φ = ⊥ := by
         rw [Ideal.map_pow]
-        exact bot_unique ((pow_le_pow_left' hmap _).trans (le_of_eq hnil))
+        exact bot_unique ((pow_le_pow_left hmap _).trans (le_of_eq hnil))
       have hk' : (⨅ n : ℕ, I ^ n) ^ (2 ^ r) ≤ Q := by
         rw [← Ideal.mk_ker (I := Q)]
         exact (Ideal.map_eq_bot_iff_le_ker φ).mp hz
@@ -165,7 +165,7 @@ theorem iInf_powers_pow_two_pow_eq_bot_of_isDerivedComplete
     calc
       (⨅ n : ℕ, I ^ n) ^ (2 ^ (r + 1)) = ((⨅ n : ℕ, I ^ n) ^ (2 ^ r)) ^ 2 := by
         rw [pow_succ, pow_mul]
-      _ ≤ (⨅ n : ℕ, P ^ n) ^ 2 := pow_le_pow_left' hle 2
+      _ ≤ (⨅ n : ℕ, P ^ n) ^ 2 := pow_le_pow_left hle 2
       _ = ⊥ := hprincipal
 
 private lemma iInf_powers_eq_bot_of_isDerivedComplete

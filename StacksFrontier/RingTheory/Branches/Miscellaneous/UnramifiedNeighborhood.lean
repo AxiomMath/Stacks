@@ -289,7 +289,7 @@ theorem exists_etale_away_of_isGeometricallyUnibranch_of_isUnramifiedAt
     exact e.injective.comp hi
   let C := P.Ring
   let qC : Ideal C := qD.comap φ.toRingHom
-  have : qC.IsPrime := Ideal.comap_isPrime φ.toRingHom qD
+  have : qC.IsPrime := Ideal.comap_isPrime qD φ.toRingHom
   have : qC.LiesOver p := ⟨by
     change p = Ideal.comap (algebraMap A C) (qD.comap φ.toRingHom)
     rw [Ideal.comap_comap]
@@ -298,12 +298,12 @@ theorem exists_etale_away_of_isGeometricallyUnibranch_of_isUnramifiedAt
   let Cq := Localization.AtPrime qC
   have : IsDomain Cq := isDomain_localizationAtPrime_of_etale A C p qC hgeom
   let ψ : Cq →ₐ[A] Dq := Localization.localAlgHom qC qD φ rfl
-  have hψ : Function.Injective ψ := by
+  have hψ : Function.Injective (ψ : Cq →+* Dq) := by
     rw [RingHom.injective_iff_ker_eq_bot]
     by_contra hker
     have hcon := comap_ne_bot_of_localization_or_discrete_fibers A Cq
       (Or.inl ⟨C, inferInstance, inferInstance, inferInstance, inferInstance,
-        inferInstance, qC.primeCompl, inferInstance⟩) (RingHom.ker ψ.toRingHom) hker
+        inferInstance, qC.primeCompl, inferInstance⟩) (RingHom.ker (ψ : Cq →+* Dq)) hker
     apply hcon
     change RingHom.ker (ψ.toRingHom.comp (algebraMap A Cq)) = ⊥
     simp only [AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap]

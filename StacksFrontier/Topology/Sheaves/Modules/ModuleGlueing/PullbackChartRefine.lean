@@ -15,9 +15,8 @@ glueing argument over a cover of charts needs:
 * shrinking the *chart*, replacing `f` by a smaller open immersion `f'` factoring through it, given
   a comparison `ν` of the two chart identifications.
 
-Both are instances of the associativity coherence of the inverse-image pseudofunctor, which
-`AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity` of Mathlib supplies; this file first
-puts that coherence in component form.
+Both are instances of the associativity coherence of the inverse-image pseudofunctor,
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc` of Mathlib, which this file uses on components.
 
 Each law is proved for an arbitrary identification `ε : f^* N ≅ M` of the chart sheaf, through
 `AlgebraicGeometry.Scheme.Modules.pullbackChartDesc`, and then specialised to the identification
@@ -25,12 +24,9 @@ that comes from an identification of the *restriction*.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.pullbackComp_assoc_inv_app`: **the associativity coherence of
-  the inverse image, on components.** The two ways of identifying `(a ≫ b ≫ c)^* N` with
-  `a^* b^* c^* N` agree.
-* `AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_pullbackCongr`: the same coherence in the
-  form that compares splitting off the last factor of a composite with transporting along a
-  congruence in the first factor.
+* `AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_pullbackCongr`: the associativity
+  coherence of the inverse image, on components, in the form that compares splitting off the last
+  factor of a composite with transporting along a congruence in the first factor.
 * `AlgebraicGeometry.Scheme.Modules.pullbackChartDesc_precomp`: **the chart description is
   compatible with precomposing the factoring morphism**, and
   `pullbackIsoOfRestrictIso_precomp`, the same for `pullbackIsoOfRestrictIso`.
@@ -41,15 +37,12 @@ that comes from an identification of the *restriction*.
 
 ## Implementation notes
 
-`pullbackComp_assoc_inv_app` is equivalent to `Stacks.Modules.pullbackComp_pentagon` and to
-`Stacks.Sites.pullbackComp_assoc_app`, which live in files downstream of the glueing of sheaves of
-modules and so are not imported here.
-
 The transport `AlgebraicGeometry.Scheme.Modules.pullbackCongr` along the associativity of
 composition is the identity on components, by `rfl` — composition of schemes is definitionally
-associative. It cannot be dropped from the *statement* of the coherence, though: without it the two
-sides have the types `(a ≫ b ≫ c)^* N` and `((a ≫ b) ≫ c)^* N`, which the elaborator does not
-identify at the transparency it type-checks statements at.
+associative. It cannot be dropped from the *statement* of the coherence, though, and
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc` carries it too: without it the two sides have the
+types `(a ≫ b ≫ c)^* N` and `((a ≫ b) ≫ c)^* N`, which the elaborator does not identify at the
+transparency it type-checks statements at.
 
 No `stacks` attribute is attached: the file states no clause of a tag, it relates two presentations
 of one inverse image.
@@ -68,26 +61,6 @@ open AlgebraicGeometry
 namespace AlgebraicGeometry.Scheme.Modules
 
 universe u
-
-/-- **The associativity coherence of the inverse image of sheaves of modules, on components.**
-Identifying `(a ≫ b ≫ c)^* N` with `a^* b^* c^* N` by splitting off `c` first and then `b` is the
-same as splitting off `b ≫ c` first and then applying `a^*` to the splitting of `c`. -/
-public theorem pullbackComp_assoc_inv_app {X Y Z T : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
-    (c : Z ⟶ T) (N : T.Modules) :
-    (pullbackCongr (Category.assoc a b c)).inv.app N
-        ≫ (pullbackComp (a ≫ b) c).inv.app N
-        ≫ (pullbackComp a b).inv.app ((pullback c).obj N)
-      = (pullbackComp a (b ≫ c)).inv.app N
-        ≫ (pullback a).map ((pullbackComp b c).inv.app N) := by
-  have key := congrArg (fun z : (pullback (a ≫ b ≫ c) ⟶ pullback ((a ≫ b) ≫ c)) => z.app N)
-    (pseudofunctor_associativity a b c)
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.associator_hom_app, Category.id_comp] at key
-  rw [← cancel_mono ((pullbackComp a b).hom.app ((pullback c).obj N) ≫
-    (pullbackComp (a ≫ b) c).hom.app N)]
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app, Category.comp_id]
-  rw [key]
-  simp [pullbackCongr]
 
 /-- The transport of the inverse image along `rfl` is the identity on components. -/
 private theorem pullbackCongr_rfl_hom_app {X Y : Scheme.{u}} {u : X ⟶ Y} (N : Y.Modules) :
@@ -109,25 +82,11 @@ public theorem pullbackComp_hom_app_pullbackCongr {A B C D : Scheme.{u}} (k : A 
       = (pullbackComp cm r).hom.app N ≫ (pullbackCongr hκ).inv.app N
           ≫ (pullbackComp k (c ≫ r)).inv.app N := by
   subst hk
-  have hco := pullbackComp_assoc_inv_app k c r N
   rw [pullbackCongr_rfl_inv_app, Category.id_comp,
-    show (pullbackCongr hκ).inv.app N
-      = (pullbackCongr (Category.assoc k c r)).hom.app N from rfl]
-  rw [← cancel_epi ((pullbackCongr (Category.assoc k c r)).inv.app N
-    ≫ (pullbackComp (k ≫ c) r).inv.app N)]
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-  rw [← Category.assoc ((pullbackCongr (Category.assoc k c r)).inv.app N),
-    ← Category.assoc ((pullbackCongr (Category.assoc k c r)).inv.app N
-      ≫ (pullbackComp (k ≫ c) r).inv.app N),
-    show ((pullbackCongr (Category.assoc k c r)).inv.app N
-          ≫ (pullbackComp (k ≫ c) r).inv.app N)
-        ≫ (pullbackComp k c).inv.app ((pullback r).obj N)
-      = (pullbackComp k (c ≫ r)).inv.app N
-        ≫ (pullback k).map ((pullbackComp c r).inv.app N) from
-      (Category.assoc _ _ _).trans hco]
-  simp only [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_app,
-    CategoryTheory.Functor.map_id]
-  simp
+    show (pullbackCongr hκ).inv.app N = (pullbackCongr (Category.assoc k c r)).hom.app N from rfl,
+    ← cancel_epi ((pullbackComp k c).hom.app ((pullback r).obj N)),
+    ← cancel_mono ((pullbackComp k (c ≫ r)).hom.app N)]
+  simpa using (NatTrans.congr_app (congrArg Iso.hom (pullback_assoc k c r)) N).symm
 
 /-- A functor applied to a composite of four morphisms. -/
 public theorem map_comp₄ {D E : Type*} [Category D] [Category E] (F : D ⥤ E)
@@ -237,8 +196,9 @@ public theorem pullbackChartDesc_precomp (f : Y ⟶ S) {N : S.Modules} {M : Y.Mo
     _ = ((pullbackCongr (Category.assoc κ b f)).inv.app N
           ≫ (pullbackComp (κ ≫ b) f).inv.app N
           ≫ (pullbackComp κ b).inv.app ((pullback f).obj N))
-        ≫ (pullback κ).map ((pullback b).map ε.hom) ≫ (pullbackComp κ b).hom.app M := by
-        rw [pullbackComp_assoc_inv_app]
+        ≫ (pullback κ).map ((pullback b).map ε.hom) ≫ (pullbackComp κ b).hom.app M :=
+        eq_whisker (by
+          simpa using (NatTrans.congr_app (congrArg Iso.inv (pullback_assoc κ b f)) N).symm) _
     _ = (pullbackChartDesc f ε (κ ≫ b) hb').hom := by
         simp only [Category.assoc, hnat, pullbackChartDesc, Iso.trans_hom, Functor.mapIso_hom,
           Iso.app_hom]
@@ -304,8 +264,8 @@ public theorem pullbackChartDesc_comp (f : Y ⟶ S) {N : S.Modules} {M : Y.Modul
   refine Eq.trans (pullbackChartDesc_comp_lhs f ε l b') ?_
   refine Eq.trans ?_ (pullbackChartDesc_comp_rhs f ε l b').symm
   refine eq_whisker ?_ _
-  exact ((Category.id_comp _).symm.trans
-    (pullbackComp_assoc_inv_app b' l f N)).trans (Category.id_comp _).symm
+  simpa using congrArg ((pullbackCongr (Category.assoc b' l f)).hom.app N ≫ ·)
+    (NatTrans.congr_app (congrArg Iso.inv (pullback_assoc b' l f)) N)
 
 /-- **The chart description of an inverse image is compatible with refining the chart.** Let the
 chart `f'` factor through the chart `f` by `l`, let the chart sheaves of `f` and `f'` be identified

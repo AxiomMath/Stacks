@@ -60,8 +60,8 @@ faithfully flat algebra over it is `κ(p) ⊗[R] B`. The map between them is
 scalar extension `R → κ(p)`.
 
 Separability of an arbitrary extension of a perfect field, which is what Lemma 00TV needs at
-the primes of a regular algebra over an algebraically closed field, is
-`Algebra.isTranscendentalSeparable_of_perfectField`: it is `Algebra.IsTranscendentalSeparable`,
+the primes of a regular algebra over an algebraically closed field, is Mathlib's instance
+`instIsTranscendentalSeparableOfPerfectField`: it is `Algebra.IsTranscendentalSeparable`,
 Definition 030O (2), and holds because every finitely generated subextension of a perfect field
 is separably generated.
 
@@ -105,7 +105,6 @@ local ring into smoothness at the corresponding prime. -/
 theorem smooth_of_isRegularRing (k S : Type*) [Field k] [PerfectField k] [CommRing S] [Algebra k S]
     [Algebra.FinitePresentation k S] [IsRegularRing S] : Algebra.Smooth k S := by
   refine ⟨Algebra.smoothLocus_eq_univ_iff.mp (Set.eq_univ_iff_forall.mpr fun x ↦ ?_), ‹_›⟩
-  have := Algebra.isTranscendentalSeparable_of_perfectField k x.asIdeal.ResidueField
   exact (Algebra.isSmoothAt_iff_isRegularLocalRing x.asIdeal (Localization.AtPrime x.asIdeal)).mpr
     inferInstance
 

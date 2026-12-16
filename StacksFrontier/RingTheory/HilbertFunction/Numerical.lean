@@ -767,7 +767,7 @@ private lemma mem_relIdeal_of_map_eq_zero
   have hco : ∀ α, f.coeff α ∈ IsLocalRing.maximalIdeal R := by
     intro α
     have h0 : (algebraMap R (IsLocalRing.ResidueField R)) (f.coeff α) = 0 := by
-      rw [← MvPolynomial.coeff_map, hf, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      rw [← MvPolynomial.coeff_map, hf, AddMonoidAlgebra.coeff_zero, zero_apply]
     exact (IsLocalRing.residue_eq_zero_iff _).mp h0
   rw [mem_relIdeal, ← MvPolynomial.sum_homogeneousComponent f]
   refine Submodule.sum_mem _ fun d _ => Submodule.mem_iSup_of_mem d ?_

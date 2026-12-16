@@ -71,15 +71,19 @@ private theorem isRegularLocalRing_and_ringKrullDim_eq_of_isLocalization_atPrime
     IsRegularLocalRing A ∧ ringKrullDim A = (Nat.card ι : WithBot ℕ∞) :=
   have E : MvPolynomial (Fin (Nat.card ι)) k ≃+* MvPolynomial ι k :=
     (MvPolynomial.renameEquiv k (Finite.equivFin ι).symm).toRingEquiv
-  have hm : (𝔪.comap E).IsMaximal := inferInstance
-  have : (𝔪.comap E).IsPrime := hm.isPrime
+  have hm : (𝔪.comap (E : MvPolynomial (Fin (Nat.card ι)) k →+* MvPolynomial ι k)).IsMaximal :=
+    inferInstance
+  have : (𝔪.comap (E : MvPolynomial (Fin (Nat.card ι)) k →+* MvPolynomial ι k)).IsPrime :=
+    hm.isPrime
   have e := IsLocalization.ringEquivOfRingEquiv
-    (Localization.AtPrime (𝔪.comap E)) A E (E.map_primeCompl_comap_eq 𝔪)
-  have : IsRegularLocalRing (Localization.AtPrime (𝔪.comap E)) :=
-    isRegularLocalRing_localization_atPrime (Nat.card ι) (𝔪.comap E) hm
+    (Localization.AtPrime (𝔪.comap (E : MvPolynomial (Fin (Nat.card ι)) k →+* MvPolynomial ι k)))
+    A E (E.map_primeCompl_comap_eq 𝔪)
+  have : IsRegularLocalRing (Localization.AtPrime
+      (𝔪.comap (E : MvPolynomial (Fin (Nat.card ι)) k →+* MvPolynomial ι k))) :=
+    isRegularLocalRing_localization_atPrime (Nat.card ι) _ hm
   ⟨.of_ringEquiv e,
     (ringKrullDim_eq_of_ringEquiv e).symm.trans
-      (ringKrullDim_localization_atPrime_eq (Nat.card ι) (𝔪.comap E) hm)⟩
+      (ringKrullDim_localization_atPrime_eq (Nat.card ι) _ hm)⟩
 
 /-- **A Noetherian ring all of whose localizations at maximal ideals are regular local of the same
 dimension `n` is regular of global dimension `n`.** This is Lemma 00OE for a ring whose

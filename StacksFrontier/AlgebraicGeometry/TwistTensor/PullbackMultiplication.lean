@@ -126,24 +126,6 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
-/-! ### Transports and the monoidal structure -/
-
-section Transport
-
-variable {C : Type*} [Category C] [MonoidalCategory C]
-
-/-- A transport whiskered on the right is the transport of the whiskered equality. -/
-theorem eqToHom_whiskerRight {A A' : C} (h : A = A') (Z : C) :
-    eqToHom h ▷ Z = eqToHom (congrArg (fun W ↦ W ⊗ Z) h) := by
-  subst h; simp
-
-/-- A transport whiskered on the left is the transport of the whiskered equality. -/
-theorem whiskerLeft_eqToHom (Z : C) {B B' : C} (h : B = B') :
-    Z ◁ eqToHom h = eqToHom (congrArg (fun W ↦ Z ⊗ W) h) := by
-  subst h; simp
-
-end Transport
-
 /-! ### The pulled-back twists and their multiplication -/
 
 variable {X : RingedSpace.{u, u}} (f : X ⟶ (AlgebraicGeometry.Proj 𝒮).toRingedSpace)

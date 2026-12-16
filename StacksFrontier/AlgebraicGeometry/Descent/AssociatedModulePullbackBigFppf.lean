@@ -50,7 +50,7 @@ is `Subsingleton.elim`.
 
 * `AlgebraicGeometry.BigFppfOver.subsingleton_hom_baseChangeOpensObj`: a morphism into the base
   change of an open of `Y` is unique.
-* `AlgebraicGeometry.BigFppfOver.comparisonComp_opensBaseChangeIso`: the two routes round the
+* `AlgebraicGeometry.BigFppfOver.pushforwardCompHom_opensBaseChangeIso`: the two routes round the
   square carry the same comparison of structure sheaves, the second proviso of
   `SheafOfModules.pullbackSquareIso`.
 
@@ -211,12 +211,12 @@ applies `f^♯` and then identifies global functions.  The two agree by
 `AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_comp`.
 
 This is the second proviso of `SheafOfModules.pullbackSquareIso`. -/
-public theorem comparisonComp_opensBaseChangeIso :
-    SheafOfModules.comparisonComp (structureMap B Y hY) (structureComparison B hX hY f) ≫
+public theorem pushforwardCompHom_opensBaseChangeIso :
+    SheafOfModules.pushforwardCompHom (structureMap B Y hY) (structureComparison B hX hY f) ≫
         (Functor.sheafPushforwardContinuousNatTrans (opensBaseChangeIso B hX hY f).hom
           RingCat.{u} (Opens.grothendieckTopology ↥Y) (topology B X hX)).app
           (structureSheaf B X hX) =
-      SheafOfModules.comparisonComp f.toRingCatSheafHom (structureMap B X hX) := by
+      SheafOfModules.pushforwardCompHom f.toRingCatSheafHom (structureMap B X hX) := by
   ext : 2
   funext V
   change (structureMap B Y hY).hom.app V ≫
@@ -261,7 +261,7 @@ No hypothesis: the morphism of ringed sites is
 `AlgebraicGeometry.BigFppfOver.structureComparison`, both available, and the two provisos of
 `SheafOfModules.pullbackSquareIso` are
 `AlgebraicGeometry.BigFppfOver.opensBaseChangeIso` and
-`AlgebraicGeometry.BigFppfOver.comparisonComp_opensBaseChangeIso`.
+`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_opensBaseChangeIso`.
 
 Only the fppf `f_big` is claimed here.  Stacks 03FH (2) ranges over every morphism of ringed
 sites `f_{sites}` of Remark 070R; the other morphisms that remark enumerates are claimed
@@ -283,7 +283,7 @@ public noncomputable def associatedModuleBigPullbackIso :
         SheafOfModules.pullback.{u} (structureComparison B hX hY f) :=
   associatedModulePullbackIsoOfSquare B hX hY f (baseChange B hX hY f)
     (structureComparison B hX hY f) (opensBaseChangeIso B hX hY f)
-    (comparisonComp_opensBaseChangeIso B hX hY f)
+    (pushforwardCompHom_opensBaseChangeIso B hX hY f)
 
 /-- **Stacks 03FH, part (2), at one module**: `(f^*𝓕)^a ≅ f_{big}^*(𝓕^a)`. -/
 @[stacks 03FH "part (2) at one module, for the morphism of big fppf sites f_big"]

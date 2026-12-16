@@ -232,7 +232,7 @@ theorem rTensor_mapRange_injective {ι : Type*} {A B : Type*}
     simp only [Finsupp.sum, map_sum]
     congr 1
     ext j
-    by_cases h : j = i <;> simp [h, LinearMap.rTensor_tmul]
+    by_cases h : i = j <;> simp [h, LinearMap.rTensor_tmul]
   have hmr : Function.Injective (Finsupp.mapRange.linearMap (α := ι) (LinearMap.rTensor M f)) := by
     intro u v huv
     refine Finsupp.ext fun i => ?_
@@ -270,7 +270,7 @@ theorem exact_mapRange_subtype_mkQ {ι : Type*} (I : Ideal R) :
   · rintro ⟨g, rfl⟩
     refine Finsupp.ext fun n => ?_
     rw [Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply]
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_zero, Pi.zero_apply]
     rw [Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply]
     change Submodule.mkQ I (g n : R) = 0
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]

@@ -134,16 +134,19 @@ public theorem Ideal.isPrime_map_comap_includeRight {R A : Type u} [CommRing R] 
       letI := hp
       Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
     (T : Type u) [CommRing T] [Algebra R T] (p' : Ideal T) [p'.IsPrime] :
-    (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) p').IsPrime ∧
-      (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) p').comap
-        (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) = p' := by
+    (Ideal.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T))
+        p').IsPrime ∧
+      (Ideal.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T))
+          p').comap
+        (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T)) =
+          p' := by
   let : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
   have hmapI : ∀ J : Ideal T,
-      Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) J
+      Ideal.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T)) J
         = Ideal.map (algebraMap T (A ⊗[R] T)) J := fun _ ↦ rfl
   have hcomapI : ∀ J : Ideal (A ⊗[R] T),
-      Ideal.comap (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) J
-        = Ideal.comap (algebraMap T (A ⊗[R] T)) J := fun _ ↦ rfl
+      Ideal.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T))
+        J = Ideal.comap (algebraMap T (A ⊗[R] T)) J := fun _ ↦ rfl
   rw [hmapI, hcomapI]
   have hflat : Module.Flat T (A ⊗[R] T) :=
     have : Module.Flat T (T ⊗[R] A) := Module.Flat.baseChange R T A
@@ -236,16 +239,17 @@ public theorem exists_prime_comap_of_ringEquiv {B B₀ C T : Type u} [CommRing B
     (e : B ≃+* B₀) (φ : C →+* B₀) (ψ : FT) (κ : C →+* T)
     (ι : T →+* C) (hφ : ∀ x, e.symm (φ x) = ψ (κ x)) (hικ : ∀ x, ι (κ x) = x)
     (p₀ : Ideal C)
-    (hcomap : (Ideal.map ψ (Ideal.comap ι p₀)).comap ψ = Ideal.comap ι p₀)
-    (hqB : (Ideal.map ψ (Ideal.comap ι p₀)).IsPrime) (g : B)
-    (hg : g ∉ Ideal.map ψ (Ideal.comap ι p₀)) :
+    (hcomap : (Ideal.map (ψ : T →+* B) (Ideal.comap ι p₀)).comap (ψ : T →+* B) = Ideal.comap ι p₀)
+    (hqB : (Ideal.map (ψ : T →+* B) (Ideal.comap ι p₀)).IsPrime) (g : B)
+    (hg : g ∉ Ideal.map (ψ : T →+* B) (Ideal.comap ι p₀)) :
     ∃ q : Ideal B₀, q.IsPrime ∧ e g ∉ q ∧ Ideal.comap φ q = p₀ := by
-  refine ⟨Ideal.comap (e.symm : B₀ →+* B) (Ideal.map ψ (Ideal.comap ι p₀)), hqB.comap _, ?_, ?_⟩
+  refine ⟨Ideal.comap (e.symm : B₀ →+* B) (Ideal.map (ψ : T →+* B) (Ideal.comap ι p₀)),
+    hqB.comap _, ?_, ?_⟩
   · simpa [Ideal.mem_comap] using hg
   · refine Ideal.ext fun x ↦ ?_
     rw [Ideal.mem_comap, Ideal.mem_comap]
     change e.symm (φ x) ∈ _ ↔ _
-    rw [hφ x, ← Ideal.mem_comap, hcomap, Ideal.mem_comap, hικ x]
+    rw [hφ x, ← RingHom.coe_coe ψ, ← Ideal.mem_comap, hcomap, Ideal.mem_comap, hικ x]
 
 /-! ### The sections of the strict transform on the base change of a chart -/
 

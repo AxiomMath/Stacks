@@ -54,6 +54,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **For a proper curve over an algebraically closed field, the genus of its normalization is
 its geometric genus in the sense of [Stacks, Tag 0BYF].** Let `K` be algebraically closed, `C` a
 proper curve over `K`, `L/K` a field extension and `M` a nonsingular projective model of

@@ -58,7 +58,7 @@ theorem castHom_restrictedMod (z : RestrictedProfiniteIntegers q) (p : N.primeFa
         (restrictedMod q N hN hcop z) =
       PadicInt.toZModPow (N.factorization p) (z (coprimeFactorIndex q N hcop p)) := by
   rw [← equivPi_apply_eq_castHom N hN, restrictedMod, RingHom.comp_apply,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
   rfl
 
 /-- Reducing the reduction modulo `N` further to `p ^ e`, `e ≤ v_p(N)`, gives `z mod p ^ e`. -/

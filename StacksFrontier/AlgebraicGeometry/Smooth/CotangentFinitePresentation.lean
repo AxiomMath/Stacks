@@ -51,7 +51,7 @@ of a set to a supremum over an index type, which is `iSup_range'`. The finite su
 quasi-compact.
 
 The refinement of the local lifts is immediate from
-`Stacks.Smooth.morphismRestrict_comp_homOfLE`: a solution over an open restricts to a solution
+`AlgebraicGeometry.morphismRestrict_homOfLE`: a solution over an open restricts to a solution
 over any smaller open, and the shrinking only needs that each affine open produced by
 `Stacks.Smooth.exists_isAffineOpen_lift` contains the point it was produced for.
 
@@ -147,7 +147,7 @@ the unit ideal of `Γ(T', ⊤)`, such that the lifting problem has a solution ov
 
 This is `Stacks.Smooth.exists_isAffineOpen_lift` refined by
 `Stacks.Smooth.exists_finset_basicOpen_le`; the solutions restrict along
-`Stacks.Smooth.morphismRestrict_comp_homOfLE`. It is the form of step (I) of the proof of
+`AlgebraicGeometry.morphismRestrict_homOfLE`. It is the form of step (I) of the proof of
 [Stacks Project, Tag 02H6] that the Čech argument of step (II) consumes, the covering being the
 standard covering attached to a family of sections generating the unit ideal. -/
 theorem exists_finset_basicOpen_lift {X S T T' : Scheme.{u}} (f : X ⟶ S)
@@ -162,7 +162,7 @@ theorem exists_finset_basicOpen_lift {X S T T' : Scheme.{u}} (f : X ⟶ S)
   obtain ⟨g, s, hg, hspan⟩ := exists_finset_basicOpen_le V' htV'
   refine ⟨g, s, hspan, fun t ↦ ⟨T'.homOfLE (hg t) ≫ b t, ?_, ?_⟩⟩
   · rw [Category.assoc, hbf t, ← Category.assoc, Scheme.homOfLE_ι]
-  · rw [← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hba t, ← Category.assoc,
+  · rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba t, ← Category.assoc,
       Scheme.homOfLE_ι]
 
 end Stacks.Smooth

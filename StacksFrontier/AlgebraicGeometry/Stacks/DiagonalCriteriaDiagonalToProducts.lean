@@ -93,13 +93,6 @@ theorem hasBinaryProducts_bigFppfOver : HasBinaryProducts (BigFppfOver B S hS) :
 
 attribute [local instance] hasBinaryProducts_bigFppfOver
 
-/-- The composite of two equivalences is an equivalence, with both hypotheses explicit. -/
-private theorem isEquivalence_comp' {A : Type*} [Category A] {Bb : Type*} [Category Bb]
-    {C : Type*} [Category C] (F : A ⥤ Bb) (G : Bb ⥤ C)
-    (hF : F.IsEquivalence) (hG : G.IsEquivalence) : (F ⋙ G).IsEquivalence :=
-  ((@Functor.asEquivalence A _ Bb _ F hF).trans
-    (@Functor.asEquivalence Bb _ C _ G hG)).isEquivalence_functor
-
 /-- The structure functor of the 2-fibre product of two fibred categories over the identity of
 the base, via the identity, is fibred in groupoids. -/
 private theorem isFiberedInGroupoids_structureFunctor_id {𝒞 : Type*} [Category 𝒞]
@@ -128,7 +121,8 @@ private theorem exists_isAlgebraicSpace_equivalenceOver_sliceProduct
       (Functor.IsFiberedInGroupoids.over_forget V)
   have hte : (Over.iteratedSliceBackward (U ⨯ V) ⋙
       TwoFibreProductOver.sliceProd U V).IsEquivalence :=
-    isEquivalence_comp' _ _ (Over.iteratedSliceEquiv (U ⨯ V)).symm.isEquivalence_functor
+    @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
+      (Over.iteratedSliceEquiv (U ⨯ V)).symm.isEquivalence_functor
       (TwoFibreProductOver.instIsEquivalenceSliceProd U V)
   have hcmp := TwoFibreProductOver.isEquivalence_precomposeFst
     (Over.map (U ⨯ V).hom)
@@ -167,7 +161,7 @@ private theorem exists_isAlgebraicSpace_equivalenceOver_sliceProduct
         𝒳.val.p (ProdP 𝒳.val.p) (TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)
         (Over.iteratedSliceBackward (U ⨯ V) ⋙ TwoFibreProductOver.sliceProd U V) rfl ⋙
       TwoFibreProductOver.prodDiagComparison xf yf hxw hyw) rfl
-    (isEquivalence_comp' _ _ hcmp
+    (@Functor.isEquivalence_trans _ _ _ _ _ _ _ _ hcmp
       (TwoFibreProductOver.instIsEquivalenceProdDiagComparison xf yf hxw hyw))
   exact ⟨k.symm.trans
     (StacksRepresentableCFG.EquivalenceOver.ofEq TwoFibreProductOver.fst_comp_eq e')⟩

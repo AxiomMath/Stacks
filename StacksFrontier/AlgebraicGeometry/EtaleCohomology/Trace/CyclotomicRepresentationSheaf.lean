@@ -419,6 +419,7 @@ theorem finiteEtaleFiberProjection_cyclotomicFiberEquiv (ζ : _root_.rootsOfUnit
       cyclotomicCoverPoint B X f kbar y hnk ζ := by
   change finiteEtaleFiberProjectionEquiv f (curveGeometricBasePoint B X f kbar y)
     (cyclotomicCover hnk) ((finiteEtaleFiberProjectionEquiv f _ _).symm _) = _
+  simp only [Equiv.toFun_as_coe]
   rw [Equiv.apply_symm_apply, Equiv.symm_apply_eq,
     rootsOfUnityFiniteEtaleFiberEquiv_cyclotomicCoverPoint]
 

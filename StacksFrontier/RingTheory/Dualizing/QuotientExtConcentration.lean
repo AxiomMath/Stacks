@@ -203,7 +203,8 @@ theorem localizedModule_quotient_depth_supportDim (S : Type u) [CommRing S] (I :
       IsLocalRing.map_maximalIdeal_of_surjective (algebraMap SP CQ) hsurj,
       localRingDepth_eq_depth_self]
   · let f : SP →ₐ[SP] CQ := Algebra.ofId SP CQ
-    let e₂ : (SP ⧸ RingHom.ker f) ≃ₐ[SP] CQ := Ideal.quotientKerAlgEquivOfSurjective hsurj
+    let e₂ : (SP ⧸ RingHom.ker (f : SP →+* CQ)) ≃ₐ[SP] CQ :=
+      Ideal.quotientKerAlgEquivOfSurjective (f := f) hsurj
     rw [Module.supportDim_eq_of_equiv e, ← Module.supportDim_eq_of_equiv e₂.toLinearEquiv,
       Module.supportDim_quotient_eq_ringKrullDim]
     exact ringKrullDim_eq_of_ringEquiv e₂.toRingEquiv

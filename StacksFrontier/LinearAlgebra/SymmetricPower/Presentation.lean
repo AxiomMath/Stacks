@@ -97,7 +97,7 @@ private theorem map_symmetricPower_le (n : ℕ) (f : M →ₗ[R] N) :
     (symmetricPower n R M).map (symAlgMap f).toLinearMap ≤ symmetricPower n R N := by
   unfold symmetricPower
   rw [Submodule.map_pow]
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   rintro _ ⟨x, ⟨m, rfl⟩, rfl⟩
   exact ⟨f m, by simp [symAlgMap_ι]⟩
 
@@ -121,7 +121,7 @@ theorem symmetricPower_map_eq (n : ℕ) (f : M →ₗ[R] N) (hf : Function.Surje
   refine (map_symmetricPower_le n f).antisymm ?_
   unfold symmetricPower
   rw [Submodule.map_pow]
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   rintro _ ⟨n0, rfl⟩
   obtain ⟨m, rfl⟩ := hf n0
   exact ⟨SymmetricAlgebra.ι R M m, ⟨m, rfl⟩, by simp [symAlgMap_ι]⟩

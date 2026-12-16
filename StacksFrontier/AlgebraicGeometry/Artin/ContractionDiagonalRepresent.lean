@@ -39,16 +39,6 @@ namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{v} C]
 
-/-- A commutative square of functors is cartesian as soon as it is cartesian after evaluation
-at every object. -/
-theorem isPullback_of_isPullback_app {D : Type*} [Category D]
-    {P A T R : C ⥤ D} (f : P ⟶ A) (g : P ⟶ T) (h : A ⟶ R) (k : T ⟶ R)
-    (hsq : ∀ U, IsPullback (f.app U) (g.app U) (h.app U) (k.app U)) :
-    IsPullback f g h k := by
-  have hw : f ≫ h = g ≫ k := NatTrans.ext (funext fun U => (hsq U).w)
-  exact IsPullback.of_isLimit (c := PullbackCone.mk f g hw) <| evaluationJointlyReflectsLimits _
-    fun U => (PullbackCone.isLimitMapConeEquiv _ ((evaluation C D).obj U)).symm (hsq U).isLimit
-
 /-- Let `F` be a presheaf, `t₁, t₂ ∈ F(a)` and `e : b ⟶ a` a monomorphism such that a morphism
 `φ : A ⟶ a` factors through `e` exactly when `φ^* t₁ = φ^* t₂`. Then the representable presheaf
 of `b` is the fibre product of the diagonal `F ⟶ F × F` and of `(t₁, t₂) : h_a ⟶ F × F`, with
@@ -74,7 +64,7 @@ theorem isPullback_diag_of_factors_iff (F : Cᵒᵖ ⥤ Type (max w v)) {a b : C
       (prod.snd : F ⨯ F ⟶ F).app U ((prod.lift g₁ g₂).app U x) = g₂.app U x := fun g₁ g₂ U x =>
     ⟨by rw [← NatTrans.comp_app_apply, prod.lift_fst],
       by rw [← NatTrans.comp_app_apply, prod.lift_snd]⟩
-  apply isPullback_of_isPullback_app
+  apply IsPullback.of_forall_isPullback_app
   intro U
   rw [Types.isPullback_iff]
   refine ⟨congr_app hw U, ?_, ?_⟩

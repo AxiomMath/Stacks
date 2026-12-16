@@ -321,7 +321,8 @@ def univHom {v : (ι →₀ ℕ) → Fin d → A} (hv : IsAdmissible f v) : Univ
     have hX : (fun u k ↦ (aeval (R := R) fun x : Var ι d ↦ v x.1 x.2) (X (u, k))) = v := by
       funext u k
       simp
-    refine (Submodule.span_le (p := RingHom.ker (aeval (R := R) fun x : Var ι d ↦ v x.1 x.2))
+    refine (Submodule.span_le (p := RingHom.ker
+      (aeval (R := R) (fun x : Var ι d ↦ v x.1 x.2) : MvPolynomial (Var ι d) R →+* A))
       |>.mpr ?_) ha
     rintro _ (⟨⟨l, k⟩, rfl⟩ | ⟨⟨u, i, k⟩, rfl⟩)
     · simp only [SetLike.mem_coe, RingHom.mem_ker, relBasis, map_sub]

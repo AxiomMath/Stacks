@@ -446,7 +446,6 @@ private theorem flatComparison_mkIso
         (((flatComparison toB toA' toBase surjection comm).obj X).iso.hom ≫
         (MorphismProperty.Under.pushout CommRingCat.flat ⊤ surjection).map i₂.hom)).symm
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem flatComparison_essSurj
     {A A' B : Type u} [CommRing A] [CommRing A'] [CommRing B]
     {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
@@ -556,7 +555,6 @@ public theorem flat_baseChange_pullback
       simp [T, a'a, a', a, Under.pushout, Category.assoc, hC'.w, comm,
         IsPushout.inl_isoPushout_inv, IsPushout.inr_isoPushout_inv]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem flatComparison_unit_pullback
     {R B A' A : CommRingCat.{u}} {toB : R ⟶ B} {toA' : R ⟶ A'}
     {toBase : B ⟶ A} {surjection : A' ⟶ A}
@@ -582,7 +580,6 @@ private theorem flatComparison_unit_pullback
   dsimp [F, flatComparison]
   simp [MorphismProperty.Under.pushoutCongr]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem flatComparison_full
     {R B A' A : CommRingCat.{u}} {toB : R ⟶ B} {toA' : R ⟶ A'}
     {toBase : B ⟶ A} {surjection : A' ⟶ A}

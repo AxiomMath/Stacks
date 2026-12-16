@@ -63,13 +63,13 @@ theorem isAbelianVariety_groupSchemeBaseChange_fibre (x : W) :
     (IsPullback.of_hasPullback _ _).paste_horiz (IsPullback.of_hasPullback _ _)
   let P := ((Over.pullback (W.fromSpecResidueField x)).mapGrp.obj
     (.mk (groupSchemeBaseChange A f))).X
-  have : IsIntegral P.left :=
+  have hint : IsIntegral P.left :=
     GeometricallyIntegral.geometrically_isIntegral (f := A.hom) _ _ _ hsq
   have : IsProper P.hom :=
     MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
   have : GeometricallyIntegral P.hom :=
     MorphismProperty.of_isPullback (P := @GeometricallyIntegral) hsq inferInstance
-  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk))
+  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk hint))
 
 /-- **The constant abelian scheme.** The base change `A_W` of an abelian variety `A` over a field
 `k` to a scheme `W` over `Spec k` is an abelian scheme over `W`. -/

@@ -30,8 +30,8 @@ and identifies the two resulting pushforwards of sheaves of modules.
 * `CategoryTheory.starIteratedSliceForwardIsoPullback_hom_app_left_comp_fst`: the isomorphism
   `H ⨯ G ≅ H ×_F G` of `CategoryTheory.starIteratedSliceForwardIsoPullback` carries the first
   projection of the fibre product to the second projection of the product.
-* `AlgebraicGeometry.BigFppfOver.comparisonComp_objStarPullbackIso`: the two routes carry the same
-  comparison of structure sheaves, the hypothesis of `SheafOfModules.pushforwardCongr₂`.
+* `AlgebraicGeometry.BigFppfOver.pushforwardCompHom_objStarPullbackIso`: the two routes carry the
+  same comparison of structure sheaves, the hypothesis of `SheafOfModules.pushforwardCongr₂`.
 * `AlgebraicGeometry.BigFppfOver.objStarPullbackPushforwardIso`: the two right adjoints of
   restriction to an object of the big fppf site agree as pushforwards of sheaves of modules.
 
@@ -119,13 +119,13 @@ public noncomputable def objForwardSharp :
 restricting a global function on the underlying scheme of `Z` along the first projection of the
 fibre product and then along the comparison of Stacks 04IR is restricting it along the second
 projection of the product `T ⨯ Z`. -/
-public theorem comparisonComp_objStarPullbackIso :
+public theorem pushforwardCompHom_objStarPullbackIso :
     objBaseChangeSharp B S hS T ≫
         (Functor.sheafPushforwardContinuousNatTrans (objStarPullbackIso B S hS T).hom RingCat.{u}
           (topology B S hS)
           (topology B (objScheme B S hS T) (contains_objScheme B S hS T))).app
           (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)) =
-      SheafOfModules.comparisonComp (SheafOfModules.pushforwardOver T)
+      SheafOfModules.pushforwardCompHom (SheafOfModules.pushforwardOver T)
         (objForwardSharp B S hS T) := by
   ext : 2
   funext Z
@@ -160,7 +160,7 @@ public noncomputable def objStarPullbackPushforwardIso :
   haveI := isContinuous_objEquiv_inverse B S hS T
   haveI := isContinuous_starObjEquivInverse B S hS T
   SheafOfModules.pushforwardCongr₂.{u} _ (objStarPullbackIso B S hS T)
-    (comparisonComp_objStarPullbackIso B S hS T) ≪≫
+    (pushforwardCompHom_objStarPullbackIso B S hS T) ≪≫
     (SheafOfModules.pushforwardComp.{u}
       (SheafOfModules.pushforwardOver (R := structureSheaf B S hS) T)
       (objForwardSharp B S hS T)).symm

@@ -305,6 +305,7 @@ theorem isEffectiveCartierDivisor_ker_ptOfIsRationalPoint [IsCurve k f] [Smooth 
     Stacks.Divisors.IsEffectiveCartierDivisor (ptOfIsRationalPoint f x hx).ker := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f hxc
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [ker_ptOfIsRationalPoint f hx hxc]
   exact isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hxc
 
@@ -507,6 +508,7 @@ theorem exists_hasPrescribedLowCohomology_succ [IsSepClosed k] [IsCurve k f] [Sm
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨A, hAinv, hA⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
     (IsCurve.topologicalKrullDim_eq_one (k := k) f)
   have hAinv' : Stacks.Ample.IsInvertibleModule X A := hAinv

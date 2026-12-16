@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **A geometric point lifts along `X ×_k k' ⟶ X`** for a finite extension `k'` of `k`. -/
 public theorem exists_geometricPoint_map_pullback_fst {k : Type u} [Field k] {X : Scheme.{u}}

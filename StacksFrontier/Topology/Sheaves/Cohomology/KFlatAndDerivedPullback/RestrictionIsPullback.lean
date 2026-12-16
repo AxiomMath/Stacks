@@ -110,19 +110,15 @@ def siteRestrictionAdjunction (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
   let S := structureSheafRing (restrictToOpen X U)
   let φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} _ _).obj R := 𝟙 _
   let ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} _ _).obj S := structureSheafHom j
-  have h1 : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
-      ψ.hom ≫ G.op.whiskerLeft φ.hom := by
-    ext V x
+  change SheafOfModules.pushforward φ ⊣ SheafOfModules.pushforward ψ
+  refine SheafOfModules.pushforwardPushforwardAdj adj φ ψ ?_ ?_
+  · ext V x
     rfl
-  have h2 : φ.hom ≫ F.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op adj.unit) S.obj = 𝟙 S.obj := by
-    ext V x
+  · ext V x
     change (R.obj.map (adj.counit.app (F.obj V.unop)).op ≫
       R.obj.map (F.map (adj.unit.app V.unop)).op) x = x
     rw [← Functor.map_comp, ← op_comp, adj.left_triangle_components V.unop]
     exact Functor.map_id_apply R.obj (op (F.obj V.unop)) x
-  change SheafOfModules.pushforward φ ⊣ SheafOfModules.pushforward ψ
-  exact SheafOfModules.pushforwardPushforwardAdj adj φ ψ h1 h2
 
 /-- **Restriction to an open subspace is pullback along the open immersion.**  Both functors are
 left adjoints of pushforward along `j_U`, so they are canonically isomorphic. -/

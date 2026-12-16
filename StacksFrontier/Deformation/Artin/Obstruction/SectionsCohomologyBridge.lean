@@ -560,7 +560,7 @@ abbrev modulesPushforward :
 
 /-- Direct image of sheaves of modules is additive. -/
 instance additive_modulesPushforward : (modulesPushforward i).Additive :=
-  Stacks.SchemeCohomology.pushforward_additive i
+  Scheme.Modules.instAdditivePushforward i
 
 /-- Direct image of sheaves of modules is left exact, being a right adjoint. -/
 instance preservesFiniteLimits_modulesPushforward :

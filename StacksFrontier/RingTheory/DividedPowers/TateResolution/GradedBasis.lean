@@ -718,7 +718,7 @@ public theorem even_decomposition {G : GradedDividedPowerPolynomial Aᵢ γ ι}
       rw [hydef, map_sum]
       rfl
     have hck : y.coeff k = (⟨b k, hb k⟩ : ↥(G.stage S)) := by
-      rw [hcoeffsum, Finset.sum_apply']
+      rw [hcoeffsum, sum_apply]
       refine (Finset.sum_eq_single_of_mem k hk fun i _ hik ↦ ?_).trans Finsupp.single_eq_same
       exact Finsupp.single_eq_of_ne' (M := ↥(G.stage S)) hik
     rw [hy0] at hck

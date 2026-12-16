@@ -566,11 +566,11 @@ private lemma tensorProduct_adic_of_adic_factors
     letI : TopologicalSpace (A ⊗[B] C) :=
       TopologicalRing.tensorProductTopology (R := B) (M := A) (N := C)
     _root_.IsAdic
-      (I.map (Algebra.TensorProduct.includeLeft : A →ₐ[B] A ⊗[B] C) ⊔
-        K.map (Algebra.TensorProduct.includeRight : C →ₐ[B] A ⊗[B] C)) := by
+      (I.map (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[B] C) ⊔
+        K.map (Algebra.TensorProduct.includeRightRingHom : C →+* A ⊗[B] C)) := by
   let T := A ⊗[B] C
-  let f : A →+* T := (Algebra.TensorProduct.includeLeft : A →ₐ[B] T).toRingHom
-  let g : C →+* T := (Algebra.TensorProduct.includeRight : C →ₐ[B] T).toRingHom
+  let f : A →+* T := Algebra.TensorProduct.includeLeftRingHom
+  let g : C →+* T := Algebra.TensorProduct.includeRightRingHom
   let L : Ideal T := I.map f ⊔ K.map g
   let : TopologicalSpace T := TopologicalRing.tensorProductTopology (R := B) (M := A) (N := C)
   have hBasis : (𝓝 (0 : T)).HasBasis (fun _ : ℕ × ℕ => True) fun mn =>
@@ -688,10 +688,8 @@ public theorem completedTensorProduct_isNoetherianRing
     exact UniformSpace.Completion.completeSpace T
   let : @CompleteSpace S (IsTopologicalAddGroup.rightUniformSpace S) := hCompleteS
   let φ : T →+* S := UniformSpace.Completion.coeRingHom
-  let fA : A →+* T :=
-    (Algebra.TensorProduct.includeLeft : A →ₐ[B] T).toRingHom
-  let fC : C →+* T :=
-    (Algebra.TensorProduct.includeRight : C →ₐ[B] T).toRingHom
+  let fA : A →+* T := Algebra.TensorProduct.includeLeftRingHom
+  let fC : C →+* T := Algebra.TensorProduct.includeRightRingHom
   let L : Ideal T := NA.map fA ⊔ NC.map fC
   have hLfg : L.FG := Submodule.FG.sup (hNAfg.map fA) (hNCfg.map fC)
   have hLadic : _root_.IsAdic L :=

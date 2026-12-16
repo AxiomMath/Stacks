@@ -148,7 +148,7 @@ public theorem hasNodalQuadraticRelation_of_deltaInvariant_eq_one_of_isPrincipal
   have hrelQ : s ^ 2 = residue A alpha • s + residue A beta • (1 : quadraticAlgebra A) := by
     rw [hsdef, ← map_pow, ← hrel, RingHom.map_add, quotient_mk_algebraMap_integralClosure,
       quotient_mk_algebraMap_mul_integralClosure]
-    ring
+    exact add_comm _ _
   have hnt : Nontrivial (quadraticAlgebra A) := Ideal.Quotient.nontrivial_iff.mpr
     (map_maximalIdeal_ne_top_of_isSimpleModule A B (Module.length_eq_one_iff.mp hdelta))
   have hdisc : (residue A alpha) ^ 2 + 4 * residue A beta ≠ 0 :=

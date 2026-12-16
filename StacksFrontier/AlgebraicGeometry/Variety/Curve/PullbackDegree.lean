@@ -90,6 +90,10 @@ theorem locallyOfFiniteType_of_isCurve_comp (k : Type u) [Field k] {X Y : Scheme
   have : LocallyOfFiniteType (f ≫ πY) := hf ▸ inferInstance
   locallyOfFiniteType_of_comp f πY
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- On a curve over a field, every point other than the generic point is closed. -/
 private theorem isClosed_singleton_of_ne_genericPoint (k : Type u) [Field k] {X : Scheme.{u}}
     (πX : X ⟶ Spec (.of k)) [IsCurve k πX] {x : X} (hx : x ≠ genericPoint (X : Type u)) :

@@ -82,7 +82,7 @@ theorem isCurve_and_smooth_of_fieldBaseChange [IsProper fX]
     rw [← topologicalKrullDim_baseChange k K (pullback.fst fX (specAlgebraMap k K))
       (pullback.snd fX (specAlgebraMap k K)) fX (IsPullback.of_hasPullback fX _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := K) (pullback.snd fX (specAlgebraMap k K))
-  exact ⟨{ topologicalKrullDim_eq_one := hdim }, hsm⟩
+  exact ⟨{ toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdim }, hsm⟩
 
 end FieldExtension
 

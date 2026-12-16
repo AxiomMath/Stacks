@@ -55,6 +55,8 @@ theorem isRepresentable_picardFunctor_of_isSepClosed [IsSepClosed k]
     [IsProjectiveVariety k (B.inclusion.map f)] :
     (picardFunctor B hX hk f).IsRepresentable := by
   have : IsProper (B.inclusion.map f) := inferInstance
+  have := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
+  have : IsIntegral X := this
   have : IrreducibleSpace X := inferInstance
   have : GeometricallyIrreducible (B.inclusion.map f) :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X (B.inclusion.map f)

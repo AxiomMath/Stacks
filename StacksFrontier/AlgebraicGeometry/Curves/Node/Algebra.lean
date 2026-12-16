@@ -891,9 +891,9 @@ private theorem image_regular_sequences_ringEquiv
 private theorem depth_self_eq_of_ringEquiv
     {R S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) (I : Ideal R) :
-    Module.depth R I R = Module.depth S (I.map e) S := by
+    Module.depth R I R = Module.depth S (I.map (e : R →+* S)) S := by
   have htop : I • (⊤ : Submodule R R) = ⊤ ↔
-      (I.map e) • (⊤ : Submodule S S) = ⊤ := by
+      (I.map (e : R →+* S)) • (⊤ : Submodule S S) = ⊤ := by
     simp only [smul_eq_mul, Ideal.mul_top, ← Ideal.comap_symm, Ideal.comap_eq_top_iff]
   simp only [Module.depth, htop, ← image_regular_sequences_ringEquiv e I,
     iSup_image, List.length_map]
@@ -1274,19 +1274,19 @@ private theorem hasNodalQuadraticRelation_of_ringEquiv
     (hasNodalQuadraticRelation_iff_exists_generating_pair A).mp h
   have hmx : e x ∈ maximalIdeal B := by
     rw [← IsLocalRing.map_ringEquiv_maximalIdeal e]
-    exact Ideal.mem_map_of_mem e hx
+    exact Ideal.mem_map_of_mem (e : A →+* B) hx
   have hmy : e y ∈ maximalIdeal B := by
     rw [← IsLocalRing.map_ringEquiv_maximalIdeal e]
-    exact Ideal.mem_map_of_mem e hy
+    exact Ideal.mem_map_of_mem (e : A →+* B) hy
   have hspan' : Ideal.span ({e x, e y} : Set B) = maximalIdeal B := by
     calc
       Ideal.span ({e x, e y} : Set B) =
-          (Ideal.span ({x, y} : Set A)).map e := by
+          (Ideal.span ({x, y} : Set A)).map (e : A →+* B) := by
         rw [Ideal.map_span]
         congr 1
         ext z
         simp
-      _ = (maximalIdeal A).map e := by rw [hspan]
+      _ = (maximalIdeal A).map (e : A →+* B) := by rw [hspan]
       _ = maximalIdeal B := IsLocalRing.map_ringEquiv_maximalIdeal e
   have hfin' : Module.finrank (ResidueField B) (CotangentSpace B) = 2 := by
     have heq := Ideal.spanFinrank_map_eq_of_ringEquiv e (maximalIdeal A)
@@ -1304,7 +1304,7 @@ private theorem hasNodalQuadraticRelation_of_ringEquiv
       (by simpa using hzero))
   have hrel' : e a * (e x) ^ 2 + e b * e x * e y + e c * (e y) ^ 2 ∈
       (maximalIdeal B) ^ 3 := by
-    have hmap := Ideal.mem_map_of_mem e hrel
+    have hmap := Ideal.mem_map_of_mem (e : A →+* B) hrel
     rw [Ideal.map_pow, IsLocalRing.map_ringEquiv_maximalIdeal e] at hmap
     simpa [map_add, map_mul, map_pow] using hmap
   exact (hasNodalQuadraticRelation_iff_exists_generating_pair B).mpr

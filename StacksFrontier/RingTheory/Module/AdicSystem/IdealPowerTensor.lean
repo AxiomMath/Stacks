@@ -3427,7 +3427,6 @@ private lemma idealPowerComplexTransition_comp (M : CochainComplex (ModuleCat.{u
       image.ι (idealPowerMultiplication M I (n + 1)) :=
   image.lift_fac _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The canonical comparisons form a morphism of inverse sequences. -/
 private def derivedToIdealPowerNatTrans
     (D : DerivedTensorData.DerivedTensorProduct A) (symmetry : D.tensor ≅ D.tensor.flip)
@@ -3454,7 +3453,7 @@ private lemma idealPowerComplexMap_transition
     idealPowerComplexTransition P I n ≫ idealPowerComplexMap p I n =
       idealPowerComplexMap p I (n + 1) ≫ idealPowerComplexTransition M I n := by
   apply (cancel_mono (image.ι (idealPowerMultiplication M I n))).1
-  erw [Category.assoc, idealPowerComplexMap_comp, ← Category.assoc,
+  rw [Category.assoc, idealPowerComplexMap_comp, ← Category.assoc,
     idealPowerComplexTransition_comp, Category.assoc, idealPowerComplexTransition_comp,
     idealPowerComplexMap_comp]
 

@@ -101,6 +101,10 @@ theorem galoisTwist_comp_baseChangeMap (τ : K ≃ₐ[R] K) :
 
 end Twist
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section KummerCount
 
 variable (S : Scheme.{u}) [HasExt.{u + 1} (Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1})]
@@ -400,7 +404,8 @@ theorem exists_forall_encard_eigen_h1RootsOfUnity_le {ℓ : ℕ} (hℓ : ℓ.Pri
   have : LocallyOfFiniteType gS := inferInstanceAs (LocallyOfFiniteType (pullback.snd (j ≫ r) _))
   have : Smooth gS := inferInstanceAs (Smooth (pullback.snd (j ≫ r) _))
   have : IsCurve K gS :=
-    { topologicalKrullDim_eq_one :=
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one :=
         (topologicalKrullDim_baseChange K₀ K (pullback.fst (j ≫ r) (spectrumMap K₀ K)) gS (j ≫ r)
           (IsPullback.of_hasPullback (j ≫ r) (spectrumMap K₀ K))).trans
           (IsCurve.topologicalKrullDim_eq_one (j ≫ r)) }
@@ -421,7 +426,7 @@ theorem exists_forall_encard_eigen_h1RootsOfUnity_le {ℓ : ℕ} (hℓ : ℓ.Pri
       (ne_genericPoint_of_mem_closedPoints_of_isCurve gC b)⟩
   have : Finite {b : closedPoints C // b.val ∉ Set.range jK.base} := hBfin.to_subtype
   -- constants
-  have hq0 : ((Fintype.card K₀ : ℕ) : K₀) = 0 := FiniteField.cast_card_eq_zero K₀
+  have hq0 : ((Fintype.card K₀ : ℕ) : K₀) = 0 := Nat.cast_card_eq_zero K₀
   have hq1 : 1 < Fintype.card K₀ := Fintype.one_lt_card
   have hqm : 1 ≤ Fintype.card K₀ ^ m := Nat.one_le_pow _ _ (by omega)
   have hd0 : q ^ m - 1 ≠ 0 := by

@@ -82,7 +82,7 @@ zero otherwise. -/
 theorem polynomialConstantCoeff_single {k : Type*} [CommRing k] (c : ℚ≥0) (a : k) :
     polynomialConstantCoeff k (AddMonoidAlgebra.single c a) = if c = 0 then a else 0 := by
   rw [polynomialConstantCoeff_apply]
-  simp [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, eq_comm]
 
 /-- Every element of `k` is the constant coefficient of a constant polynomial. -/
 theorem polynomialConstantCoeff_surjective (k : Type*) [CommRing k] :

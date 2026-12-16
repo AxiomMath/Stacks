@@ -66,9 +66,9 @@ theorem isZero_homology_extendScalars_restrictScalars_ringEquiv {A A₀ R R₀ :
   have hring : π.comp e.symm.toRingHom = e₀.symm.toRingHom.comp g := by
     ext x
     have := congrArg (fun φ => e₀.symm (φ (e.symm x))) hg
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingEquiv.apply_symm_apply, RingEquiv.symm_apply_apply] at this
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply,
+      RingEquiv.symm_apply_apply] at this
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
     exact this.symm
   let P :=
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} g).functor.obj N

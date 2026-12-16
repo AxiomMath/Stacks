@@ -811,7 +811,7 @@ private theorem not_forall_Γgerm_mem_smul_top_of_basis [ValuationRing A] [IsPro
     rfl
   have h1 := congrArg (fun z => b.repr z i) hsa
   simp only [Module.Basis.repr_self, Finsupp.single_eq_same, map_smul,
-    Finsupp.smul_apply, smul_eq_mul] at h1
+    smul_apply, smul_eq_mul] at h1
   have hua : IsUnit a := IsUnit.of_mul_eq_one _ h1.symm
   have hur : IsUnit r := by
     simpa [a] using hua.map (Scheme.ΓSpecIso (.of A)).inv.hom

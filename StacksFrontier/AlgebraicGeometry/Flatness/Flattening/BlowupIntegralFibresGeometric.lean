@@ -105,7 +105,8 @@ theorem exists_free_open_of_chart_at
     letI : Fact (a ∈ I) := ⟨hI ▸ haF.out⟩
     (∀ (p' : Ideal (Blowup I a)), p'.IsPrime →
         ∃ g : Γ(X, ⊤) ⊗[Γ(S, U.val)] Blowup I a,
-          g ∉ Ideal.map Algebra.TensorProduct.includeRight p' ∧
+          g ∉ Ideal.map (Algebra.TensorProduct.includeRight :
+            Blowup I a →ₐ[Γ(S, U.val)] Γ(X, ⊤) ⊗[Γ(S, U.val)] Blowup I a) p' ∧
           Nonempty (LocalizedModule (Submonoid.powers g)
             (((Γ(X, ⊤) ⊗[Γ(S, U.val)] Blowup I a) ⊗[Γ(X, ⊤)] Γ(F, ⊤)) ⧸
               Submodule.torsion' (Γ(X, ⊤) ⊗[Γ(S, U.val)] Blowup I a)

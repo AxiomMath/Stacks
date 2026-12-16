@@ -123,9 +123,11 @@ private lemma completeIntersection_of_monogenic {K A : Type*} [Field K] [CommRin
   have hf : Function.Surjective f :=
     ((AlgHom.range_eq_top _).mp
       ((Algebra.adjoin_singleton_eq_range_aeval K x).symm.trans hgen)).comp e.surjective
-  let g := Submodule.IsPrincipal.generator (RingHom.ker f)
-  have hg : Ideal.span (Set.range (fun _ : Fin 1 => g)) = RingHom.ker f := by
-    simpa only [Set.range_const] using Ideal.span_singleton_generator (RingHom.ker f)
+  let g := Submodule.IsPrincipal.generator (RingHom.ker (f : MvPolynomial (Fin 1) K →+* A))
+  have hg : Ideal.span (Set.range (fun _ : Fin 1 => g)) =
+      RingHom.ker (f : MvPolynomial (Fin 1) K →+* A) := by
+    simpa only [Set.range_const] using
+      Ideal.span_singleton_generator (RingHom.ker (f : MvPolynomial (Fin 1) K →+* A))
   have : IsArtinianRing A := IsArtinianRing.of_finite K A
   refine Or.inr ⟨1, 1, (fun _ => g), ?_, le_rfl, ?_⟩
   · exact (Ideal.quotientKerAlgEquivOfSurjective hf).symm.trans
@@ -251,7 +253,7 @@ theorem exists_flat_finiteType_not_finitePresentation_with_completeIntersection_
       · exact LinearMap.inr_injective
       · rw [LinearMap.exact_iff]
         ext x
-        simp [LinearMap.mem_range, LinearMap.mem_ker, Prod.ext_iff, eq_comm]
+        simp [LinearMap.mem_ker, Prod.ext_iff, eq_comm]
     apply D.not_fg
     have hker := Module.FinitePresentation.fg_ker D.I.mkQ D.I.mkQ_surjective
     rwa [Submodule.ker_mkQ] at hker

@@ -44,11 +44,6 @@ namespace AlgebraicGeometry
 
 /-! ### fppf descent of integral and of finite morphisms -/
 
-/-- A property of morphisms of schemes which is Zariski-local at the target and descends along the
-surjective flat quasi-compact morphisms descends along the surjective flat morphisms locally of
-finite presentation. -/
-alias descendsAlong_fppf_of := Space.descendsAlong_fppf
-
 /-- Integral morphisms of schemes descend along the surjective flat quasi-compact morphisms. -/
 private theorem isIntegralHom_descendsAlong_qc :
     MorphismProperty.DescendsAlong (@IsIntegralHom.{u} : MorphismProperty Scheme.{u})
@@ -65,7 +60,7 @@ surjective flat morphism locally of finite presentation is integral, then so is 
 theorem isIntegralHom_descendsAlong_fppf :
     MorphismProperty.DescendsAlong (@IsIntegralHom.{u} : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-  @descendsAlong_fppf_of _ isIntegralHom_descendsAlong_qc.{u}
+  @Space.descendsAlong_fppf _ isIntegralHom_descendsAlong_qc.{u}
     Space.isZariskiLocalAtTarget_isIntegralHom.{u}
 
 /-- Finite morphisms of schemes satisfy fppf descent: if the base change of a morphism along a
@@ -78,7 +73,7 @@ theorem isFinite_descendsAlong_fppf :
       (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
     rw [IsFinite.eq_inf]
     exact .inf
-  exact @descendsAlong_fppf_of _ hqc Space.isZariskiLocalAtTarget_isFinite.{u}
+  exact @Space.descendsAlong_fppf _ hqc Space.isZariskiLocalAtTarget_isFinite.{u}
 
 /-! ### The two reductions to the affine case -/
 

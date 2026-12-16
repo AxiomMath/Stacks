@@ -207,7 +207,7 @@ theorem exists_fin_basicOpen_chart_lift {X S T T' : Scheme.{u}} (f : X ⟶ S)
   · set t : ↥T' := (s.equivFin.symm j : ↥T') with ht
     refine ⟨V t, W t, hV t, hW t, hWV t, T'.homOfLE (hgle t) ≫ b t, ?_, ?_, ?_⟩
     · rw [Category.assoc, hbf t, ← Category.assoc, Scheme.homOfLE_ι]
-    · rw [← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hba t,
+    · rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba t,
         ← Category.assoc, Scheme.homOfLE_ι]
     · exact fun x _ ↦ hbW t (Set.mem_univ _)
 

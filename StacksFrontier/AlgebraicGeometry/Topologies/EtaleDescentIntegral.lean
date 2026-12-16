@@ -58,14 +58,10 @@ private lemma exists_algHom_lift_of_surjective_of_isLocallyNilpotent
     (hI : Ideal.IsLocallyNilpotent (RingHom.ker j.toRingHom))
     (g : B →ₐ[R] C) :
     ∃ f : B →ₐ[R] A, j.comp f = g := by
-  let e := Ideal.quotientKerAlgEquivOfSurjective hj
-  obtain ⟨f, hf⟩ := main_theorem07K4 R B A (RingHom.ker j.toRingHom) hI
-    (e.symm.toAlgHom.comp g)
+  obtain ⟨f, hf⟩ := main_theorem07K4 R B A (RingHom.ker (j : A →+* C)) hI
+    ((Ideal.quotientKerAlgEquivOfSurjective hj).symm.toAlgHom.comp g)
   refine ⟨f, AlgHom.ext fun b => ?_⟩
-  have hb := AlgHom.congr_fun hf b
-  change Ideal.Quotient.mk (RingHom.ker j) (f b) = e.symm (g b) at hb
-  change e (Ideal.Quotient.mk (RingHom.ker j) (f b)) = g b
-  rw [hb, AlgEquiv.apply_symm_apply]
+  simpa using congrArg (Ideal.quotientKerAlgEquivOfSurjective hj) (AlgHom.congr_fun hf b)
 
 /-- A closed immersion into an affine scheme which is surjective on points is cut out by a
 locally nilpotent ideal. -/

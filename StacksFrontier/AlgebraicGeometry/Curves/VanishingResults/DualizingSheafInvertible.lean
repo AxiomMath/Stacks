@@ -302,6 +302,7 @@ theorem isInvertible_dualizingSheafOverField_of_isAlgClosed [IsAlgClosed S.k] [I
   obtain ⟨σ⟩ := S.nonempty_generatingSections_of_isRelativelyVeryAmple L hL
   have hωc : ω.IsCoherent := S.isCoherent_dualizingSheafOverField_of_generatingSections L hL σ hd
   have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have := (‹IsCurve S.k S.f›).toIsVariety.toIsIntegral
   have hfield : IsField (S.X.presheaf.stalk (genericPoint S.X)) :=
     Field.toIsField S.X.functionField
   have hfree : ∀ x : S.X, Module.Free (S.X.presheaf.stalk x)

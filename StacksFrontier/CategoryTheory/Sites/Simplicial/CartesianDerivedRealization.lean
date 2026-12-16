@@ -172,17 +172,6 @@ theorem comp_eq_zero_of_leftAdjoint {C : Type u₁} {D : Type u₂}
 
 end Vanishing
 
-section Biproducts
-
-/-- `biproduct.lift f ≫ biproduct.desc g` is the sum of the composites `f i ≫ g i`. -/
-theorem biproduct_lift_desc {C : Type*} [Category C] [Preadditive C]
-    {ι : Type*} [Fintype ι] {L : ι → C} [HasBiproduct L] {X Y : C}
-    (f : ∀ i, X ⟶ L i) (g : ∀ i, L i ⟶ Y) :
-    biproduct.lift f ≫ biproduct.desc g = ∑ i, f i ≫ g i :=
-  biproduct.lift_desc
-
-end Biproducts
-
 section DerivedNatTrans
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w₁} A]
@@ -251,7 +240,7 @@ noncomputable def derivedBiproductIso {ι : Type*} [Fintype ι]
   hom := biproduct.lift fun i => (derivedNatTrans F (L i) (e.hom ≫ biproduct.π L i)).app K
   inv := biproduct.desc fun i => (derivedNatTrans (L i) F (biproduct.ι L i ≫ e.inv)).app K
   hom_inv_id := by
-    rw [biproduct_lift_desc]
+    rw [biproduct.lift_desc]
     simp only [← NatTrans.comp_app, ← derivedNatTrans_comp, Category.assoc]
     change (∑ i, (derivedNatTransAddHom F F
       (e.hom ≫ biproduct.π L i ≫ biproduct.ι L i ≫ e.inv)).app K) = _

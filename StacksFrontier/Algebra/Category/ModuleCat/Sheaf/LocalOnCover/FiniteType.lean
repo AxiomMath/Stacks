@@ -113,7 +113,7 @@ private noncomputable def localGeneratorsDataOfGenerators
       inferInstanceAs (T.iteratedSliceBackward.IsContinuous (J.over T.left) ((J.over U).over T))
     let e := SheafOfModules.pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv T)
       (S := (R.over U).over T) (R := R.over U) (𝟙 _) (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+      (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
     have hN : e.functor.obj (M.over U) ≅ (M.over U).over T := Iso.refl _
     have η : SheafOfModules.unit ((R.over U).over T) ≅
         e.functor.obj (SheafOfModules.unit (R.over U)) := Iso.refl _
@@ -141,7 +141,7 @@ private noncomputable def bindLocalGeneratorsData
     let e := SheafOfModules.pushforwardPushforwardEquivalence
       (Over.iteratedSliceEquiv ((D ij.1).X ij.2))
       (S := (R.over _).over _) (R := R.over _) (𝟙 _) (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+      (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
     exact (((D ij.1).generators ij.2).map e.inverse (.refl _)).ofEpi
       (e.fullyFaithfulFunctor.preimageIso
         (by exact e.counitIso.app ((M.over (U ij.1)).over ((D ij.1).X ij.2)))).hom

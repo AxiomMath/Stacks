@@ -125,9 +125,6 @@ theorem contains_sourceScheme (hcnt : ∀ a : I, (Set.Iio a).Countable) (b : I) 
 /-- The index of a presentation lives one universe up. -/
 abbrev Index (I : Type u) := ULift.{u + 1} I
 
-/-- The lifted index is nonempty when the index is. -/
-instance instNonemptyIndex [Nonempty I] : Nonempty (Index I) := ⟨ULift.up (Classical.arbitrary I)⟩
-
 /-- The lifted index is directed under its order. -/
 instance instIsDirectedIndex : IsDirected (Index I) (· ≤ ·) :=
   ⟨fun i j ↦ ⟨ULift.up (max i.down j.down), le_max_left _ _, le_max_right _ _⟩⟩

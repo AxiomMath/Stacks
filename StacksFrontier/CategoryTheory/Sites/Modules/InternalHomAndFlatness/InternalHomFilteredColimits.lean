@@ -224,11 +224,6 @@ universe u
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
 
-/-- A site whose objects and morphisms lie in the module universe is essentially small
-there. -/
-local instance essentiallySmallSite_filteredColimits : EssentiallySmall.{u} C :=
-  essentiallySmallSelf.{u, u, u} C
-
 /-- Abelian presheaves on a site essentially small in the module universe are sheafifiable. -/
 local instance hasSheafifyAbelian_filteredColimits : HasSheafify J AddCommGrpCat.{u} :=
   GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, u, u} J

@@ -218,8 +218,7 @@ theorem envelopeCompletionOneFormCoord_differential (a k : ι) :
   simp only [envelopeCompletionFormsDifferential, completedDividedPowerDifferentialOnRing_eq,
     dividedPowerOneForm_apply] at hb
   simp only [envelopeCompletionOneFormCoord, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_toLinearMap, ← hb, Module.Basis.coord_apply, Module.Basis.repr_self,
-    Finsupp.single_apply]
+    LinearEquiv.coe_toLinearMap, ← hb, Module.Basis.coord_apply, Module.Basis.repr_self_apply]
 
 /-- **The functional `φ_{ac} : Ω̂²_D → D`** dual to `d x_a ∧ d x_c`: the pairing of `⋀² Ω` with
 the wedge of the coordinates `a` and `c`, extended to the `p`-adic completion, which `D` is its

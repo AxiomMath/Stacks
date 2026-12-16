@@ -57,7 +57,7 @@ omit [GeometricallyIrreducible f] [Smooth f] [IsProper f] in
 include hT in
 /-- A base change of a curve is surjective onto the base. -/
 theorem surjective_of_isPullback : Surjective fT := by
-  have : IsIntegral X := inferInstance
+  have : IsIntegral X := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : Surjective f := ⟨fun y => by
     obtain ⟨x⟩ := (inferInstance : Nonempty X)
     exact ⟨x, Subsingleton.elim (α := Spec (.of k)) _ _⟩⟩

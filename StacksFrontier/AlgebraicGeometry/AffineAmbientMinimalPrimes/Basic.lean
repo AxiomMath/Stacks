@@ -38,13 +38,10 @@ because `X.evaluation` is the germ followed by the residue map and `algebraMap` 
 The reindexing of the product is `AlgEquiv.piCongrRight` for the pointwise isomorphisms followed
 by `AlgEquiv.piCongrLeft` for the index bijection, whose family of fibres has to be supplied
 explicitly since the fibre `Ideal.ResidueField p` depends on the primality instance of `p`.  These
-equivalences are stated for Mathlib's `Γ(X, U)`-algebra structure on the product of the residue
-fields of the minimal primes, whose structure map is, by definition,
-`minimalPrimeResidueFieldProductHom`.  The integral closure is taken for the structure given by
-that ring map, installed as a local instance, as in
-`Stacks.NormalizationStalkAmbient.integralClosureReductionAlgEquivMinimalPrimeResidueFields`; the
-equivalence of integral closures is rebuilt from the ring equivalence and its compatibility with
-the structure maps.
+equivalences, and the integral closure, are stated for Mathlib's `Γ(X, U)`-algebra structure on
+the product of the residue fields of the minimal primes (`Pi.algebra`), whose structure map is, by
+definition, `minimalPrimeResidueFieldProductHom`; the equivalence of integral closures is
+`AlgEquiv.mapIntegralClosure` of the reindexing.
 
 ## References
 
@@ -120,20 +117,13 @@ public noncomputable def normalizationSectionsRingEquivIntegralClosureMinimalPri
     {X : Scheme.{u}}
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (U : X.Opens) (hU : IsAffineOpen U) :
-    letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-      (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
     Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) ≃+*
       integralClosure Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
   letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
   let e := hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct
-  have he (a : Γ(X, U)) :
-      e (algebraMap Γ(X, U) _ a) = minimalPrimeResidueFieldProductHom Γ(X, U) a :=
-    e.commutes a
-  letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-    (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
   (normalizationSectionsRingEquivIntegralClosurePiResidueField hX U hU).trans
-    (AlgEquiv.ofCommutes (e : _ ≃+* _) he).mapIntegralClosure.toRingEquiv
+    e.mapIntegralClosure.toRingEquiv
 
 end AlgebraicGeometry
 

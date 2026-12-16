@@ -234,6 +234,7 @@ theorem exists_rationalPointDegree_eq (e : ℤ) :
     have hgeo := (Stacks.Hilbert.Curve.hilbertScheme_geometry (B.inclusion.map f) d).2 _ hH
     have : Smooth (B.inclusion.map H.hom) := hgeo.1
     have : IsVariety k (B.inclusion.map H.hom) := hgeo.2.2.1
+    have := (‹IsVariety k (B.inclusion.map H.hom)›).toIsIntegral
     have : Nonempty (B.inclusion.obj H.left) := inferInstance
     obtain ⟨s, hs⟩ := Stacks.AbelMap.exists_section_of_isSepClosed (B.inclusion.map H.hom)
     let a : baseObj B hk ⟶ H := Over.homMk (B.inclusion.preimage s) <|
@@ -340,6 +341,7 @@ theorem picardDegreeComponent_smooth_proper_variety (htw : TwistToNormalized B h
   have hgeo := (Stacks.Hilbert.Curve.hilbertScheme_geometry (B.inclusion.map f) _).2 _ hH
   have : IsProper (B.inclusion.map H.hom) := hgeo.2.1
   have : IsVariety k (B.inclusion.map H.hom) := hgeo.2.2.1
+  have := (‹IsVariety k (B.inclusion.map H.hom)›).toIsIntegral
   have : IsProper (B.inclusion.map f) := inferInstance
   have hsurj := Stacks.AbelMap.surjective_curveAbelMap B hX hk f σ hσ H hH le_rfl
   let γ := B.inclusion.map (Stacks.AbelMap.curveAbelMap B hX hk f σ hσ H hH).left
@@ -378,7 +380,7 @@ theorem picardDegreeComponent_smooth_proper_variety (htw : TwistToNormalized B h
   have := hintd
   have := hsep d
   have := hlft d
-  refine ⟨hsm d, hpr, { }, ?_⟩
+  refine ⟨hsm d, hpr, { toIsIntegral := hintd }, ?_⟩
   exact Stacks.Hilbert.Curve.topologicalKrullDim_eq_of_smoothOfRelativeDimension
     (picardDegreeComponentHom B hX hk f σ hσ d) _
 

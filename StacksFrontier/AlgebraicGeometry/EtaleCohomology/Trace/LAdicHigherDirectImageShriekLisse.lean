@@ -46,7 +46,7 @@ namespace Stacks.EtaleCohomology
 
 section StableImage
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {X : Scheme.{u}} {T S : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X}
   (D : LESData T S ℓ)
@@ -73,7 +73,7 @@ end StableImage
 
 section Transport
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj] (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
@@ -192,7 +192,7 @@ theorem LAdicSheaf.isLisse_higherDirectImageShriek (G : LAdicSheaf B U ℓ) (r :
 
 section Devissage
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.map g)]
   [QuasiCompact (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)] in

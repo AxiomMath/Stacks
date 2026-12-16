@@ -142,13 +142,13 @@ public theorem idelDiv_det_of_isLocalMatrixAt {v : Place K}
   by_cases hw : w = v
   · subst hw
     rw [mapMatrix_evalAt_self_of_isLocalMatrixAt h, ite_eq_left rfl]
-  · rw [mapMatrix_evalAt_ne_of_isLocalMatrixAt h hw, det_one, ite_eq_right (Ne.symm hw), ordC_one k]
+  · rw [mapMatrix_evalAt_ne_of_isLocalMatrixAt h hw, det_one, ite_eq_right hw, ordC_one k]
 
 /-- An idele which is a unit of the integral adeles has divisor `0`. -/
 public theorem idelDiv_units_map_integralAdeles (o : (integralAdeles K)ˣ) :
     idelDiv k K (Units.map (integralAdeles K).subtype.toMonoidHom o) = 0 := by
   ext v
-  rw [idelDiv_apply, Finsupp.coe_zero, Pi.zero_apply]
+  rw [idelDiv_apply, FunLike.coe_zero, Pi.zero_apply]
   set c : (AdeleRing K)ˣ := Units.map (integralAdeles K).subtype.toMonoidHom o
   have h1 : (c : AdeleRing K) v ∈ v.integers := (o : integralAdeles K).property v
   have h2 : ((c⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) v ∈ v.integers :=

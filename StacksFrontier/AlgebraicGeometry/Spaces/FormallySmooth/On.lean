@@ -91,19 +91,10 @@ theorem hasLocalNilpotentSections_of_iso (T : BigFppfOver B S hS) {R : Type u} [
   have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) := φ.symm.surjective.nontrivial
   have hloc : IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     IsLocalRing.of_surjective' φ.toRingHom φ.surjective
-  refine ⟨hloc, ?_⟩
   obtain ⟨n, hn⟩ := hnil
-  refine ⟨n, eq_bot_iff.mpr ?_⟩
-  have hle : IsLocalRing.maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ≤
-      (IsLocalRing.maximalIdeal R).map φ := fun a ha => by
-    have hmem : φ.symm a ∈ IsLocalRing.maximalIdeal R := by
-      rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at ha ⊢
-      exact fun hu => ha (by simpa using hu.map φ)
-    simpa using Ideal.mem_map_of_mem φ hmem
-  calc IsLocalRing.maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ^ n
-      ≤ ((IsLocalRing.maximalIdeal R).map φ) ^ n := Ideal.pow_right_mono hle n
-    _ = ((IsLocalRing.maximalIdeal R) ^ n).map φ := (Ideal.map_pow _ _ _).symm
-    _ ≤ ⊥ := by rw [hn, Ideal.zero_eq_bot, Ideal.map_bot]
+  refine ⟨hloc, n, ?_⟩
+  rw [← IsLocalRing.map_ringEquiv_maximalIdeal φ, ← Ideal.map_pow, hn]
+  exact Ideal.map_bot
 
 variable (B S hS) in
 /-- An object of the site whose underlying scheme is the spectrum of an Artinian local ring has

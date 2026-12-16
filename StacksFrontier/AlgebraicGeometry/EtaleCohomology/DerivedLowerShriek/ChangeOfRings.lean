@@ -91,7 +91,7 @@ theorem isIso_restrictCoextendScalarsAdj_counit_app (M : ModuleCat.{u + 1} Λ)
     change Function.surjInv hρ 1 • x = x
     rw [key _ 1 (by rw [e1, map_one]), one_smul]
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
@@ -159,7 +159,7 @@ end Torsion
 
 section LowerShriek
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 

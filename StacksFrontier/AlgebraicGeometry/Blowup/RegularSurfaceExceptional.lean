@@ -261,7 +261,7 @@ private lemma isPrime_span_algebraMap_chartModel (J : Ideal R) (hdim : ringKrull
   subst hJ
   have hp := isPrime_span_algebraMap_affineBlowupAlgebraAway x y hdim hxy
   rw [← map_span_algebraMap (awayChartEquiv (maximalIdeal R) x) x]
-  exact Ideal.map_isPrime_of_equiv _
+  exact Ideal.map_isPrime_of_equiv (awayChartEquiv (maximalIdeal R) x).toRingEquiv
 
 /-- Modulo its denominator the affine blowup chart is a regular ring, in the model
 `Stacks.BlowUpChartCover.chartRing` uses. -/

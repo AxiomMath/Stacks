@@ -129,19 +129,10 @@ private lemma assoc_leftUnitor_whiskerRight {C : Type*} [Category C] [MonoidalCa
     (α_ (𝟙_ C) A B).hom ≫ (λ_ (A ⊗ B)).hom = (λ_ A).hom ▷ B := by
   simp
 
-/-- **The associator is natural in its left variable**, in the form in which it occurs below:
-with a trailing morphism absorbed, so that a consumer can rewrite with it without first
-reassociating.  Stated over an arbitrary monoidal category, which is where the crossing between
-the `⊗` spelling of the whiskered object and the bifunctor spelling of the derived tensor
-product is free. -/
-private lemma whiskerRight_associator_inv_assoc {C : Type*} [Category C] [MonoidalCategory C]
-    {P E : C} (f : P ⟶ E) (Y Z : C) {T : C} (t : (E ⊗ Y) ⊗ Z ⟶ T) :
-    f ▷ (Y ⊗ Z) ≫ (α_ E Y Z).inv ≫ t = (α_ P Y Z).inv ≫ ((f ▷ Y) ▷ Z) ≫ t := by
-  simp
-
 /-- **Two right whiskerings in a row paste**, with a trailing morphism absorbed; the companion of
-`whiskerRight_associator_inv_assoc`, stated over an arbitrary monoidal category for the same
-reason. -/
+`CategoryTheory.MonoidalCategory.associator_inv_naturality_left_assoc`, stated over an arbitrary
+monoidal category, which is where the crossing between the `⊗` spelling of the whiskered object
+and the bifunctor spelling of the derived tensor product is free. -/
 private lemma whiskerRight_comp_whiskerRight_assoc {C : Type*} [Category C] [MonoidalCategory C]
     {P E E' : C} (f : P ⟶ E) (g : E ⟶ E') (Z : C) {T : C} (t : E' ⊗ Z ⟶ T) :
     (f ▷ Z) ≫ (g ▷ Z) ≫ t = ((f ≫ g) ▷ Z) ≫ t := by
@@ -299,7 +290,7 @@ theorem derivedCounitCurry_comp_unitSource
           (derivedSheafHomCounit Rc (((derivedSheafHom Rc).obj (op K)).obj L)
               (((derivedSheafHom Rc).obj (op K)).obj M) ▷ K ≫
             derivedSheafHomCounit Rc K M) :=
-    whiskerRight_associator_inv_assoc u (((derivedSheafHom Rc).obj (op K)).obj L) K _
+    associator_inv_naturality_left_assoc u (((derivedSheafHom Rc).obj (op K)).obj L) K _
   have hpaste : ((u ▷ ((derivedSheafHom Rc).obj (op K)).obj L) ▷ K) ≫
         (derivedSheafHomCounit Rc (((derivedSheafHom Rc).obj (op K)).obj L)
             (((derivedSheafHom Rc).obj (op K)).obj M) ▷ K ≫

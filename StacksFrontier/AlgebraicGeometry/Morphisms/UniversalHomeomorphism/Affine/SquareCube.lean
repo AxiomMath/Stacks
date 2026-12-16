@@ -118,8 +118,8 @@ private theorem exists_localRingHom_sub_mem_maximalIdeal
   have hdSt : d ∈ IsLocalRing.maximalIdeal
       ((Spec (CommRingCat.of C)).presheaf.stalk q) := haSt
   have hdLoc : eC d ∈ IsLocalRing.maximalIdeal (Localization.AtPrime q.asIdeal) := by
-    have h := Ideal.mem_map_of_mem eC hdSt
-    rwa [IsLocalRing.map_ringEquiv_maximalIdeal eC] at h
+    rw [← IsLocalRing.map_ringEquiv_maximalIdeal eC]
+    exact Ideal.mem_map_of_mem _ hdSt
   have hEq : iC.inv.hom (g aLoc) = f.stalkMap q aSt :=
     congrArg (fun k : (Spec (CommRingCat.of A)).presheaf.stalk p ⟶
       (Spec (CommRingCat.of C)).presheaf.stalk q => k.hom aSt)

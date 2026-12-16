@@ -81,7 +81,7 @@ private noncomputable def fiberAwayEquiv
     let p := q.comap (algebraMap R R')
     q.Fiber S' ≃+* p.Fiber S := by
   let p := q.comap (algebraMap R R')
-  have : p.IsPrime := Ideal.comap_isPrime (algebraMap R R') q
+  have : p.IsPrime := Ideal.comap_isPrime q (algebraMap R R')
   let eRes : p.ResidueField ≃ₐ[R] q.ResidueField :=
     AlgEquiv.ofBijective (Ideal.ResidueField.mapₐ p q (Algebra.ofId R R') rfl)
       (RingHom.SurjectiveOnStalks.residueFieldMap_bijective

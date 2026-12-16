@@ -40,6 +40,10 @@ namespace Stacks.BombieriStepanov
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The structure of `k`-algebra on the function field of a curve is the one of the variety. -/
 theorem functionFieldAlgebra_eq [IsCurve k p] :
     varietyFunctionFieldAlgebra (⟨X, p⟩ : Variety k) = functionFieldAlgebra p :=

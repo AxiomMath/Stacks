@@ -255,7 +255,7 @@ private theorem delta_idealShortComplex_eq_zero (F : Space.Modules.{u, u} B S hS
   have hr' : globalSmul _ (φ r) (Space.idealQuotient φ F (m ^ 1)) = 𝟙 _ := by
     have h0 := Space.globalSmul_idealQuotient_eq_zero φ F (m ^ 1) hr1
     rw [map_sub, map_one] at h0
-    rw [show φ r = (φ r - 1) + 1 by ring, globalSmul_add, h0, zero_add, globalSmul_one]
+    rw [← sub_add_cancel (φ r) 1, globalSmul_add, h0, zero_add, globalSmul_one]
   refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
   let s' : Space.cohomologyRes φ 0 (Space.idealQuotient φ F (m ^ 1)) := s
   have hs : r • s' = s' := by

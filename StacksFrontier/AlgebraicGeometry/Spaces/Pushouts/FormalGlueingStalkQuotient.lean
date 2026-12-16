@@ -167,8 +167,9 @@ theorem bijective_quotientMap_ker_of_tensor_flat {R S' T P : Type*} [CommRing R]
       rw [← hs']
       exact (isUnit_of_map_unit γ s' hu).map Algebra.TensorProduct.includeLeftRingHom
     exact hu'.mul_right_eq_zero.1 ha
-  have hle : RingHom.ker (Algebra.ofId R T) ≤ I'.comap (Algebra.ofId R S') := fun a ha =>
-    Ideal.mem_map_of_mem _ (RingHom.mem_ker.mpr (RingHom.mem_ker.mp ha))
+  have hle : RingHom.ker (Algebra.ofId R T : R →+* T) ≤
+      I'.comap (Algebra.ofId R S' : R →+* S') :=
+    Ideal.le_comap_map
   let gT : T →ₐ[R] S' ⧸ I' :=
     (Ideal.quotientMapₐ I' (Algebra.ofId R S') hle).comp
       (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId R T) hβ).symm.toAlgHom

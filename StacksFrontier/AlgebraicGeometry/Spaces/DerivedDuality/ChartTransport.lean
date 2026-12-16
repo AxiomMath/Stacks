@@ -77,9 +77,14 @@ variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₂} C
   [HasPullbacks C'] {R : Sheaf J RingCat.{w}} {S : Sheaf J' RingCat.{w}}
   (φ : S ⟶ (e.functor.sheafPushforwardContinuous RingCat.{w} J' J).obj R) [IsIso φ]
   (ψ : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} J J').obj S) [IsIso ψ]
-  (H₁ : Functor.whiskerRight (NatTrans.op e.counit) R.obj = ψ.hom ≫ e.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ e.functor.op.whiskerLeft ψ.hom ≫ Functor.whiskerRight (NatTrans.op e.unit) S.obj =
-    𝟙 S.obj)
+  (H₁ : haveI := Functor.isContinuous_comp e.inverse e.functor J J' J
+    _root_.SheafOfModules.pushforwardIdHom R ≫
+        (Functor.sheafPushforwardContinuousNatTrans e.counit _ _ _).app R =
+      _root_.SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp e.functor e.inverse J' J J'
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans e.unit _ _ _).app S =
+      _root_.SheafOfModules.pushforwardIdHom S)
 
 include ψ H₁ H₂ in
 /-- **Finite presentation is invariant under the equivalence of sheaves of modules of an

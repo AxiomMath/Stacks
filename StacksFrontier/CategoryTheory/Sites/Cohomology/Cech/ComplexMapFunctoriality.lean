@@ -166,13 +166,11 @@ variable {U V W : C} {A : Type u'} [Category.{v'} A] [Preadditive A]
 -- source is therefore the Čech complex of the target only up to that unfolding; without it at
 -- `implicit` transparency the identity of the degree-`n` iterated fibre product is not seen to
 -- be a morphism between the two products the two sides name.
-attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.HomOver.id
-  cechFormalCoproduct
-  CategoryTheory.Limits.FormalCoproduct.evalOp
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj in
+attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.HomOver.id cechFormalCoproduct
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
+    CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex
+    AlgebraicTopology.AlternatingCofaceMapComplex.obj in
 /-- **Stacks 03F4**, functoriality: the identity morphism of a family of morphisms with fixed
 target induces the identity of its Čech complex. -/
 theorem cechComplexMap_id (E : PreZeroHypercover.{w} U) [HasProducts.{w} A]
@@ -196,11 +194,10 @@ theorem cechComplexMap_id (E : PreZeroHypercover.{w} U) [HasProducts.{w} A]
       ((PreZeroHypercover.HomOver.id E).s₀ ∘ i))).symm
 
 attribute [local implicit_reducible] cechFormalCoproduct
-  CategoryTheory.Limits.FormalCoproduct.evalOp
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj in
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
+    CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex
+    AlgebraicTopology.AlternatingCofaceMapComplex.obj in
 /-- **Stacks 03F4**, functoriality: two composable morphisms of families of morphisms with fixed
 target induce, in the opposite order, the map of Čech complexes of their composite. -/
 theorem cechComplexMap_comp (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V)

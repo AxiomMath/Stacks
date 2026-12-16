@@ -225,12 +225,6 @@ section Core
 
 open Opposite CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
 
-/-- For an adjunction whose right adjoint is fully faithful, the counit is an isomorphism. -/
-private lemma isIso_counit_of_full_faithful_right {C : Type*} [Category* C] {D : Type*}
-    [Category* D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) [R.Full] [R.Faithful] :
-    IsIso adj.counit :=
-  inferInstance
-
 /-- Let `Fu ⊣ Rt` be an adjunction with `Rt` fully faithful into a Karoubian category, and let the
 unit `L ⟶ Rt (Fu L)` be split by `r`. A presheaf naturally isomorphic to `Hom(Rt -, L)` is
 representable. -/
@@ -334,7 +328,6 @@ private theorem isRepresentable_of_compactGenerators_adjunction
     [∀ J : Type v₂, PreservesLimitsOfShape (Discrete J) H]
     [IsIdempotentComplete (DerivedCategory A)] :
     (H ⋙ forget AddCommGrpCat).IsRepresentable := by
-  have hcounit : IsIso adj.counit := isIso_counit_of_full_faithful_right adj
   have : Fu.IsLeftAdjoint := adj.isLeftAdjoint
   have : ∀ J : Type v₂, PreservesLimitsOfShape (Discrete J) (Fu.op ⋙ H) := fun J => by
     have : PreservesLimitsOfShape (Discrete J) Fu.op := preservesLimitsOfShape_op (Discrete J) Fu

@@ -34,16 +34,12 @@ theorem pullbackIsoOfRestrictIso_comp (f : Y ⟶ S) [IsOpenImmersion f] {N : S.M
         (pullback k).mapIso (pullbackIsoOfRestrictIso f e g hfac) ≪≫ (pullbackComp k g).app M := by
   subst hfac' hfac
   ext : 1
-  have hassoc := congrArg (fun φ => φ.app N) (pseudofunctor_associativity k g f)
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app,
-    Functor.whiskerLeft_app, Category.id_comp, eqToHom_app] at hassoc
   have hassoc' : (pullbackComp k (g ≫ f)).inv.app N ≫
       (pullback k).map ((pullbackComp g f).inv.app N) ≫
         (pullbackComp k g).hom.app ((pullback f).obj N) =
       eqToHom (by rw [Category.assoc]) ≫ (pullbackComp (k ≫ g) f).inv.app N := by
-    rw [← Iso.cancel_iso_hom_right _ _ ((pullbackComp (k ≫ g) f).app N)]
-    simp only [Iso.app_hom, Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
-    exact hassoc
+    simpa [pullbackCongr] using (congrArg (· ≫ (pullbackComp k g).hom.app ((pullback f).obj N))
+      (NatTrans.congr_app (congrArg Iso.inv (pullback_assoc k g f)) N)).symm
   set φ := (((restrictFunctorIsoPullback f).app N).symm ≪≫ e).hom with hφ
   have hnat := (pullbackComp k g).hom.naturality φ
   simp only [Functor.comp_map] at hnat

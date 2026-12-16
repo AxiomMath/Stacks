@@ -80,6 +80,7 @@ theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization_of_isC
         j ≫ q = pX ∧ G ≫ pY = q ∧ j ≫ G = g := by
   have hdimX : topologicalKrullDim (X : Type u) = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := pX)
+  have := (‹IsCurve k pX›).toIsVariety.toIsIntegral
   obtain ⟨Xbar, q, j, hj, hjq, hproj, hdom, hsdense, hfin, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k pX hdimX.le
@@ -121,7 +122,7 @@ theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization_of_isC
       (hdimX ▸ Topology.IsInducing.topologicalKrullDim_le
         (f := (j.base : X → Xbar)) j.isOpenEmbedding.isEmbedding.isInducing)
   have _ : IsCurve k q :=
-    { toIsVariety := { }
+    { toIsVariety := { toIsIntegral := inferInstance }
       topologicalKrullDim_eq_one := hdimXbar }
   exact ⟨Xbar, q, j, G, hj, inferInstance, hproj, hjq, hGq, hjG⟩
 

@@ -470,7 +470,7 @@ private theorem squareBaseChangeIso_section_left (B : BigFppfSite.{u})
       (schemeSpace T) hobj]
     exact (squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX'
       hcomm).hom_inv_id_app (schemeSpace T)
-  rw [hinv, fullSubcategory_eqToHom_hom hobj.symm]
+  rw [hinv, ObjectProperty.eqToHom_hom hobj.symm]
   exact congrArg (fun t => B.inclusion.map t)
     (comp_eqToHom_iter_app_left B hU' hX' hU hX gX' jX' gU jU T W
       (by rw [Category.assoc, Category.assoc, hcomm])

@@ -44,7 +44,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 /-- `SmallEtale.hasWeakSheafify_over_moduleCat_ring` at the coefficient universe `u + 1`. -/

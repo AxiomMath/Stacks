@@ -78,6 +78,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 theorem smoothOfRelativeDimension_one_of_isCurve [IsCurve k f] [Smooth f] :
     SmoothOfRelativeDimension 1 f := by
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f 1 fun x => ?_
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [Stacks.AlgebraicGeometry.Refute05M5Heart.topologicalKrullDimAt_fiber_eq_of_subsingleton,
     ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
     IsCurve.topologicalKrullDim_eq_one (f := f)]
@@ -160,7 +161,7 @@ theorem isProperVariety_of_represents [IsCurve k f] [GeometricallyIrreducible f]
   have : IsSeparated H.hom := isSeparated_of_representsHilbertFunctorOfRank _ _ _ hH
   have : IsReduced H.left := isReduced_of_smooth_of_isAffine H.hom
   have : IsIntegral H.left := isIntegral_of_irreducibleSpace_of_isReduced H.left
-  refine ⟨(isProperVariety_iff k H.hom).mpr ⟨IsVariety.mk, hprop⟩, hsm, ?_⟩
+  refine ⟨(isProperVariety_iff k H.hom).mpr ⟨IsVariety.mk inferInstance, hprop⟩, hsm, ?_⟩
   have hpt (x : H.left) : TopologicalSpace.localKrullDim H.left x = (d : WithBot ℕ∞) := by
     rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
       ← Stacks.AlgebraicGeometry.Refute05M5Heart.topologicalKrullDimAt_fiber_eq_of_subsingleton

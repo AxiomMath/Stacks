@@ -177,10 +177,6 @@ lemma extendScalars_hom_ext (f : A →+* B) {M : ModuleCat.{u} A} {N : ModuleCat
     (h : ∀ m : M, x (tmul f 1 m) = y (tmul f 1 m)) : x = y :=
   ModuleCat.ExtendScalars.hom_ext h
 
-/-- Extension of scalars of a morphism `ψ` sends the pure tensor `b ⊗ m` to `b ⊗ ψ m`. -/
-lemma extendScalars_map_tmul (f : A →+* B) {M N : ModuleCat.{u} A} (ψ : M ⟶ N) (b : B) (m : M) :
-    (ModuleCat.extendScalars f).map ψ (tmul f b m) = tmul f b (ψ m) := rfl
-
 /-- Base change of a semilinear map along a commuting square of ring homomorphisms, read as a
 morphism between the base changes as `ModuleCat` objects. -/
 noncomputable def baseChangeMap (αV : A →+* B) (αW : A' →+* B') {ρ : A →+* A'} {σ : B →+* B'}

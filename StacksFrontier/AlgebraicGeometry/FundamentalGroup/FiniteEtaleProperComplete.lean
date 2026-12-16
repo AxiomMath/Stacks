@@ -133,7 +133,8 @@ theorem ker_adicThickeningι_le_pow (n : ℕ) :
     Stacks.Smooth.ker_specMap_appTop]
   simp only [CommRingCat.hom_ofHom, Ideal.mk_ker, zero_add, pow_one]
   let e := (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
-  change Ideal.comap e (I ^ (n + 1)) ≤ (Ideal.comap e I) ^ (n + 1)
+  change Ideal.comap (e : Γ(Spec (.of A), ⊤) →+* A) (I ^ (n + 1)) ≤
+    (Ideal.comap (e : Γ(Spec (.of A), ⊤) →+* A) I) ^ (n + 1)
   rw [← Ideal.map_symm e, ← Ideal.map_symm e, Ideal.map_pow]
 
 /-- **A thickening of order `n` of a scheme over `Spec (A ⧸ I)` lies over `Spec (A ⧸ Iⁿ⁺¹)`.**

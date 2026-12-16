@@ -179,7 +179,7 @@ public noncomputable def tensorSingleInclusion (M : ModuleCat.{u} R)
       (ComplexShape.up ℤ) n 0 n (add_zero n) ≫
       (HomologicalComplex.mapBifunctor K _ (curriedTensor (ModuleCat.{u} R))
         (ComplexShape.up ℤ)).d n (n + 1) = _
-    erw [HomologicalComplex.mapBifunctor.d_eq, Preadditive.comp_add,
+    rw [HomologicalComplex.mapBifunctor.d_eq, Preadditive.comp_add,
       HomologicalComplex.mapBifunctor.ι_D₁, HomologicalComplex.mapBifunctor.ι_D₂,
       HomologicalComplex.mapBifunctor.d₁_eq _ _ _ _
         (show n + 1 = n + 1 from rfl) 0 (n + 1) (add_zero _),
@@ -241,7 +241,7 @@ public noncomputable def termwiseTensorSingleIso (M : ModuleCat.{u} R) :
       (ComplexShape.up ℤ) n 0 n (add_zero n) ≫
       (HomologicalComplex.mapBifunctorMap g (𝟙 S)
         (curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ)).f n
-  erw [HomologicalComplex.ι_mapBifunctorMap]
+  rw [HomologicalComplex.ι_mapBifunctorMap]
   simp
   rfl
 

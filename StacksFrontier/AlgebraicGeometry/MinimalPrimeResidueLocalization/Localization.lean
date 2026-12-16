@@ -58,13 +58,9 @@ public theorem residueFieldProductAlgebra_algebraMap (a : A) :
 primes of a localization is the localization, at the image of the inverted submonoid, of the
 product of the residue fields of the minimal primes of the ring. -/
 public theorem isLocalization_minimalPrimeResidueFieldProduct (hA : (minimalPrimes A).Finite) :
-    letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-      (minimalPrimeResidueFieldProductHom A).toAlgebra
     letI := residueFieldProductAlgebra A M Aₘ
     IsLocalization (Algebra.algebraMapSubmonoid (minimalPrimeResidueFieldProduct A) M)
       (minimalPrimeResidueFieldProduct Aₘ) := by
-  let : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
   let : Algebra (minimalPrimeResidueFieldProduct A) (disjointResidueFieldProduct A M) :=
     (restrictResidueFieldProduct A M).toAlgebra
   let : Algebra (minimalPrimeResidueFieldProduct A) (minimalPrimeResidueFieldProduct Aₘ) :=

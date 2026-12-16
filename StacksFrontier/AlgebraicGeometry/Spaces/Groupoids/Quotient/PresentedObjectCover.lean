@@ -94,14 +94,6 @@ theorem exists_fppf_cover_presented_object
     exists_single_cover_presented_pair C S hS G T x x
   exact ⟨V, f, hfFlat, hfLfp, hfSurj, a, ha⟩
 
-/-- The Yoneda correspondence carries a composite with a map of presheaves to the image of the
-section under that map. -/
-theorem yonedaEquiv_comp_apply
-    {D : Type v₀} [Category.{v₁} D] {X : D}
-    {F G : Dᵒᵖ ⥤ Type v₁} (α : yoneda.obj X ⟶ F) (f : F ⟶ G) :
-    yonedaEquiv (α ≫ f) = f.app (Opposite.op X) (yonedaEquiv α) := by
-  simp [yonedaEquiv_apply]
-
 /-- **Stacks 044V.** An isomorphism of two objects of a fibre of `[U/R]` presented by points of
 the object space comes from an arrow of the arrow space with those source and target. -/
 theorem exists_arrow_of_presented_iso
@@ -165,15 +157,15 @@ theorem isLocallySurjective_saturation_of_local_presented_iso
   let β : yoneda.obj V ⟶ G.arrows.obj := yonedaEquiv.symm r
   have hw : α ≫ g.hom = β ≫ G.target.hom := by
     apply yonedaEquiv.injective
-    simpa only [yonedaEquiv_comp_apply, α, β, Equiv.apply_symm_apply] using ht.symm
+    simpa only [yonedaEquiv_comp, α, β, Equiv.apply_symm_apply] using ht.symm
   let q := pullback.lift α β hw
   refine ⟨yonedaEquiv q, ?_⟩
   change ((pullback.snd g.hom G.target.hom ≫ G.source.hom).app (op V))
     (yonedaEquiv q) = G.objects.obj.map b.op x
-  rw [← yonedaEquiv_comp_apply]
+  rw [← yonedaEquiv_comp]
   change yonedaEquiv (pullback.lift α β hw ≫
     pullback.snd g.hom G.target.hom ≫ G.source.hom) = _
-  rw [pullback.lift_snd_assoc, yonedaEquiv_comp_apply]
+  rw [pullback.lift_snd_assoc, yonedaEquiv_comp]
   simpa only [β, Equiv.apply_symm_apply] using hs
 
 /-- A surjective, flat, locally finitely presented morphism of algebraic spaces over `S` is a

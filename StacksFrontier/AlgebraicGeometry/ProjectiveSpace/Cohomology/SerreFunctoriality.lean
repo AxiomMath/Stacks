@@ -212,7 +212,7 @@ def baseChangeLaurent (φ : R →+* R') (n : ℕ) :
   toFun g := Finsupp.mapRange φ (map_zero φ) g
   map_add' _ _ := Finsupp.mapRange_add (map_add φ) _ _
   map_smul' r g := Finsupp.ext fun k => by
-    rw [Finsupp.mapRange_apply, Finsupp.smul_apply, Finsupp.smul_apply, Finsupp.mapRange_apply,
+    rw [Finsupp.mapRange_apply, smul_apply, smul_apply, Finsupp.mapRange_apply,
       smul_eq_mul, smul_eq_mul, map_mul]
 
 /-- Base change is the coefficientwise application of `φ`. -/

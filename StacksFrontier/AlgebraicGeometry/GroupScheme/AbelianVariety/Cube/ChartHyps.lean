@@ -50,6 +50,7 @@ instance isProper_r : IsProper (r A) := by
 
 /-- The product `A × A` is integral. -/
 instance isIntegral_B : IsIntegral (B A) := by
+  have := ‹IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   change IsIntegral (pullback A.hom A.hom); infer_instance
 
 /-- The product `A × A` is locally Noetherian. -/

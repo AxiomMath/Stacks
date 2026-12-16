@@ -278,7 +278,7 @@ public theorem exists_linearEquiv_limit_transfer :
         _ = (IdealSheafData.stalk ℐ x ^ a) ^ (n + 1) := by
             rw [Stacks.Coherent.transferIndex, pow_mul]
         _ ≤ IdealSheafData.stalk 𝒥 x ^ (n + 1) :=
-            pow_le_pow_left' (IdealSheafData.stalk_pow_le hpow x) (n + 1)
+            pow_le_pow_left (IdealSheafData.stalk_pow_le hpow x) (n + 1)
     change LinearMap.ker (((modulesStalkFunctor X x).map
       (Stacks.Coherent.transferProjection 𝒥 a F.obj n)).hom.comp p) = _
     have hmap : (IdealSheafData.stalk 𝒥 x ^ (n + 1) •

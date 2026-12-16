@@ -76,7 +76,7 @@ theorem continuous_of_isAdic_of_map_le {I : Ideal A} {J : Ideal R} (hI : IsAdic 
   refine ⟨n, trivial, fun x hx => ?_⟩
   have hpow : (I ^ n).map φ ≤ J ^ n := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' hφ n
+    exact pow_le_pow_left hφ n
   exact Ideal.map_le_iff_le_comap.mp hpow hx
 
 /-- A continuous map from an adically topologized ring to a local ring carrying its

@@ -430,7 +430,8 @@ public theorem coordinateIdeal_ideal_top :
     (Scheme.ΓSpecIso (.of (MvPolynomial (Fin m) R))).hom).1
   rw [coordinateIdeal, Scheme.Hom.ker_apply, Ideal.map_comap_of_equiv (gammaEquiv R m n)]
   ext x
-  rw [RingHom.mem_ker, Ideal.mem_comap, coordinateEmbedding_ker_eq_span, RingHom.mem_ker,
+  rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.coe_coe (gammaEquiv R m n).symm,
+    coordinateEmbedding_ker_eq_span, RingHom.mem_ker,
     ← gammaEquiv_coordinateEmbedding_appTop R m n x]
   refine ⟨fun h => ?_, fun h => hinj (h.trans (map_zero _).symm)⟩
   rw [show ((coordinateEmbedding R m n).appTop).hom x = 0 from h, map_zero]

@@ -18,9 +18,9 @@ a finitely presented approximation of a prescribed local section.
 
 ## Main results
 
-* `Stacks.AlgebraicGeometry.ModuleLimits.hasBasisOfCompactOpens_scheme` and
-  `interCompactOpenIsCompact_of_quasiSeparatedSpace`: hypotheses (H1) and (H2) of
-  [Stacks, Tag 0069] hold on a scheme, resp. on a quasi-separated scheme.
+* `Stacks.AlgebraicGeometry.ModuleLimits.interCompactOpenIsCompact_of_quasiSeparatedSpace`:
+  hypothesis (H2) of [Stacks, Tag 0069] holds on a quasi-separated scheme. Hypothesis (H1)
+  holds on every scheme, by Mathlib's `PrespectralSpace` instance.
 * `Stacks.AlgebraicGeometry.ModuleLimits.exists_section_of_isColimit`: **a section of the vertex
   of a colimiting cocone of module sheaves over a quasi-compact open comes from a stage.**
 * `Stacks.AlgebraicGeometry.ModuleLimits.exists_map_eq_of_isColimit`: **two sections of a stage
@@ -44,9 +44,10 @@ The content is [Stacks, Tag 009F] for sheaves of modules, which is proved as
 `Stacks.Cohomology.CompactSections.preservesColimitsOfShape_secF` under the two hypotheses
 (H1) and (H2) of [Stacks, Tag 0069] on the underlying space. Both hold on a scheme — (H1)
 because the affine opens form a basis and are quasi-compact, (H2) because a quasi-separated
-space has quasi-compact binary intersections of quasi-compact opens — and the two lemmas
-discharging them were previously available only as `private` declarations inside
-`StacksFrontier.AlgebraicGeometry.Cohomology.ColimitsHigherDirect.HigherDirectImage`, so they are
+space has quasi-compact binary intersections of quasi-compact opens. (H1) is Mathlib's
+`PrespectralSpace` instance on a scheme; the lemma discharging (H2) was previously available
+only as a `private` declaration inside
+`StacksFrontier.AlgebraicGeometry.Cohomology.ColimitsHigherDirect.HigherDirectImage`, so it is
 restated here.
 
 `Stacks.Cohomology.CompactSections.secF` is the composite of the underlying-abelian-sheaf
@@ -82,15 +83,6 @@ namespace Stacks.AlgebraicGeometry.ModuleLimits
 
 /-! ### The two hypotheses of [Stacks, Tag 0069] on a scheme -/
 
-/-- **Hypothesis (H1) of [Stacks, Tag 0069] on a scheme**, i.e. `PrespectralSpace`: the
-quasi-compact opens form a basis of the topology, since the affine opens do and an affine open is
-quasi-compact. -/
-theorem hasBasisOfCompactOpens_scheme (X : Scheme.{u}) : PrespectralSpace ↥X := by
-  refine PrespectralSpace.of_isTopologicalBasis (B := (↑) '' X.affineOpens) ?_ ?_
-  · exact X.isBasis_affineOpens
-  · rintro _ ⟨U, hU, rfl⟩
-    exact hU.isCompact
-
 /-- **Hypothesis (H2) of [Stacks, Tag 0069] on a quasi-separated space**, i.e.
 `QuasiSeparatedSpace`: the intersection of two quasi-compact opens is quasi-compact. -/
 theorem interCompactOpenIsCompact_of_quasiSeparatedSpace (T : Type u) [TopologicalSpace T]
@@ -109,7 +101,7 @@ private theorem nonempty_isColimit_mapCocone_secF [QuasiSeparatedSpace ↥X]
     (hc : IsColimit c) (W : X.Opens) (hW : IsCompact (W : Set ↥X)) :
     Nonempty (IsColimit ((secF.{u, u, u} X.ringCatSheaf W).mapCocone c)) :=
   (Stacks.Cohomology.CompactSections.preservesColimitsOfShape_secF (Idx := I) X.ringCatSheaf
-    (hasBasisOfCompactOpens_scheme X)
+    inferInstance
     (interCompactOpenIsCompact_of_quasiSeparatedSpace ↥X) W hW).preservesColimit.preserves hc
 
 /-- **A section of the vertex of a colimiting cocone of `𝒪_X`-modules over a quasi-compact open

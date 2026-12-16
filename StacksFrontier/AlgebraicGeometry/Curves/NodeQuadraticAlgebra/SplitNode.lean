@@ -475,13 +475,8 @@ theorem numberOfBranches_eq_encard_maximalSpectrum_integralClosure
       Set.encard {I : Ideal ↥(integralClosure A (FractionRing (A ⧸ nilradical A))) |
         I.IsMaximal} := (hchar.2.2.2 hfinite).1
   have hnil : nilradical A = ⊥ := nilradical_eq_bot_iff.mpr inferInstance
-  have hker : RingHom.ker (AlgHom.id A A) = (⊥ : Ideal A) := by
-    ext x
-    simp
   let eBase : (A ⧸ nilradical A) ≃ₐ[A] A :=
-    (Ideal.quotientEquivAlgOfEq A hnil).trans
-      ((Ideal.quotientEquivAlgOfEq A hker.symm).trans
-        (Ideal.quotientKerAlgEquivOfSurjective (f := AlgHom.id A A) fun x ↦ ⟨x, by simp⟩))
+    (Ideal.quotientEquivAlgOfEq A hnil).trans (AlgEquiv.quotientBot A A)
   let eFrac : FractionRing (A ⧸ nilradical A) ≃ₐ[A] FractionRing A :=
     IsFractionRing.algEquivOfAlgEquiv eBase
   let eClosure : ↥(integralClosure A (FractionRing (A ⧸ nilradical A))) ≃ₐ[A]

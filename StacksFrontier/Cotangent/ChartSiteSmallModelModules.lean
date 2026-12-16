@@ -69,8 +69,7 @@ def smallChartModulesEquiv (R : Sheaf (topology Λ X structureMap) RingCat.{v}) 
     ⟨Functor.whiskerRight (NatTrans.op (smallChartEquiv Λ X structureMap).counit) R.obj⟩ ?_ ?_
   · change _ = _ ≫ 𝟙 _
     exact (Category.comp_id _).symm
-  · apply NatTrans.ext
-    funext U
+  · ext U : 3
     change 𝟙 _ ≫
       R.obj.map ((smallChartEquiv Λ X structureMap).counit.app
           ((smallChartEquiv Λ X structureMap).functor.obj U.unop)).op ≫

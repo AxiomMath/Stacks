@@ -82,8 +82,8 @@ theorem X_mem_nonZeroDivisors (v : σ) :
   intro f hf
   refine MvPolynomial.ext _ _ fun d => ?_
   have h := congrArg (fun p => p.coeff (Finsupp.single v 1 + d)) hf
-  simp only [coeff_X_mul, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h
-  rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  simp only [coeff_X_mul, AddMonoidAlgebra.coeff_zero, zero_apply] at h
+  rw [h, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 variable [DecidableEq τ] (i : τ)
 

@@ -196,14 +196,8 @@ theorem isIso_spacesEtaleModelPushforwardBaseChange_of_isPullback (hj : IsEtale 
     (hq' := (spacesEtaleModelHom B S hS j').isContinuous)
     (hσ := isIso_mateEquiv_symm_smallModelBaseChangeSquare B S hS g h j j' comm hj hj' sq)
     (smallModelPostcompAdjunction B S hS j hj) (smallModelPostcompAdjunction B S hS j' hj')
-    (smallModelPostcompSharp B S hS j hj) (spacesEtaleModelHom B S hS j).fSharpRing
-    (NatTrans.ext (funext fun V => RingCat.hom_ext (RingHom.ext fun s =>
-      (Shrink.ringEquiv _).injective (smallModelPostcomp_H₁_apply B S hS j hj V s))))
-    (smallModelPostcomp_H₂ B S hS j hj)
-    (smallModelPostcompSharp B S hS j' hj') (spacesEtaleModelHom B S hS j').fSharpRing
-    (NatTrans.ext (funext fun V => RingCat.hom_ext (RingHom.ext fun s =>
-      (Shrink.ringEquiv _).injective (smallModelPostcomp_H₁_apply B S hS j' hj' V s))))
-    (smallModelPostcomp_H₂ B S hS j' hj')
+    (smallModelPostcompSharp B S hS j hj) (spacesEtaleModelHom B S hS j).fSharpRing _ _
+    (smallModelPostcompSharp B S hS j' hj') (spacesEtaleModelHom B S hS j').fSharpRing _ _
     (spacesEtaleModelHom B S hS g).fSharpRing (spacesEtaleModelHom B S hS h).fSharpRing
     (conjugateEquiv ((spacesEtaleModelHom B S hS g).pullbackPushforwardAdjunctionTopos.comp
         (spacesEtaleModelHom B S hS j').pullbackPushforwardAdjunctionTopos)

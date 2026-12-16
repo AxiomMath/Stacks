@@ -227,7 +227,6 @@ theorem isLimit_of_isLimit_of_isPullback {K : Type*} [Category* K] [IsCofiltered
     ((limit.isLimit Gh).ofIsoLimit (asIso ψ).symm)).ofIsoLimit
       (Cone.ext (Iso.refl _) fun j => ?_)⟩
   simp [ch]
-  rfl
 
 end AlgebraicGeometry.Scheme
 

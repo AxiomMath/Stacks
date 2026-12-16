@@ -187,18 +187,19 @@ variable {K : Type*} [Field K] [Algebra k K]
 lemma coord_sum_basis_tmul {L : Finset (ι k C)} (v : L → K) (l : L) :
     coord C K (∑ l' : L, (bC k C) l' ⊗ₜ[k] v l') (l : ι k C) = v l := by
   classical
-  rw [map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, sum_apply]
   simp_rw [coord_basis_tmul, Finsupp.single_apply]
-  rw [Finset.sum_eq_single l (fun l' _ hl' => ite_eq_right fun h => hl' (Subtype.ext h)) (by simp)]
+  rw [Finset.sum_eq_single l (fun l' _ hl' => ite_eq_right fun h => hl' (Subtype.ext h.symm))
+    (by simp)]
   simp
 
 /-- The coordinates of `∑_{l ∈ L} c_l ⊗ v_l` off `L` vanish. -/
 lemma coord_sum_basis_tmul_of_notMem {L : Finset (ι k C)} (v : L → K) (i : ι k C) (hi : i ∉ L) :
     coord C K (∑ l' : L, (bC k C) l' ⊗ₜ[k] v l') i = 0 := by
   classical
-  rw [map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, sum_apply]
   simp_rw [coord_basis_tmul, Finsupp.single_apply]
-  exact Finset.sum_eq_zero fun l' _ => ite_eq_right fun h : (l' : ι k C) = i => hi (h ▸ l'.property)
+  exact Finset.sum_eq_zero fun l' _ => ite_eq_right fun h : i = (l' : ι k C) => hi (h ▸ l'.property)
 
 /-- **The reduced matrix of a non-zero-divisor acts injectively.**  If the image of `β` in
 `C ⊗[k] K` along a `k`-algebra map `g : A → K` to a field is a non-zero-divisor, then the matrix
@@ -216,12 +217,12 @@ lemma eq_zero_of_sum_mulMatrix_eq_zero (β : C ⊗[k] A) (g : A →ₐ[k] K)
     rw [mul_comm]
     refine (coord C K).injective ?_
     ext i
-    rw [coord_mul, map_zero, Finsupp.zero_apply,
+    rw [coord_mul, map_zero, zero_apply,
       Finsupp.sum_of_support_subset _ hsupp _ (fun _ _ => mul_zero _), ← Finset.sum_coe_sort L]
     refine (Finset.sum_congr rfl fun l _ => ?_).trans (hv i)
     exact congrArg₂ (· * ·) (mulMatrix_map g β i l) (coord_sum_basis_tmul v l)
   funext l
-  rw [← coord_sum_basis_tmul v l, hz, map_zero, Finsupp.zero_apply, Pi.zero_apply]
+  rw [← coord_sum_basis_tmul v l, hz, map_zero, zero_apply, Pi.zero_apply]
 
 /-- **The local step of the content lemma.**  If `γ β = 0` in `C ⊗[k] A` and the image of `β`
 in `C ⊗[k] K`, along a `k`-algebra map `g : A → K` to a field killing an ideal `m`, is a
@@ -244,7 +245,7 @@ lemma exists_not_mem_mul_coord_eq_zero (β γ : C ⊗[k] A) (hβγ : γ * β = 0
   · have hw : Msub.mulVec (fun l : L => x l) = 0 := by
       funext l'
       have h0 : coord C A (β * γ) (e l') = 0 := by
-        rw [mul_comm, hβγ, map_zero, Finsupp.zero_apply]
+        rw [mul_comm, hβγ, map_zero, zero_apply]
       rwa [coord_mul, Finsupp.sum, ← Finset.sum_coe_sort] at h0
     intro l
     by_cases hl : l ∈ L

@@ -299,8 +299,8 @@ theorem trans_comp {T : C} {k l m : K} (α : T ⟶ W k) (β : T ⟶ W l)
     ∑ x, trans he α β a x * trans he β γ x c = trans he α γ a c := by
   simp only [trans]
   conv_rhs => rw [← (he l).sum_coord β (res N γ (e m c))]
-  simp only [IsFrame.coord, map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Finsupp.smul_apply, smul_eq_mul]
+  simp only [IsFrame.coord, map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
+    smul_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun x _ => mul_comm _ _
 
 end Transition

@@ -396,7 +396,7 @@ private theorem apply_mem_pow_of_forall_mem {R S F : Type*} [CommRing R] [CommRi
     (h : ∀ x ∈ J, f x ∈ K) (n : ℕ) {x : R} (hx : x ∈ J ^ n) : f x ∈ K ^ n := by
   have h1 := Ideal.mem_map_of_mem (f : R →+* S) hx
   rw [Ideal.map_pow] at h1
-  exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr h) n h1
+  exact pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr h) n h1
 
 /-- **Stacks 0GAP**, the lifting claim, in the principal case.
 

@@ -88,7 +88,7 @@ theorem exists_fin_affine_cover (X : Scheme.{u}) [CompactSpace X] :
 
 section Main
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **Restricting `R^q f_* 𝐙/p` along an étale map `t`, as an abelian sheaf**: for a pullback

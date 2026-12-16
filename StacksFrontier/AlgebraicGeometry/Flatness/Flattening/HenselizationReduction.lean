@@ -245,8 +245,8 @@ theorem conclusions_of_henselian_cases
   let χ : B →ₐ[A] ResidueField B := IsScalarTower.toAlgHom A B (ResidueField B)
   let φ : T →ₐ[A] ResidueField B := Algebra.TensorProduct.lift ψ χ (fun _ _ => Commute.all _ _)
   have hφ : ∀ a b, φ (a ⊗ₜ b) = ψ a * χ b := fun a b => Algebra.TensorProduct.lift_tmul _ _ _ a b
-  let q : Ideal T := RingHom.ker φ
-  have : q.IsPrime := RingHom.ker_isPrime φ
+  let q : Ideal T := RingHom.ker (φ : T →+* ResidueField B)
+  have : q.IsPrime := RingHom.ker_isPrime (φ : T →+* ResidueField B)
   let B' := Localization.AtPrime q
   have hqB : q.comap (algebraMap B T) = maximalIdeal B := by
     ext b

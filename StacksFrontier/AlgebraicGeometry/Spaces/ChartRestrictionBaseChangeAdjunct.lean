@@ -156,10 +156,11 @@ construction **already** has its value pinned on a section, by
 "no factor has a value lemma" and "no factor's value is *available*" are different claims, and
 only the first is true of the remaining four.  The same question is worth asking of them before
 writing anything for them: of their own building blocks,
-`Stacks.PresheafOfModules.pushforwardIsoOfIndexIso`, `SheafOfModules.pushforwardCongr₂` and
+`PresheafOfModules.pushforwardCongr₂`, `SheafOfModules.pushforwardCongr₂` and
 `SheafOfModules.pushforwardComp` all have value lemmas
-(`pushforwardIsoOfIndexIso_hom_app_app_apply`, `pushforwardCongr₂_hom_app_val_app`,
-`pushforwardComp_hom_app_val_app`, the last being Mathlib's and the iso being `Iso.refl`), and
+(`PresheafOfModules.pushforwardCongr₂_hom_app_app_apply`, `pushforwardCongr₂_hom_app_val_app`,
+`pushforwardComp_hom_app_val_app`, the first and last being Mathlib's and the last iso being
+`Iso.refl`), and
 `PresheafOfModules.sheafification` has one only in unit-mediated form, which is what the value
 lemmas of `AlgebraicGeometry.Space.restrictToChartIsoRestrictToChartScheme` and
 `AlgebraicGeometry.Space.restrictToChartSchemeIdEtaleChartIso` will have to be stated on.

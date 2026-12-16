@@ -694,7 +694,7 @@ private abbrev restrictLocalCohomologySupport (A : Type u) [CommRing A]
   ⟨localCohomologyObject A J hJ M, fun q x ↦ by
     obtain ⟨n, hn, hx⟩ := ((Dualizing.localCohomologyFunctor A J hJ).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M)).property q x
-    exact ⟨n, hn, fun a ha ↦ hx a ((pow_le_pow_left' hIJ n) ha)⟩⟩
+    exact ⟨n, hn, fun a ha ↦ hx a ((pow_le_pow_left hIJ n) ha)⟩⟩
 
 private abbrev localCohomologyModuleMapOfLE (A : Type u) [CommRing A]
     (I J : Ideal A) (hI : I.FG) (hJ : J.FG) (hIJ : I ≤ J) (M : ModuleCat.{v} A) (i : ℤ) :=

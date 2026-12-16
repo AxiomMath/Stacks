@@ -490,16 +490,16 @@ private theorem completion_pushout
   let LQ : Ideal Q := L.map (algebraMap A Q)
   let K : Ideal Q := J.comap q.toRingHom
   have hK : K.map q.toRingHom = J := Ideal.map_comap_of_surjective _ hq J
-  have hker' : RingHom.ker q.toRingHom = LQ := hker
-  let eqKer : (Q ⧸ LQ) ≃ₐ[A] (Q ⧸ RingHom.ker q.toRingHom) :=
+  have hker' : RingHom.ker (q : Q →+* P) = LQ := hker
+  let eqKer : (Q ⧸ LQ) ≃ₐ[A] (Q ⧸ RingHom.ker (q : Q →+* P)) :=
     Ideal.quotientEquivAlgOfEq A hker'.symm
-  let eqSurj : (Q ⧸ RingHom.ker q.toRingHom) ≃ₐ[A] P :=
-    Ideal.quotientKerAlgEquivOfSurjective hq
+  let eqSurj : (Q ⧸ RingHom.ker (q : Q →+* P)) ≃ₐ[A] P :=
+    Ideal.quotientKerAlgEquivOfSurjective (f := q) hq
   let eqQ : (Q ⧸ LQ) ≃ₐ[A] P := eqKer.trans eqSurj
   have hqbar : eqQ.toRingHom.comp (Ideal.Quotient.mk LQ) = q.toRingHom := by
     ext x
-    change (Ideal.quotientKerAlgEquivOfSurjective hq)
-      (Ideal.Quotient.mk (RingHom.ker q.toRingHom) x) = q x
+    change (Ideal.quotientKerAlgEquivOfSurjective (f := q) hq)
+      (Ideal.Quotient.mk (RingHom.ker (q : Q →+* P)) x) = q x
     exact Ideal.quotientKerAlgEquivOfSurjective_mk hq x
   have hKbar : (K.map (Ideal.Quotient.mk LQ)).map eqQ.toRingHom = J := by
     calc
@@ -550,12 +550,8 @@ private theorem completion_pushout
       exact (heqComp x).trans (congrArg (fun g => g x) hmap).symm)
   let eqCompAlg' : (AdicCompletion K Q ⧸ Lhat) ≃ₐ[AdicCompletion K Q]
       AdicCompletion J P := eqIdeal.symm.trans eqCompAlg
-  let fBase : A →ₐ[A] k :=
-    { toRingHom := algebraMap A k
-      commutes' := fun _ => rfl }
   let eBase : (A ⧸ L) ≃ₐ[A] k :=
-    (Ideal.quotientEquivAlgOfEq A (show L = RingHom.ker fBase by rfl)).trans
-      (Ideal.quotientKerAlgEquivOfSurjective (f := fBase) hf)
+    Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId A k) hf
   let eTensor :
       AdicCompletion K Q ⊗[A] k ≃ₐ[AdicCompletion K Q]
         (AdicCompletion K Q ⧸ Lhat) :=
@@ -802,7 +798,7 @@ private theorem deformationMap_completionIdeal_cofinal
     (J.comap Y.hom.map.hom) ^ (n + c) ≤
         ((J.comap X.hom.map.hom).map f.left.map.hom ⊔
           RingHom.ker Y.hom.map.hom) ^ (n + c) :=
-      pow_le_pow_left' hsup _
+      pow_le_pow_left hsup _
     _ ≤ ((J.comap X.hom.map.hom).map f.left.map.hom) ^ n ⊔
           (RingHom.ker Y.hom.map.hom) ^ c := Ideal.sup_pow_add_le_pow_sup_pow
     _ = ((J.comap X.hom.map.hom).map f.left.map.hom) ^ n := by

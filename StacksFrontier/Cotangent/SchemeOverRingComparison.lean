@@ -199,8 +199,8 @@ theorem isZero_cotangentComplexDerived_stalk (x : X) :
       (CategoryTheory.Sheaf.stalkMap (X := X.carrier) (constantToPullback Λ p) x).hom := by
     ext a
     obtain ⟨b, rfl⟩ := ε.surjective a
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+      RingEquiv.symm_apply_apply]
     exact (ConcreteCategory.congr_hom (constantStalkMap_comp Λ p x) b).symm
   rw [key] at hloc
   let := (CategoryTheory.Sheaf.stalkMap (X := X.carrier) (constantToPullback Λ p) x).hom.toAlgebra

@@ -73,9 +73,6 @@ public theorem isArtinianRing_fractionRing (A : Type*) [CommRing A] [IsReduced A
     (hA : (minimalPrimes A).Finite) :
     IsArtinianRing (FractionRing A) := by
   have : Finite (minimalPrimes A) := hA
-  let : (p : minimalPrimes A) → Algebra A (FractionRing (A ⧸ (p : Ideal A))) :=
-    fun p => ((algebraMap (A ⧸ (p : Ideal A)) (FractionRing (A ⧸ (p : Ideal A)))).comp
-      (Ideal.Quotient.mk (p : Ideal A))).toAlgebra
   obtain ⟨e⟩ := minimalPrimes.totalFractionRing_algEquiv_pi_fractionRing_quotient hA
   exact e.symm.toRingEquiv.isArtinianRing
 

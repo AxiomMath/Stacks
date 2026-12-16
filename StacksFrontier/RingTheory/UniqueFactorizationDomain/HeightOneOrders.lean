@@ -55,8 +55,8 @@ namespace Stacks.RingTheory.HeightOneOrders
 theorem ord_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) (a : R) : Ring.ord S (e a) = Ring.ord R a := by
   rw [Ring.ord, Module.length_quotient, Ring.ord, Module.length_quotient]
-  simpa only [RingEquiv.idealComapOrderIso_symm_apply, Ideal.map_span, Set.image_singleton] using
-    Order.coheight_orderIso e.idealComapOrderIso.symm (Ideal.span {a})
+  simpa only [RingEquiv.idealComapOrderIso_symm_apply, Ideal.map_span, Set.image_singleton,
+    RingHom.coe_coe] using Order.coheight_orderIso e.idealComapOrderIso.symm (Ideal.span {a})
 
 /-- The multiplicative order homomorphism is invariant under a ring isomorphism. -/
 theorem ordMonoidWithZeroHom_ringEquiv

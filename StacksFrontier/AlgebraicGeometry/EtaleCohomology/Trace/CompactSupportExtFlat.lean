@@ -47,7 +47,7 @@ namespace Stacks.EtaleCohomology
 
 section General
 
-attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
+attribute [local instance] ModuleCat.hasLimitsOfSize Sheaf.monoidalCategory
 
 variable (Λ : Type) [CommRing Λ]
 
@@ -124,7 +124,7 @@ end General
 
 section Representation
 
-attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
+attribute [local instance] ModuleCat.hasLimitsOfSize Sheaf.monoidalCategory
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}

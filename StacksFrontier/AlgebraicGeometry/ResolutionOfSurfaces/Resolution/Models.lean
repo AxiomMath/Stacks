@@ -288,6 +288,7 @@ theorem isModel_comp_of_isResolution {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K
   have : IsOpenImmersion i := Stacks.Models.genericFiberSpec_isOpenImmersion
   have : IsOpenImmersion a := inferInstance
   have : IsOpenImmersion b := inferInstance
+  have : IsIntegral C := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have hηX : p (genericPoint X) = genericPoint (Spec (.of R)) := model_genericPoint_map p eX
   have hηY : f (genericPoint Y) = genericPoint X := map_genericPoint_of_isBirational f hbir
   have hηf : (f ≫ p) (genericPoint Y) = genericPoint (Spec (.of R)) := by
@@ -298,7 +299,6 @@ theorem isModel_comp_of_isResolution {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K
   obtain ⟨z, -⟩ : genericPoint Y ∈ b.opensRange := by
     rwa [Scheme.Hom.opensRange_pullbackFst]
   have : Nonempty PY := ⟨z⟩
-  have : IsIntegral C := inferInstance
   have : IsIntegral PX := IsIntegral.of_isIso eX.hom
   have : IsOpenImmersion (pullback.fst f a) := inferInstance
   have : Nonempty Q := Nonempty.map θ.inv inferInstance

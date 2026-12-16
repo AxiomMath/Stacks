@@ -329,13 +329,13 @@ theorem coord_denom_bound_reduce
       intro m _
       rw [map_smul, map_pow, hφα, htdef, mul_pow, ← map_pow]
       rw [Algebra.smul_def, Algebra.smul_def, ← mul_assoc, ← map_mul]
-    rw [hφy, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+    rw [hφy, map_sum, FunLike.coe_sum, Finset.sum_apply]
     rw [Finset.sum_eq_single j]
-    · rw [map_smul, Finsupp.smul_apply,
+    · rw [map_smul, smul_apply,
         hreprβ (j : ℕ) (by rw [hdim']; exact j.isLt.trans_eq hdim) j',
         ite_eq_left hjj', smul_eq_mul, mul_one, mul_comm]
     · intro m _ hm
-      rw [map_smul, Finsupp.smul_apply,
+      rw [map_smul, smul_apply,
         hreprβ (m : ℕ) (by rw [hdim']; exact m.isLt.trans_eq hdim) j',
         ite_eq_right (by rw [hjj']; exact fun hh => hm (Fin.ext hh.symm)), smul_zero]
     · intro hcon; exact absurd (Finset.mem_univ j) hcon

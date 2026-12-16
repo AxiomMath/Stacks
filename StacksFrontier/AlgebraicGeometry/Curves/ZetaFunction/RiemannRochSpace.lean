@@ -42,6 +42,10 @@ namespace Stacks.Zeta
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
   [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The `Ω`-algebra structure of the function field. -/
 abbrev ffAlg : Algebra Ω C.functionField := Stacks.BombieriStepanov.functionFieldAlgebra g
 

@@ -41,10 +41,10 @@ open immersion of ringed spaces, and the bridge to the restriction of modules on
 Mathlib's `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`, which holds for an
 arbitrary open immersion of schemes.  So this file is
 `Stacks.Perfect.CechDerivedSupportBaseChange` with the leg `W.ι` replaced by `g` and
-`openIncl W` by `legIncl g`.  The two general facts of that file — about
-`HomologicalComplex.extend` and about transporting `Functor.PreservesZeroMorphisms` along a
-natural isomorphism — are reused rather than restated; the three formal identities at variable
-categories are restated, because they are `private` and so file-scoped.
+`openIncl W` by `legIncl g`.  The general facts of that file about `HomologicalComplex.extend`
+are reused rather than restated, and `Functor.PreservesZeroMorphisms` is transported along a
+natural isomorphism by `CategoryTheory.Functor.preservesZeroMorphisms_of_iso`; the three formal
+identities at variable categories are restated, because they are `private` and so file-scoped.
 
 **The overlap with `CechDerivedSupportBaseChange`.**  Lines 249-638 of
 `StacksFrontier/AlgebraicGeometry/Perfect/SupportClosedSubset/CechDerivedSupportBaseChange.lean`
@@ -55,7 +55,7 @@ statements are definitionally equal, because `openIncl W` and `legIncl W.ι` are
 (`Stacks.Gysin.supportCohomologyRestrictIso_eq_openImmersionIso` is `rfl` across exactly that
 identification).  Two things stand in the way of writing those wrappers, and neither is
 mathematics.  First the **import direction**: this file imports
-`CechDerivedSupportBaseChange`, for the two general facts of its `General` section (lines
+`CechDerivedSupportBaseChange`, for the general facts of its `General` section (lines
 174-247) and for `preservesFiniteLimits_modulePullback` (line 259), so collapsing that file
 onto this one first requires splitting those out into a module upstream of both.  Second, each
 wrapper asks the elaborator to unify two spellings of one derived-category object across the
@@ -81,7 +81,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport
-open Stacks.Perfect.CechDerivedSupportBaseChange (preservesZeroMorphisms_of_natIso extendIso
+open Stacks.Perfect.CechDerivedSupportBaseChange (extendIso
   extendIso_hom mapHomologicalComplexExtendIso_hom_naturality
   mapHomologicalComplexExtendIso_hom_naturality_assoc
   extendMap_singleMapHomologicalComplex_comp_extendSingleIso_hom)
@@ -169,7 +169,7 @@ def restrictQNatIso :
     DerivedCategory.Q ⋙ derivedPullback (legIncl g) ≅
       (Scheme.Modules.restrictFunctor g).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q :=
-  letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   Functor.isoWhiskerLeft DerivedCategory.Q
       (derivedPullbackOpenImmersionIso (legIncl g)) ≪≫
     (modulePullback (legIncl g)).mapDerivedCategoryFactors ≪≫

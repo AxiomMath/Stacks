@@ -78,7 +78,7 @@ lemma variableKoszulDual_single (A : Type u) [CommRing A] (E : Type v) (e : E) :
 noncomputable def variableCoordinateDual
     (A : Type u) [CommRing A] (E : Type v) (e : E) :
     Module.Dual (MvPolynomial E A) (E →₀ MvPolynomial E A) :=
-  Finsupp.lapply e
+  FunLike.evalLinearMap (MvPolynomial E A) (E →₀ MvPolynomial E A) e
 
 /-- The coordinate functional at `e` takes the value `1` on the basis vector at `e` and `0` on
 every other basis vector. -/
@@ -87,7 +87,7 @@ lemma variableCoordinateDual_single
     variableCoordinateDual A E e (Finsupp.single f 1) =
       if e = f then 1 else 0 := by
   classical
-  simp [variableCoordinateDual, Finsupp.single_apply, eq_comm]
+  simp [variableCoordinateDual, Finsupp.single_apply]
 
 /-- Under the identifications `⋀¹ M ≃ M` and `⋀⁰ M ≃ R`, the Koszul differential
 `⋀¹ M → ⋀⁰ M` of `φ` is `φ`. -/
@@ -477,14 +477,14 @@ lemma variableExponent_sub_single_add_other {E : Type v}
   classical
   apply Finsupp.ext
   intro x
-  simp only [Finsupp.add_apply, Finsupp.single_apply]
+  simp only [add_apply, Finsupp.single_apply]
   by_cases hxe : x = e
   · subst x
-    simp [hef, hef.symm]
+    simp [hef]
   · by_cases hxf : x = f
     · subst x
       simp [hef.symm]
-    · simp [hxe, hxf, Ne.symm hxf]
+    · simp [hxe, hxf]
 
 /-- If `m e ≠ 0`, dividing the monomial `X^m` by `X e` gives `X^(m - single e 1)`. -/
 lemma variableMonomial_div_X
@@ -517,7 +517,7 @@ lemma variableMonomial_div_X_eq_zero
     intro h
     have hs := congrArg (fun t : E →₀ ℕ ↦ t e) h
     simp [he] at hs
-  simp [MvPolynomial.coeff_monomial, hne.symm]
+  simp [MvPolynomial.coeff_monomial, hne]
 
 /-- Division by the variable `X e`, as an `A`-linear map: it sends `X^m` to
 `X^(m - single e 1)` when `m e ≠ 0`, and to `0` otherwise. -/

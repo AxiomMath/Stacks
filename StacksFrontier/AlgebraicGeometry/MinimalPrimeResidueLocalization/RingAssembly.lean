@@ -41,23 +41,10 @@ public noncomputable def algEquivIntegralClosureOfIsLocalization
     (S : Type u) [CommRing S] [Algebra A S]
     (T : Type u) [CommRing T] [Algebra S T] [Algebra Aₘ T]
     [IsLocalization (Algebra.algebraMapSubmonoid S M) T]
-    (θ :
-      letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-        (minimalPrimeResidueFieldProductHom A).toAlgebra
-      S ≃ₐ[A] ↥(integralClosure A (minimalPrimeResidueFieldProduct A)))
+    (θ : S ≃ₐ[A] ↥(integralClosure A (minimalPrimeResidueFieldProduct A)))
     (hT : ∀ a : A, algebraMap Aₘ T (algebraMap A Aₘ a) = algebraMap S T (algebraMap A S a)) :
-    letI : Algebra Aₘ (minimalPrimeResidueFieldProduct Aₘ) :=
-      (minimalPrimeResidueFieldProductHom Aₘ).toAlgebra
     T ≃ₐ[Aₘ] ↥(integralClosure Aₘ (minimalPrimeResidueFieldProduct Aₘ)) := by
-  letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
-  letI : Algebra Aₘ (minimalPrimeResidueFieldProduct Aₘ) :=
-    (minimalPrimeResidueFieldProductHom Aₘ).toAlgebra
-  letI : Algebra A (minimalPrimeResidueFieldProduct Aₘ) :=
-    ((minimalPrimeResidueFieldProductHom Aₘ).comp (algebraMap A Aₘ)).toAlgebra
   letI := residueFieldProductAlgebra A M Aₘ
-  have := IsScalarTower.of_algebraMap_eq' (R := A) (S := Aₘ)
-    (A := minimalPrimeResidueFieldProduct Aₘ) rfl
   have := IsScalarTower.of_algebraMap_eq (R := A) (S := minimalPrimeResidueFieldProduct A)
     (A := minimalPrimeResidueFieldProduct Aₘ)
     fun a ↦ (residueFieldProductAlgebra_algebraMap A M Aₘ a).symm

@@ -54,8 +54,6 @@ noncomputable section
 
 private abbrev K := ZMod 2
 
-private instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-
 private abbrev V := ℕ →₀ K
 
 private abbrev E := ExteriorAlgebra K V
@@ -221,8 +219,9 @@ private theorem sub_aug_mem_J (a : E) : a - algebraMap K E (aug a) ∈ J := by
     rw [map_add, map_add, add_sub_add_comm]
     exact J.add_mem ha hb
 
-private theorem ker_aug_eq_J : RingHom.ker aug = J :=
-  le_antisymm (fun a ha => by simpa [RingHom.mem_ker.mp ha] using sub_aug_mem_J a)
+private theorem ker_aug_eq_J : RingHom.ker (aug : E →+* K) = J :=
+  le_antisymm
+    (fun a ha => by simpa [show aug a = 0 from RingHom.mem_ker.mp ha] using sub_aug_mem_J a)
     (Ideal.span_le.2 (Set.range_subset_iff.2 aug_y))
 
 private abbrev R := TrivSqZeroExt E M
@@ -441,8 +440,9 @@ private def liftedI : Ideal S := I.comap eS
 private theorem lifted_unique_prime : ∃! P : Ideal S, P.IsPrime := by
   have : mIdeal.IsPrime := mIdeal_isMaximal.isPrime
   refine ⟨mIdeal.comap eS, inferInstance, fun P hP => ?_⟩
-  have hmap : (P.map eS).IsPrime := inferInstance
-  have heq : P.map eS = mIdeal := mIdeal_unique_prime.unique hmap mIdeal_isMaximal.isPrime
+  have hmap : (P.map (eS : S →+* R)).IsPrime := inferInstance
+  have heq : P.map (eS : S →+* R) = mIdeal :=
+    mIdeal_unique_prime.unique hmap mIdeal_isMaximal.isPrime
   rw [← heq]
   exact (Ideal.comap_map_of_bijective eS.toRingHom eS.bijective).symm
 

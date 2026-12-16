@@ -72,11 +72,6 @@ theorem etaleOfOpensι_left (W : X.Etale) (O : W.left.Opens) :
     (etaleOfOpensι W O).left = O.ι :=
   rfl
 
-/-- A morphism of the small étale site is étale. -/
-instance etale_left {V W : X.Etale} (a : V ⟶ W) : Etale a.left :=
-  MorphismProperty.of_postcomp @Etale (W' := @Etale) a.left W.hom (inferInstanceAs (Etale W.hom))
-    ((MorphismProperty.Over.w a).symm ▸ inferInstanceAs (Etale V.hom))
-
 variable [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
 
 include hX in

@@ -14,9 +14,10 @@ public import StacksFrontier.Topology.Sheaves.Modules.Quasicoherent
 # Exactness and commutation properties of pullback, for the coherator comparison
 
 Let `f : X ⟶ Y` be a morphism of schemes. Collected here are the pullback facts that the
-comparison of **Stacks 08D8** rests on: pullback of all `𝒪_Y`-modules is additive and, when `f`
-is flat, left exact; and pullback commutes with the inclusion of the quasi-coherent modules,
-both before and after restricting pushforward.
+comparison of **Stacks 08D8** rests on: pullback of all `𝒪_Y`-modules is additive (Mathlib's
+instance `AlgebraicGeometry.Scheme.Modules.instAdditivePullback`) and, when `f` is flat, left
+exact; and pullback commutes with the inclusion of the quasi-coherent modules, both before and
+after restricting pushforward.
 
 The comparison itself, `AlgebraicGeometry.flatPushforwardCoheratorIso`, together with the
 restricted pullback `AlgebraicGeometry.quasicoherentPullback`, its adjunction
@@ -34,11 +35,6 @@ standard model. Both are re-exported here.
   pushforward, to quasi-coherent modules and then forgetting quasi-coherence is pullback,
   respectively pushforward, of all modules.
 
-## Main results
-
-* `AlgebraicGeometry.pullback_additive`: pullback of all `𝒪_Y`-modules is additive, being a
-  left adjoint.
-
 ## References
 
 * [Stacks Project, Tag 08D8](https://stacks.math.columbia.edu/tag/08D8)
@@ -54,12 +50,6 @@ namespace AlgebraicGeometry
 universe u
 
 /-! ### Pullback of quasi-coherent modules -/
-
-/-- Pullback of all `𝒪_Y`-modules along a morphism of schemes is additive, being a left
-adjoint. -/
-public theorem pullback_additive {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    (Scheme.Modules.pullback f).Additive :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).left_adjoint_additive
 
 /-- Pullback of quasi-coherent modules, followed by the inclusion into all modules, is the
 inclusion followed by pullback of all modules. -/

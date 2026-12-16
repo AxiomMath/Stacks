@@ -142,10 +142,10 @@ theorem eq_zero_of_forall_pow_smul {N : Type*} [AddCommGroup N] [Module ℤ_[p] 
     (hx : ∀ n : ℕ, ∃ x', (p : ℤ_[p]) ^ K • x = (p : ℤ_[p]) ^ n • x') : x = 0 := by
   have h0 : (p : ℤ_[p]) ^ K • x = 0 := by
     refine b.repr.injective (Finsupp.ext fun i => ?_)
-    rw [map_zero, Finsupp.zero_apply, ← PadicInt.ext_of_toZModPow]
+    rw [map_zero, zero_apply, ← PadicInt.ext_of_toZModPow]
     intro n
     obtain ⟨x', hx'⟩ := hx n
-    rw [hx', map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, map_zero, map_pow,
+    rw [hx', map_smul, smul_apply, smul_eq_mul, map_mul, map_zero, map_pow,
       map_natCast, ← Nat.cast_pow, ZMod.natCast_self, zero_mul]
   have : Module.Free ℤ_[p] N := Module.Free.of_basis b
   exact (smul_eq_zero.1 h0).resolve_left

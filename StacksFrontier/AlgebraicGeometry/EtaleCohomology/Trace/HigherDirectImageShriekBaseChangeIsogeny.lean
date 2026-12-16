@@ -51,7 +51,7 @@ namespace Stacks.EtaleCohomology
 
 section PadicTower
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
@@ -232,7 +232,7 @@ theorem _root_.CategoryTheory.comp_eq_comp_of_factorizations {𝒞 : Type*} [Cat
 
 /-! ### The composites of the base change morphisms -/
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits
 
 variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]

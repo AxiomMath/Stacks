@@ -179,7 +179,7 @@ lemma mem_eventualKernel_iff {i : I} {x : F.obj i} :
 variable (hsurj : ∀ {i j : I} (f : i ⟶ j), Function.Surjective (F.map f))
 
 private lemma ker_le_eventualKernel {i l : I} (u : i ⟶ l) :
-    RingHom.ker (F.map u).hom ≤ eventualKernel F i :=
+    RingHom.ker (RingHomClass.toRingHom (F.map u).hom) ≤ eventualKernel F i :=
   fun _ hz => ⟨l, u, hz⟩
 
 /-- The map to the quotient of `F.obj i` by `eventualKernel F i` induced by a later stage.
@@ -265,7 +265,7 @@ include hsurj in
 /-- For a filtered diagram of commutative algebras with surjective transition maps, the
 kernel of a leg of a colimit cocone is detected at a finite stage. -/
 theorem eventualKernel_eq_ker (hc : IsColimit c) (i : I) :
-    eventualKernel F i = RingHom.ker (c.ι.app i).hom := by
+    eventualKernel F i = RingHom.ker (RingHomClass.toRingHom (c.ι.app i).hom) := by
   refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
   · obtain ⟨j, f, hf⟩ := hx
     change c.ι.app i x = 0

@@ -177,7 +177,7 @@ theorem imageSubmodule_degreeProductsHom :
             (s.algebra.piece e).val).uliftSections.{u}.presheaf).app U
           (ULift.up (show (PresheafOfModules.tensorObj ℱ.toSheafOfModules.val
             (s.algebra.piece e).val).obj U from ⟨a, ha⟩ ⊗ₜ b)))
-      erw [s.degreeProductsHom_app_toSheafify ℱ e U] at h
+      rw [s.degreeProductsHom_app_toSheafify ℱ e U] at h
       exact h
   exact SheafOfModules.Submodule.ext (PresheafOfModules.Submodule.ext fun X =>
     _root_.le_antisymm (fun x hx => h₁ X x hx)

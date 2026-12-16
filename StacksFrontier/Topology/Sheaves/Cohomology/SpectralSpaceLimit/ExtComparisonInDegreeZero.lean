@@ -115,29 +115,21 @@ open Stacks.Cohomology.ModuleComparison
 
 namespace Stacks.Cohomology.ExtComparison
 
-/-! ### Two reassociation helpers
+/-! ### A reassociation helper
 
 `Mathlib.Tactic.Reassoc`'s `reassoc_of%` would do this, but it runs a `simp` over the
 hypothesis, and that mints congruence lemmas in the namespaces of every constant the hypothesis
 mentions -- here `Stacks.Cohomology.AbelianColimit.freeOfOpenPullbackMap` and
-`Stacks.Cohomology.SpectralLimit.sectionsRestrictMap`, i.e. two other modules'.  These two
-helpers are stated in an abstract category, so no foreign constant is traversed. -/
+`Stacks.Cohomology.SpectralLimit.sectionsRestrictMap`, i.e. two other modules'.  This helper is
+stated in an abstract category, so no foreign constant is traversed; so are its two-fold version
+`CategoryTheory.Category.assoc` and `CategoryTheory.eq_whisker`, which composes an equality of
+morphisms on the right, and the proofs below use those two directly. -/
 
 section Reassoc
 
 universe v₀ u₀
 
 variable {C : Type u₀} [Category.{v₀} C]
-
-/-- Composing an equality of morphisms on the right. -/
-theorem whiskerRightEq {A B W : C} {p q : A ⟶ B} (hpq : p = q) (k : B ⟶ W) :
-    p ≫ k = q ≫ k := by
-  rw [hpq]
-
-/-- Reassociating a two-fold composite against a further morphism. -/
-theorem assoc₂ {A B D W : C} (a : A ⟶ B) (b : B ⟶ D) (k : D ⟶ W) :
-    (a ≫ b) ≫ k = a ≫ b ≫ k :=
-  Category.assoc a b k
 
 /-- Reassociating a three-fold composite against a further morphism. -/
 theorem assoc₃ {A B D E W : C} (a : A ⟶ B) (b : B ⟶ D) (c : D ⟶ E) (k : E ⟶ W) :
@@ -540,9 +532,9 @@ theorem extSpacePullbackMap_zero_eq {X Y : TopCat.{u}} (f : X ⟶ Y)
     have hA3 := (assoc₃ _ _ _
       (((abSections U).rightDerived 0).map
         (((Spaces.sheafAdjunction f).homEquiv G F).symm φ))).symm.trans
-      ((whiskerRightEq hA _).trans (assoc₃ _ _ _ _))
-    have hkey2 := (assoc₂ _ _ ((abSections U).toRightDerivedZero.app F)).symm.trans
-      (whiskerRightEq hkey _)
+      ((eq_whisker hA _).trans (assoc₃ _ _ _ _))
+    have hkey2 := (Category.assoc _ _ ((abSections U).toRightDerivedZero.app F)).symm.trans
+      (eq_whisker hkey _)
     rw [extSpacePullbackMap, Category.assoc, hnat, hA3, ← hz, hkey2]
     rfl
   rw [← main, ← Category.assoc, Iso.hom_inv_id_app, Category.id_comp]
@@ -574,8 +566,8 @@ theorem isCohomologyMap_extSpacePullbackMap_zero {X Y : TopCat.{u}} (f : X ⟶ Y
       Stacks.Cohomology.SpectralLimit.cohomologyMap f φ V U h 0
         ((H'isoRightDerivedSections V 0).app G)
         ((H'isoRightDerivedSections U 0).app F) := by
-    have k3 := (assoc₂ _ _ ((H'isoRightDerivedSections U 0).inv.app F)).symm.trans
-      ((whiskerRightEq key _).trans (assoc₃ _ _ _ _))
+    have k3 := (Category.assoc _ _ ((H'isoRightDerivedSections U 0).inv.app F)).symm.trans
+      ((eq_whisker key _).trans (assoc₃ _ _ _ _))
     rw [Iso.hom_inv_id_app, Category.comp_id] at k3
     rw [h0]
     exact k3

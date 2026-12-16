@@ -188,6 +188,10 @@ private theorem exists_residueEmbeddings_apply_eq {k : Type u} [Field k] {X : Sc
   rw [← toStalk_algebraMap p hkA x (forall_exists_algebraMap_eq hx), hψb]
   exact congrArg (fun F : k →+* Ω => F c) ψ.property
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 open Stacks.EtaleCohomology in
 /-- **Frobenius-fixed homomorphisms are points of the curve.** For a proper curve `X` over `k`
 with discrete valuation rings at its places and a Dedekind domain `A` of finite type over `k`

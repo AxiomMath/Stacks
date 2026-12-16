@@ -217,7 +217,7 @@ theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRing_mapIso
         (P.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U) := by
     refine IsLocalization.ringHom_ext (nonZeroDivisors Γ(U'.scheme.left.obj, ⊤))
       (RingHom.ext fun a => ?_)
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
     rw [PrimeDivisor.neighborhoodTotalFractionRingToGeneric,
       PrimeDivisor.neighborhoodTotalFractionRingToGeneric, IsLocalization.map_eq,
       IsLocalization.map_eq, Ring.totalFracRingEquiv, IsLocalization.ringEquivOfRingEquiv_eq,

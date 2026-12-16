@@ -217,7 +217,7 @@ theorem restrictPoly_surjective (T : Over S) [IsAffine T.left] (I : (ambient T).
 /-- The kernel of restricting polynomials to a closed subscheme of the affine line is the ideal of
 polynomials vanishing on it. -/
 theorem ker_restrictPoly (T : Over S) [IsAffine T.left] (I : (ambient T).IdealSheafData) :
-    RingHom.ker (restrictPoly T I) = polyIdeal T I := by
+    RingHom.ker (restrictPoly T I : Γ(T.left, ⊤)[X] →+* Γ(I.subscheme, ⊤)) = polyIdeal T I := by
   change RingHom.ker (I.subschemeι.appTop.hom.comp (evalPoly T)) = _
   rw [← RingHom.comap_ker, polyIdeal]
   congr 1

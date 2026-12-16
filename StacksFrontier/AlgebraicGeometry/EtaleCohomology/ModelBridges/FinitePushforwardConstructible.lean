@@ -58,7 +58,7 @@ namespace AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (p : T ⟶ S) (Λ : Type (u + 1)) [CommRing Λ]
   [IsNoetherianRing Λ]

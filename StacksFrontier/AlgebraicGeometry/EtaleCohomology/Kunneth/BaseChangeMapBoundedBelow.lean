@@ -616,7 +616,7 @@ theorem pullbackCompIso_hom_app_comp_comparison {W X S : Scheme.{u}} (p : W ⟶ 
           (RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f))
             (ComplexShape.up ℤ)).hom.app I) := rfl
     rw [e₁, e₂]
-    erw [← Functor.map_comp, ← Functor.map_comp]
+    rw [← Functor.map_comp, ← Functor.map_comp]
     congr 2
   have h₀ : (pullbackCompIso Λ p f).hom.app (DerivedCategory.Qh.obj J) =
       (derivedPullbackCompComparison (ringedToposHom Λ p) (ringedToposHom Λ f)).app

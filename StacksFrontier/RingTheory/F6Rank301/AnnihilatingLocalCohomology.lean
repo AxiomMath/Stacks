@@ -101,7 +101,7 @@ private lemma localCohomology_finiteFree_annihilator (J : Ideal A) (n : ℕ)
   have hscalar (a : A) (ha : a ∈ J ^ n) : a • 𝟙 (H.obj X) = 0 :=
     (smul_id_eq_zero_iff_mem_annihilator a).mpr (hAann ha)
   let e (j : Fin d) : A →ₗ[A] (Fin d →₀ A) := Finsupp.lsingle j
-  let p (j : Fin d) : (Fin d →₀ A) →ₗ[A] A := Finsupp.lapply j
+  let p (j : Fin d) : (Fin d →₀ A) →ₗ[A] A := FunLike.evalLinearMap A (Fin d →₀ A) j
   have hid : (∑ j : Fin d, (e j).comp (p j)) = LinearMap.id := by
     ext x j
     simp [e, p]

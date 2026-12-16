@@ -53,7 +53,7 @@ theorem isCurve_finiteEtale_comp (k : Type u) [Field k] {X : Scheme.{u}} (f : X 
   have hge : 1 ≤ topologicalKrullDim Y.left := hdimX ▸
     topologicalKrullDim_le_of_surjective_of_isClosedMap Y.hom (surjective_of_finiteEtale Y)
       Y.hom.isClosedMap
-  exact { topologicalKrullDim_eq_one := le_antisymm hle hge }
+  exact { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := le_antisymm hle hge }
 
 /-- **The compactification of a connected finite étale cover of a smooth curve, over its constant
 field.** For `X` a smooth curve over a perfect field `k` and `Y ⟶ X` a connected finite étale
@@ -75,10 +75,11 @@ theorem exists_compactification_constantField_of_finiteEtale (k : Type u) [Field
     exists_smooth_isProjectiveMorphism_compactification_of_perfectField k (Y.hom ≫ f) hreg
   have : IsProper q := isProper_of_isProjectiveMorphism q hproj
   have hdimeq : topologicalKrullDim Ybar = 1 := IsCurve.topologicalKrullDim_eq_one (f := q)
+  have := hcurve.toIsVariety.toIsIntegral
   obtain ⟨K, _, _, _, _, r, hr, hrs, hrproj, hgi, -⟩ :=
     exists_isSeparable_smooth_isProjectiveMorphism_geometricallyIrreducible k q hdimeq.le
   have : IsProper r := isProper_of_isProjectiveMorphism r hrproj
   refine ⟨K, inferInstance, inferInstance, inferInstance, Ybar, j, hj, r, ?_, inferInstance, hrs,
-    hgi, { topologicalKrullDim_eq_one := hdimeq }, hfin⟩
+    hgi, { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdimeq }, hfin⟩
   rw [Category.assoc, hr, hjq]
 end AlgebraicGeometry

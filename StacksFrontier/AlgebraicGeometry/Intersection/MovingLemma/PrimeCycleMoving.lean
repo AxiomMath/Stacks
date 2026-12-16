@@ -289,7 +289,9 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
     projectiveSpaceOfModuleToSpec k ↥W with hsP
   have : IsReduced (projectiveSpaceOfModule k ↥W) :=
     ProjectiveSpaceOfModule.isReduced_projectiveSpaceOfModule k ↥W
-  have : IsVariety k sP := ⟨⟩
+  have : IsIntegral (projectiveSpaceOfModule k ↥W) :=
+    isIntegral_of_irreducibleSpace_of_isReduced _
+  have : IsVariety k sP := ⟨inferInstance⟩
   have hπs : π ≫ sP = sX := hπ
   have hdimP : topologicalKrullDim (projectiveSpaceOfModule k ↥W) = (n : WithBot ℕ∞) :=
     topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hWrank
@@ -302,9 +304,11 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
       (by rw [hdimP]; exact (WithBot.coe_lt_coe.mpr (ENat.natCast_lt_top n)).ne)
       (by rw [hdimP, hdimX])
     infer_instance
+  have := (‹IsVariety k sX›).toIsIntegral
   have : IsDominant j₀ := by
     obtain ⟨y⟩ : Nonempty Y := ⟨z⟩
     exact ⟨(j₀.isOpenEmbedding.isOpenMap.isOpen_range).dense ⟨j₀.base y, y, rfl⟩⟩
+  have := (‹IsVariety k sY›).toIsIntegral
   have : Flat πY := flat_of_locallyQuasiFinite_of_isRegular k sP πY hYreg
     (ProjectiveSpaceOfModule.isRegular_projectiveSpaceOfModule k ↥W)
   have hr0 : AlgebraicGeometry.RelativeDimension πY 0 :=

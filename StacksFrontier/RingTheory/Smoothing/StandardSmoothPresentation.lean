@@ -285,12 +285,13 @@ theorem standardSmooth_presentation_with_prescribed_generators
       -- rename yemb q ∈ span(range f)
       have hawp_span : aeval w p ∈ Ideal.span (Set.range f) := by
         rw [← hq]
-        have hmap : rename yemb q ∈ Ideal.map (rename yemb) (Ideal.span (Set.range g)) :=
+        have hmap : rename yemb q ∈
+            Ideal.map (RingHomClass.toRingHom (rename (R := R) yemb)) (Ideal.span (Set.range g)) :=
           Ideal.mem_map_of_mem _ hq_mem
         rw [Ideal.map_span] at hmap
         refine Ideal.span_le.2 ?_ hmap
         rintro x ⟨y, ⟨j, rfl⟩, rfl⟩
-        simp only [SetLike.mem_coe]
+        simp only [SetLike.mem_coe, RingHom.coe_coe]
         have heq : rename yemb (g j) = f (Fin.natAdd n j) := by rw [hf_nat]
         rw [heq]
         exact hfmem _

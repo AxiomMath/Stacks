@@ -49,7 +49,7 @@ namespace Stacks.EtaleCohomology
 
 section Dimension
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
@@ -85,7 +85,7 @@ end Dimension
 
 section Roots
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
@@ -202,7 +202,7 @@ end Roots
 
 section Final
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **Poincaré duality on the fibres of the Fourier family** (Kedlaya, *Fourier transforms and
 p-adic Weil II*, proof of Theorem 6.4), from the uniform vanishing of the inertia invariants at

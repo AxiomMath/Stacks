@@ -512,7 +512,8 @@ theorem map_mem_augmentationIdeal_mul {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m
   have hle : Ideal.map ((standardResolution A B).left.map f).hom (augmentationIdeal A B n) ≤
       augmentationIdeal A B m :=
     Ideal.map_le_iff_le_comap.2 fun y hy => map_mem_augmentationIdeal.{u, v} A B f y hy
-  have h := Ideal.mem_map_of_mem ((standardResolution A B).left.map f).hom hx
+  have h :=
+    Ideal.mem_map_of_mem (RingHomClass.toRingHom ((standardResolution A B).left.map f).hom) hx
   rw [Ideal.map_mul] at h
   exact Ideal.mul_mono hle hle h
 

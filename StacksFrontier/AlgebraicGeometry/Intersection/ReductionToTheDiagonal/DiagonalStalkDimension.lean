@@ -111,6 +111,7 @@ theorem ringKrullDim_stalk_pullback_diagonal {k : Type u} [Field k] {X : Scheme.
     simpa only [WithBot.coe_add] using hE
   have hcancel : Order.coheight z = Order.coheight ξ + (t + Order.coheight ξ) :=
     WithTop.add_left_cancel htne hE'
+  have := ‹IsVariety k f›.toIsIntegral
   have hdimX : topologicalKrullDim X =
       (t : WithBot ℕ∞) + (Order.coheight ξ : WithBot ℕ∞) :=
     (topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f ξ).trans hX'.symm

@@ -342,7 +342,7 @@ private lemma integralPoint_ext {X : Scheme.{0}} (f g : X ⟶ multiplicativeGrou
   simpa only [RingHom.comp_apply, e, RingEquiv.toCommRingCatIso_hom, CommRingCat.hom_ofHom,
     AddMonoidAlgebra.toRingHom_mapRingEquiv, LaurentPolynomial.T,
     AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapRingEquiv_single,
-    RingEquiv.coe_toRingHom, map_one] using h
+    RingEquiv.coe_toRingHom, RingHom.coe_coe, map_one] using h
 
 private lemma baseChangeDeterminant_val (n : ℕ) (S : Scheme.{u}) :
     (Matrix.GeneralLinearGroup.det

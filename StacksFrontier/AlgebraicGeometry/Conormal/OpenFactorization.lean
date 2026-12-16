@@ -297,8 +297,10 @@ followed by `(i')^*` of the ideal-sheaf restriction isomorphism, which is
 `Stacks.Immersion.idealSheafOfRestrictIso_eq_pullbackIdealSheafIso`. -/
 theorem conormalSheafFactorIso_eq_pullbackIdealSheafCompIso (U : X.Opens)
     (i' : Z ⟶ U.toScheme) :
-    conormalSheafFactorIso U i' = Stacks.Conormal.pullbackIdealSheafCompIso i' U.ι :=
-  congrArg (fun e => (modulePullbackComp i'.toLRSHom.toShHom
+    conormalSheafFactorIso U i' = Stacks.Conormal.pullbackIdealSheafCompIso i' U.ι := by
+  rw [Stacks.Conormal.pullbackIdealSheafCompIso,
+    ← Stacks.Conormal.modulePullbackComp_eq_modulePullbackCompIso]
+  exact congrArg (fun e => (modulePullbackComp i'.toLRSHom.toShHom
         (X.toLocallyRingedSpace.toRingedSpace.ofRestrict U.isOpenEmbedding)).app
           (idealSheaf (i' ≫ U.ι).toLRSHom.toShHom) ≪≫
         (modulePullback i'.toLRSHom.toShHom).mapIso e)

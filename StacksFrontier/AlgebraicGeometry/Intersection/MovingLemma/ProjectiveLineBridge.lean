@@ -191,12 +191,12 @@ theorem laurentToOverlap_comp_invert_comp_toLaurent :
   · intro r
     have h := congrArg (fun f => f (Polynomial.C r)) (laurentToOverlap_comp_toLaurent R)
     simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.toLaurent_C,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, chartPolyEquiv_C] at h ⊢
+      RingEquiv.coe_toRingHom, chartPolyEquiv_C] at h ⊢
     rw [show LaurentPolynomial.invert.toRingEquiv (LaurentPolynomial.C r) =
       LaurentPolynomial.C r from LaurentPolynomial.invert_C r, h, awayMapZero_coeffToAway,
       awayMapOne_coeffToAway]
   · simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.toLaurent_X,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, chartPolyEquiv_X]
+      RingEquiv.coe_toRingHom, chartPolyEquiv_X]
     rw [show LaurentPolynomial.invert.toRingEquiv (LaurentPolynomial.T 1 : LaurentPolynomial R) =
       LaurentPolynomial.T (-1) from LaurentPolynomial.invert_T 1]
     have h1 : laurentToOverlap R (LaurentPolynomial.T (-1)) *

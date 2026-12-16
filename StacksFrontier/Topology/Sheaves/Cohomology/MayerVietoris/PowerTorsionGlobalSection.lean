@@ -16,7 +16,6 @@ the Mayer--Vietoris step with every scalar a section over the whole space.
 
 ## Main definitions
 
-* `ExtensionByZeroModules.imF_obj_top`: the image of the top open of `U` is `U`.
 * `Stacks.ExtensionByZero.globalScalar` and `Stacks.ExtensionByZero.globalScalarHom`: a section
   over the whole space, read as a global scalar, and the ring homomorphism it defines.
 * `Stacks.ExtensionByZero.restrictGlobalTop`: restriction of a section over the whole space to a
@@ -46,15 +45,6 @@ open ExtensionByZeroModules
 open scoped IsMulCommutative
 
 universe u
-
-namespace ExtensionByZeroModules
-
-/-- The image in `X` of the top open of the open subspace `U` is `U`. -/
-public theorem imF_obj_top {X : TopCat.{u}} (U : Opens X) :
-    (TopCat.Presheaf.imF U).obj ⊤ = U :=
-  U.isOpenEmbedding_obj_top
-
-end ExtensionByZeroModules
 
 namespace Stacks.ExtensionByZero
 
@@ -102,7 +92,8 @@ public theorem globalScalar_pow (f : O.obj.obj (op (⊤ : Opens X))) (k : ℕ) :
 variable (U : Opens X)
 
 /-- The restriction of a section over the whole space to the open subspace `U`, as a section of
-`𝒪_U` over the top open of `U`, which is `Γ(U, 𝒪_U)` by `ExtensionByZeroModules.imF_obj_top`. -/
+`𝒪_U` over the top open of `U`, which is `Γ(U, 𝒪_U)` by
+`TopologicalSpace.Opens.isOpenEmbedding_obj_top`. -/
 public def restrictGlobalTop (f : O.obj.obj (op (⊤ : Opens X))) :
     (resRing U O).obj.obj (op (⊤ : Opens (Usp U))) :=
   O.obj.map (homOfLE (le_top (a := (TopCat.Presheaf.imF U).obj ⊤))).op f
@@ -125,7 +116,7 @@ omit [∀ Y : (Opens X)ᵒᵖ, IsMulCommutative (O.obj.obj Y)] in
 read across the identification of the image of the top open of `U` with `U`. -/
 public theorem restrictGlobalTop_eq (f : O.obj.obj (op (⊤ : Opens X))) :
     restrictGlobalTop O U f =
-      O.obj.map (eqToHom (congrArg op (imF_obj_top U).symm))
+      O.obj.map (eqToHom (congrArg op U.isOpenEmbedding_obj_top.symm))
         ((O.obj.map (homOfLE (le_top (a := U))).op) f) := by
   rw [← RingCat.comp_apply, ← Functor.map_comp]
   congr 2

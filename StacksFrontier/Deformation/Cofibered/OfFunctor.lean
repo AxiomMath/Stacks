@@ -85,15 +85,11 @@ section Discrete
 
 variable {G : C ⥤ Type w}
 
-/-- Any two morphisms of a discrete category with the same source and target agree. -/
-theorem discrete_hom_eq {X : Type w} {a b : Discrete X} (f g : a ⟶ b) : f = g :=
-  Subsingleton.elim f g
-
 /-- In the category attached to a functor to sets, two morphisms with the same image in `C`
 agree: the fibre categories have no non-identity morphisms. -/
 theorem ofSetFunctor_hom_ext {X Y : (ofSetFunctor G).obj} (f g : X ⟶ Y)
     (h : f.base = g.base) : f = g :=
-  Grothendieck.ext f g h (discrete_hom_eq (X := G.obj Y.base) _ _)
+  Grothendieck.ext f g h (Discrete.hom_eq (α := G.obj Y.base))
 
 instance faithful_ofSetFunctor_p : (ofSetFunctor G).p.Faithful where
   map_injective {_ _} {f g} h := ofSetFunctor_hom_ext f g h

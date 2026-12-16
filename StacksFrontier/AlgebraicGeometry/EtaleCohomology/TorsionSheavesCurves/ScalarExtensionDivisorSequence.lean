@@ -31,6 +31,10 @@ short complexes into the direct image of the second one.
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
   AlgebraicGeometry.Scheme
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 universe u v
 
 namespace Stacks.EtaleCohomology

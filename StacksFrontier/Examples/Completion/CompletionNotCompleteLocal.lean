@@ -70,13 +70,13 @@ private lemma coeff_sum_X_pow {α R : Type*} [CommRing R] [DecidableEq α] (s : 
           (Finsupp.single j d) = 0 := by
       intro b _ hb
       rw [MvPolynomial.coeff_X_pow]
-      exact ite_eq_right (single_ne_single hd hb)
+      exact ite_eq_right (single_ne_single hd hb.symm)
     rw [Finset.sum_eq_single_of_mem j hjs hzero, MvPolynomial.coeff_X_pow, ite_eq_left rfl,
       ite_eq_left ⟨j, hjs, rfl⟩]
   · rw [ite_eq_right h]
     refine Finset.sum_eq_zero fun j hjs => ?_
     rw [MvPolynomial.coeff_X_pow]
-    exact ite_eq_right fun hh => h ⟨j, hjs, hh.symm⟩
+    exact ite_eq_right fun hh => h ⟨j, hjs, hh⟩
 
 end Monomials
 

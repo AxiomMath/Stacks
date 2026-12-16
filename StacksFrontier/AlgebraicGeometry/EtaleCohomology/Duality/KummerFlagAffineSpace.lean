@@ -218,7 +218,7 @@ end Coordinates
 
 section Rigidity
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
@@ -298,7 +298,7 @@ end Rigidity
 
 section AffineSpaceFlag
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {ℓ : ℕ} [Fact ℓ.Prime] {ζ : K}
   (hζ : IsPrimitiveRoot ζ ℓ) (hℓ : IsUnit (ℓ : K))

@@ -423,7 +423,7 @@ lemma fstHom_surjective : Function.Surjective (fstHom A' C N) :=
 
 /-- The kernel of the projection to the ring has square zero. -/
 @[ega "0 20.4.13" "partial"]
-lemma ker_fstHom_sq : RingHom.ker (fstHom A' C N) ^ 2 = ⊥ := by
+lemma ker_fstHom_sq : RingHom.ker (fstHom A' C N : TrivExt C N →+* C) ^ 2 = ⊥ := by
   rw [pow_two, eq_bot_iff, Ideal.mul_le]
   intro x hx y hy
   rw [RingHom.mem_ker] at hx hy

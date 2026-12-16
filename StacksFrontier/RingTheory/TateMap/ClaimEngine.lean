@@ -40,7 +40,7 @@ theorem coeff_univPoly {n d : ℕ} (i : Fin n) (E : MultiIndex n d) :
   rw [univPoly, coeff_map, universalPolynomial, coeff_sum, Finset.sum_eq_single E]
   · simp [universalCoefficient, univBaseMap]
   · intro F _ hFE
-    rw [coeff_monomial, ite_eq_right fun he ↦ hFE (multiIndexExponent_injective n d he)]
+    rw [coeff_monomial, ite_eq_right fun he ↦ hFE (multiIndexExponent_injective n d he).symm]
   · exact fun h ↦ absurd (Finset.mem_univ _) h
 
 /-- A ring map out of the universal coefficient ring is determined by the images of the universal

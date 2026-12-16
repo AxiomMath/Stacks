@@ -248,7 +248,7 @@ theorem basePrime_eq_comap
   rw [h1, h1 (Q.comap _), MvPolynomial.FiberAtPrime.basePrime, Ideal.mem_comap, Ideal.mem_comap,
     MvPolynomial.FiberAtPrime.ofResidueField_residueMap,
     MvPolynomial.FiberAtPrime.mk_mem_maximalIdeal_iff, MvPolynomial.FiberAtPrime.residueMap,
-    algebraMap_baseChange_map, ← Ideal.mem_comap, hQ]
+    algebraMap_baseChange_map, ← RingHom.coe_coe, ← Ideal.mem_comap, hQ]
   rfl
 
 /-- The closed fibre of `R[x_i]_{𝔮'}` is the localization of `κ(𝔭)[x_i]` at the prime below the

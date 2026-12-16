@@ -122,22 +122,6 @@ theorem firstOrderThickeningDividedPowers_dpow_add_two_inr (k : ℕ)
 
 end FirstOrderInr
 
-/-! ### Two generic identities -/
-
-/-- The coface `δ 1 : ⦋0⦌ ⟶ ⦋1⦌` is the vertex `0`. -/
-theorem δ_one_eq_const :
-    SimplexCategory.δ (n := 0) 1 = SimplexCategory.const ⦋0⦌ ⦋1⦌ 0 := by
-  ext i
-  fin_cases i
-  rfl
-
-/-- The coface `δ 0 : ⦋0⦌ ⟶ ⦋1⦌` is the vertex `1`. -/
-theorem δ_zero_eq_const :
-    SimplexCategory.δ (n := 0) 0 = SimplexCategory.const ⦋0⦌ ⦋1⦌ 1 := by
-  ext i
-  fin_cases i
-  rfl
-
 end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation
@@ -248,13 +232,13 @@ abbrev levelCoordinate (e : ℕ) (c : wholeSpaceIndex S hp) :
 theorem wholeSpaceTrans_δ_one_eq_vertex (e : ℕ) :
     wholeSpaceTrans hp (SimplexCategory.δ (n := 0) 1) e = wholeSpaceVertex S hp 1 e 0 :=
   congrArg (fun φ : (⦋0⦌ : SimplexCategory) ⟶ ⦋1⦌ ↦ ((wholeSpaceSystem S hp).map φ.op).app e)
-    δ_one_eq_const
+    SimplexCategory.δ_one_eq_const
 
 /-- The second projection `T(1)_e ⟶ T_e` is the vertex `1`. -/
 theorem wholeSpaceTrans_δ_zero_eq_vertex (e : ℕ) :
     wholeSpaceTrans hp (SimplexCategory.δ (n := 0) 0) e = wholeSpaceVertex S hp 1 e 1 :=
   congrArg (fun φ : (⦋0⦌ : SimplexCategory) ⟶ ⦋1⦌ ↦ ((wholeSpaceSystem S hp).map φ.op).app e)
-    δ_zero_eq_const
+    SimplexCategory.δ_zero_eq_const
 
 /-- The first-order thickening `T_e'` of `T_e` has affine ambient scheme. -/
 instance isAffine_firstOrderLevel (e : ℕ) :

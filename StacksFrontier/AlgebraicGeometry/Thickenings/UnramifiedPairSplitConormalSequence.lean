@@ -10,6 +10,7 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.Differentials.TwoImmers
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FormallySmooth.Defs
 public import StacksFrontier.AlgebraicGeometry.Thickenings.UnramifiedPairConormalSequence
 public import StacksFrontier.RingTheory.NaiveCotangent.Conormal
+import StacksFrontier.Topology.Sheaves.Functors.Module.PullbackCompSupplement
 import StacksCore.Tactic.StacksAttribute
 
 /-!
@@ -199,8 +200,7 @@ private theorem modulePullbackComp_id_hom_app {V Z : Scheme.{u}} (f : V ⟶ Z)
         (Scheme.Hom.toLRSHom (𝟙 Z)).toShHom).hom.app C =
       (modulePullback (Scheme.Hom.toLRSHom f).toShHom).map
         ((Stacks.ConormalSequenceTwoImmersions.pullbackIdIso Z).inv.app C) :=
-  congrArg (fun e => e.inv.app C)
-    (SheafOfModules.pullback_id_comp (φ := structureSheafHom (Scheme.Hom.toLRSHom f).toShHom))
+  modulePullbackComp_id_right_hom_app (Scheme.Hom.toLRSHom f).toShHom C
 
 /-- **A retraction transported along a natural isomorphism of functors.** If `a : A ⟶ B` is a
 morphism, `G a` followed by some `b` is an isomorphism `c`, and `F ≅ G`, then `F a` admits a
@@ -852,7 +852,8 @@ private theorem exists_stalkAb_firstArrowPullback_eq (j : Z ⟶ Y) [IsImmersion 
       Ideal.comap (Algebra.ofId R B) (RingHom.ker (algebraMap B C)) := by
     intro r hr
     rw [RingHom.mem_ker] at hr
-    rw [Ideal.mem_comap, RingHom.mem_ker, Algebra.ofId_apply, ← IsScalarTower.algebraMap_apply]
+    rw [Ideal.mem_comap, RingHom.mem_ker, Algebra.toRingHom_ofId,
+      ← IsScalarTower.algebraMap_apply]
     exact hr
   obtain ⟨V₀, hzV₀, s₀, hm0⟩ := exists_eq_germRegularClass i z m
   obtain ⟨eM, heMgerm, -⟩ := Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv

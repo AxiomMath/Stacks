@@ -42,7 +42,6 @@ immersion of smooth `Y`-schemes and hence Koszul-regular, whose conormal sheaf h
 theorem isLocalCompleteIntersectionMorphismOfRelativeDimension_affineSpace (Y : Scheme.{u})
     (n : ℕ) :
     IsLocalCompleteIntersectionMorphismOfRelativeDimension (𝔸(ULift.{u} (Fin n); Y) ↘ Y) n := by
-  have := Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver Y n
   have : Smooth (𝔸(ULift.{u} (Fin n); Y) ↘ Y) := SmoothOfRelativeDimension.smooth n _
   intro x
   let U : (𝔸(ULift.{u} (Fin n); Y)).Opens := ⊤

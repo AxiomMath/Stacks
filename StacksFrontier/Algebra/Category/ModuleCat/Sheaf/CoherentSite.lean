@@ -445,7 +445,17 @@ noncomputable def overOverEquivalence (U : C) (Z : Over U) :
     SheafOfModules.{t} (R.over Z.left) ≌ SheafOfModules.{t} ((R.over U).over Z) :=
   SheafOfModules.pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv Z)
     (S := (R.over U).over Z) (R := R.over Z.left) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, pushforwardIdHom_hom,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+      exact R.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, pushforwardIdHom_hom,
+        PresheafOfModules.pushforwardIdHom_app]
+      exact R.obj.map_id _)
 
 /-- Restricting `M` first to `U` and then to `Z` is restricting it to `Z.left`, read through
 `overOverEquivalence`. -/

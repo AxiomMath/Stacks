@@ -449,8 +449,7 @@ private theorem height_mvPolynomial_of_liesOver_isMaximal {R : Type*} [CommRing 
     exact (Ideal.LiesOver.over (P := m) (p := p)).le
   let e := (MvPolynomial.quotientEquivQuotientMvPolynomial
     (σ := Fin n) p).symm.toRingEquiv
-  have : (Q.map e).IsMaximal := Ideal.map_isMaximal_of_equiv e
-  have h := mvpoly_maximal_height (R ⧸ p) n (Q.map e) inferInstance
+  have h := mvpoly_maximal_height (R ⧸ p) n _ (Ideal.map_isMaximal_of_equiv e (p := Q))
   have hheight : Q.height = n := (RingEquiv.height_map e Q).symm.trans h
   exact (Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p m).trans
     (congrArg (fun h : ℕ∞ => p.height + h) hheight)
@@ -478,8 +477,8 @@ private theorem ringKrullDim_localization_mvPolynomial_quotient
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left.mpr hJ]
   have := isLocalization_atPrime_quotient m (Localization.AtPrime m) J Q hQcomap
   let e := (MvPolynomial.quotientEquivQuotientMvPolynomial (σ := Fin n) p).toRingEquiv
-  let N := Q.comap e
-  have hN : N.IsMaximal := Ideal.comap_isMaximal_of_surjective e e.surjective
+  let N := Q.comap (e : MvPolynomial (Fin n) (R ⧸ p) →+* _)
+  have hN : N.IsMaximal := Ideal.comap_isMaximal_of_equiv e
   have hNover : N.LiesOver (IsLocalRing.maximalIdeal (R ⧸ p)) := by
     constructor
     apply Ideal.IsMaximal.eq_of_le inferInstance Ideal.IsPrime.ne_top'
@@ -958,7 +957,7 @@ private theorem exists_mem_maximalIdeal_notMem_primes
     (Ideal.subset_union_prime_finite hs (⊥ : Ideal R) ⊥
       (fun p hp' _ _ => by
         have : p.IsPrime := hp p hp'
-        exact Ideal.comap_isPrime (algebraMap A R) p)).mp hcover
+        exact Ideal.comap_isPrime p (algebraMap A R))).mp hcover
   have hmp : maximalIdeal R ≤ p := by
     rw [← hm]
     exact Ideal.map_le_iff_le_comap.mpr hle
@@ -1534,7 +1533,7 @@ private theorem height_le_height_of_surjective_quotient_of_single_generator
   let K := RingHom.ker f.toRingHom
   let Q := q.comap f.toRingHom
   let p := q.comap (algebraMap R S)
-  have : Q.IsPrime := Ideal.comap_isPrime _ q
+  have : Q.IsPrime := Ideal.comap_isPrime q _
   have : K.IsPrime := RingHom.ker_isPrime _
   have hfcomp : f.toRingHom.comp (algebraMap R (Polynomial R)) = algebraMap R S :=
     RingHom.ext f.commutes

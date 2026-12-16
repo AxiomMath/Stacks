@@ -137,7 +137,8 @@ theorem isVariety_frobeniusTwist_of_isReduced
   let U : Over S := Over.mk f
   let T : Over S := (frobeniusTwist S p hchar).obj U
   let r := relativeFrobenius S p hchar U
-  have : IsIntegral T.left := (isIntegral_iff_irreducibleSpace_and_isReduced T.left).mpr
+  have : IsIntegral U.left := ‹IsVariety k f›.toIsIntegral
+  have hT : IsIntegral T.left := (isIntegral_iff_irreducibleSpace_and_isReduced T.left).mpr
     ⟨(IsHomeomorph.homeomorph r.left
         ((relativeFrobenius_universalHomeomorphism S p hchar U).universally_isHomeomorph
           _ _ _ IsPullback.of_id_snd)).irreducibleSpace_iff.mp
@@ -145,7 +146,7 @@ theorem isVariety_frobeniusTwist_of_isReduced
   have : IsSeparated T.hom := by dsimp [T, U, S]; infer_instance
   have : LocallyOfFiniteType T.hom := by dsimp [T, U, S]; infer_instance
   have : QuasiCompact T.hom := by dsimp [T, U, S]; infer_instance
-  exact {}
+  exact { toIsIntegral := hT }
 
 end AlgebraicGeometry
 

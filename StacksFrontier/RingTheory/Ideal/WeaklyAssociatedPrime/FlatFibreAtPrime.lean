@@ -158,7 +158,7 @@ theorem isAssociatedPrimeStacks_of_semilinearEquiv (e : A ≃+* B) (φ : X ≃+ 
   rw [← hx]
   ext b
   simp only [Submodule.mem_colon_span_singleton, Submodule.mem_bot, Ideal.mem_map_iff_of_surjective
-    _ e.surjective]
+    (e : A →+* B) e.surjective, RingHom.coe_coe]
   constructor
   · intro hb
     refine ⟨e.symm b, φ.injective ?_, by simp⟩
@@ -418,12 +418,8 @@ noncomputable def fibreQuotLinearEquiv :
 `S_𝔭 / 𝔭 S_𝔭` read through the identification `fibreAlgEquiv`. -/
 theorem map_fibreAlgEquiv_symm (q : Ideal S) :
     (((q.map (algebraMap S (Localization (primeComplImage S p)))).map
-        (Ideal.Quotient.mk (fibreIdeal S p))).map (fibreAlgEquiv p).symm.toRingEquiv)
+        (Ideal.Quotient.mk (fibreIdeal S p))).map (fibreAlgEquiv (S := S) p).symm.toRingEquiv)
       = Ideal.map (algebraMap S (p.Fiber S)) q := by
-  change (((q.map (algebraMap S (Localization (primeComplImage S p)))).map
-      (Ideal.Quotient.mk (fibreIdeal S p))).map
-        (fibreAlgEquiv p).symm.toRingEquiv.toRingHom)
-    = Ideal.map (algebraMap S (p.Fiber S)) q
   rw [Ideal.map_map, Ideal.map_map]
   congr 1
   ext s

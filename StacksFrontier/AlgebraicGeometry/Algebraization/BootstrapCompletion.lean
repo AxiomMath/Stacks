@@ -260,36 +260,35 @@ private theorem map_maximalIdeal_eq_of_quotientMap_surjective
 ring isomorphism is, the singleton being transported along the isomorphism. -/
 private theorem primesAbove_eq_singleton_of_ringEquiv
     {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S) (I m : Ideal R) (p : Ideal S)
-    (h : {r : Ideal S | r.IsPrime ∧ p ≤ r ∧ I.map e.toRingHom ≤ r} = {m.map e.toRingHom}) :
-    {r : Ideal R | r.IsPrime ∧ p.comap e.toRingHom ≤ r ∧ I ≤ r} = {m} := by
-  have hmapcomap (J : Ideal S) : (J.comap e.toRingHom).map e.toRingHom = J :=
+    (h : {r : Ideal S | r.IsPrime ∧ p ≤ r ∧ I.map (e : R →+* S) ≤ r} = {m.map (e : R →+* S)}) :
+    {r : Ideal R | r.IsPrime ∧ p.comap (e : R →+* S) ≤ r ∧ I ≤ r} = {m} := by
+  have hmapcomap (J : Ideal S) : (J.comap (e : R →+* S)).map (e : R →+* S) = J :=
     Ideal.map_comap_of_surjective _ e.surjective J
-  have hcomapmap (J : Ideal R) : (J.map e.toRingHom).comap e.toRingHom = J :=
+  have hcomapmap (J : Ideal R) : (J.map (e : R →+* S)).comap (e : R →+* S) = J :=
     Ideal.comap_map_of_bijective _ e.bijective
   ext r
   constructor
   · rintro ⟨hr, hp, hI⟩
-    have hmem : r.map e.toRingHom ∈
-        {r : Ideal S | r.IsPrime ∧ p ≤ r ∧ I.map e.toRingHom ≤ r} := by
+    have hmem : r.map (e : R →+* S) ∈
+        {r : Ideal S | r.IsPrime ∧ p ≤ r ∧ I.map (e : R →+* S) ≤ r} := by
       refine ⟨?_, ?_, Ideal.map_mono hI⟩
-      · change (r.map e).IsPrime
-        rw [← Ideal.comap_symm e]
+      · rw [← Ideal.comap_symm e]
         exact hr.comap _
-      · simpa only [hmapcomap] using Ideal.map_mono (f := e.toRingHom) hp
+      · simpa only [hmapcomap] using Ideal.map_mono (f := (e : R →+* S)) hp
     rw [h] at hmem
-    have heq := congrArg (Ideal.comap e.toRingHom) (Set.mem_singleton_iff.mp hmem)
+    have heq := congrArg (Ideal.comap (e : R →+* S)) (Set.mem_singleton_iff.mp hmem)
     simpa only [hcomapmap, Set.mem_singleton_iff] using heq
   · intro hr
     have : r = m := hr
     subst r
-    have hmem : m.map e.toRingHom ∈
-        {r : Ideal S | r.IsPrime ∧ p ≤ r ∧ I.map e.toRingHom ≤ r} := by
+    have hmem : m.map (e : R →+* S) ∈
+        {r : Ideal S | r.IsPrime ∧ p ≤ r ∧ I.map (e : R →+* S) ≤ r} := by
       rw [h]
       exact Set.mem_singleton _
     refine ⟨?_, ?_, ?_⟩
-    · simpa only [hcomapmap] using hmem.1.comap e.toRingHom
-    · simpa only [hcomapmap] using Ideal.comap_mono (f := e.toRingHom) hmem.2.1
-    · simpa only [hcomapmap] using Ideal.comap_mono (f := e.toRingHom) hmem.2.2
+    · simpa only [hcomapmap] using hmem.1.comap (e : R →+* S)
+    · simpa only [hcomapmap] using Ideal.comap_mono (f := (e : R →+* S)) hmem.2.1
+    · simpa only [hcomapmap] using Ideal.comap_mono (f := (e : R →+* S)) hmem.2.2
 
 /-! ### The completed situation -/
 
@@ -511,7 +510,8 @@ public theorem completedLocalDepth_adicCompletion (S : BootstrapSituation.{u, v,
         simpa only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply S.A R₀ C₀,
           ← IsScalarTower.algebraMap_apply S.A R₀ R₁,
           ← IsScalarTower.algebraMap_apply S.A R₁ C₁] using h)
-  have hmapI : (I₀.map (algebraMap R₀ C₀)).map eC.toRingHom = I₁.map (algebraMap R₁ C₁) := by
+  have hmapI : (I₀.map (algebraMap R₀ C₀)).map (eC : C₀ →+* C₁) =
+      I₁.map (algebraMap R₁ C₁) := by
     rw [Ideal.map_map]
     change I₀.map (fc.comp (algebraMap R₀ C₀)) = _
     rw [hfccomp, ← Ideal.map_map, hIeq]
@@ -520,7 +520,7 @@ public theorem completedLocalDepth_adicCompletion (S : BootstrapSituation.{u, v,
     exact Ideal.map_mono hI₀
   have hmax : (maximalIdeal R₀).map (algebraMap R₀ R₁) = maximalIdeal R₁ :=
     map_maximalIdeal_eq_of_quotientMap_surjective I₀ hImax I₁ hIeq hquot.surjective
-  have hmapm : ((maximalIdeal R₀).map (algebraMap R₀ C₀)).map eC.toRingHom =
+  have hmapm : ((maximalIdeal R₀).map (algebraMap R₀ C₀)).map (eC : C₀ →+* C₁) =
       (maximalIdeal R₁).map (algebraMap R₁ C₁) := by
     rw [Ideal.map_map]
     change (maximalIdeal R₀).map (fc.comp (algebraMap R₀ C₀)) = _
@@ -538,7 +538,7 @@ public theorem completedLocalDepth_adicCompletion (S : BootstrapSituation.{u, v,
         (isBaseChange_adicCompletion I₁ M₁)
   dsimp only
   intro p hp hprimes
-  let p₀ : PrimeSpectrum C₀ := PrimeSpectrum.comap eC.toRingHom p
+  let p₀ : PrimeSpectrum C₀ := PrimeSpectrum.comap (eC : C₀ →+* C₁) p
   have hp₀ : ¬ I₀.map (algebraMap R₀ C₀) ≤ p₀.asIdeal := by
     intro h
     apply hp

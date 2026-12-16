@@ -34,7 +34,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **Euler products multiply** when the local factors do. -/
 public theorem EulerSystem.eulerProduct_eq_mul {Λ : Type*} [CommRing Λ] {ι : Type*}

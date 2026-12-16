@@ -97,8 +97,8 @@ theorem tmul_one_eq_zero_of_forall_algebraMap_eq_zero [Module.Projective A M] (B
   rw [← hs m, Finsupp.linearCombination_apply, Finsupp.sum, TensorProduct.tmul_sum]
   refine Finset.sum_eq_zero fun y _ ↦ ?_
   have hy : algebraMap A B (s m y) = 0 := by
-    have := h (Finsupp.lapply y ∘ₗ s)
-    rwa [LinearMap.comp_apply, Finsupp.lapply_apply] at this
+    have := h (FunLike.evalLinearMap A (M →₀ A) y ∘ₗ s)
+    rwa [LinearMap.comp_apply, FunLike.evalLinearMap_apply] at this
   calc (1 : B) ⊗ₜ[A] (s m y • (id y : M))
       = (s m y • (1 : B)) ⊗ₜ[A] (id y : M) := (TensorProduct.smul_tmul _ _ _).symm
     _ = (0 : B) ⊗ₜ[A] (id y : M) := by rw [← Algebra.algebraMap_eq_smul_one, hy]

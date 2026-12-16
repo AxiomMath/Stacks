@@ -273,8 +273,7 @@ def quotPowAdicEquiv (hJ : J.FG) (n : ℕ) :
 in `R/Jⁿ`. -/
 theorem quotPowAdicEquiv_mk (hJ : J.FG) (n : ℕ) (x : AdicCompletion J R) :
     quotPowAdicEquiv J hJ n (Ideal.Quotient.mk _ x) = AdicCompletion.evalₐ J n x := by
-  simp only [quotPowAdicEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
-    RingHom.quotientKerEquivOfSurjective_apply_mk]
+  simp only [quotPowAdicEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk]
   rfl
 
 /-- The inverse of `quotPowAdicEquiv` sends the class of `a ∈ R` modulo `Jⁿ` to the class of its
@@ -306,7 +305,7 @@ theorem exists_notMem_evalₐ_eq_mk (hJ : J.FG) [p.IsPrime] (hJp : J ≤ p) (n :
     simpa using (adicPrimeOver J hJp).asIdeal.add_mem h1
       ((algebraMap_mem_adicPrimeOver_iff J hJp a).2 hap)
   · have hker : x - algebraMap R (AdicCompletion J R) a ∈
-        RingHom.ker (AdicCompletion.evalₐ J n).toRingHom := by
+        RingHom.ker (AdicCompletion.evalₐ J n : AdicCompletion J R →+* R ⧸ J ^ n) := by
       rw [AdicCompletion.ker_evalₐ_eq_map_pow J hJ n]
       exact Ideal.map_mono (Ideal.pow_le_pow_right (le_max_left n 1)) ha
     rw [RingHom.mem_ker, map_sub, sub_eq_zero] at hker
@@ -504,9 +503,11 @@ filtration on the two sides, the stage being the kernel of the level-`n` evaluat
 theorem mem_ker_evalₐ_adicCompletionLocalizationAlgEquiv (n : ℕ)
     (x : AdicCompletion (J.map (algebraMap R Rp)) Rp) :
     adicCompletionLocalizationAlgEquiv J hJ hJp Rp Rq x ∈
-        RingHom.ker (AdicCompletion.evalₐ (J.map (algebraMap R Rq)) n) ↔
-      x ∈ RingHom.ker (AdicCompletion.evalₐ (J.map (algebraMap R Rp)) n) := by
-  rw [RingHom.mem_ker, RingHom.mem_ker,
+        RingHom.ker (AdicCompletion.evalₐ (J.map (algebraMap R Rq)) n :
+          AdicCompletion (J.map (algebraMap R Rq)) Rq →+* Rq ⧸ J.map (algebraMap R Rq) ^ n) ↔
+      x ∈ RingHom.ker (AdicCompletion.evalₐ (J.map (algebraMap R Rp)) n :
+          AdicCompletion (J.map (algebraMap R Rp)) Rp →+* Rp ⧸ J.map (algebraMap R Rp) ^ n) := by
+  rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe,
     evalₐ_adicCompletionLocalizationAlgEquiv J hJ hJp Rp Rq n x]
   exact map_eq_zero_iff _ (levelRingEquivPow J hJ hJp Rp Rq n).injective
 

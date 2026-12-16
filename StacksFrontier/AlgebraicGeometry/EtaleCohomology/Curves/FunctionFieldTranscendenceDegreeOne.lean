@@ -49,6 +49,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The function field of a curve has transcendence degree one over the base field.** This is
 `AlgebraicGeometry.trdeg_residueField_genericPoint_eq_one` carried across
 `AlgebraicGeometry.genericResidueEquiv`, which on an integral scheme identifies the function

@@ -35,6 +35,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- A generic-point datum whose point is the generic point of the target induces a `k`-algebra map
 from the function field of the target to that of the source. -/
 private noncomputable def fieldHomOfGenericPointLocalMap {k : Type u} [Field k]

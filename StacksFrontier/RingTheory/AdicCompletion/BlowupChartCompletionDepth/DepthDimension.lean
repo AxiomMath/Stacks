@@ -395,7 +395,9 @@ section Fibre
 variable (p' : Ideal (affineBlowupChartCompletion I f Q)) [p'.IsPrime]
 
 /-- The image of `𝔭'` under `(A[I/f]_Q)^∧ ≅ T^∧` is prime. -/
-instance : (p'.map (completionEquiv I f Q)).IsPrime := Ideal.map_isPrime_of_equiv _
+instance : (p'.map (completionEquiv I f Q :
+    affineBlowupChartCompletion I f Q →+* AdicCompletion (ideal I f Q) (Loc I f Q))).IsPrime :=
+  Ideal.map_isPrime_of_equiv _
 
 omit [p'.IsPrime] in
 /-- The contraction of `𝔭'` to `(A_𝔮)^∧` is its contraction through `T`. -/

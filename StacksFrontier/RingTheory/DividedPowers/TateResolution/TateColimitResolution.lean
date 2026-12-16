@@ -127,7 +127,7 @@ and carrying the zero differential, with the kernel of `φ` as the family of deg
 be killed by the variables of degree one. -/
 public noncomputable abbrev resolutionBase : TateStageData.{u, max v w} R 0 :=
   tateBase (R := R) (resolutionCoefficientRing R S σ)
-    (RingHom.ker (resolutionPresentation φ))
+    (RingHom.ker (RingHomClass.toRingHom (resolutionPresentation φ)))
 
 /-- **The carrier of Tate's resolution of `φ`**: the colimit of the tower over the base. -/
 public noncomputable abbrev resolutionAlgebra : GradedDPAlgebra.{u, max u v w} R :=
@@ -206,7 +206,8 @@ the tower adds anything in degree zero, and the base has nothing in positive deg
 public theorem mem_resolutionAlgebra_grade_zero_iff (a : (resolutionAlgebra φ).carrier) :
     a ∈ (resolutionAlgebra φ).grade 0 ↔ ∃ p : MvPolynomial σ R, resolutionCoefficient φ p = a := by
   refine (mem_tateColimit_grade_zero_iff (R := R) (resolutionCoefficientRing R S σ)
-    (RingHom.ker (resolutionPresentation φ)) a).trans ⟨fun hy => ?_, fun hy => ?_⟩
+    (RingHom.ker (RingHomClass.toRingHom (resolutionPresentation φ))) a).trans
+      ⟨fun hy => ?_, fun hy => ?_⟩
   · obtain ⟨q, hq⟩ := hy
     exact ⟨_, (resolutionCoefficient_equiv φ q).trans hq⟩
   · obtain ⟨p, hp⟩ := hy
@@ -529,8 +530,8 @@ public noncomputable def tateResolution (φ : MvPolynomial σ R →ₐ[R] S)
       rw [← hp] at haug
       exact haug
     obtain ⟨j, hj⟩ := exists_tateBase_cycle_eq.{u, max v w} (R := R)
-      (resolutionCoefficientRing R S σ) (RingHom.ker (resolutionPresentation φ))
-      (RingHom.mem_ker.2 hker)
+      (resolutionCoefficientRing R S σ)
+      (RingHom.ker (RingHomClass.toRingHom (resolutionPresentation φ))) (RingHom.mem_ker.2 hker)
     obtain ⟨b, hb, hdb⟩ :=
       exists_tateColimitDifferential_boundary_of_base (resolutionBase φ) j
     refine ⟨b, hb, ?_⟩

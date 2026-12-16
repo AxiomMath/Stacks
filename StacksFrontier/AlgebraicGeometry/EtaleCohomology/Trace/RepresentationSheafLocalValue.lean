@@ -95,7 +95,7 @@ section Trivialization
 
 variable {X : Scheme.{u}} (Λ : Type) [Ring Λ]
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Sheafification of presheaves of `Λ`-modules on Mathlib's small étale site, at the module
 universe `u + 1`. -/

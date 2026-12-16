@@ -94,11 +94,6 @@ theorem essentiallySmall_prod :
     ⟨fun _ _ ↦ small_max.{max u t, v} _⟩
   essentiallySmall_of_small_of_locallySmall _
 
-/-- `C` is locally small in any universe containing the universe of its morphisms. Not an
-instance, for the same reason as `essentiallySmall_prod`. -/
-theorem locallySmall_base : LocallySmall.{max u v t} C :=
-  ⟨fun _ _ ↦ small_max.{max u t, v} _⟩
-
 variable (O : Sheaf J RingCat.{r})
 
 /-- The sheaf of rings on `Δ × C` attached to the constant simplicial sheaf of rings on `O` *is*
@@ -152,7 +147,7 @@ small in the universe of the module sections. -/
 instance moduleInverseImage_isRightAdjoint :
     (moduleInverseImage.{w} J O).IsRightAdjoint :=
   have := essentiallySmall_prod.{max r w, v, u} (C := C)
-  have := locallySmall_base.{max r w, v, u} (C := C)
+  have := locallySmall_max.{max u r w, v, u} (C := C)
   have := small_projectionRingSheaf_obj.{w} J O
   have := small_ringSheaf_obj.{w} J O
   have : (PresheafOfModules.pushforward.{max u v r w}

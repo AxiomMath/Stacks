@@ -325,7 +325,7 @@ public theorem exists_fg_ideal_forall_chartFreeOfRank [IsAffine X] [IsAffine S] 
           ChartFreeOfRank f F (CommRingCat.of (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a))
             (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a)))
             (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a) (f.appTop.hom a)) r
-            (Ideal.map Algebra.TensorProduct.includeRight q') := by
+            (Ideal.map (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) q') := by
   let : Module Γ(S, ⊤) M := Module.compHom M (algebraMap Γ(S, ⊤) Γ(X, ⊤))
   have : IsScalarTower Γ(S, ⊤) Γ(X, ⊤) M :=
     ⟨fun x y z ↦ by rw [Algebra.smul_def]; exact mul_smul _ _ _⟩

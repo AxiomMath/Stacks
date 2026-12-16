@@ -280,6 +280,7 @@ theorem toSheafify_comp_sheafEquivSheafificationCompatibility_hom_app
     simp only [adjS, Functor.IsDenseSubsite.sheafifyAdjunctionOfIsEquivalence,
       Adjunction.mkOfHomEquiv_unit_app, Functor.IsDenseSubsite.sheafifyHomEquivOfIsEquivalence]
     refine ((Functor.IsCoverDense.restrictHomEquivHom (G := G)).left_inv _).trans ?_
+    simp only [Equiv.toFun_as_coe]
     rw [Adjunction.homEquiv_unit, sheafificationAdjunction_unit_app]
     congr 1
   have hsEC : ((Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility J K G

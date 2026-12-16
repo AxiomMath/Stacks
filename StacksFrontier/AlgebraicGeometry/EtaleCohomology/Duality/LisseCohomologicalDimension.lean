@@ -45,7 +45,7 @@ universe w v' u' u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- On a sheaf of `ℤ/n`-modules, `a • 𝟙` only depends on `a` modulo `n`. -/
 theorem nsmul_id_sheaf_zmod_eq {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}

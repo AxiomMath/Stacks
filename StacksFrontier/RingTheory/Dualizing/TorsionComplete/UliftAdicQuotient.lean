@@ -51,7 +51,7 @@ private theorem comap_uliftRingEquiv_eq_map (A : Type u) [CommRing A] (I : Ideal
     I.comap (ULift.ringEquiv.{u, u} (R := A)).toRingHom =
       Ideal.map (ULift.ringEquiv.{u, u} (R := A)).symm.toRingHom I := by
   rw [RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe, Ideal.map_comap_of_equiv,
-    RingEquiv.symm_symm, Ideal.comap_coe]
+    RingEquiv.symm_symm]
 
 /-- Contraction along the universe-lift ring equivalence commutes with powers. -/
 private theorem comap_uliftRingEquiv_pow (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) :
@@ -64,8 +64,8 @@ ring equivalence of its ring. -/
 theorem fg_comap_uliftRingEquiv (A : Type u) [CommRing A] {I : Ideal A} (hI : I.FG) :
     (I.comap (ULift.ringEquiv.{u, u} (R := A)).toRingHom).FG := by
   obtain ⟨r, f, hf⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hI
-  rw [NoetherianAdicCompletion.comap_uliftRingEquiv_eq_span f I hf]
-  exact Submodule.fg_span (Set.finite_range _)
+  exact NoetherianAdicCompletion.comap_uliftRingEquiv_eq_span f I hf ▸
+    Submodule.fg_span (Set.finite_range _)
 
 /-- An element of a module, read as an element of its universe lift over the lifted ring. This
 is `ULift.up`, but with the target written as the carrier of the lifted module, which is what

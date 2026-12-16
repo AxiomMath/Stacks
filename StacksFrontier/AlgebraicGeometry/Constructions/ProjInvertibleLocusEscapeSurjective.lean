@@ -253,10 +253,10 @@ public theorem coverAlgHom_injective : Function.Injective (coverAlgHom E) := by
     rw [MvPolynomial.coeff_sum]
     simp_rw [coverAlgHom_monomial, MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single d
-      (fun b _ hb => ite_eq_right_iff.mpr fun h => absurd (scaleExponent_injective E h) hb)
+      (fun b _ hb => ite_eq_right_iff.mpr fun h => absurd (scaleExponent_injective E h).symm hb)
       (fun hd => by simp [MvPolynomial.notMem_support_iff.mp hd])]
     simp
-  rw [← hcoeff, hp, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Finsupp.zero_apply]
+  rw [← hcoeff, hp, AddMonoidAlgebra.coeff_zero, _root_.zero_apply, _root_.zero_apply]
 
 /-- `k[X₀, X₁, X₂]` is integral over `S` through the substitution `A ↦ X₀`, `B ↦ X₁²`,
 `C ↦ X₂³`: each `Xᵢ` is a root of the monic polynomial `T^{wᵢ} - φ(xᵢ)`. -/

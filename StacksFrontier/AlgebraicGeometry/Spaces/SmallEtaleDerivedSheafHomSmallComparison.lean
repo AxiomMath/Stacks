@@ -137,30 +137,44 @@ def smallEtaleRingSheafModelMap :
 `smallEtaleModelEquivalence : model ≌ small étale site`, read with the identity of the model ring
 as structure map `𝒪_model ⟶ e_* 𝒪_X` and the counit `modelSharp` as structure map
 `𝒪_X ⟶ (e⁻¹)_* 𝒪_model`: these are the data of
-`AlgebraicGeometry.Space.modulesEquivModelModules`. -/
+`AlgebraicGeometry.Space.modulesEquivModelModules`. It is stated in the form taken by Mathlib's
+`SheafOfModules.pushforwardPushforwardEquivalence`: an equation of morphisms of sheaves of rings
+through `SheafOfModules.pushforwardIdHom` and `SheafOfModules.pushforwardCompHom`. -/
 theorem smallEtaleModel_compat₁ :
-    Functor.whiskerRight (NatTrans.op (smallEtaleModelRingedSiteEquivalence B S hS X).counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X.obj X.property).O).obj =
-      (smallEtaleRingSheafModelMap B S hS X).hom ≫
-        (smallEtaleModelRingedSiteEquivalence B S hS X).inverse.op.whiskerLeft
-          (smallEtaleModelRingSheafMap B S hS X).hom := by
+    haveI := Functor.isContinuous_comp (smallEtaleModelRingedSiteEquivalence B S hS X).inverse
+      (smallEtaleModelRingedSiteEquivalence B S hS X).functor
+      (smallEtaleRingedSite B S hS X.obj X.property).J
+      (smallEtaleModelRingedSite B S hS X.obj X.property).J
+      (smallEtaleRingedSite B S hS X.obj X.property).J
+    SheafOfModules.pushforwardIdHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+        (smallEtaleModelRingedSiteEquivalence B S hS X).counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf
+            (smallEtaleRingedSite B S hS X.obj X.property).O) =
+      SheafOfModules.pushforwardCompHom (smallEtaleRingSheafModelMap B S hS X)
+        (smallEtaleModelRingSheafMap B S hS X) := by
   rfl
 
 /-- The second compatibility of the structure maps of the model equivalence; see
 `AlgebraicGeometry.Space.smallEtaleModel_compat₁`. -/
 theorem smallEtaleModel_compat₂ :
-    (smallEtaleModelRingSheafMap B S hS X).hom ≫
-        (smallEtaleModelRingedSiteEquivalence B S hS X).functor.op.whiskerLeft
-          (smallEtaleRingSheafModelMap B S hS X).hom ≫
-        Functor.whiskerRight (NatTrans.op (smallEtaleModelRingedSiteEquivalence B S hS X).unit)
+    haveI := Functor.isContinuous_comp (smallEtaleModelRingedSiteEquivalence B S hS X).functor
+      (smallEtaleModelRingedSiteEquivalence B S hS X).inverse
+      (smallEtaleModelRingedSite B S hS X.obj X.property).J
+      (smallEtaleRingedSite B S hS X.obj X.property).J
+      (smallEtaleModelRingedSite B S hS X.obj X.property).J
+    SheafOfModules.pushforwardCompHom (smallEtaleModelRingSheafMap B S hS X)
+        (smallEtaleRingSheafModelMap B S hS X) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+        (smallEtaleModelRingedSiteEquivalence B S hS X).unit _ _ _).app
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleModelRingedSite B S hS X.obj X.property).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleModelRingedSite B S hS X.obj X.property).O).obj := by
-  ext A : 2
-  change 𝟙 _ ≫ (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite B S hS X.obj X.property).O).obj.map _ ≫
+            (smallEtaleModelRingedSite B S hS X.obj X.property).O) =
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf
+        (smallEtaleModelRingedSite B S hS X.obj X.property).O) := by
+  ext A : 3
+  change (𝟙 _ ≫ (Stacks.SheafOfModules.Tensor.ringSheaf
+    (smallEtaleRingedSite B S hS X.obj X.property).O).obj.map _) ≫
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O).obj.map _ =
     𝟙 _

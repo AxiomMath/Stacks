@@ -99,7 +99,7 @@ public theorem exists_isContractionOfExceptionalCurve_isSteinFactorization
   ⟨f.normalization, f.toNormalization, f.fromNormalization,
     Scheme.Hom.toNormalization_fromNormalization f,
     Stacks.SteinFactorization.isIso_c_toNormalization_of_isProper f,
-    Stacks.SteinFactorization.isIntegralHom_fromNormalization f,
+    Scheme.Hom.instIsIntegralHomFromNormalization f,
     isContractionOfExceptionalCurve_toNormalization hE f y hmaps hqf⟩
 
 end AlgebraicGeometry

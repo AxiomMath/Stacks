@@ -176,7 +176,7 @@ theorem sum_filter_isFirstNonneg (x : (Fin (n + 1) → ℤ) →₀ R)
     (hx : ∀ e ∈ x.support, ∃ i, 0 ≤ e i) :
     ∑ i : Fin (n + 1), Finsupp.filter (fun e => IsFirstNonneg e i) x = x := by
   refine Finsupp.ext fun e => ?_
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   by_cases hx0 : x e = 0
   · refine (Finset.sum_eq_zero fun i _ => ?_).trans hx0.symm
     by_cases hi : IsFirstNonneg e i

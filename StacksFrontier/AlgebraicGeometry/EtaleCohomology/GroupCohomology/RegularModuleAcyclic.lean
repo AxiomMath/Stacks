@@ -114,13 +114,13 @@ theorem normalBasis_repr_smul (σ : Gal(L'/L)) (x : L') (f : Gal(L'/L)) :
   have hmap : ∀ i : Gal(L'/L), σ (IsGalois.normalBasis L L' i)
       = IsGalois.normalBasis L L' (σ * i) := fun i ↦ by
     rw [IsGalois.normalBasis_apply i, IsGalois.normalBasis_apply (σ * i), AlgEquiv.mul_apply]
-  have key : (Finsupp.lapply f).comp
+  have key : (FunLike.evalLinearMap L (Gal(L'/L) →₀ L) f).comp
         (((IsGalois.normalBasis L L').repr : L' →ₗ[L] (Gal(L'/L) →₀ L)).comp
           (σ.toLinearEquiv : L' →ₗ[L] L'))
-      = (Finsupp.lapply (σ⁻¹ * f)).comp
+      = (FunLike.evalLinearMap L (Gal(L'/L) →₀ L) (σ⁻¹ * f)).comp
           ((IsGalois.normalBasis L L').repr : L' →ₗ[L] (Gal(L'/L) →₀ L)) :=
     (IsGalois.normalBasis L L').ext fun i ↦ by
-      simp [hmap, Finsupp.single_apply, eq_inv_mul_iff_mul_eq]
+      simp [hmap, Finsupp.single_apply, inv_mul_eq_iff_eq_mul]
   exact LinearMap.congr_fun key x
 
 /-- **The additive group of a finite Galois extension is the regular module.** Under the normal

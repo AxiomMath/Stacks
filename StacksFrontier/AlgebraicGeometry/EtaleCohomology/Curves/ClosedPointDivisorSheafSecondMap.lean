@@ -348,6 +348,10 @@ theorem exists_etaleGenericFibreOrdOfPoint_eq_and_forall_eq_zero (U : X.Etale)
 
 end Section
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **A point of a scheme étale over a curve has codimension one unless it lies over the generic
 point of the curve.** An étale morphism preserves codimension by
 `AlgebraicGeometry.coheight_eq_of_etale`, and every point of a curve other than its generic point

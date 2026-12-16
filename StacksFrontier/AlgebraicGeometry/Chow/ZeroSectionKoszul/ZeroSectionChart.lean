@@ -527,16 +527,15 @@ theorem ker_sectionHom_completionSnd {U : X.Opens} (hU : IsAffineOpen U) {r : �
         (completionAlgebra E).sectionRing U →+*
           (schemeSheafGradedAlgebra (Stacks.Ample.unitModule X)
             (Stacks.Chow.bundlePieces (Stacks.Ample.unitModule X))).sectionRing U) =
-      (RingHom.ker (SymPow.symAlgMap f).toRingHom).comap e₁ := by
+      (RingHom.ker (RingHomClass.toRingHom (SymPow.symAlgMap f))).comap
+        (RingHomClass.toRingHom e₁) := by
     ext x
     rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker]
     refine ⟨fun h => by simpa using congrArg e₂ ((hcomp x).symm.trans h), fun h => ?_⟩
     change SymPow.symAlgMap f (e₁ x) = 0 at h
     exact (hcomp x).trans (by rw [h, map_zero])
-  rw [hker]
-  have hk := Stacks.Chow.GenuineChern.ker_symAlgMap_eq_span f hf
-  change (RingHom.ker (SymPow.symAlgMap f)).comap e₁ = _
-  rw [hk, hspan, ← Ideal.map_symm, Ideal.map_span, ← Set.range_comp]
+  rw [hker, Stacks.Chow.GenuineChern.ker_symAlgMap_eq_span f hf, hspan, ← Ideal.map_symm,
+    Ideal.map_span, ← Set.range_comp]
   congr 1
   refine congrArg Set.range (funext fun j => ?_)
   refine (RingEquiv.symm_apply_eq _).2 ?_

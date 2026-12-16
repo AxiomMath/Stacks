@@ -88,8 +88,6 @@ public theorem numberOfBranches_eq_encard_normalizationFiber
     ksep).2.2.2 (finite_minimalPrimes_stalk X hX x)
   let S := normalizationPushforwardStalk X hX x
   let : Algebra A S := normalizationPushforwardStalkAlgebra X hX x
-  let : Algebra A (FractionRing (A ⧸ nilradical A)) :=
-    (reductionFractionRingHom A).toAlgebra
   let eNorm := normalizationStalkAlgEquivIntegralClosureFractionRing X hX x
   let B := integralClosure A (FractionRing (A ⧸ nilradical A))
   obtain ⟨fiberEquiv, _⟩ := normalizationFiberEquivMaximalSpectrum X hX x
@@ -126,8 +124,6 @@ public theorem numberOfGeometricBranches_eq_card_sigma_sepDegree_normalization
     (SeparableClosure (IsLocalRing.ResidueField A))).2.2.2 (finite_minimalPrimes_stalk X hX x)
   let : Algebra A (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  let : Algebra A (FractionRing (A ⧸ nilradical A)) :=
-    (reductionFractionRingHom A).toAlgebra
   let C := integralClosure A (FractionRing (A ⧸ nilradical A))
   let eNorm := normalizationStalkAlgEquivIntegralClosureFractionRing X hX x
   obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x

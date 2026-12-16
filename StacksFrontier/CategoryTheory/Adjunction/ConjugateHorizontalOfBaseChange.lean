@@ -137,7 +137,7 @@ theorem conjugate_paste_of_map_comp (W : B₂)
     rw [conjugateEquiv_counit_comp adjf adjf₂ ag₃ ah₃ e₃.hom W]
     have n2 := adjf.counit.naturality ((conjugateEquiv (ah₁.comp ah₂) ah₃ γB.inv).app W)
     simp only [Functor.comp_map, Functor.id_map] at n2
-    erw [reassoc_of% (e₃.hom.naturality (Rf.map _)),
+    rw [reassoc_of% (e₃.hom.naturality (Rf.map _)),
       ← Functor.map_comp_assoc, n2, Functor.map_comp, Category.assoc]
     have hc := conjugateEquiv_counit (ah₁.comp ah₂) ah₃ γB.inv W
     simp only [Adjunction.comp_counit_app] at hc
@@ -176,7 +176,7 @@ theorem conjugate_paste_of_map_comp (W : B₂)
     -- `PF₂` in counit form
     rw [conjugateEquiv_counit_comp adjf₁ adjf₂ ag₂ ah₂ e₂.hom W]
     -- `e₂` past `Lg₁ PF₁ ≫ εg₁`
-    erw [reassoc_of% (e₂.hom.naturality (ag₁.counit.app (Rf₁.obj (Rh₂.obj W)))),
+    rw [reassoc_of% (e₂.hom.naturality (ag₁.counit.app (Rf₁.obj (Rh₂.obj W)))),
       reassoc_of% (e₂.hom.naturality (Lg₁.map ((conjugateEquiv (adjf.comp ah₁) (ag₁.comp adjf₁)
         e₁.hom).app (Rh₂.obj W))))]
     -- `PF₁` in counit form, under `Lh₂`

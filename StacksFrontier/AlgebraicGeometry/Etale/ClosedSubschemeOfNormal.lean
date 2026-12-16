@@ -146,14 +146,13 @@ private noncomputable def affine_pushout_equiv_of_quotient_etale_lift
     (hker : RingHom.ker (ψ : C →+* B) =
       (RingHom.ker (algebraMap R A)).map (algebraMap R C)) :
     (A ⊗[R] C) ≃ₐ[R] B := by
-  let I := RingHom.ker (Algebra.ofId R A)
+  let I := RingHom.ker (Algebra.ofId R A : R →+* A)
   have hI : I = RingHom.ker (algebraMap R A) := by
     ext r
     simp only [RingHom.mem_ker]
     change (Algebra.ofId R A) r = 0 ↔ algebraMap R A r = 0
     rfl
-  have hker' : RingHom.ker ψ = I.map (algebraMap R C) := by
-    change RingHom.ker (ψ : C →+* B) = I.map (algebraMap R C)
+  have hker' : RingHom.ker (ψ : C →+* B) = I.map (algebraMap R C) := by
     rw [hker, ← hI]
   let eA : (R ⧸ I) ≃ₐ[R] A :=
     Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId R A)
@@ -163,10 +162,10 @@ private noncomputable def affine_pushout_equiv_of_quotient_etale_lift
       (Algebra.TensorProduct.map eA.toAlgHom (AlgHom.id R C))
       (Algebra.TensorProduct.map_bijective eA.bijective (Equiv.refl C).bijective)
   let eReduce := (tensorQuotientAlgEquiv R I C).restrictScalars R
-  let eKer : (C ⧸ RingHom.ker ψ) ≃ₐ[R]
+  let eKer : (C ⧸ RingHom.ker (ψ : C →+* B)) ≃ₐ[R]
       (C ⧸ I.map (algebraMap R C)) :=
     Ideal.quotientEquivAlgOfEq R hker'
-  let eψ : (C ⧸ RingHom.ker ψ) ≃ₐ[R] B :=
+  let eψ : (C ⧸ RingHom.ker (ψ : C →+* B)) ≃ₐ[R] B :=
     Ideal.quotientKerAlgEquivOfSurjective (f := ψ) hψ
   exact eTensor.symm.trans (eReduce.trans (eKer.symm.trans eψ))
 

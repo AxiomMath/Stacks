@@ -220,6 +220,10 @@ private theorem residueField_algebraic_of_closed_point
   have : Module.Finite k (Y.residueField y) := finite_of_finite_type_of_isJacobsonRing _ _
   exact Algebra.IsAlgebraic.of_finite k (Y.residueField y)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- A morphism of curves over a field whose residue-field extension at the generic point of the
 source is finite takes that generic point to the generic point of the target. -/
 private theorem genericPoint_map_of_finiteResidueExtension

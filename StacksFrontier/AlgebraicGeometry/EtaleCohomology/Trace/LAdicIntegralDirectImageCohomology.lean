@@ -71,7 +71,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-! ### `RΓ_c` and `Hⁱ_c` along an integral morphism of compactifications, as functors -/
 

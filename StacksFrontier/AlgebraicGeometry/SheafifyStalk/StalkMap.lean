@@ -116,7 +116,6 @@ section Presheaves
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable (C : Type u) [Category.{v} C] [HasColimits.{v} C] {X Y : TopCat.{v}}
 
@@ -240,7 +239,6 @@ section SheafPullback
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable {X Y : TopCat.{v}} (A : Type u) [Category.{v} A] {FA : A → A → Type*} {CA : A → Type v}
 variable [∀ P Q, FunLike (FA P Q) (CA P) (CA Q)] [ConcreteCategory.{v} A FA] [HasColimits A]
@@ -316,7 +314,6 @@ section Schemes
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable {T S : Scheme.{u}} (g : T ⟶ S)
 

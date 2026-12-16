@@ -108,19 +108,6 @@ theorem singleton_mem_toPretopology_of_factorsThrough (T : GrothendieckTopology 
   rintro Y _ ⟨i⟩
   exact ⟨_, (g i).left, W.hom, Presieve.singleton_self _, Over.w (g i)⟩
 
-omit [HasPullbacks C] in
-/-- A one-element family of arrows generates the same presieve as the single arrow, at any
-universe level for the index type. -/
-theorem ofArrows_pUnit' {X Y : C} (h : Y ⟶ X) :
-    Presieve.ofArrows (fun _ : PUnit.{w + 1} ↦ Y) (fun _ ↦ h) = Presieve.singleton h := by
-  funext Z
-  ext k
-  constructor
-  · rintro ⟨_⟩
-    exact Presieve.singleton_self _
-  · rintro ⟨⟩
-    exact Presieve.ofArrows.mk PUnit.unit
-
 /-- In a hypercovering whose terms have disjoint unions, the disjoint union of the degree `n` term
 alone covers `X`. -/
 private theorem singleton_mem_toPretopology_of_isHypercovering (T : GrothendieckTopology C)
@@ -140,7 +127,7 @@ private theorem exists_finite_cover_of_singleton (J : Pretopology C) (B : Set C)
       Finite I ∧ (∀ i, V i ∈ B) ∧ Presieve.ofArrows V f ∈ J Y := by
   obtain ⟨V, f, hV, hf⟩ := h Y
   exact ⟨PUnit.{w + 1}, fun _ ↦ V, fun _ ↦ f, inferInstance, fun _ ↦ hV,
-    (ofArrows_pUnit'.{w} f).symm ▸ hf⟩
+    (Presieve.ofArrows_pUnit.{w} f).symm ▸ hf⟩
 
 /-- Run a construction for the objects of `B := {V | V ∈ P ∧ weakly contractible}` on a
 one-element covering by objects of `B`, and split the membership in `B`. -/

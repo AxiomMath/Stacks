@@ -37,6 +37,10 @@ namespace AlgebraicGeometry
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- Let `ℰ` be finite locally free of rank `n` and `ℱ` coherent on a proper curve over a field.
 Assume the dévissage principle `hdev` for coherent modules, and finite dimensionality of the
 cohomology over `k` of `𝒪_X` (`hunit`) and of every coherent module supported in a proper closed

@@ -91,8 +91,8 @@ theorem exists_point_of_isMaximal (m : Ideal (chartRing V)) [m.IsMaximal] :
   have hker : RingHom.ker ev = m := by
     ext x
     rw [RingHom.mem_ker]
-    simp only [ev, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      map_eq_zero_iff _ e.injective, Ideal.Quotient.eq_zero_iff_mem]
+    simp only [ev, RingHom.comp_apply, RingEquiv.coe_toRingHom, map_eq_zero_iff _ e.injective,
+      Ideal.Quotient.eq_zero_iff_mem]
   let z : Spec (.of k) ⟶ A.left := Spec.map (CommRingCat.ofHom ev) ≫ hV.fromSpec
   have hzV : z ⁻¹ᵁ V = ⊤ := by
     exact top_unique fun x _ => fromSpec_mem hV _

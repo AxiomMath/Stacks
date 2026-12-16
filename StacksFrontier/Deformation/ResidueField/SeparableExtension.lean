@@ -363,8 +363,7 @@ theorem pullbackEquiv_restrictRingHom_val (T : ArtinianLocalAlgCat.{u, u, u} S.�
     (β : obj S R ⟶ artinianToComplete.obj T) (r : R) :
     ((comparisonFunctor S).pullbackEquiv T (restrictRingHom S R T β r)).val =
       (β.hom (AdjoinRoot.of (F S R) r), residueHom R r) := by
-  simp only [restrictRingHom, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+  simp only [restrictRingHom, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe]
   rfl
 
 /-- The point of `R` with values in `T ×_l k` underlying a point of `R_l` with values in `T`. -/

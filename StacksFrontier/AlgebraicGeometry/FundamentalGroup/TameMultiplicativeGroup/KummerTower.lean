@@ -136,7 +136,7 @@ variable [Fintype k]
 
 /-- The cardinality `q` of `k` vanishes in `Ω`. -/
 theorem natCast_card_omega : ((Fintype.card k : ℕ) : Omega k) = 0 := by
-  rw [← map_natCast (algebraMap k (Omega k)), FiniteField.cast_card_eq_zero, map_zero]
+  rw [← map_natCast (algebraMap k (Omega k)), Nat.cast_card_eq_zero, map_zero]
 
 /-- **The field `𝔽_f = {a ∈ Ω | a^{q^f} = a}`** with `q^f` elements. -/
 def frobField (f : ℕ) : IntermediateField k (Omega k) :=
@@ -228,7 +228,7 @@ theorem towerRatio_pos (m : ℕ) : 0 < towerRatio k m :=
 theorem natCast_towerN {R : Type*} [CommRing R] [Algebra k R] (m : ℕ) :
     ((towerN k m : ℕ) : R) = -1 := by
   rw [Nat.cast_sub (one_lt_card_pow k m).le, Nat.cast_pow, ← map_natCast (algebraMap k R),
-    FiniteField.cast_card_eq_zero, map_zero, zero_pow (Nat.factorial_ne_zero m), Nat.cast_one,
+    Nat.cast_card_eq_zero, map_zero, zero_pow (Nat.factorial_ne_zero m), Nat.cast_one,
     zero_sub]
 
 /-- `N_m` is a unit in `k`. -/

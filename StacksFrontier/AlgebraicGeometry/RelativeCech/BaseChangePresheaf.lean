@@ -66,28 +66,9 @@ public theorem pullbackComp_hom_comp_inv (u : W ⟶ Y) (b : Y ⟶ X') (k : X' �
         (pullbackComp (u ≫ b) k).inv.app M =
       (pullback u).map ((pullbackComp b k).inv.app M) ≫
         (pullbackComp u b).hom.app ((pullback k).obj M) := by
-  have h := pullbackComp_assoc_app u b k M e
-  have hA : (pullback u).map ((pullbackComp b k).inv.app M) ≫
-      (pullback u).map ((pullbackComp b k).hom.app M) = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
-  have hD : (pullbackComp (u ≫ b) k).hom.app M ≫ eqToHom e ≫
-      eqToHom e.symm ≫ (pullbackComp (u ≫ b) k).inv.app M = 𝟙 _ := by
-    rw [← Category.assoc (eqToHom e), eqToHom_trans, eqToHom_refl,
-      Category.id_comp, Iso.hom_inv_id_app]
-  have step : (pullback u).map ((pullbackComp b k).inv.app M) ≫
-      (pullbackComp u b).hom.app ((pullback k).obj M) =
-        (pullback u).map ((pullbackComp b k).inv.app M) ≫
-          ((pullback u).map ((pullbackComp b k).hom.app M) ≫
-            (pullbackComp u (b ≫ k)).hom.app M) ≫
-            eqToHom e.symm ≫ (pullbackComp (u ≫ b) k).inv.app M := by
-    rw [h]
-    simp only [Category.assoc]
-    rw [hD]
-    simp only [Functor.comp_obj, Category.comp_id]
-  rw [step]
-  simp only [Category.assoc]
-  rw [← Category.assoc ((pullback u).map ((pullbackComp b k).inv.app M))
-    ((pullback u).map ((pullbackComp b k).hom.app M)), hA, Category.id_comp]
+  rw [← cancel_epi ((pullback u).map ((pullbackComp b k).hom.app M)),
+    reassoc_of% (pullbackComp_assoc_app u b k M)]
+  simp [pullbackCongr]
 
 /-! ### The restriction maps under a change of the ambient scheme -/
 

@@ -615,7 +615,7 @@ theorem stalkMap_branchToNode_comp_branchStalkIso :
   have G : ((nodeScheme k).presheaf.stalkCongr (.of_eq hfc.symm)).hom ≫
       Scheme.stalkClosedPointTo (branchToNode B₀ hS₀ s hs h2) = branchRingHom B₀ hS₀ s hs h2 :=
     Scheme.stalkCongr_comp_stalkClosedPointTo_of_eq _ _ (branchToNode_eq B₀ hS₀ s hs h2) hfc
-  have hcomp := Scheme.stalkMap_congr_point (branchToNode B₀ hS₀ s hs h2) hx₀
+  have hcomp := Scheme.Hom.stalkMap_congr_point (branchToNode B₀ hS₀ s hs h2) _ _ hx₀
   simp only [branchStalkIso, Iso.trans_hom, ← Category.assoc]
   rw [hcomp, Category.assoc]
   change _ ≫ Scheme.stalkClosedPointTo (branchToNode B₀ hS₀ s hs h2) = _

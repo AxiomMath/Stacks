@@ -385,7 +385,7 @@ def etaleModelSliceFullyFaithful (W : (smallEtaleModelRingedSite B S hS U.obj U.
   have hρ : IsIso ρ := isIso_postSlicePhi_etaleModel B S hS f hf W
   exact (@SheafOfModules.pushforwardPushforwardEquivalence C iC D iD J K eqv Sr Rr i₁ i₂ ρ
     (@Stacks.SheafOfModules.InternalHom.inverseStructureMapOfIso C iC D iD J K eqv i₁ i₂ Sr Rr ρ hρ)
-    (@Stacks.SheafOfModules.InternalHom.whiskerRight_counit_eq_inverseStructureMapOfIso
+    (@Stacks.SheafOfModules.InternalHom.pushforwardIdHom_comp_counit_eq_inverseStructureMapOfIso
       C iC D iD J K eqv i₁ i₂ Sr Rr ρ hρ)
     (@Stacks.SheafOfModules.InternalHom.comp_inverseStructureMapOfIso_unit
       C iC D iD J K eqv i₁ i₂ Sr Rr ρ hρ)).fullyFaithfulFunctor

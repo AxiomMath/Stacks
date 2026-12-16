@@ -365,7 +365,7 @@ theorem ker_subbundleEmbedding_ideal_eq_span [Epi (dualMap inc)]
     rw [Ideal.map_span, ← Set.range_comp]
     congr 1
     ext z
-    simp only [Set.mem_range, Function.comp_apply, RingEquiv.coe_toRingHom,
+    simp only [Set.mem_range, Function.comp_apply, RingHom.coe_coe,
       dualBundleChartEquiv_cosectionFn hV pr]
   rw [hspan, Ideal.map_comap_of_equiv, Ideal.mem_comap]
   exact iff_of_eq (congrArg (· ∈ Ideal.span (Set.range fun j => subbundleCosectionFn N E pr (bK j)))

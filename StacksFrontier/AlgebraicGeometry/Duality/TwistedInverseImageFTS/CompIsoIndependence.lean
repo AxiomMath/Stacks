@@ -78,11 +78,6 @@ theorem upperShriekPlusIso_eq_upperShriekCompactificationIso
     (IsPullback.id_vert c₁.immersion) sq, upperShriekCompactificationIso_id]
   simp
 
-omit [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] in
-private lemma isProper_comp_of {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C) (ha : IsProper a)
-    (hb : IsProper b) : IsProper (a ≫ b) :=
-  MorphismProperty.comp_mem @IsProper _ _ ha hb
-
 private lemma upperShriekPlusIso_trans_of_span (W c₁ c₂ c₃ : CompactificationOf (Over.mk f.left))
     (u₁ : W.space ⟶ c₁.space) (u₂ : W.space ⟶ c₂.space) (u₃ : W.space ⟶ c₃.space)
     (i₁ : IsProper u₁) (i₂ : IsProper u₂) (i₃ : IsProper u₃)
@@ -115,9 +110,11 @@ theorem upperShriekPlusIso_trans (c₁ c₂ c₃ : CompactificationOf (Over.mk f
   exact upperShriekPlusIso_trans_of_span f (DominatingCompactification.compactification f
     (DominatingCompactification.compactification f c₁ c₂) c₃) c₁ c₂ c₃ _ _
     (DominatingCompactification.snd f _ c₃)
-    (isProper_comp_of _ _ (inferInstance : IsProper (DominatingCompactification.fst f _ c₃))
+    (MorphismProperty.comp_mem @IsProper _ _
+      (inferInstance : IsProper (DominatingCompactification.fst f _ c₃))
       (inferInstance : IsProper (DominatingCompactification.fst f c₁ c₂)))
-    (isProper_comp_of _ _ (inferInstance : IsProper (DominatingCompactification.fst f _ c₃))
+    (MorphismProperty.comp_mem @IsProper _ _
+      (inferInstance : IsProper (DominatingCompactification.fst f _ c₃))
       (inferInstance : IsProper (DominatingCompactification.snd f c₁ c₂)))
     (inferInstance : IsProper (DominatingCompactification.snd f _ c₃))
     (Category.assoc _ _ _)

@@ -346,7 +346,7 @@ theorem exists_cocycles_isIso (q : ℕ)
   have hlin : (L ≫ K.homologyπ q).hom = bs.equivFun.symm.toLinearMap :=
     (Pi.basisFun Γ(S, ⊤) (Fin _)).ext fun i => by
       rw [Pi.basisFun_apply, hΦ, LinearEquiv.coe_toLinearMap, eq_comm, LinearEquiv.symm_apply_eq,
-        Module.Basis.equivFun_apply, Module.Basis.repr_self, Finsupp.single_eq_pi_single]
+        Module.Basis.equivFun_apply, Module.Basis.repr_self, Finsupp.coe_single]
   refine (ConcreteCategory.isIso_iff_bijective _).2 ?_
   change Function.Bijective (L ≫ K.homologyπ q).hom
   rw [hlin]

@@ -76,9 +76,11 @@ theorem exists_algHom_lift_of_locallyNilpotent {R A B : Type*} [CommRing R] [Com
   have hφx : ∀ x, Ideal.Quotient.mk I (φ x) = g (f x) := fun x ↦ by
     simpa only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hφ x
   obtain ⟨s, hs⟩ := hK
-  replace hs : Ideal.span (s : Set (MvPolynomial (Fin n) R)) = RingHom.ker f := hs
+  replace hs : Ideal.span (s : Set (MvPolynomial (Fin n) R)) =
+      RingHom.ker (f : MvPolynomial (Fin n) R →+* A) := hs
   let I' : Ideal B := Ideal.span (φ '' (s : Set (MvPolynomial (Fin n) R)))
-  have hker : ∀ x ∈ RingHom.ker f, Ideal.Quotient.mk I (φ x) = 0 := fun x hx ↦ by
+  have hker : ∀ x ∈ RingHom.ker (f : MvPolynomial (Fin n) R →+* A),
+      Ideal.Quotient.mk I (φ x) = 0 := fun x hx ↦ by
     rw [hφx, show f x = 0 from hx, map_zero]
   have hI'I : I' ≤ I := Ideal.span_le.mpr fun y hy ↦ by
     obtain ⟨x, hx, rfl⟩ := hy
@@ -86,19 +88,21 @@ theorem exists_algHom_lift_of_locallyNilpotent {R A B : Type*} [CommRing R] [Com
   have hnil : IsNilpotent I' :=
     (Ideal.FG.isNilpotent_iff_le_nilradical ⟨s.image φ, by simp [I', Finset.coe_image]⟩).mpr
       fun x hx ↦ mem_nilradical.mpr (hI x (hI'I hx))
-  have hKI' : RingHom.ker f ≤ RingHom.ker ((Ideal.Quotient.mkₐ R I').comp φ) := by
+  have hKI' : RingHom.ker (f : MvPolynomial (Fin n) R →+* A) ≤
+      RingHom.ker (RingHomClass.toRingHom ((Ideal.Quotient.mkₐ R I').comp φ)) := by
     rw [← hs, Ideal.span_le]
     intro x hx
     change Ideal.Quotient.mk I' (φ x) = 0
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨x, hx, rfl⟩)
   let ψ : A →ₐ[R] B ⧸ I' :=
-    (Ideal.Quotient.liftₐ (RingHom.ker f) ((Ideal.Quotient.mkₐ R I').comp φ)
+    (Ideal.Quotient.liftₐ (RingHom.ker (f : MvPolynomial (Fin n) R →+* A))
+      ((Ideal.Quotient.mkₐ R I').comp φ)
       fun x hx ↦ RingHom.mem_ker.mp (hKI' hx)).comp
       (Ideal.quotientKerAlgEquivOfSurjective hf).symm.toAlgHom
   have hψ : ∀ x, ψ (f x) = Ideal.Quotient.mk I' (φ x) := fun x ↦ by
     have : f x = (Ideal.quotientKerAlgEquivOfSurjective hf)
-        (Ideal.Quotient.mk (RingHom.ker f) x) := rfl
-    change Ideal.Quotient.liftₐ (R₁ := R) (RingHom.ker f)
+        (Ideal.Quotient.mk (RingHom.ker (f : MvPolynomial (Fin n) R →+* A)) x) := rfl
+    change Ideal.Quotient.liftₐ (R₁ := R) (RingHom.ker (f : MvPolynomial (Fin n) R →+* A))
       ((Ideal.Quotient.mkₐ R I').comp φ) (fun x hx ↦ RingHom.mem_ker.mp (hKI' hx))
       ((Ideal.quotientKerAlgEquivOfSurjective hf).symm (f x)) = _
     rw [this, AlgEquiv.symm_apply_apply]

@@ -196,7 +196,7 @@ public def CurveSpecializationMapInput : Prop :=
             (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) ∘ₗ sp
 
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Scalar multiplication by `ℓ ^ k ∈ ℤ_[ℓ]` is the `ℓ ^ k`-fold natural multiple. -/
 private theorem padic_pow_smul_eq_nsmul {ℓ : ℕ} [Fact ℓ.Prime] {M : Type*} [AddCommGroup M]

@@ -256,7 +256,7 @@ theorem evalAt_cechD {p : ℕ} (s : Cochain U (locallyConstantIntPresheaf X) p)
     evalAt U (cechD U (locallyConstantIntPresheaf X) p s) i hy =
       ∑ j : Fin (p + 1 + 1), ((-1 : ℤ) ^ (j : ℕ)) *
         evalAt U s (i ∘ j.succAbove) (inter_le_omit U i j hy) := by
-  rw [evalAt, cechD_apply, ← LocallyConstant.evalAddMonoidHom_apply, map_sum]
+  rw [evalAt, cechD_apply, ← FunLike.evalAddMonoidHom_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_zsmul, zsmul_eq_mul, Int.cast_id]
   rfl

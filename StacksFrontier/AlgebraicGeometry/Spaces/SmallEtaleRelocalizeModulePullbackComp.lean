@@ -297,7 +297,7 @@ def relocalizeChartCompIso :
 
 /-- The structure maps of the sheaves of rings are compatible with
 `AlgebraicGeometry.Space.relocalizeChartCompIso`. -/
-theorem relocalizeChartCompIso_comparisonComp :
+theorem relocalizeChartCompIso_pushforwardCompHom :
     haveI := isContinuous_smallBaseChange B S hS (relocalizeHomSE B W S hW hS h φ)
       (relocalizeRepSE B W S hW hS h φ hφ)
     haveI := isContinuous_smallBaseChange B S hS (relocalizeHomSE B W S hW hS h ψ)
@@ -307,7 +307,7 @@ theorem relocalizeChartCompIso_comparisonComp :
     haveI := isContinuous_smallBaseChange_comp B S hS (relocalizeHomSE B W S hW hS h φ)
       (relocalizeHomSE B W S hW hS h ψ) (relocalizeRepSE B W S hW hS h φ hφ)
       (relocalizeRepSE B W S hW hS h ψ hψ)
-    SheafOfModules.comparisonComp
+    SheafOfModules.pushforwardCompHom
         (smallBaseChangeSharp B S hS (relocalizeHomSE B W S hW hS h ψ)
           (relocalizeRepSE B W S hW hS h ψ hψ))
         (smallBaseChangeSharp B S hS (relocalizeHomSE B W S hW hS h φ)
@@ -324,7 +324,7 @@ theorem relocalizeChartCompIso_comparisonComp :
     (relocalizeRepSE B W S hW hS h φ hφ)
   have := isContinuous_smallBaseChange B S hS (relocalizeHomSE B W S hW hS h ψ)
     (relocalizeRepSE B W S hW hS h ψ hψ)
-  smallBaseChangeSharp_comparisonComp B S hS (relocalizeHomSE B W S hW hS h φ)
+  smallBaseChangeSharp_pushforwardCompHom B S hS (relocalizeHomSE B W S hW hS h φ)
     (relocalizeHomSE B W S hW hS h ψ) (relocalizeRepSE B W S hW hS h φ hφ)
     (relocalizeRepSE B W S hW hS h ψ hψ) (relocalizeRepSE B W S hW hS h (φ ≫ ψ) hφψ)
 
@@ -350,7 +350,7 @@ def relocalizeChartPushforwardCompIso :
     (relocalizeRepSE B W S hW hS h ψ hψ)
   SheafOfModules.pushforwardComp _ _ ≪≫ SheafOfModules.pushforwardCongr₂ _
     (relocalizeChartCompIso B W S hW hS h φ ψ hφ hψ hφψ)
-    (relocalizeChartCompIso_comparisonComp B W S hW hS h φ ψ hφ hψ hφψ)
+    (relocalizeChartCompIso_pushforwardCompHom B W S hW hS h φ ψ hφ hψ hφψ)
 
 /-- The two spellings of the contraction of base-change direct images along `Λ φ` and `Λ ψ`
 agree. -/
@@ -487,8 +487,8 @@ theorem relocalizePushforwardIso_inv_comp :
     (relocalizeChartCompIso B W S hW hS h φ ψ hφ hψ hφψ)
     (relocalizeSharp_compat B W S hW hS h φ hφ) (relocalizeSharp_compat B W S hW hS h ψ hψ)
     (relocalizeSharp_compat B W S hW hS h (φ ≫ ψ) hφψ)
-    (smallBaseChangeSharp_comparisonComp B W hW φ ψ hφ hψ hφψ)
-    (relocalizeChartCompIso_comparisonComp B W S hW hS h φ ψ hφ hψ hφψ)
+    (smallBaseChangeSharp_pushforwardCompHom B W hW φ ψ hφ hψ hφψ)
+    (relocalizeChartCompIso_pushforwardCompHom B W S hW hS h φ ψ hφ hψ hφψ)
     (fun V => by
       convert relocalizeBaseChangeIso_comp_hom_app B W S hW hS h φ ψ hφ hψ hφψ V using 2)
 

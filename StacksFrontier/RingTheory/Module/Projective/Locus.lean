@@ -358,7 +358,7 @@ theorem injective_localizedMap_of_subset (φ : P₁ →ₗ[R] P₂) [Module.Fini
     rfl
   rw [hmapeq, ← LinearMap.baseChange_eq_lTensor]
   -- Reduce to `S ⊗_A (A ⊗_R φ)` (since `F = A ⊗_R φ`).
-  change Function.Injective (LinearMap.baseChange S (LinearMap.baseChange A φ))
+  rw [hF, localizedMap]
   -- Now prove the residue-field fibre is injective.
   have hRAS : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq (fun x => by rfl)
   have hRSres : IsScalarTower R S (IsLocalRing.ResidueField S) :=

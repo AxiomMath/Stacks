@@ -209,7 +209,7 @@ theorem dominantPullback_toRationalMap
         ((residueFieldCongr B S hS hintY.2.1 hgen).symm
           (rationalFunctionsRingEquiv B S hS hY hintY (q.toRationalMap B S hS))) := by
     simp only [rationalFunctionMap, RingHom.coe_comp, Function.comp_apply,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+      RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.apply_symm_apply]
   rw [hLHS, hRHS,
     evalSitePartial_dominantPullback B S hS hX hY hintX hintY f hgen hmX q,
     show evalSitePartial B S hS hY hmXf q =

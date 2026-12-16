@@ -43,12 +43,6 @@ section Auxiliary
 
 variable {A : Type u} [Category.{v} A]
 
-/-- A faithful functor reflects epimorphisms. -/
-lemma reflectsEpimorphisms_of_faithful {B : Type*} [Category* B] (T : A ⥤ B) [T.Faithful] :
-    T.ReflectsEpimorphisms where
-  reflects f hf := ⟨fun a b hab => T.map_injective ((cancel_epi (T.map f)).1 (by
-    rw [← T.map_comp, ← T.map_comp, hab]))⟩
-
 /-- The projection of a colimit cofork over a pair of *equal* morphisms is an isomorphism. -/
 lemma isIso_cofork_π_of_eq {X Y : A} {f g : X ⟶ Y} (hfg : f = g) {c : Cofork f g}
     (hc : IsColimit c) : IsIso c.π := by
@@ -229,7 +223,7 @@ topoi reflects surjections. -/
 lemma reflectsEpimorphisms (hi : i.IsClosedImmersion) :
     i.pushforward.ReflectsEpimorphisms :=
   have : i.pushforward.Faithful := hi.1.faithful
-  reflectsEpimorphisms_of_faithful _
+  Functor.reflectsEpimorphisms_of_faithful _
 
 /-- **Stacks Project, Lemma 7.43.8 (tag 08M1).** The pushforward of a closed immersion of
 topoi reflects bijections. -/

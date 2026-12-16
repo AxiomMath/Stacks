@@ -107,11 +107,6 @@ private theorem cancel3 {X : Type*} [Category* X] {x y z u : X}
     (a ≫ b ≫ c) ≫ c' ≫ b' ≫ a' = CategoryStruct.id x := by
   simp [reassoc_of% hc, reassoc_of% hb, ha]
 
-/-- A right inverse of an isomorphism is its inverse. Stated at an arbitrary category. -/
-private theorem eq_inv_of_comp {X : Type*} [Category* X] {x y : X} (e : x ≅ y) (g : y ⟶ x)
-    (h : e.hom ≫ g = CategoryStruct.id x) : g = e.inv := by
-  rw [← cancel_epi e.hom, h, e.hom_inv_id]
-
 omit [EnoughInjectives C] in
 /-- **The components of `Stacks.Cohomology.ModuleComparison.mapComplexHomologyIso` at the
 identity comparison.** The reassociation that the definition composes it with has identity
@@ -160,7 +155,7 @@ private theorem moduleComparison_rightDerivedCompIso_hom_app_eq (H : C ⥤ E) [H
 theorem moduleComparison_rightDerivedCompIso_refl_app (n : ℕ) (X : C) :
     (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G (F ⋙ G)
         (Iso.refl (F ⋙ G)) n).hom.app X = (F.rightDerivedCompIso G n).inv.app X := by
-  refine eq_inv_of_comp ((F.rightDerivedCompIso G n).app X) _ ?_
+  refine Iso.inv_ext' (f := (F.rightDerivedCompIso G n).app X) ?_
   have hA : ((F.rightDerivedCompIso G n).app X).hom =
       (HomotopyCategory.homologyFunctorFactors E (ComplexShape.up ℕ) n).hom.app
           ((G.mapHomologicalComplex (ComplexShape.up ℕ)).obj

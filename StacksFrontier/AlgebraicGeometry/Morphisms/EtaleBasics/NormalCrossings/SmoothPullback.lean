@@ -88,7 +88,7 @@ theorem ker_includeLeftRingHom (R B C : Type*) [CommRing R] [CommRing B] [CommRi
       ((Algebra.TensorProduct.rid R R B).toRingEquiv : TensorProduct R B R →+* B).comp
         (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := R)).toRingHom := by
     ext x; simp [Algebra.smul_def]
-  rw [h4, h5, ← Ideal.map_map, Ideal.comap_coe, Ideal.map_coe, Ideal.comap_symm]
+  rw [h4, h5, ← Ideal.map_map, Ideal.comap_symm]
 
 /-- The same computation as `Algebra.TensorProduct.ker_includeLeftRingHom` after localizing the
 tensor product, provided the composite out of `B` stays a local homomorphism. -/

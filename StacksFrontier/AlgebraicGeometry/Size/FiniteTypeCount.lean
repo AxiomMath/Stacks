@@ -230,7 +230,7 @@ theorem exists_ofSkeleton (V : AffineFiniteTypeOver T) :
     (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType) (f := V.hom)).mp
       V.locallyOfFiniteType
   obtain ⟨n, φ, hφ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hFT
-  exact ⟨⟨n, RingHom.ker φ⟩, isoSetoid_ofAlgebra T V _ rfl
+  exact ⟨⟨n, RingHom.ker (RingHomClass.toRingHom φ)⟩, isoSetoid_ofAlgebra T V _ rfl
     (Ideal.quotientKerAlgEquivOfSurjective hφ)⟩
 
 end AffineFiniteTypeOver

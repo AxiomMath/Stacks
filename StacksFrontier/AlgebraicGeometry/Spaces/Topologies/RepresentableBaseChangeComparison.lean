@@ -575,7 +575,7 @@ theorem representedPushforwardCube (Q : W' ⟶ V) (e₁ : n' ≫ m = Q) (e₂ : 
         (yonedaSpaceHom m') (yonedaSpaceHom m) (yonedaSpaceHom n) w A) ≫ᵥ
         TwoSquare.mk _ _ _ _ (representedPushforwardIso n A).hom := by
   refine NatTrans.ext (funext fun M => ?_)
-  rewrite [SmallEtale.ts_whiskerLeft_app, SmallEtale.ts_whiskerRight_app, SmallEtale.ts_vComp_app,
+  rewrite [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app, SmallEtale.ts_vComp_app,
     SmallEtale.ts_vComp_app, TwoSquare.mk_natTrans_app, TwoSquare.mk_natTrans_app,
     TwoSquare.mk_natTrans_app, TwoSquare.mk_natTrans_app,
     SmallEtale.boundedBaseChangeMate_natTrans_app, Category.assoc, Category.assoc, Category.assoc,

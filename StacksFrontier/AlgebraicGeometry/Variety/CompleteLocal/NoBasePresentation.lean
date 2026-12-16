@@ -55,8 +55,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-private instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-
 /-- The rational function field in one variable over `ZMod 3`, the ground field of the
 counterexample. -/
 private abbrev counterexampleField := RatFunc (ZMod 3)
@@ -236,7 +234,7 @@ private theorem isAdicComplete_maximalIdeal_of_ringEquiv {R S : Type*} [CommRing
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S)
     (h : IsAdicComplete (IsLocalRing.maximalIdeal S) S) :
     IsAdicComplete (IsLocalRing.maximalIdeal R) R := by
-  have hcomplete : IsAdicComplete ((IsLocalRing.maximalIdeal R).map e) S := by
+  have hcomplete : IsAdicComplete ((IsLocalRing.maximalIdeal R).map (e : R →+* S)) S := by
     simpa [IsLocalRing.map_ringEquiv_maximalIdeal e] using h
   exact (IsAdicComplete.congr_ringEquiv (IsLocalRing.maximalIdeal R) e).1 hcomplete
 

@@ -96,7 +96,7 @@ repository, and so the first evidence that any statement quantified over curves 
 public theorem isCurve_specPolynomial :
     IsCurve k (Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) := by
   have := locallyOfFiniteType_specPolynomial k
-  refine (isCurve_iff k _).mpr ⟨⟨⟩, ?_⟩
+  refine (isCurve_iff k _).mpr ⟨⟨inferInstance⟩, ?_⟩
   exact topologicalKrullDim_specPolynomial k
 
 /-! ### Each side of the disjunction of Tag 0A27 is realised -/

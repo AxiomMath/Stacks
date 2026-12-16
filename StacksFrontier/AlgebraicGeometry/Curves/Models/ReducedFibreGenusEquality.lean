@@ -368,7 +368,7 @@ theorem topologicalKrullDim_specialFiberComponent_eq_one
 /-- Each irreducible component of the special fibre is a curve over the residue field. -/
 theorem isCurve_specialFiberComponentToSpec (Z : irreducibleComponents S.specialFiber) :
     IsCurve S.k (S.specialFiberComponentToSpec Z) :=
-  { toIsVariety := { }
+  { toIsVariety := { toIsIntegral := inferInstance }
     topologicalKrullDim_eq_one := S.topologicalKrullDim_specialFiberComponent_eq_one Z }
 
 /-- **The component through a smooth rational point is smooth there.** If `x` is a `k`-rational

@@ -137,9 +137,7 @@ image is a coefficient. -/
 public theorem towerConstHom_D_toAlgHom_eq_zero (x : (Generators.self A B).Ring) :
     KaehlerDifferential.D B (MvPolynomial C B) ((towerConstHom A B C).toAlgHom x) = 0 := by
   rw [towerConstHom_toAlgHom_eq]
-  simpa using
-    (KaehlerDifferential.D B (MvPolynomial C B)).map_algebraMap
-      (aeval (R := A) (_root_.id : B → B) x)
+  simp
 
 /-- `Algebra.Generators.cotangentSpaceBasis_apply` for the canonical presentation, stated over
 the `toExtension.Ring` spelling of the polynomial ring. -/

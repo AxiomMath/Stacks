@@ -87,8 +87,8 @@ variable {R n}
 public theorem ker_comp_ringEquiv {A B L : Type*} [CommRing A] [CommRing B] [CommRing L]
     (e : A ≃+* B) (ψ : B →+* L) {q : B} (hq : RingHom.ker ψ = Ideal.span {q}) :
     RingHom.ker (ψ.comp (e : A →+* B)) = Ideal.span {e.symm q} := by
-  rw [← RingHom.comap_ker, hq, Ideal.comap_coe, ← Ideal.map_symm e, Ideal.map_span,
-    Set.image_singleton]
+  rw [← RingHom.comap_ker, hq, ← Ideal.map_symm e, Ideal.map_span, Set.image_singleton,
+    RingHom.coe_coe]
 
 variable {K : Type u} [CommRing K] {L : Type v} [CommRing L] [Algebra K L]
   [Algebra (MvPolynomial (Fin n) K) L] [IsScalarTower K (MvPolynomial (Fin n) K) L]

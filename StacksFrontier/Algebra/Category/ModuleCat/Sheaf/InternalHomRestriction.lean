@@ -84,8 +84,18 @@ noncomputable def sliceModulesEquiv (X : RingedSite.{u, v, w})
   let φ : S ⟶ (E.functor.sheafPushforwardContinuous RingCat _ _).obj R := 𝟙 _
   let ψ : R ⟶ (E.inverse.sheafPushforwardContinuous RingCat _ _).obj S := 𝟙 _
   exact _root_.SheafOfModules.pushforwardPushforwardEquivalence E φ ψ
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map_id _)
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom,
+        _root_.SheafOfModules.pushforwardIdHom_hom,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+      exact (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom,
+        _root_.SheafOfModules.pushforwardIdHom_hom, PresheafOfModules.pushforwardIdHom_app]
+      exact (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map_id _)
 
 /-- A morphism `F|_V ⟶ G|_V` on `C/V`, read as a morphism `(F|_U)|_V ⟶ (G|_U)|_V` on the
 iterated slice `(C/U)/V`. -/

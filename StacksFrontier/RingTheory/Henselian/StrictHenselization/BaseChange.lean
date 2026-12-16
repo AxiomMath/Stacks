@@ -515,7 +515,7 @@ private theorem exists_strictHenselization_algHom
   obtain ⟨g₀, hg₀, -⟩ := existsUnique_lift_of_ind_etale
     (ind_etale (R := Rp) (L := ksep) (Rh := Rsh))
     (eRsh.symm.trans eSsh).toRingHom fun r => by
-      rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.trans_apply, ← heRsh,
+      rw [RingEquiv.coe_toRingHom, RingEquiv.trans_apply, ← heRsh,
         RingEquiv.symm_apply_apply, IsScalarTower.algebraMap_apply Rp Sq Ssh, ← heSsh,
         ← ResidueField.map_residue, hksep]
   exact ⟨{ g₀.toRingHom with commutes' := fun a => algHom_apply_algebraMap g₀ a }, hg₀⟩
@@ -606,7 +606,7 @@ private theorem exists_algEquiv_of_residue_eq [IsLocalHom (algebraMap Rp Sh)]
   obtain ⟨i₀, hres₀, -⟩ := existsUnique_lift_of_ind_etale
     (ind_etale (R := Sq) (L := ksep) (Rh := Ssh))
     eF.symm.toRingHom fun b => by
-      rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq, heF,
+      rw [RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq, heF,
         IsScalarTower.algebraMap_apply Sq Sh (Sh ⊗[Rh] Rsh) b, F.commutes,
         ← IsScalarTower.algebraMap_apply Sq Sh Ssh b]
   let i : Ssh →ₐ[Sh] Sh ⊗[Rh] Rsh :=

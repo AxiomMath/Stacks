@@ -108,7 +108,7 @@ end PowExact
 
 section Lisse
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **`(j_! K)|_{X_k̄}` is lisse for `K` lisse and `j` the identity compactification** of a proper
 `X` over `k`. -/

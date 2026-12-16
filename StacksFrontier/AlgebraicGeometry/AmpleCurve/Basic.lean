@@ -68,6 +68,7 @@ public theorem IsAffineOpen.ne_top_of_not_isAffine {X : Scheme.{u}} {U : X.Opens
 public theorem topologicalKrullDim_eq_zero_of_isAffine (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsVariety k f] [IsAffine X] :
     topologicalKrullDim X = 0 := by
+  have := ‹IsVariety k f›.toIsIntegral
   have hfield : IsField Γ(X, ⊤) := isField_of_universallyClosed k f
   rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso X.isoSpec).isHomeomorph,
     show topologicalKrullDim ↥(Spec Γ(X, ⊤)) = topologicalKrullDim (PrimeSpectrum Γ(X, ⊤)) from
@@ -194,6 +195,7 @@ public theorem invertibleCurveDegree_pos_of_isAmple (k : Type u) [Field k] {X : 
     (hL : Scheme.Modules.IsAmple X L) :
     0 < invertibleCurveDegree k f hdim L := by
   obtain ⟨-, hpt⟩ := hL
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   obtain ⟨x⟩ : Nonempty X := inferInstance
   obtain ⟨n, hn, s, hxs, haff⟩ := hpt x
   have hne := haff.ne_top_of_isCurve k f

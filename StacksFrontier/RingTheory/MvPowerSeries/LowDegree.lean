@@ -54,7 +54,7 @@ def lowDegreeVanishing (R : Type*) [CommRing R] (n t : ℕ) : Ideal (MvPowerSeri
     have hle : (∑ i, p.2 i) ≤ ∑ i, d i :=
       Finset.sum_le_sum fun i _ => by
         have := congrArg (fun e : Fin n →₀ ℕ => e i) hsum
-        simp only [Finsupp.add_apply] at this
+        simp only [add_apply] at this
         omega
     rw [hu p.2 (lt_of_le_of_lt hle hd), mul_zero]
 
@@ -75,7 +75,7 @@ theorem span_range_X_le_lowDegreeVanishing_one :
     refine Finsupp.ext fun j => ?_
     have := Finset.single_le_sum (f := fun i : Fin n => d i) (fun _ _ => Nat.zero_le _)
       (Finset.mem_univ j)
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_zero, Pi.zero_apply]
     omega
   rw [hd0, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.constantCoeff_X]
 
@@ -91,7 +91,7 @@ theorem lowDegreeVanishing_mul_le (s t : ℕ) :
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => by
       have := congrArg (fun e : Fin n →₀ ℕ => e i) hsum
-      simpa only [Finsupp.add_apply] using this
+      simpa only [add_apply] using this
   by_cases h : (∑ i, p.1 i) < s
   · rw [hu p.1 h, zero_mul]
   · rw [hv p.2 (by omega), mul_zero]

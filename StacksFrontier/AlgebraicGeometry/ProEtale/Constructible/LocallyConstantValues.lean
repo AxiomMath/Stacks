@@ -78,7 +78,7 @@ private theorem mem_proEt_topology_of_forall_nonempty {T : X.ProEt} {I : Type*} 
       (fun _ q _ => show R.arrows (q ≫ k ≫ f i) from Sieve.downward_closed _ (h i k hZ) q)
       ((Scheme.ProEt.topology X).top_mem Z)
   · exact (Scheme.ProEt.topology X).superset_covering bot_le
-      (Scheme.ProEt.bot_mem_topology_of_isEmpty Z (not_nonempty_iff.mp hZ))
+      (@Scheme.ProEt.bot_mem_topology _ Z (not_nonempty_iff.mp hZ))
 
 /-- **The values of a locally constant constructible sheaf are finitely generated.** Over a
 Noetherian ring, a locally constant sheaf of modules on `X_proét` which is constructible is
@@ -267,7 +267,7 @@ theorem isZero_of_isZero_overPullback_of_connectedSpace [ConnectedSpace X]
     obtain ⟨_, a, _, ⟨i⟩, rfl⟩ := hg
     rcases isEmpty_or_nonempty (W i).left with he | hne
     · rw [IsZero.iff_id_eq_zero]
-      exact ((F.property (F.obj.obj (op W'))) _ (Scheme.ProEt.bot_mem_topology_of_isEmpty W'
+      exact ((F.property (F.obj.obj (op W'))) _ (@Scheme.ProEt.bot_mem_topology _ W'
         ⟨fun w' => he.false (a.left w')⟩)).isSeparatedFor.ext fun _ _ h => h.elim
     · obtain ⟨wi⟩ := hne
       obtain ⟨E, hE, ⟨c⟩⟩ := hc i

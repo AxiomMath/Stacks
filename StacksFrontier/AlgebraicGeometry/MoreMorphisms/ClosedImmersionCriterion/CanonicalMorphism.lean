@@ -20,7 +20,8 @@ dominant.
   property: a quasi-coherent ideal sheaf on `S` all of whose sections are killed by `f^♯` is zero.
 * `AlgebraicGeometry.toSpecΓ_app_injective`: for quasi-compact `X`, the map `f^♯` is injective on
   sections over every open of `S`.
-* `AlgebraicGeometry.isDominant_toSpecΓ`: for quasi-compact `X`, the morphism `f` is dominant.
+* Mathlib's `AlgebraicGeometry.instIsDominantToSpecΓOfCompactSpaceCarrierCarrierCommRingCat`,
+  tagged here: for quasi-compact `X`, the morphism `f` is dominant.
 
 ## References
 
@@ -69,9 +70,10 @@ theorem toSpecΓ_app_injective [CompactSpace X] (U : (Spec Γ(X, ⊤)).Opens) :
     Function.Injective (X.toSpecΓ.app U) :=
   X.toSpecΓ.app_injective U
 
-/-- If `X` is quasi-compact then the canonical morphism `X ⟶ Spec Γ(X, 𝒪_X)` is dominant. -/
-@[stacks 0H2R "if `X` is quasi-compact then `f` is dominant"]
-theorem isDominant_toSpecΓ [CompactSpace X] : IsDominant X.toSpecΓ := inferInstance
+-- If `X` is quasi-compact then the canonical morphism `X ⟶ Spec Γ(X, 𝒪_X)` is dominant: Mathlib's
+-- instance `AlgebraicGeometry.instIsDominantToSpecΓOfCompactSpaceCarrierCarrierCommRingCat`.
+add_to_stacks 0H2R "if `X` is quasi-compact then `f` is dominant"
+  AlgebraicGeometry.instIsDominantToSpecΓOfCompactSpaceCarrierCarrierCommRingCat
 
 end AlgebraicGeometry
 

@@ -1321,13 +1321,6 @@ private theorem relationDifference_mul_mem_commonKernelIdeal
       simpa [smul_eq_mul, mul_assoc, mul_left_comm, mul_comm] using
         (commonKernelIdeal p).mul_mem_left r iha
 
-private theorem finsupp_sum_add_pointwise
-    {ι M N : Type*} [Zero M] [AddCommMonoid N]
-    (c : ι →₀ M) (f g : ι → M → N) :
-    c.sum (fun i a => f i a + g i a) = c.sum f + c.sum g := by
-  classical
-  simp only [Finsupp.sum, Finset.sum_add_distrib]
-
 private theorem commonKernel_mem
     (q : DegreeOne.P1 p)
     (h0 : DegreeOne.faceZero p q = 0)
@@ -1415,7 +1408,7 @@ private theorem commonKernel_mem
                     apply Finsupp.sum_congr
                     intro t ht
                     ring
-              _ = _ := finsupp_sum_add_pointwise c _ _
+              _ = _ := Finsupp.sum_add (f := c)
       _ = _ := by rw [← hmap, ← hgen]
   rw [hsplit]
   exact (commonKernelIdeal p).add_mem hsum_syzygy hsum_delta

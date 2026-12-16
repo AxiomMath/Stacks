@@ -215,7 +215,7 @@ theorem rationalPointLinearForm_ne_zero
   · intro b _ hb
     rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, ite_eq_right, mul_zero]
     intro hcon
-    exact hb (congrArg ULift.down (Finsupp.single_left_injective one_ne_zero hcon))
+    exact hb (congrArg ULift.down (Finsupp.single_left_injective one_ne_zero hcon.symm))
 
 /-- **The open `D(∑ᵢ cᵢxᵢ)` is nonempty** as soon as the linear system does not vanish
 identically at the `k`-point. -/

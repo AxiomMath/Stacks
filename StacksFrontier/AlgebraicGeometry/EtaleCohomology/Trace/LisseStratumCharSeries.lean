@@ -36,7 +36,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- The trace formula over the finite extensions of `k` for the regular descent sheaf of `C` with
 coefficients `ℤ/ℓ^M[H]`: the trace of the Frobenius of `Z ×_k k'` on `RΓ_c` of the inverse image is

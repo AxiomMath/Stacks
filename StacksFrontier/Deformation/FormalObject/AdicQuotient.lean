@@ -84,7 +84,7 @@ public noncomputable def artinianTruncationIso
   have hbij : Function.Bijective q.hom := by
     change Function.Bijective (Ideal.Quotient.mkₐ Λ
       (AdicTruncation.ideal (artinianToComplete.obj A) n))
-    simpa [artinianToComplete] using (Ideal.Quotient.mk_bijective_iff_eq_bot _).2 hn
+    exact (Ideal.Quotient.mk_bijective_iff_eq_bot _).2 hn
   let e := AlgEquiv.ofBijective q.hom hbij
   let qi : AdicTruncation.obj (artinianToComplete.obj A) n ⟶ A := {
     hom := e.symm

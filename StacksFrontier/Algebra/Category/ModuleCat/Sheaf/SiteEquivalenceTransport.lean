@@ -57,17 +57,26 @@ def reindexBackSharp : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} J
     (reindexRing J' e R) :=
   ObjectProperty.homMk (Functor.whiskerRight (NatTrans.op e.counit) R.obj)
 
+/-- The second compatibility of the structure maps `𝟙` and `reindexBackSharp` of
+`reindexEquivalence`, in the form of `SheafOfModules.pushforwardPushforwardEquivalence`: it is
+the triangle identity of `e`. -/
+theorem reindexBackSharp_triangle :
+    haveI := Functor.isContinuous_comp e.functor e.inverse J' J J'
+    _root_.SheafOfModules.pushforwardCompHom (𝟙 (reindexRing J' e R)) (reindexBackSharp e R) ≫
+        (Functor.sheafPushforwardContinuousNatTrans e.unit _ _ _).app (reindexRing J' e R) =
+      _root_.SheafOfModules.pushforwardIdHom (reindexRing J' e R) := by
+  ext A : 3
+  change (𝟙 _ ≫ R.obj.map _) ≫ R.obj.map _ = 𝟙 _
+  rw [Category.id_comp, ← R.obj.map_comp, ← R.obj.map_id]
+  congr 1
+  simp [← op_comp]
+
 /-- **Transporting along an equivalence of sites is an equivalence of the categories of sheaves
 of modules.** The two underlying categories may live in different universes. -/
 noncomputable def reindexEquivalence :
     SheafOfModules.{m} R ≌ SheafOfModules.{m} (reindexRing J' e R) :=
   SheafOfModules.pushforwardPushforwardEquivalence (J := J') (K := J)
-    e (𝟙 (reindexRing J' e R)) (reindexBackSharp e R) (by rfl) (by
-      ext A : 2
-      change 𝟙 _ ≫ R.obj.map _ ≫ R.obj.map _ = 𝟙 _
-      rw [Category.id_comp, ← R.obj.map_comp, ← R.obj.map_id]
-      congr 1
-      simp [← op_comp])
+    e (𝟙 (reindexRing J' e R)) (reindexBackSharp e R) (by rfl) (reindexBackSharp_triangle e R)
 
 end Stacks.SheafOfModules
 

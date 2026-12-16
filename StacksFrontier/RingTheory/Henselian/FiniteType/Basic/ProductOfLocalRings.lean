@@ -75,7 +75,7 @@ lemma fibre_idempotent_lift_of_primitive
       (Ideal.comap π m).IsPrime ∧ (Ideal.comap π m).LiesOver (IsLocalRing.maximalIdeal R) := by
     intro m hm
     have : m.IsPrime := hm.isPrime
-    have hqp : (Ideal.comap π m).IsPrime := Ideal.comap_isPrime _ m
+    have hqp : (Ideal.comap π m).IsPrime := Ideal.comap_isPrime m _
     refine ⟨hqp, ?_⟩
     have h𝔪Aq : (IsLocalRing.maximalIdeal R).map (algebraMap R A) ≤ Ideal.comap π m := by
       intro y hy

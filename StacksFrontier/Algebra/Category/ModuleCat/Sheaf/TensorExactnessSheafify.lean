@@ -167,7 +167,7 @@ noncomputable def generatingSectionsIteratedSlice {M : SheafOfModules.{u} R} {W 
     (M.over Z.left).GeneratingSections :=
   letI e := pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv Z)
     (S := (R.over W).over Z) (R := R.over Z.left) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
   (s.map e.inverse (.refl _)).ofEpi
     (e.fullyFaithfulFunctor.preimageIso
       (by exact e.counitIso.app ((M.over W).over Z))).hom

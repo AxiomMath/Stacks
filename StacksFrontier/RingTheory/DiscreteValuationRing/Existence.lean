@@ -375,12 +375,15 @@ public theorem solution
     simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_toAlgHom,
       AlgEquiv.symm_apply_apply, MvPolynomial.aeval_C]
     exact hr
-  have hnprime : (RingHom.ker φ).IsPrime := (RingHom.ker_isMaximal_of_surjective φ hφsurj).isPrime
-  have hnR : (RingHom.ker φ).comap (algebraMap R ↥S) = maximalIdeal R := by
+  have hnprime : (RingHom.ker (φ : ↥S →+* ResidueField R)).IsPrime :=
+    (RingHom.ker_isMaximal_of_surjective (φ : ↥S →+* ResidueField R) hφsurj).isPrime
+  have hnR : (RingHom.ker (φ : ↥S →+* ResidueField R)).comap (algebraMap R ↥S) =
+      maximalIdeal R := by
     ext r
-    simp only [Ideal.mem_comap, RingHom.mem_ker, φ.commutes]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, φ.commutes]
     exact Ideal.Quotient.eq_zero_iff_mem
-  exact exists_isDiscreteValuationRing_of_isPrime_comap R ↥F L S (RingHom.ker φ) hnR hR
+  exact exists_isDiscreteValuationRing_of_isPrime_comap R ↥F L S
+    (RingHom.ker (φ : ↥S →+* ResidueField R)) hnR hR
 
 end Stacks.DiscreteValuationRing.Existence
 

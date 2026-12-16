@@ -254,9 +254,9 @@ private theorem formallySmoothNAdic_of_equiv
     ext r
     have h := RingHom.congr_fun hq (a.symm r)
     have hc' := RingHom.congr_fun hc (a.symm r)
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       RingEquiv.apply_symm_apply] at hc'
-    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       ← hc'] using h
   have hn' : ∃ k : ℕ, 1 ≤ k ∧
       IsLocalRing.maximalIdeal S ^ k ≤ RingHom.ker (q.comp b.toRingHom) := by
@@ -270,13 +270,13 @@ private theorem formallySmoothNAdic_of_equiv
   obtain ⟨g, hg, hgf⟩ := h T J hJ (f.comp a.symm.toRingHom) (q.comp b.toRingHom) hq' hn'
   refine ⟨g.comp b.symm.toRingHom, ?_, ?_⟩
   · ext s
-    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       RingEquiv.apply_symm_apply]
       using RingHom.congr_fun hg (b.symm s)
   · ext r
     have hc' := RingHom.congr_fun hc r
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at hc'
-    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, ← hc',
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe] at hc'
+    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, ← hc',
       RingEquiv.symm_apply_apply] using RingHom.congr_fun hgf (a r)
 
 -- Abhyankar for a specified quotient of the tensor product.
@@ -312,8 +312,8 @@ private theorem formallySmooth_tensor_factor
     formallySmooth_localizations_of_ramificationIndex_dvd A B K L F htame
   have hnil : ∀ z ∈ nilradical (L ⊗[K] F), t z = 0 := by
     intro z hz
-    have : (RingHom.ker t).IsPrime := RingHom.ker_isPrime t
-    exact nilradical_le_prime (RingHom.ker t) hz
+    have : (RingHom.ker (t : L ⊗[K] F →+* E)).IsPrime := RingHom.ker_isPrime _
+    exact nilradical_le_prime (RingHom.ker (t : L ⊗[K] F →+* E)) hz
   let t₀ := Ideal.Quotient.liftₐ (nilradical (L ⊗[K] F)) t hnil
   have ht₀ : Function.Surjective t₀ := by
     intro e

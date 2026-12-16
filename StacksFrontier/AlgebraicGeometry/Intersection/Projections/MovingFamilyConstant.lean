@@ -21,10 +21,6 @@ product `ℓ ×_k X` of the line with the reduced closed subscheme on `X`, which
 
 ## Main results
 
-* `AlgebraicGeometry.range_pullback_fst_base` and
-  `AlgebraicGeometry.range_pullback_snd_base`: in a fibre product of schemes the image of a
-  projection is the preimage of the image of the opposite leg. This holds for arbitrary schemes,
-  the points of a fibre product surjecting onto the set-theoretic fibre product.
 * `AlgebraicGeometry.ProjectiveSpaceOfModule.isClosed_constantFamily`: the constant family is
   closed.
 * `AlgebraicGeometry.ProjectiveSpaceOfModule.topologicalKrullDim_constantFamily` and
@@ -41,7 +37,7 @@ The comparison is the pullback-pasting isomorphism
 `CategoryTheory.Limits.pullbackLeftPullbackSndIso`: the product `ℓ ×_k X` of the line with the
 closed subscheme on `X` is the fibre product of the ambient product with that closed subscheme
 over `𝐏(V)`, whose projection to the ambient product has image the preimage of `X` by
-`AlgebraicGeometry.range_pullback_fst_base`. Dimension and irreducibility are then transported
+`AlgebraicGeometry.Scheme.Pullback.range_fst`. Dimension and irreducibility are then transported
 along the homeomorphism onto that image.
 
 The reduced closed subscheme on a closed subset is
@@ -61,32 +57,6 @@ open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
 namespace AlgebraicGeometry
 
 universe u
-
-/-- **In a fibre product of schemes the image of the second projection is the preimage of the
-image of the first leg.** The points of a fibre product surject onto the set-theoretic fibre
-product, which is `AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback`. -/
-public theorem range_pullback_snd_base {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
-    Set.range (pullback.snd f g).base = g.base ⁻¹' Set.range f.base := by
-  ext y
-  constructor
-  · rintro ⟨z, rfl⟩
-    exact ⟨(pullback.fst f g).base z,
-      congrArg (fun m : pullback f g ⟶ S => m.base z) (pullback.condition (f := f) (g := g))⟩
-  · rintro ⟨x, hx⟩
-    exact (Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y hx).imp fun _ h => h.2
-
-/-- **In a fibre product of schemes the image of the first projection is the preimage of the
-image of the second leg.** -/
-public theorem range_pullback_fst_base {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
-    Set.range (pullback.fst f g).base = f.base ⁻¹' Set.range g.base := by
-  ext x
-  constructor
-  · rintro ⟨z, rfl⟩
-    exact ⟨(pullback.snd f g).base z, (congrArg (fun m : pullback f g ⟶ S => m.base z)
-      (pullback.condition (f := f) (g := g))).symm⟩
-  · rintro ⟨y, hy⟩
-    exact (Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y hy.symm).imp
-      fun _ h => h.1
 
 namespace ProjectiveSpaceOfModule
 
@@ -150,7 +120,7 @@ omit [FiniteDimensional k V] [FiniteDimensional k W] [Nontrivial W] [Nontrivial 
 public theorem range_lineProductConstantOver :
     Set.range (pullback.fst (lineProductPoint k V W) (closedSubschemeOfι k V X hX)).base =
       lineProductConstant k V W X := by
-  rw [range_pullback_fst_base, range_closedSubschemeOfι]
+  rw [Scheme.Pullback.range_fst, range_closedSubschemeOfι]
   rfl
 
 /-- The two presentations of the constant family agree: `𝐏(W) ×_k X` is the fibre product of the

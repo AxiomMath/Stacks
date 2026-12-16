@@ -177,7 +177,7 @@ theorem conormalAlgebraHom_comp_map_eq_zero {iZ : Z ⟶ X} [IsClosedImmersion iZ
       (((𝟙 X : X ⟶ X).app U'.val).hom (a : Γ(X, U'.val))) ∈
       Stacks.Conormal.chartIdeal (p ≫ iY) U' ^ n := by
     rw [hba]
-    exact pow_le_pow_left' (chartIdeal_le_chartIdeal_comp iY p U') n a.property
+    exact pow_le_pow_left (chartIdeal_le_chartIdeal_comp iY p U') n a.property
   -- The two chart descriptions.
   have hcan₂ := (conormalAlgebraHom (p ≫ iY) iY p (𝟙 X)
       (Category.comp_id (p ≫ iY)).symm).chart U' U' hGU hiZU hiYU hFU₂ n a

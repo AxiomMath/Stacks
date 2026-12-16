@@ -144,7 +144,7 @@ theorem partialDegree_single (hv : Function.Injective v) (j : ι) :
   rw [partialDegree, Finset.sum_eq_single j]
   · simp
   · intro k _ hk
-    rw [Finsupp.single_apply, ite_eq_right (fun h => hk (hv h).symm)]
+    rw [Finsupp.single_apply, ite_eq_right (fun h => hk (hv h))]
   · simp
 
 /-- **A monomial of degree at least `D` in the variables `X_{v j}` lies in the `D`-th power of
@@ -166,7 +166,7 @@ theorem monomial_mem_pow (hv : Function.Injective v) {D : ℕ} (β : σ →₀ �
       intro s
       rw [Finsupp.single_apply]
       split_ifs with hs
-      · rw [← hs]; exact hj
+      · rw [hs]; exact hj
       · exact Nat.zero_le _
     have hβ' : β = (β - Finsupp.single (v j) 1) + Finsupp.single (v j) 1 :=
       (tsub_add_cancel_of_le hle).symm

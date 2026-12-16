@@ -95,7 +95,7 @@ end PointFibre
 
 section FlagPurity
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {ℓ : ℕ} [Fact ℓ.Prime]
 

@@ -152,13 +152,13 @@ private theorem universallyInjective_baseChange_of_flat_of_fibres
       (injective_lTensor_baseChange_iff f).mpr
         (injective_lTensor_field_of_fibres f J hf p.ResidueField hJ')
     have h' := (LinearMap.lTensor_inj_iff_rTensor_inj p.ResidueField (f.baseChange S)).mp h
-    change Function.Injective ((f.baseChange S ∘ₗ eN.toLinearMap).rTensor p.ResidueField)
+    unfold f'
     rw [LinearMap.rTensor_comp]
     exact h'.comp (eN.rTensor p.ResidueField).injective
   have h := universallyInjective_of_flat_of_fibres (B₀ := B₀') (B := B') W' f' hf'
   intro Q _ _
   have hQ := h Q
-  change Function.Injective ((f.baseChange S ∘ₗ eN.toLinearMap).rTensor Q) at hQ
+  unfold f' at hQ
   rw [LinearMap.rTensor_comp] at hQ
   exact (Function.Injective.of_comp_iff' _ (eN.rTensor Q).bijective).mp hQ
 

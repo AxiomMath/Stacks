@@ -59,6 +59,10 @@ theorem isNoetherian_of_isCurve : IsNoetherian X :=
   haveI : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
   IsNoetherian.mk
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section ClassGroup
 
 variable [IsLocallyNoetherian X] [IsNoetherian X]
@@ -150,14 +154,14 @@ theorem exists_nsmul_pointPicardClass_mem_closure (U : X.Opens) {x : X} (hxU : x
   have hE : ∀ p ∈ E.support, (p : X) ∉ U := by
     intro p hp hpU
     apply Finsupp.mem_support_iff.mp hp
-    simp only [E, Finsupp.coe_sub, Finsupp.coe_smul, Pi.sub_apply, Pi.smul_apply,
+    simp only [E, FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply,
       Finsupp.single_apply, smul_eq_mul, D, closedPointDivisorOfUnit_apply, φ, toMul_ofMul,
       Units.val_mk0]
     by_cases hpx : p = x'
     · subst hpx
       simp only [↓reduceIte]
       exact sub_eq_zero.mpr ((mul_one _).trans hord.symm)
-    · simp only [Ne.symm hpx, ↓reduceIte, mul_zero, zero_sub, neg_eq_zero]
+    · simp only [hpx, ↓reduceIte, mul_zero, zero_sub, neg_eq_zero]
       have hpu : (p : X) ∈ X.basicOpen a := by
         change (p : X) ∈ (X.basicOpen a : Set X)
         rw [ha]

@@ -32,7 +32,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
+attribute [local instance] ModuleCat.hasLimitsOfSize HasDerivedCategory.standard
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {U X : Scheme.{u}} (j : U ⟶ X)
   [IsOpenImmersion j] (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K]

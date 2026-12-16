@@ -358,7 +358,7 @@ theorem exists_isCardinalGenerated_mem (F : X.Modules) [F.IsQuasicoherent] {U : 
     rfl
   obtain ⟨T, hST, hTκ, hTcompat⟩ := exists_bounded_compatible_family F hκ hXκ
     (fun V ↦ {y | ∃ h : V.val ≤ U, F.presheaf.map (homOfLE h).op s = y})
-    fun V ↦ ((hSsub V).finite.lt_aleph0.le).trans hκ
+    fun V ↦ ((hSsub V).finite.mk_lt_aleph0.le).trans hκ
   set N : ∀ V : X.affineOpens, Submodule Γ(X, V.val) Γ(F, V.val) :=
     fun V ↦ Submodule.span Γ(X, V.val) (T V) with hNdef
   have hN : IsCompatible F N := isCompatible_span F T hTcompat

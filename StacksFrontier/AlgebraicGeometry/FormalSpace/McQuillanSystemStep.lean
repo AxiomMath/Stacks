@@ -304,7 +304,7 @@ def pairFun (unit : K →+* Λ) {i : I} (c : AugSpan aug (Triple tr))
 theorem pairFun_add_left {i : I} (c c' : AugSpan aug (Triple tr))
     (e : AugSpan aug (Cone tr i)) :
     pairFun unit (c + c') e = pairFun unit c e + pairFun unit c' e := by
-  simp only [pairFun, AugSpan.toFinsupp_add, Finsupp.add_apply, add_mul, map_add, add_smul,
+  simp only [pairFun, AugSpan.toFinsupp_add, add_apply, add_mul, map_add, add_smul,
     Finsupp.sum]
   exact Finset.sum_add_distrib
 
@@ -340,7 +340,7 @@ theorem pairFun_smul_left (h : IsSystem aug unit J tr) (a : Λ) {i : I}
     (c : AugSpan aug (Triple tr)) (e : AugSpan aug (Cone tr i)) :
     pairFun unit (a • c) e = a • pairFun unit c e := by
   rw [smul_pairFun h]
-  simp only [pairFun, AugSpan.toFinsupp_smul, Finsupp.smul_apply, smul_eq_mul, Finsupp.sum,
+  simp only [pairFun, AugSpan.toFinsupp_smul, smul_apply, smul_eq_mul, Finsupp.sum,
     Finset.smul_sum]
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [← smul_assoc, smul_eq_mul, ← map_mul, mul_assoc]
@@ -436,7 +436,7 @@ def Jext (h : IsSystem aug unit J tr) (k : I) : Ideal (ExtRing aug tr) where
   add_mem' {x y} hx hy := by
     refine ⟨?_, fun u hu => ?_⟩
     · exact (TrivSqZeroExt.fst_add x y) ▸ Ideal.add_mem _ hx.1 hy.1
-    · rw [TrivSqZeroExt.snd_add, AugSpan.toFinsupp_add, Finsupp.add_apply] at hu
+    · rw [TrivSqZeroExt.snd_add, AugSpan.toFinsupp_add, add_apply] at hu
       rcases eq_or_ne (AugSpan.toFinsupp (TrivSqZeroExt.snd x) u) 0 with hx' | hx'
       · exact hy.2 u fun hy' => hu (by rw [hx', hy', add_zero])
       · exact hx.2 u hx'
@@ -447,7 +447,7 @@ def Jext (h : IsSystem aug unit J tr) (k : I) : Ideal (ExtRing aug tr) where
       exact Ideal.mul_mem_left _ _ hx.1
     · rw [smul_eq_mul, TrivSqZeroExt.snd_mul, op_smul_eq_smul, AugSpan.toFinsupp_add,
         AugSpan.toFinsupp_smul, AugSpan.toFinsupp_smul, h.aug_eq_zero hx.1, zero_smul,
-        add_zero, Finsupp.smul_apply, smul_eq_mul] at hu
+        add_zero, smul_apply, smul_eq_mul] at hu
       exact hx.2 u fun hu' => hu (by rw [hu', mul_zero])
   -- the carrier is the ideal `JₖΛ' + (x_u; t(u) ≥ k)` because `Jₖ` lies in the augmentation
   -- ideal, so `Jₖ` already annihilates the new variables.
@@ -496,11 +496,11 @@ theorem inr_mem_span_newVars (h : IsSystem aug unit J tr) (k : I) :
     intro hw
     have hfa : f a = 0 := Finsupp.notMem_support_iff.mp ha
     have hka : k ≤ a.tgt := hw a (by
-      rwa [Finsupp.add_apply, Finsupp.single_eq_same, hfa, add_zero])
+      rwa [add_apply, Finsupp.single_eq_same, hfa, add_zero])
     have hwf : ∀ u : Triple tr, f u ≠ 0 → k ≤ u.tgt := fun u hu => hw u (by
       rcases eq_or_ne u a with rfl | hua
       · exact absurd hfa hu
-      · rwa [Finsupp.add_apply, Finsupp.single_eq_of_ne hua, zero_add])
+      · rwa [add_apply, Finsupp.single_eq_of_ne hua, zero_add])
     rw [AugSpan.ofFinsupp_add, TrivSqZeroExt.inr_add]
     refine Submodule.add_mem _ ?_ (ih hwf)
     have hsingle :

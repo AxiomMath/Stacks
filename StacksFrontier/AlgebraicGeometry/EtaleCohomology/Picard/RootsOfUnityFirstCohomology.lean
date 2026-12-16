@@ -137,7 +137,7 @@ def h1RootsOfUnityAddEquivPicardTorsion_of_isCurve {k : Type u} [Field k] [IsAlg
     rintro rfl
     simp at hn
   have : IsProper f := inferInstance
-  have : IsIntegral X := inferInstance
+  have : IsIntegral X := (‹IsCurve k f›).toIsVariety.toIsIntegral
   exact h1RootsOfUnityAddEquivPicardTorsion.{w, v, u} X n hn0
     (isUnit_natCast_globalSections X n f hn)
     (surjective_sheafH_map_powMap_zero X (n := n)

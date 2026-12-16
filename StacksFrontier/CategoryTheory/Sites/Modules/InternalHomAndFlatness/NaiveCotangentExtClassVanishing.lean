@@ -122,9 +122,9 @@ theorem Q_map_mkHomToSingle_comp (f : X₀ ⟶ G)
   have e2 := DerivedCategory.Q.commShiftIso_hom_naturality
     ((single C (ComplexShape.up ℤ) 0).map f) (1 : ℤ)
   rw [Functor.map_comp]
-  erw [Functor.map_comp]
+  rw [Functor.map_comp]
   rw [Category.assoc, Category.assoc]
-  erw [e2]
+  rw [e2]
   exact ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm
 
 /-- The class `P.proj ≫ f[1]` of `ofDoubleNegOne d` is additive in `f`. -/

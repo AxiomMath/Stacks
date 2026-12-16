@@ -55,7 +55,8 @@ omit [Fact (ℵ₀ < κ)] in
 /-- The quotient map by an ideal of square zero is a square-zero extension. -/
 lemma isSqZeroExt_quotMk (hJ : J ^ 2 = ⊥) : IsSqZeroExt (quotMk P J) :=
   ⟨Ideal.Quotient.mk_surjective, by
-    rwa [show RingHom.ker (BoundedAlg.toAlgHom (quotMk P J)) = J from Ideal.mk_ker]⟩
+    rwa [show RingHom.ker (BoundedAlg.toAlgHom (quotMk P J) : P.obj →+* (quot P J).obj) = J from
+      Ideal.Quotient.mkₐ_ker R J]⟩
 
 /-- The map `(b, b') ↦ (b mod J, (b' - b) mod J²)` from `P ×_{P ⧸ J} P` to `P̄ ⊕ J/J²`. -/
 def diffMap : fibreProd (quotMk P J) (quotMk P J) ⟶ sqZero P J :=

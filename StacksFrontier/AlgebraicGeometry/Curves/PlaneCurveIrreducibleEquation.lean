@@ -319,7 +319,7 @@ theorem projectivePlane_isVariety_of_isIntegral [IsIntegral Z] :
     have := smooth_projToSpecCoeff k 2
     infer_instance
   have hqc : QuasiCompact (projToSpecCoeff k 2) := by rw [projToSpecCoeff]; infer_instance
-  constructor
+  exact ⟨inferInstance⟩
 
 include i in
 /-- **The equation of a one-dimensional closed subscheme of `𝐏²_k` is nonzero.** If the
@@ -353,7 +353,7 @@ theorem projectivePlane_isPrime_span_singleton_of_isCurve [IsIntegral Z]
   obtain ⟨c, -⟩ := projectiveSpace_saturationIdentification k 3 i
   set ℐ := homogeneousIdealOfClosedSubscheme 𝒮 i
   set ℬ := quotientGrading 𝒮 ℐ
-  have hψ : RingHom.ker (quotientMk 𝒮 ℐ) = Ideal.span {F} := by
+  have hψ : RingHom.ker (quotientMk 𝒮 ℐ).toRingHom = Ideal.span {F} := by
     rw [ker_quotientMk]
     exact hF
   have : IsIntegral (AlgebraicGeometry.Proj ℬ) := IsIntegral.of_isIso c.hom

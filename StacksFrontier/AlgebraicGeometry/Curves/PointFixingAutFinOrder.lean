@@ -83,11 +83,10 @@ private lemma overHom_eq_of_toRationalMap_eq {S : Scheme.{u}} {X Y : Over S} [Is
     X.left.homOfLE hUr ≫ g.left.toPartialMap.hom at hEq
   have hfgU : U.ι ≫ f.left = U.ι ≫ g.left := by
     calc
-      U.ι ≫ f.left = X.left.homOfLE hUl ≫ f.left.toPartialMap.hom := by
-        simp [Scheme.Hom.toPartialMap, Scheme.topIso_hom, ← Scheme.homOfLE_ι X.left hUl]
+      U.ι ≫ f.left = X.left.homOfLE hUl ≫ f.left.toPartialMap.hom :=
+        (Scheme.homOfLE_ι_assoc X.left hUl f.left).symm
       _ = X.left.homOfLE hUr ≫ g.left.toPartialMap.hom := hEq
-      _ = U.ι ≫ g.left := by
-        simp [Scheme.Hom.toPartialMap, Scheme.topIso_hom, ← Scheme.homOfLE_ι X.left hUr]
+      _ = U.ι ≫ g.left := Scheme.homOfLE_ι_assoc X.left hUr g.left
   exact eq_of_isSchemeTheoreticallyDense f g U (((dense_open_tfae U).out 1 3).mp hU) hfgU
 
 /-- The automorphism of a curve, as an object of category (2) of Tag 0BY1, attached to an
@@ -98,6 +97,7 @@ noncomputable def curveAutOfOverAut (C : Curve k) (a : Aut (Over.mk C.obj.struct
   letI : IsIso a.asIso.inv := ⟨a.asIso.hom, a.asIso.inv_hom_id, a.asIso.hom_inv_id⟩
   letI : IsIso a.asIso.hom.left := (Over.forget _).map_isIso a.asIso.hom
   letI : IsIso a.asIso.inv.left := (Over.forget _).map_isIso a.asIso.inv
+  have : IsIntegral (Over.mk C.obj.structureMap).left := C.obj.isVariety.toIsIntegral
   refine Aut.of
     { hom := ObjectProperty.homMk
         { toRationalMap := a.asIso.hom.left.toRationalMap
@@ -146,6 +146,7 @@ noncomputable def curveAutMonoidHom (C : Curve k) :
     apply Variety.Hom.ext
     have : IsIso b.asIso.hom := ⟨b.asIso.inv, b.asIso.hom_inv_id, b.asIso.inv_hom_id⟩
     have : IsIso b.asIso.hom.left := (Over.forget _).map_isIso b.asIso.hom
+    have : IsIntegral (Over.mk C.obj.structureMap).left := C.obj.isVariety.toIsIntegral
     change (b.asIso.hom.left ≫ a.asIso.hom.left).toRationalMap =
       b.asIso.hom.left.toRationalMap.comp a.asIso.hom.left.toRationalMap
     exact (toRationalMap_comp' _ _).symm
@@ -342,6 +343,8 @@ theorem isOfFinOrder_curveAut_of_fixes_points [Finite k] (C : Curve k)
   have : IsNormal D.obj.toScheme := hPnormal
   have : IsProper D.obj.structureMap := isProper_of_isProjectiveMorphism _ hPproj
   have : IsCurve k C.obj.structureMap := C.property
+  have := C.obj.isVariety.toIsIntegral
+  have := D.obj.isVariety.toIsIntegral
   have : IsIso a.asIso.hom := ⟨a.asIso.inv, a.asIso.hom_inv_id, a.asIso.inv_hom_id⟩
   have : IsIso a.asIso.hom.left := (Over.forget _).map_isIso a.asIso.hom
   have hdimD : topologicalKrullDim D.obj.toScheme ≤ 1 :=
@@ -415,6 +418,7 @@ theorem eq_id_of_eq_on_points_of_isCurve {X : Scheme.{u}} (p : X ⟶ Spec (.of k
     rcases finite_or_infinite k with hfin | hinf
     · exact Or.inr (exists_iterate_comp_eq_id_of_fixes_points p f hf hpoints)
     · exact Or.inl hinf
+  have := ‹IsCurve k p›.toIsVariety.toIsIntegral
   exact eq_id_of_isIntegral_of_eq_on_points p f hf hpoints (hdim ▸ zero_lt_one) hk
 
 end AlgebraicGeometry

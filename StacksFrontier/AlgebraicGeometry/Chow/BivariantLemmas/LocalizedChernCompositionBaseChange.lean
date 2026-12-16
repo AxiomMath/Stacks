@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Modules.PullbackShortExactLocally
 public import StacksFrontier.AlgebraicGeometry.Conormal.RestrictSquareMap
 public import StacksFrontier.AlgebraicGeometry.Chow.BivariantLemmas.VirtualNormalBundleClassOpenFactor
 public import StacksFrontier.AlgebraicGeometry.Chow.BivariantLemmas.ExcessNormalSheaf
+import StacksFrontier.Topology.Sheaves.Functors.Module.PullbackCompSupplement
 
 /-!
 # Base change of the hypothesis of Stacks 0FEC
@@ -210,7 +211,7 @@ theorem map_conormalSequenceRightMap_comp_immersionConormalSheafMap :
       (M : SheafOfModules.{u} (structureSheafRing B.toRingedSpace)),
       (modulePullbackComp j.toLRSHom.toShHom (Scheme.Hom.toLRSHom (𝟙 B)).toShHom).hom.app M =
         (modulePullback j.toLRSHom.toShHom).map ((modulePullbackId B.toRingedSpace).inv.app M) :=
-    fun j M ↦ modulePullbackComp_comp_id_hom_app j.toLRSHom.toShHom M
+    fun j M ↦ modulePullbackComp_id_right_hom_app j.toLRSHom.toShHom M
   have hic : ∀ {A B : Scheme.{u}} (j : A ⟶ B)
       (M : SheafOfModules.{u} (structureSheafRing B.toRingedSpace)),
       (modulePullbackComp (Scheme.Hom.toLRSHom (𝟙 A)).toShHom j.toLRSHom.toShHom).hom.app M =
@@ -218,7 +219,7 @@ theorem map_conormalSequenceRightMap_comp_immersionConormalSheafMap :
     intro A B j M
     exact (Iso.hom_eq_inv ((modulePullbackComp (Scheme.Hom.toLRSHom (𝟙 A)).toShHom
       j.toLRSHom.toShHom).app M) ((modulePullbackId A.toRingedSpace).app _)).2
-      (modulePullbackComp_id_inv_app j.toLRSHom.toShHom M).symm
+      (modulePullbackComp_id_left_inv_app j.toLRSHom.toShHom M).symm
   rw [hci] at h₁
   rw [hic] at h₂
   have hn := (modulePullbackId Z'.toRingedSpace).inv.naturality

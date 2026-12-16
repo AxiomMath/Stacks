@@ -64,6 +64,7 @@ theorem nonempty_iso_projectiveLineOver_of_genus_eq_zero (hg : genus f = 0) :
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   have : IsNormal X := isNormal_of_smooth f
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨x, hx⟩ : (closedPoints X).Nonempty := by
     rw [← Set.ne_empty_iff_nonempty]
     intro h

@@ -123,7 +123,7 @@ theorem eq_maximalIdeal_of_forall_specializes {V T : Scheme.{u}} (h : V ⟶ T) (
     have : V.fromSpecStalk x p ∈ Set.range (V.fromSpecStalk x) := ⟨p, rfl⟩
     rwa [Scheme.range_fromSpecStalk] at this
   have hz : Spec.map (h.stalkMap x) p = closedPoint _ :=
-    PrimeSpectrum.ext ((maximalIdeal.isMaximal _).eq_of_le (Ideal.comap_isPrime _ P).ne_top
+    PrimeSpectrum.ext ((maximalIdeal.isMaximal _).eq_of_le (Ideal.comap_isPrime P _).ne_top
       (Ideal.map_le_iff_le_comap.mp hle)).symm
   have hha : h (V.fromSpecStalk x p) = h x := by
     have := congrArg (fun φ : Spec (V.presheaf.stalk x) ⟶ T ↦ φ p)

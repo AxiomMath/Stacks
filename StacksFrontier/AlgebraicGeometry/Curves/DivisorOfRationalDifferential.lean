@@ -278,6 +278,10 @@ theorem exists_algebraMap_eq_of_ord_eq_zero (Z : PrimeDivisor X) {f : X.function
 
 end Order
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section Divisor
 
 variable {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)}

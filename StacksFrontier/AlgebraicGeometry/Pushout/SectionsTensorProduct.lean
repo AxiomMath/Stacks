@@ -43,7 +43,7 @@ transporting a tensor product along a change of base ring.
 ## Implementation notes
 
 The two leg equations determine the isomorphism, because `D ⊗_C B` is generated as a ring by the
-two legs: that is `sectionsTensor_hom_ext`, proved by `TensorProduct.induction_on` after
+two legs: that is `sectionsTensor_hom_ext`, proved by `TensorProduct.inductionOn` after
 transporting along the isomorphism, the multiplicative step being `d ⊗ b = (d ⊗ 1)(1 ⊗ b)`. The
 ext lemma is stated with no reference to `C`, `D`, `B`: it is the case of the three rings of
 sections themselves, with the restriction maps installed as the structure maps.
@@ -245,10 +245,10 @@ theorem sectionsTensorEquiv_naturality
         (iY.appLE UT UY' (chart_le_preimage_right hUY')).hom y := by
       rw [← CommRingCat.comp_apply,
         Scheme.Hom.appLE_map iY (chart_le_preimage_right hUY) (homOfLE hUYY).op]
-    simp only [RingHom.coe_comp, Function.comp_apply, hrestr, RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_comp, Function.comp_apply, hrestr, RingHom.coe_coe]
     rw [sectionsTensorEquiv_appLE_right H hUST hUSX' hUY' hUS hUT hUX' eC eD eB' hD hB' y,
       sectionsTensorEquiv_appLE_right H hUST hUSX hUY hUS hUT hUX eC eD eB hD hB y]
-    simp only [RingHom.coe_coe, Algebra.TensorProduct.includeLeftRingHom_apply,
+    simp only [Algebra.TensorProduct.includeLeftRingHom_apply,
       Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, map_one]
   · have hrestr : (Y.presheaf.map (homOfLE hUYY).op).hom
         ((g.appLE UX UY (chart_le_preimage_left hUY)).hom x) =
@@ -257,7 +257,7 @@ theorem sectionsTensorEquiv_naturality
       rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
         Scheme.Hom.appLE_map g (chart_le_preimage_left hUY) (homOfLE hUYY).op,
         Scheme.Hom.map_appLE g (chart_le_preimage_left hUY') (homOfLE hUXX).op]
-    simp only [RingHom.coe_comp, Function.comp_apply, hrestr, RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_comp, Function.comp_apply, hrestr, RingHom.coe_coe]
     rw [sectionsTensorEquiv_appLE_left H hUST hUSX' hUY' hUS hUT hUX' eC eD eB' hD hB'
         (X.presheaf.map (homOfLE hUXX).op x),
       sectionsTensorEquiv_appLE_left H hUST hUSX hUY hUS hUT hUX eC eD eB hD hB x]

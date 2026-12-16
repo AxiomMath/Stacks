@@ -319,7 +319,7 @@ theorem splitCoverBaseChangeIso_comp {κ : Type u} [Finite κ] (ρ : κ → ι) 
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, Over.pullback_map_left, pullback.lift_fst]
       exact Sigma.hom_ext _ _ hfst
-    · simp only [Category.assoc, baseChange_left_comp_snd]
+    · simp only [Category.assoc, baseChange_left_comp_snd, splitCoverPullbackIso_inv_snd]
       refine Sigma.hom_ext _ _ fun j => ?_
       simp [ι_sigmaIndexMap_assoc]
   simpa using congrArg (fun t => (splitCoverPullbackIso h κ).hom ≫ t ≫

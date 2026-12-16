@@ -66,7 +66,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
@@ -420,7 +420,7 @@ theorem canonicalTraceFormula_of_irreducibleSpace_of_smooth
       exact_mod_cast Order.one_le_iff_ne_zero.2 hd
   have : IsNormal Y.obj := isNormal_of_smooth_of_field g
   have : IsIntegral Y.obj := isIntegral_of_irreducibleSpace_of_isReduced Y.obj
-  have : IsCurve k g := { topologicalKrullDim_eq_one := h1 }
+  have : IsCurve k g := { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := h1 }
   exact hcore Y g j C a b fun n =>
     (isFiniteProjectiveLocallyConstant_etaleModulesToSmallEtale_iff B Y Λ _).1 (hC n)
 

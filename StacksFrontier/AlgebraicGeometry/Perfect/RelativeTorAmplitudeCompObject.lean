@@ -41,9 +41,11 @@ as an equation between ring homomorphisms rather than as an isomorphism of compo
 the obstruction is an artefact of that route and not of the mathematics, and the coefficient
 crossing is available without it.
 
-The three exactness facts are nonetheless re-seated for a *variable* ring homomorphism at high
-priority, exactly as `RelativeTorDimensionStalkObject` does and for the same reason: `τ` and `σ`
-are arbitrary here, so no fixed-homomorphism instance applies.
+The two finite-(co)limit exactness facts are nonetheless re-seated for a *variable* ring
+homomorphism at high priority, exactly as `RelativeTorDimensionStalkObject` does and for the
+same reason: `τ` and `σ` are arbitrary here, so no fixed-homomorphism instance applies.
+Additivity is Mathlib's instance `ModuleCat.instAdditiveRestrictScalars`, which is already
+stated for an arbitrary ring homomorphism.
 
 No `stacks` attribute is placed. This is a change-of-rings bookkeeping statement about Tor
 amplitude, not a clause of any tag.
@@ -64,12 +66,6 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace StacksDraft.TorAmplitude
-
-/-- Restriction of scalars along any ring homomorphism is additive. -/
-local instance (priority := 10000) additive_restrictScalars_comp_any
-    {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨fun {_ _} {_ _} => rfl⟩
 
 /-- Restriction of scalars along any ring homomorphism preserves finite limits. -/
 local instance (priority := 10000) preservesFiniteLimits_restrictScalars_comp_any

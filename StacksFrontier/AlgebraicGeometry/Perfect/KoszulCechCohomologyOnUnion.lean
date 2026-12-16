@@ -131,8 +131,6 @@ def restrictionPresheafComplexIso (f : Fin r → A) :
         ((Functor.whiskeringLeft _ _ AddCommGrpCat.{u}).obj
             (TopCat.Presheaf.imF (unionOfBasicOpens f)).op).mapHomologicalComplex
           (ComplexShape.up ℤ) := by
-  letI : (Scheme.Modules.restrictFunctor (unionOfBasicOpens f).ι ⋙
-      Scheme.Modules.toPresheaf (openSubscheme f)).PreservesZeroMorphisms := ⟨by intros; rfl⟩
   letI : (Scheme.Modules.toPresheaf (Spec A) ⋙
       (Functor.whiskeringLeft (Opens (openSubscheme f))ᵒᵖ (Opens (Spec A))ᵒᵖ
           AddCommGrpCat.{u}).obj

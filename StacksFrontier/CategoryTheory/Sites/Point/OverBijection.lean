@@ -11,7 +11,8 @@ an object of `C`.  Stacks 04H2 attaches to every `x ∈ u(U)` a point `q_x` of t
   v_x : (φ : V ⟶ U) ↦ {y ∈ u(V) | u(φ)(y) = x} ;
 ```
 this is Mathlib's `CategoryTheory.GrothendieckTopology.Point.over`, built from the subfunctor
-`FunctorToTypes.fromOverSubfunctor u x` of `Over.forget U ⋙ u`.
+`FunctorToTypes.fromOverSubfunctor u x` of `Over.forget U ⋙ u`: the fibre functor of `q_x` is
+the functor underlying that subfunctor (`CategoryTheory.GrothendieckTopology.Point.over_fiber`).
 
 This file records the correspondence `x ↦ v_x` on the level of subfunctors of
 `Over.forget U ⋙ u`: the subfunctors of the form `v_x` are characterised by the two conditions
@@ -28,8 +29,6 @@ correspondence between `u(U)` and the points of `C/U` lying over `p`, is
   `Over.forget X ⋙ F` satisfied by the subfunctors `v_x`.
 * `CategoryTheory.FunctorToTypes.fromOverSubfunctorEquiv`: `x ↦ v_x` is a bijection onto the
   subfunctors satisfying `IsFromOver`.
-* `CategoryTheory.GrothendieckTopology.Point.over_fiber_eq_toFunctor`: the fibre functor of the
-  point `q_x = Φ.over x` of `C/U` is the functor underlying the subfunctor `v_x`.
 -/
 
 @[expose] public section
@@ -109,19 +108,3 @@ noncomputable def fromOverSubfunctorEquiv :
       exact ⟨x, Subtype.ext hx.symm⟩⟩
 
 end CategoryTheory.FunctorToTypes
-
-namespace CategoryTheory.GrothendieckTopology.Point
-
-universe w v u
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmall.{w} C]
-  (Φ : Point.{w} J) {X : C} (x : Φ.fiber.obj X)
-
-/-- The fibre functor of the point `q_x = Φ.over x` of the localized site `C/X` (Stacks 04H2) is
-the functor underlying the subfunctor `v_x` of `Over.forget X ⋙ Φ.fiber`.
-
-That `q_x` lies over `Φ` is `Point.sheafFiberOverIso`, the second half of Stacks 04H2. -/
-lemma over_fiber_eq_toFunctor :
-    (Φ.over x).fiber = (FunctorToTypes.fromOverSubfunctor Φ.fiber x).toFunctor :=
-  rfl
-
-end CategoryTheory.GrothendieckTopology.Point

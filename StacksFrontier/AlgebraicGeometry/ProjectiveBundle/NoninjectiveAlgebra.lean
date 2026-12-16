@@ -86,7 +86,7 @@ private lemma degTwo_eq_iff (i j a b : Fin 6) :
     degTwo i j = degTwo a b ↔
       ∀ x : Fin 6, (if i = x then 1 else 0) + (if j = x then 1 else 0)
         = (if a = x then 1 else 0) + (if b = x then 1 else 0) := by
-  simp [degTwo, Finsupp.ext_iff, Finsupp.single_apply]
+  simp [degTwo, Finsupp.ext_iff, Finsupp.single_apply, eq_comm]
 
 private lemma X_mul_X_eq_monomial (a b : Fin 6) :
     (X a * X b : polyRing R) = monomial (degTwo a b) 1 := by
@@ -99,6 +99,7 @@ private lemma X_mul_X_eq_monomial (a b : Fin 6) :
 private lemma coeff_degTwo_X_mul_X (i j a b : Fin 6) :
     (X a * X b : polyRing R).coeff (degTwo i j) = if degTwo a b = degTwo i j then 1 else 0 := by
   rw [X_mul_X_eq_monomial, coeff_monomial]
+  exact ite_cond_congr (propext eq_comm)
 
 /-- A degree-two coefficient of `p * xᵢ` is the coefficient of `p` at the complementary
 variable. -/
@@ -120,10 +121,10 @@ private def coeffA (p : polyRing R) : R := p.coeff (degTwo 0 2) + p.coeff (degTw
 private def coeffB (p : polyRing R) : R := p.coeff (degTwo 1 2) - p.coeff (degTwo 0 3)
 
 private lemma coeffA_add (p q : polyRing R) : coeffA R (p + q) = coeffA R p + coeffA R q := by
-  simp only [coeffA, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring
+  simp only [coeffA, AddMonoidAlgebra.coeff_add, add_apply]; ring
 
 private lemma coeffB_add (p q : polyRing R) : coeffB R (p + q) = coeffB R p + coeffB R q := by
-  simp only [coeffB, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring
+  simp only [coeffB, AddMonoidAlgebra.coeff_add, add_apply]; ring
 
 private lemma isHomogeneous_X_mul_X (i j : Fin 6) :
     (X i * X j : polyRing R).IsHomogeneous 2 := by

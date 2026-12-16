@@ -148,26 +148,20 @@ theorem indSmooth_of_ringEquiv (R S A B : Type u) [CommRing R] [CommRing S]
 
 section Products
 
-/-- A localization away from one element is smooth. -/
-private theorem smooth_of_isLocalization_away (S T : Type u) [CommRing S] [CommRing T]
-    [Algebra S T] (e : S) [IsLocalization.Away e T] : Algebra.Smooth S T :=
-  { formallySmooth := Algebra.FormallySmooth.of_isLocalization (Submonoid.powers e)
-    finitePresentation := IsLocalization.Away.finitePresentation e }
-
 /-- A factor of a product ring is a smooth algebra over the product. -/
 private theorem smooth_fst (R₁ R₂ : Type u) [CommRing R₁] [CommRing R₂] :
     letI : Algebra (R₁ × R₂) R₁ := (RingHom.fst R₁ R₂).toAlgebra
     Algebra.Smooth (R₁ × R₂) R₁ := by
   let : Algebra (R₁ × R₂) R₁ := (RingHom.fst R₁ R₂).toAlgebra
   have : IsLocalization.Away ((1 : R₁), (0 : R₂)) R₁ := IsLocalization.away_fst
-  exact smooth_of_isLocalization_away _ _ ((1 : R₁), (0 : R₂))
+  exact Algebra.Smooth.of_isLocalization_Away ((1 : R₁), (0 : R₂))
 
 private theorem smooth_snd (R₁ R₂ : Type u) [CommRing R₁] [CommRing R₂] :
     letI : Algebra (R₁ × R₂) R₂ := (RingHom.snd R₁ R₂).toAlgebra
     Algebra.Smooth (R₁ × R₂) R₂ := by
   let : Algebra (R₁ × R₂) R₂ := (RingHom.snd R₁ R₂).toAlgebra
   have : IsLocalization.Away ((0 : R₁), (1 : R₂)) R₂ := IsLocalization.away_snd
-  exact smooth_of_isLocalization_away _ _ ((0 : R₁), (1 : R₂))
+  exact Algebra.Smooth.of_isLocalization_Away ((0 : R₁), (1 : R₂))
 
 /-- If `k ∘ g` is the base change of `φ`, then `k (g (1 ⊗ a)) = φ a`. -/
 private theorem apply_includeRight_of_comp_eq_liftEquiv (P R A Λ B : Type u) [CommRing P]

@@ -94,7 +94,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
-  AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
+  AlgebraicGeometry.preservesFiniteColimits_modulesPullback
 
 variable {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
 
@@ -137,7 +137,7 @@ attribute [local instance]
   _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
-  AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
+  AlgebraicGeometry.preservesFiniteColimits_modulesPullback
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

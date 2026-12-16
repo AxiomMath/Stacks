@@ -101,7 +101,7 @@ private theorem eq_zero_of_affineConormalIsoCotangent_inv_eq_zero {S T : Scheme.
     (v : I.Cotangent)
     (hv : (Stacks.Conormal.affineConormalIsoCotangent f V hV I e he).inv.hom v = 0) : v = 0 :=
   Function.LeftInverse.injective
-    (iso_hom_inv_apply (Stacks.Conormal.affineConormalIsoCotangent f V hV I e he))
+    (ModuleCat.hom_inv_apply (Stacks.Conormal.affineConormalIsoCotangent f V hV I e he))
     (hv.trans (affineConormalIsoCotangent_inv_zero f V hV I e he).symm)
 
 /-- **The right-hand map on an affine generator.** Over a chart of the chain `Z ⟶ Y ⟶ X`, the map
@@ -154,7 +154,7 @@ theorem ConormalChart.exists_leftMap_eq {i : Z ⟶ Y} {j : Y ⟶ X} [IsImmersion
       (conormalLeftMap i j).val.app (op ((i ≫ j) ⁻¹ᵁ C.V)) α = β := by
   classical
   obtain ⟨x, rfl⟩ : ∃ x, C.isoZ.inv.hom x = β :=
-    ⟨C.isoZ.hom.hom β, iso_inv_hom_apply C.isoZ β⟩
+    ⟨C.isoZ.hom.hom β, ModuleCat.inv_hom_apply C.isoZ β⟩
   obtain ⟨c, rfl⟩ := C.idealZ.toCotangent_surjective x
   have hzero : C.isoZY.inv.hom (C.idealZY.toCotangent
       ⟨(j.app C.V).hom (c : Γ(X, C.V)), C.map_mem_idealZY c⟩) = 0 :=
@@ -224,7 +224,7 @@ theorem conormalSequence_comp_zero (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [
     refine Eq.trans ?_ (map_zero _).symm
     obtain ⟨y, hy⟩ : ∃ y, p.val.isoY.inv.hom y =
         (conormalSheaf j.liftCoborder.toLRSHom.toShHom).val.map (homOfLE (hOle p)).op s :=
-      ⟨p.val.isoY.hom.hom _, iso_inv_hom_apply p.val.isoY _⟩
+      ⟨p.val.isoY.hom.hom _, ModuleCat.inv_hom_apply p.val.isoY _⟩
     obtain ⟨k, rfl⟩ := p.val.idealY.toCotangent_surjective y
     have hrightNat : (conormalSheaf i.liftCoborder.toLRSHom.toShHom).val.map (homOfLE (hBT p)).op
           ((conormalSequenceRightMap i j).val.app (op (i ⁻¹ᵁ O))

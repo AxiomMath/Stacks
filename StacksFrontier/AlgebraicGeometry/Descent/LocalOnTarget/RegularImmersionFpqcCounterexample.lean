@@ -85,8 +85,11 @@ open AlgebraicGeometry CategoryTheory
 namespace Stacks.Descent
 
 /-- A prime number, packaged as an element of `Nat.Primes`, satisfies the `Fact` hypothesis the
-`p`-adic integers are indexed by. -/
-instance instFactPrimeNatPrimes (p : Nat.Primes) : Fact (p : ℕ).Prime := ⟨p.property⟩
+`p`-adic integers are indexed by. It is a `local` instance, as Mathlib's is in
+`Mathlib.NumberTheory.Padics.HeightOneSpectrum`, so that importing this file does not install it
+everywhere; the files of the counterexample that need it install it with
+`attribute [local instance]`. -/
+local instance instFactPrimeNatPrimes (p : Nat.Primes) : Fact (p : ℕ).Prime := ⟨p.property⟩
 
 /-! ### The set of closed points of `Spec ℤ` is not locally closed -/
 

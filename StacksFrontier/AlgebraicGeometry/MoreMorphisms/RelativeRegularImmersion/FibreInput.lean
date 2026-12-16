@@ -153,7 +153,7 @@ private lemma isRegularLocalRing_quotient_of_smooth {A B : Type u} [CommRing A] 
   subst hQ
   have : IsRegularRing (p.Fiber B) := Algebra.isRegularRing_of_smooth p.ResidueField (p.Fiber B)
   let _ := Localization.AtPrime.algebraOfLiesOver p
-    (Q.comap (Algebra.TensorProduct.includeRight : B →ₐ[A] p.Fiber B))
+    (Q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : B →ₐ[A] p.Fiber B)))
   exact IsRegularLocalRing.of_ringEquiv (Ideal.Fiber.localizationAlgEquivQuotient p Q).toRingEquiv
 
 /-- The image of an extended ideal in a quotient of the extension is the ideal extended directly
@@ -257,10 +257,10 @@ private lemma exists_isRegular_ofList_eq_map_maximalIdeal {A B : Type u} [CommRi
     have e₂ : ((T ⧸ I.map (algebraMap B T)) ⧸
           (maximalIdeal P).map (algebraMap P (T ⧸ I.map (algebraMap B T)))) ≃ₐ[P]
         ((T ⧸ I.map (algebraMap B T)) ⧸ ((maximalIdeal P).map (algebraMap P T)).map
-          (Ideal.Quotient.mkₐ P (I.map (algebraMap B T)))) :=
+          (Ideal.Quotient.mk (I.map (algebraMap B T)))) :=
       Ideal.quotientEquivAlgOfEq P (map_map_mk_eq_map _ _).symm
     have e₄ : ((T ⧸ (maximalIdeal P).map (algebraMap P T)) ⧸ (I.map (algebraMap B T)).map
-          (Ideal.Quotient.mkₐ P ((maximalIdeal P).map (algebraMap P T)))) ≃ₐ[P]
+          (Ideal.Quotient.mk ((maximalIdeal P).map (algebraMap P T)))) ≃ₐ[P]
         ((T ⧸ (maximalIdeal P).map (algebraMap P T)) ⧸
           I.map (algebraMap B (T ⧸ (maximalIdeal P).map (algebraMap P T)))) :=
       Ideal.quotientEquivAlgOfEq P (map_map_mk_eq_map _ _)
@@ -329,31 +329,32 @@ theorem exists_isRegular_fibre_of_smooth_of_syntomic
     {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] [Algebra.Smooth A B] [Algebra.Syntomic A C]
     (φ : B →ₐ[A] C) (hφ : Function.Surjective φ)
-    (q : Ideal B) [q.IsPrime] (hq : RingHom.ker φ ≤ q) :
+    (q : Ideal B) [q.IsPrime] (hq : RingHom.ker (φ : B →+* C) ≤ q) :
     ∃ (r : ℕ) (f : Fin r → B),
-      (∀ i, f i ∈ RingHom.ker φ) ∧ (∀ i, f i ∈ q) ∧
+      (∀ i, f i ∈ RingHom.ker (φ : B →+* C)) ∧ (∀ i, f i ∈ q) ∧
       IsRegular
         (Localization.AtPrime q ⧸
           (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)))
         (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (f i)) ∧
-      (RingHom.ker φ).map (algebraMap B (Localization.AtPrime q)) ≤
+      (RingHom.ker (φ : B →+* C)).map (algebraMap B (Localization.AtPrime q)) ≤
         (Ideal.span (Set.range f)).map (algebraMap B (Localization.AtPrime q)) ⊔
           (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)) := by
   classical
-  have : Algebra.Syntomic A (B ⧸ RingHom.ker φ) :=
+  have : Algebra.Syntomic A (B ⧸ RingHom.ker (φ : B →+* C)) :=
     Stacks.SyntomicLocus.Algebra.Syntomic.of_algEquiv
       (Ideal.quotientKerAlgEquivOfSurjective hφ).symm
   have : q.LiesOver (q.comap (algebraMap A B)) := ⟨rfl⟩
   let _ : Algebra (Localization.AtPrime (q.comap (algebraMap A B))) (Localization.AtPrime q) :=
     Localization.AtPrime.algebraOfLiesOver (q.comap (algebraMap A B)) q
   -- Stacks 00SF at the fibre, in the spelling `p B_q`
-  obtain ⟨rs, hreg, hofList⟩ := exists_isRegular_ofList_eq_map_of_ideal_eq (RingHom.ker φ)
-    (map_maximalIdeal_eq_map_of_isLocalization (q.comap (algebraMap A B)))
-    (exists_isRegular_ofList_eq_map_maximalIdeal (q.comap (algebraMap A B)) q rfl
-      (RingHom.ker φ) hq (Localization.AtPrime (q.comap (algebraMap A B)))
-      (Localization.AtPrime q)
-      (isRegularLocalRing_quotient_of_smooth (q.comap (algebraMap A B)) q rfl _
-        (map_maximalIdeal_eq_map_of_isLocalization (q.comap (algebraMap A B))).symm))
+  obtain ⟨rs, hreg, hofList⟩ :=
+    exists_isRegular_ofList_eq_map_of_ideal_eq (RingHom.ker (φ : B →+* C))
+      (map_maximalIdeal_eq_map_of_isLocalization (q.comap (algebraMap A B)))
+      (exists_isRegular_ofList_eq_map_maximalIdeal (q.comap (algebraMap A B)) q rfl
+        (RingHom.ker (φ : B →+* C)) hq (Localization.AtPrime (q.comap (algebraMap A B)))
+        (Localization.AtPrime q)
+        (isRegularLocalRing_quotient_of_smooth (q.comap (algebraMap A B)) q rfl _
+          (map_maximalIdeal_eq_map_of_isLocalization (q.comap (algebraMap A B))).symm))
   have hfrac : ∀ c : Localization.AtPrime q ⧸
       (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)),
       ∃ s ∈ q.primeCompl, ∃ b : B, algebraMap B _ s * c = algebraMap B _ b := by
@@ -370,10 +371,10 @@ theorem exists_isRegular_fibre_of_smooth_of_syntomic
         = Ideal.Quotient.mk _ (algebraMap B (Localization.AtPrime q) b) from rfl, ← hb]
     ring
   -- lift the sequence to `ker φ`
-  have key : ∀ i : Fin rs.length, ∃ s ∈ q.primeCompl, ∃ b ∈ RingHom.ker φ,
+  have key : ∀ i : Fin rs.length, ∃ s ∈ q.primeCompl, ∃ b ∈ RingHom.ker (φ : B →+* C),
       algebraMap B _ b = algebraMap B _ s * rs.get i := by
     intro i
-    refine exists_mem_of_mem_map q (RingHom.ker φ) hfrac ?_
+    refine exists_mem_of_mem_map q (RingHom.ker (φ : B →+* C)) hfrac ?_
     rw [← hofList]
     exact Ideal.subset_span (List.get_mem rs i)
   choose s hs f hf hfeq using key

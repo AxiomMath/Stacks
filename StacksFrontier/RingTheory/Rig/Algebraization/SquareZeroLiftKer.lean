@@ -78,7 +78,7 @@ theorem mk_prH (t : TT N hN f S H e L hL) :
 /-- **The kernel of `T → S` is `N T`.** -/
 theorem ker_prS [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
     (hflat : ∀ i, Module.Flat R (Localization.Away (algebraMap R H (f i)))) :
-    RingHom.ker (prS N hN f S H e L hL).toRingHom =
+    RingHom.ker (prS N hN f S H e L hL : TT N hN f S H e L hL →+* S) =
       N.map (algebraMap R (TT N hN f S H e L hL)) := by
   have hn0 : ∀ n ∈ N, algebraMap R S n = 0 := fun n hn ↦
     Ideal.mem_bot.1 (hNS ▸ Ideal.mem_map_of_mem _ hn)
@@ -144,8 +144,7 @@ theorem ker_prS [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
     exact mulT0_mem N _ z'
   · rw [Ideal.map_le_iff_le_comap]
     intro n hn
-    simp only [Ideal.mem_comap, RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      AlgHom.commutes]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes]
     exact hn0 n hn
 
 end Rig.SquareZeroLift

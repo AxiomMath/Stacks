@@ -42,7 +42,6 @@ attribute [local instance] HasDerivedCategory.standard
 
 universe u v w w'
 
-set_option maxRecDepth 4096
 
 /-! ### Representative comparisons for the canonical tensor--Hom diagonal
 
@@ -427,7 +426,7 @@ lemma compMor_postcomp (M L J J' : CochainComplex (ModuleCat R) ℤ)
           p q n hpq).hom (a ⊗ₜ[R] b)))
   rw [tensorHom_apply]
   simp only [HomologicalComplex.id_f, ModuleCat.id_apply]
-  erw [compMor_apply, compMor_apply]
+  rw [compMor_apply, compMor_apply]
   apply Cochain.ext
   intro r s hrs
   rw [postcomp_apply, Cochain.comp_v _ _ _ r (r + q) s rfl (by omega),

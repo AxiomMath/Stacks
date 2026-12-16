@@ -121,7 +121,8 @@ def baseSliceFromTerminal {t : CostructuredArrow P y.left} (ht : IsTerminal t)
     X ⟶ baseSliceCostructuredArrow P y t :=
   CostructuredArrow.homMk (ht.from (baseSliceCostructuredArrowUnmk P y X)).left (by
     have hw := CostructuredArrow.w (ht.from (baseSliceCostructuredArrowUnmk P y X))
-    dsimp at hw ⊢
+    dsimp at hw
+    dsimp only [Functor.comp_map, CostructuredArrow.mk_hom_eq_self]
     rw [baseSliceInverse_map_comp_baseSliceHom, hw, baseSliceHom_baseSliceUnhom])
 
 /-- **Terminality transports to the stack of the base.** -/
@@ -130,7 +131,7 @@ def isTerminalBaseSliceCostructuredArrow {t : CostructuredArrow P y.left} (ht : 
   IsTerminal.ofUniqueHom (baseSliceFromTerminal ht) fun X g => by
     refine CostructuredArrow.hom_ext _ _ ?_
     have hw := CostructuredArrow.w g
-    dsimp at hw
+    dsimp only [Functor.comp_map, CostructuredArrow.mk_hom_eq_self] at hw
     rw [baseSliceInverse_map_comp_baseSliceHom] at hw
     have hw' : P.map g.left ≫ t.hom = baseSliceUnhom y X.hom := by
       rw [← hw, baseSliceUnhom_baseSliceHom]

@@ -142,7 +142,7 @@ private theorem homogeneousComponent_mul_of_isHomogeneous {K : Type*} [CommRing 
   ext γ
   rw [MvPolynomial.coeff_homogeneousComponent,
     apply_ite (fun q : MvPolynomial (Fin t) K => q.coeff γ),
-    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_mul]
+    AddMonoidAlgebra.coeff_zero, zero_apply, MvPolynomial.coeff_mul]
   have hterm : ∀ x ∈ Finset.antidiagonal γ,
       (if γ.degree = n then p.coeff x.1 * g.coeff x.2 else 0)
         = if D ≤ n then (MvPolynomial.homogeneousComponent (n - D) p).coeff x.1
@@ -242,7 +242,7 @@ theorem singleStep_of_leadingData
       · intro e' he' hne
         rw [MvPolynomial.coeff_monomial, ite_eq_right]
         intro hcon
-        exact hne (hγinj he' he₀ hcon)
+        exact hne (hγinj he' he₀ hcon.symm)
       · intro h; exact absurd he₀ h
     have hωγ : ∀ e : {e : Fin t → ℕ // ∑ j, e j = n},
         (∏ j, ω j ^ ((γ e) j)) = ∏ j, ω j ^ (e.val j) := by

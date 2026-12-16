@@ -44,7 +44,7 @@ universe u r
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
   SmallEtale.hasWeakSheafifyOver_moduleCat

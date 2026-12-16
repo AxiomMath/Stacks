@@ -599,9 +599,9 @@ public theorem isFormallySmooth_maximalIdeal_of_isRegularLocalRing.{u, v, w}
       IsFormallySmooth.{u} (algebraMap k C) := by
     exact isFormallySmooth_adic_congr_target
       (algebraMap k B) e.symm.toRingEquiv
-      (IsLocalRing.maximalIdeal B) mC _ (by simpa using
-        (IsLocalRing.map_maximalIdeal_of_surjective e.symm.toRingEquiv.toRingHom
-          e.symm.surjective)) (RingHom.ext e.symm.commutes) hB
+      (IsLocalRing.maximalIdeal B) mC _
+      (IsLocalRing.map_maximalIdeal_of_surjective e.symm.toRingEquiv.toRingHom e.symm.surjective)
+      (RingHom.ext e.symm.commutes) hB
   let b := AdicCompletionBridge.adicCompletionRingEquiv m (show IsAdic m from rfl)
   have hb : mU.map b.toRingHom = mC := by
     have hbridge : mU.map b.toRingHom = m.map (algebraMap A C) :=
@@ -609,11 +609,8 @@ public theorem isFormallySmooth_maximalIdeal_of_isRegularLocalRing.{u, v, w}
     rw [hbridge]
     exact (AdicCompletion.maximalIdeal_eq_map_of_fg m.fg_of_isNoetherianRing).symm
   have hb' : mC.map b.symm.toRingHom = mU := by
-    rw [← hb, Ideal.map_map]
-    convert Ideal.map_id mU using 1
-    congr 1
-    ext x
-    simp
+    rw [← hb]
+    exact Ideal.map_of_equiv b
   have hU :
       let : TopologicalSpace U := mU.adicTopology
       let : IsTopologicalRing U := mU.ringFilterBasis.isTopologicalRing
@@ -770,7 +767,7 @@ public theorem smoothAt_iff_formallySmoothNAdic_localization.{u, v}
         apply e.injective
         change e (e.symm (gq x)) = e 0
         rw [e.apply_symm_apply, map_zero]
-        have hx' : gq x ∈ maximalIdeal C ^ k := (pow_le_pow_left' hmap k) (by
+        have hx' : gq x ∈ maximalIdeal C ^ k := (pow_le_pow_left hmap k) (by
           rw [← Ideal.map_pow]
           exact Ideal.mem_map_of_mem _ hx)
         rwa [hk] at hx'

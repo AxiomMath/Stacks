@@ -257,6 +257,7 @@ theorem finsum_signedByDegree_derivedHomologyTrace_curveConstantCohomologyEndo [
     have h1 := derivedHomologyTrace_curveConstantCohomologyEndo f φ w ℓ m hℓ hH 1
     have h2 := derivedHomologyTrace_curveConstantCohomologyEndo f φ w ℓ m hℓ hH 2
     simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at h0 h1 h2
+    have := (‹IsCurve k f›).toIsVariety.toIsIntegral
     rw [h0, h1, h2, trace_etaleConstantCohomologyPullback_zero f φ hn,
       trace_etaleConstantCohomologyPullback_one f φ w ℓ m hℓ,
       trace_etaleConstantCohomologyPullback_two f φ w hn]

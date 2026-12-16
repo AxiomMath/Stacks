@@ -356,7 +356,8 @@ private lemma coordinateSwap_eq_origin_of_fixed (S : CoordinateAxesQuotientSetup
     simp [swapRingEquiv, swapPolynomialEquiv, xClass, yClass, nodalRingMap,
       xVariable, yVariable]
   have hxy : xClass S.k ∈ p.asIdeal ↔ yClass S.k ∈ p.asIdeal := by
-    rw [← hswapX, ← Ideal.mem_comap (f := (swapRingEquiv S).toRingEquiv), hp']
+    rw [← hswapX, ← RingHom.coe_coe (swapRingEquiv S).toRingEquiv,
+      ← Ideal.mem_comap (f := RingHomClass.toRingHom (swapRingEquiv S).toRingEquiv), hp']
   have hmul : xClass S.k * yClass S.k = 0 := by
     change Ideal.Quotient.mk (nodalRelationIdeal S.k)
       (xVariable S.k * yVariable S.k) = 0

@@ -66,13 +66,6 @@ theorem exists_finite_affine_cover {Z : Scheme.{u}} (W : Z.Opens) (hW : IsCompac
 
 variable {X : Scheme.{u}}
 
-/-- The underlying morphism of a morphism of a small étale site is étale. -/
-theorem etale_left {A A' : X.Etale} (f : A ⟶ A') : Etale f.left := by
-  have hw : f.left ≫ A'.hom = A.hom := MorphismProperty.Over.w f
-  have hA : Etale A.hom := A.prop
-  have : Etale (f.left ≫ A'.hom) := by rw [hw]; exact hA
-  exact Etale.of_comp f.left A'.hom
-
 /-- The underlying morphism of an isomorphism of a small étale site is an isomorphism. -/
 theorem etale_isIso_left {A A' : X.Etale} (e : A ≅ A') : IsIso e.hom.left :=
   ⟨⟨e.inv.left, congrArg (fun m => m.left) e.hom_inv_id, congrArg (fun m => m.left) e.inv_hom_id⟩⟩

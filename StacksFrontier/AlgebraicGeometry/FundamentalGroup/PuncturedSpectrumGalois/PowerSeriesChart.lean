@@ -54,32 +54,33 @@ theorem exists_flat_powerSeries_chart_of_section {X S : Scheme.{u}} (f : X ⟶ S
   obtain ⟨eAdic, heAdic⟩ :=
     exists_adicCompletion_algEquiv_mvPowerSeries_constantCoeff sectionHom hsm hfree
   have : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
-  have hflat : Flat (Spec.map (CommRingCat.ofHom
-      (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V))))) := by
+  have hflat : Flat (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V)
+      (AdicCompletion (RingHom.ker (sectionHom : Γ(X, V) →+* Γ(S, U))) Γ(X, V))))) := by
     refine Flat.SpecMap_iff.mpr ?_
     rw [CommRingCat.hom_ofHom]
     exact RingHom.flat_algebraMap_iff.mpr inferInstance
-  have hC : f.appLE U V hVU ≫ CommRingCat.ofHom
-      (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V))) ≫
+  have hC : f.appLE U V hVU ≫ CommRingCat.ofHom (algebraMap Γ(X, V)
+      (AdicCompletion (RingHom.ker (sectionHom : Γ(X, V) →+* Γ(S, U))) Γ(X, V))) ≫
         eAdic.toRingEquiv.toCommRingCatIso.hom = CommRingCat.ofHom MvPowerSeries.C := by
     refine CommRingCat.hom_ext (RingHom.ext fun a => ?_)
-    change eAdic (algebraMap Γ(S, U) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V)) a) = _
+    change eAdic (algebraMap Γ(S, U)
+      (AdicCompletion (RingHom.ker (sectionHom : Γ(X, V) →+* Γ(S, U))) Γ(X, V)) a) = _
     rw [AlgEquiv.commutes, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,
       RingHom.id_apply]
     rfl
-  have hcc : CommRingCat.ofHom
-      (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V))) ≫
+  have hcc : CommRingCat.ofHom (algebraMap Γ(X, V)
+      (AdicCompletion (RingHom.ker (sectionHom : Γ(X, V) →+* Γ(S, U))) Γ(X, V))) ≫
         eAdic.toRingEquiv.toCommRingCatIso.hom ≫
           CommRingCat.ofHom MvPowerSeries.constantCoeff = σ.appLE V U hUV := by
     refine CommRingCat.hom_ext (RingHom.ext fun b => ?_)
-    change MvPowerSeries.constantCoeff
-      (eAdic (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V)) b)) = _
+    change MvPowerSeries.constantCoeff (eAdic (algebraMap Γ(X, V)
+      (AdicCompletion (RingHom.ker (sectionHom : Γ(X, V) →+* Γ(S, U))) Γ(X, V)) b)) = _
     rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, heAdic,
       ← hsec]
     rfl
   refine ⟨U, hU, hsU, _, Spec.map eAdic.toRingEquiv.toCommRingCatIso.hom ≫
-    Spec.map (CommRingCat.ofHom
-      (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V)))) ≫ hV.fromSpec,
+    Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V)
+      (AdicCompletion (RingHom.ker (sectionHom : Γ(X, V) →+* Γ(S, U))) Γ(X, V)))) ≫ hV.fromSpec,
     inferInstance, ?_, ?_⟩
   · rw [← hC, Category.assoc, Category.assoc,
       ← IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU]

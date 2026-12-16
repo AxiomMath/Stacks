@@ -60,7 +60,7 @@ theorem map_span_C_le {σ T : Type*} [CommRing T] [Algebra A T]
   rw [Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro x hx
   rw [Set.mem_singleton_iff.mp hx]
-  simp only [SetLike.mem_coe, Ideal.mem_comap]
+  simp only [SetLike.mem_coe, Ideal.mem_comap, RingHom.coe_coe]
   rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes]
   exact Ideal.mem_span_singleton_self _
 
@@ -74,7 +74,7 @@ theorem map_baseIdeal_le {σ T : Type*} [CommRing T] [Algebra A T] (N : ℕ)
     Ideal.span_le]
   intro x hx
   rw [Set.mem_singleton_iff.mp hx]
-  simp only [SetLike.mem_coe, Ideal.mem_comap]
+  simp only [SetLike.mem_coe, Ideal.mem_comap, RingHom.coe_coe]
   have h : (C (C a) : MvPolynomial σ (Base (A := A) N)) =
       algebraMap A (MvPolynomial σ (Base (A := A) N)) a := by
     simp [MvPolynomial.algebraMap_apply]
@@ -349,7 +349,7 @@ theorem evAmb_ambE (τ : Fin Pres.variableCount → B0 Pres) :
 theorem evAmb_eq_zero (τ : Fin Pres.variableCount → B0 Pres)
     (h : algebraMap A (B0 Pres) (a ^ D.c) • τ = D.Eb0.mulVec τ) :
     ∀ z ∈ D.ideal, D.evAmb τ z = 0 := by
-  have hle : D.ideal ≤ RingHom.ker (D.evAmb τ) := by
+  have hle : D.ideal ≤ RingHom.ker (D.evAmb τ : Amb a Pres.variableCount →+* B0 Pres) := by
     refine Ideal.span_le.mpr ?_
     rintro _ ⟨x, rfl⟩
     simp only [SetLike.mem_coe, RingHom.mem_ker]
@@ -435,7 +435,7 @@ theorem s_β (b : B0 Pres) : D.s (D.β b) = b := D.ev_β _ _ b
 
 /-- The kernel of the zero section is contained in the ideal `(T₁, …, T_N)`: modulo `(T)` the
 identity of `Ĉ` factors as `β ∘ s`. -/
-theorem ker_s_le : RingHom.ker D.s ≤ Ideal.span (Set.range D.Tb) := by
+theorem ker_s_le : RingHom.ker (D.s : D.obj.carrier →+* B0 Pres) ≤ Ideal.span (Set.range D.Tb) := by
   set K := Ideal.span (Set.range D.Tb)
   have hjac : Ideal.span {algebraMap A (D.obj.carrier ⧸ K) a} ≤
       Ring.jacobson (D.obj.carrier ⧸ K) := by

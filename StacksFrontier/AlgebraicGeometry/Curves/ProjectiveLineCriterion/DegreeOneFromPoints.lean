@@ -141,6 +141,7 @@ theorem isIso_globalSections_of_gcd {n : ℕ} (x : Fin n → X)
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   refine isIso_globalSections_of_finrank_eq_one f ?_
   rw [← Nat.dvd_one, ← hgcd]
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   exact Finset.dvd_gcd fun i _ => finrank_globalSections_dvd_finrank_residueField k f (x i)
 
 /-- **Under condition (7) of [Stacks, Tag 0C6U], `H⁰(X, 𝒪_X) = k`.** The degree of the field
@@ -153,6 +154,7 @@ theorem isIso_globalSections_of_invertibleCurveDegree_eq_one
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     Stacks.ProjectiveFromSections.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule L
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hdvd := finrank_globalSections_dvd_curveDegree k f hdim L 1
   rw [← invertibleCurveDegree_eq_curveDegree, hdeg] at hdvd
   refine isIso_globalSections_of_finrank_eq_one f ?_

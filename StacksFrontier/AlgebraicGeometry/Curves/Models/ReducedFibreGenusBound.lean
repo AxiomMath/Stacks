@@ -486,7 +486,7 @@ theorem geometricGenus_specialFiberComponent_le_finSepDegree_mul_genus
   · rw [geometricGenus_eq_zero_of_dim_lt_one _ hlt]
     exact Nat.zero_le _
   have : IsCurve S.k (S.specialFiberComponentToSpec Z) :=
-    { toIsVariety := { }
+    { toIsVariety := { toIsIntegral := inferInstance }
       topologicalKrullDim_eq_one := heq }
   exact geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_isCurve S.k
     (S.specialFiberComponentToSpec Z)

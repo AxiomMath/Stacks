@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **`ℤ/p` has the extension property for subgroups of `ℤ/p`-vector spaces.** -/
 theorem exists_extend_zmod {p : ℕ} [Fact p.Prime] {E : Type*} [AddCommGroup E]

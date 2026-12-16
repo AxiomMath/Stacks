@@ -759,7 +759,7 @@ private noncomputable def freeConstUnderlyingIso
   | single_add j r x hj hr hx =>
     simp only [map_add]
     rw [show ∀ a b : I →₀ R.obj V, (a + b).toFun i = a.toFun i + b.toFun i
-      from fun a b => Finsupp.add_apply a b i, Finsupp.add_apply, map_add]
+      from fun a b => add_apply a b i, add_apply, map_add]
     change (Finsupp.toFun (α := I) (M := R.obj V) _ i) +
       (Finsupp.toFun (α := I) (M := R.obj V) _ i) =
       (R.map f).hom ((Finsupp.single j r) i) + (R.map f).hom (x i)

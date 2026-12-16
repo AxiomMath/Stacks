@@ -32,7 +32,7 @@ open AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.
 universe u
 
 attribute [local instance] discreteForget₂AddCommGrpCat
-  Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+  ModuleCat.hasLimitsOfSize
 
 namespace Stacks.EtaleCohomology
 

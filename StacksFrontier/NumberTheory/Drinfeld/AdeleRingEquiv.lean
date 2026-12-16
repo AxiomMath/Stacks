@@ -453,8 +453,8 @@ public theorem isUniformizer_integersEquiv {v : Place K} {w : Place K'}
     (h : v.val = w.val.comap σ.toRingHom) {π : v.integers} (hπ : Place.IsUniformizer v π) :
     Place.IsUniformizer w (integersEquiv σ h π) := by
   unfold Place.IsUniformizer at hπ ⊢
-  have hmap := Ideal.map_span (integersEquiv σ h) {π}
-  rw [Set.image_singleton] at hmap
+  have hmap := Ideal.map_span (integersEquiv σ h : v.integers →+* w.integers) {π}
+  rw [Set.image_singleton, RingHom.coe_coe] at hmap
   rw [← hmap, hπ]
   ext y
   rw [Ideal.mem_map_of_equiv (integersEquiv σ h)]

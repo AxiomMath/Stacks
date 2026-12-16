@@ -91,7 +91,7 @@ theorem exists_notMem_mul_eq_zero_of_free {A S : Type*} [CommRing A] [CommRing S
     refine hcon _ ?_
     have h1 : a • σ = 0 := by rw [Algebra.smul_def, mul_comm, h]
     have h2 := congrArg (fun x => b.repr x i) h1
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, map_zero, Finsupp.coe_zero,
+    simp only [map_smul, smul_apply, smul_eq_mul, map_zero, FunLike.coe_zero,
       Pi.zero_apply] at h2
     rwa [mul_comm] at h2
   apply hσ

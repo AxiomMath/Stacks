@@ -177,7 +177,7 @@ theorem preservesFiniteColimits_closedInclusionPushforward (hi : IsClosedEmbeddi
 
 /-! ### The essential image -/
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor in
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor in
 /-- The stalk at `i z` of the canonical morphism `G ⟶ i_* ℱ` built from the unit of
 `i^{-1} ⊣ i_*` followed by `i_*` of a morphism `α : i^{-1} G ⟶ ℱ`, composed with the
 comparison `(i_* ℱ)_{i z} ⟶ ℱ_z`, is the stalk-pullback isomorphism followed by the stalk

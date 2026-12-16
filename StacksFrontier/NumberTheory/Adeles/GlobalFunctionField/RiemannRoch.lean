@@ -244,7 +244,7 @@ public theorem exists_mem_adeleLattice (a : AdeleRing K) :
       by_contra h
       exact hv (ite_eq_left (not_not.1 h)))
   refine ⟨D, fun v => ?_, fun v => ?_⟩
-  · simp only [D, Finsupp.coe_zero, Pi.zero_apply, Finsupp.ofSupportFinite_coe]
+  · simp only [D, FunLike.coe_zero, Pi.zero_apply, Finsupp.ofSupportFinite_coe]
     split_ifs <;> simp
   · simp only [D, Finsupp.ofSupportFinite_coe]
     split_ifs with h
@@ -489,7 +489,7 @@ public theorem mul_mem_adeleLattice_iff {y : K} (hy : y ≠ 0) {D : Place K →�
   simp only [mem_adeleLattice]
   refine forall_congr' fun v => ?_
   have : -(D - principalDivisor k K y) v = -D v + v.ord y := by
-    simp only [Finsupp.coe_sub, Pi.sub_apply, principalDivisor_apply]; ring
+    simp only [FunLike.coe_sub, Pi.sub_apply, principalDivisor_apply]; ring
   rw [this]
   exact Place.coeRingHom_mul_mem_ball_iff (isDiscrete k v) hy
 
@@ -655,7 +655,7 @@ public theorem exists_ell_poleDivisor_lower_bound : ∃ c : ℕ, ∀ m : ℕ, c 
     have ht0 : t ^ (p.2 : ℕ) ≠ 0 := pow_ne_zero _ (gen_ne_zero k K)
     rw [Place.ord_mul v (mul_ne_zero hc0 ht0) (hb0 p.1), Place.ord_mul v hc0 ht0,
       ord_algebraMap k v hap, Place.ord_pow, zero_add]
-    simp only [Finsupp.smul_apply, nsmul_eq_mul]
+    simp only [smul_apply, nsmul_eq_mul]
     have hp2 : (p.2 : ℕ) + c ≤ m := by have := p.2.isLt; omega
     by_cases ht : t ∈ v.val
     · rw [poleDivisor_apply_of_mem k ht]
@@ -769,7 +769,7 @@ public theorem divNorm_principalDivisor_mul_le {f : k[X]} (hf : f ≠ 0) :
   set Z := principalDivisor k K (aeval t f) + f.natDegree • poleDivisor k K
   have hZv : ∀ v : Place K, Z v = if t ∈ v.val then v.ord (aeval t f) else 0 := by
     intro v
-    simp only [Z, Finsupp.coe_add, Pi.add_apply, principalDivisor_apply, Finsupp.smul_apply,
+    simp only [Z, FunLike.coe_add, Pi.add_apply, principalDivisor_apply, smul_apply,
       nsmul_eq_mul]
     split_ifs with ht
     · rw [poleDivisor_apply_of_mem k ht, mul_zero, add_zero]
@@ -815,7 +815,7 @@ public theorem exists_divNorm_le_mul_ell :
   set E := D - principalDivisor k K y
   have hE : E ≤ m • poleDivisor k K := by
     intro v
-    simp only [E, Finsupp.coe_sub, Pi.sub_apply, principalDivisor_apply, Finsupp.smul_apply,
+    simp only [E, FunLike.coe_sub, Pi.sub_apply, principalDivisor_apply, smul_apply,
       nsmul_eq_mul]
     by_cases ht : t ∈ v.val
     · rw [poleDivisor_apply_of_mem k ht, mul_zero]
@@ -983,7 +983,7 @@ public theorem eq_zero_of_mem_of_divNorm_lt_one {D : Place K →₀ ℤ} (hD : d
   · exact hκ0 h
   have hnn : 0 ≤ D + principalDivisor k K κ := fun v => by
     have := h v
-    simp only [Finsupp.coe_add, Pi.add_apply, principalDivisor_apply, Finsupp.coe_zero,
+    simp only [FunLike.coe_add, Pi.add_apply, principalDivisor_apply, FunLike.coe_zero,
       Pi.zero_apply]
     omega
   have := one_le_divNorm k hnn
@@ -1027,7 +1027,7 @@ public theorem principalDivisor_inv {κ : K} (hκ : κ ≠ 0) :
   ext v
   have := Place.ord_mul v hκ (inv_ne_zero hκ)
   rw [mul_inv_cancel₀ hκ, Place.ord, map_one, log_one, neg_zero] at this
-  simp only [principalDivisor_apply, Finsupp.coe_neg, Pi.neg_apply]
+  simp only [principalDivisor_apply, FunLike.coe_neg, Pi.neg_apply]
   omega
 
 /-- If `κ ≠ 0` lies in `L(D - D₁)`, then `D₁ ≤ D + div κ`. -/
@@ -1037,7 +1037,7 @@ public theorem le_add_principalDivisor_of_mem {D E : Place K →₀ ℤ} {κ : K
   rcases (diag_mem_adeleLattice_iff k).1 h with h0 | h
   · exact absurd h0 hκ
   · have := h v
-    simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.coe_add, Pi.add_apply,
+    simp only [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_add, Pi.add_apply,
       principalDivisor_apply] at this ⊢
     omega
 

@@ -94,6 +94,8 @@ theorem forall_of_mul_of_isOpen [AlgebraicGeometry.IsAbelianVariety k A]
     change s.left (a.left (IsLocalRing.closedPoint k)) ∈ U
     rw [hpt, mul_inv_cancel, Hom.one_def, Subsingleton.elim (toUnit _) (𝟙 _), Category.id_comp]
     exact he
+  have : IsIntegral A.left :=
+    ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   obtain ⟨x, hxU, hxV⟩ := nonempty_preirreducible_inter U.is_open' V.is_open' ⟨_, he⟩ ⟨_, haV⟩
   obtain ⟨b, hb⟩ := exists_comp_mem_of_nonempty (U ⊓ V) ⟨x, hxU, hxV⟩
   have hbS : S b := hU b hb.1

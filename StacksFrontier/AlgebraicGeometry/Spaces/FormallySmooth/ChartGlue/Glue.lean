@@ -62,10 +62,10 @@ lemma ah_comm {C D D' E : P.FullSubcategory} {f : C ⟶ D} {g : D ⟶ E} {f' : C
 of the kernels. -/
 def kerMap {C Cb D Db : P.FullSubcategory} (πC : C ⟶ Cb) (πD : D ⟶ Db) (f : C ⟶ D) (fb : Cb ⟶ Db)
     (h : f ≫ πD = πC ≫ fb) :
-    RingHom.ker (ah πC) →ₛₗ[((ah f : C.obj →ₐ[A'] D.obj) : C.obj →+* D.obj)]
-      RingHom.ker (ah πD) where
+    RingHom.ker (ah πC : C.obj →+* Cb.obj) →ₛₗ[((ah f : C.obj →ₐ[A'] D.obj) : C.obj →+* D.obj)]
+      RingHom.ker (ah πD : D.obj →+* Db.obj) where
   toFun j := ⟨ah f j, by
-    rw [RingHom.mem_ker]
+    rw [RingHom.mem_ker, RingHom.coe_coe]
     have := congrArg (fun φ : C.obj →ₐ[A'] Db.obj ↦ φ j) (congrArg ah h)
     simp only [ah_comp, AlgHom.comp_apply] at this
     rw [this, show (ah πC) j = 0 from j.property, map_zero]⟩
@@ -74,7 +74,7 @@ def kerMap {C Cb D Db : P.FullSubcategory} (πC : C ⟶ Cb) (πD : D ⟶ Db) (f 
 
 /-- `kerMap` is the restriction of `ah f` to the kernels. -/
 @[simp] lemma coe_kerMap {C Cb D Db : P.FullSubcategory} (πC : C ⟶ Cb) (πD : D ⟶ Db) (f : C ⟶ D)
-    (fb : Cb ⟶ Db) (h : f ≫ πD = πC ≫ fb) (j : RingHom.ker (ah πC)) :
+    (fb : Cb ⟶ Db) (h : f ≫ πD = πC ≫ fb) (j : RingHom.ker (ah πC : C.obj →+* Cb.obj)) :
     (kerMap πC πD f fb h j : D.obj) = ah f j := rfl
 
 /-- **Recasting** a derivation with values in a square-zero ideal `J` along a second algebra map
@@ -166,13 +166,13 @@ structure CechCover where
   π₁_surj : Function.Surjective (ah π₁)
   π₂_surj : Function.Surjective (ah π₂)
   π₃_surj : Function.Surjective (ah π₃)
-  π₁_sq : RingHom.ker (ah π₁) ^ 2 = ⊥
-  π₂_sq : RingHom.ker (ah π₂) ^ 2 = ⊥
-  π₃_sq : RingHom.ker (ah π₃) ^ 2 = ⊥
+  π₁_sq : RingHom.ker (ah π₁ : B₁.obj →+* B₁'.obj) ^ 2 = ⊥
+  π₂_sq : RingHom.ker (ah π₂ : B₂.obj →+* B₂'.obj) ^ 2 = ⊥
+  π₃_sq : RingHom.ker (ah π₃ : B₃.obj →+* B₃'.obj) ^ 2 = ⊥
   /-- The trivial extension of `B₂` by the kernel of `B₂ → B̄₂` lies in `P`. -/
-  hJ₂ : P (CommAlgCat.of A' (TrivExt B₂.obj (RingHom.ker (ah π₂))))
+  hJ₂ : P (CommAlgCat.of A' (TrivExt B₂.obj (RingHom.ker (ah π₂ : B₂.obj →+* B₂'.obj))))
   /-- The trivial extension of `B₃` by the kernel of `B₃ → B̄₃` lies in `P`. -/
-  hJ₃ : P (CommAlgCat.of A' (TrivExt B₃.obj (RingHom.ker (ah π₃))))
+  hJ₃ : P (CommAlgCat.of A' (TrivExt B₃.obj (RingHom.ker (ah π₃ : B₃.obj →+* B₃'.obj))))
 
 namespace CechCover
 
@@ -180,11 +180,11 @@ variable (Φ : FormallyEtaleChart P X R) (K : CechCover P) (x : X.obj K.O')
   (ū : R →ₐ[A'] K.B₁'.obj) (hū : Φ.pt K.B₁' ū = X.map K.ι' x)
 
 /-- The kernel of `B₁ → B̄₁`. -/
-abbrev J₁ := RingHom.ker (ah K.π₁)
+abbrev J₁ := RingHom.ker (ah K.π₁ : K.B₁.obj →+* K.B₁'.obj)
 /-- The kernel of `B₂ → B̄₂`. -/
-abbrev J₂ := RingHom.ker (ah K.π₂)
+abbrev J₂ := RingHom.ker (ah K.π₂ : K.B₂.obj →+* K.B₂'.obj)
 /-- The kernel of `B₃ → B̄₃`. -/
-abbrev J₃ := RingHom.ker (ah K.π₃)
+abbrev J₃ := RingHom.ker (ah K.π₃ : K.B₃.obj →+* K.B₃'.obj)
 
 include hū in
 /-- The two reductions of `x` to `B̄₂` agree, so the two reductions of the frame `ū` are frames of
@@ -277,7 +277,8 @@ noncomputable abbrev moved (θ : DerAlong u' K.J₁) : R →ₐ[A'] K.B₁.obj :
 
 /-- Adding a derivation with values in the kernel of `π` does not change the reduction mod `π`. -/
 private lemma comp_addHom_of_ker {C D : P.FullSubcategory} (π : C ⟶ D)
-    (hJ : RingHom.ker (ah π) ^ 2 = ⊥) {w : R →ₐ[A'] C.obj} (δ : DerAlong w (RingHom.ker (ah π))) :
+    (hJ : RingHom.ker (ah π : C.obj →+* D.obj) ^ 2 = ⊥) {w : R →ₐ[A'] C.obj}
+    (δ : DerAlong w (RingHom.ker (ah π : C.obj →+* D.obj))) :
     (ah π).comp (DerAlong.addHom _ hJ δ) = (ah π).comp w :=
   AlgHom.ext fun r ↦ by
     simp only [AlgHom.comp_apply, DerAlong.addHom_apply, map_add,

@@ -43,7 +43,7 @@ complete for its own maximal ideal, and is not `m`-adically complete as an `R`-m
 theorem exists_isLocalRing_adicCompletion_not_complete :
     ∃ (R : Type) (_ : CommRing R) (_ : IsLocalRing R) (m : Ideal R), m.IsMaximal ∧
       ∃ _ : IsLocalRing (AdicCompletion m R),
-        IsLocalRing.maximalIdeal (AdicCompletion m R) ≠ m.map (AdicCompletion.of m R) ∧
+        IsLocalRing.maximalIdeal (AdicCompletion m R) ≠ m.map (algebraMap R (AdicCompletion m R)) ∧
         ¬ IsAdicComplete (IsLocalRing.maximalIdeal (AdicCompletion m R))
             (AdicCompletion m R) ∧
         ¬ IsAdicComplete m (AdicCompletion m R) := by

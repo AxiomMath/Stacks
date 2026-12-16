@@ -162,7 +162,7 @@ private lemma not_smoothAt_of_all_y_mem (z : PrimeSpectrum (quotientRing k))
   let : CommRing A := Ideal.Quotient.commRing (xIdeal k)
   let π : R →+* A := Ideal.Quotient.mk (xIdeal k)
   let p : Ideal R := Ideal.comap π q
-  let : p.IsPrime := Ideal.comap_isPrime π q
+  let : p.IsPrime := Ideal.comap_isPrime q π
   let M := p.primeCompl
   let Rₘ := Localization M
   let Sₘ := Localization.AtPrime q

@@ -40,9 +40,9 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
   `⊤`.
 * `bijective_toSheafify_tensorRestriction_app_top` — the converse, also over `A` itself.
 * `bijective_app_of_iso`, `bijective_uliftFunctor_map`, `bijective_uliftFunctor_map_iff`,
-  `bijective_of_comp_right`, `bijective_comp` and `hom_comp_eq` — the transfers the proof runs on,
-  stated for abelian presheaves on an arbitrary category, for an arbitrary morphism of abelian
-  groups and for an arbitrary composite.
+  `bijective_of_comp_right` and `bijective_comp` — the transfers the proof runs on, stated for
+  abelian presheaves on an arbitrary category, for an arbitrary morphism of abelian groups and for
+  an arbitrary composite.
 
 ## What is and is not proved
 
@@ -137,27 +137,20 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
 /-! ### Three transfers of bijectivity -/
 
-/-- The underlying function of a composite of morphisms of abelian groups is the composite of the
-underlying functions. -/
-theorem hom_comp_eq {M N P : AddCommGrpCat.{u}} (f : M ⟶ N) (g : N ⟶ P) :
-    ConcreteCategory.hom (f ≫ g) =
-      ConcreteCategory.hom g ∘ ConcreteCategory.hom f :=
-  funext fun x ↦ ConcreteCategory.comp_apply f g x
-
 /-- **The first factor of a bijective composite whose second factor is bijective is
 bijective.** -/
 theorem bijective_of_comp_right {M N P : AddCommGrpCat.{u}} (f : M ⟶ N) (g : N ⟶ P)
     (hg : Function.Bijective (ConcreteCategory.hom g))
     (hfg : Function.Bijective (ConcreteCategory.hom (f ≫ g))) :
     Function.Bijective (ConcreteCategory.hom f) :=
-  (hg.of_comp_iff' _).1 (hom_comp_eq f g ▸ hfg)
+  (hg.of_comp_iff' _).1 (AddCommGrpCat.coe_comp (f := f) (g := g) ▸ hfg)
 
 /-- **A composite of bijective morphisms of abelian groups is bijective.** -/
 theorem bijective_comp {M N P : AddCommGrpCat.{u}} (f : M ⟶ N) (g : N ⟶ P)
     (hf : Function.Bijective (ConcreteCategory.hom f))
     (hg : Function.Bijective (ConcreteCategory.hom g)) :
     Function.Bijective (ConcreteCategory.hom (f ≫ g)) :=
-  (hom_comp_eq f g).symm ▸ hg.comp hf
+  (AddCommGrpCat.coe_comp (f := f) (g := g)).symm ▸ hg.comp hf
 
 /-- **A natural transformation of abelian presheaves is bijective over an object exactly when it
 is bijective over an isomorphic one.**  Both legs of the naturality square are isomorphisms. -/

@@ -306,7 +306,7 @@ public def transport (pI : IsAdicFiniteType I X) (pJ : IsAdicFiniteType J X)
   have hF : Function.Surjective F :=
     P.toAlgHom_surjective.comp (completedPolynomialEquiv ha hb P.variableCount).surjective
   { variableCount := P.variableCount
-    ideal := RingHom.ker F.toRingHom
+    ideal := RingHom.ker (RingHomClass.toRingHom F)
     quotientEquiv := Ideal.quotientKerAlgEquivOfSurjective hF }
 
 /-- The transported presentation has the same number of variables as the original one. -/

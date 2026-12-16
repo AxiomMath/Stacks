@@ -458,6 +458,28 @@ theorem modulePullback_rsm_id_map_injective {X Y : Modules.{u, u} B S hS
     (modulePullback B S hS (𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ :
       AlgebraicSpaces B S hS))) h
 
+/-- **The ringed-space and the schemes pullback-composition comparisons agree at a conormal
+sheaf.**  `RingedSpaceModuleAdjunction.modulePullbackComp` of two morphisms of the site, read at the
+conormal sheaf of a third, is the inverse of `AlgebraicGeometry.Scheme.Modules.pullbackComp` there,
+by `rfl`.
+
+It is stated at variable morphisms and rewritten with before the final unification of
+`AlgebraicGeometry.Space.ha_zariski`: `AlgebraicGeometry.Scheme.Modules.pullbackComp` is
+`CategoryTheory.Adjunction.leftAdjointCompIso`, and left to that unification inside a composite,
+or checked at two identities, the same `rfl` is a timeout. -/
+private theorem modulePullbackComp_hom_app_conormalSheaf {X Y Z W : BigFppfOver B S hS}
+    (f : X ⟶ Y) (g : Y ⟶ Z) (i : Z ⟶ W) :
+    (RingedSpaceModuleAdjunction.modulePullbackComp
+        ((BigFppfOver.toScheme B S hS).map f).toLRSHom.toShHom
+        ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom).hom.app
+      (Stacks.ClosedImmersion.conormalSheaf
+        ((BigFppfOver.toScheme B S hS).map i).toLRSHom.toShHom) =
+    (Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left f))
+        (B.inclusion.map (Over.Hom.left g))).inv.app
+      (Stacks.ClosedImmersion.conormalSheaf
+        ((BigFppfOver.toScheme B S hS).map i).toLRSHom.toShHom) :=
+  rfl
+
 /-- **The schemes-side rectangle identity of part (2), in the spelling the stack's `ha`
 consumes.**
 
@@ -465,8 +487,8 @@ consumes.**
 `RingedSpaceModuleAdjunction.modulePullbackComp` and the two change-of-ambient canonical maps
 unexpanded.  Both differences are discharged here: the canonical maps by
 `AlgebraicGeometry.Space.conormalSheafMap_immersionCoborder_eq` at `j'` and at `j`, and the
-comparison by `AlgebraicGeometry.Space.pullbackComp_inv_app_eq` and
-`AlgebraicGeometry.Space.pullback_map_eq`.
+three components of the comparison by
+`AlgebraicGeometry.Space.modulePullbackComp_hom_app_conormalSheaf`.
 
 **Two things in this statement are load-bearing.**  The map of
 [Stacks Project, Tag 01R4] of the square `(j, j', b, a)` is written with
@@ -550,7 +572,10 @@ theorem ha_zariski (hsq : j ≫ a = b ≫ j') :
                       (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))) := by
   have h := conormalSheafMap_coborderRectangle_eq B S hS j j' b a hsq
   rw [conormalSheafMap_immersionCoborder_eq B S hS j',
-    conormalSheafMap_immersionCoborder_eq B S hS j] at h
+    conormalSheafMap_immersionCoborder_eq B S hS j,
+    modulePullbackComp_hom_app_conormalSheaf B S hS b (𝟙 R') j',
+    modulePullbackComp_hom_app_conormalSheaf B S hS (𝟙 R) b j',
+    modulePullbackComp_hom_app_conormalSheaf B S hS (𝟙 R) (𝟙 R) j] at h
   exact h
 
 /-! ### The backward step, and part (2) -/

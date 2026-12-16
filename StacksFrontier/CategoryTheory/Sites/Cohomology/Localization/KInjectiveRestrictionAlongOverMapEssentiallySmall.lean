@@ -115,15 +115,20 @@ theorem isKInjective_restriction_overMap_of_essentiallySmall
         (J.over V) (J.over U)).obj R) ≌ SheafOfModules.{u} (R.over (Over.mk f)) :=
     SheafOfModules.pushforwardPushforwardEquivalence.{u} e (iteratedSliceRingMap f R) (𝟙 _)
       (by
-        ext X : 2
+        ext X : 3
+        simp only [ObjectProperty.FullSubcategory.comp_hom,
+          SheafOfModules.pushforwardIdHom_hom,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom]
         dsimp [iteratedSliceRingMap]
-        refine Eq.trans ?_ (Category.id_comp _).symm
         exact congrArg R.obj.map (Quiver.Hom.unop_inj (by
           ext
           simp [e, iteratedSliceForwardMapToForget]
           rfl)))
       (by
-        ext X : 2
+        ext X : 3
+        simp only [ObjectProperty.FullSubcategory.comp_hom,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom, SheafOfModules.pushforwardIdHom_hom,
+          PresheafOfModules.pushforwardIdHom_app]
         dsimp [iteratedSliceRingMap]
         refine (R.obj.map_comp _ _).symm.trans (Eq.trans ?_ (R.obj.map_id _))
         exact congrArg R.obj.map (Quiver.Hom.unop_inj (by

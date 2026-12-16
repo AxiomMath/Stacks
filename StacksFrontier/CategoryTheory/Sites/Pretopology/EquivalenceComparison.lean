@@ -69,18 +69,6 @@ Combinatorially equivalent families generate the same *presieve*
 their sources are only isomorphic, so the two sets of arrows differ. What survives is the
 generated *sieve*, which is what every sheaf condition depends on. -/
 
-/-- A refinement makes the generated sieve smaller: each `E.f i` factors through
-`F.f (φ.s₀ i)`.
-
-Mathlib's `Hom.sieve₀_le_sieve₀` says this for two families indexed in the *same* universe;
-this version allows the two index universes to differ, which is what the relations of 00VU
-need. -/
-lemma generate_presieve₀_le_of_hom {E : PreZeroHypercover.{w} U} {F : PreZeroHypercover.{w'} U}
-    (φ : E.Hom F) : Sieve.generate E.presieve₀ ≤ Sieve.generate F.presieve₀ := by
-  rw [Sieve.generate_le_iff]
-  rintro Y g ⟨i⟩
-  exact ⟨F.X (φ.s₀ i), φ.h₀ i, F.f (φ.s₀ i), ⟨φ.s₀ i⟩, φ.w₀ i⟩
-
 /-- Tautologically equivalent families generate the same sieve. This is the form in which
 00VV (2) is consumed: it is exactly what makes the sheaf conditions agree (00VW), and it
 follows from mutual refinement. -/
@@ -88,7 +76,7 @@ lemma generate_presieve₀_eq_of_tautologicallyEquivalent (E : PreZeroHypercover
     (F : PreZeroHypercover.{w'} U) (h : TautologicallyEquivalent E F) :
     Sieve.generate E.presieve₀ = Sieve.generate F.presieve₀ := by
   obtain ⟨⟨φ⟩, ⟨ψ⟩⟩ := nonempty_hom_and_nonempty_hom_of_tautologicallyEquivalent E F h
-  exact le_antisymm (generate_presieve₀_le_of_hom φ) (generate_presieve₀_le_of_hom ψ)
+  exact le_antisymm φ.sieve₀_le_sieve₀ ψ.sieve₀_le_sieve₀
 
 /-! ### (3) Combinatorial equivalence is an equivalence relation -/
 

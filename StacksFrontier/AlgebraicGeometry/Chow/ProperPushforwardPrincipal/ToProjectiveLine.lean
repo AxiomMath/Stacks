@@ -182,6 +182,7 @@ theorem exists_isProper_isDominant_to_projectiveLine (k : Type u) [Field k] (X :
         X ↘ AlgebraicGeometry.Spec (.of k) := by
   have hdim : topologicalKrullDim X = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ AlgebraicGeometry.Spec (.of k))
+  have := (‹IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))›).toIsVariety.toIsIntegral
   obtain ⟨U, ψ, hdense, hψdom, hψover⟩ :=
     exists_isDominant_partialMap_to_projectiveLine (X ↘ AlgebraicGeometry.Spec (.of k))
       (le_of_eq hdim.symm)

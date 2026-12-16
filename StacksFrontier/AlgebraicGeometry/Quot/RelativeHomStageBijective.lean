@@ -205,7 +205,7 @@ theorem bijective_stageComparison_app (T : v.SchemesOver) (h₁ : v.StageTriangl
   refine (v.stageComparison_app α hiso hepi T x).trans
     ((hdZ _).trans (congrArg dZ (congrArg (· ≫ _) ?_)))
   refine (v.stageTensorPairing_app Pm T _).trans ?_
-  erw [v.stageBaseChangeCounit_app Pm T h₁ h₂ x]
+  rw [v.stageBaseChangeCounit_app Pm T h₁ h₂ x]
 
 /-- The degreewise hypotheses of Stacks 08JQ for `𝒢[0]`: quasi-coherent and flat over the base in
 every degree. -/

@@ -570,7 +570,7 @@ private theorem squareBaseChangeIso_hom_app_hom (B : BigFppfSite.{u})
       eqToIso.hom, eqToHom_app]
     simp only [id, Iso.refl_hom, Iso.refl_inv]
     exact id_comp_eqToHom_comp_id _ _
-  rw [h, fullSubcategory_eqToHom_hom]
+  rw [h, ObjectProperty.eqToHom_hom]
   exact eqToHom_eq_eqToHom _ _
 
 end SquareCast

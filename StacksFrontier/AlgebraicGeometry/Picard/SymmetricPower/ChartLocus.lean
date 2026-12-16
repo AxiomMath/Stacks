@@ -134,7 +134,7 @@ along `φ` of `(R' ⊗_R A) / K`. -/
 def quotientBaseChange (φ : R' →ₐ[R] R'') (K : Ideal (R' ⊗[R] A)) :
     letI := φ.toRingHom.toAlgebra
     R'' ⊗[R'] (R' ⊗[R] A ⧸ K) ≃ₐ[R''] R'' ⊗[R] A ⧸ K.map (Algebra.TensorProduct.map φ
-      (AlgHom.id R A)) :=
+      (AlgHom.id R A) : R' ⊗[R] A →+* R'' ⊗[R] A) :=
   letI := φ.toRingHom.toAlgebra
   haveI : IsScalarTower R R' R'' := IsScalarTower.of_algebraMap_eq fun r => (φ.commutes r).symm
   (Algebra.TensorProduct.tensorQuotientEquiv (R := R') R'' (R' ⊗[R] A) R'' K).trans
@@ -190,19 +190,20 @@ theorem quotientBaseChange_one_tmul (φ : R' →ₐ[R] R'') (K : Ideal (R' ⊗[R
 theorem span_chartVector_map_eq_top_iff (φ : R' →ₐ[R] R'') (K : Ideal (R' ⊗[R] A))
     [Module.Finite R' (R' ⊗[R] A ⧸ K)] :
     Submodule.span R'' (Set.range (chartVector w
-      (K.map (Algebra.TensorProduct.map φ (AlgHom.id R A))))) = ⊤ ↔
-      Ideal.map φ (fittingIdeal (R := R')
+      (K.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : R' ⊗[R] A →+* R'' ⊗[R] A)))) = ⊤ ↔
+      Ideal.map (φ : R' →+* R'') (fittingIdeal (R := R')
         (M := (R' ⊗[R] A ⧸ K) ⧸ Submodule.span R' (Set.range (chartVector w K))) 0) = ⊤ := by
   let := φ.toRingHom.toAlgebra
   have : IsScalarTower R R' R'' := IsScalarTower.of_algebraMap_eq fun r => (φ.commutes r).symm
   have hE : ∀ l, quotientBaseChange φ K (1 ⊗ₜ chartVector w K l) =
-      chartVector w (K.map (Algebra.TensorProduct.map φ (AlgHom.id R A))) l := by
+      chartVector w (K.map (Algebra.TensorProduct.map φ (AlgHom.id R A) :
+        R' ⊗[R] A →+* R'' ⊗[R] A)) l := by
     intro l
     rw [chartVector, quotientBaseChange_one_tmul]
     simp only [Algebra.TensorProduct.map_tmul, map_one, AlgHom.coe_id, id_eq]
     rfl
   have h1 : Submodule.span R'' (Set.range (chartVector w
-      (K.map (Algebra.TensorProduct.map φ (AlgHom.id R A))))) =
+      (K.map (Algebra.TensorProduct.map φ (AlgHom.id R A) : R' ⊗[R] A →+* R'' ⊗[R] A)))) =
       Submodule.map ((quotientBaseChange φ K).toLinearEquiv :
         R'' ⊗[R'] (R' ⊗[R] A ⧸ K) →ₗ[R''] R'' ⊗[R] A ⧸ _)
         (Submodule.span R'' (Set.range fun l => (1 : R'') ⊗ₜ[R'] chartVector w K l)) := by

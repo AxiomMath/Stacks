@@ -180,10 +180,6 @@ theorem rationalPointOfClosedPoint_comp
       ext a
       exact e.symm_apply_apply a
 
-/-- An affine scheme is quasi-compact. -/
-private theorem compactSpace_of_isAffine (X : Scheme.{u}) [IsAffine X] : CompactSpace X :=
-  Homeomorph.compactSpace (Scheme.homeoOfIso X.isoSpec).symm
-
 /-- The quotient map `U ⊗ U ⟶ G` of an object mapping to a group object, sending `(u, v)` to
 `u v⁻¹`. -/
 private noncomputable def quotientFromOpen
@@ -227,12 +223,6 @@ private noncomputable def leftTranslationIso
     rw [leftTranslation_comp, mul_inv_cancel]
     simp [leftTranslation]
 
-/-- Inversion of a group object is an involution. -/
-private theorem grpObj_inv_involutive {C : Type u} [Category C]
-    [CartesianMonoidalCategory C] (G : C) [GrpObj G] :
-    ι[G] ≫ ι[G] = 𝟙 G := by
-  rw [← Hom.inv_def, GrpObj.inv_eq_inv, inv_inv]
-
 /-- The quotient map factors as the product of the inclusion with inversion on the second
 factor, followed by multiplication. -/
 private theorem quotientFromOpen_eq_tensor
@@ -252,7 +242,7 @@ private theorem isOpenMap_quotientFromOpen
     (K : Type u) [Field K] (G U : Over (Spec (.of K))) [GrpObj G]
     (i : U ⟶ G) [IsOpenImmersion i.left] :
     IsOpenMap (quotientFromOpen G U i).left := by
-  let _ : IsIso ι[G] := ⟨⟨ι[G], grpObj_inv_involutive G, grpObj_inv_involutive G⟩⟩
+  let _ : IsIso ι[G] := ⟨⟨ι[G], GrpObj.inv_comp_inv G, GrpObj.inv_comp_inv G⟩⟩
   let _ : IsIso (𝟙 G ⊗ₘ ι[G]) := inferInstance
   have hiProd : IsOpenImmersion (i ⊗ₘ i).left := by
     rw [Over.tensorHom_left]
@@ -313,7 +303,7 @@ instance compactSpace_of_irreducibleSpace_grpObj
   have : Nonempty U.left := ⟨⟨x₀, hV⟩⟩
   have : IsAffine U.left := V.property
   have : IsAffine (U ⊗ U).left := inferInstanceAs (IsAffine (pullback U.hom U.hom))
-  have : CompactSpace (U ⊗ U).left := compactSpace_of_isAffine _
+  have : CompactSpace (U ⊗ U).left := Scheme.compactSpace_of_isAffine _
   have hqrange : Set.range (quotientFromOpen Hgrp U i).left.base = Set.univ := by
     have hpt : ∀ x ∈ closedPoints Hgrp.left, ∃ p : Spec (.of K) ⟶ Hgrp.left,
         p ≫ Hgrp.hom = 𝟙 _ ∧ p.base ptK = x := by

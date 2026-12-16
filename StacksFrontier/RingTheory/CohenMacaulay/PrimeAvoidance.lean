@@ -109,7 +109,7 @@ theorem exists_mem_notMem_minimalPrimes_map {A C : Type*} [CommRing A] [CommRing
       (minimalPrimes.finite_of_isNoetherianRing C) (a := (⊥ : Ideal C)) (b := ⊥)
       (f := Ideal.comap t) (fun q hq _ _ => by
         have := Ideal.IsMinimalPrime.isPrime hq
-        exact Ideal.comap_isPrime t q)).mp hsub
+        exact Ideal.comap_isPrime q t)).mp hsub
     exact not_map_le_of_mem_minimalPrimes hC hdim hq (Ideal.map_le_iff_le_comap.mpr hle)
   obtain ⟨f, hfI, hf⟩ := Set.not_subset.mp hcover
   exact ⟨f, hfI, by simpa [Ideal.mem_comap] using hf⟩

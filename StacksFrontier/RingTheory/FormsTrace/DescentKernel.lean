@@ -187,10 +187,12 @@ theorem ker_tensorProductMk_of_surjective {S T : Type*} [CommRing S] [CommRing T
     (h : Function.Surjective (algebraMap S T)) (Q : Type*) [AddCommGroup Q] [Module S Q] :
     LinearMap.ker (TensorProduct.mk S T Q 1) = RingHom.ker (algebraMap S T) • ⊤ := by
   set f : S →ₐ[S] T := Algebra.ofId S T
-  have hker : RingHom.ker f = RingHom.ker (algebraMap S T) := rfl
-  set e : (S ⧸ RingHom.ker f) ≃ₐ[S] T := Ideal.quotientKerAlgEquivOfSurjective (f := f) h
+  have hker : RingHom.ker (f : S →+* T) = RingHom.ker (algebraMap S T) := rfl
+  set e : (S ⧸ RingHom.ker (f : S →+* T)) ≃ₐ[S] T :=
+    Ideal.quotientKerAlgEquivOfSurjective (f := f) h
   have hcomp : TensorProduct.mk S T Q 1 =
-      (e.toLinearEquiv.rTensor Q).toLinearMap ∘ₗ TensorProduct.mk S (S ⧸ RingHom.ker f) Q 1 := by
+      (e.toLinearEquiv.rTensor Q).toLinearMap ∘ₗ
+        TensorProduct.mk S (S ⧸ RingHom.ker (f : S →+* T)) Q 1 := by
     ext q
     simp only [TensorProduct.mk_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
       Function.comp_apply, LinearEquiv.rTensor_tmul, AlgEquiv.toLinearEquiv_apply, map_one]

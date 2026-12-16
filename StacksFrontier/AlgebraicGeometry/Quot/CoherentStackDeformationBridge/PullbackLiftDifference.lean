@@ -31,8 +31,8 @@ The kernel condition is taken for every map `τ₁` of kernels making the kernel
 is one, the kernel map of the unit), so that it is stated without spelling that map. The quotient
 map of the unit is identified with the spelling of the quotient square by two heterogeneous
 equalities, the second through `objectToposModule ξ = ξ.F` as an argument of a function
-(`CategoryTheory.heq_apply_of_eq`): comparing the two composites directly does not finish within
-the default budget.
+(`congr_arg_heq`): comparing the two composites directly does not finish within the default
+budget.
 
 ## References
 
@@ -60,16 +60,6 @@ attribute [local instance 10000]
   AlgebraicGeometry.Space.smallEtaleRingedTopos_wEqualsLocallyBijective_addCommGrpCat
 
 universe e u
-
-namespace CategoryTheory
-
-/-- Values of a dependent function at equal arguments are heterogeneously equal. -/
-theorem heq_apply_of_eq {α : Sort*} {β : α → Sort*} (F : ∀ a, β a) {a b : α} (h : a = b) :
-    HEq (F a) (F b) := by
-  subst h
-  rfl
-
-end CategoryTheory
 
 namespace AlgebraicGeometry.Space.CoherentSituation
 
@@ -174,7 +164,7 @@ theorem thickeningLiftPullbackQuotientComp_heq_objectToposModule :
           (relativeMap_comp_of_comp_eq g hg)).restrictIso
         ((thickenedModulesFunctor (smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap h₂))).obj (objectToposModule ξ))).inv) :=
-  heq_apply_of_eq (fun M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
+  congr_arg_heq (fun M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O) =>
     (structureRestrict (smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap h))).map

@@ -55,7 +55,7 @@ public theorem ringDepth_le_of_ringEquiv {A : Type u} {B : Type v}
     intro b hb
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hb
     rw [← IsLocalRing.map_ringEquiv_maximalIdeal e]
-    exact Ideal.mem_map_of_mem e (hx.1 a ha)
+    exact (Ideal.apply_mem_of_equiv_iff (f := e)).mpr (hx.1 a ha)
   have hreg : RingTheory.Sequence.IsRegular B (xs.map e) :=
     (AddEquiv.isRegular_congr (e := e.toAddEquiv) (List.forall₂_map_right_iff.mpr
       (List.forall₂_same.mpr fun a _ x => e.map_mul a x))).mp hx.2

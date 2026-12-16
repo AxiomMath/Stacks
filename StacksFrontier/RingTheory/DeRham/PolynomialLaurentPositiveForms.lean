@@ -103,7 +103,7 @@ theorem isInternal_weightGrading : DirectSum.IsInternal (weightGrading R A) := b
       by_cases hk : k = n
       · subst hk
         rw [ite_eq_left rfl, ← hc, coeff_monomial_apply, ite_eq_left rfl]
-      · rw [ite_eq_right hk, ← hc', coeff_monomial_apply, ite_eq_right hk]
+      · rw [ite_eq_right hk, ← hc', coeff_monomial_apply, ite_eq_right (Ne.symm hk)]
     have h := congrArg (fun q : A[X] => q.coeff n) hx
     simp only [DirectSum.coeAddMonoidHom_eq_dfinsuppSum, coeff_zero] at h
     rw [DFinsupp.sum, finsetSum_coeff] at h

@@ -213,7 +213,7 @@ private lemma exists_notMem_free_cotangent_map
     change IsLocalization (Submonoid.powers (algebraMap R (R ⧸ I) g))
       ((Localization.Away g) ⧸ I.map (algebraMap R (Localization.Away g)))
     simpa only [Algebra.algebraMapSubmonoid_powers] using
-      (IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+      (IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
         (Submonoid.powers g) (Localization.Away g) I)
   have : Module.Free (Localization.Away (Ideal.Quotient.mk I g))
       (LocalizedModule.Away (Ideal.Quotient.mk I g) I.Cotangent) := Module.Free.of_basis b
@@ -455,7 +455,7 @@ private lemma bijective_canonicalMap_of_localizations
   ext d
   obtain ⟨a, ha⟩ := Submodule.mkQ_surjective (Jid f • (⊤ : Submodule R R))
     (srcFinsuppEquiv R f x d)
-  rw [Finsupp.zero_apply, ← ha, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+  rw [zero_apply, ← ha, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   simp only [Ideal.smul_eq_mul, Ideal.mul_top]
   apply mem_of_forall_prime_exists_notMem_mem_map (Jid f) a
   intro p hp

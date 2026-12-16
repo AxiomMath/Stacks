@@ -104,7 +104,7 @@ private lemma monicRelationIdeal_finSuccEquiv {R : Type u} [CommRing R] {n : ℕ
     · rintro (hq | ⟨i, rfl⟩)
       · exact ⟨0, h0.trans hq.symm⟩
       · exact ⟨i.succ, hs i⟩
-  rw [monicRelationIdeal, Ideal.map_span]
+  rw [monicRelationIdeal, Ideal.map_span, RingHom.coe_coe]
   have himage : (MvPolynomial.finSuccEquiv R n) '' Set.range (monicRelation P) = Set.range f :=
     (Set.range_comp _ (monicRelation P)).symm
   rw [himage, hrange, Ideal.span_union, monicRelationIdeal, Ideal.map_span]
@@ -161,16 +161,16 @@ private theorem finite_free_monicRelationQuotient {R : Type u} [CommRing R]
       set I₁ : Ideal (Polynomial A) := Ideal.span {f} with hI₁
       set hCoeff := monicRelationPolynomialCoeffEquiv tail with hCoeffDef
       have hgen : (hCoeff : Polynomial Q →+* Polynomial A ⧸ I₀) q =
-          Ideal.Quotient.mkₐ R I₀ f := by
+          Ideal.Quotient.mk I₀ f := by
         change Ideal.polynomialQuotientEquivQuotientPolynomial J _ = _
         exact Ideal.polynomialQuotientEquivQuotientPolynomial_map_mk J f
       have heqCoeff : Ideal.map (hCoeff : Polynomial Q →+* Polynomial A ⧸ I₀)
-          (Ideal.span {q}) = Ideal.map (Ideal.Quotient.mkₐ R I₀) I₁ := by
+          (Ideal.span {q}) = Ideal.map (Ideal.Quotient.mk I₀) I₁ := by
         rw [Ideal.map_span, Set.image_singleton, hI₁, Ideal.map_span, Set.image_singleton]
         ext x
         simp [hgen]
       set eCoeff := Ideal.quotientEquivAlg (Ideal.span {q})
-        (Ideal.map (Ideal.Quotient.mkₐ R I₀) I₁) hCoeff heqCoeff.symm with heCoeff
+        (Ideal.map (Ideal.Quotient.mk I₀) I₁) hCoeff heqCoeff.symm with heCoeff
       have heq : Ideal.map (MvPolynomial.finSuccEquiv R n) (monicRelationIdeal P) = I₀ ⊔ I₁ := by
         simpa [hI₀, hI₁, hfdef, htail, hJ] using monicRelationIdeal_finSuccEquiv P
       set e : (MvPolynomial (Fin (n + 1)) R ⧸ monicRelationIdeal P) ≃ₐ[R]

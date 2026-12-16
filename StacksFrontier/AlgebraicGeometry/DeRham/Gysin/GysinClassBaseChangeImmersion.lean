@@ -71,7 +71,6 @@ open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.SupportedFraction
 open Stacks.Perfect.CechDerivedSupport
-open Stacks.Perfect.CechDerivedSupportBaseChange (preservesZeroMorphisms_of_natIso)
 open Stacks.Perfect.CechDerivedSupportImmersion
 open Stacks.Perfect.ExtendedAlternatingCech (cplx)
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
@@ -95,7 +94,7 @@ variable {X X' : Scheme.{u}} (g : X' ⟶ X) [IsOpenImmersion g] {m : ℕ} (e : F
 
 /-- `Stacks.Perfect.CechDerivedSupportImmersion.restrictQIso`, factor by factor. -/
 theorem immersionRestrictQIso_hom_eq (C : CochainComplex X.Modules ℤ) :
-    letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+    letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
     (restrictQIso g C).hom =
       (derivedPullbackOpenImmersionIso (legIncl g)).hom.app (DerivedCategory.Q.obj C) ≫
         (modulePullback (legIncl g)).mapDerivedCategoryFactors.hom.app C ≫
@@ -113,7 +112,7 @@ theorem immersionSingleRestrictIso_hom_eq :
         ((modulePullback (legIncl g)).mapDerivedCategorySingleFunctor 0).hom.app F ≫
           (DerivedCategory.singleFunctor X'.Modules 0).map
             ((modulePullbackRestrictIso g).hom.app F) := by
-  let := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  let := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   refine Eq.trans (congrArg (fun z => z ≫ DerivedCategory.Q.map
       ((HomologicalComplex.singleMapHomologicalComplex (Scheme.Modules.restrictFunctor g)
         (ComplexShape.up ℤ) 0).hom.app F))
@@ -181,7 +180,7 @@ omit [F.IsQuasicoherent] in
 /-- `mapHomologicalComplexHomologyIso_natIso` at the identification of the pullback of modules
 along the ringed-space leg of `g` with the restriction along `g`. -/
 theorem mapHomologicalComplexHomologyIso_natIso_immersion (p : ℤ) :
-    letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+    letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
     HomologicalComplex.homologyMap
           ((NatIso.mapHomologicalComplex (modulePullbackRestrictIso g)
             (ComplexShape.up ℤ)).hom.app
@@ -210,7 +209,7 @@ omit [F.IsQuasicoherent] in
 it is the comparison of the pullback with cohomology, the identification of the pullback with the
 restriction, and the inverse of the comparison of the restriction with cohomology. -/
 theorem homologyMap_mapHomologicalComplex_immersion_eq (p : ℤ) :
-    letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+    letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
     HomologicalComplex.homologyMap
         ((NatIso.mapHomologicalComplex (modulePullbackRestrictIso g)
           (ComplexShape.up ℤ)).hom.app
@@ -223,7 +222,7 @@ theorem homologyMap_mapHomologicalComplex_immersion_eq (p : ℤ) :
           (mapHomologicalComplexHomologyIso (Scheme.Modules.restrictFunctor g)
               (ComplexShape.up ℤ) p).inv.app
             ((cplx e F).extend ComplexShape.embeddingUpNat) := by
-  let := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  let := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine (Iso.eq_comp_inv ((mapHomologicalComplexHomologyIso
     (Scheme.Modules.restrictFunctor g) (ComplexShape.up ℤ) p).app
@@ -233,7 +232,7 @@ theorem homologyMap_mapHomologicalComplex_immersion_eq (p : ℤ) :
 omit [F.IsQuasicoherent] in
 /-- **The restricted cohomology comparison, factored through the pullback spelling.** -/
 theorem cechExtendHomologyImmersionIso_hom_eq (p : ℤ) :
-    letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+    letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
     (modulePullbackRestrictIso g).inv.app
           (((cplx e F).extend ComplexShape.embeddingUpNat).homology p) ≫
         (mapHomologicalComplexHomologyIso (modulePullback (legIncl g))
@@ -245,7 +244,7 @@ theorem cechExtendHomologyImmersionIso_hom_eq (p : ℤ) :
                   ((cplx e F).extend ComplexShape.embeddingUpNat)) p ≫
             HomologicalComplex.homologyMap (restrictExtendIso g e F).hom p =
       (cechExtendHomologyImmersionIso g e F p).hom := by
-  let := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  let := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   refine Eq.trans (chaseCancel _ ((modulePullbackRestrictIso g).hom.app _) _
     ((mapHomologicalComplexHomologyIso (modulePullback (legIncl g))
       (ComplexShape.up ℤ) p).hom.app _) _ _ _
@@ -289,7 +288,7 @@ omit [F.IsQuasicoherent] in
 /-- The two comparisons of the derived pullback with the degreewise pullback cancel: what is
 left of `cechRestrictIso` is the degreewise comparison of the two Čech complexes. -/
 theorem factors_inv_comp_cechRestrictIso_immersion :
-    letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+    letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
     (modulePullback (legIncl g)).mapDerivedCategoryFactors.inv.app
           ((cplx e F).extend ComplexShape.embeddingUpNat) ≫
         (derivedPullbackOpenImmersionIso (legIncl g)).inv.app
@@ -299,7 +298,7 @@ theorem factors_inv_comp_cechRestrictIso_immersion :
             (ComplexShape.up ℤ)).hom.app
           ((cplx e F).extend ComplexShape.embeddingUpNat)) ≫
         DerivedCategory.Q.map (restrictExtendIso g e F).hom := by
-  let := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  let := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   refine Eq.trans (congrArg (fun z =>
       (modulePullback (legIncl g)).mapDerivedCategoryFactors.inv.app _ ≫
         (derivedPullbackOpenImmersionIso (legIncl g)).inv.app _ ≫ z)
@@ -314,7 +313,7 @@ theorem factors_inv_comp_cechRestrictIso_immersion :
 omit [F.IsQuasicoherent] in
 /-- **The derived-category identity behind the degree-`p` reading.** -/
 theorem factors_inv_comp_mapDerivedCategory_cechToDerivedSupport_immersion :
-    letI := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+    letI := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
     (modulePullback (legIncl g)).mapDerivedCategoryFactors.inv.app
           ((cplx e F).extend ComplexShape.embeddingUpNat) ≫
         (modulePullback (legIncl g)).mapDerivedCategory.map
@@ -338,7 +337,7 @@ theorem factors_inv_comp_mapDerivedCategory_cechToDerivedSupport_immersion :
         DerivedCategory.Q.map (restrictExtendIso g e F).hom ≫
           cechToDerivedSupport (fun j => g.appTop (e j))
             ((Scheme.Modules.restrictFunctor g).obj F) hT' hTe' := by
-  let := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  let := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   refine Eq.trans (congrArg (fun z =>
       (modulePullback (legIncl g)).mapDerivedCategoryFactors.inv.app _ ≫ z)
     (mapDerivedCategory_cechToDerivedSupport_comp_immersion g e F hT hTe hT' hTe')) ?_
@@ -359,7 +358,7 @@ theorem map_extendHomologyToSupport_comp_supportCohomologyOpenImmersionIso (p : 
       (cechExtendHomologyImmersionIso g e F (p : ℤ)).hom ≫
         extendHomologyToSupport (fun j => g.appTop (e j))
           ((Scheme.Modules.restrictFunctor g).obj F) hT' hTe' p := by
-  let := preservesZeroMorphisms_of_natIso (modulePullbackRestrictIso g)
+  let := Functor.preservesZeroMorphisms_of_iso (modulePullbackRestrictIso g)
   exact assembleDeg (Scheme.Modules.restrictFunctor g) (modulePullback (legIncl g))
     (DerivedCategory.homologyFunctor X'.Modules (p : ℤ)) _ _ _ _ _
     ((modulePullbackRestrictIso g).inv.app _) _ _ _ _ _ _ _ _ _ _ _ _ _ _

@@ -10,6 +10,7 @@ public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.RingTheory.LocalRing.Pullback
 
 /-!
@@ -89,17 +90,6 @@ namespace RingFibreProduct
 section TypePullback
 
 variable {P X Y Z : Type u} {f : P ⟶ X} {g : P ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
-
-/-- The legs of a cartesian square of types are jointly injective. -/
-private lemma eq_of_isPullback (H : IsPullback f g h i) {x y : P}
-    (hx : f x = f y) (hy : g x = g y) : x = y := by
-  have key : (↾fun _ : PUnit.{u + 1} ↦ x) = (↾fun _ : PUnit.{u + 1} ↦ y) := by
-    refine H.hom_ext ?_ ?_
-    · ext _
-      simpa using hx
-    · ext _
-      simpa using hy
-  simpa using ConcreteCategory.congr_hom key PUnit.unit
 
 /-- Every compatible pair of elements comes from the corner of a cartesian square of types. -/
 private lemma exists_of_isPullback (H : IsPullback f g h i) (x : X) (y : Y)
@@ -281,7 +271,7 @@ theorem nonempty_isColimit_of_isPullback (hc : IsColimit c)
     (hsq : ∀ i : K, IsPullback (π₁.app i) (π₂.app i) s (c.ι.app i)) :
     Nonempty (IsColimit (Cocone.mk B π₁)) :=
   nonempty_isColimit_of_jointly_injective s π₁ π₂ hc (fun i ↦ (hsq i).w)
-    (fun i _ _ hx hy ↦ eq_of_isPullback ((hsq i).map (forget CommRingCat.{u})) hx hy)
+    (fun i _ _ hx hy ↦ Types.ext_of_isPullback ((hsq i).map (forget CommRingCat.{u})) hx hy)
     (fun i b r hbr ↦ exists_of_isPullback ((hsq i).map (forget CommRingCat.{u})) b r hbr)
 
 end RingFibreProduct

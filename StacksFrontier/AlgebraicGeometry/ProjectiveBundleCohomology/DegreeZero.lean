@@ -65,12 +65,6 @@ public theorem isZero_of_subsingleton_app_basis {Y : Scheme.{u}} (M : Y.Modules)
     ⟨fun x y _ => h V hV x y, fun y => ⟨y, h V hV _ _⟩⟩
   exact (IsZero.iff_id_eq_zero M).mpr ((isIsoZeroSelfEquiv M) this)
 
-/-- Transport of sections along an equality of opens is bijective. -/
-public theorem bijective_eqRec {X : Type*} (F : X → Type*) {a b : X} (h : a = b) :
-    Function.Bijective (fun x : F a => h ▸ x) := by
-  subst h
-  exact Function.bijective_id
-
 section Bundle
 
 variable {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
@@ -111,8 +105,8 @@ public theorem bijective_psi_app {n : ℕ} (hn : 0 < n) {V : S.Opens} (hV : IsAf
         obtain ⟨a, ha⟩ :=
           ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).mem_grading_iff V z.val).mp z.property
         exact ⟨a, Subtype.ext ha⟩⟩
-  refine (Function.Bijective.of_comp_iff' (bijective_eqRec
-    (fun W => (D.algebra.piece (k : ℤ)).val.obj (op W)) (D.chartData.chart_range V hV).symm)
+  refine (Function.Bijective.of_comp_iff' (eq_rec_on_bijective
+    (C := fun W => (D.algebra.piece (k : ℤ)).val.obj (op W)) (D.chartData.chart_range V hV).symm)
     ((D.ψ k).val.app (op V)).hom).mp ?_
   exact (congrArg Function.Bijective (funext fun a => (D.ψ_chart V hV k a).symm)).mpr
     ((bijective_mapSection E hqc D hV (k : ℤ)).comp (hdeg.comp hof))
@@ -148,7 +142,7 @@ public theorem isZero_pushforward_twist_of_neg {n : ℕ} (hn : 0 < n)
   have hm := bijective_mapSection E hqc D hV.1 d
   obtain ⟨s, hs⟩ := hm.2 ((D.chartData.chart_range V hV.1).symm ▸ x)
   obtain ⟨t, ht⟩ := hm.2 ((D.chartData.chart_range V hV.1).symm ▸ y)
-  exact (bijective_eqRec (fun W => (D.algebra.piece d).val.obj (op W))
+  exact (eq_rec_on_bijective (C := fun W => (D.algebra.piece d).val.obj (op W))
     (D.chartData.chart_range V hV.1).symm).1 (hs.symm.trans ((congrArg _ (h0 s t)).trans ht))
 
 /-- **`R⁰π_* 𝒪_{𝐏(E)}(k) ≅ Sym^k(E)`** for `k ≥ 0`: the comparison `R⁰π_* = π_*` of

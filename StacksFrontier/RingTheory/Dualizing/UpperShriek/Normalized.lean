@@ -251,7 +251,7 @@ theorem ringKrullDim_localizationAtPrime_mvPolynomial
         MvPolynomial (Fin n) (R ⧸ IsLocalRing.maximalIdeal R) :=
       (MvPolynomial.quotientEquivQuotientMvPolynomial
         (IsLocalRing.maximalIdeal R)).symm.toRingEquiv
-    have hMemax : (Ideal.map he (m.map (Ideal.Quotient.mk (Ideal.map
+    have hMemax : (Ideal.map (RingHomClass.toRingHom he) (m.map (Ideal.Quotient.mk (Ideal.map
         (MvPolynomial.C : R →+* MvPolynomial (Fin n) R)
           (IsLocalRing.maximalIdeal R))))).IsMaximal := inferInstance
     rw [← he.height_map]

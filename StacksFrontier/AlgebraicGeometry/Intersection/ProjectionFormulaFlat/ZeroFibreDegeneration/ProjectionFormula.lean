@@ -65,6 +65,10 @@ theorem topologicalKrullDim_image_zeroSection (A : Set P) :
     topologicalKrullDim ((zeroSection sP).base '' A) = topologicalKrullDim A :=
   topologicalKrullDim_image_eq_of_isEmbedding (zeroSection sP).isClosedEmbedding.isEmbedding A
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 omit [IsAlgClosed K] in
 /-- The closure of the image of the generic point of `P` under the zero section is the image of
 the zero section. -/

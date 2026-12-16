@@ -180,8 +180,8 @@ theorem ker_stalkMap_puncturedClosedImmersion (A : Type u) [CommRing A] [IsLocal
     rw [Ideal.map_span, Ideal.map_span, Set.image_singleton, Set.image_singleton,
       left_germ_scalarGlobal]
     rfl
-  rw [ker_stalkMap_morphismRestrict, ker_stalkMap_closedImmersion, ← key,
-    Ideal.comap_map_of_bijective _ hebij]
+  rw [ker_stalkMap_morphismRestrict, ker_stalkMap_closedImmersion, ← key]
+  exact Ideal.comap_map_of_bijective _ hebij
 
 end Stacks.Algebraization
 

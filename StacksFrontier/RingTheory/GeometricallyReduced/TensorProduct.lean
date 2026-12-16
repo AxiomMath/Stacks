@@ -102,8 +102,9 @@ public theorem solution
     ((Subalgebra.fg_iff_finiteType B).mp hB)
   have e := Ideal.quotientKerAlgEquivOfSurjective hf
   have : IsReduced B := isReduced_of_injective B.val Subtype.val_injective
-  have : IsReduced (MvPolynomial (Fin n) k ⧸ RingHom.ker f) := isReduced_of_injective e e.injective
-  have : IsReduced (S ⊗[k] (MvPolynomial (Fin n) k ⧸ RingHom.ker f)) :=
+  have : IsReduced (MvPolynomial (Fin n) k ⧸ RingHom.ker (RingHomClass.toRingHom f)) :=
+    isReduced_of_injective e e.injective
+  have : IsReduced (S ⊗[k] (MvPolynomial (Fin n) k ⧸ RingHom.ker (RingHomClass.toRingHom f))) :=
     isReduced_tensorProduct_of_isNoetherianRing k S hS _
   exact SeparableBaseChange.isReduced_tensorProduct_of_injective_right e.symm.toAlgHom
     e.symm.injective ‹_›

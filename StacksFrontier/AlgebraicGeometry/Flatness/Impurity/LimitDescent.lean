@@ -311,16 +311,7 @@ private noncomputable def isLimitImpurityBaseChangeCone
       w i := by simp [α, cT, impurityBaseChangeCone] }
     (fun i => impurityBaseChangeCone_isPullback D F c e i) hcT
 
-/-- A cartesian square of schemes is surjective onto compatible pairs of points. -/
-@[sga "3 V 3.1"]
-private theorem exists_preimage_of_isPullback
-    {A X T S : Scheme.{u}} {a : A ⟶ X} {b : A ⟶ T} {f : X ⟶ S} {g : T ⟶ S}
-    (h : IsPullback a b f g) (x : X) (y : T) (hxy : f x = g y) :
-    ∃ z, a z = x ∧ b z = y := by
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x y hxy
-  refine ⟨h.isoPullback.inv z, ?_, ?_⟩
-  · simpa only [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst] using hz₁
-  · simpa only [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd] using hz₂
+add_to_sga "3 V 3.1" AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
 
 /-- An associated point of the pullback of a module along an isomorphism maps to an associated
 point of the module. -/
@@ -439,7 +430,7 @@ public theorem exists_isImpurity_mapBase_of_isLimit
     rintro y ⟨hy, hyt⟩
     change y ∈ closure {a D.xi} at hy
     rw [Scheme.Hom.range_fiberι] at hyt
-    obtain ⟨z, hz₁, hz₂⟩ := exists_preimage_of_isPullback hsq y D.t hyt
+    obtain ⟨z, hz₁, hz₂⟩ := Scheme.exists_preimage_of_isPullback hsq y D.t hyt
     exact Set.disjoint_left.mp hi hz₂ (show a z ∈ closure {a D.xi} by rwa [hz₁])
 
 end Impurity

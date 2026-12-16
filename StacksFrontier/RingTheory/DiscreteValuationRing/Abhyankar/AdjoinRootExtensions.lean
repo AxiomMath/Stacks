@@ -432,8 +432,8 @@ private theorem formallySmooth_integralClosure_of_surjective
     [Algebra.FormallySmooth R (integralClosure R T)]
     (f : T →ₐ[R] S) (hf : Function.Surjective f) :
     Algebra.FormallySmooth R (integralClosure R S) := by
-  let m : MaximalSpectrum T := ⟨RingHom.ker f,
-    RingHom.ker_isMaximal_of_surjective f hf⟩
+  let m : MaximalSpectrum T := ⟨RingHom.ker (f : T →+* S),
+    RingHom.ker_isMaximal_of_surjective (f : T →+* S) hf⟩
   let := formallySmooth_integralClosure_of_algEquiv_pi
     (fun q : MaximalSpectrum T ↦ T ⧸ q.asIdeal)
     ((IsArtinianRing.equivPi T).restrictScalars R) m
@@ -500,8 +500,8 @@ private theorem formallyEtale_integralClosure_of_surjective
     [Algebra.FormallyEtale R (integralClosure R T)]
     (f : T →ₐ[R] S) (hf : Function.Surjective f) :
     Algebra.FormallyEtale R (integralClosure R S) := by
-  let m : MaximalSpectrum T := ⟨RingHom.ker f,
-    RingHom.ker_isMaximal_of_surjective f hf⟩
+  let m : MaximalSpectrum T := ⟨RingHom.ker (f : T →+* S),
+    RingHom.ker_isMaximal_of_surjective (f : T →+* S) hf⟩
   obtain ⟨e, _⟩ := exists_integralClosure_pi_equiv R
     (fun q : MaximalSpectrum T ↦ T ⧸ q.asIdeal)
   let := Algebra.FormallyEtale.of_equiv
@@ -610,8 +610,8 @@ theorem surjective_mapIntegralClosure_of_isArtinianRing
     (f : T →ₐ[R] S) (hf : Function.Surjective f) :
     Function.Surjective f.mapIntegralClosure := by
   classical
-  let m : MaximalSpectrum T := ⟨RingHom.ker f,
-    RingHom.ker_isMaximal_of_surjective f hf⟩
+  let m : MaximalSpectrum T := ⟨RingHom.ker (f : T →+* S),
+    RingHom.ker_isMaximal_of_surjective (f : T →+* S) hf⟩
   let e := Ideal.quotientKerAlgEquivOfSurjective hf
   let d := (IsArtinianRing.equivPi T).restrictScalars R
   obtain ⟨g, hg⟩ := exists_integralClosure_pi_equiv R

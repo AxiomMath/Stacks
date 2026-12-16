@@ -32,6 +32,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- A variety over an algebraically closed field is geometrically integral. -/
 theorem geometricallyIntegral [IsAlgClosed k] [IsVariety k f] : GeometricallyIntegral f := by
+  have := (‹IsVariety k f›).toIsIntegral
   have : GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   have : GeometricallyReduced f := geometricallyReduced_of_isReduced f

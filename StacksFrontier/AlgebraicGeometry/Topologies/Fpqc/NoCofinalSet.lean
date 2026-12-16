@@ -68,14 +68,14 @@ private lemma separatingSubmonoid_X_sub_X {R : Type u} [CommRing R] [Nontrivial 
       (MvPolynomial.X i - MvPolynomial.X j : MvPolynomial I R) ≠ 0 := by
   classical
   intro p hzero
-  have hsingle : Finsupp.single j (1 : ℕ) ≠ Finsupp.single i 1 := by
-    intro h; exact hij ((Finsupp.single_left_inj (by decide : (1 : ℕ) ≠ 0)).mp h).symm
+  have hsingle : Finsupp.single i (1 : ℕ) ≠ Finsupp.single j 1 := by
+    intro h; exact hij ((Finsupp.single_left_inj (by decide : (1 : ℕ) ≠ 0)).mp h)
   have hmapcoeff : (MvPolynomial.map (Ideal.Quotient.mk p.asIdeal)
         (MvPolynomial.X i - MvPolynomial.X j : MvPolynomial I R)).coeff
         (Finsupp.single i 1) = 1 := by
     rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_sub_apply, map_sub]
     simp [MvPolynomial.coeff_X, hsingle]
-  rw [hzero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hmapcoeff
+  rw [hzero, AddMonoidAlgebra.coeff_zero, zero_apply] at hmapcoeff
   exact zero_ne_one hmapcoeff
 
 private abbrev separatorRing (R : Type u) [CommRing R] (I : Type u) :=

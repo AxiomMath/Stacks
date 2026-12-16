@@ -106,7 +106,7 @@ theorem isLocalizationOfQuotientMap_comp
   set J₀ : Ideal (B ⧸ I) := Ideal.comap f J with hJ₀
   have heqJ : Ideal.map (algebraMap (B ⧸ I) C) J₀ = J := by
     rw [hfC]; exact IsLocalization.map_under T C J
-  have key := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have key := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
     (R := B ⧸ I) T C (I := J₀)
   let algR₀C : Algebra ((B ⧸ I) ⧸ J₀) (C ⧸ J) :=
     ((Ideal.quotEquivOfEq heqJ).toRingHom.comp
@@ -238,7 +238,7 @@ lemma loc_of_quot_of_lift {P S : Type*} [CommRing P] [CommRing S]
   refine ⟨I, f, Algebra.algebraMapSubmonoid (B ⧸ I) (M' ⊔ N), hgfact, ?_⟩
   let algBIS : Algebra (B ⧸ I) S := f.toAlgebra
   have hlocBI : IsLocalization N (B ⧸ I) :=
-    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap M B (RingHom.ker ψ)
+    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap M B (RingHom.ker ψ)
   have tower : IsScalarTower (P ⧸ RingHom.ker ψ) (B ⧸ I) S := by
     apply IsScalarTower.of_algebraMap_eq'
     change algebraMap (P ⧸ RingHom.ker ψ) S

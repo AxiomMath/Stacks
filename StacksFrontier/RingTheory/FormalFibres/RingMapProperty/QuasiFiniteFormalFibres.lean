@@ -491,7 +491,7 @@ private lemma holds_fiber_localization_iff
     apply RingHom.ext
     intro z
     apply E.injective
-    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       RingEquiv.apply_symm_apply, AlgEquiv.coe_toRingEquiv,
       AlgEquiv.apply_symm_apply] using (hE (e.symm z)).symm
 

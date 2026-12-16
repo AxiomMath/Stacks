@@ -298,32 +298,33 @@ Mathlib's `AdicCompletion.congr` varies the module over a fixed ring and ideal; 
 ring. It is built level by level from the quotient equivalences `R ⧸ Iⁿ ≃+* S ⧸ (I.map e)ⁿ`,
 which are compatible with the transition maps of the two inverse systems. -/
 def adicCompletionRingEquivCongr {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S)
-    (I : Ideal R) : AdicCompletion I R ≃+* AdicCompletion (I.map e) S := by
+    (I : Ideal R) : AdicCompletion I R ≃+* AdicCompletion (I.map (e : R →+* S)) S := by
   classical
-  let q (n : ℕ) : (R ⧸ I ^ n • ⊤ : Type _) ≃+* (S ⧸ (I.map e) ^ n • ⊤ : Type _) :=
-    Ideal.quotientEquiv (I ^ n • ⊤) ((I.map e) ^ n • ⊤) e (by
+  let q (n : ℕ) : (R ⧸ I ^ n • ⊤ : Type _) ≃+* (S ⧸ (I.map (e : R →+* S)) ^ n • ⊤ : Type _) :=
+    Ideal.quotientEquiv (I ^ n • ⊤) ((I.map (e : R →+* S)) ^ n • ⊤) e (by
       simp only [Ideal.smul_eq_mul, Ideal.mul_top]
       exact (Ideal.map_pow (e : R →+* S) I n).symm)
   have q_mk (n : ℕ) (r : R) :
       q n (Ideal.Quotient.mk (I ^ n • ⊤ : Ideal R) r) =
-        Ideal.Quotient.mk ((I.map e) ^ n • ⊤ : Ideal S) (e r) :=
+        Ideal.Quotient.mk ((I.map (e : R →+* S)) ^ n • ⊤ : Ideal S) (e r) :=
     Ideal.quotientEquiv_mk _ _ _ _ r
   have hcompat (m n : ℕ) (hmn : m ≤ n) (z : R ⧸ I ^ n • ⊤) :
       q m (AdicCompletion.transitionMap I R hmn z) =
-        AdicCompletion.transitionMap (I.map e) S hmn (q n z) := by
+        AdicCompletion.transitionMap (I.map (e : R →+* S)) S hmn (q n z) := by
     refine Quotient.inductionOn z fun r => ?_
     change q m (AdicCompletion.transitionMap I R hmn
         (Ideal.Quotient.mk (I ^ n • ⊤ : Ideal R) r)) =
-      AdicCompletion.transitionMap (I.map e) S hmn
+      AdicCompletion.transitionMap (I.map (e : R →+* S)) S hmn
         (q n (Ideal.Quotient.mk (I ^ n • ⊤ : Ideal R) r))
     rw [AdicCompletion.transitionMap_ideal_mk, q_mk, q_mk, AdicCompletion.transitionMap_ideal_mk]
-  let toMap (x : AdicCompletion I R) : AdicCompletion (I.map e) S :=
+  let toMap (x : AdicCompletion I R) : AdicCompletion (I.map (e : R →+* S)) S :=
     ⟨fun n => q n (x.val n), by
       intro m n hmn
-      change AdicCompletion.transitionMap (I.map e) S hmn (q n (x.val n)) = q m (x.val m)
+      change AdicCompletion.transitionMap (I.map (e : R →+* S)) S hmn (q n (x.val n)) =
+        q m (x.val m)
       rw [← x.property hmn]
       exact (hcompat m n hmn (x.val n)).symm⟩
-  let invMap (y : AdicCompletion (I.map e) S) : AdicCompletion I R :=
+  let invMap (y : AdicCompletion (I.map (e : R →+* S)) S) : AdicCompletion I R :=
     ⟨fun n => (q n).symm (y.val n), by
       intro m n hmn
       change AdicCompletion.transitionMap I R hmn ((q n).symm (y.val n)) = (q m).symm (y.val m)
@@ -344,9 +345,9 @@ theorem forall_associatedPrime_ringKrullDim_of_ringEquiv {R S : Type*} [CommRing
     (h : ∀ r : Ideal S, IsAssociatedPrimeStacks S S r → P (ringKrullDim (S ⧸ r))) :
     ∀ r : Ideal R, IsAssociatedPrimeStacks R R r → P (ringKrullDim (R ⧸ r)) := by
   intro r hr
-  have hd := h (r.map f)
+  have hd := h (r.map (f : R →+* S))
     (Stacks.AlgebraicGeometry.CodimensionOneObstruction.isAssociatedPrimeStacks_map_ringEquiv f hr)
-  rwa [← ringKrullDim_eq_of_ringEquiv (Ideal.quotientEquiv r (r.map f) f rfl)] at hd
+  rwa [← ringKrullDim_eq_of_ringEquiv (Ideal.quotientEquiv r (r.map (f : R →+* S)) f rfl)] at hd
 
 /-- A property of the dimensions of the associated quotients of the completion of a local ring at
 its maximal ideal depends only on the isomorphism class of that local ring. -/
@@ -553,10 +554,9 @@ theorem isAssociatedPoint_tilde_iff (A : Type u) [CommRing A] [IsNoetherianRing 
     exact Scheme.Modules.smul_Spec_def r (f m)
   have h := isAssociatedPrimeStacks_iff_of_semilinear e f hf (p := p.asIdeal)
   change IsAssociatedPrimeStacks A M p.asIdeal ↔
-    IsAssociatedPrimeStacks Γ(X, ⊤) Γ(G, ⊤) (p.asIdeal.map e) at h
+    IsAssociatedPrimeStacks Γ(X, ⊤) Γ(G, ⊤) (p.asIdeal.map (e : A →+* Γ(X, ⊤))) at h
   have heq : ((isAffineOpen_top X).primeIdealOf ⟨p, trivial⟩).asIdeal =
       p.asIdeal.map (e : A →+* Γ(X, ⊤)) := primeIdealOf_top_eq_map A p
-  rw [Ideal.map_coe] at heq
   rw [← heq] at h
   exact (AlgebraicGeometry.isAssociatedPrime_sections_iff_isAssociatedPoint_of_isLocallyNoetherian
     G ⊤ (isAffineOpen_top X) trivial).symm.trans h.symm

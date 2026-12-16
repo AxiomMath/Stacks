@@ -118,7 +118,7 @@ public noncomputable def cohomologyPushforwardIso [IsAffineHom f] (i : ℕ) :
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     IsGrothendieckAbelian.enoughInjectives IsGrothendieckAbelian.enoughInjectives
     (Scheme.Modules.pushforward f)
-    (Stacks.SchemeCohomology.pushforward_additive f)
+    (Scheme.Modules.instAdditivePushforward f)
     (Stacks.SchemeCohomology.pushforward_preservesFiniteLimits f)
     (secF S.ringCatSheaf ⊤) inferInstance inferInstance
     (fun I hI => Stacks.LeraySections.rightAcyclic_secF_schemePushforward_obj f ⊤ I hI)
@@ -149,7 +149,7 @@ public theorem cohomologyPushforwardIso_hom_eq [IsAffineHom f] (F : X.Modules)
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     IsGrothendieckAbelian.enoughInjectives IsGrothendieckAbelian.enoughInjectives
     (Scheme.Modules.pushforward f)
-    (Stacks.SchemeCohomology.pushforward_additive f)
+    (Scheme.Modules.instAdditivePushforward f)
     (Stacks.SchemeCohomology.pushforward_preservesFiniteLimits f)
     (secF S.ringCatSheaf ⊤) inferInstance inferInstance
     (fun I hI => Stacks.LeraySections.rightAcyclic_secF_schemePushforward_obj f ⊤ I hI) F
@@ -179,7 +179,7 @@ public theorem cohomologyPushforwardIso_zero_hom [IsAffineHom f] :
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     IsGrothendieckAbelian.enoughInjectives IsGrothendieckAbelian.enoughInjectives
     (Scheme.Modules.pushforward f)
-    (Stacks.SchemeCohomology.pushforward_additive f)
+    (Scheme.Modules.instAdditivePushforward f)
     (Stacks.SchemeCohomology.pushforward_preservesFiniteLimits f)
     (secF S.ringCatSheaf ⊤) inferInstance inferInstance
     (fun I hI => Stacks.LeraySections.rightAcyclic_secF_schemePushforward_obj f ⊤ I hI) F.obj

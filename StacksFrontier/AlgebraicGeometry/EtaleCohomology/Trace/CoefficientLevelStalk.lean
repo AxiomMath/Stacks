@@ -45,7 +45,7 @@ open scoped Stacks.DiscreteModuleTopology
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-! ### Scalars on colimits of modules -/
 

@@ -65,9 +65,10 @@ sheafified tensor product is used, and the only property of the comparison
 isomorphism of a sheafified tensor product is read at a spelling of the structure sheaf whose
 projection iota-reduces, so the sheaf of rings is not recoverable from the statement and instance
 search fails even for `IsIso (𝟙 _)` in the categories occurring below.
-`Stacks.InverseSection.isIso_comp`, `isIso_of_comp_right`, `isIso_map` and `isIso_of_eq` are
-therefore Mathlib's corresponding instances restated over an abstract category with explicit
-hypotheses; applied to a concrete morphism they fix the category by unification and need no
+`Stacks.InverseSection.isIso_of_comp_right`, `isIso_map` and `isIso_of_eq` are therefore
+Mathlib's corresponding instances restated over an abstract category with explicit hypotheses,
+and composites use Mathlib's `CategoryTheory.IsIso.comp_isIso'`, which already takes them
+explicitly; applied to a concrete morphism they fix the category by unification and need no
 search. This is the same difficulty that
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/LocallyBijectiveUniqueness.lean` answers with its
 explicit-argument `isoOfLocallyBijective`.
@@ -121,13 +122,6 @@ section Explicit
 
 variable {D : Type u₂} [Category.{v₂} D]
 
-/-- A composite of isomorphisms is an isomorphism. -/
-theorem isIso_comp {A B E : D} {f : A ⟶ B} {g : B ⟶ E} (hf : IsIso f) (hg : IsIso g) :
-    IsIso (f ≫ g) := by
-  let _ := hf
-  let _ := hg
-  infer_instance
-
 /-- A morphism whose composite with an isomorphism is an isomorphism is one. -/
 theorem isIso_of_comp_right {A B E : D} {f : A ⟶ B} {g : B ⟶ E} (hg : IsIso g)
     (hfg : IsIso (f ≫ g)) : IsIso f := by
@@ -148,7 +142,7 @@ theorem isIso_of_eq {A B : D} {f g : A ⟶ B} (h : f = g) (hf : IsIso f) : IsIso
 private theorem isIso_map_comp {D' : Type u₃} [Category.{v₃} D'] (Fn : D ⥤ D') {A B E : D}
     {f : A ⟶ B} {g : B ⟶ E} (hf : IsIso (Fn.map f)) (hg : IsIso (Fn.map g)) :
     IsIso (Fn.map (f ≫ g)) :=
-  isIso_of_eq (Fn.map_comp f g).symm (isIso_comp hf hg)
+  isIso_of_eq (Fn.map_comp f g).symm (IsIso.comp_isIso' hf hg)
 
 end Explicit
 
@@ -278,7 +272,7 @@ theorem isIso_whiskerRestriction_map_tensorSectionHom
           σ)) :=
     isIso_of_comp_right (whiskerTensorSheafIso (J' := J') O hO H F N).isIso_hom
       (isIso_of_eq normalizedKey
-        (isIso_comp (whiskerTensorSheafIso (J' := J') O hO H F
+        (IsIso.comp_isIso' (whiskerTensorSheafIso (J' := J') O hO H F
           (SheafOfModules.unit (structureSheaf O hO))).isIso_hom hr))
   exact isIso_map_comp (whiskerRestriction (J' := J') O hO H)
     (isIso_map (whiskerRestriction (J' := J') O hO H)

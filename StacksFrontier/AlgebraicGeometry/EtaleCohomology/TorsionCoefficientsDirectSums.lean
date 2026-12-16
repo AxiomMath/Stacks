@@ -120,7 +120,7 @@ section Forget
 
 variable (Λ : Type) [Ring Λ] (X : Scheme.{u})
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Postcomposition with the forgetful functor from `Λ`-modules to abelian groups carries sheaves
 on the small étale site to sheaves. -/
@@ -214,7 +214,7 @@ section Acyclicity
 
 variable (Λ : Type) [CommRing Λ] (X : Scheme.{u})
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **The underlying abelian sheaf of an injective sheaf of `Λ`-modules is, up to isomorphism, the
 underlying abelian sheaf of an injective sheaf of modules over a sheaf of rings.** -/
@@ -304,7 +304,7 @@ section GlobalSections
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.ColimitsOfCohomology.additive_sheafΓ
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type) [CommRing Λ] (X : Scheme.{u})
 

@@ -34,8 +34,6 @@ namespace Stacks.TraceFormula
 
 open Topology
 
-attribute [local instance] isUltrametricDist_padicInt
-
 /-- `y ∈ ℤ_p` maps to `0` in `ℤ/p^e` iff `‖y‖ ≤ p^(-e)`. -/
 private theorem toZModPow_eq_zero_iff_norm_le (p : ℕ) [Fact p.Prime] (e : ℕ) (y : ℤ_[p]) :
     PadicInt.toZModPow e y = 0 ↔ ‖y‖ ≤ (p : ℝ) ^ (-e : ℤ) := by

@@ -46,15 +46,6 @@ lemma constructibleTopology_le (X : Type*) [TopologicalSpace X] [SpectralSpace X
   conv_rhs => rw [(PrespectralSpace.isTopologicalBasis (X := X)).eq_generateFrom]
   exact generateFrom_anti Set.subset_union_left
 
-/-- A quasi-compact open subset of a spectral space is closed in the constructible topology,
-its complement being one of the generators. -/
-lemma isClosed_constructibleTopology_of_isOpen_of_isCompact {s : Set X}
-    (hs_open : IsOpen s) (hs_compact : IsCompact s) :
-    IsClosed[constructibleTopology X] s := by
-  refine @IsClosed.mk X (constructibleTopology X) s ?_
-  exact IsCompact.isOpen_constructibleTopology_of_isClosed (by rwa [compl_compl])
-    hs_open.isClosed_compl
-
 /-- A spectral space is quasi-compact in its constructible topology. This is Mathlib's
 `compactSpace_withConstructibleTopology` (Stacks 0901), transported from the wrapper type
 `WithConstructibleTopology X` — a one-field structure, so not the same type as `X` — along the
@@ -76,7 +67,7 @@ private lemma isSpectralMap_of_continuous_constructibleTopology
   refine ⟨hf, fun {s} hs_open hs_compact => ?_⟩
   have hpreimage_closed : IsClosed[constructibleTopology X] (f ⁻¹' s) :=
     @IsClosed.preimage X Y (constructibleTopology X) (constructibleTopology Y) f hcc s
-      (isClosed_constructibleTopology_of_isOpen_of_isCompact hs_open hs_compact)
+      (hs_compact.isClosed_constructibleTopology_of_isOpen hs_open)
   have hpreimage_compact : @IsCompact X (constructibleTopology X) (f ⁻¹' s) :=
     @IsCompact.of_isClosed_subset X (constructibleTopology X) Set.univ (f ⁻¹' s)
       (isCompact_univ_constructibleTopology X) hpreimage_closed (Set.subset_univ _)

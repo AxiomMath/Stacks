@@ -47,7 +47,8 @@ theorem exists_isAffineOpen_forall_mem_of_isCurve [IsCurve k f] {ι : Type*} [Fi
     (fun U _ => ?_) x (fun _ => inferInstance) (fun i => ?_)
   · rcases isEmpty_or_nonempty U with hU | hU
     · exact Set.toFinite _
-    · have : IrreducibleSpace U :=
+    · have := (‹IsCurve k f›).toIsVariety.toIsIntegral
+      have : IrreducibleSpace U :=
         Subtype.irreducibleSpace (s := (U : Set X)) ⟨⟨hU.some.val, hU.some.property⟩,
           (IrreducibleSpace.isIrreducible_univ X).isPreirreducible.open_subset U.isOpen
             (Set.subset_univ _)⟩

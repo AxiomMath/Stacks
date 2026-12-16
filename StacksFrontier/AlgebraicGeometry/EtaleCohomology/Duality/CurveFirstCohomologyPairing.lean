@@ -154,7 +154,7 @@ theorem isCurve_comp_of_isFinite {V : X.Etale} [IsFinite V.hom] [ConnectedSpace 
     topologicalKrullDim_le_of_surjective_of_isClosedMap V.hom (surjective_of_finiteEtale Y)
       V.hom.isClosedMap
   have : IsIntegral ((𝟭 Scheme).obj V.left) := ‹IsIntegral V.left›
-  exact (isCurve_iff k _).2 ⟨IsVariety.mk, le_antisymm hle hge⟩
+  exact (isCurve_iff k _).2 ⟨IsVariety.mk inferInstance, le_antisymm hle hge⟩
 
 end Curve
 

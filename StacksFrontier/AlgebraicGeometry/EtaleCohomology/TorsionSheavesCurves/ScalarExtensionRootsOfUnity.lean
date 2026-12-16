@@ -103,6 +103,7 @@ theorem curveClassGroupDegree_curveClassGroupScalarExtensionMap (c : curveClassG
       curveClassGroupDegree g c := by
   have := isLocallyNoetherian_of_isCurve g
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   have h : (curveClassGroupDegree (scalarExtensionSnd k k' g)).comp
       (curveClassGroupScalarExtensionMap g k') = curveClassGroupDegree g := by
     refine AddMonoidHom.eq_of_eqOn_dense (closure_range_closedPointClassGroup_single X) ?_
@@ -120,6 +121,7 @@ theorem exists_sub_degree_nsmul_curveClassGroup {K : Type u} [Field K] [IsAlgClo
       (QuotientAddGroup.mk (Finsupp.single y₀ (1 : ℤ)) : curveClassGroup q) = ℓ • d := by
   have := isLocallyNoetherian_of_isCurve q
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve q
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
   refine AddMonoidHom.exists_sub_nsmul_eq_of_closure_eq_top _ ℓ
     (closure_range_closedPointClassGroup_single Y) _ ?_ ?_ c
   · rintro _ ⟨y, rfl⟩
@@ -141,6 +143,7 @@ include g in
 /-- A smooth curve over a field has a closed point. -/
 theorem nonempty_closedPoints_of_isCurve [IsProper g] : Nonempty (closedPoints X) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   obtain ⟨x, -, hx⟩ := isClosed_univ.exists_closed_singleton (Set.univ_nonempty (α := X))
   exact ⟨⟨x, hx⟩⟩
 

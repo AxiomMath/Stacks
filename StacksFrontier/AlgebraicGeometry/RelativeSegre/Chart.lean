@@ -329,9 +329,9 @@ def segreRingHom : (alg (tens H G)).sectionRing U →+* pieceRing H G a b :=
 /-- The Segre ring map agrees with `segreLin` on degree-one elements. -/
 theorem segreRingHom_deg1 (q : Γ(tens H G, U)) :
     segreRingHom H G hU a b (deg1 (tens H G) hU q) = segreLin H G hU a b q := by
-  simp only [segreRingHom, deg1, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply, AlgHom.toRingHom_eq_coe,
-    AlgHom.coe_toRingHom, SymmetricAlgebra.lift_ι_apply]
+  simp only [segreRingHom, deg1, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+    RingEquiv.apply_symm_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+    SymmetricAlgebra.lift_ι_apply]
 
 /-- The Segre ring map is compatible with the structure maps from `Γ(X, U)`. -/
 theorem segreRingHom_strHom (r : Γ(X, U)) :
@@ -339,9 +339,8 @@ theorem segreRingHom_strHom (r : Γ(X, U)) :
   have h := Stacks.SymTwistChart.symSectionRingEquiv_symm_algebraMap (tens H G)
     (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent (tens H G)) hU r
   rw [← h]
-  simp only [segreRingHom, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply, AlgHom.toRingHom_eq_coe,
-    AlgHom.coe_toRingHom, AlgHom.commutes]
+  simp only [segreRingHom, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+    RingEquiv.apply_symm_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgHom.commutes]
 
 /-- The degree-one element `h ⊗ g` of `Γ(U, Sym(H ⊗ G))`. -/
 def deg1Tensor (h : Γ(H, U)) (g : Γ(G, U)) : (alg (tens H G)).sectionRing U :=

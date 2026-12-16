@@ -416,7 +416,7 @@ private theorem le_idelDiv_of_mem_adeleLattice_neg (α : (AdeleRing K)ˣ) {E : P
     (h : (α : AdeleRing K) ∈ adeleLattice K (-E)) : E ≤ idelDiv k K α := by
   intro v
   have := (Place.mem_ball_iff_ordC (isDiscrete k v)).1 (h v)
-  simp only [Finsupp.coe_neg, Pi.neg_apply, neg_neg] at this
+  simp only [FunLike.coe_neg, Pi.neg_apply, neg_neg] at this
   rcases this with h0 | h
   · exact absurd h0 (idele_apply_ne_zero α v)
   · simpa using h

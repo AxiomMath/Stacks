@@ -265,6 +265,7 @@ theorem properPushforward_diagonal_torFormulaCycleIntersectionProduct
     rw [topologicalKrullDim_pullback_of_isVariety k f f, hdX]
     push_cast
     ring
+  have := (‹IsVariety k f›).toIsIntegral
   have hdimD : topologicalKrullDim (closure ({(pullback.diagonal f).base (genericPoint X)} :
       Set (pullback f f : Scheme.{u}))) = (dX : WithBot ℕ∞) := by
     rw [topologicalKrullDim_closure_singleton_eq k (pullback.fst f f ≫ f) _,

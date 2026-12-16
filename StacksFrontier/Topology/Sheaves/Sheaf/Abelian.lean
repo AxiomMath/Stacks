@@ -87,7 +87,7 @@ theorem shortExact_of_stalk {X : TopCat.{u}}
   intro x
   apply (((ShortComplex.mk S.g (0 : S.X₃ ⟶ S.X₃) comp_zero).map (TopCat.Sheaf.forget
     AddCommGrpCat.{u} X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)).exact_iff_epi
-    (by simp; rfl)).2
+    (by simp)).2
   exact (h x).epi_g
 
 /-- A sequence of sheaves of abelian groups is exact once every section of the middle sheaf

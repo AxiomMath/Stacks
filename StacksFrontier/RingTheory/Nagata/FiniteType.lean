@@ -400,7 +400,7 @@ private theorem isNagataRing_polynomial (R : Type u) [CommRing R] (hR : IsNagata
     IsNagataRing (Polynomial R) := by
   have : IsNoetherianRing R := hR.isNoetherianRing
   refine ⟨inferInstance, fun q hq => ?_⟩
-  have hpp : (q.comap (Polynomial.C : R →+* Polynomial R)).IsPrime := Ideal.comap_isPrime _ q
+  have hpp : (q.comap (Polynomial.C : R →+* Polynomial R)).IsPrime := Ideal.comap_isPrime q _
   let A := R ⧸ q.comap (Polynomial.C : R →+* Polynomial R)
   let B := Polynomial R ⧸ q
   let alg : Algebra A B :=

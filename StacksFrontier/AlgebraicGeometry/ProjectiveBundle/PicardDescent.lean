@@ -187,13 +187,6 @@ theorem projectiveSpaceOverMap_over (m : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S)
       (projectiveSpaceOver m S' ↘ S') ≫ g :=
   projectiveSpaceOverMap_fst m g
 
-/-- Two points with the same image in a cartesian square of schemes come from one point of the
-fibre product. -/
-theorem exists_eq_of_isPullback {Q X Y Z : Scheme.{u}} {fst : Q ⟶ X} {snd : Q ⟶ Y}
-    {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (x : X) (y : Y) (hxy : f x = g y) :
-    ∃ q : Q, fst q = x ∧ snd q = y :=
-  Scheme.exists_preimage_of_isPullback h x y hxy
-
 /-- **A generator on a chart gives a generator over the preimage of the image.** For a cartesian
 square `φ ≫ f = π ≫ ι` with `φ` an open immersion, a generating section of `φ^*𝒩` over
 `π⁻¹(D)` gives one of `𝒩` over `f⁻¹(ι(D))`. -/
@@ -205,7 +198,7 @@ def generatorSectionsPreimageImage {X H S P : Scheme.{u}} {φ : X ⟶ H} {π : X
   have hW : f ⁻¹ᵁ (ι ''ᵁ D) = φ ''ᵁ (π ⁻¹ᵁ D) := by
     refine Opens.ext (Set.ext fun x => ⟨fun hx => ?_, fun hx => ?_⟩)
     · obtain ⟨d, hd, hdx⟩ := hx
-      obtain ⟨w, hw₁, hw₂⟩ := exists_eq_of_isPullback hpb x d hdx.symm
+      obtain ⟨w, hw₁, hw₂⟩ := Scheme.exists_preimage_of_isPullback hpb x d hdx.symm
       exact ⟨w, show π w ∈ D from hw₂ ▸ hd, hw₁⟩
     · obtain ⟨w, hw, rfl⟩ := hx
       refine ⟨π w, hw, ?_⟩

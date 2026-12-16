@@ -265,6 +265,7 @@ public theorem hasAffinePowerOfDegreePos_of_isCurve [IsCurve k f] [IsProper f]
     HasAffinePowerOfDegreePos k f hdim L := by
   intro hdeg
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨x⟩ : Nonempty X := inferInstance
   obtain ⟨U, hUaff, hxU, -⟩ :=
     Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens (Opens.mem_top x)

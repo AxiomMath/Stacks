@@ -115,7 +115,7 @@ theorem goodCoordinate_chart_conclusion [IsNoetherianRing A]
         (Localization.AtPrime z)).comp
         (algebraMap A (affineBlowupAlgebra (maximalIdeal A) (y 0) (Localization.Away (y 0))))) :=
     RingHom.ext fun b => by
-      rw [hφ b, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.coe_toRingHom, hψ]
+      rw [hφ b, RingHom.comp_apply, RingHom.comp_apply, RingHom.coe_coe, hψ]
   obtain ⟨b, hb⟩ := exists_cubicExpansion_of_mem_pow_three hspan hrel
   obtain ⟨hsurj, hgc⟩ := surjective_and_isGoodCoordinate_of_chart (Localization.Away (y 0)) hspan
     a b hupper (exists_notMem_maximalIdeal_of_isGoodCoordinateForm (a := a) hupper hgood) hb hgood

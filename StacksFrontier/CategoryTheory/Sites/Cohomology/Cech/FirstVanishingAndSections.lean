@@ -73,10 +73,9 @@ namespace Stacks.CechSite
 -- simplicial formal coproduct is unfolded; the definitions below have to be reducible at
 -- implicit transparency for the rewriting steps that pass between the two spellings to
 -- typecheck.
-attribute [local implicit_reducible] FormalCoproduct.evalOp
-  FormalCoproduct.cosimplicialObjectFunctor FormalCoproduct.cochainComplexFunctor
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj cechFormalCoproduct
+attribute [local implicit_reducible] FormalCoproduct.cosimplicialObjectFunctor
+    FormalCoproduct.cochainComplexFunctor AlgebraicTopology.alternatingCofaceMapComplex
+    AlgebraicTopology.AlternatingCofaceMapComplex.obj cechFormalCoproduct
 
 private noncomputable def rangeSheafifySubgroup
     {C : Type u} [Category.{v} C] {F G : Cᵒᵖ ⥤ AddCommGrpCat.{b}}

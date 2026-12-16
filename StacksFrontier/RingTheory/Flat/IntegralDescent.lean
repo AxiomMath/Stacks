@@ -92,10 +92,11 @@ private noncomputable def imageIdealQuotientAlgHom {R : Type u} [CommRing R]
     {A : Type v} [CommRing A] [Algebra R A] {n : ℕ} (d : Fin n → ℕ)
     (α : ∀ i, Fin (d i) → R) {g : MvPolynomial (Fin n) R →ₐ[R] A}
     (hg : Function.Surjective g) (k : Stacks.Spectrum.PolynomialQuotientImage.MultiIndex d) :
-    A →ₐ[R] R ⧸ Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k (RingHom.ker g) :=
-  (Ideal.Quotient.liftₐ (RingHom.ker g)
-      ((Ideal.Quotient.mkₐ R (Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k (RingHom.ker
-        g))).comp
+    A →ₐ[R] R ⧸ Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k
+      (RingHom.ker (g : MvPolynomial (Fin n) R →+* A)) :=
+  (Ideal.Quotient.liftₐ (RingHom.ker (g : MvPolynomial (Fin n) R →+* A))
+      ((Ideal.Quotient.mkₐ R (Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k
+        (RingHom.ker (g : MvPolynomial (Fin n) R →+* A)))).comp
         (Stacks.Spectrum.PolynomialQuotientImage.evalHom d α k))
       (fun _ hx ↦ Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem _ hx))).comp
     (Ideal.quotientKerAlgEquivOfSurjective hg).symm.toAlgHom
@@ -110,10 +111,12 @@ private lemma isNilpotent_iInf_imageIdeal {R : Type u} [CommRing R] [IsNoetheria
     (hRA : Function.Injective (algebraMap R A)) {n : ℕ} {d : Fin n → ℕ}
     {α : ∀ i, Fin (d i) → R} {g : MvPolynomial (Fin n) R →ₐ[R] A}
     (hg : Function.Surjective g)
-    (hrel : ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈ RingHom.ker g) :
-    IsNilpotent (⨅ k, Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k (RingHom.ker g)) :=
-      by
-  set J : Ideal (MvPolynomial (Fin n) R) := RingHom.ker g with hJ
+    (hrel : ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈
+      RingHom.ker (g : MvPolynomial (Fin n) R →+* A)) :
+    IsNilpotent (⨅ k, Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k
+      (RingHom.ker (g : MvPolynomial (Fin n) R →+* A))) := by
+  set J : Ideal (MvPolynomial (Fin n) R) := RingHom.ker (g : MvPolynomial (Fin n) R →+* A)
+    with hJ
   set I : Ideal R := ⨅ k, Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k J with hI
   have hcr (r : R) :
       (Ideal.quotientKerAlgEquivOfSurjective hg) (Ideal.Quotient.mk J (MvPolynomial.C r))
@@ -136,7 +139,7 @@ private lemma isNilpotent_iInf_imageIdeal {R : Type u} [CommRing R] [IsNoetheria
       z.asIdeal) hq
   have hIle : I ≤ nilradical R := (PrimeSpectrum.zeroLocus_eq_univ_iff (I : Set R)).mp hzero
   obtain ⟨m, hm⟩ := IsNoetherianRing.isNilpotent_nilradical R
-  exact ⟨m, le_bot_iff.mp ((pow_le_pow_left' hIle m).trans hm.le)⟩
+  exact ⟨m, le_bot_iff.mp ((pow_le_pow_left hIle m).trans hm.le)⟩
 
 /-! ### Flatness descends along a finite injective map -/
 
@@ -166,12 +169,13 @@ private lemma flat_of_split_presentation {R : Type u} [CommRing R] [IsNoetherian
     (hRA : Function.Injective (algebraMap R A)) (hM : Module.Flat A (A ⊗[R] M))
     {n : ℕ} (d : Fin n → ℕ) (α : ∀ i, Fin (d i) → R)
     {g : MvPolynomial (Fin n) R →ₐ[R] A} (hg : Function.Surjective g)
-    (hrel : ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈ RingHom.ker g) :
+    (hrel : ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈
+      RingHom.ker (g : MvPolynomial (Fin n) R →+* A)) :
     Module.Flat R M :=
   Module.Flat.of_flat_quotient_of_flat_tensorProduct_of_isNilpotent_of_injective (R' := A) _
     (isNilpotent_iInf_imageIdeal hRA hg hrel) hRA
     (Stacks.flat_quotient_iInf (fun k ↦ Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k
-      (RingHom.ker g))
+      (RingHom.ker (g : MvPolynomial (Fin n) R →+* A)))
       fun k ↦ flat_quotient_of_flat_baseChange_of_algHom _
         (imageIdealQuotientAlgHom d α hg k) hM)
     hM
@@ -184,7 +188,8 @@ private lemma exists_surjective_factoredPoly_mem_ker {R : Type u} [CommRing R]
       ∏ j : Fin (d i), (MvPolynomial.X i - MvPolynomial.C (α i j)))) →ₐ[R] A)
     (hf : Function.Surjective f) :
     ∃ g : MvPolynomial (Fin n) R →ₐ[R] A, Function.Surjective g ∧
-      ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈ RingHom.ker g :=
+      ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈
+        RingHom.ker (g : MvPolynomial (Fin n) R →+* A) :=
   ⟨f.comp (Ideal.Quotient.mkₐ R _), hf.comp Ideal.Quotient.mk_surjective, fun i ↦ by
     rw [RingHom.mem_ker]
     exact (congrArg f (Ideal.Quotient.eq_zero_iff_mem.mpr
@@ -327,14 +332,15 @@ private lemma projective_of_split_presentation {R : Type u} [CommRing R] [IsNoet
     (hRA : Function.Injective (algebraMap R A)) (hP : Module.Projective A (A ⊗[R] P))
     {n : ℕ} (d : Fin n → ℕ) (α : ∀ i, Fin (d i) → R)
     {g : MvPolynomial (Fin n) R →ₐ[R] A} (hg : Function.Surjective g)
-    (hrel : ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈ RingHom.ker g) :
+    (hrel : ∀ i, Stacks.Spectrum.PolynomialQuotientImage.factoredPoly d α i ∈
+      RingHom.ker (g : MvPolynomial (Fin n) R →+* A)) :
     Module.Projective R P := by
   have hAP : Module.Projective A (A ⊗[R] P) := hP
   have : Module.Flat R P := Module.Flat.of_finite_injective_baseChange (S := A) hRA inferInstance
   exact Module.Flat.projective_of_isNilpotent_of_projective_quotient_smul_top
     (isNilpotent_iInf_imageIdeal hRA hg hrel)
     (projective_quotient_iInf (fun k ↦ Stacks.Spectrum.PolynomialQuotientImage.imageIdeal d α k
-      (RingHom.ker g))
+      (RingHom.ker (g : MvPolynomial (Fin n) R →+* A)))
       fun k ↦ projective_quotient_of_projective_baseChange_of_algHom _
         (imageIdealQuotientAlgHom d α hg k) hP)
 

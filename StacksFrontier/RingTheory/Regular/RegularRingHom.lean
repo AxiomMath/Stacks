@@ -613,7 +613,7 @@ private theorem isRegularRing_of_flat_of_fibers
       have h1 := PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply_coe
         (R := R) (S := S) (p := p) P
       apply SetLike.ext'
-      rw [Ideal.coe_comap, ← h1]
+      rw [Ideal.coe_comap, RingHom.coe_coe, ← h1]
       exact congrArg (fun (x : p.primesOver S) ↦ ((x : Ideal S) : Set S)) hsymm
     have hcomp : e.toRingHom.comp
         (algebraMap S (S ⊗[R] IsLocalRing.ResidueField (Localization.AtPrime p))) =

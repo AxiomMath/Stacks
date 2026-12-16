@@ -62,7 +62,7 @@ at an arbitrary pair (`Stacks.PairSite.ColimitCechIso`) is `Stacks.PairSite.coli
 `StacksFrontier/RingTheory/Cech/PairCechColimit.lean`.
 
 Several steps are routed through small lemmas whose objects are *variables*
-(`Stacks.LocalCohomology.comp_eq_of_comp_inv`, `Stacks.LocalCohomology.isIso_comp_aux`,
+(`Stacks.LocalCohomology.comp_eq_of_comp_inv`, `CategoryTheory.IsIso.comp_isIso'`,
 `Stacks.LocalCohomology.isIso_of_isIso_comp₂`, `Stacks.LocalCohomology.assoc_cancel_aux`). The
 reason is that the comparison maps of derived extension of scalars have types spelled with
 `CochainComplex.DerivedExtensionScalars.extensionOfScalarsComplexGeneral`, a `def` built by
@@ -141,14 +141,6 @@ theorem comp_eq_of_comp_inv {C : Type*} [Category C] {X Y Z T : C} {f : X ⟶ Y}
     {i : Z ⟶ T} {j : T ⟶ Z} (hij : i ≫ j = 𝟙 Z) {k : X ⟶ T} (h : f ≫ g ≫ i = k) :
     f ≫ g = k ≫ j := by
   rw [← h, Category.assoc, Category.assoc, hij, Category.comp_id]
-
-/-- A composite of two isomorphisms is an isomorphism, with the invertibility of the factors as
-explicit arguments. Stated with the objects as variables, for the reason explained above. -/
-theorem isIso_comp_aux {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : IsIso f) (hg : IsIso g) : IsIso (f ≫ g) := by
-  have := hf
-  have := hg
-  infer_instance
 
 /-- Cancel two invertible left factors out of an invertible threefold composite. Stated with the
 objects as variables, for the reason explained above. -/
@@ -442,7 +434,7 @@ theorem isIso_derivedBaseChange_germComplexMap_presented (Dat : PresentedCechDat
         (germComplexMap_eq P.ideal_fg Dat.complex X)).trans
       (LocalCohomology.derivedBaseChange_comp_left X.hom _ _)
   rw [heq]
-  exact LocalCohomology.isIso_comp_aux _ _ hmap hbc
+  exact IsIso.comp_isIso' hmap hbc
 
 /-- **The germ map at the transport of an object is the germ map followed by datum (3).** This is
 `Stacks.PairSite.PairOver.colimitMap_germAt` read on complexes: the germ at

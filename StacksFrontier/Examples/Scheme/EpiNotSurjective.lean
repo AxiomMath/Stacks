@@ -153,9 +153,9 @@ private lemma quotient_has_unique_prime {k : Type u} [Field k] (I : Ideal (Poly 
   let π : Poly k →+* (Poly k ⧸ I) := Ideal.Quotient.mk I
   let ev : (Poly k ⧸ I) →+* k := evalQuotient I hI
   have hcomap (Q : Ideal (Poly k ⧸ I)) (hQ : Q.IsPrime) : Ideal.comap π Q = varIdeal k := by
-    refine prime_eq_varIdeal (Ideal.comap_isPrime π Q) fun i => ?_
+    refine prime_eq_varIdeal (Ideal.comap_isPrime Q π) fun i => ?_
     obtain ⟨n, -, hmem⟩ := hpow i
-    refine (Ideal.comap_isPrime π Q).mem_of_pow_mem n ?_
+    refine (Ideal.comap_isPrime Q π).mem_of_pow_mem n ?_
     rw [Ideal.mem_comap, (Ideal.Quotient.eq_zero_iff_mem).2 hmem]
     exact Q.zero_mem
   refine ⟨RingHom.ker ev, RingHom.ker_isPrime ev, fun Q hQ => ?_⟩
@@ -391,7 +391,7 @@ private lemma example_cat_epi {k : Type u} [CommRing k] :
 weight records nilpotence, and the integer weight records the grading from
 Stacks 06RH. -/
 
-private abbrev Weight := {q : ℚ // 0 ≤ q} × ℤ
+private abbrev Weight := Nonneg ℚ × ℤ
 
 private noncomputable abbrev WeightAlg := AddMonoidAlgebra Coeff Weight
 
@@ -457,7 +457,7 @@ private lemma xWeight_power_killed (i : ℕ) :
 private lemma yWeight_relation (i : ℕ) :
     yWeight i = xWeight (i + 1) + yWeight (i + 1) + yWeight (i + 1) := by
   apply Prod.ext
-  · apply Subtype.ext
+  · apply Nonneg.ext
     change ((4 : ℚ) ^ i)⁻¹ / 2 = ((4 : ℚ) ^ (i + 1))⁻¹ +
       (((4 : ℚ) ^ (i + 1))⁻¹ / 2) + (((4 : ℚ) ^ (i + 1))⁻¹ / 2)
     rw [pow_succ]
@@ -563,7 +563,7 @@ private lemma weightMon_y0_not_in_source (p : Poly Coeff) :
   have hvq : (1 : ℚ) ≤ v.1.val := hv
   have hq := congrArg (fun z : Weight => z.1.val) hdecomp
   change (yWeight 0).1.val = d.1.val + v.1.val at hq
-  have hdq : 0 ≤ d.1.val := d.1.property
+  have hdq : 0 ≤ d.1.val := d.1.val_nonneg
   have hyq : (yWeight 0).1.val = 1 / 2 := by norm_num [yWeight, xWeight]
   rw [hyq] at hq
   linarith

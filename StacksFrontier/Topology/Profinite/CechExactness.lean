@@ -461,11 +461,6 @@ arbitrary coefficients -/
 variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {A B : Type*}
   [AddCommGroup A] [AddCommGroup B]
 
-/-- Evaluation of a finite sum of locally constant functions is the sum of the evaluations. -/
-lemma LC_sum_apply {ι : Type*} (s : Finset ι) (f : ι → LocallyConstant Z A) (z : Z) :
-    (∑ i ∈ s, f i) z = ∑ i ∈ s, f i z :=
-  map_sum (LocallyConstant.evalAddMonoidHom z) f s
-
 /-- The locally constant function `z ↦ φ(z) • a`. -/
 def smulConst (φ : LocallyConstant Z ℤ) (a : A) : LocallyConstant Z A := φ.map fun n ↦ n • a
 
@@ -491,7 +486,7 @@ lemma smulConst_zero_left (a : A) : smulConst (0 : LocallyConstant Z ℤ) a = 0 
 /-- `smulConst` commutes with finite sums in the `ℤ`-valued function. -/
 lemma smulConst_sum_left {ι : Type*} (s : Finset ι) (φ : ι → LocallyConstant Z ℤ) (a : A) :
     smulConst (∑ i ∈ s, φ i) a = ∑ i ∈ s, smulConst (φ i) a :=
-  LocallyConstant.ext fun z ↦ by simp [LC_sum_apply, Finset.sum_smul]
+  LocallyConstant.ext fun z ↦ by simp [sum_apply, Finset.sum_smul]
 
 /-- An integer multiple of the `ℤ`-valued function may be moved onto the coefficient. -/
 lemma smulConst_zsmul_left (n : ℤ) (φ : LocallyConstant Z ℤ) (a : A) :
@@ -527,7 +522,7 @@ lemma eq_sum_smulConst_fibreInd {ι : Type*} (q : LocallyConstant X ι) (R : Fin
     q.map h = ∑ i ∈ R, smulConst (fibreInd q i) (h i) := by
   classical
   ext x
-  rw [LC_sum_apply]
+  rw [sum_apply]
   simp only [smulConst_apply, fibreInd_apply, ite_smul, one_smul, zero_smul,
     Finset.sum_ite_eq, ite_eq_left (hR x), LocallyConstant.map_apply, Function.comp_apply]
 
@@ -559,7 +554,7 @@ lemma extendAlong_refine {ι ι' : Type*} (q : LocallyConstant X ι) (R : Finset
   have hind : ∀ i ∈ R, fibreInd q i = ∑ i' ∈ S with r i' = i, fibreInd q' i' := by
     intro i _
     ext x
-    rw [LC_sum_apply]
+    rw [sum_apply]
     simp only [fibreInd_apply, hq, S]
     by_cases hx : r (q' x) = i
     · subst hx
@@ -654,8 +649,8 @@ lemma extendScalars_smulConst (φ : LocallyConstant X ℤ) (a : A) :
   simp_rw [← smulConst_zsmul_left, ← smulConst_sum_left, ← map_zsmul, ← map_sum]
   congr 2
   ext x
-  rw [LC_sum_apply]
-  simp only [LocallyConstant.coe_smul, Pi.smul_apply, fibreInd_apply, smul_eq_mul, mul_ite,
+  rw [sum_apply]
+  simp only [FunLike.coe_smul, Pi.smul_apply, fibreInd_apply, smul_eq_mul, mul_ite,
     mul_one, mul_zero, Finset.sum_ite_eq, ite_eq_left (hR x)]
 
 /-- The extension is natural in the coefficients. -/
@@ -804,7 +799,7 @@ theorem exists_augContraction (hπ : Function.Surjective π) :
       funext w
       have : x (basePt π w) = x' (basePt π w) :=
         congrArg (fun f : LocallyConstant (FibrePower π 0) ℤ ↦ f w) h
-      simp only [Function.comp_apply, Pi.zero_apply, LocallyConstant.coe_sub, Pi.sub_apply,
+      simp only [Function.comp_apply, Pi.zero_apply, FunLike.coe_sub, Pi.sub_apply,
         this, sub_self]
     exact sub_eq_zero.1 (LocallyConstant.coe_injective
       (eq_zero_of_comp_basePt_eq_zero π hπ _ h'))

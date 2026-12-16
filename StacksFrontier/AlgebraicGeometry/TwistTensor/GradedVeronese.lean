@@ -271,12 +271,6 @@ and in a bare category. -/
 theorem isIso_eqToHom {D : Type*} [Category D] {X Y : D} (h : X = Y) : IsIso (eqToHom h) := by
   subst h; exact inferInstanceAs (IsIso (CategoryStruct.id X))
 
-/-- A composite of two isomorphisms is an isomorphism, with both hypotheses passed explicitly and
-in a bare category. -/
-theorem isIso_comp_of {D : Type*} [Category D] {X Y Z : D} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : IsIso f) (hg : IsIso g) : IsIso (f ≫ g) := by
-  have := hf; have := hg; infer_instance
-
 /-! ### The multiplication of the regrading, as a morphism out of the tensor product sheaf -/
 
 section MulSheaf
@@ -308,7 +302,7 @@ theorem isIso_veronese_mulSheaf (n m : ℤ)
     (h : IsIso (SheafOfModules.GradedAlgebra.mulSheaf A (n * d) (m * d))) :
     IsIso (SheafOfModules.GradedAlgebra.mulSheaf (veronese A d) n m) := by
   rw [veronese_mulSheaf A d n m]
-  exact isIso_comp_of _ _ h (isIso_eqToHom _)
+  exact IsIso.comp_isIso' h (isIso_eqToHom _)
 
 end MulSheaf
 

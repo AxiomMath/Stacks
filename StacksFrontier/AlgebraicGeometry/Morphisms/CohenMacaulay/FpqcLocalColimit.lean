@@ -186,7 +186,6 @@ private lemma localDesc_eq_of_fac {J : Type v} [Category.{w} J]
     ← Category.assoc, ← pullback.condition, Category.assoc]
   refine congrArg (pullback.fst _ f ≫ ·) ?_
   dsimp
-  simp only [CostructuredArrow.toOver_obj_hom]
   exact hm j
 
 /-- **Stacks Project, Tag 0BMP.** The colimit property for a cocone of schemes can be checked

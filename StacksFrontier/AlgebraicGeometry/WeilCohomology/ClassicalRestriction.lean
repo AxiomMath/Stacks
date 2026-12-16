@@ -117,17 +117,20 @@ variable {k : Type u} [Field k]
 /-- The dimension of a smooth projective variety: its structure morphism, smooth with irreducible
 source, has pure relative dimension, which is the dimension of the underlying space. -/
 def dim (X : (SmoothProjective k).FullSubcategory) : ℕ :=
+  haveI := X.property.1.toIsVariety.toIsIntegral
   (exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom).choose
 
 /-- The structure morphism of a smooth projective variety `X` has pure relative dimension
 `dim X`. -/
 theorem relativeDimension_dim (X : (SmoothProjective k).FullSubcategory) :
     RelativeDimension X.obj.hom (dim X) :=
+  have := X.property.1.toIsVariety.toIsIntegral
   (exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom).choose_spec
 
 /-- The Krull dimension of the underlying space of a smooth projective variety `X` is `dim X`. -/
 theorem topologicalKrullDim_eq_dim (X : (SmoothProjective k).FullSubcategory) :
     topologicalKrullDim X.obj.left = (dim X : WithBot ℕ∞) :=
+  have := X.property.1.toIsVariety.toIsIntegral
   topologicalKrullDim_eq_of_relativeDimension X.obj.hom (relativeDimension_dim X)
 
 /-- A smooth projective variety `X` is nonempty and equidimensional of dimension `dim X`. -/

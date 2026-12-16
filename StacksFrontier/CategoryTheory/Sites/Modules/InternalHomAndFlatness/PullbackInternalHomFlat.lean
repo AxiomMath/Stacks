@@ -946,14 +946,6 @@ private theorem isIso_app_of_cokernel [HasZeroMorphisms C] (α : L ⟶ L') {Q P 
   have : IsIso (Functor.whiskerLeft (parallelPair a 0) α) := NatIso.isIso_of_isIso_app _
   exact isIso_app_coconePt_of_preservesColimit _ α _ hM
 
-/-- A composite of two isomorphisms is an isomorphism, with the two factors supplied as terms
-rather than found by instance search. -/
-private theorem isIso_comp {A B D' : C} (p : A ⟶ B) (q : B ⟶ D')
-    (hp : IsIso p) (hq : IsIso q) : IsIso (p ≫ q) := by
-  have := hp
-  have := hq
-  infer_instance
-
 /-- **A natural transformation between functors preserving finite colimits which is invertible
 at `A` is invertible at every object presented by finite coproducts of copies of `A`.** -/
 @[ega "0 6.7.6" "partial"]
@@ -1051,7 +1043,7 @@ theorem isIso_toposPullbackInternalHomMap_of_isEquivalence
       ((internalHomSecondFunctor Y.J Y.O A).obj G, A)).isIso_inv
   have h3 : IsIso ((toposPullback φ).map (internalHomEvaluation Y.O A G)) :=
     ((toposPullback φ).mapIso (@asIso _ _ _ _ (internalHomEvaluation Y.O A G) hcounit)).isIso_hom
-  have h2 : IsIso (toposPullbackEvaluation φ A G) := isIso_comp _ _ h1 h3
+  have h2 : IsIso (toposPullbackEvaluation φ A G) := IsIso.comp_isIso' h1 h3
   have unitIsIso : IsIso (sheafTensorRightHomAdjunction X.O ((toposPullback φ).obj A)).unit :=
     @Adjunction.instIsIsoFunctorUnitOfIsEquivalence _ _ _ _ _ _
       (sheafTensorRightHomAdjunction X.O ((toposPullback φ).obj A)) hA'
@@ -1066,7 +1058,7 @@ theorem isIso_toposPullbackInternalHomMap_of_isEquivalence
   have key := (sheafTensorRightHomAdjunction X.O ((toposPullback φ).obj A)).homEquiv_unit
     ((toposPullback φ).obj ((internalHomSecondFunctor Y.J Y.O A).obj G))
     ((toposPullback φ).obj G) (toposPullbackEvaluation φ A G)
-  exact (congrArg (fun morphism => IsIso morphism) key).mpr (isIso_comp _ _ hu hm)
+  exact (congrArg (fun morphism => IsIso morphism) key).mpr (IsIso.comp_isIso' hu hm)
 
 /-- **Stacks 0GN2 at the structure sheaf.** The canonical map of Stacks 0GMX is an isomorphism
 when its first argument is the structure sheaf.

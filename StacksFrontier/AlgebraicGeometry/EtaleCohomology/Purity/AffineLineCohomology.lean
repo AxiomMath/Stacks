@@ -115,7 +115,7 @@ variable {k} {ℓ : ℕ}
 /-- `ℓ` is invertible on every scheme over `k` on which it is invertible in `k`. -/
 theorem isUnit_natCast_globalSections_of_over {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     (hℓ : IsUnit (ℓ : k)) : IsUnit ((ℓ : ℕ) : Γ(X, ⊤)) := by
-  simpa only [map_natCast] using hℓ.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  simpa using hℓ.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
 
 variable (k)
 

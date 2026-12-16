@@ -170,18 +170,15 @@ theorem support_ofIdealTop_map_maximalIdeal (A : Type u) [CommRing A] [IsLocalRi
   rw [Spec_zeroLocus]
   let f : A ≃+* ↥Γ(Spec (.of A), ⊤) :=
     (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
-  have hpre : f ⁻¹' (Ideal.map f (IsLocalRing.maximalIdeal A) : Set ↥Γ(Spec (.of A), ⊤)) =
-      (IsLocalRing.maximalIdeal A : Set A) := by
+  have hpre : f ⁻¹' (Ideal.map (f : A →+* Γ(Spec (.of A), ⊤)) (IsLocalRing.maximalIdeal A) :
+      Set ↥Γ(Spec (.of A), ⊤)) = (IsLocalRing.maximalIdeal A : Set A) := by
     ext a
-    change f a ∈ Ideal.map f (IsLocalRing.maximalIdeal A) ↔ a ∈ IsLocalRing.maximalIdeal A
-    rw [Ideal.mem_map_iff_of_surjective f f.surjective]
-    constructor
-    · rintro ⟨b, hb, hba⟩
-      exact f.injective hba ▸ hb
-    · intro ha
-      exact ⟨a, ha, rfl⟩
+    change f a ∈ Ideal.map (f : A →+* Γ(Spec (.of A), ⊤)) (IsLocalRing.maximalIdeal A) ↔
+      a ∈ IsLocalRing.maximalIdeal A
+    exact Ideal.apply_mem_of_equiv_iff
   change (x : PrimeSpectrum A) ∈ PrimeSpectrum.zeroLocus
-      (f ⁻¹' (Ideal.map f (IsLocalRing.maximalIdeal A) : Set ↥Γ(Spec (.of A), ⊤))) ↔
+      (f ⁻¹' (Ideal.map (f : A →+* Γ(Spec (.of A), ⊤)) (IsLocalRing.maximalIdeal A) :
+        Set ↥Γ(Spec (.of A), ⊤))) ↔
     (x : PrimeSpectrum A) ∈ ({IsLocalRing.closedPoint A} : Set (PrimeSpectrum A))
   rw [hpre]
   change IsLocalRing.maximalIdeal A ≤ x.asIdeal ↔ x = IsLocalRing.closedPoint A

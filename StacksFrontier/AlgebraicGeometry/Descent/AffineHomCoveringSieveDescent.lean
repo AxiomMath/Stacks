@@ -58,7 +58,7 @@ theorem affineMonoLocallyOfFiniteType_descendsAlong_fppf :
   have _h1 := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
   have _hzl := isZariskiLocalAtTarget_isAffineHom.{u}
   have _h2 : MorphismProperty.DescendsAlong (@IsAffineHom.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf_of _
+      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := Space.descendsAlong_fppf _
   MorphismProperty.DescendsAlong.inf
 
 /-- An affine monomorphism locally of finite type is a monomorphism. -/

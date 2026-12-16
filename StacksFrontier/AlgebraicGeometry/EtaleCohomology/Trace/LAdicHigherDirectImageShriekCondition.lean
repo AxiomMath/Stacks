@@ -40,7 +40,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **A full, faithful functor preserving monomorphisms reflects Noetherian objects**: it embeds
 the subobject lattice. -/

@@ -205,7 +205,7 @@ theorem exists_closedSupport_principal_lift (A : Type u) [CommRing A] [IsNoether
       ((Dualizing.localCohomologyFunctor.{u, max u v} A I hI).obj K)
     intro n w
     obtain ⟨k, hk, hkill⟩ := ht n w
-    exact ⟨k, hk, fun c hc => hkill c ((pow_le_pow_left' (le_sup_left : I ≤ I ⊔ J) k) hc)⟩
+    exact ⟨k, hk, fun c hc => hkill c ((pow_le_pow_left (le_sup_left : I ≤ I ⊔ J) k) hc)⟩
   have hinc : inc ≫ (derivedSectionsWithSupportInAugmentation.{u, v} A
       (PrimeSpectrum.zeroLocus (I : Set A))).app K =
       (derivedSectionsWithSupportInAugmentation.{u, v} A

@@ -65,7 +65,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- A complex number is real exactly when its imaginary part vanishes. -/
 theorem mem_range_ofReal_iff_im_eq_zero (z : ℂ) : z ∈ Set.range ((↑) : ℝ → ℂ) ↔ z.im = 0 :=

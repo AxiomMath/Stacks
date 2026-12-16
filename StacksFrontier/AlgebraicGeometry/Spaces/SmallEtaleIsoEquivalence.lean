@@ -12,8 +12,8 @@ An isomorphism `e : X ≅ Y` of algebraic spaces over `S` induces an equivalence
 with `e` and with its inverse.  Postcomposition does not change the underlying scheme of a chart,
 so the two structure sheaves of global regular functions correspond along it on the nose: the
 comparison maps `smallEtaleIsoStructureMap` and `smallEtaleIsoStructureMapInverse` are
-identities, and they satisfy the two compatibilities that make the two pushforwards of modules
-mutually inverse.
+identities, and the two compatibilities that make the two pushforwards of modules mutually
+inverse hold by `rfl`.
 
 ## Main definitions
 
@@ -145,31 +145,6 @@ instance isIso_smallEtaleIsoStructureMap : IsIso (smallEtaleIsoStructureMap B S 
 instance isIso_smallEtaleIsoStructureMapInverse :
     IsIso (smallEtaleIsoStructureMapInverse B S hS e) :=
   ⟨⟨⟨𝟙 _⟩, rfl, rfl⟩⟩
-
-/-- The first compatibility of the two comparisons of structure sheaves: the counit of the
-equivalence of small étale sites does not move the underlying scheme of a chart. -/
-theorem smallEtaleIsoStructureMap_counit :
-    Functor.whiskerRight (NatTrans.op (smallEtaleIsoEquivalence B S hS e).counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj =
-      (smallEtaleIsoStructureMapInverse B S hS e).hom ≫
-        (smallEtaleIsoEquivalence B S hS e).inverse.op.whiskerLeft
-          (smallEtaleIsoStructureMap B S hS e).hom := by
-  ext : 2
-  exact rfl
-
-/-- The second compatibility of the two comparisons of structure sheaves. -/
-theorem smallEtaleIsoStructureMap_unit :
-    (smallEtaleIsoStructureMap B S hS e).hom ≫
-        (smallEtaleIsoEquivalence B S hS e).functor.op.whiskerLeft
-          (smallEtaleIsoStructureMapInverse B S hS e).hom ≫
-        Functor.whiskerRight (NatTrans.op (smallEtaleIsoEquivalence B S hS e).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS X.obj X.property).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O).obj := by
-  ext : 2
-  exact rfl
 
 end AlgebraicGeometry.Space
 

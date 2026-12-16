@@ -102,13 +102,6 @@ def mapCompIso {b₀ b₁ b₂ : B} (f : b₀ ⟶ b₁) (g : b₁ ⟶ b₂) :
       rw [IsIso.eq_inv_comp, ← Category.assoc, IsIso.comp_inv_eq]
       exact ((c f g).naturality φ.hom).symm))
 
-/-- The underlying morphism of `eqToHom h` in a full subcategory is `eqToHom` of the underlying
-objects. -/
-theorem eqToHom_hom {C : Type*} [Category C] {Q : ObjectProperty C} {X Y : Q.FullSubcategory}
-    (h : X = Y) : (eqToHom h).hom = eqToHom (congrArg ObjectProperty.FullSubcategory.obj h) := by
-  subst h
-  rfl
-
 variable
   (hassoc : ∀ {b₀ b₁ b₂ b₃ : B} (f : b₀ ⟶ b₁) (g : b₁ ⟶ b₂) (h : b₂ ⟶ b₃) (M : T b₀),
     P b₀ M →

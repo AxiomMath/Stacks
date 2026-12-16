@@ -78,7 +78,7 @@ theorem isCurve_subschemeι_comp_of_mem_irreducibleComponents [IsProper (X ↘ S
   have hCdim : topologicalKrullDim C.subscheme = 1 := by
     rw [Stacks.Chow.topologicalKrullDim_subscheme C,
       heq.topologicalKrullDim_eq_of_mem_irreducibleComponents hC, hdim]
-  exact (isCurve_iff k _).2 ⟨{ }, hCdim⟩
+  exact (isCurve_iff k _).2 ⟨{ toIsIntegral := inferInstance }, hCdim⟩
 
 /-- A rational tail of a proper one-dimensional scheme `X` over `k` with `H⁰(X, 𝒪_X) = k` is a
 curve over `k`. -/

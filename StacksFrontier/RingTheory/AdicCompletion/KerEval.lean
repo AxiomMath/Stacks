@@ -23,7 +23,7 @@ namespace AdicCompletion
 /-- The kernel of `AdicCompletion.evalₐ I n` is the `n`-th power of the image of `I` in
 `AdicCompletion I R`, for `I` finitely generated. -/
 theorem ker_evalₐ {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) (n : ℕ) :
-    RingHom.ker (AdicCompletion.evalₐ I n).toRingHom =
+    RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I R →+* R ⧸ I ^ n) =
       (I.map (algebraMap R (AdicCompletion I R))) ^ n := by
   ext x
   have he : AdicCompletion.evalₐ I n x = 0 ↔ AdicCompletion.eval I R n x = 0 := by
@@ -40,7 +40,7 @@ theorem ker_evalₐ {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) (n : ℕ)
 /-- The kernel of `AdicCompletion.evalₐ I n` is the image of `I ^ n` in `AdicCompletion I R`, for
 `I` finitely generated. -/
 theorem ker_evalₐ_eq_map_pow {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) (n : ℕ) :
-    RingHom.ker (AdicCompletion.evalₐ I n).toRingHom =
+    RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I R →+* R ⧸ I ^ n) =
       (I ^ n).map (algebraMap R (AdicCompletion I R)) := by
   rw [ker_evalₐ I hI n, Ideal.map_pow]
 

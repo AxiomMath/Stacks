@@ -473,7 +473,6 @@ theorem coproductProductAdjunction_counit_eq (K : FormalCoproduct.{u} C) (X : Sh
     rfl
   rw [h]
   simp only [Category.id_comp]
-  rfl
 
 /-- The counit form of the contravariant action of the internal hom. -/
 theorem sheafHomContraMap_counit {G G' : Sheaf J (Type u)} (g : G ⟶ G')

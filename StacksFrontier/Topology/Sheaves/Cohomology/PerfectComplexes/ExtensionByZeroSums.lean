@@ -66,8 +66,8 @@ theorem exists_nhd_eq_sum_elemSec (hc : IsColimit c) {V : Opens T} (s : c.pt.val
       (y ∉ U α → resS _ h (yv α) = 0) := by
     intro α
     by_cases hα : y ∈ U α
-    · exact ⟨Z₁ ⊓ U α, inf_le_left, ⟨hyZ₁, hα⟩, fun _ => inf_le_right.trans (imTop_eq _).ge,
-        fun h => absurd hα h⟩
+    · exact ⟨Z₁ ⊓ U α, inf_le_left, ⟨hyZ₁, hα⟩,
+        fun _ => inf_le_right.trans (U α).isOpenEmbedding_obj_top.ge, fun h => absurd hα h⟩
     · obtain ⟨Z', h, hy', h0⟩ := exists_resS_eq_zero_of_not_mem O (U α) (yv α) y hyZ₁ hα
       exact ⟨Z', h, hy', fun h' => absurd h' hα, fun _ => h0⟩
   choose Zα hZα₁ hyα hin hout using key

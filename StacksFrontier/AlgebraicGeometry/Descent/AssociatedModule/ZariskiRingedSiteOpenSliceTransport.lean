@@ -204,17 +204,21 @@ theorem psiOfIso_eq
     (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
       (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-      ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom) :
+    (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+          (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+            (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+        _root_.SheafOfModules.pushforwardCompHom ψ φ) :
     psiOfIso eqv φ = ψ := by
-  refine Sheaf.hom_ext ?_
-  change Functor.whiskerRight (NatTrans.op eqv.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj ≫
-      Functor.whiskerLeft eqv.inverse.op (inv φ.hom) = ψ.hom
-  rw [H₁, Category.assoc, ← Functor.whiskerLeft_comp, IsIso.hom_inv_id,
-    Functor.whiskerLeft_id']
-  exact Category.comp_id _
+  ext V : 3
+  have h : 𝟙 _ ≫ (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map
+        (eqv.counit.app V.unop).op =
+      ψ.hom.app V ≫ φ.hom.app (Opposite.op (eqv.inverse.obj V.unop)) :=
+    NatTrans.congr_app (Sheaf.hom_ext_iff.mp H₁) V
+  change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map (eqv.counit.app V.unop).op ≫
+      (inv φ.hom).app (Opposite.op (eqv.inverse.obj V.unop)) = ψ.hom.app V
+  rw [← Category.id_comp ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map _), h,
+    Category.assoc, NatIso.isIso_inv_app, IsIso.hom_inv_id, Category.comp_id]
 
 /-- **For an invertible `φ`, the second compatibility follows from the first.**  The first
 compatibility determines `ψ` to be `Stacks.SheafOfModules.InternalHom.psiOfIso`
@@ -223,13 +227,17 @@ theorem unit_of_counit
     (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
       (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-      ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom) :
-    φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-        𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj := by
-  rw [← psiOfIso_eq eqv φ ψ H₁]
+    (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+          (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+            (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+        _root_.SheafOfModules.pushforwardCompHom ψ φ) :
+    haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) := by
+  obtain rfl := psiOfIso_eq eqv φ ψ H₁
   exact psiOfIso_unit eqv φ
 
 /-- The localized structure map at an object `W` is invertible when `φ` is: it is `φ` whiskered
@@ -244,12 +252,16 @@ variable
   (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      _root_.SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- **The equivalence of slice module categories carries the unit to the unit.**  On underlying
 presheaves of abelian groups the comparison is the localized structure map, which is invertible
@@ -288,18 +300,22 @@ variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
   (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- The inverse of the equivalence of categories of sheaves of modules induced by an equivalence
 of ringed sites is additive: it is a pushforward, and a pushforward acts on a morphism by acting
 on its underlying map of presheaves. -/
-instance pushforwardPushforwardEquivalence_inverse_additive :
-    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+instance pushforwardPushforwardEquivalence_inverse_additive {h₁ h₂} :
+    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ h₁ h₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse.Additive where
   map_add := by intros; rfl
@@ -307,8 +323,8 @@ instance pushforwardPushforwardEquivalence_inverse_additive :
 /-- The equivalence of categories of sheaves of modules induced by an equivalence of ringed
 sites is additive, for the same reason as
 `pushforwardPushforwardEquivalence_inverse_additive`. -/
-instance pushforwardPushforwardEquivalence_functor_additive :
-    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+instance pushforwardPushforwardEquivalence_functor_additive {h₁ h₂} :
+    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ h₁ h₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).functor.Additive where
   map_add := by intros; rfl
@@ -365,12 +381,14 @@ theorem isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) (m : ℤ)
     (hE : Y.IsPseudoCoherentFrom E m) :
     X.IsPseudoCoherentFrom
-      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+          H₁ H₂ :
           SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
             SheafOfModules.{w}
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse.mapDerivedCategory.obj E) m :=
   isPseudoCoherentFrom_mapDerivedCategory_of_hypotheses eqv.functor
-    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+    (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+        H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse
     (fun W => (Stacks.SheafOfModules.InternalHom.siteEquivModulesOver.{u, v, w, w}
@@ -397,14 +415,16 @@ theorem isPseudoCoherentFrom_of_pushforwardPushforwardEquivalence_functor
     (hTop : X.J.CoversTop eqv.functor.obj)
     (F : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (m : ℤ)
     (hF : Y.IsPseudoCoherentFrom
-      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+      ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+          H₁ H₂ :
           SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
             SheafOfModules.{w}
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).functor.mapDerivedCategory.obj F) m) :
     X.IsPseudoCoherentFrom F m :=
   isPseudoCoherentFrom_of_iso X m
     (isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse eqv φ ψ H₁ H₂ hTop _ m hF)
-    ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+    ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ
+        H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w}
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).mapDerivedCategoryInverseFunctorObjIso
@@ -444,15 +464,6 @@ def zariskiOverPsi : (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSit
       (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O) :=
   (Iso.app (V.sheafRestrictSheafEquivOver (A := RingCat.{u})) X.ringCatSheaf).inv
 
-/-- **The first compatibility of the two structure maps at the open slice.**  With `φ` the
-identity it says that the inverse structure map *is* restriction along the counit, and it holds
-definitionally. -/
-theorem zariskiOverPhi_counit :
-    Functor.whiskerRight (NatTrans.op (Opens.overEquivalence V).symm.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O).obj =
-      (zariskiOverPsi X V).hom ≫
-        (Opens.overEquivalence V).symm.inverse.op.whiskerLeft (zariskiOverPhi X V).hom := rfl
-
 /-- The structure map of the identification of the open slice is invertible, being the
 identity. -/
 theorem isIso_zariskiOverPhi : IsIso (zariskiOverPhi X V) :=
@@ -462,9 +473,10 @@ theorem isIso_zariskiOverPhi : IsIso (zariskiOverPhi X V) :=
 attribute [local instance] AlgebraicGeometry.Scheme.isIso_zariskiOverPhi
 
 /-- **Mathlib's inverse structure map at the open slice is the one `φ` determines.**  This is
-`Stacks.SheafOfModules.InternalHom.psiOfIso_eq` at the open slice; it is what supplies the second
-compatibility below, and it is the reconciliation of the two spellings of the inverse structure
-map that the identification can be built from. -/
+`Stacks.SheafOfModules.InternalHom.psiOfIso_eq` at the open slice, from the first compatibility
+of the two structure maps: with `φ` the identity it says that the inverse structure map *is*
+restriction along the counit, and it holds definitionally.  It is the reconciliation of the two
+spellings of the inverse structure map that the identification can be built from. -/
 theorem zariskiOverPsi_eq_psiOfIso :
     @Stacks.SheafOfModules.InternalHom.psiOfIso.{u, u, u} (X.zariskiRingedSite.over V)
         V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
@@ -476,22 +488,7 @@ theorem zariskiOverPsi_eq_psiOfIso :
     V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
     (zariskiOver_isContinuous_symm_functor X V)
     (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
-    (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) (zariskiOverPhi_counit X V)
-
-/-- **The second compatibility of the two structure maps at the open slice.**  It is
-`Stacks.SheafOfModules.InternalHom.unit_of_counit`: `φ` is invertible and the first compatibility
-holds, which already determines `ψ` and the compatibility it satisfies. -/
-theorem zariskiOverPhi_unit :
-    (zariskiOverPhi X V).hom ≫
-        (Opens.overEquivalence V).symm.functor.op.whiskerLeft (zariskiOverPsi X V).hom ≫
-        Functor.whiskerRight (NatTrans.op (Opens.overEquivalence V).symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u, u, u} (X.zariskiRingedSite.over V)
-    V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
-    (zariskiOver_isContinuous_symm_functor X V)
-    (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
-    (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) (zariskiOverPhi_counit X V)
+    (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) rfl
 
 /-- **The identification of the module categories at the open slice is Mathlib's.**  The
 equivalence that the two structure maps above induce between sheaves of modules on the localized
@@ -501,14 +498,21 @@ ringed site `X.zariskiRingedSite.over V` and on the Zariski ringed site of the o
 Only the two structure maps carry data — the two compatibilities are propositions — and both
 agree with Mathlib's: `AlgebraicGeometry.Scheme.zariskiOverPhi_eq` for the first and the
 definition of `AlgebraicGeometry.Scheme.zariskiOverPsi` for the second.  So no second encoding of
-this equivalence is introduced, and the transport below is a statement about Mathlib's. -/
+this equivalence is introduced, and the transport below is a statement about Mathlib's.  The
+first compatibility holds definitionally, and the second is
+`Stacks.SheafOfModules.InternalHom.unit_of_counit`: `φ` is invertible and the first compatibility
+holds, which already determines `ψ` and the compatibility it satisfies. -/
 theorem zariskiOver_modulesEquiv :
     @AlgebraicGeometry.RingedSite.modulesEquiv.{u} (X.zariskiRingedSite.over V)
         V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
         (zariskiOver_isContinuous_symm_functor X V)
         (zariskiOver_isContinuous_symm_inverse X V)
-        (zariskiOverPhi X V) (zariskiOverPsi X V)
-        (zariskiOverPhi_counit X V) (zariskiOverPhi_unit X V) =
+        (zariskiOverPhi X V) (zariskiOverPsi X V) rfl
+        (@Stacks.SheafOfModules.InternalHom.unit_of_counit.{u, u, u} (X.zariskiRingedSite.over V)
+          V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
+          (zariskiOver_isContinuous_symm_functor X V)
+          (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
+          (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) rfl) =
       Scheme.Modules.overEquiv V := rfl
 
 variable
@@ -580,7 +584,11 @@ theorem isPseudoCoherentFrom_zariskiOver_of_toScheme
     (zariskiOver_isContinuous_symm_functor X V)
     (zariskiOver_isContinuous_symm_inverse X V)
     (zariskiOverPhi X V) (zariskiOverPsi X V)
-    (zariskiOverPhi_counit X V) (zariskiOverPhi_unit X V)
+    rfl (@Stacks.SheafOfModules.InternalHom.unit_of_counit.{u, u, u} (X.zariskiRingedSite.over V)
+      V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
+      (zariskiOver_isContinuous_symm_functor X V)
+      (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
+      (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) rfl)
     (isIso_zariskiOverPhi X V)
     inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance

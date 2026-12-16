@@ -227,7 +227,7 @@ noncomputable def rankHom (hO : LocallyFreeRank.StalksNontrivial X Osharp) :
       ext x
       change ((vectRank hO (mkObj S.X₂ h₂) x : ℕ) : ℤ) =
         ((vectRank hO (mkObj S.X₁ h₁) x : ℕ) : ℤ) + ((vectRank hO (mkObj S.X₃ h₃) x : ℕ) : ℤ)
-      rw [vectRank_X₂ hO S hS h₁ h₂ h₃, LocallyConstant.add_apply, Nat.cast_add]
+      rw [vectRank_X₂ hO S hS h₁ h₂ h₃, add_apply, Nat.cast_add]
 
 /-- The rank homomorphism sends the class of a finite locally free module to its rank. -/
 theorem rankHom_of (hO : LocallyFreeRank.StalksNontrivial X Osharp)

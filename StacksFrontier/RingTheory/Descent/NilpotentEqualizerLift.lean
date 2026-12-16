@@ -299,7 +299,7 @@ lemma mem_ker_pow_map {π : R' →+* R} {π' : S' →+* S} (φ : R' →+* S')
   have hle : (RingHom.ker π).map φ ≤ RingHom.ker π' := Ideal.map_le_iff_le_comap.2 h
   have : φ x ∈ (RingHom.ker π ^ k).map φ := Ideal.mem_map_of_mem φ hx
   rw [Ideal.map_pow] at this
-  exact pow_le_pow_left' hle k this
+  exact pow_le_pow_left hle k this
 
 /-- The map of graded pieces induced by a ring map carrying one kernel into the other. -/
 noncomputable def grMap {π : R' →+* R} {π' : S' →+* S} (φ : R' →+* S')

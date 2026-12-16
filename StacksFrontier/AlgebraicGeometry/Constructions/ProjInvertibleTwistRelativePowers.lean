@@ -61,7 +61,7 @@ variable {S : Scheme.{u}} (L : S.Modules)
 are the identity up to heterogeneous equality. -/
 theorem powSecAt_one (U : (Opens S)ᵒᵖ) (x : (tp L 1).val.obj U) :
     powSecAt L U x 1 = x :=
-  eq_of_heq ((heq_reix L (succ_cast 0) U
+  eq_of_heq ((heq_reix L (Int.natCast_add_one 0).symm U
       ((lmul L (0 : ℤ) 1).app U (powSecAt L U x 0) x)).trans
     (TensorPower.mulBilinear_one_mul S.sheaf.obj S.ringCatSheaf.property L 1 U x))
 
@@ -79,12 +79,12 @@ theorem trivializesPower_succ {V : S.Opens} {x : (tp L 1).val.obj (op V)} {d : �
   obtain ⟨e1, he1⟩ := h1
   have he1' : TensorGenerator.generator S.sheaf.obj S.ringCatSheaf.property V (tp L 1) e1 = x :=
     he1.trans (powSecAt_one L (op V) x)
-  refine ⟨(SheafOfModules.overFunctor _ V).mapIso (reix L (succ_cast d)).symm ≪≫
+  refine ⟨(SheafOfModules.overFunctor _ V).mapIso (reix L (Int.natCast_add_one d).symm).symm ≪≫
     (SheafOfModules.overFunctor _ V).mapIso
         (TensorPower.coherentMulIso S.sheaf.obj S.ringCatSheaf.property L (d : ℤ) 1).symm ≪≫
       TensorGenerator.tensorTrivialIso S.sheaf.obj S.ringCatSheaf.property V
         (tp L (d : ℤ)) (tp L 1) e1 ≪≫ ed, ?_⟩
-  change (reix L (succ_cast d)).hom.val.app (op V)
+  change (reix L (Int.natCast_add_one d).symm).hom.val.app (op V)
       ((TensorPower.coherentMulIso S.sheaf.obj S.ringCatSheaf.property L (d : ℤ) 1).hom.val.app
         (op V)
         (((TensorGenerator.tensorTrivialIso S.sheaf.obj S.ringCatSheaf.property V

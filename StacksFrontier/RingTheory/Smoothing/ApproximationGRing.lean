@@ -427,7 +427,7 @@ private theorem exists_localEtaleSolution_of_isIndSmoothAdicCompletion
     Algebra.FinitePresentation.quotient hJfg
   have hJle : ∀ x ∈ J, MvPolynomial.aeval a x = 0 := by
     intro x hx
-    have : J ≤ RingHom.ker (MvPolynomial.aeval a : MvPolynomial (Fin n) R →ₐ[R] _) := by
+    have : J ≤ RingHom.ker (RingHomClass.toRingHom (MvPolynomial.aeval (R := R) a)) := by
       rw [hJdef, Ideal.span_le]
       rintro y ⟨j, rfl⟩
       simpa using ha j

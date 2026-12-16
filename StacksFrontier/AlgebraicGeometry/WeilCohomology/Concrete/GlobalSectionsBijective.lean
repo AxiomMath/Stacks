@@ -182,8 +182,8 @@ theorem eq_zero_of_sum_tmul_basis_eq_zero {M N : Type*} [AddCommGroup M] [Module
   classical
   have := congrArg (fun t ↦ TensorProduct.rid F M (LinearMap.lTensor M (b.coord γ) t)) h
   simpa only [map_sum, LinearMap.lTensor_tmul, TensorProduct.rid_tmul, Module.Basis.coord_apply,
-    Module.Basis.repr_self, Finsupp.single_apply, map_zero, ite_smul, one_smul, zero_smul,
-    Finset.sum_ite_eq', Finset.mem_univ, ite_true] using this
+    Module.Basis.repr_self_apply, map_zero, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true] using this
 
 omit [Field k] in
 /-- `id ⊗ λ` and `f ⊗ id` commute through `M ⊗ F = M`. -/

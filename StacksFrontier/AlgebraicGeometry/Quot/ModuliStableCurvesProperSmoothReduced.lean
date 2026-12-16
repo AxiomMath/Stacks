@@ -155,7 +155,7 @@ theorem isCurve_smooth_isProjective_of_isSmoothH0FamilyOfFibreGenus_curveFamilyO
     ((isIso_globalSections_tfae_geometricallyConnected_irreducible_integral K X.hom
       (isGeometricallyNormal_of_smooth X.hom)).out 1 4).1 hH0
   have : IsIntegral X.left := GeometricallyIntegral.isIntegral_of_subsingleton X.hom
-  exact ⟨{ topologicalKrullDim_eq_one := hd1 }, hsm,
+  exact ⟨{ toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hd1 }, hsm,
     (HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
       X.hom hd1.le).isProjective, hH0, hgen⟩
 

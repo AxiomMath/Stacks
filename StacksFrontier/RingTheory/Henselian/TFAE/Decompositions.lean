@@ -22,7 +22,8 @@ This file continues the proof of Lemma 04GG begun in
 `StacksFrontier.RingTheory.Henselian.TFAE.Conditions` (the statement and the plan of the proof are
 in the module docstring of `StacksFrontier.RingTheory.Henselian.TFAE.Factorization`). It proves
 
-* 1 ⇒ 2, root lifting for non-monic polynomials, by an elementary change of variables;
+* 1 ⇒ 2, root lifting for non-monic polynomials, which is Mathlib's
+  `HenselianLocalRing.exists_isRoot`;
 * 1 ⇒ 10 and 9 ⇒ 1, closing the cycle `1 → 10 → 9 → 1` through decompositions of finite algebras
   into products of local rings;
 * 1 ⇒ 11, 11 ⇒ 12, 12 ⇒ 13, 11 ⇒ 13 and 13 ⇒ 1, through decompositions of finite type and
@@ -53,106 +54,11 @@ namespace Stacks.Henselian.Characterizations
 open Polynomial IsLocalRing TensorProduct
 
 variable (R : Type u) [CommRing R] [IsLocalRing R]
-/-- 1 ⇒ 2. Root lifting for an arbitrary `f ∈ R[T]` follows from the monic case by an elementary
-change of variables, so no étale algebra is needed here. Write `F = f(b + Y)` for a lift `b` of
-`a₀` (Taylor expansion), so that `d₀ := F(0) ∈ 𝔪` and `d₁ := F'(0)` is a unit. Rescaling the
-variable by `d₀` divides every coefficient of `F(d₀Y)` once by `d₀`, giving
-`F(d₀ Y) = d₀ · P(Y)` with `P = 1 + Y · (F/Y)(d₀ Y)`; the point of the rescaling is that
-`P̄ = 1 + d̄₁ Y`, all higher coefficients of `P` carrying a factor `d₀ ∈ 𝔪`. Reversing `P` in
-formal degree `N = deg f` gives a *monic* `Q = reflect N P` with
-`Q̄ = T^{N-1}(T + d̄₁)`, for which `-d̄₁ ≠ 0` is a simple root. Henselianness produces `s ∈ R`
-with `Q(s) = 0` and `s̄ = -d̄₁ ≠ 0`, so `s` is a unit; then `P(s⁻¹) = 0`
-(`Polynomial.eval₂_reflect_mul_pow`) and `a := b + d₀ s⁻¹` has `f(a) = d₀ P(s⁻¹) = 0` and
-`ā = b̄ = a₀` because `d₀ ∈ 𝔪`. -/
-private theorem item1_imp_item2 : Item1 R → Item2 R := by
-  intro h1
-  have key : ∀ (p : R[X]) (x : R), aeval (residue R x) p = residue R (p.eval x) := fun p x => by
-    rw [aeval_eq_eval_map, eval_map_residue]
-  intro f a₀ hf hf'
-  obtain ⟨b, hb⟩ : ∃ b : R, residue R b = a₀ := Ideal.Quotient.mk_surjective a₀
-  have hd₀ : residue R ((taylor b f).coeff 0) = 0 := by
-    rw [taylor_coeff_zero, ← key, hb, hf]
-  have hd₁ : residue R ((taylor b f).coeff 1) ≠ 0 := by
-    rwa [taylor_coeff_one, ← key, hb]
-  obtain ⟨M, hM⟩ : ∃ M, f.natDegree = M + 1 := by
-    rcases Nat.eq_zero_or_pos f.natDegree with h | h
-    · refine absurd ?_ hd₁
-      have hdf : derivative f = 0 := by rw [Polynomial.eq_C_of_natDegree_eq_zero h]; simp
-      rw [taylor_coeff_one, hdf]; simp
-    · exact ⟨f.natDegree - 1, by omega⟩
-  set F := taylor b f with hFdef
-  set d₀ := F.coeff 0 with hd₀def
-  set P : R[X] := 1 + X * ((divX F).comp (C d₀ * X)) with hPdef
-  have hFdeg : F.natDegree = M + 1 := by rw [hFdef, natDegree_taylor, hM]
-  have hP0 : P.coeff 0 = 1 := by simp [hPdef, Polynomial.mul_coeff_zero]
-  have hPdeg : P.natDegree ≤ M + 1 := by
-    refine (Polynomial.natDegree_add_le _ _).trans (max_le (by simp) ?_)
-    refine (Polynomial.natDegree_mul_le).trans ?_
-    have hdX : (divX F).natDegree ≤ M := by
-      rw [Polynomial.natDegree_divX_eq_natDegree_tsub_one, hFdeg]
-      omega
-    have h2 : ((divX F).comp (C d₀ * X)).natDegree ≤ M :=
-      Polynomial.natDegree_comp_le.trans (by
-        calc (divX F).natDegree * (C d₀ * X).natDegree ≤ M * 1 :=
-              Nat.mul_le_mul hdX (Polynomial.natDegree_mul_le.trans (by simp))
-          _ = M := by ring)
-    simp only [natDegree_X]
-    omega
-  have hPmap : P.map (residue R) = 1 + C (residue R (F.coeff 1)) * X := by
-    have hcomp : ((divX F).map (residue R)).comp (C (residue R d₀) * X)
-        = C (((divX F).map (residue R)).coeff 0) := by
-      rw [hd₀def, hd₀, map_zero, zero_mul, Polynomial.comp_zero,
-        ← Polynomial.coeff_zero_eq_eval_zero]
-    rw [hPdef]
-    simp only [Polynomial.map_add, Polynomial.map_one, Polynomial.map_mul, Polynomial.map_X,
-      Polynomial.map_comp, Polynomial.map_C, hcomp, Polynomial.coeff_map, Polynomial.coeff_divX]
-    ring
-  set c := residue R (F.coeff 1)
-  have hc0 : c ≠ 0 := hd₁
-  set Q := P.reflect (M + 1) with hQdef
-  have hQdeg : Q.natDegree ≤ M + 1 := Polynomial.natDegree_reflect_le.trans (by omega)
-  have hQmonic : Q.Monic := by
-    refine Polynomial.monic_of_natDegree_le_of_coeff_eq_one (M + 1) hQdeg ?_
-    rw [hQdef, Polynomial.coeff_reflect, Polynomial.revAt_le (le_refl (M + 1))]
-    simpa using hP0
-  have hQmap : Q.map (residue R) = X ^ M * (X + C c) := by
-    have h0 : Q.map (residue R) = (P.map (residue R)).reflect (M + 1) := by
-      rw [hQdef]; simp [Polynomial.reflect_map]
-    rw [h0, hPmap, Polynomial.reflect_add, Polynomial.reflect_one,
-      show (C c * X : (ResidueField R)[X]) = C c * X ^ 1 by ring,
-      Polynomial.reflect_C_mul_X_pow, Polynomial.revAt_le (by omega : 1 ≤ M + 1)]
-    simp only [Nat.add_sub_cancel]
-    ring
-  have hroot1 : aeval (-c) Q = 0 := by rw [aeval_eq_eval_map, hQmap]; simp
-  have hroot2 : aeval (-c) (derivative Q) ≠ 0 := by
-    rw [aeval_eq_eval_map, ← Polynomial.derivative_map, hQmap, Polynomial.derivative_mul]
-    simp only [Polynomial.derivative_add, Polynomial.derivative_X, Polynomial.derivative_C,
-      add_zero, mul_one, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
-      Polynomial.eval_X, Polynomial.eval_C, neg_add_cancel, mul_zero, zero_add]
-    exact pow_ne_zero M (neg_ne_zero.mpr hc0)
-  have hmonic : ∀ g : R[X], g.Monic → ∀ x : ResidueField R, aeval x g = 0 →
-      aeval x (derivative g) ≠ 0 → ∃ a : R, g.IsRoot a ∧ residue R a = x :=
-    ((HenselianLocalRing.TFAE R).out 1 2).mp h1
-  obtain ⟨s, hsroot, hsres⟩ := hmonic Q hQmonic (-c) hroot1 hroot2
-  have hsunit : IsUnit s :=
-    (IsLocalRing.residue_ne_zero_iff_isUnit s).mp (by rw [hsres]; exact neg_ne_zero.mpr hc0)
-  obtain ⟨t, hst⟩ : ∃ t : R, s * t = 1 :=
-    ⟨↑hsunit.unit⁻¹, by simp⟩
-  let _ : Invertible t := ⟨s, hst, by rw [mul_comm]; exact hst⟩
-  have hPeval : P.eval t = 0 := by
-    have h := Polynomial.eval₂_reflect_mul_pow (RingHom.id R) t (M + 1) P hPdeg
-    simp only [Polynomial.eval₂_eq_eval_map, Polynomial.map_id] at h
-    rw [← h, show (⅟t : R) = s from rfl, ← hQdef, hsroot.eq_zero, zero_mul]
-  refine ⟨d₀ * t + b, ?_, ?_⟩
-  · have hFsplit : F.eval (d₀ * t) = d₀ * P.eval t := by
-      have h1 : X * divX F + C d₀ = F := by rw [hd₀def]; exact Polynomial.X_mul_divX_add F
-      conv_lhs => rw [← h1]
-      rw [hPdef]
-      simp only [Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_mul,
-        Polynomial.eval_X, Polynomial.eval_comp, Polynomial.eval_C]
-      ring
-    rw [Polynomial.IsRoot.def, ← Polynomial.taylor_eval b f, ← hFdef, hFsplit, hPeval, mul_zero]
-  · rw [map_add, map_mul, hd₀, hb, zero_mul, zero_add]
+/-- 1 ⇒ 2. Root lifting for an arbitrary, not necessarily monic, `f ∈ R[T]` is Hensel's lemma
+`HenselianLocalRing.exists_isRoot`, in the form of item (4) of Mathlib's
+`HenselianLocalRing.TFAE`. -/
+private theorem item1_imp_item2 : Item1 R → Item2 R :=
+  ((HenselianLocalRing.TFAE R).out 1 4).mp
 
 omit [IsLocalRing R] in
 /-- 1 ⇒ 10. A module-finite algebra over a henselian local ring is a finite product of local

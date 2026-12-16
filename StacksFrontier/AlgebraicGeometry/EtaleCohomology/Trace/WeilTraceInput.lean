@@ -62,6 +62,10 @@ def picardTorsionTrace (X : Scheme.{u}) (σ : Stacks.Picard.ofScheme X →+ Stac
   LinearMap.trace (ZMod (ℓ ^ n)) _
     ((Stacks.Picard.torsionByRestrict σ ((ℓ : ℤ) ^ n)).toZModLinearMap (ℓ ^ n))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Weil's trace formula for a twisted Frobenius of a curve, in `Pic[ℓⁿ]` form** (the form of
 [Stacks, Tag 03U1] used in Step 9 of [Stacks, Tag 03V3]). For every algebraically closed field
 `Ω` of characteristic `p`, algebraic over `𝔽_p`, every connected nonsingular projective curve

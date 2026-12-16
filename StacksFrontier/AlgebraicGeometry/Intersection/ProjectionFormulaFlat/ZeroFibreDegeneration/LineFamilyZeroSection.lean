@@ -307,6 +307,10 @@ private theorem relativeDimension_eq_succ_of_topologicalKrullDim_closure {P : Sc
   have h2 := relativeDimension_fieldChowSituation_nonneg K sP z
   omega
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section LineFamily
 
 variable {K} [IsAlgClosed K] {V P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) (i : V ⟶ P)

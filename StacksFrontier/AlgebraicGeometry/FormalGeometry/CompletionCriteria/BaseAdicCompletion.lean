@@ -130,15 +130,9 @@ private def completionTensorResidueEquiv (S : AlgebraizationSituation.{u}) :
         ((Algebra.TensorProduct.rid S.A (AdicCompletion S.I S.A)
           (AdicCompletion S.I S.A)).toRingEquiv :
           AdicCompletion S.I S.A ⊗[S.A] S.A →+* AdicCompletion S.I S.A)
-        (S.I.map (Algebra.TensorProduct.includeRight :
-          S.A →ₐ[S.A] AdicCompletion S.I S.A ⊗[S.A] S.A)) =
+        (S.I.map (Algebra.TensorProduct.includeRightRingHom :
+          S.A →+* AdicCompletion S.I S.A ⊗[S.A] S.A)) =
       S.I.map (algebraMap S.A (AdicCompletion S.I S.A)) := by
-    change Ideal.map
-        ((Algebra.TensorProduct.rid S.A (AdicCompletion S.I S.A)
-          (AdicCompletion S.I S.A)).toRingEquiv :
-          AdicCompletion S.I S.A ⊗[S.A] S.A →+* AdicCompletion S.I S.A)
-        (Ideal.map (Algebra.TensorProduct.includeRight :
-          S.A →ₐ[S.A] AdicCompletion S.I S.A ⊗[S.A] S.A).toRingHom S.I) = _
     rw [Ideal.map_map]
     congr 1
     ext x

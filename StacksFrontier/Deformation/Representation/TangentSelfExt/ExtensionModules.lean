@@ -568,7 +568,7 @@ theorem squareZero_baseChange_ker_iff
     (g : M →ₗ[TrivSqZeroExt k W] N) (hg : IsBaseChange k g) (x : M) :
     g x = 0 ↔ ∀ i, (b.repr x i).fst = 0 := by
   rw [← (hg.basis b).repr.map_eq_zero_iff]
-  simp only [Finsupp.ext_iff, Finsupp.zero_apply, hg.basis_repr_comp_apply, hmap]
+  simp only [Finsupp.ext_iff, zero_apply, hg.basis_repr_comp_apply, hmap]
 
 /-- For the square-zero extension by the rank-two module `k × k`, the kernel of the
 base change along the augmentation is spanned by the two coordinate radicals. -/
@@ -600,7 +600,7 @@ theorem squareZero_pair_baseChange_exact
       TrivSqZeroExt.fst_mul, TrivSqZeroExt.snd_mul, hx i]
     all_goals rfl
   · rintro ⟨y, z, rfl⟩ i
-    simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply,
+    simp only [map_add, map_smul, add_apply, smul_apply,
       smul_eq_mul, TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_mul,
       TrivSqZeroExt.fst_inr, zero_mul, add_zero]
 

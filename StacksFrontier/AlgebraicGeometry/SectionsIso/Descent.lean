@@ -90,8 +90,7 @@ universe u
 
 namespace Stacks.Tag0CKW
 
-attribute [local implicit_reducible] CategoryTheory.Under.lift CategoryTheory.Under.liftCone
-  CategoryTheory.Under.pushout
+attribute [local implicit_reducible] CategoryTheory.Under.pushout
 
 variable {X Y S T : Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY : Y ⟶ T}
   (H : IsPullback g iY iX f)
@@ -195,8 +194,7 @@ lemma isIso_pushoutSection_of_iSup_eq
     ext1
     · simp [αF, c, Under.liftCone, c', c₀, F₀, CategoryTheory.Under.lift, pushoutSection,
         Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
-    · simp [αF, c, c', c₀, F₀, CategoryTheory.Under.lift, pushoutSection,
-        pushout.inr_desc_assoc, Scheme.Hom.appLE_map]
+    · simp [αF, c, c', c₀, F₀, CategoryTheory.Under.lift, pushoutSection, Scheme.Hom.appLE_map]
 
 /-- **Bijectivity of the comparison map over an arbitrary open, with no compactness
 hypothesis.** When `Uₛ` and `Uₜ` are affine and `Γ(T, Uₜ)` is a flat, finitely presented

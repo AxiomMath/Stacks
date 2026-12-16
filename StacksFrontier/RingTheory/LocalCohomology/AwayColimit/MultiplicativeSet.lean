@@ -100,7 +100,7 @@ private theorem derivedPowerTorsionProperty_localCohomologyOnModules_of_le (I J 
     Dualizing.derivedPowerTorsionProperty A I hI ((localCohomologyOnModules A J hJ).obj M) :=
   fun q x ↦ by
     obtain ⟨n, hn, hx⟩ := derivedPowerTorsionProperty_localCohomologyOnModules J hJ M q x
-    exact ⟨n, hn, fun a ha ↦ hx a (pow_le_pow_left' hIJ n ha)⟩
+    exact ⟨n, hn, fun a ha ↦ hx a (pow_le_pow_left hIJ n ha)⟩
 
 /-- **The comparison for an inclusion `I ≤ J` of support ideals is natural in the module.** Both
 composites are morphisms out of an `I`-power-torsion object into `RΓ_{V(I)}(N)`, and they agree

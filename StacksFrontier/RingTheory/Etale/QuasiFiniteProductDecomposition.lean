@@ -171,7 +171,7 @@ theorem Algebra.exists_etale_isIdempotentElem_quasiFiniteAt_five_properties
     P', inferInstance, inferInstance, hbij, hfin, heP', huniq, hP'q, ?_⟩
   rintro ⟨Q, hQ, hQP, hQq⟩
   set Q₀ := Q.comap (algebraMap (R' ⊗[R] S) (Localization.Away (1 - e)))
-  have : Q₀.IsPrime := Ideal.comap_isPrime _ Q
+  have : Q₀.IsPrime := Ideal.comap_isPrime Q _
   have : Q₀.LiesOver P := ⟨by
     rw [Ideal.under_def, Ideal.comap_comap, ← IsScalarTower.algebraMap_eq, Q.over_def P]⟩
   have hQ₀ : Q₀ = P' := Ideal.eq_of_liesOver_of_comap_includeRight_eq p P hbij.2 Q₀ P' (by

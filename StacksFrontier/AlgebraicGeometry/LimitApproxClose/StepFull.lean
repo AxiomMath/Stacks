@@ -166,7 +166,6 @@ include hT in
 noncomputable def isLimit_laterCw (hovl : IsLimit (cw pv W hW hT)) :
     IsLimit (cw (laterPv pv k₁) (laterW W k₁) (laterW_compatible W hW k₁)
       (laterT pv W hT k₁)) :=
-  have : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
   isLimitWhiskerOfCofinal (laterStages k₁) (exists_le_laterStages k₁) hovl
 
@@ -178,7 +177,6 @@ noncomputable def isColimit_Γ_mapCocone_laterCw (hovl : IsLimit (cw pv W hW hT)
     (hqs : ∀ a : Kᵒᵈ, QuasiSeparatedSpace (Dv.obj a)) :
     IsColimit (Scheme.Γ.mapCocone (cw (laterPv pv k₁) (laterW W k₁)
       (laterW_compatible W hW k₁) (laterT pv W hT k₁)).op) :=
-  have : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
   have : ∀ a, CompactSpace ((laterMdl W hW k₁).obj a) :=
     compactSpace_compatibleOpensDiagram_obj _ (laterW_compatible W hW k₁) fun _ ↦ hWc _
@@ -266,7 +264,6 @@ theorem exists_approximation_of_lateStage {K : Type u} [Preorder K] [Nonempty K]
     ∃ A : Scheme.FiniteTypeApproximation Dv S V pv,
       ∀ k : K, ∃ j : A.indexType, k ≤ A.index j := by
   classical
-  have hne₂ : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have hdir₂ : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
   have hpv₂ : IsLimit (Cone.mk (V : Scheme.{u}) (laterPv pv k₁)) :=
     isLimitWhiskerOfCofinal (laterStages k₁) (exists_le_laterStages k₁) hpv
@@ -298,7 +295,6 @@ theorem exists_finiteTypeApproximation_of_sup_affine {I : Type u} [Preorder I] [
   have hYaff : IsAffine (Y : Scheme.{u}) := hY
   -- the overlap descends to a compatible family of quasi-compact opens
   obtain ⟨i₀, V₀, hV₀c, hV₀⟩ := exists_stage_preimage_eq_inf D V p hp Y hY.isCompact
-  have hne₁ : Nonempty ↥(Set.Ici i₀) := Stacks.Order.nonempty_Ici i₀
   have hdir₁ : IsDirected ↥(Set.Ici i₀) (· ≤ ·) := Stacks.Order.isDirected_Ici i₀
   have hqs₁ : ∀ a : (↥(Set.Ici i₀))ᵒᵈ, QuasiSeparatedSpace ((laterDiagram D i₀).obj a) :=
     fun _ ↦ quasiSeparatedSpace_of_locallyOfFiniteType_terminal _

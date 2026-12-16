@@ -137,7 +137,7 @@ noncomputable def localizeAtPrime (pts : D.Points q) :
       at h
     change P'' = (pts.P i).map (algebraMap (D.A i) (D.locA i))
     refine eq_map_of_comap_eq (Algebra.algebraMapSubmonoid (D.A i) r.primeCompl)
-      (pts.unique_P i _ (Ideal.comap_isPrime (algebraMap (D.A i) (D.locA i)) P'' (H := hP'')) ?_)
+      (pts.unique_P i _ (P''.comap_isPrime (algebraMap (D.A i) (D.locA i)) (H := hP'')) ?_)
     rw [Ideal.comap_comap,
       show (algebraMap (D.A i) (D.locA i)).comp (D.toLeft i).toRingHom =
           (D.locToLeft i).toRingHom.comp (algebraMap (D.B i) (D.locB i)) from

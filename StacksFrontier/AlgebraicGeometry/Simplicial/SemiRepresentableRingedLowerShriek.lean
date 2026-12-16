@@ -415,15 +415,9 @@ lemma relocalizationFunctor_faithful {C : Type u} [Category.{v} C]
     (G := (⟨S.L, S.L, 𝟙 S.L⟩ : LocalizationSites.{x} C J).localizationFunctor)
     (relocalizationFunctor_comp_localizationFunctor J S.f)
 
-/-- An identification of objects of a category is an isomorphism. -/
-lemma isIso_eqToHom {A : Type u} [Category.{v} A] {Z Z' : A} (h : Z = Z') :
-    IsIso (eqToHom h) :=
-  ⟨eqToHom h.symm, by simp, by simp⟩
-
 /-- A presheaf of rings sends an identification of objects to an isomorphism. -/
 lemma isIso_map_eqToHom_op {A : Type u} [Category.{v} A] {Z Z' : A} (h : Z = Z')
     (P : Aᵒᵖ ⥤ RingCat.{r}) : IsIso (P.map (eqToHom h).op) := by
-  have := isIso_eqToHom h
   infer_instance
 
 /-- The index type of the connected components of the structured arrows out of an object `W` of
@@ -506,7 +500,6 @@ noncomputable def relocalizationReduction {C : Type u} [Category.{v} C]
     exact congrArg (fun z => z ≫ _) hb
   hom_ext := by
     intro W t s g g'
-    have := isIso_eqToHom t.2.2.down
     rw [CategoryTheory.StructuredArrow.ext_iff]
     exact (relocalizationFunctor_faithful S).map_injective <|
       (cancel_epi (eqToHom t.2.2.down)).1

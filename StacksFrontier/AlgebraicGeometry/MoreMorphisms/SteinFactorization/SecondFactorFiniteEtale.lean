@@ -39,9 +39,9 @@ factor as an isomorphism followed by the structure morphism.
 **Finiteness costs no hypothesis.** `AlgebraicGeometry.IsFinite` is integrality together with
 being locally of finite type
 (`AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType`). The second factor is
-integral for every universally closed quasi-separated `f`, which is
-`Stacks.SteinFactorization.isIntegralHom_fromNormalization`, and an étale morphism is locally of
-finite type. So the étaleness hypothesis alone gives finite étale.
+integral for every universally closed quasi-separated `f`, which is Mathlib's instance
+`AlgebraicGeometry.Scheme.Hom.instIsIntegralHomFromNormalization`, and an étale morphism is
+locally of finite type. So the étaleness hypothesis alone gives finite étale.
 
 The locality instance is supplied by hand, as
 `AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget`: instance search does not find
@@ -126,7 +126,7 @@ public theorem isFinite_fromNormalization_of_forall_etale_app
     IsFinite f.fromNormalization := by
   have := etale_fromNormalization_of_forall_etale_app f h
   exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f.fromNormalization).mpr
-    ⟨isIntegralHom_fromNormalization f, inferInstance⟩
+    ⟨inferInstance, inferInstance⟩
 
 /-- The second factor of the factorization of `f` through the normalization of `S` in `X` is
 finite étale as soon as `f_* 𝒪_X` is étale over `𝒪_S` on sections over every affine open of

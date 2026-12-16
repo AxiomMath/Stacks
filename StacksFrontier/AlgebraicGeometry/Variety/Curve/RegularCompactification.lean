@@ -148,6 +148,7 @@ public theorem exists_isRegular_isProjectiveMorphism_compactification
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) := by
   have hdimX : topologicalKrullDim (X : Type u) = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := p)
+  have := ‹IsCurve k p›.toIsVariety.toIsIntegral
   obtain ⟨Y, q, j, hj, hjq, hproj, hdom, -, hfin, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k p hdimX.le
@@ -170,7 +171,7 @@ public theorem exists_isRegular_isProjectiveMorphism_compactification
       (hdimX ▸ Topology.IsInducing.topologicalKrullDim_le
         (f := (j.base : X → Y)) j.isOpenEmbedding.isEmbedding.isInducing)
   have : IsCurve k q :=
-    { toIsVariety := { }
+    { toIsVariety := { toIsIntegral := inferInstance }
       topologicalKrullDim_eq_one := hdimY }
   exact ⟨Y, q, j, hj, hjq, inferInstance, hproj, hregY, hfin, fun y hy => (hbdry y hy).1⟩
 

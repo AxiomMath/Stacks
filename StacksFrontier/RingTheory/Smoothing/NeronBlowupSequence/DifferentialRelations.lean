@@ -222,7 +222,7 @@ private lemma mem_sq_of_derivation_eq_zero
     have hmap : Ideal.map (algebraMap B Λ) (p ^ 2) ≤
         Ideal.span {algebraMap R Λ π ^ 2} := by
       rw [Ideal.map_pow, ← Ideal.span_singleton_pow]
-      exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr hp.le) 2
+      exact pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr hp.le) 2
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.mp
       (hmap (Ideal.mem_map_of_mem _ hsum2))
     have haΛ : algebraMap B Λ a = algebraMap R Λ π * (-c) := by

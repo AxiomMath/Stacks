@@ -451,7 +451,7 @@ theorem exists_desc_of_quasiIso [∀ n, Injective (L.X n)] (ε : (single₀ C).o
   refine ⟨(ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).preimage β, ?_⟩
   apply (ComplexShape.embeddingUpNat.extendFunctor C).map_injective
   rw [Functor.map_comp]
-  erw [(ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).map_preimage]
+  rw [(ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).map_preimage]
   exact hβ
 
 /-- **Stacks 013S, for `ℕ`-indexed complexes: uniqueness of the descent with minimal

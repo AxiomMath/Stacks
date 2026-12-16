@@ -106,6 +106,9 @@ universe u v w
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
 
+attribute [local instance] hasSheafifyType wEqualsLocallyBijectiveType
+  wEqualsLocallyBijectiveCommRingCat
+
 attribute [local instance] moduleOfSections
 
 /-! ## The degreewise comparison on sections -/

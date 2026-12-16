@@ -79,7 +79,7 @@ theorem Algebra.IsLocalIso.identifiesLocalRings {A S : Type*} [CommRing A] [Comm
     [Algebra A S] [Algebra.IsLocalIso A S] : Algebra.IdentifiesLocalRings A S := by
   intro q hq
   set p := q.comap (algebraMap A S)
-  have hp : p.IsPrime := Ideal.comap_isPrime (algebraMap A S) q
+  have hp : p.IsPrime := Ideal.comap_isPrime q (algebraMap A S)
   obtain ⟨g, hgq, hg⟩ := Algebra.IsLocalIso.exists_notMem_isStandardOpenImmersion (R := A) q
   -- `T = S_g` is a standard open immersion over `A`, and `q` lies in its image on spectra.
   let T := Localization.Away g
@@ -105,13 +105,13 @@ theorem Algebra.IsLocalIso.identifiesLocalRings {A S : Type*} [CommRing A] [Comm
     change algebraMap A S x ∈ q ↔ algebraMap A U x ∈ qU
     rw [← hqTbase]
     simp [qU, IsScalarTower.algebraMap_apply A S T]
-  have hqUprime : qU.IsPrime := Ideal.comap_isPrime e.symm.toRingHom qT
+  have hqUprime : qU.IsPrime := Ideal.comap_isPrime qT e.symm.toRingHom
   let e₁ : Localization.AtPrime qT ≃ₐ[A] Localization.AtPrime qU :=
     Localization.localAlgEquiv qT qU e hqU
   -- `U_{qU}` is the localization of `A` at `qU ∩ A`, which is `p`.
   let e₂ := IsLocalization.localizationLocalizationAtPrimeIsoLocalization (.powers a) qU
   set p' : Ideal A := qU.comap (algebraMap A U)
-  have hp' : p'.IsPrime := Ideal.comap_isPrime (algebraMap A U) qU
+  have hp' : p'.IsPrime := Ideal.comap_isPrime qU (algebraMap A U)
   have hpu' : p = p'.comap (RingEquiv.refl A) :=
     hpu.trans (by ext x; simp)
   let c₂ : Localization.AtPrime p ≃+* Localization.AtPrime p' :=
@@ -120,7 +120,7 @@ theorem Algebra.IsLocalIso.identifiesLocalRings {A S : Type*} [CommRing A] [Comm
   have _ : IsScalarTower A S (Localization.AtPrime qT) := IsScalarTower.of_algebraMap_eq' rfl
   let e₃ := IsLocalization.localizationLocalizationAtPrimeIsoLocalization (.powers g) qT
   set qS : Ideal S := qT.comap (algebraMap S T)
-  have _ : qS.IsPrime := Ideal.comap_isPrime (algebraMap S T) qT
+  have _ : qS.IsPrime := Ideal.comap_isPrime qT (algebraMap S T)
   have hqS' : q = qS.comap (RingEquiv.refl S) :=
     hqTbase.symm.trans (by ext x; simp)
   let c₃ : Localization.AtPrime q ≃+* Localization.AtPrime qS :=
@@ -216,9 +216,9 @@ theorem Algebra.identifiesLocalRings_of_ind_localIso (A : Type u) (B : Type v) [
   obtain ⟨J, hJsmall, hJfiltered, pres, hstage⟩ := h
   let φ (i : J) : pres.diag.obj i →ₐ[A] B := (pres.ι.app i).hom
   set p : Ideal A := q.comap (algebraMap A B)
-  have hp : p.IsPrime := Ideal.comap_isPrime (algebraMap A B) q
+  have hp : p.IsPrime := Ideal.comap_isPrime q (algebraMap A B)
   let qi (i : J) : Ideal (pres.diag.obj i) := q.comap (φ i).toRingHom
-  have hqi (i : J) : (qi i).IsPrime := Ideal.comap_isPrime (φ i).toRingHom q
+  have hqi (i : J) : (qi i).IsPrime := Ideal.comap_isPrime q (φ i).toRingHom
   have hpi (i : J) : p = (qi i).comap (algebraMap A (pres.diag.obj i)) := by
     ext a
     change algebraMap A B a ∈ q ↔ φ i (algebraMap A (pres.diag.obj i) a) ∈ q
@@ -233,7 +233,7 @@ theorem Algebra.identifiesLocalRings_of_ind_localIso (A : Type u) (B : Type v) [
       IsScalarTower.of_algebraMap_eq' rfl
     have hbi := Algebra.IsLocalIso.identifiesLocalRings (A := A) (S := pres.diag.obj i) (qi i)
     set pᵢ := (qi i).comap (algebraMap A (pres.diag.obj i))
-    have hpᵢ : pᵢ.IsPrime := Ideal.comap_isPrime (algebraMap A (pres.diag.obj i)) (qi i)
+    have hpᵢ : pᵢ.IsPrime := Ideal.comap_isPrime (qi i) (algebraMap A (pres.diag.obj i))
     let c : Localization.AtPrime p ≃ₐ[A] Localization.AtPrime pᵢ :=
       Localization.localAlgEquiv p pᵢ (AlgEquiv.refl : A ≃ₐ[A] A) (by
         change p = pᵢ; exact hpi i)
@@ -351,7 +351,7 @@ theorem Algebra.IdentifiesLocalRings.of_isIndZariski {A : Type u} {B : Type v} [
   -- The presentation has target `ULift B`; transport the conclusion back along `ULift.algEquiv`.
   let e : ULift.{u} B ≃ₐ[A] B := ULift.algEquiv
   set q' : Ideal (ULift.{u} B) := q.comap e.toRingHom
-  have _ : q'.IsPrime := Ideal.comap_isPrime e.toRingHom q
+  have _ : q'.IsPrime := Ideal.comap_isPrime q e.toRingHom
   have hbij := Algebra.identifiesLocalRings_of_ind_localIso A (ULift.{u} B) h q'
   let f : Localization.AtPrime (q.comap (algebraMap A B)) →ₐ[A] Localization.AtPrime q' :=
     Localization.localAlgHom _ q' (Algebra.ofId A (ULift.{u} B)) rfl

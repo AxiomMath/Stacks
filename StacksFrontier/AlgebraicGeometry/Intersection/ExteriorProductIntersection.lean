@@ -184,7 +184,7 @@ theorem schemeDeltaDimension_subschemeι_le (k : Type u) [Field k] {Z : Scheme.{
 theorem isVariety_subschemeι_comp (k : Type u) [Field k] {Z : Scheme.{u}}
     (p : Z ⟶ Spec (.of k)) [IsVariety k p] (I : Z.IdealSheafData) [IsIntegral I.subscheme] :
     IsVariety k (I.subschemeι ≫ p) := by
-  constructor
+  exact ⟨inferInstance⟩
 
 /-- The reduced closure of a point of a variety, over the base, is a variety. -/
 private theorem isVariety_closure_subschemeι_comp (k : Type u) [Field k] {Z : Scheme.{u}}
@@ -226,8 +226,8 @@ instance isIntegral_comap_fst (x : X) :
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   have := isVariety_subschemeι_comp k sX
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
-  have := isVariety_pullback k ((Scheme.IdealSheafData.vanishingIdeal
-    (Closeds.closure ({x} : Set X))).subschemeι ≫ sX) sY
+  have := (isVariety_pullback k ((Scheme.IdealSheafData.vanishingIdeal
+    (Closeds.closure ({x} : Set X))).subschemeι ≫ sX) sY).toIsIntegral
   have : Nonempty ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comap (pullback.fst sX sY)).subscheme :=
     ⟨(pointClosureFibreIso sX sY x).inv.base (Classical.arbitrary _)⟩
@@ -254,8 +254,8 @@ instance isIntegral_comap_snd (y : Y) :
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure y
   have := isVariety_subschemeι_comp k sY
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set Y)))
-  have := isVariety_pullback k sX ((Scheme.IdealSheafData.vanishingIdeal
-    (Closeds.closure ({y} : Set Y))).subschemeι ≫ sY)
+  have := (isVariety_pullback k sX ((Scheme.IdealSheafData.vanishingIdeal
+    (Closeds.closure ({y} : Set Y))).subschemeι ≫ sY)).toIsIntegral
   have : Nonempty ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y} : Set Y))).comap (pullback.snd sX sY)).subscheme :=
     ⟨(pointClosureFibreSndIso sX sY y).inv.base (Classical.arbitrary _)⟩
@@ -299,7 +299,7 @@ theorem topologicalKrullDim_support_exteriorProductIdeal_le (x : X) (y : Y) (r s
     (Closeds.closure ({x} : Set X))).comap (pullback.fst sX sY) with hV
   set q : V.subscheme ⟶ Y := V.subschemeι ≫ pullback.snd sX sY with hq
   have : Flat q := flat_pointClosurePullback_snd sX sY x
-  have : IsVariety k (q ≫ sY) := by constructor
+  have : IsVariety k (q ≫ sY) := ⟨inferInstance⟩
   have he : topologicalKrullDim V.subscheme = topologicalKrullDim Y + (r : WithBot ℕ∞) := by
     rw [hV, topologicalKrullDim_comap_fst, hx, add_comm]
   have hpre := Stacks.Intersection.CycleFlatPullback.topologicalKrullDim_preimage_le k (q ≫ sY)
@@ -364,6 +364,10 @@ theorem cycleIntersectionProduct_eq_sum_of_reindex {P A B : Scheme.{u}}
     simp only [Finset.coe_product, Finset.coe_image, Set.mem_prod, Set.mem_image,
       Finset.mem_coe]
     exact ⟨⟨x, hα x hx', hx⟩, ⟨y, hβ y hy', hy⟩⟩
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-! ### The generic points of `V × Y` and `X × W` -/
 

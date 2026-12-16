@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 section Level
 
@@ -240,7 +240,8 @@ theorem isZero_compactSupportSheafCohomology_zero_of_smoothOfRelativeDimension [
     have : Smooth (e ≫ f) := SmoothOfRelativeDimension.smooth 1 _
     have : IsIntegral V := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (e ≫ f)
     have : IsCurve k (e ≫ f) :=
-      { topologicalKrullDim_eq_one :=
+      { toIsIntegral := inferInstance
+        topologicalKrullDim_eq_one :=
           topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (e ≫ f) }
     exact isZero_compactSupportFrobeniusCohomologyGroup_zero_of_isFiniteTypeLocallyConstant
       (e ≫ f) J' kbar Λ _ (hloc V e (by rw [he]; exact hclosed _))

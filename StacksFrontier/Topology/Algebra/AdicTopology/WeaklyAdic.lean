@@ -422,7 +422,7 @@ private lemma closure_powers_open {A : Type*} [CommRing A] [TopologicalSpace A]
     (K ^ m).le_topologicalClosure.trans hm
   have hmn : (K ^ (m * n)).topologicalClosure ≤ (I ^ n).topologicalClosure := by
     apply Submodule.topologicalClosure_mono
-    simpa [pow_mul] using (pow_le_pow_left' hm' n)
+    simpa [pow_mul] using (pow_le_pow_left hm' n)
   exact Ideal.isOpen_of_isOpen_subideal hmn (hKopen (m * n))
 
 private lemma exists_finite_approximation {A : Type*} [CommRing A]
@@ -576,7 +576,7 @@ private lemma closure_powers_of_dense {A : Type*} [CommRing A]
     (hJI : J ≤ I) (h : J.topologicalClosure = I) (n : ℕ) :
     (J ^ n).topologicalClosure = (I ^ n).topologicalClosure := by
   apply le_antisymm
-  · exact Submodule.topologicalClosure_mono (pow_le_pow_left' hJI n)
+  · exact Submodule.topologicalClosure_mono (pow_le_pow_left hJI n)
   · have hall : ∀ m : ℕ, I ^ m ≤ (J ^ m).topologicalClosure := by
       intro m
       induction m with
@@ -608,7 +608,7 @@ private lemma continuous_id_adic_source {A : Type*} [CommRing A]
   apply J.hasBasis_nhds_zero_adic.mem_iff.mpr
   refine ⟨n, trivial, ?_⟩
   exact Set.Subset.trans
-    ((pow_le_pow_left' hJI n).trans (I ^ n).le_topologicalClosure) hn
+    ((pow_le_pow_left hJI n).trans (I ^ n).le_topologicalClosure) hn
 
 private lemma taut_id_adic_source {A : Type*} [CommRing A]
     [τ : TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]

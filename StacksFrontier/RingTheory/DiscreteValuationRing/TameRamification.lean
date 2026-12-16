@@ -281,7 +281,7 @@ private lemma isSeparable_and_coprime_ramificationIdx_of_isTamelyRamified
       (A₁ := R ⧸ IsLocalRing.maximalIdeal R) (B₁ := D ⧸ n)
       (A₂ := B ⧸ p) (B₂ := C ⧸ q) ebase.symm etop.symm (by
       ext z
-      simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
+      simpa only [RingHom.comp_apply, RingHom.coe_coe, AlgEquiv.coe_toRingEquiv,
         ebase, etop, n, B, C] using hcomm z)
   · have hchar : ringChar (R ⧸ IsLocalRing.maximalIdeal R) =
         ringChar (integralClosure A L ⧸ p) := by

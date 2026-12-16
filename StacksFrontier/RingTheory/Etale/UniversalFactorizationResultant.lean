@@ -96,7 +96,8 @@ theorem isUnit_jacobian_of_formallyUnramified [Finite σ] [FormallyUnramified R 
       simp
     | smul a x hx' hx =>
       have h0 : aeval P.val x = 0 := by
-        rw [← RingHom.mem_ker, ← Generators.ker_eq_ker_aeval_val, ← P.span_range_relation_eq_ker]
+        rw [← RingHom.coe_coe, ← RingHom.mem_ker, ← Generators.ker_eq_ker_aeval_val,
+          ← P.span_range_relation_eq_ker]
         exact hx'
       convert Submodule.smul_mem _ (aeval P.val a) hx using 1
       ext i
@@ -155,8 +156,8 @@ theorem surjective_aeval_universalFactorizationMap :
 polynomial `a_k(b, c)` is the image of `a_k` under `R[a] → S ≃ R[b, c]`."]
 theorem ker_aeval_universalFactorizationMap :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
-    RingHom.ker (aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
-      (Sum.elim (fun i ↦ X i ⊗ₜ[R] 1) fun j ↦ 1 ⊗ₜ[R] X j)) =
+    RingHom.ker (RingHomClass.toRingHom (aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
+      (Sum.elim (fun i ↦ X i ⊗ₜ[R] 1) fun j ↦ 1 ⊗ₜ[R] X j))) =
     Ideal.span (Set.range fun j : Fin n ↦
       (tensorEquivSum R (Fin m) (Fin k) R (universalFactorizationMap R n m k hn (X j))).map C -
         C (X j)) := by

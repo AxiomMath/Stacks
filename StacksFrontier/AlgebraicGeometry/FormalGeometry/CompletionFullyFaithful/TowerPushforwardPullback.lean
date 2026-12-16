@@ -42,8 +42,8 @@ composite, using `AlgebraicGeometry.pullbackComp_unit` (the unit of the composit
 naturality of `Scheme.Modules.pushforwardComp` and of the unit, and the triangle identities.
 Transitivity of the restriction maps is reduced, through the injectivity of the adjunction
 identification, to transitivity of `Stacks.Algebraization.pullbackHomMap`, which is the cocycle
-identity `Stacks.AlgebraicGeometry.RelativeCech.pullbackComp_assoc_app` for the comparison
-isomorphisms of pullbacks.
+identity for the comparison isomorphisms of pullbacks, Mathlib's
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc` read componentwise.
 
 ## References
 
@@ -65,13 +65,6 @@ with `g^* P ⟶ M`. -/
 def pullbackHomEquivPushforward {S G : Scheme.{u}} (g : G ⟶ S) (P : S.Modules) (M : G.Modules) :
     (P ⟶ (Scheme.Modules.pushforward g).obj M) ≃ ((Scheme.Modules.pullback g).obj P ⟶ M) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv P M).symm
-
-/-- The comparison of direct images along equal morphisms is the identity at the identity
-equality. -/
-theorem pushforwardCongr_rfl_hom_app {S G : Scheme.{u}} (g : G ⟶ S) (M : G.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : g = g)).hom.app M = 𝟙 _ := by
-  ext U x
-  simp [Scheme.Modules.pushforwardCongr_hom_app_app]
 
 /-- The unit of `g^* ⊣ g_*` followed by `g_*` of the morphism adjoint to `β` is `β`. -/
 private theorem unit_comp_pushforward_map_homEquiv_symm {S G : Scheme.{u}} (g : G ⟶ S)
@@ -135,7 +128,8 @@ theorem pullbackHomEquivPushforward_comp {S G G' : Scheme.{u}} (g : G ⟶ S) (h 
         (Scheme.Modules.pullback h).map (pullbackHomEquivPushforward g P M β) ≫
         pullbackHomEquivPushforward h M M' φ := by
   subst hh
-  rw [pushforwardCongr_rfl_hom_app, Category.comp_id, pullbackHomEquivPushforward_comp_aux]
+  rw [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app, Category.comp_id,
+    pullbackHomEquivPushforward_comp_aux]
   simp [pullbackObjFactorIso, pullbackFactorIso, Scheme.Modules.pullbackCongr]
 
 /-- **Restriction of morphisms of pullbacks is transitive.** For factorizations `g ≫ b = a`,
@@ -148,10 +142,12 @@ theorem pullbackHomMap_pullbackHomMap {Z A B C : Scheme.{u}} (G F : Z.Modules) {
     pullbackHomMap G F f hf (pullbackHomMap G F g hg ψ) =
       pullbackHomMap G F k (by rw [← hk, Category.assoc, hg, hf]) ψ := by
   subst hg hf hk
-  have e : ∀ M : Z.Modules, (Scheme.Modules.pullback ((f ≫ g) ≫ b)).obj M =
-      (Scheme.Modules.pullback (f ≫ g ≫ b)).obj M := fun M => by rw [Category.assoc]
-  have hG := Stacks.AlgebraicGeometry.RelativeCech.pullbackComp_assoc_app f g b G (e G)
-  have hF := Stacks.AlgebraicGeometry.RelativeCech.pullbackComp_assoc_app f g b F (e F)
+  have hG := (NatTrans.congr_app (congrArg Iso.hom (Scheme.Modules.pullback_assoc f g b)) G).symm
+  have hF := (NatTrans.congr_app (congrArg Iso.hom (Scheme.Modules.pullback_assoc f g b)) F).symm
+  simp only [Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerLeft_hom,
+    Functor.isoWhiskerRight_hom, NatTrans.comp_app, Functor.whiskerLeft_app,
+    Functor.whiskerRight_app, Functor.associator_inv_app, Category.id_comp,
+    Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app] at hG hF
   have hn := (Scheme.Modules.pullbackComp f g).hom.naturality ψ
   simp only [Functor.comp_map] at hn
   simp only [pullbackHomMap, pullbackObjFactorIso, pullbackFactorIso, Iso.app_hom, Iso.app_inv,
@@ -206,8 +202,9 @@ theorem pullbackHomEquivPushforward_pushforwardPullbackRestriction {S G G' : Sch
   refine Eq.trans ?_ key
   congr 2
   subst hh
-  rw [pushforwardPullbackRestriction, pushforwardCongr_rfl_hom_app, pushforwardCongr_rfl_hom_app,
-    Category.id_comp, Category.comp_id, Functor.map_comp, Category.assoc]
+  simp only [pushforwardPullbackRestriction, Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom,
+    NatTrans.id_app]
+  rw [Category.id_comp, Category.comp_id, Functor.map_comp, Category.assoc]
   have hn := (Scheme.Modules.pushforwardComp h g).hom.naturality
     (pullbackObjFactorIso Q h (rfl : h ≫ g = h ≫ g)).hom
   simp only [Functor.comp_map] at hn

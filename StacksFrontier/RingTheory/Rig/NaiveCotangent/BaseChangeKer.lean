@@ -168,30 +168,35 @@ public theorem mem_sup_of_tensorProduct_map_mem
           A₂ →ₐ[A₁] TensorProduct A₁ P₁ A₂) M := by
   have hψ : Function.Surjective (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂)) :=
     Algebra.TensorProduct.map_surjective φ₁ (AlgHom.id A₁ A₂) hφ₁ Function.surjective_id
-  have hker : RingHom.ker (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂)) =
-      Ideal.map (Algebra.TensorProduct.includeLeft :
-        P₁ →ₐ[A₁] TensorProduct A₁ P₁ A₂) (RingHom.ker φ₁) :=
+  have hker : RingHom.ker (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂) :
+        TensorProduct A₁ P₁ A₂ →+* TensorProduct A₁ Bb A₂) =
+      (RingHom.ker (φ₁ : P₁ →+* Bb)).map Algebra.TensorProduct.includeLeftRingHom :=
     Algebra.TensorProduct.rTensor_ker φ₁ hφ₁
   have hXle : Ideal.map (Algebra.TensorProduct.includeRight :
         A₂ →ₐ[A₁] TensorProduct A₁ Bb A₂) M ≤
-      Ideal.map (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂))
+      Ideal.map (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂) :
+          TensorProduct A₁ P₁ A₂ →+* TensorProduct A₁ Bb A₂)
         (Ideal.map (Algebra.TensorProduct.includeRight :
           A₂ →ₐ[A₁] TensorProduct A₁ P₁ A₂) M) := by
     refine Ideal.map_le_iff_le_comap.mpr fun a ha => ?_
-    rw [Ideal.mem_comap]
+    rw [Ideal.mem_comap, RingHom.coe_coe]
     have hcongr := congrArg (fun F : A₂ →ₐ[A₁] TensorProduct A₁ Bb A₂ => F a)
       (Algebra.TensorProduct.map_comp_includeRight φ₁ (AlgHom.id A₁ A₂))
     simp only [AlgHom.comp_apply, AlgHom.id_apply] at hcongr
     rw [← hcongr]
     exact Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ ha)
-  have hmem : v ∈ Ideal.comap (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂))
-      (Ideal.map (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂))
+  have hmem : v ∈ Ideal.comap (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂) :
+          TensorProduct A₁ P₁ A₂ →+* TensorProduct A₁ Bb A₂)
+      (Ideal.map (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂) :
+          TensorProduct A₁ P₁ A₂ →+* TensorProduct A₁ Bb A₂)
         (Ideal.map (Algebra.TensorProduct.includeRight :
           A₂ →ₐ[A₁] TensorProduct A₁ P₁ A₂) M)) := Ideal.mem_comap.mpr (hXle hv)
-  rw [Ideal.comap_map_of_surjective _ hψ, ← RingHom.ker_eq_comap_bot] at hmem
+  rw [Ideal.comap_map_of_surjective (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂) :
+      TensorProduct A₁ P₁ A₂ →+* TensorProduct A₁ Bb A₂) hψ, ← RingHom.ker_eq_comap_bot] at hmem
   have hle : Ideal.map (Algebra.TensorProduct.includeRight :
         A₂ →ₐ[A₁] TensorProduct A₁ P₁ A₂) M ⊔
-      RingHom.ker (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂)) ≤
+      RingHom.ker (Algebra.TensorProduct.map φ₁ (AlgHom.id A₁ A₂) :
+        TensorProduct A₁ P₁ A₂ →+* TensorProduct A₁ Bb A₂) ≤
       Ideal.map (Algebra.TensorProduct.includeLeft :
           P₁ →ₐ[A₁] TensorProduct A₁ P₁ A₂) (RingHom.ker φ₁.toRingHom) ⊔
         Ideal.map (Algebra.TensorProduct.includeRight :

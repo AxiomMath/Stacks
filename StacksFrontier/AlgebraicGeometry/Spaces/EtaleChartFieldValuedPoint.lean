@@ -101,7 +101,7 @@ theorem exists_affine_etale_chart_of_fieldValuedPoint
     obtain ⟨σ, hσ, ψ, hψ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial'.mp
       (inferInstance : Algebra.FiniteType p.carrier L)
     refine (Cardinal.mk_le_of_surjective hψ).trans (MvPolynomial.cardinalMk_le_max.trans ?_)
-    have hs : #σ ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite σ).le
+    have hs : #σ ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 σ).le
     simp only [max_le_iff]
     exact ⟨⟨le_max_right _ _, hs.trans (le_max_left _ _)⟩, le_max_left _ _⟩
   have hLsite : B.Contains (Spec (CommRingCat.of L)) :=

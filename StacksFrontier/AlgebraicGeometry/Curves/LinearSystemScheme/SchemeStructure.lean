@@ -67,6 +67,7 @@ theorem one_le_finrank_globalSections :
     not_subsingleton_iff_nontrivial]
   refine ⟨⟨e.symm ((Stacks.Divisors.canonicalSections D).eval (op ⊤)), 0, ?_⟩⟩
   intro h
+  have := (‹IsProjectiveVariety k f›).toIsVariety.toIsIntegral
   exact canonicalSections_eval_top_ne_zero D ‹_› (e.symm.injective (h.trans e.symm.map_zero.symm))
 
 end Stacks.LinearSystemScheme

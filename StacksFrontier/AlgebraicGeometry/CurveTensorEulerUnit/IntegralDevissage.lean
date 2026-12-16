@@ -34,6 +34,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- Let `k` be a field, let `X` be a proper curve over `k` with generic point `ξ`, let `ℰ` be
 locally free of rank `n` and let `ℱ` be coherent. If the cohomology over `k` of `𝒪_X` (`hunit`) and
 of every coherent module supported in a proper closed subset (`hclosed`) is finite-dimensional,

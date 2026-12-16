@@ -50,11 +50,11 @@ private theorem selected_integralClosure_branch_specialFiber_isField
     (Q : Ideal E) [Q.IsPrime]
     (hp : Q.comap (algebraMap C E) = p) :
     IsField (Localization.AtPrime (Q.comap g) ⧸
-      (p.map (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+      (p.map (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
         (algebraMap (B ⊗[A] C) (Localization.AtPrime (Q.comap g)))) := by
   have : (Q.comap g).IsPrime := Ideal.IsPrime.comap g
   have hlie : (Q.comap g).comap
-      (Algebra.TensorProduct.includeRight (R := A) (A := B)) = p :=
+      (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B))) = p :=
     (tensor_branch_comap_right A B C E g hright Q).trans hp
   exact selected_global_tensor_specialFiber_isField A B C D hweak hsep p
     (Q.comap g) hlie
@@ -246,7 +246,7 @@ private theorem actual_09EM_branch_specialFiber_isField
           algebraMap A₁ B₁ x) ∧
       IsField (Localization.AtPrime (q.comap g) ⧸
         ((q.comap (algebraMap A₁ B₁)).map
-          (Algebra.TensorProduct.includeRight (R := A) (A := B))).map
+          (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))).map
           (algebraMap (B ⊗[A] A₁) (Localization.AtPrime (q.comap g)))) := by
   let : q.IsPrime := (inferInstance : q.IsMaximal).isPrime
   have hEM := integralClosures_after_finite_fraction_field_extension
@@ -312,7 +312,7 @@ private theorem reduction_localization_atPrime
       simpa [Ideal.mem_comap, hzz] using hmem
     · intro hx
       exact ⟨y, by subst hp; exact hx, rfl⟩
-  have hloc := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have hloc := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
     (M := q.primeCompl) (S := Localization.AtPrime q) (nilradical S)
   rwa [hsub] at hloc
 
@@ -669,7 +669,7 @@ theorem actual_09EM_reduced_branch_specialFiber_isField
       let S := B ⊗[A] A₁
       let R := S ⧸ nilradical S
       let I := (q.comap (algebraMap A₁ B₁)).map
-        (Algebra.TensorProduct.includeRight (R := A) (A := B))
+        (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))
       ∃ rRed : Ideal R, ∃ _ : rRed.IsPrime,
         rRed.comap (Ideal.Quotient.mk (nilradical S)) = q.comap g ∧
         IsField (Localization.AtPrime rRed ⧸
@@ -697,7 +697,7 @@ theorem actual_09EM_reduced_branch_specialFiber_isField
                               (Localization.AtPrime rRed) π}) := by
   let S := B ⊗[A] A₁
   let I : Ideal S := (q.comap (algebraMap A₁ B₁)).map
-    (Algebra.TensorProduct.includeRight (R := A) (A := B))
+    (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (R := A) (A := B)))
   have hEM := integralClosures_after_finite_fraction_field_extension
     A B K L K₁ L₁ A₁ B₁ eL₁ eA₁ eB₁ eL₁_left eL₁_right eB₁_coe
       hfieldSquare hringSquare
@@ -724,8 +724,7 @@ theorem actual_09EM_reduced_branch_specialFiber_isField
         (algebraMap R (Localization.AtPrime rRed))) :=
     reduced_branch_fiber_field_of_raw_base_ideal S (q.comap g) rRed
       hPrime I hfield
-  let ι : A₁ →+* S :=
-    (Algebra.TensorProduct.includeRight : A₁ →ₐ[A] S).toRingHom
+  let ι : A₁ →+* S := RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : A₁ →ₐ[A] S)
   have hI : I = m.map ι := rfl
   have hqm : (q.comap g).comap ι = m := by
     ext x

@@ -298,7 +298,7 @@ private theorem pairApprox_eq_of_sub_eq {p q : PairApprox A I} (hsub : p.sub = q
   refine le_antisymm (PairApprox.le_def.2 ⟨hsub.le, hid⟩) (PairApprox.le_def.2 ⟨hsub.ge, ?_⟩)
   rw [hid, Ideal.map_mapₐ,
     show (Subalgebra.inclusion hsub.ge).comp (Subalgebra.inclusion hsub.le) =
-      AlgHom.id ℤ p.sub from AlgHom.ext fun _ => Subtype.ext rfl, Ideal.map_idₐ]
+      AlgHom.id ℤ p.sub from AlgHom.ext fun _ => Subtype.ext rfl, AlgHom.id_toRingHom, Ideal.map_id]
 
 private theorem exists_fin_adjoin (S : Subalgebra ℤ A) (hS : S.FG) :
     ∃ (n : ℕ) (x : Fin n → A), Algebra.adjoin ℤ (Set.range x) = S := by

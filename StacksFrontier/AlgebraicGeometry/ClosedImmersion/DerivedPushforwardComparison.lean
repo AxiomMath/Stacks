@@ -89,7 +89,7 @@ universe w₁ w₂ v₁ v₂ u₁ u₂ v u
 
 /-! ### Stalks of a pushforward of presheaves -/
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor in
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor in
 /-- `TopCat.Presheaf.stalkPushforward` is natural in the presheaf: the stalk at `f x` of the
 pushforward of a morphism, followed by the comparison with the stalk of the target at `x`,
 agrees with the comparison for the source followed by the stalk of the morphism at `x`. -/
@@ -119,7 +119,7 @@ instance preservesFiniteLimits_modulePushforward
   have : (modulePushforward i).IsRightAdjoint := modulePushforward_isRightAdjoint i
   inferInstance
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor in
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor in
 /-- **Stacks Project, Tag 08KS.** Pushforward of sheaves of modules along a morphism of ringed
 spaces whose underlying continuous map is a closed embedding preserves epimorphisms.
 

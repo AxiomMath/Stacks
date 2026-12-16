@@ -422,10 +422,6 @@ lemma isoOfIsUniversal_hom_toBase
   change Classical.choose ef.exists ≫ hB = hA
   exact hf.2
 
-/-- The charts of an open cover are open immersions. -/
-private instance isOpenImmersion_cover_f {Z : Scheme.{u}} (𝒰 : Z.OpenCover)
-    (i : 𝒰.I₀) : IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
-
 /-- The overlap of two charts of an open cover, as an open subscheme of the first chart. -/
 noncomputable def sourceOverlap {Z : Scheme.{u}} (𝒰 : Z.OpenCover)
     (i j : 𝒰.I₀) : (𝒰.X i).Opens := (𝒰.f i) ⁻¹ᵁ (𝒰.f j).opensRange

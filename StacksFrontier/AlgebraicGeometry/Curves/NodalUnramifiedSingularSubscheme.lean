@@ -236,8 +236,7 @@ theorem isSeparable_residueField_of_unramified_comp {X Z S : Scheme.{u}} (f : X 
     rfl
   refine Algebra.IsSeparable.of_equiv_equiv
     (RingEquiv.refl (S.residueField (f.base (i.base z)))) eiso.symm (RingHom.ext fun a => ?_)
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_refl, id_eq,
-    RingEquiv.coe_toRingHom]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   exact (eiso.symm_apply_eq.mpr (key a).symm).symm
 
 /-! ### The implication (2) ⟹ (1) of Tag 0C4E, up to Tag 0C4D -/

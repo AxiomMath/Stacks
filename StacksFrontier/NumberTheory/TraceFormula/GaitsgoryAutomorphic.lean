@@ -124,6 +124,10 @@ theorem isUnit_charpoly_coeff_zero {R : Type*} [CommRing R] (g : GL (Fin n) R) :
   rw [h] at hdet
   exact isUnit_of_mul_isUnit_right hdet
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Constant characteristic polynomials on the geometric fundamental group.** If `ρ` has an
 attached automorphic form, then for every `g ∈ π₁(X_K)` the characteristic polynomial of `ρ(g)`
 has constant coefficients. -/

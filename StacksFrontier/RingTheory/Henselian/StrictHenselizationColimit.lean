@@ -74,7 +74,7 @@ variable {R L}
 
 /-- The prime of an augmented étale algebra: the kernel of its augmentation. -/
 def prime (A : AugmentedEtale R L) : Ideal (A.left.obj : Type u) :=
-  RingHom.ker A.hom.hom
+  RingHom.ker (RingHomClass.toRingHom A.hom.hom)
 
 /-- The prime of an augmented étale algebra is a prime ideal. -/
 instance (A : AugmentedEtale R L) : A.prime.IsPrime := RingHom.ker_isPrime _
@@ -105,7 +105,7 @@ theorem hom_map {A B : AugmentedEtale R L} (f : A ⟶ B) (x : (A.left.obj : Type
 theorem prime_eq_comap {A B : AugmentedEtale R L} (f : A ⟶ B) :
     A.prime = B.prime.comap (map f) := by
   ext x
-  simp only [prime, RingHom.mem_ker, Ideal.mem_comap]
+  simp only [prime, RingHom.mem_ker, Ideal.mem_comap, RingHom.coe_coe]
   rw [hom_map]
 
 variable (R L)

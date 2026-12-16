@@ -68,7 +68,7 @@ lemma Module.FlatAlongZeroLocus.baseChange
   let q : Ideal S := q'.comap (algebraMap S T)
   let D := Localization.AtPrime q'
   let Mq := LocalizedModule.AtPrime q M
-  have : q.IsPrime := Ideal.comap_isPrime _ q'
+  have : q.IsPrime := Ideal.comap_isPrime q' _
   have hIq : I.map (algebraMap R S) ≤ q := by
     intro x hx
     rw [Ideal.mem_comap]

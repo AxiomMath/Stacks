@@ -109,7 +109,8 @@ theorem range_relationMap_eq_ker {C : Type u} {B : Type v} (D : Type w)
     [CommRing C] [CommRing B] [CommRing D] [Algebra C B] [Algebra C D] {n m : ℕ}
     (P : Algebra.Presentation C B (Fin n) (Fin m)) :
     LinearMap.range (relationMap D P) =
-      RingHom.ker (aeval (R := D) (S₁ := D ⊗[C] B) (P.baseChange D).val) := by
+      RingHom.ker
+        (RingHomClass.toRingHom <| aeval (R := D) (S₁ := D ⊗[C] B) (P.baseChange D).val) := by
   refine Eq.trans ?_ (P.span_range_relation_eq_ker_baseChange D)
   ext y
   simp only [LinearMap.mem_range, relationMap_apply, Ideal.mem_span_range_iff_exists_fun]
@@ -139,7 +140,8 @@ theorem exact_resolution
       ∃ w : Fin K → MvPolynomial (Fin n) D, ∀ j, v j = ∑ k, w k * a k j) :
     LinearMap.ker (relationMap D P) = LinearMap.range (syzygyMap a) ∧
       LinearMap.range (relationMap D P) =
-        RingHom.ker (aeval (R := D) (S₁ := D ⊗[C] B) (P.baseChange D).val) ∧
+        RingHom.ker
+          (RingHomClass.toRingHom <| aeval (R := D) (S₁ := D ⊗[C] B) (P.baseChange D).val) ∧
       Function.Surjective (aeval (R := D) (S₁ := D ⊗[C] B) (P.baseChange D).val) := by
   refine ⟨?_, range_relationMap_eq_ker D P, (P.baseChange D).algebraMap_surjective⟩
   ext v
@@ -205,7 +207,8 @@ theorem exists_finiteType_resolution
         MvPolynomial.map (algebraMap C D) (P.relation j)) ∧
       Ideal.span (Set.range fun j : Fin m =>
           MvPolynomial.map (algebraMap C C') (P.relation j)) =
-        RingHom.ker (aeval (R := C') (S₁ := C' ⊗[C] B) (P.baseChange C').val) ∧
+        RingHom.ker
+          (RingHomClass.toRingHom <| aeval (R := C') (S₁ := C' ⊗[C] B) (P.baseChange C').val) ∧
       Function.Surjective (aeval (R := C') (S₁ := C' ⊗[C] B) (P.baseChange C').val) := by
   classical
   let cs : Finset D :=

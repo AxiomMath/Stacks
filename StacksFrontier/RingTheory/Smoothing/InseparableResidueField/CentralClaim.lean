@@ -218,8 +218,7 @@ private theorem exists_ringHom_lift {p : ℕ} [Fact p.Prime] {k : Type*} [Field 
   let : Algebra (ZMod p) S := ZMod.algebra S p
   let : Algebra (ZMod p) T := (g.comp (algebraMap (ZMod p) S)).toAlgebra
   have : Algebra.FormallySmooth (ZMod p) k :=
-    (Algebra.FormallySmooth.iff_isTranscendentalSeparable (ZMod p) k).2
-      (Algebra.isTranscendentalSeparable_of_perfectField _ _)
+    (Algebra.FormallySmooth.iff_isTranscendentalSeparable (ZMod p) k).2 inferInstance
   have hfc : f.comp (algebraMap (ZMod p) k) = algebraMap (ZMod p) T := RingHom.ext_zmod _ _
   let fA : k →ₐ[ZMod p] T := { f with commutes' := fun z => RingHom.congr_fun hfc z }
   let gA : S →ₐ[ZMod p] T := { g with commutes' := fun _ => rfl }

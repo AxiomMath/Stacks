@@ -55,10 +55,10 @@ restricted sheaf with a once restricted one along `CategoryTheory.Over.iteratedS
 maps along for `PreservesColimitsOfSize`. Restriction to a slice site has that only through
 `SheafOfModules.overPushforwardOverAdj`, which needs `HasBinaryProducts C`; but the functor used
 here is half of `SheafOfModules.pushforwardPushforwardEquivalence` applied to the *equivalence*
-`CategoryTheory.Over.iteratedSliceEquiv`, and an equivalence preserves every colimit
-unconditionally. The construction is the one Mathlib performs inline inside
-`SheafOfModules.QuasicoherentData.bind`; it is factored out here because the finiteness of the
-transported presentation is needed, and `bind` never records it.
+`CategoryTheory.Over.iteratedSliceEquiv` (`Stacks.SheafOfModules.Site.overOverEquivalence`), and
+an equivalence preserves every colimit unconditionally. The construction is the one Mathlib
+performs inline inside `SheafOfModules.QuasicoherentData.bind`; it is factored out here because
+the finiteness of the transported presentation is needed, and `bind` never records it.
 
 **Why the index sets of a mapped presentation are handled by defeq.** The simp lemmas
 `Presentation.map_generators_I` and `Presentation.map_relations_I` do not fire on these goals: the
@@ -117,7 +117,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 /-! ### Transport of a presentation along `Over.iteratedSliceEquiv` -/
 
 /-- A presentation of the twice restricted sheaf of modules `(M.over W).over Z`, read as a
-presentation of `M.over Z.left` along `CategoryTheory.Over.iteratedSliceEquiv`.
+presentation of `M.over Z.left` along `Stacks.SheafOfModules.Site.overOverEquivalence`, the
+equivalence induced by `CategoryTheory.Over.iteratedSliceEquiv`.
 
 This is the presentation analogue of
 `Stacks.SheafOfModules.LocalKernel.generatingSectionsIteratedSlice`, and the construction Mathlib
@@ -128,12 +129,7 @@ noncomputable def presentationIteratedSlice {M : SheafOfModules.{u} R} {W : C} (
     [((J.over W).over Z).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (P : ((M.over W).over Z).Presentation) :
     (M.over Z.left).Presentation :=
-  letI e := pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv Z)
-    (S := (R.over W).over Z) (R := R.over Z.left) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
-  (P.map e.inverse (.refl _)).ofIsIso
-    (e.fullyFaithfulFunctor.preimageIso
-      (by exact e.counitIso.app ((M.over W).over Z))).hom
+  (P.map (Site.overOverEquivalence W Z).inverse (.refl _)).ofIsIso (Site.overOverIso M W Z).hom
 
 /-- The presentation `presentationIteratedSlice Z P` is finite when `P` is. -/
 instance presentationIteratedSlice_isFinite {M : SheafOfModules.{u} R} {W : C} (Z : Over W)
@@ -141,10 +137,7 @@ instance presentationIteratedSlice_isFinite {M : SheafOfModules.{u} R} {W : C} (
     [((J.over W).over Z).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (P : ((M.over W).over Z).Presentation) [P.IsFinite] :
     (presentationIteratedSlice Z P).IsFinite := by
-  let e := pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv Z)
-    (S := (R.over W).over Z) (R := R.over Z.left) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
-  have : (P.map e.inverse (.refl _)).IsFinite :=
+  have : (P.map (Site.overOverEquivalence W Z).inverse (.refl _)).IsFinite :=
     ⟨⟨inferInstanceAs (Finite P.generators.I)⟩, ⟨inferInstanceAs (Finite P.relations.I)⟩⟩
   exact inferInstanceAs (Presentation.IsFinite (Presentation.ofIsIso _ _))
 

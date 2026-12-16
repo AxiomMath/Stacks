@@ -335,7 +335,7 @@ public theorem exists_le_mul_sup_of_gradedSectionsProducts
       rw [map_mul, ← hα s, ← inclusion_appTop_formalNeighborhoodProjection D (m + 1),
         gradedSectionsHom_smul]
       exact congrArg (formalNeighborhoodProjection D (m + 1) (α s) * ·) (hliftP _ _)
-    refine Submodule.mem_sup.2 ⟨w, hw, z - w, ?_, by ring⟩
+    refine Submodule.mem_sup.2 ⟨w, hw, z - w, ?_, add_sub_cancel w z⟩
     change z - w ∈ RingHom.ker (formalNeighborhoodProjection D (m + 1))
     rw [RingHom.mem_ker, map_sub, hproj, sub_self]
   -- Hence every `Fₘ`, `m ≥ 1`, lies in `J + F_{c+1}`.
@@ -387,7 +387,7 @@ public theorem exists_le_mul_sup_of_gradedSectionsProducts
     intro z hz
     obtain ⟨w, hw, hwz⟩ := hcl (hgen n' (by omega) (gradedSymbol D n' ⟨z, hz⟩))
     rw [gradedSectionsHom_gradedSymbol] at hwz
-    refine Submodule.mem_sup.2 ⟨w, hw, z - w, ?_, by ring⟩
+    refine Submodule.mem_sup.2 ⟨w, hw, z - w, ?_, add_sub_cancel w z⟩
     change z - w ∈ RingHom.ker (formalNeighborhoodProjection D (n' + 1))
     rw [RingHom.mem_ker, map_sub]
     exact sub_eq_zero.2 hwz.symm

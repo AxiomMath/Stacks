@@ -108,13 +108,14 @@ theorem isProperVariety_of_iso {Y Z : Over (Spec (.of k))} (i : Y ≅ Z)
     [IsProperVariety k Z.hom] : IsProperVariety k Y.hom := by
   have hw : i.hom.left ≫ Z.hom = Y.hom := Over.w i.hom
   have := isIso_left_hom_of_iso i
+  have := (‹IsProperVariety k Z.hom›).toIsVariety.toIsIntegral
   have : Nonempty Y.left := by
     have : Nonempty Z.left := IsIntegral.nonempty
     obtain ⟨z⟩ := this
     exact ⟨i.inv.left z⟩
   have : IsIntegral Y.left := isIntegral_of_isOpenImmersion i.hom.left
   rw [← hw]
-  exact (isProperVariety_iff k _).2 ⟨⟨⟩, inferInstance⟩
+  exact (isProperVariety_iff k _).2 ⟨⟨inferInstance⟩, inferInstance⟩
 
 include hdimX in
 /-- **[Stacks, Tag 0BA0] (1), for one component**: given a group scheme `A` representing

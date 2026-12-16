@@ -37,7 +37,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **Every sheaf of modules on the small étale site of an empty scheme is zero**: every object of
 the site is empty, hence covered by the empty family, and a sheaf takes a terminal value on an

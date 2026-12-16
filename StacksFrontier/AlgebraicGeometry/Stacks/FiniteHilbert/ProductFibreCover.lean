@@ -90,10 +90,9 @@ universe u w v₂ u₂
 namespace AlgebraicGeometry.Stack
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
-  absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
-  objUniversalFamily objUniversalArrow CategoryTheory.Over.iteratedSliceBackward
-  CategoryTheory.TwoFibreProductOver.structureFunctor
-  absoluteHilbertProjection finiteHilbertProjection
+    absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
+    objUniversalFamily objUniversalArrow CategoryTheory.TwoFibreProductOver.structureFunctor
+    absoluteHilbertProjection finiteHilbertProjection
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
@@ -219,7 +218,7 @@ theorem productFamilyArrowHilbert_cover_f (T : Over P.U.left) :
         ((Over.iteratedSliceBackward P.U).obj T).hom := by
   exact p_map_a_eq_of_hbase_eq (productFamilyArrow P y hy T)
     (objUniversalArrow_base isFiberedInGroupoids_absoluteHilbertTargetProductProjection
-      (productPoint P y hy) T) |>.trans (by simp; rfl)
+      (productPoint P y hy) T) |>.trans (by simp)
 
 /-- The image in the site of `S` of a member of the family of covers is the cover of the
 corresponding member of the universal family. -/

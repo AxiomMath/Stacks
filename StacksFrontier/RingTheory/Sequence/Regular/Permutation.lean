@@ -146,7 +146,7 @@ private lemma jIdeal_coeff_mem {n : ℕ} (f : Fin n → R) (s : Finset (Fin n))
   | zero => intro α; simp
   | add x y hx hy ihx ihy =>
       intro α
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      rw [AddMonoidAlgebra.coeff_add, add_apply]
       exact Ideal.add_mem _ (ihx α) (ihy α)
   | smul a x hx ih =>
       intro α
@@ -161,10 +161,10 @@ private lemma monomial_one_split {n : ℕ} (j : Fin n) (α : Fin n →₀ ℕ) (
     (monomial α (1:R)) = X j * monomial (α - Finsupp.single j 1) 1 := by
   have hexp : α = Finsupp.single j 1 + (α - Finsupp.single j 1) := by
     ext k
-    simp only [Finsupp.add_apply, Finsupp.single_apply, Finsupp.tsub_apply]
+    simp only [add_apply, Finsupp.single_apply, Finsupp.tsub_apply]
     by_cases hk : j = k
     · subst hk; simp only [ite_eq_left]; omega
-    · simp [hk]
+    · simp [Ne.symm hk]
   rw [X, monomial_mul_monomial, one_mul, ← hexp]
 
 open MvPolynomial in
@@ -202,7 +202,7 @@ private lemma kIdeal_shift {n : ℕ} (f : Fin n → R) (s : Finset (Fin n)) (α 
   have hkey : ∀ j ∈ s, ((α + Finsupp.single i' 1 : Fin n →₀ ℕ)) j = α j := by
     intro j hjs
     have hji : i' ≠ j := fun h => hi' (h ▸ hjs)
-    rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right hji, add_zero]
+    rw [add_apply, Finsupp.single_eq_of_ne hji.symm, add_zero]
   unfold kIdeal
   congr 1
   ext x
@@ -315,7 +315,7 @@ private lemma smulReg_gen (fs : List R) (h2 : ∀ l' : List R, l' <+ fs → IsRe
   have hβ := hp (α + Finsupp.single i' 1)
   rw [coeff_gen_mul] at hβ
   have hβi' : ((α + Finsupp.single i' 1 : Fin fs.length →₀ ℕ)) i' ≠ 0 := by
-    rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_left rfl]; omega
+    rw [add_apply, Finsupp.single_apply, ite_eq_left rfl]; omega
   rw [ite_eq_left hβi'] at hβ
   rw [add_tsub_cancel_right] at hβ
   rw [kIdeal_shift fs.get s α i' hi's] at hβ
@@ -460,7 +460,7 @@ private lemma isSMulRegular_quot_kIdeal_of_jIdeal {n : ℕ} (g : Fin n → R) (s
             intro m; simp only [Finsupp.single_apply]; split
             · rename_i hkm; subst hkm; omega
             · omega
-          rw [hcontra, tsub_add_cancel_of_le hle]), mul_zero]
+          rw [← hcontra, tsub_add_cancel_of_le hle]), mul_zero]
         exact Ideal.zero_mem _
     · exact Ideal.zero_mem _
   have hmono := mem_of_isSMulRegular_quotient_of_smul_mem hS hmem

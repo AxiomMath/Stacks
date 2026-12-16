@@ -69,7 +69,7 @@ lives on the opens of `X` and `𝒪_{X'}` on the opens of `X'`, so `𝒪_{X'}` i
 the homeomorphism `i.base`: `thickenedPresheaf` is its pushforward along the inverse
 homeomorphism, whose sections over an open of `X` are honest sections of `𝒪_{X'}`. Local
 surjectivity survives the transport because `Opens.map` of the inverse homeomorphism is
-cocontinuous (`coverPreserving_opensMap` and `isCocontinuous_opensEquiv`), and
+cocontinuous (`coverPreserving_opens_map` and `isCocontinuous_opensEquiv`), and
 `CategoryTheory.Presheaf.isLocallySurjective_whisker` then applies.
 
 That the descended derivation is a derivation *over `f⁻¹𝒪_S`* is the one place where the base
@@ -418,28 +418,13 @@ theorem opensEquiv_functor : Q.opensEquiv.functor = Opens.map Q.baseIso.inv := r
 /-- The inverse of the site equivalence of a solution takes preimages along the thickening. -/
 theorem opensEquiv_inverse : Q.opensEquiv.inverse = Opens.map Q.baseIso.hom := rfl
 
-end DeformationSolution
-
-/-- Taking preimages of opens along a continuous map preserves open covers. -/
-theorem coverPreserving_opensMap {A B : TopCat.{u}} (g : A ⟶ B) :
-    CoverPreserving (Opens.grothendieckTopology B) (Opens.grothendieckTopology A)
-      (Opens.map g) := by
-  constructor
-  intro U Sv hS x hx
-  obtain ⟨V, k, hk, hxV⟩ := hS (g x) hx
-  exact ⟨(Opens.map g).obj V, (Opens.map g).map k, ⟨V, k, 𝟙 _, hk, by simp⟩, hxV⟩
-
-namespace DeformationSolution
-
-variable (Q : DeformationSolution t ht f G c)
-
 /-- The site equivalence of a solution is cocontinuous: the inverse image of an open cover
 along the inverse homeomorphism is an open cover. -/
 theorem isCocontinuous_opensEquiv :
     Q.opensEquiv.functor.IsCocontinuous (Opens.grothendieckTopology X.carrier)
       (Opens.grothendieckTopology Q.X'.carrier) :=
   (Q.opensEquiv.toAdjunction.isCocontinuous_iff_coverPreserving _ _).mpr
-    (coverPreserving_opensMap Q.baseIso.hom)
+    (coverPreserving_opens_map Q.baseIso.hom)
 
 /-- The thickened structure sheaf `𝒪_{X'}`, read as a presheaf of commutative rings on the
 opens of `X` through the homeomorphism underlying the thickening: its sections over `V` are the

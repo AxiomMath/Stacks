@@ -237,7 +237,7 @@ theorem chartRestrict_mem_chartIdeal_pow {U V : SmallEtale B S hS F} (g : V ⟶ 
   have h : chartIdeal B S hS ⟨F, hF⟩ 𝓘 U ≤
       (chartIdeal B S hS ⟨F, hF⟩ 𝓘 V).comap (chartRestrict (hF := hF) g) :=
     fun x hx => 𝓘.map_mem g.op hx
-  exact ((pow_le_pow_left' h k).trans (Ideal.le_comap_pow _ k)) hr
+  exact ((pow_le_pow_left h k).trans (Ideal.le_comap_pow _ k)) hr
 
 /-- `𝓘 ^ k` annihilates the sections of `M`: over every étale chart `U`, every section of
 `𝓘 ^ k` over `U` kills every section of `M` over `U`. -/

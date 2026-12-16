@@ -194,11 +194,11 @@ public theorem flat_atPrime_restrictedPowerSeriesMap
   have hsq : m.comp fA = fB.comp mp := RingHom.ext fun x =>
     TopologicalRing.restrictedPowerSeriesMap_polynomialRingHom I σ x
   let p : Ideal (RestrictedPowerSeries I σ) := q.comap m
-  let : p.IsPrime := Ideal.comap_isPrime m q
+  let : p.IsPrime := Ideal.comap_isPrime q m
   let q' : Ideal (MvPolynomial σ B) := q.comap fB
-  let : q'.IsPrime := Ideal.comap_isPrime fB q
+  let : q'.IsPrime := Ideal.comap_isPrime q fB
   let p' : Ideal (MvPolynomial σ A) := p.comap fA
-  let : p'.IsPrime := Ideal.comap_isPrime fA p
+  let : p'.IsPrime := Ideal.comap_isPrime p fA
   have hp't : p' = q'.comap mp := by
     change (q.comap m).comap fA = (q.comap fB).comap mp
     rw [Ideal.comap_comap, Ideal.comap_comap, hsq]

@@ -27,7 +27,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology.Purity
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] {X : Scheme.{u}}
 

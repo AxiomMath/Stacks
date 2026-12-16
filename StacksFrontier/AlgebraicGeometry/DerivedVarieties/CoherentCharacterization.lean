@@ -125,7 +125,7 @@ theorem lt_aleph0_cardinalSum_iff {ι : Type u} {f : ι → Cardinal.{max u v}} 
   refine ⟨fun h => ⟨fun i => lt_of_le_of_lt (Cardinal.le_sum f i) h, ?_⟩,
     fun h => ProperSupportCoherent.lt_aleph0_cardinalSum h.2 h.1⟩
   have hmk : Cardinal.sum f = Cardinal.mk (Σ i, (f i).out) := rfl
-  rw [hmk, Cardinal.lt_aleph0_iff_finite] at h
+  rw [hmk, Cardinal.mk_lt_aleph0_iff] at h
   have hne : ∀ i, f i ≠ 0 → Nonempty (f i).out := by
     intro i hi
     rw [← not_isEmpty_iff, ← Cardinal.mk_eq_zero_iff, Cardinal.mk_out]

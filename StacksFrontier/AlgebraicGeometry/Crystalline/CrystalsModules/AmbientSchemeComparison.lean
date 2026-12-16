@@ -127,7 +127,7 @@ theorem ringRestrictionSheafStructureIso_inv_fmap (g : A ⟶ B) :
             (Opens.grothendieckTopology ↥A.thickening.target.scheme)).map
           (ringRestrictionSheafStructureIso A).inv := by
   refine (Iso.inv_comp_eq _).2 ?_
-  erw [← Category.assoc, ← ringRestrictionSheafStructureIso_fmap, Category.assoc,
+  rw [← Category.assoc, ← ringRestrictionSheafStructureIso_fmap, Category.assoc,
     ← Functor.map_comp, Iso.hom_inv_id]
   simp
 

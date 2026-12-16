@@ -191,10 +191,6 @@ section Square
 
 variable {T P : Scheme.{u}} (q : T ⟶ P) (V : P.Opens)
 
-/-- The square cutting a morphism of schemes down over an open of its target is cartesian. -/
-theorem isPullback_morphismRestrict : IsPullback (q ∣_ V) (q ⁻¹ᵁ V).ι V.ι q :=
-  IsOpenImmersion.isPullback (q ∣_ V) (q ⁻¹ᵁ V).ι V.ι q (morphismRestrict_ι q V).symm (by simp)
-
 /-- **[Stacks, Tag 08FE] at an open of the target of a morphism of schemes.**  Restricting the
 derived direct image along `q` to an open `V` of the target is the derived direct image along
 `q ∣_ V` of the restriction to `q ⁻¹ᵁ V`: "forming the total direct image commutes with

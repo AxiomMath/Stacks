@@ -757,7 +757,6 @@ theorem pullbackRepresentationHomFun_injective
     pullbackRepresentationHom_app_eq B X g y Λ n W ρ φ' a]
   exact congrArg _ hc
 
-set_option maxRecDepth 8000 in
 /-- **The map `M → W` of `φ` lies in `Hom_{π₁(Y)}(M, W)`**: it is additive and invariant under the
 conjugation action of `π₁(Y, y)` on `Hom_ℤ(M, W)` (`Stacks.GroupCohomology.homDualFunctor`). -/
 theorem pullbackRepresentationHomFun_mem

@@ -88,9 +88,8 @@ Three spelling points cost more than the mathematics:
   definitionally but not syntactically equal, so a `rw` in a goal mixing them fails with "motive is
   not type correct". `ringSheafCounit` is therefore a `def` whose **ascribed result type** uses the
   `inverseImageRingSheaf` spelling; a type ascription on the term would not do, since the
-  elaborator's `inferType` ignores it. Likewise `pushforwardRingCounitInvApp`, whose ascribed type
-  is the one in which the scalar multiplication of a direct-image module is found by instance
-  search.
+  elaborator's `inferType` ignores it. Likewise `pushforwardRingMapApp`, whose ascribed type is the
+  one in which the scalar multiplication of a direct-image module is found by instance search.
 * the two scalar multiplications compared in `directImageModulesObjIso` sit on definitionally equal
   types carrying two `Module` instances, so they are compared through
   `Stacks.Sheaves.RingedToposModules.moduleSMulObj_restrictScalars` rather than by rewriting.
@@ -287,9 +286,12 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (u : pushforwardRingSheaf f R₂ ⟶ pushforwardRingSheaf f R₁)
   (N : SheafOfModules.{w} R₁)
 
-/-- The scalar `κ(r)` pushed forward, for `κ : R₂ ⟶ R₁`. As for `pushforwardRingCounitInvApp`, the
-ascribed result type is the one in which the scalar multiplication of a direct image of
-`R₁`-modules is found by instance search. -/
+/-- The scalar `κ(r)` pushed forward, for `κ : R₂ ⟶ R₁`.
+
+This must be a `def` with an ascribed result type: the type written here is the one in which the
+scalar multiplication of a direct image of `R₁`-modules is found by instance search, while the
+`f.pushforward ⋙ Sheaf.sectionsFunctor` spelling of the same type — which is what the term has —
+leaves `HSMul` unsynthesizable. -/
 noncomputable def pushforwardRingMapApp (X : Dᵒᵖ) (r : (pushforwardRingSheaf f R₂).obj.obj X) :
     (pushforwardRingSheaf f R₁).obj.obj X :=
   (f.pushforward ⋙ Sheaf.sectionsFunctor K X).map ((sheafCompose J (forget RingCat.{w})).map κ) r
@@ -358,56 +360,14 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (O : Sheaf J RingCat.{w}) (hf : f.IsEmbedding)
   (N : SheafOfModules.{w} (inverseImageRingSheaf f (pushforwardRingSheaf f O)))
 
-/-- The scalar `κ(r)` pushed forward, where `κ : O ⟶ f⁻¹f_*O` is `ringCounitInv`.
-
-This must be a `def` with an ascribed result type: the type written here is the one in which the
-scalar multiplication of a direct image of modules is found by instance search, while the
-`f.pushforward ⋙ Sheaf.sectionsFunctor` spelling of the same type — which is what the term has —
-leaves `HSMul` unsynthesizable. -/
-noncomputable def pushforwardRingCounitInvApp (X : Dᵒᵖ)
-    (r : (pushforwardRingSheaf f O).obj.obj X) :
-    (pushforwardRingSheaf f (inverseImageRingSheaf f (pushforwardRingSheaf f O))).obj.obj X :=
-  (f.pushforward ⋙ Sheaf.sectionsFunctor K X).map
-    ((sheafCompose J (forget RingCat.{w})).map (ringCounitInv f O hf)) r
-
-/-- `ringSheafMap_ringUnit_eq` read on a section: the unit acts on a section of `f_*O` as the
-direct image of `κ` does. -/
-lemma ringUnit_app_eq (X : Dᵒᵖ) (r : (pushforwardRingSheaf f O).obj.obj X) :
-    ((ringUnit f (pushforwardRingSheaf f O)).hom.app X).hom r =
-      pushforwardRingCounitInvApp f O hf X r :=
-  congrArg (fun m ↦ (Sheaf.sectionsFunctor K X).map m r) (ringSheafMap_ringUnit_eq f O hf)
-
-/-- Scalar multiplication on the direct image of an `f⁻¹f_*O`-module read as an `f_*O`-module: a
-scalar acts through the unit `f_*O ⟶ f_*f⁻¹f_*O`. This is restriction of scalars, so it holds by
-definition. -/
-lemma smul_directImageModules (X : Dᵒᵖ) (r : (pushforwardRingSheaf f O).obj.obj X)
-    (x : ((directImageModules f (pushforwardRingSheaf f O)).obj N).val.obj X) :
-    r • x =
-      (((ringUnit f (pushforwardRingSheaf f O)).hom.app X).hom r) •
-        (show ((pushforwardModuleFunctor f
-          (inverseImageRingSheaf f (pushforwardRingSheaf f O))).obj N).val.obj X from x) := rfl
-
-/-- Scalar multiplication on the Stacks 03D1 direct image of the restriction of scalars of an
-`f⁻¹f_*O`-module along `κ`: a scalar acts through the direct image of `κ`. -/
-lemma smul_pushforwardRestrictScalars (X : Dᵒᵖ)
-    (r : (pushforwardRingSheaf f O).obj.obj X)
-    (x : ((pushforwardModuleFunctor f O).obj
-      ((SheafOfModules.restrictScalars (ringCounitInv f O hf)).obj N)).val.obj X) :
-    r • x =
-      (pushforwardRingCounitInvApp f O hf X r) •
-        (show ((pushforwardModuleFunctor f
-          (inverseImageRingSheaf f (pushforwardRingSheaf f O))).obj N).val.obj X from x) :=
-  moduleSMulObj_restrictScalars (ringCounitInv f O hf) N
-    (f.pushforward ⋙ Sheaf.sectionsFunctor K X) r x
-
 /-- **The two routes from an `f⁻¹f_*O`-module to an `f_*O`-module agree.** Taking the Stacks 03D3
 direct image and restricting scalars along the unit gives the same sheaf of `f_*O`-modules as
 restricting scalars along `κ = ringCounitInv` and taking the Stacks 03D1 direct image.
 
 The underlying sheaves of sets are definitionally equal, so the isomorphism is the identity there;
-its content is that the two scalar multiplications agree, which is the scalar identity
-`ringUnit_app_eq`, i.e. the triangle identity `ringSheafMap_ringUnit_eq`. It is the instance
-`pushforwardModulesAlongObjIso` of the general comparison. -/
+its content is that the two scalar multiplications agree, which is the triangle identity
+`ringSheafMap_ringUnit_eq`. It is the instance `pushforwardModulesAlongObjIso` of the general
+comparison. -/
 noncomputable def directImageModulesObjIso :
     (directImageModules f (pushforwardRingSheaf f O)).obj N ≅
       (pushforwardModuleFunctor f O).obj

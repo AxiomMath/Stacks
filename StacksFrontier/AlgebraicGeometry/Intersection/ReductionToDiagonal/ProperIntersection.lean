@@ -133,6 +133,10 @@ private noncomputable def homeoRange {A B : Type u} [TopologicalSpace A] [Topolo
   (Homeomorph.Set.univ A).symm.trans <|
     (hg.homeomorphImage Set.univ).trans (Homeomorph.setCongr (by rw [Set.image_univ]))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The cycle `[Δ]` of the diagonal of a variety: the prime cycle on `X ×_k X` carried by the
 image of the diagonal morphism, with coefficient one. -/
 noncomputable def diagonalCycle {k : Type u} [Field k] {X : Scheme.{u}}

@@ -95,7 +95,7 @@ theorem frameOp_mul (s : Fin m ⊕ Fin n) (f g : Lau R m n) :
         single_mul_single, show v - frameShift s + w = v + w - frameShift s by abel,
         show v + (w - frameShift s) = v + w - frameShift s by abel, ← single_add]
       congr 1
-      simp only [Finsupp.coe_add, Pi.add_apply, add_smul, smul_mul_assoc, mul_smul_comm]
+      simp only [FunLike.coe_add, Pi.add_apply, add_smul, smul_mul_assoc, mul_smul_comm]
 
 /-- A frame operator kills the constants. -/
 theorem frameOp_single_zero (s : Fin m ⊕ Fin n) (r : R) : frameOp s (single 0 r) = 0 := by
@@ -295,7 +295,7 @@ theorem frameCoord_smul_ιMulti_single (a : ℕ) (Q : Lau R m n) (f : Fin a → 
     frameCoord R a (Q • exteriorPower.ιMulti (Lau R m n) a fun i => Pi.single (f i) 1) e =
       frameMinor f e.1 • Q.coeff e.2 := by
   classical
-  rw [frameCoord_apply, map_smul, Finsupp.smul_apply, repr_ιMulti]
+  rw [frameCoord_apply, map_smul, smul_apply, repr_ιMulti]
   have hdet : (Matrix.of fun i j => (Pi.single (f i) (1 : Lau R m n) :
         FrameVec R m n) (ofLex (Set.powersetCard.ofFinEmbEquiv.symm e.1 j))).det =
       ((frameMinor f e.1 : ℤ) : Lau R m n) := by
@@ -339,7 +339,7 @@ theorem frameCoord_smul_ιMulti_frameD (a : ℕ) (c : Lau R m n) (g : Fin a → 
       (fun i s => frameOp s (g i) • (Pi.single s 1 : FrameVec R m n))).trans ?_
     refine Finset.sum_congr rfl fun f _ => ?_
     exact (exteriorPower.ιMulti (Lau R m n) a).toMultilinearMap.map_smul_univ _ _
-  rw [h1, Finset.smul_sum, map_sum, Finsupp.finsetSum_apply]
+  rw [h1, Finset.smul_sum, map_sum, sum_apply]
   refine Finset.sum_congr rfl fun f _ => ?_
   rw [smul_smul, frameCoord_smul_ιMulti_single]
 
@@ -418,11 +418,11 @@ theorem exists_of_mem_support_frameOp (s : Fin m ⊕ Fin n) (g : Lau R m n)
     conv_lhs => rw [← ofCoeff_coeff g, ← Finsupp.sum_single g.coeff]
     rw [Finsupp.sum, ofCoeff_sum, map_sum]
     exact Finset.sum_congr rfl fun w _ => frameOp_single s w _
-  rw [hg, coeff_sum, Finsupp.mem_support_iff, Finsupp.finsetSum_apply] at hv
+  rw [hg, coeff_sum, Finsupp.mem_support_iff, sum_apply] at hv
   obtain ⟨w, hw, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hv
   rw [coeff_single, Finsupp.single_apply] at hne
   split_ifs at hne with h
-  · exact ⟨w, hw, fun h0 => hne (by rw [h0, zero_smul]), h.symm⟩
+  · exact ⟨w, hw, fun h0 => hne (by rw [h0, zero_smul]), h⟩
   · exact absurd rfl hne
 
 /-- The exponent shift of a frame operator vanishes in every `y_k`. -/
@@ -492,9 +492,9 @@ theorem frameAllowed_of_mem_support (T : Set (ULift.{u} (Fin n))) {a : ℕ} (c :
   have hgi := fun i => (chartExp_iff T (w i)).1 (hg i (w i) (hw i))
   rw [frameAllowed_iff]
   refine ⟨fun l => ?_, ?_, fun k hk => ⟨?_, fun hS => ?_⟩⟩
-  · rw [hv, Finsupp.add_apply, Finsupp.finsetSum_apply]
+  · rw [hv, add_apply, sum_apply]
     refine add_nonneg (hc1 l) (Finset.sum_nonneg fun i _ => ?_)
-    rw [Finsupp.sub_apply, frameShift_inl]
+    rw [sub_apply, frameShift_inl]
     split_ifs with h
     · have h1 := (hgi i).1 l
       have h2 := hws i
@@ -505,15 +505,15 @@ theorem frameAllowed_of_mem_support (T : Set (ULift.{u} (Fin n))) {a : ℕ} (c :
     refine add_nonneg hc2 (Finset.sum_nonneg fun i _ => ?_)
     rw [yDegree_sub, yDegree_frameShift, sub_zero]
     exact (hgi i).2.1
-  · rw [hv, Finsupp.add_apply, Finsupp.finsetSum_apply]
+  · rw [hv, add_apply, sum_apply]
     refine add_nonneg (hc3 k hk) (Finset.sum_nonneg fun i _ => ?_)
-    rw [Finsupp.sub_apply, frameShift_inr, sub_zero]
+    rw [sub_apply, frameShift_inr, sub_zero]
     exact (hgi i).2.2 k hk
   · obtain ⟨i0, hi0⟩ : ∃ i, f i = Sum.inr k := by
       by_contra hno
       push Not at hno
       exact hminor (frameMinor_eq_zero f e.1 hS fun i => hno i)
-    rw [hv, Finsupp.add_apply, Finsupp.finsetSum_apply,
+    rw [hv, add_apply, sum_apply,
       ← Finset.add_sum_erase _ _ (Finset.mem_univ i0)]
     have h0 : 1 ≤ w i0 (Sum.inr k) - frameShift (f i0) (Sum.inr k) := by
       rw [frameShift_inr, sub_zero]
@@ -523,10 +523,10 @@ theorem frameAllowed_of_mem_support (T : Set (ULift.{u} (Fin n))) {a : ℕ} (c :
       omega
     have h3 : 0 ≤ ∑ i ∈ Finset.univ.erase i0, (w i - frameShift (f i)) (Sum.inr k) :=
       Finset.sum_nonneg fun i _ => by
-        rw [Finsupp.sub_apply, frameShift_inr, sub_zero]
+        rw [sub_apply, frameShift_inr, sub_zero]
         exact (hgi i).2.2 k hk
     have := hc3 k hk
-    simp only [Finsupp.sub_apply] at h0 h3 ⊢
+    simp only [sub_apply] at h0 h3 ⊢
     omega
 
 /-- Multiplying by a chart Laurent polynomial keeps the frame coordinates allowed. -/
@@ -536,7 +536,7 @@ theorem frameAllowed_smul (T : Set (ULift.{u} (Fin n))) {a : ℕ} (Q : Lau R m n
     ∀ e ∈ (frameCoord R a (Q • x)).support, FrameAllowed T e := by
   classical
   intro e he
-  rw [Finsupp.mem_support_iff, frameCoord_apply, map_smul, Finsupp.smul_apply, smul_eq_mul] at he
+  rw [Finsupp.mem_support_iff, frameCoord_apply, map_smul, smul_apply, smul_eq_mul] at he
   obtain ⟨v0, hv0, v', hv', hsum⟩ := exists_add_of_mem_support_mul (Finsupp.mem_support_iff.2 he)
   have hmem : ((e.1, v') : FrameIndex m n a) ∈ (frameCoord R a x).support := by
     rw [Finsupp.mem_support_iff, frameCoord_apply]
@@ -550,7 +550,7 @@ theorem frameAllowed_smul (T : Set (ULift.{u} (Fin n))) {a : ℕ} (Q : Lau R m n
     exact add_nonneg hq2 h2
   · obtain ⟨h31, h32⟩ := h3 k hk
     have := hq3 k hk
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     have h31' : 0 ≤ v' (Sum.inr k) := h31
     exact ⟨by omega, fun hS => by
       have h4 : 1 ≤ v' (Sum.inr k) := h32 hS
@@ -660,7 +660,7 @@ theorem formsFrame_injective (hinj : Function.Injective lam)
     exact hbβ _
   refine (injective_iff_map_eq_zero _).2 fun x hx => B.repr.injective ?_
   ext S0
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   have hx' : formsFrame φ lam hlam a x =
       (B.repr x).sum fun S c => lam c • frameBasis.exteriorPower a S := by
     conv_lhs => rw [← B.linearCombination_repr x, Finsupp.linearCombination_apply]
@@ -668,9 +668,9 @@ theorem formsFrame_injective (hinj : Function.Injective lam)
     refine Finset.sum_congr rfl fun S _ => ?_
     rw [formsFrame_smul, hB]
   have h2 := congrArg (fun y => (frameBasis.exteriorPower a).repr y S0) hx'
-  simp only [hx, map_zero, Finsupp.zero_apply, Finsupp.sum, map_sum, map_smul,
-    Module.Basis.repr_self, Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.single_apply,
-    smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finsupp.mem_support_iff] at h2
+  simp only [hx, map_zero, zero_apply, Finsupp.sum, map_sum, map_smul,
+    Module.Basis.repr_self, sum_apply, smul_apply, Finsupp.single_apply,
+    smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finsupp.mem_support_iff] at h2
   by_contra hne
   rw [ite_eq_left hne] at h2
   exact hne (hinj (by rw [← h2, map_zero]))
@@ -756,7 +756,7 @@ theorem nonnegW_wt0 (f : Lau R m n) : NonnegW (wt0 R m n f) :=
 theorem one_le_yDegree_of_mem_support_sub_wt0 {f : Lau R m n} (hf : NonnegW f) :
     ∀ v ∈ (f - wt0 R m n f).coeff.support, 1 ≤ yDegree m n v := by
   intro v hv
-  rw [Finsupp.mem_support_iff, coeff_sub, Finsupp.sub_apply, coeff_wt0] at hv
+  rw [Finsupp.mem_support_iff, coeff_sub, sub_apply, coeff_wt0] at hv
   split_ifs at hv with h0
   · exact absurd (sub_self _) hv
   · have := hf v (Finsupp.mem_support_iff.2 (by simpa using hv))
@@ -1023,10 +1023,12 @@ theorem slotH_inr_le (s : Fin m ⊕ Fin n) (b : Bool) (j : Fin n) (hj : j ≠ k)
     · by_cases h : j' = k
       · subst h
         simp [slotH, yExp, hj, Ne.symm hj]
-      · simp only [slotH, ite_eq_right h, Finsupp.sub_apply, yExp, Finsupp.single_apply,
-          Sum.inr.injEq, Ne.symm hj, ite_false, sub_zero]
-        by_cases h' : j' = j <;> simp [h']
-    · simp only [slotH, yExp, Finsupp.single_apply, Sum.inr.injEq, Ne.symm hj, ite_false,
+      · simp only [slotH, ite_eq_right h, sub_apply, yExp, Finsupp.single_apply,
+          Sum.inr.injEq, hj, ite_false, sub_zero]
+        by_cases h' : j' = j
+        · simp [h']
+        · simp [h', Ne.symm h']
+    · simp only [slotH, yExp, Finsupp.single_apply, Sum.inr.injEq, hj, ite_false,
         le_refl, true_and]
       split_ifs <;> simp
 
@@ -1119,12 +1121,12 @@ theorem single_eq_frameCoord_smul_ιMulti {a : ℕ} (S : Set.powersetCard (Lex (
     funext i
     simp [frameBasis_apply]
   ext ⟨S', v'⟩
-  rw [hbasis, frameCoord_apply, map_smul, Module.Basis.repr_self, Finsupp.smul_apply,
+  rw [hbasis, frameCoord_apply, map_smul, Module.Basis.repr_self, smul_apply,
     Finsupp.single_apply, Finsupp.single_apply]
   by_cases hS : S = S'
   · subst hS
     simp [coeff_single, Finsupp.single_apply]
-  · simp [hS]
+  · simp [Ne.symm hS]
 
 /-- The wedge of unit frame vectors expands as a sum over choices of slot vectors. -/
 theorem ιMulti_single_eq_sum_slotVec {a : ℕ} (t : Fin a → Fin m ⊕ Fin n) :
@@ -1160,7 +1162,7 @@ theorem sub_sum_slotH_inr_nonneg {a : ℕ} {t : Fin a → Fin m ⊕ Fin n} (ht :
   have hcard : (Finset.univ.filter fun i => t i = Sum.inr j).card ≤ 1 :=
     Finset.card_le_one.2 fun i hi i' hi' => ht (by
       rw [(Finset.mem_filter.1 hi).2, (Finset.mem_filter.1 hi').2])
-  rw [Finsupp.sub_apply, Finsupp.finsetSum_apply]
+  rw [sub_apply, sum_apply]
   by_cases hex : ∃ i, t i = Sum.inr j
   · have := hv₁ hex
     omega

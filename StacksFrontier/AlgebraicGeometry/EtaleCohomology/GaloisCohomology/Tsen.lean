@@ -253,7 +253,7 @@ theorem coeff_genericBoundedPolynomial (k : Type*) [CommSemiring k] {r e n : ℕ
   classical
   simp only [genericBoundedPolynomial, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
   rw [Finset.sum_eq_single_of_mem b (Finset.mem_univ _) fun c _ hc ↦ by
-    simp [boxExponent_injective.ne hc]]
+    simp [boxExponent_injective.ne hc.symm]]
   simp
 
 /-- The degree in each variable of the generic substitution into a homogeneous form of
@@ -298,7 +298,7 @@ private theorem map_eval_genericBoundedPolynomial_ne_zero (k : Type*) [CommSemir
   intro hcon
   have h := congrArg (fun q => q.coeff (boxExponent b₀)) (congrFun hcon i₀)
   simp only [MvPolynomial.coeff_map, coeff_genericBoundedPolynomial, MvPolynomial.eval_X,
-    Pi.zero_apply, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h
+    Pi.zero_apply, AddMonoidAlgebra.coeff_zero, zero_apply] at h
   exact hib h
 
 /-- Specialising the coefficients of the coefficients commutes with substituting polynomials
@@ -361,7 +361,7 @@ theorem exists_nonzero_zero_of_isHomogeneous_mvPolynomial
     rw [← hcc, ← hg] at hcl
     have hzero : MvPolynomial.map (MvPolynomial.eval a) g = 0 := by
       refine MvPolynomial.ext _ _ fun ν ↦ ?_
-      rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply]
       by_cases hν : g.coeff ν = 0
       · simp [hν]
       · obtain ⟨w, rfl⟩ := hsupp ν hν
@@ -393,11 +393,11 @@ private theorem exists_map_eq_C_mul_of_isFractionRing (R : Type*) {K σ : Type*}
   rw [MvPolynomial.coeff_map, MvPolynomial.coeff_sum]
   by_cases hτ : τ ∈ h.support
   · rw [Finset.sum_eq_single_of_mem τ hτ fun c _ hc ↦ by
-      simp [MvPolynomial.coeff_monomial, hc]]
+      simp [MvPolynomial.coeff_monomial, hc.symm]]
     simpa using Function.invFun_eq (hint τ)
   · rw [Finset.sum_eq_zero fun c hc ↦ by
       have hcτ : c ≠ τ := fun hct ↦ hτ (hct ▸ hc)
-      simp [MvPolynomial.coeff_monomial, hcτ], map_zero]
+      simp [MvPolynomial.coeff_monomial, hcτ.symm], map_zero]
     exact (MvPolynomial.notMem_support_iff.mp hτ).symm
 
 /-- Tsen's theorem for rational function fields: a fraction field of the polynomial ring in `r`

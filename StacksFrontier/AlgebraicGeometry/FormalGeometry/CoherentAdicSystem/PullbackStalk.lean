@@ -122,7 +122,7 @@ public theorem germ_smul {M : X.Modules} (x : X) (U : X.Opens) (hx : x ∈ U)
     (M.presheaf.germ U x hx).hom (r • s) =
       (X.presheaf.germ U x hx).hom r •
         (show (modulesStalkFunctor X x).obj M from (M.presheaf.germ U x hx).hom s) :=
-  germ_smul' M.val x U hx r s
+  PresheafOfModules.germ_smul M.val x U hx r s
 
 /-- **The annihilation form of generation by unit germs.** A scalar of `𝒪_{X,x}` annihilating
 the image under `g` of every germ coming from the unit of `f^* ⊣ f_*` annihilates the image

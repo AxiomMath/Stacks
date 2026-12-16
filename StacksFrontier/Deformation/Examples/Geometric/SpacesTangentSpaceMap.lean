@@ -35,14 +35,12 @@ attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 universe u
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for products of presheaves of sets times out
 /-- Products of presheaves of sets, supplied directly: instance search for them times out. -/
 local instance (priority := high) hasProducts_presheaf_SpacesTangentSpaceMap
     (C : Type*) [Category C] : HasProducts.{0} (C ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for small products of presheaves of sets times out
 /-- Small products of presheaves of sets, supplied directly: instance search for them times
 out. -/
@@ -50,7 +48,6 @@ local instance (priority := high) hasProducts_presheaf_SpacesTangentSpaceMap'
     (C : Type*) [Category C] : HasProducts.{u} (C ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for finite limits of sheaves of sets times out
 /-- Finite limits of sheaves of sets, supplied directly: instance search for them times out. -/
 local instance (priority := high) hasFiniteLimits_sheaf_SpacesTangentSpaceMap
@@ -58,7 +55,6 @@ local instance (priority := high) hasFiniteLimits_sheaf_SpacesTangentSpaceMap
     HasFiniteLimits (Sheaf J (Type u)) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for the terminal sheaf of sets times out
 /-- The terminal sheaf of sets, supplied directly: instance search for it times out. -/
 local instance (priority := high) hasTerminal_sheaf_SpacesTangentSpaceMap

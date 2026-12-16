@@ -205,6 +205,7 @@ theorem good_of_chart {V : A.left.Opens} (hV : IsAffineOpen V)
   have : Smooth A.hom := Stacks.Groupoids.smooth_hom A
   have hU : ∀ (n : ℕ) (i : Fin (n + 1) → ι), IsAffineOpen (CechCochains.inter U i) :=
     fun n i => Stacks.Cech.inter_isAffineOpen A.hom U hUaff i
+  have := ‹IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hAc := surjective_globalSections A.hom
   have hBc := surjective_globalSections (A ⊗ A).hom
   have : Nonempty V := ⟨⟨z default, mem_of_preimage_top hzV⟩⟩
@@ -230,6 +231,7 @@ theorem all_good (e3 : SheafOfModules.unit (B A).ringCatSheaf ≅
   obtain ⟨c, hc⟩ := TopologicalSpace.Opens.mem_iSup.mp hz
   have hzc : z ⁻¹ᵁ U c = ⊤ := preimage_eq_top_of_mem hc
   let W := U c ⊓ U a₀
+  have := ‹IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hW : (W : Set A.left).Nonempty :=
     nonempty_preirreducible_inter (U c).isOpen (U a₀).isOpen ⟨_, hc⟩ ⟨_, mem_of_preimage_top ha₀⟩
   have : Nonempty W := ⟨⟨hW.some, hW.some_mem⟩⟩

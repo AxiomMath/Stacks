@@ -365,12 +365,6 @@ end BaseChange
 
 attribute [local instance] cohomologyGradedModule
 
-/-- The Rees algebra of `I` is of finite type over `A` when `A` is Noetherian, because `I` is then
-finitely generated. -/
-instance finiteType_reesAlgebra [IsNoetherianRing A] :
-    Algebra.FiniteType A ↥(reesAlgebra I) :=
-  finiteType_reesAlgebra_of_fg I (IsNoetherian.noetherian I)
-
 /-- The graded action of `B = ⨁ₙ Iⁿ` on the `ℤ`-indexed sum `⨁_{n : ℤ} Hᵖ(X, Mₙ)`, transported
 from the action on the `ℕ`-indexed sum along `natIntSumEquiv`. -/
 @[instance_reducible]

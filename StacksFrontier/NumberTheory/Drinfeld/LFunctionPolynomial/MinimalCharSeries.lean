@@ -74,9 +74,9 @@ theorem exists_polynomial_eq_charSeries [Nontrivial Λ] [Module.Finite Λ M] [Mo
 theorem repr_mem_of_mem_smul_top {I : Ideal Λ} {ι : Type*} (b : Module.Basis ι Λ M) {y : M}
     (hy : y ∈ I • (⊤ : Submodule Λ M)) (i : ι) : b.repr y i ∈ I := by
   refine Submodule.smul_induction_on hy (fun r hr m _ => ?_) (fun x y hx hy => ?_)
-  · rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  · rw [map_smul, smul_apply, smul_eq_mul]
     exact I.mul_mem_right _ hr
-  · rw [map_add, Finsupp.add_apply]
+  · rw [map_add, add_apply]
     exact I.add_mem hx hy
 
 /-- A linear map sends `I • M` into `I • N`. -/
@@ -103,11 +103,11 @@ theorem isUnit_det_of_sub_mem_smul_top [IsLocalRing Λ] {r : ℕ} (b : Module.Ba
     ext i j
     rw [RingHom.mapMatrix_apply, Matrix.map_apply, LinearMap.toMatrix_apply]
     have hsub := repr_mem_of_mem_smul_top b (hg (b j)) i
-    rw [map_sub, Finsupp.sub_apply, Module.Basis.repr_self, ← Ideal.Quotient.eq] at hsub
+    rw [map_sub, sub_apply, Module.Basis.repr_self, ← Ideal.Quotient.eq] at hsub
     rw [hsub, Finsupp.single_apply, Matrix.one_apply]
     obtain rfl | h := eq_or_ne i j
     · simp
-    · simp [h, Ne.symm h]
+    · simp [h]
   have h1 : π (LinearMap.toMatrix b b g).det = 1 := by
     rw [RingHom.map_det, hmat, Matrix.det_one]
   rw [Ideal.Quotient.eq_zero_iff_mem.2 hmem] at h1

@@ -504,7 +504,7 @@ private theorem exists_lift_of_formallySmoothNAdic {R : Type u₁} {T : Type v�
     refine ⟨n + 1, by omega, fun a ha => ?_⟩
     have hm : α a ∈ Ideal.map α (maximalIdeal T ^ (n + 1)) := Ideal.mem_map_of_mem α ha
     rw [Ideal.map_pow] at hm
-    have hm' := pow_le_pow_left' (IsLocalRing.map_maximalIdeal_le α) (n + 1) hm
+    have hm' := pow_le_pow_left (IsLocalRing.map_maximalIdeal_le α) (n + 1) hm
     rw [hn', Ideal.mem_bot] at hm'
     change eπ.symm (α a) = 0
     rw [hm', map_zero]
@@ -531,7 +531,7 @@ private theorem exists_lift_of_formallySmoothNAdic {R : Type u₁} {T : Type v�
   have hJmax : J ≤ maximalIdeal B := IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top π)
   obtain ⟨m, hm⟩ := hnil B
   have hJnil : J ^ (m + 1) = ⊥ :=
-    le_antisymm ((pow_le_pow_left' hJmax (m + 1)).trans hm.le) bot_le
+    le_antisymm ((pow_le_pow_left hJmax (m + 1)).trans hm.le) bot_le
   have hcomm : ψ.comp f = (Ideal.Quotient.mk J).comp g₀ := by
     ext r
     change eπ.symm (α (f r)) = _

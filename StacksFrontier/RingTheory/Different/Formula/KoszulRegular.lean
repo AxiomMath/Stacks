@@ -308,7 +308,7 @@ theorem diagonalSequence_isKoszulRegular :
 private theorem ker_productMap_toAlgHom_id {R A' C : Type*} [CommRing R] [CommRing A']
     [CommRing C] [Algebra R A'] [Algebra R C] [Algebra A' C] [IsScalarTower R A' C] :
     RingHom.ker (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom R A' C)
-        (AlgHom.id R C)) =
+        (AlgHom.id R C) : A' ⊗[R] C →+* C) =
       Ideal.span (Set.range fun a : A' ↦ a ⊗ₜ[R] (1 : C) - 1 ⊗ₜ algebraMap A' C a) := by
   set π := Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom R A' C) (AlgHom.id R C)
     with hπ
@@ -331,8 +331,9 @@ private theorem ker_productMap_toAlgHom_id {R A' C : Type*} [CommRing R] [CommRi
         rw [e]
         exact add_mem hy hz
   refine le_antisymm (fun x hx ↦ ?_) ?_
-  · have hk := key x
-    rwa [RingHom.mem_ker.mp hx, TensorProduct.tmul_zero, sub_zero] at hk
+  · rw [RingHom.mem_ker, RingHom.coe_coe] at hx
+    have hk := key x
+    rwa [hx, TensorProduct.tmul_zero, sub_zero] at hk
   · rw [hJ, Ideal.span_le]
     rintro _ ⟨a, rfl⟩
     simp [RingHom.mem_ker, hπ]
@@ -343,11 +344,11 @@ omit [Algebra.QuasiFinite A (localizedCompleteIntersection A n h f)] in
 quasi-finiteness hypothesis. -/
 theorem span_range_diagonalSequence_eq_ker_multiplicationMap :
     Ideal.span (Set.range (diagonalSequence A n h f)) =
-      RingHom.ker (multiplicationMap A n h f).toRingHom := by
+      RingHom.ker (RingHomClass.toRingHom (multiplicationMap A n h f)) := by
   have hπ : multiplicationMap A n h f = Algebra.TensorProduct.productMap
       (IsScalarTower.toAlgHom A (Localization.Away h) (localizedCompleteIntersection A n h f))
       (AlgHom.id A _) := rfl
-  have hker : RingHom.ker (multiplicationMap A n h f).toRingHom =
+  have hker : RingHom.ker (RingHomClass.toRingHom (multiplicationMap A n h f)) =
       Ideal.span (Set.range fun x : Localization.Away h ↦
         x ⊗ₜ[A] (1 : localizedCompleteIntersection A n h f) -
           1 ⊗ₜ algebraMap (Localization.Away h)

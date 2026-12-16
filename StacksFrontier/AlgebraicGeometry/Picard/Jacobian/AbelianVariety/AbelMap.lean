@@ -228,6 +228,7 @@ theorem ofSchemeDegree_comp_abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
   rw [symm_homEquiv_comp_abelMap]
   obtain ⟨hD, hrank, hcl⟩ := exists_schemePullbackClass_familyClass (B := B) (hX := hX)
     (g := g) (hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map D))
+  have := (‹IsCurve k (B.inclusion.map g)›).toIsVariety.toIsIntegral
   rw [hcl, Stacks.Picard.ofSchemeDegree_divisorPicardClass]
   let : Algebra k Γ(((hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map D)).ideal.comap
       (baseChangeTerminalIso B hX hk g).inv).subscheme, ⊤) :=

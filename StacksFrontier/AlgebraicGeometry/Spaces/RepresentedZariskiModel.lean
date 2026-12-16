@@ -148,14 +148,14 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {E : Type*} [Category
 
 /-- The unit map of a composite morphism of ringed sites is the unit map of the first followed
 by the direct image of the unit map of the second. -/
-theorem unitToPushforwardObjUnit_comparisonComp {F : C ⥤ D} {G : D ⥤ E} [F.IsContinuous J K]
+theorem unitToPushforwardObjUnit_pushforwardCompHom {F : C ⥤ D} {G : D ⥤ E} [F.IsContinuous J K]
     [G.IsContinuous K L] [(F ⋙ G).IsContinuous J L]
     {R : Sheaf J RingCat.{u}} {R' : Sheaf K RingCat.{u}} {R'' : Sheaf L RingCat.{u}}
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
     unitToPushforwardObjUnit φ ≫ (pushforward.{u} φ).map (unitToPushforwardObjUnit ψ) ≫
         (pushforwardComp.{u} φ ψ).hom.app (unit R'') =
-      unitToPushforwardObjUnit (comparisonComp φ ψ) :=
+      unitToPushforwardObjUnit (pushforwardCompHom φ ψ) :=
   rfl
 
 /-- The unit map is carried by `CategoryTheory.SheafOfModules.pushforwardCongr₂` to the unit map
@@ -680,14 +680,14 @@ theorem openChartFunctorBaseChangeIso_hom_app_comp
 `AlgebraicGeometry.Space.openChartFunctorBaseChangeIso` agree: over a Zariski open `O` both pull a
 function on `O` back to the base change of the chart `O` cuts out. -/
 theorem structureMap_comp_openChartBaseChangeIso :
-    SheafOfModules.comparisonComp
+    SheafOfModules.pushforwardCompHom
         (idChartSchemeHom B S hS g).toRingCatSheafHom
         (zariskiRestrictionSharp B S hS T') ≫
       (Functor.sheafPushforwardContinuousNatTrans (openChartFunctorBaseChangeIso B S hS g hg).hom
         RingCat.{u} (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS T)))
         (SmallEtale.topology B S hS (yoneda.obj T'))).app
         (representedStructureRingSheaf B S hS T') =
-    SheafOfModules.comparisonComp
+    SheafOfModules.pushforwardCompHom
       (zariskiRestrictionSharp B S hS T)
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg) := by
   apply Sheaf.hom_ext
@@ -699,14 +699,14 @@ theorem structureMap_comp_openChartBaseChangeIso :
   have hk := openChartFunctorBaseChangeIso_hom_app_comp B S hS g hg V
   have H := ConcreteCategory.congr_hom
     (Scheme.Opens.topIso_inv_appTop_of_preimage g₀ V _ _ hk) x
-  have hR : (SheafOfModules.comparisonComp (zariskiRestrictionSharp B S hS T)
+  have hR : (SheafOfModules.pushforwardCompHom (zariskiRestrictionSharp B S hS T)
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)).hom.app (op V) =
       (forget₂ CommRingCat RingCat).map ((Scheme.Opens.topIso V).inv ≫
         Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
           (hg.snd ((openChartFunctor B S hS (yoneda.obj T)
               (idEtaleChart B S hS T)).obj V).obj.hom))) := by
     rfl
-  have hL : (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+  have hL : (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
           (zariskiRestrictionSharp B S hS T') ≫
         (Functor.sheafPushforwardContinuousNatTrans (openChartFunctorBaseChangeIso B S hS g hg).hom
           RingCat.{u} (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS T)))
@@ -732,7 +732,7 @@ noncomputable def zariskiRestrictionPushforwardIso :
     SheafOfModules.pushforwardComp.{u} (zariskiRestrictionSharp B S hS T)
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg) ≪≫
     (SheafOfModules.pushforwardCongr₂.{u}
-      (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+      (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
         (zariskiRestrictionSharp B S hS T'))
       (openChartFunctorBaseChangeIso B S hS g hg)
       (structureMap_comp_openChartBaseChangeIso B S hS g hg)).symm ≪≫
@@ -792,7 +792,7 @@ theorem zariskiRestrictionPushforwardIso_hom_app
         (SheafOfModules.pushforwardComp.{u} (zariskiRestrictionSharp B S hS T)
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)).hom.app M ≫
         (SheafOfModules.pushforwardCongr₂.{u}
-          (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+          (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
             (zariskiRestrictionSharp B S hS T'))
           (openChartFunctorBaseChangeIso B S hS g hg)
           (structureMap_comp_openChartBaseChangeIso B S hS g hg)).inv.app M ≫
@@ -805,28 +805,28 @@ by the identification of the two composites of chart functors to the unit map of
 composite. -/
 theorem unitToPushforwardObjUnit_comp_openChartBaseChangeIso_inv :
     SheafOfModules.unitToPushforwardObjUnit
-        (SheafOfModules.comparisonComp (zariskiRestrictionSharp B S hS T)
+        (SheafOfModules.pushforwardCompHom (zariskiRestrictionSharp B S hS T)
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)) ≫
         (SheafOfModules.pushforwardCongr₂.{u}
-          (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+          (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
             (zariskiRestrictionSharp B S hS T'))
           (openChartFunctorBaseChangeIso B S hS g hg)
           (structureMap_comp_openChartBaseChangeIso B S hS g hg)).inv.app
           (SheafOfModules.unit (representedStructureRingSheaf B S hS T')) =
       SheafOfModules.unitToPushforwardObjUnit
-        (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+        (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
           (zariskiRestrictionSharp B S hS T')) :=
   SheafOfModules.unitToPushforwardObjUnit_pushforwardCongr₂_inv
-    (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+    (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
       (zariskiRestrictionSharp B S hS T'))
     (openChartFunctorBaseChangeIso B S hS g hg)
     (structureMap_comp_openChartBaseChangeIso B S hS g hg)
 
 /-- The unit map of the composite of `g₀` with restriction to the Zariski opens is the unit map of
 `g₀` followed by the direct image of the unit map of restriction. -/
-theorem unitToPushforwardObjUnit_comparisonComp_comp_inv :
+theorem unitToPushforwardObjUnit_pushforwardCompHom_comp_inv :
     SheafOfModules.unitToPushforwardObjUnit
-        (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+        (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
           (zariskiRestrictionSharp B S hS T')) ≫
         (SheafOfModules.pushforwardComp.{u} (idChartSchemeHom B S hS g).toRingCatSheafHom
           (zariskiRestrictionSharp B S hS T')).inv.app
@@ -861,7 +861,7 @@ theorem unitToPushforwardObjUnit_comp_zariskiRestrictionPushforwardIso_of_comp_c
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)).hom.app
       (SheafOfModules.unit (representedStructureRingSheaf B S hS T')) ≫
     (SheafOfModules.pushforwardCongr₂.{u}
-      (SheafOfModules.comparisonComp (idChartSchemeHom B S hS g).toRingCatSheafHom
+      (SheafOfModules.pushforwardCompHom (idChartSchemeHom B S hS g).toRingCatSheafHom
         (zariskiRestrictionSharp B S hS T'))
       (openChartFunctorBaseChangeIso B S hS g hg)
       (structureMap_comp_openChartBaseChangeIso B S hS g hg)).inv.app
@@ -879,15 +879,16 @@ theorem unitToPushforwardObjUnit_comp_zariskiRestrictionPushforwardIso_of_comp_c
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)).hom.app
           (SheafOfModules.unit (representedStructureRingSheaf B S hS T')) ≫ X =
       SheafOfModules.unitToPushforwardObjUnit
-        (SheafOfModules.comparisonComp (zariskiRestrictionSharp B S hS T)
+        (SheafOfModules.pushforwardCompHom (zariskiRestrictionSharp B S hS T)
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)) ≫ X := fun X =>
     ((Category.assoc _ _ _).symm.trans ((Category.assoc _ _ _).symm)).trans (congrArg (· ≫ X)
-      ((Category.assoc _ _ _).trans (SheafOfModules.unitToPushforwardObjUnit_comparisonComp _ _)))
+      ((Category.assoc _ _ _).trans
+          (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom _ _)))
   refine (k2 _).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _)
       (unitToPushforwardObjUnit_comp_openChartBaseChangeIso_inv B S hS g hg)).trans ?_
-  exact unitToPushforwardObjUnit_comparisonComp_comp_inv B S hS g
+  exact unitToPushforwardObjUnit_pushforwardCompHom_comp_inv B S hS g
 
 /-- `AlgebraicGeometry.Space.structureModulePullbackMap_transpose_comp_chartIso`, with the
 structure sheaf of `yoneda.obj T'` written as

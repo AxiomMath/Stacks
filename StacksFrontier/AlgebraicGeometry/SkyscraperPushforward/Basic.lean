@@ -165,7 +165,6 @@ end StalkPullback
 
 section Mate
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable (C : Type u) [Category.{v} C] [HasColimits.{v} C] {X Y : TopCat.{v}}
 

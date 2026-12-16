@@ -125,16 +125,16 @@ public theorem formalNeighborhoodChart_eq_mk_iff (n : ℕ) (a : formalNeighborho
     formalNeighborhoodChart D V n a = Ideal.Quotient.mk _ b ↔
       thickeningChartSection D V n b =
         thickeningChartRestrict D V n (formalNeighborhoodProjection D n a) := by
-  rw [formalNeighborhoodChart, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq, thickeningChartEquiv_mk, eq_comm]
+  rw [formalNeighborhoodChart, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    RingEquiv.symm_apply_eq, thickeningChartEquiv_mk, eq_comm]
 
 /-- The restriction of `a` to the chart `V` vanishes exactly when the `n`-th component of `a`
 vanishes over the chart of the `n`-th thickening. -/
 public theorem formalNeighborhoodChart_eq_zero_iff (n : ℕ) (a : formalNeighborhoodRing D) :
     formalNeighborhoodChart D V n a = 0 ↔
       thickeningChartRestrict D V n (formalNeighborhoodProjection D n a) = 0 := by
-  rw [formalNeighborhoodChart, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, map_eq_zero_iff _ (thickeningChartEquiv D V n).symm.injective]
+  rw [formalNeighborhoodChart, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    map_eq_zero_iff _ (thickeningChartEquiv D V n).symm.injective]
 
 variable {D}
 
@@ -198,8 +198,7 @@ public theorem coeff_mem_one_of_sum_genMonomial_mem {x y : formalNeighborhoodRin
         S ((inclusion (le_of_eq (pow_one D))).appTop.hom (formalNeighborhoodProjection D 0 a)) := by
       rw [formalNeighborhoodResidue_apply, sectionsSubschemeRingEquivOfIso_apply,
         appTop_hom_isoPowOne, sectionsSubschemeRingEquivOfIso_apply]
-    simp only [π, f, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, hρ,
-      RingEquiv.symm_apply_apply]
+    simp only [π, f, RingHom.comp_apply, RingEquiv.coe_toRingHom, hρ, RingEquiv.symm_apply_apply]
     rw [hb]
     exact D.subscheme.presheaf.germ_res_apply (homOfLE le_top) _ _ _
   · intro u p hp hpu
@@ -218,7 +217,7 @@ public theorem coeff_mem_one_of_sum_genMonomial_mem {x y : formalNeighborhoodRin
     have h0 := congrArg (fun q => q.coeff (Finsupp.single 0 1)) hsym
     have h1 := congrArg (fun q => q.coeff (Finsupp.single 1 1)) hsym
     simp only [AddMonoidAlgebra.coeff_add, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X,
-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Finsupp.add_apply,
+      AddMonoidAlgebra.coeff_zero, zero_apply, add_apply,
       Finsupp.single_eq_single_iff] at h0 h1
     simp only [↓reduceIte, mul_one, Fin.isValue, one_ne_zero, and_true,
       subRegular_zero_right_iff_rightRegular, isRegular_one, IsRegular.right, SubRegular.ne,

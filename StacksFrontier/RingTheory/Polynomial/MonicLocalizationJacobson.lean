@@ -174,7 +174,7 @@ theorem isJacobsonRing_of_isLocalization_of_forall_eq_pow_mul_one_add (U : Submo
       have : 1 + y * (-c) ∈ m := (show a = 1 + y * (-c) by linear_combination hab) ▸ ha
       exact Set.disjoint_left.mp hmU (h1 (-c)) this
     obtain ⟨M, hM, hmyM⟩ := exists_le_maximal _ hmy
-    have hyM : y ∈ M := hmyM (mem_sup_right (mem_span_singleton_self y))
+    have hyM : y ∈ M := hmyM (Ideal.mem_sup_right (mem_span_singleton_self y))
     have hym : y ∉ m := Set.disjoint_left.mp hmU hy
     have hmM : m < M := (le_sup_left.trans hmyM).lt_of_ne fun h => hym (h ▸ hyM)
     obtain ⟨⟨a, u⟩, rfl⟩ := IsLocalization.mk'_surjective U f

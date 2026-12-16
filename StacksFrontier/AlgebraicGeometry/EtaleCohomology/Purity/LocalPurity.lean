@@ -114,7 +114,6 @@ def lastCoordinateProjection (M : ℕ) :
 
 /-- The last coordinate projection `𝔸^{M+1}_k ⟶ 𝔸¹_k` is smooth. -/
 instance smooth_lastCoordinateProjection (M : ℕ) : Smooth (lastCoordinateProjection k M) := by
-  have := Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver (affineLine k) M
   have : Smooth (𝔸(ULift.{u} (Fin M); affineLine k) ↘ affineLine k) :=
     SmoothOfRelativeDimension.smooth M _
   rw [lastCoordinateProjection]
@@ -223,7 +222,6 @@ theorem isPrincipalFlag_coordinateSubspaceEmbedding (m n : ℕ) (hn : 1 ≤ n) :
 theorem eq_of_etale_affineSpace {Y : Scheme.{u}} (p : Y ⟶ Spec (.of k)) (d : ℕ)
     [SmoothOfRelativeDimension d p] (U : Y.Opens) (y : U) (r : ℕ)
     (π : U.toScheme ⟶ 𝔸(ULift.{u} (Fin r); Spec (.of k))) [Etale π] : d = r := by
-  have := Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver (Spec (.of k)) r
   have h₁ := topologicalKrullDimAt_eq_of_etale U.ι y
   have h₂ := topologicalKrullDimAt_eq_of_etale π y
   rw [topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field d p] at h₁
@@ -257,7 +255,7 @@ theorem _root_.Stacks.EtaleCohomology.IsPurityClass.isPurityClassFun [Fact ℓ.P
     IsPurityClassFun ℓ (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) A γ :=
   isPurityClassFun_of_rfl _ _ γ h.1 h.2
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **Purity in codimension zero**: along a closed immersion that is an isomorphism, the
 identification `i_* Λ_T ≅ Λ_Y` is a purity class of degree `0`. -/
 theorem exists_purityClassFun_of_isIso {T Y : Scheme.{u}} (i : T ⟶ Y) [IsClosedImmersion i]

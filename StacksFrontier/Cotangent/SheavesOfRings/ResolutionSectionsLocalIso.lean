@@ -60,16 +60,10 @@ universe t u v w
 
 namespace CategoryTheory.Sheaf
 
-/-! ## Sheafification of presheaves of sets and of rings in a large coefficient universe -/
+/-! ## Sheafification of presheaves of sets and of rings in a large coefficient universe
 
-/-- Sheafification of presheaves of sets valued in the universe of a small site. -/
-private theorem smallSiteHasSheafifyType {D : Type t} [SmallCategory D]
-    (K : GrothendieckTopology D) : HasSheafify K (Type t) := inferInstance
-
-/-- On a small site, sheafification of presheaves of sets inverts exactly the locally bijective
-maps. -/
-private theorem smallSiteWEqualsLocallyBijectiveType {D : Type t} [SmallCategory D]
-    (K : GrothendieckTopology D) : K.WEqualsLocallyBijective (Type t) := inferInstance
+These are theorems, installed as local instances here and in the files that import this one and
+use them: as global instances they would apply to every site, at every universe. -/
 
 /-- On a small site, sheafification of presheaves of commutative rings inverts exactly the
 locally bijective maps. -/
@@ -79,25 +73,28 @@ private theorem smallSiteWEqualsLocallyBijectiveCommRingCat {D : Type t} [SmallC
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- Presheaves of sets in a universe containing the site admit sheafification. -/
-instance hasSheafifyType : HasSheafify J (Type (max u v w)) := by
+theorem hasSheafifyType : HasSheafify J (Type (max u v w)) := by
   let : HasSheafify ((equivSmallModel.{max u v w} C).inverse.inducedTopology J)
-      (Type (max u v w)) := smallSiteHasSheafifyType _
+      (Type (max u v w)) := inferInstance
   exact hasSheafifyEssentiallySmallSite.{v, _, u, _, max u v w} J _
 
 /-- In this universe, sheafification of presheaves of sets inverts exactly the locally bijective
 maps. -/
-instance wEqualsLocallyBijectiveType : J.WEqualsLocallyBijective (Type (max u v w)) := by
+theorem wEqualsLocallyBijectiveType : J.WEqualsLocallyBijective (Type (max u v w)) := by
   let : ((equivSmallModel.{max u v w} C).inverse.inducedTopology J).WEqualsLocallyBijective
-      (Type (max u v w)) := smallSiteWEqualsLocallyBijectiveType _
+      (Type (max u v w)) := inferInstance
   exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v, _, u, _, max u v w} J
 
 /-- In this universe, sheafification of presheaves of commutative rings inverts exactly the
 locally bijective maps. -/
-instance wEqualsLocallyBijectiveCommRingCat :
+theorem wEqualsLocallyBijectiveCommRingCat :
     J.WEqualsLocallyBijective CommRingCat.{max u v w} := by
   let : ((equivSmallModel.{max u v w} C).inverse.inducedTopology J).WEqualsLocallyBijective
       CommRingCat.{max u v w} := smallSiteWEqualsLocallyBijectiveCommRingCat _
   exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v, _, u, _, max u v w} J
+
+attribute [local instance] hasSheafifyType wEqualsLocallyBijectiveType
+  wEqualsLocallyBijectiveCommRingCat
 
 variable {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
 

@@ -250,7 +250,7 @@ private theorem comap_comp_algebraMap_residueField {R A : Type*} [CommRing R] [C
     (p : Ideal R) [p.IsPrime] (f : p.ResidueField →+* A) (Q : Ideal A) [Q.IsPrime] :
     Q.comap (f.comp (algebraMap R p.ResidueField)) = p := by
   rw [← Ideal.comap_comap,
-    (Ideal.eq_bot_or_top _).resolve_right (Ideal.comap_isPrime f Q).ne_top,
+    (Ideal.eq_bot_or_top _).resolve_right (Ideal.comap_isPrime Q f).ne_top,
     ← RingHom.ker_eq_comap_bot, Ideal.ker_algebraMap_residueField]
 
 /-- For `N` flat over `R`, the hypothesis of Stacks 05DL on all finite test modules follows from

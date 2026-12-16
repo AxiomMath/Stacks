@@ -294,7 +294,7 @@ theorem isIdealOfDefinition_iSup (I : IdealSheaf X) {ι : Type u} [Finite ι]
       (I.ideal (iSup U)) ≤ I.ideal (U i) :=
     Ideal.map_le_iff_le_comap.mpr fun s hs => I.map_mem (le_iSup U i) hs
   have hpow : (X.presheaf.map (homOfLE (le_iSup U i)).op).val x ∈ (I.ideal (U i)) ^ m :=
-    pow_le_pow_left' hmaple m
+    pow_le_pow_left hmaple m
       (by rw [← Ideal.map_pow]; exact Ideal.mem_map_of_mem _ hx)
   exact hn i (Ideal.pow_le_pow_right (hm i) hpow)
 

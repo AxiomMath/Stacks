@@ -362,15 +362,24 @@ variable {A : Type t₁} [Category.{w₁} A] {B : Type t₂} [Category.{w₂} B]
   (ψ₁ : RB ⟶ (v₁.sheafPushforwardContinuous RingCat.{u} JB JA).obj RA)
   (ψ₂ : RC ⟶ (v₂.sheafPushforwardContinuous RingCat.{u} JC JB).obj RB)
   (ψ₃ : RC ⟶ (v₃.sheafPushforwardContinuous RingCat.{u} JC JA).obj RA)
-  (H₁ : Functor.whiskerRight (NatTrans.op adj₁.counit) RB.obj = ψ₁.hom ≫ v₁.op.whiskerLeft φ₁.hom)
-  (H₁' : φ₁.hom ≫ u₁.op.whiskerLeft ψ₁.hom ≫
-        Functor.whiskerRight (NatTrans.op adj₁.unit) RA.obj = 𝟙 RA.obj)
-  (H₂ : Functor.whiskerRight (NatTrans.op adj₂.counit) RC.obj = ψ₂.hom ≫ v₂.op.whiskerLeft φ₂.hom)
-  (H₂' : φ₂.hom ≫ u₂.op.whiskerLeft ψ₂.hom ≫
-        Functor.whiskerRight (NatTrans.op adj₂.unit) RB.obj = 𝟙 RB.obj)
-  (H₃ : Functor.whiskerRight (NatTrans.op adj₃.counit) RC.obj = ψ₃.hom ≫ v₃.op.whiskerLeft φ₃.hom)
-  (H₃' : φ₃.hom ≫ u₃.op.whiskerLeft ψ₃.hom ≫
-        Functor.whiskerRight (NatTrans.op adj₃.unit) RA.obj = 𝟙 RA.obj)
+  (H₁ : haveI := Functor.isContinuous_comp v₁ u₁ JB JA JB
+    pushforwardIdHom RB ≫ (Functor.sheafPushforwardContinuousNatTrans adj₁.counit _ _ _).app RB =
+      pushforwardCompHom ψ₁ φ₁)
+  (H₁' : haveI := Functor.isContinuous_comp u₁ v₁ JA JB JA
+    pushforwardCompHom φ₁ ψ₁ ≫ (Functor.sheafPushforwardContinuousNatTrans adj₁.unit _ _ _).app RA =
+      pushforwardIdHom RA)
+  (H₂ : haveI := Functor.isContinuous_comp v₂ u₂ JC JB JC
+    pushforwardIdHom RC ≫ (Functor.sheafPushforwardContinuousNatTrans adj₂.counit _ _ _).app RC =
+      pushforwardCompHom ψ₂ φ₂)
+  (H₂' : haveI := Functor.isContinuous_comp u₂ v₂ JB JC JB
+    pushforwardCompHom φ₂ ψ₂ ≫ (Functor.sheafPushforwardContinuousNatTrans adj₂.unit _ _ _).app RB =
+      pushforwardIdHom RB)
+  (H₃ : haveI := Functor.isContinuous_comp v₃ u₃ JC JA JC
+    pushforwardIdHom RC ≫ (Functor.sheafPushforwardContinuousNatTrans adj₃.counit _ _ _).app RC =
+      pushforwardCompHom ψ₃ φ₃)
+  (H₃' : haveI := Functor.isContinuous_comp u₃ v₃ JA JC JA
+    pushforwardCompHom φ₃ ψ₃ ≫ (Functor.sheafPushforwardContinuousNatTrans adj₃.unit _ _ _).app RA =
+      pushforwardIdHom RA)
 
 /-- **Composition isomorphisms of restrictions along left adjoints of functors of sites, on
 sections.** For adjunctions `u_i ⊣ v_i` of continuous functors of sites inducing adjunctions of

@@ -106,7 +106,6 @@ theorem exists_pow_smul_eq_zero_of_isZero_restrict_tilde (W : (Spec R).Opens) (r
   have hV : W.ι ''ᵁ (W.ι ⁻¹ᵁ D) = D := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
     exact inf_eq_right.mpr hW
-  have : (Scheme.Modules.toPresheaf W.toScheme).PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have hz : IsZero ((Scheme.Modules.restrictFunctor W.ι).obj (tilde M)).presheaf :=
     (Scheme.Modules.toPresheaf W.toScheme).map_isZero hM
   have ht := ((evaluation (TopologicalSpace.Opens W.toScheme)ᵒᵖ AddCommGrpCat).obj

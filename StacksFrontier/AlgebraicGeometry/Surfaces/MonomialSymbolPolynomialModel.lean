@@ -74,7 +74,7 @@ theorem degree_finTwo (e : Fin 2 →₀ ℕ) : Finsupp.degree e = e 0 + e 1 := b
 /-- The total degree of exponent vectors in two variables is additive. -/
 theorem degree_add_finTwo (a b : Fin 2 →₀ ℕ) :
     Finsupp.degree (a + b) = Finsupp.degree a + Finsupp.degree b := by
-  simp only [degree_finTwo, Finsupp.add_apply]
+  simp only [degree_finTwo, add_apply]
   omega
 
 /-! ### The filtration by the powers of `(T₀, T₁)` -/
@@ -193,7 +193,7 @@ theorem homogeneousComponent_eq_zero_of_mem_coordIdeal_pow_succ {n : ℕ}
     {f : MvPolynomial (Fin 2) k} (hf : f ∈ coordIdeal k ^ (n + 1)) :
     homogeneousComponent n f = 0 := by
   refine MvPolynomial.ext _ _ fun e => ?_
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, coeff_homogeneousComponent]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply, coeff_homogeneousComponent]
   split_ifs with h
   · exact coeff_eq_zero_of_mem_coordIdeal_pow hf (by omega)
   · rfl

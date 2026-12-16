@@ -101,15 +101,15 @@ private theorem weaklyAssociatedPrime_map_of_ringEquiv
   obtain ⟨m, hm⟩ := h
   refine ⟨m, ?_⟩
   let I := (S ∙ m).annihilator
-  have hI : (R ∙ m).annihilator = I.comap e := by
+  have hI : (R ∙ m).annihilator = I.comap (e : R →+* S) := by
     ext r
-    simp only [Submodule.mem_annihilator_span_singleton, Ideal.mem_comap, I]
+    simp only [Submodule.mem_annihilator_span_singleton, Ideal.mem_comap, RingHom.coe_coe, I]
     rw [hsmul]
-  obtain ⟨q, hq, hqp⟩ : p ∈ Ideal.comap e '' I.minimalPrimes :=
+  obtain ⟨q, hq, hqp⟩ : p ∈ Ideal.comap (e : R →+* S) '' I.minimalPrimes :=
     (Ideal.comap_minimalPrimes_eq_of_surjective (f := (e : R →+* S)) e.surjective I) ▸
-      (by simpa [hI, I] using hm : p ∈ (I.comap e).minimalPrimes)
-  change p.map e ∈ I.minimalPrimes
-  rwa [← hqp, Ideal.map_comap_of_surjective e e.surjective q]
+      (by simpa [hI, I] using hm : p ∈ (I.comap (e : R →+* S)).minimalPrimes)
+  change p.map (e : R →+* S) ∈ I.minimalPrimes
+  rwa [← hqp, Ideal.map_comap_of_surjective (e : R →+* S) e.surjective q]
 
 /-- The prime of `Γ(Spec R, ⊤)` corresponding to a point of `Spec R` is the image of the prime. -/
 private theorem primeIdealOf_top_asIdeal {R : Type u} [CommRing R] (y : PrimeSpectrum R) :
@@ -309,7 +309,8 @@ theorem weaklyAssociated_tfae_henselization
     let ρ : A ≃+* Γ(Spec (.of A), ⊤) :=
       (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
     let : Module Γ(Spec (.of A), ⊤) Γ(H, ⊤) := (H.val.obj (.op ⊤)).isModule
-    have hsectionsB : IsWeaklyAssociatedPrime Γ(Spec (.of A), ⊤) Γ(H, ⊤) (pA.map ρ) :=
+    have hsectionsB : IsWeaklyAssociatedPrime Γ(Spec (.of A), ⊤) Γ(H, ⊤)
+        (pA.map (ρ : A →+* Γ(Spec (.of A), ⊤))) :=
       weaklyAssociatedPrime_map_of_ringEquiv (M := Γ(H, ⊤)) ρ (by intro a m; rfl) hsections
     have hpointA : Stacks.Divisors.IsWeaklyAssociatedPoint
         ((Scheme.Modules.pullback f).obj G) y := by
@@ -349,14 +350,10 @@ theorem weaklyAssociated_tfae_henselization
           change ρR (ρR.symm b) = b
           exact ρR.apply_symm_apply b) hRglobal
       have hpR : ((isAffineOpen_top (Spec (.of R))).primeIdealOf
-          ⟨xR, Set.mem_univ _⟩).asIdeal = (maximalIdeal R).map ρR :=
+          ⟨xR, Set.mem_univ _⟩).asIdeal = (maximalIdeal R).map (ρR : R →+* Γ(Spec (.of R), ⊤)) :=
         primeIdealOf_top_asIdeal xR
       have h' : IsWeaklyAssociatedPrime R (Γ(G, ⊤)) (maximalIdeal R) := by
-        rw [hpR] at h
-        have hIdeal : (Ideal.map ρR.symm ((maximalIdeal R).map ρR)) = maximalIdeal R := by
-          rw [← Ideal.comap_symm (f := ρR)]
-          exact Ideal.map_comap_of_surjective _ ρR.symm.surjective _
-        simpa only [hIdeal] using h
+        rwa [hpR, Ideal.map_of_equiv] at h
       exact (LinearEquiv.isWeaklyAssociatedPrime_iff eTop.symm.toLinearEquiv _).mp h'
     exact hM
   tfae_finish

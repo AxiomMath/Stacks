@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.ObjectProperty.ClosureShift
 public import Mathlib.CategoryTheory.Triangulated.Functor
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
@@ -82,11 +83,6 @@ instance retractClosure.instIsStableUnderShiftBy (a : A) [P.IsStableUnderShiftBy
   le_shift := by
     rintro X ⟨Y, hY, ⟨r⟩⟩
     exact ⟨Y⟦a⟧, P.le_shift a _ hY, ⟨r.map (shiftFunctor C a)⟩⟩
-
-variable (A) in
-/-- The retract closure of a shift-stable property is shift-stable. -/
-instance retractClosure.instIsStableUnderShift [P.IsStableUnderShift A] :
-    P.retractClosure.IsStableUnderShift A where
 
 end RetractClosure
 

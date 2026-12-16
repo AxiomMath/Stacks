@@ -211,7 +211,7 @@ theorem chartP_comp_involution : chartP k ≫ involution k = chartQ k := by
       Proj.awayι (homogeneousSubmodule (Fin 4) k) (X 1) (X_mem_one k 1) one_pos) ?_
   refine RingHom.ext fun x => ?_
   obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective _ (X_mem_one k 1) x
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
   rw [awayMapOfEq_mk _ _ _ (X_mem_one k 0), chartRingEquivP_symm_mk, chartRingEquivQ_symm_mk,
     ofChartP_setOneHom_involutionHom]
 
@@ -303,7 +303,7 @@ theorem involution_involution_apply (x : projectiveThreeSpace k) :
     involution k (involution k x) = x := by
   refine ProjectiveSpectrum.ext (HomogeneousIdeal.ext (Ideal.ext fun a => ?_))
   rw [involution_apply_toIdeal, Ideal.mem_comap, involution_apply_toIdeal, Ideal.mem_comap,
-    involutionHom_involutionHom]
+    RingHom.coe_coe, involutionHom_involutionHom]
 
 /-- Moving the involution across an equation of points. -/
 theorem involution_apply_eq_iff (x y : projectiveThreeSpace k) :
@@ -322,7 +322,8 @@ theorem involution_pointP : involution k (pointP k) = pointQ k := by
   refine (eq_coordinatePoint_iff k 1 _).mp ?_
   rw [involution_apply_toIdeal, coordinateIdeal, Ideal.span_le]
   rintro _ ⟨i, hi, rfl⟩
-  rw [SetLike.mem_coe, Ideal.mem_comap, involutionHom_X, pointP, coordinatePoint_toIdeal]
+  rw [SetLike.mem_coe, Ideal.mem_comap, RingHom.coe_coe, involutionHom_X, pointP,
+    coordinatePoint_toIdeal]
   refine Ideal.subset_span ⟨swapIndex i, fun h => hi ?_, rfl⟩
   have h' := congrArg swapIndex h
   rw [swapIndex_swapIndex] at h'

@@ -160,7 +160,7 @@ def etaleModuleFreeYonedaHomAddEquiv (W : X.Etale) (F : EtaleModules.{u, r} Λ X
 
 variable (Λ X)
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- On the small étale site, sheafification of presheaves of `Λ`-modules inverts exactly the
 locally bijective morphisms.  It is transported from a small model of the site. -/
 instance etaleModules_wEqualsLocallyBijective :

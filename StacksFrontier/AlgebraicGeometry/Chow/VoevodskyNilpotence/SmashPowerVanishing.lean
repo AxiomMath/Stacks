@@ -141,7 +141,7 @@ theorem schemeDeltaDimension_hilbert_hom_le [IsAlgClosed k] (x : Spec (.of k) �
   have := locallyOfFiniteType_hilbert_hom hH n
   have hint := isIntegral_of_smooth_of_geometricallyIrreducible X.hom
   have hdim := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one X.hom
-  have hvar : IsVariety k X.hom := {}
+  have hvar : IsVariety k X.hom := { toIsIntegral := hint }
   set e := smashFibrePowerIso k X x x hx hx n
   set π' := e.hom.left ≫ (symmetricPowerMap hH n).left with hπ'def
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank π' n.factorial :=
@@ -151,6 +151,7 @@ theorem schemeDeltaDimension_hilbert_hom_le [IsAlgClosed k] (x : Spec (.of k) �
     rw [hπ'def, Category.assoc, Over.w, Over.w]
   obtain ⟨hvarY, hdimY⟩ := isVariety_smashPointDifference k X.hom x x hx hx 1
     (by rw [hdim]; rfl) n
+  have := hvarY.toIsIntegral
   have hdimT : schemeDeltaDimension (fieldChowSituation k)
       (smashPointDifference k X.hom x x hx hx n).Y.hom ≤ ((n : ℤ) : EInt) :=
     (schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq _

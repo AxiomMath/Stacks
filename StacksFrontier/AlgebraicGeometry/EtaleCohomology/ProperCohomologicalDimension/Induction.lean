@@ -265,16 +265,6 @@ private theorem topologicalKrullDim_subscheme_vanishingIdeal_le {X : Scheme.{u}}
   (Scheme.IdealSheafData.vanishingIdeal B).subschemeι.isClosedEmbedding.isInducing
     |>.topologicalKrullDim_le
 
-/-- The inclusion of closed subschemes `J.subscheme ⟶ I.subscheme` for `I ≤ J` is a closed
-immersion. -/
-private theorem isClosedImmersion_idealSheafData_inclusion_of_le {X : Scheme.{u}}
-    {I J : X.IdealSheafData} (h : I ≤ J) :
-    IsClosedImmersion (Scheme.IdealSheafData.inclusion h) := by
-  have : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
-    rw [Scheme.IdealSheafData.inclusion_subschemeι]
-    infer_instance
-  exact IsClosedImmersion.of_comp _ I.subschemeι
-
 /-- A point of `I.subscheme` lies in the image of a morphism over `X` from the reduced closed
 subscheme on `D` if and only if its image in `X` lies in `D`. -/
 private theorem mem_range_iff_of_comp_subschemeι {X : Scheme.{u}} {I : X.IdealSheafData}
@@ -372,8 +362,6 @@ private theorem subsingleton_sheafH_subscheme_sup_of_induction
   let iC : IC.subscheme ⟶ IB.subscheme := Scheme.IdealSheafData.inclusion hCB
   have hiA : iA ≫ IB.subschemeι = IA.subschemeι := Scheme.IdealSheafData.inclusion_subschemeι hAB
   have hiC : iC ≫ IB.subschemeι = IC.subschemeι := Scheme.IdealSheafData.inclusion_subschemeι hCB
-  have : IsClosedImmersion iA := isClosedImmersion_idealSheafData_inclusion_of_le hAB
-  have : IsClosedImmersion iC := isClosedImmersion_idealSheafData_inclusion_of_le hCB
   have hcover : ∀ y : IB.subscheme, IB.subschemeι y ∈ (C : Set X) ∨
       IB.subschemeι y ∈ (A : Set X) := fun y ↦ by
     have : IB.subschemeι y ∈ ((C ⊔ A : Closeds X) : Set X) :=

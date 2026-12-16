@@ -50,7 +50,7 @@ an instance, `Stacks.Descent.isClosedImmersion_descendsAlong_surjective_inf_flat
 of `StacksFrontier.AlgebraicGeometry.Descent.FpqcLocalAtTarget`, and so is Mathlib's Zariski
 locality `AlgebraicGeometry.IsClosedImmersion.isZariskiLocalAtTarget`; Mathlib's upgrade of fpqc to
 fppf descent is also an instance but does not fire on a concrete property, so it is applied through
-the named `AlgebraicGeometry.descendsAlong_fppf_of`. The same combination is available as
+the named `AlgebraicGeometry.Space.descendsAlong_fppf`. The same combination is available as
 `Stacks.Descent.isClosedImmersion_descendsAlong_fppf` in
 `StacksFrontier.AlgebraicGeometry.Spaces.SeparatedTfae`, but that module is not in the import
 closure of the affine effective-descent theorem and nothing else here needs it.
@@ -128,7 +128,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isClosedImmersion
   have _hd : MorphismProperty.DescendsAlong
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-    descendsAlong_fppf_of _
+    descendsAlong_fppf _
   isEffectiveDescentAlongSurjectiveEtale_of_le
     (isEffectiveDescentAlongSurjectiveEtale_isAffineHom B S hS) isClosedImmersion_le_isAffineHom.{u}
 

@@ -434,7 +434,7 @@ lemma mul_X_mem_span_iff {R : Type u} [CommRing R] {σ : Type v}
     obtain ⟨j, hj, hmj⟩ := hp _ hmm
     refine ⟨j, hj, ?_⟩
     have hji : i ≠ j := by rintro rfl; exact hi hj
-    simpa [Finsupp.add_apply, Finsupp.single_eq_of_ne hji.symm] using hmj
+    simpa [_root_.add_apply, Finsupp.single_eq_of_ne hji.symm] using hmj
   · exact fun hp => Ideal.mul_mem_left _ _ hp
 
 open MvPolynomial in

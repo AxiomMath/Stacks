@@ -134,13 +134,6 @@ theorem gammaIsPushout {T X Y S : Scheme.{u}} {fst : T ⟶ X} {snd : T ⟶ Y}
   let hp : IsPushout g.op f.op snd.op fst.op := h.op
   exact IsPushout.of_isColimit_cocone (isColimitOfPreserves Scheme.Γ hp.isColimit)
 
-/-- The spectrum sends a cocartesian square of rings to a cartesian square of schemes. -/
-theorem specIsPullback {A B C D : CommRingCat.{u}} {f : A ⟶ B} {g : A ⟶ C}
-    {i : B ⟶ D} {j : C ⟶ D} (h : IsPushout f g i j) :
-    IsPullback (Spec.map i) (Spec.map j) (Spec.map f) (Spec.map g) := by
-  have : PreservesLimit (cospan f.op g.op) Scheme.Spec := by infer_instance
-  exact (h.flip.op).map Scheme.Spec
-
 /-! ### The global-sections functor -/
 
 /-- The structure map making the global sections of a deformation an algebra over its Artinian
@@ -285,7 +278,7 @@ def specObj (D : ringDeformationCategory (Λ := Λ) (k := k) P) :
     exact D.left.flat
   specialMap := Spec.map D.hom.map
   specialCartesian := by
-    have h := specIsPullback D.hom.cartesian
+    have h := isPullback_SpecMap_of_isPushout _ _ _ _ D.hom.cartesian
     rwa [baseMap_eq_residueMap D.hom] at h
 
 /-- The map of spectra induced by a morphism of deformations of `P`. -/
@@ -293,7 +286,7 @@ def specMap {D E : ringDeformationCategory (Λ := Λ) (k := k) P} (f : D ⟶ E) 
     specObj P D ⟶ specObj P E where
   base := f.left.base
   map := Spec.map f.left.map
-  cartesian := specIsPullback f.left.cartesian
+  cartesian := isPullback_SpecMap_of_isPushout _ _ _ _ f.left.cartesian
   special_compat := by
     change Spec.map E.hom.map ≫ Spec.map f.left.map = Spec.map D.hom.map
     rw [← Spec.map_comp]

@@ -140,13 +140,13 @@ theorem mem_smul_weightedHomogeneousSubmodule {I : Ideal S} (hI : RingHom.ker f 
   rw [x.as_sum]
   refine Submodule.sum_mem _ fun m hm => ?_
   have hc : x.coeff m ∈ I := hI (by
-    rw [RingHom.mem_ker, ← coeff_map, h0, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
+    rw [RingHom.mem_ker, ← coeff_map, h0, AddMonoidAlgebra.coeff_zero, zero_apply])
   rw [← mul_one (x.coeff m), ← smul_eq_mul, ← smul_monomial]
   refine Submodule.smul_mem_smul hc ?_
   intro m' hm'
   rw [coeff_monomial] at hm'
   split_ifs at hm' with h
-  · rw [← h]
+  · rw [h]
     exact hx (mem_support_iff.mp hm)
   · exact absurd rfl hm'
 

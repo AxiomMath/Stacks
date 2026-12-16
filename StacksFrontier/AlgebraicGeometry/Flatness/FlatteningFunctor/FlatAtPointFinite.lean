@@ -54,7 +54,7 @@ private theorem radical_map_maximalIdeal_of_isIntegral {B C : Type*} [CommRing B
   refine le_sInf fun Q hQ ↦ ?_
   have _ : Q.IsPrime := hQ.2
   have heq : Ideal.comap f Q = maximalIdeal B :=
-    le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime f Q).ne_top)
+    le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime Q f).ne_top)
       (Ideal.map_le_iff_le_comap.mp hQ.1)
   have hm : (Ideal.comap f Q).IsMaximal := heq.symm ▸ maximalIdeal.isMaximal B
   exact (IsLocalRing.eq_maximalIdeal
@@ -80,7 +80,7 @@ private theorem closedFiber_le_iff_le_comap {B C R D E : Type*} [CommRing B] [Co
     [q.IsPrime] :
     Ideal.map rE (maximalIdeal R) ⊔ Ideal.map cE (maximalIdeal C) ≤ q ↔
       Ideal.map rD (maximalIdeal R) ⊔ Ideal.map bD (maximalIdeal B) ≤ q.comap g := by
-  have _ : (q.comap cE).IsPrime := Ideal.comap_isPrime _ q
+  have _ : (q.comap cE).IsPrime := Ideal.comap_isPrime q _
   simp only [sup_le_iff, Ideal.map_le_iff_le_comap]
   refine and_congr ?_ ?_
   · rw [show (q.comap g).comap rD = q.comap rE by rw [Ideal.comap_comap, hR]]
@@ -166,7 +166,7 @@ theorem flat_localizedModule_atPrime_iff_forall_primesOver {R B C N : Type*} [Co
     have _ : Q.IsPrime := hQ.isPrime
     have _ : Q.LiesOver (maximalIdeal Bp) :=
       (IsLocalization.AtPrime.mem_primesOver_of_isPrime Bp Cp (Q := Q)).2
-    have _ : (Q.comap (algebraMap C Cp)).IsPrime := Ideal.comap_isPrime _ Q
+    have _ : (Q.comap (algebraMap C Cp)).IsPrime := Ideal.comap_isPrime Q _
     exact (flatQ Q).mpr (h (Q.comap (algebraMap C Cp))
       (IsLocalization.AtPrime.liesOver_comap_of_liesOver p Bp Q).over.symm)
 
@@ -311,7 +311,7 @@ public theorem flatAtPointFunctor_eq_of_finite (S : FlatAtPointSituation.{u, v, 
   · intro q hq hqcond
     have _ : q.IsPrime := hq
     exact (hintegral (q.comap g.toRingHom)).mp
-      ((hlocal _).mp (h _ (Ideal.comap_isPrime g.toRingHom q) ((hJ q).mp hqcond))) q rfl
+      ((hlocal _).mp (h _ (Ideal.comap_isPrime q g.toRingHom) ((hJ q).mp hqcond))) q rfl
   · intro p hp hpcond
     have _ : p.IsPrime := hp
     exact (hlocal p).mpr ((hintegral p).mpr fun q hq hqp ↦

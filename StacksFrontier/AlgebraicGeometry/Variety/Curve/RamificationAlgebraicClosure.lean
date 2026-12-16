@@ -221,6 +221,7 @@ private theorem stalk_isDVR_of_smooth_of_ringKrullDim_eq_one (k : Type u) [Field
 private theorem stalk_isDVR_of_closed_point (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] (x : X) (hx : IsClosed ({x} : Set X)) :
     ∃ _ : IsDomain (X.presheaf.stalk x), IsDiscreteValuationRing (X.presheaf.stalk x) :=
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   stalk_isDVR_of_smooth_of_ringKrullDim_eq_one k f x <| calc
     ringKrullDim (X.presheaf.stalk x) = topologicalKrullDimAt X x :=
       (topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx).symm

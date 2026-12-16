@@ -90,7 +90,7 @@ theorem gMap_sum_srcGen (n : ℤ) (c : I n → O.obj.obj (op (imTop Z))) :
 variable {O P U ιP Z S}
 
 /-- The image of the whole of the open subspace `Z` is contained in `Z`. -/
-theorem imTop_le_self : imTop Z ≤ Z := (imTop_eq Z).le
+theorem imTop_le_self : imTop Z ≤ Z := Z.isOpenEmbedding_obj_top.le
 
 /-- If the differential of every generator of `S` lies over `Z` in the span of the generators of
 `S` of the next degree, then so does the differential of `elemAt` over `imTop Z`. -/

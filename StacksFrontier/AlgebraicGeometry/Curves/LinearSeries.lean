@@ -229,6 +229,7 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : series.L.IsCoherent :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X series.L
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have hfinD : IsFinite ((@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι ≫ f) :=
     isFinite_zeroScheme_of_eval_top_ne_zero k f hdim series.L s hs
   have : IsLocallyNoetherian
@@ -721,6 +722,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
   have hVle := Submodule.finrank_le series.V
   rw [series.finrank_eq] at hVle
   have hsurjL := hsurj (by omega)
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have hfinD : IsFinite ((zeroScheme X series.L (s.eval (op ⊤))).subschemeι ≫ f) :=
     isFinite_zeroScheme_of_eval_top_ne_zero k f hdim series.L s hs
   have hLs : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=

@@ -403,7 +403,8 @@ theorem isReduced_quotient_localization_of_isReduced_fiber
   have hredFiberLoc : _root_.IsReduced (Localization.AtPrime qbar.asIdeal) :=
     isReduced_of_injective eStalk.inv.hom hStalkInj
   let eFiber := Ideal.Fiber.algEquivAux₂ y.asIdeal qbar.asIdeal
-  let r : Ideal A := Ideal.comap Algebra.TensorProduct.includeRight qbar.asIdeal
+  let r : Ideal A :=
+    Ideal.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) qbar.asIdeal
   let Jbar : Ideal (Localization.AtPrime r) :=
     Ideal.map (algebraMap A (Localization.AtPrime r)) (Ideal.map (algebraMap R A) y.asIdeal)
   have hJbar : Jbar = Ideal.span
@@ -412,20 +413,15 @@ theorem isReduced_quotient_localization_of_isReduced_fiber
       congrArg PrimeSpectrum.asIdeal hy
     have hmax : y.asIdeal = Ideal.span ({ϖ} : Set R) := by
       rw [hyIdeal, hϖ.maximalIdeal_eq]
-    dsimp [Jbar, r]
+    dsimp only [Jbar]
     calc
-      Ideal.map (algebraMap A (Localization.AtPrime
-          (Ideal.comap Algebra.TensorProduct.includeRight qbar.asIdeal)))
+      Ideal.map (algebraMap A (Localization.AtPrime r))
           (Ideal.map (algebraMap R A) y.asIdeal) =
-        Ideal.map (algebraMap A (Localization.AtPrime
-          (Ideal.comap Algebra.TensorProduct.includeRight qbar.asIdeal)))
+        Ideal.map (algebraMap A (Localization.AtPrime r))
           (Ideal.map (algebraMap R A) (Ideal.span ({ϖ} : Set R))) :=
-            congrArg (fun I : Ideal R => Ideal.map (algebraMap A
-              (Localization.AtPrime
-                (Ideal.comap Algebra.TensorProduct.includeRight qbar.asIdeal)))
+            congrArg (fun I : Ideal R => Ideal.map (algebraMap A (Localization.AtPrime r))
               (Ideal.map (algebraMap R A) I)) hmax
-      _ = Ideal.span ({algebraMap A (Localization.AtPrime
-          (Ideal.comap Algebra.TensorProduct.includeRight qbar.asIdeal)) (φ ϖ)} : Set _) := by
+      _ = Ideal.span ({algebraMap A (Localization.AtPrime r) (φ ϖ)} : Set _) := by
             rw [Ideal.map_span, Ideal.map_span]
             simp only [Set.image_singleton]
             congr 1

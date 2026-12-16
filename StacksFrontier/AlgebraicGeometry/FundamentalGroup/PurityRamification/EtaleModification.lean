@@ -61,7 +61,7 @@ theorem finite_preimage_singleton_of_quasiFiniteAt {X X' : Scheme.{u}} [IsNoethe
   let W := quasiFiniteLocus b
   have _ : NoetherianSpace W.toScheme := inferInstanceAs (NoetherianSpace (W : Set X'))
   have _ : QuasiCompact (W.ι ≫ b) := quasiCompact_of_noetherianSpace_source _
-  exact ((finite_preimage_singleton_of_locallyQuasiFinite (W.ι ≫ b) x).image W.ι).subset
+  exact (((W.ι ≫ b).finite_preimage_singleton x).image W.ι).subset
     fun x' hx' => ⟨⟨x', (mem_quasiFiniteLocus_iff b x').mpr (h x' hx')⟩, hx', rfl⟩
 
 /-- **A proper birational morphism which becomes étale after composing with `f` along the fibre

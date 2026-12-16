@@ -170,8 +170,8 @@ to the maximal ideal. -/
 private theorem isLocalHom_algHom_iff {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R]
     [CommRing Rh] [CommRing Sh] [IsLocalRing Rh] [IsLocalRing Sh] [Algebra R Rh] [Algebra R Sh]
     (f : Rh →ₐ[R] Sh) :
-    IsLocalHom f ↔ maximalIdeal Rh = (maximalIdeal Sh).comap (f : Rh →+* Sh) := by
-  rw [Ideal.comap_coe]; exact isLocalHom_iff_maximalIdeal_eq_comap f
+    IsLocalHom f ↔ maximalIdeal Rh = (maximalIdeal Sh).comap (f : Rh →+* Sh) :=
+  isLocalHom_iff_maximalIdeal_eq_comap f
 
 open IsLocalRing in
 /-- The residue datum that Tag 08HR takes as input, in the case where `R → Rh` is surjective on
@@ -200,8 +200,7 @@ private theorem residueDatum_spec
         (maximalIdeal_comap (algebraMap R Rh)).symm)
       = residueFieldMapBase (maximalIdeal R) (maximalIdeal_comap (algebraMap R Sh)).symm := by
   refine RingHom.ext fun x => ?_
-  simp only [residueDatum, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom]
+  simp only [residueDatum, RingHom.comp_apply, RingEquiv.coe_toRingHom]
   congr 1
   exact (RingEquiv.ofBijective _ (bijective_residueFieldMapFib
     (maximalIdeal_comap (algebraMap R Rh)).symm
@@ -468,13 +467,6 @@ private theorem isPrime_map_away_and_comap {A : Type*} [CommRing A] (q : Ideal A
     IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers g) _ (I := q) inferInstance
       (by simpa using hdisj)⟩
 
-/-- Two `R`-algebra maps out of a standard étale algebra agree once they agree at the generator. -/
-private theorem algHom_ext_of_standardEtalePresentation {R T B : Type*} [CommRing R] [CommRing T]
-    [CommRing B] [Algebra R T] [Algebra R B] (pres : StandardEtalePresentation R T)
-    {u v : T →ₐ[R] B} (h : u pres.x = v pres.x) : u = v := by
-  rw [← AlgHom.cancel_right (g₁ := u) (g₂ := v) pres.equivRing.symm.surjective]
-  exact pres.P.hom_ext (by simpa using h)
-
 /-- If `Q ⊆ T` lies over `q ⊆ A` for a localization `T` of `A` and `R/𝔪 → κ(q)` is bijective, then
 `κ(Q)` embeds over `R` into the residue field of any `R`-algebra `Sh` with `R → Sh` local, and
 `R → κ(Q)` is surjective. -/
@@ -510,12 +502,10 @@ private theorem exists_residueField_hom_of_comap_eq {R A T Sh : Type*} [CommRing
   refine ⟨mapRSh.comp ((eres.symm.toRingHom).comp eqQ.symm.toRingHom),
     mapRSh.injective.comp (eres.symm.injective.comp eqQ.symm.injective), fun r => ?_, fun y => ?_⟩
   · have h1 : eqQ.symm.toRingHom (algebraMap R Q.ResidueField r) = algebraMap R q.ResidueField r :=
-      by rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, ← heqQ_R r,
-        RingEquiv.symm_apply_apply]
+      by rw [RingEquiv.coe_toRingHom, ← heqQ_R r, RingEquiv.symm_apply_apply]
     have h2 : eres.symm.toRingHom (algebraMap R q.ResidueField r)
         = algebraMap R (maximalIdeal R).ResidueField r := by
-      rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, ← heres_R r,
-        RingEquiv.symm_apply_apply]
+      rw [RingEquiv.coe_toRingHom, ← heres_R r, RingEquiv.symm_apply_apply]
     rw [RingHom.comp_apply, RingHom.comp_apply, h1, h2, hmapRSh, Ideal.ResidueField.map_algebraMap,
       ← IsScalarTower.algebraMap_apply R Sh (maximalIdeal Sh).ResidueField]
   · obtain ⟨r₀, hr₀⟩ := Ideal.algebraMap_residueField_surjective (maximalIdeal R)
@@ -655,7 +645,7 @@ theorem existsUnique_ringHom_to_henselian_of_etale
       rw [pres.equivRing_x]
       exact pres.P.lift_X a hasMap
     have hχeq : (IsScalarTower.toAlgHom R Sh (maximalIdeal Sh).ResidueField).comp φ = χ₂ :=
-      algHom_ext_of_standardEtalePresentation pres (by
+      pres.hom_ext (by
         change algebraMap Sh (maximalIdeal Sh).ResidueField (φ pres.x) = a₀
         rw [hφx, hres_a])
     -- The prime condition: `x ∈ φ⁻¹ 𝔪 ↔ χ₂ x = 0 ↔ x ∈ Q`, as `θ` is injective.
@@ -761,7 +751,7 @@ theorem existsUnique_ringHom_to_henselian_of_etale
     rintro f₁ f₂ ⟨hlin1, hcomap1⟩ ⟨hlin2, hcomap2⟩
     obtain ⟨Φ₁, hΦ₁, hQ₁⟩ := lift f₁ hlin1 hcomap1
     obtain ⟨Φ₂, hΦ₂, hQ₂⟩ := lift f₂ hlin2 hcomap2
-    have hΦ : Φ₁ = Φ₂ := algHom_ext_of_standardEtalePresentation pres
+    have hΦ : Φ₁ = Φ₂ := pres.hom_ext
       (root_unique _ _ (pres.hasMap.map Φ₁) (pres.hasMap.map Φ₂) (by
         rw [← Ideal.algebraMap_residueField_eq_zero, map_sub, keyΦ Φ₁ hQ₁, keyΦ Φ₂ hQ₂, sub_self]))
     rw [← hΦ₁, ← hΦ₂, hΦ]

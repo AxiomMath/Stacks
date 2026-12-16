@@ -324,7 +324,7 @@ theorem exists_isInvariant_mem_nonvanishingLocus
   have hΨ : ∀ y : Γ((Scheme.Modules.pullback ρ₂).obj F, ⊤), Ψ y =
       A₅ (A₄ (A₃ (A₂ (A₁ (pullbackSectionsHom σ₁₂ _ ⊤ ⊤ (le_preimage_top σ₁₂ ⊤) y))))) -
         A₅ (A₄ (B₂ (B₁ (pullbackSectionsHom σ₁₃ _ ⊤ ⊤ (le_preimage_top σ₁₃ ⊤) y)))) :=
-    fun _ ↦ rfl
+    fun _ ↦ by simp only [Ψ, AddMonoidHom.sub_apply, AddMonoidHom.comp_apply]
   have hinvhom : ∀ (x : Γ((Scheme.Modules.pullback σ₂₃).obj
       ((Scheme.Modules.pullback ρ₂).obj F), ⊤)),
       A₅ (((Scheme.Modules.pullbackComp σ₂₃ ρ₂).hom.app F).app ⊤ x) = x :=

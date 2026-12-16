@@ -98,16 +98,6 @@ public theorem extendScalarsTargetEquiv_tmul {B C D : Type u} [CommRing B] [Comm
   Stacks.TensorProductPushout.baseCongr_tmul (A := B) (M := M) e e' he he'
     (fun _ => rfl) c m
 
-/-- An isomorphism of modules undoes itself, on elements. -/
-public theorem iso_inv_hom_apply {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (e : M ≅ N)
-    (x : M) : e.inv.hom (e.hom.hom x) = x :=
-  DFunLike.congr_fun (ModuleCat.hom_ext_iff.mp e.hom_inv_id) x
-
-/-- An isomorphism of modules is undone by its inverse, on elements. -/
-public theorem iso_hom_inv_apply {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (e : M ≅ N)
-    (z : N) : e.hom.hom (e.inv.hom z) = z :=
-  DFunLike.congr_fun (ModuleCat.hom_ext_iff.mp e.inv_hom_id) z
-
 /-- **A pure tensor of an extension of scalars is a scalar times the unit.** -/
 public theorem extendScalars_tmul_eq_smul_one_tmul {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (M : ModuleCat.{u} R) (s : S) (m : M) :
@@ -138,8 +128,8 @@ resolve. -/
 public theorem inv_comm_of_hom_comm {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (e : M ≅ N)
     (uu : M → M) (vv : N → N) (h : ∀ x : M, e.hom.hom (uu x) = vv (e.hom.hom x)) (z : N) :
     e.inv.hom (vv z) = uu (e.inv.hom z) :=
-  ((congrArg e.inv.hom ((congrArg vv (iso_hom_inv_apply e z)).symm.trans
-      (h (e.inv.hom z)).symm)).trans (iso_inv_hom_apply e (uu (e.inv.hom z))))
+  ((congrArg e.inv.hom ((congrArg vv (hom_inv_apply e z)).symm.trans
+      (h (e.inv.hom z)).symm)).trans (inv_hom_apply e (uu (e.inv.hom z))))
 
 end ModuleCat
 

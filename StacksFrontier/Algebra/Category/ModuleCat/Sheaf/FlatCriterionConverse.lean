@@ -199,7 +199,7 @@ theorem exists_relationPresentation_of_sum_tmul_eq_zero {n : ℕ} (h : Fin n →
     exact ((qq p).2).property
   · intro j
     have key := congrArg (fun y => (finsuppScalarRight R R M N) y (t j)) hen2
-    simp only [hen_def, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply,
+    simp only [hen_def, map_sum, FunLike.coe_sum, Finset.sum_apply,
       finsuppScalarRight_apply_tmul_apply] at key
     have h2 : ∑ p, A j p • u p
         = ∑ q ∈ ma, (((q.2 : ker G) : N →₀ R)) (t j) • q.1 :=

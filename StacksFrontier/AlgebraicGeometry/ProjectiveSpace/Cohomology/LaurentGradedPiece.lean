@@ -153,16 +153,16 @@ variable {R}
 theorem shiftExp_apply (n : ℕ) (s : Finset (Fin (n + 1))) (N : ℕ) (j : Fin (n + 1)) :
     shiftExp n s N j = if j ∈ s then N else 0 := by
   classical
-  rw [shiftExp, Finsupp.finsetSum_apply]
+  rw [shiftExp, sum_apply]
   simp only [Finsupp.single_apply]
-  rw [Finset.sum_ite_eq' s j fun _ => N]
+  rw [Finset.sum_ite_eq s j fun _ => N]
 
 /-- Multiplying the powers of `∏_{i ∈ s} Tᵢ` adds the exponent vectors. -/
 theorem shiftExp_add (n : ℕ) (s : Finset (Fin (n + 1))) (a b : ℕ) :
     shiftExp n s (a + b) = shiftExp n s a + shiftExp n s b := by
   classical
   refine Finsupp.ext fun j => ?_
-  simp only [shiftExp_apply, Finsupp.add_apply]
+  simp only [shiftExp_apply, add_apply]
   split <;> simp
 
 /-- `(∏_{i ∈ s} Tᵢ) ^ N` is the monomial with exponent `N` at each `i ∈ s`. -/
@@ -226,7 +226,7 @@ theorem numExp_add {n : ℕ} {s : Finset (Fin (n + 1))} {e : Fin (n + 1) → ℤ
     numExp s e (N + k) = numExp s e N + shiftExp n s k := by
   classical
   refine Finsupp.ext fun i => ?_
-  simp only [numExp_apply, Finsupp.add_apply, shiftExp_apply]
+  simp only [numExp_apply, add_apply, shiftExp_apply]
   by_cases hi : i ∈ s
   · have h := hin i hi
     simp only [hi, ite_true]
@@ -508,10 +508,10 @@ theorem linearIndependent_laurentFrac (R : Type u) [CommRing R] (n : ℕ) (d : �
         numExp s (e₀ : Fin (n + 1) → ℤ) N + shiftExp n s k) := fun hEq =>
       hne (Subtype.ext (numExp_injective (hout e he) (hin e he) (hout e₀ he₀) (hin e₀ he₀)
         (add_right_cancel hEq)))
-    rw [MvPolynomial.coeff_monomial, ite_eq_right hne']
+    rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm hne')]
   have hcoeff := congrArg (fun p : MvPolynomial (Fin (n + 1)) R => p.coeff
     (numExp s (e₀ : Fin (n + 1) → ℤ) N + shiftExp n s k)) hk'
-  rw [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+  rw [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_zero, zero_apply,
     Finset.sum_eq_single_of_mem e₀ he₀ hsingle] at hcoeff
   simpa using hcoeff
 

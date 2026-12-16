@@ -18,7 +18,8 @@ sites, which is what produces the morphism of topoi.
 ## Main definitions
 
 * `TopologicalSpace.Opens.isMorphismOfSites_map`: taking inverse images of open sets along a
-  continuous map is a morphism of the sites of opens.
+  continuous map is a morphism of the sites of opens, being representably flat by Mathlib's
+  instance `RepresentablyFlat (Opens.map g)`.
 * `AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom` is `f` read as a morphism of the Zariski
   ringed topoi of `X` and `Y`.
 * `AlgebraicGeometry.Scheme.Hom.cotangentComplex` is `L_{X/Y}`, and
@@ -27,8 +28,6 @@ sites, which is what produces the morphism of topoi.
 
 ## Main results
 
-* `TopologicalSpace.Opens.representablyFlat_map`: the inverse image of open sets along a
-  continuous map is representably flat.
 * `AlgebraicGeometry.Scheme.Hom.cotangentComplex_isZero_pos`: `L_{X/Y}` vanishes in positive
   cohomological degrees.
 
@@ -58,24 +57,6 @@ open Stacks.Sheaves.ToposPullback
 universe u
 
 namespace TopologicalSpace.Opens
-
-/-- Taking inverse images of open sets along a continuous map is representably flat: the opens
-of the target containing the image of a fixed open of the source are closed under finite
-intersections and contain the whole space, and the category they form is thin. -/
-instance representablyFlat_map {S T : TopCat.{u}} (g : S ⟶ T) :
-    RepresentablyFlat (Opens.map g) := by
-  constructor
-  intro V
-  refine { cone_objs := ?_, cone_maps := ?_, nonempty := ?_ }
-  · intro A B
-    exact ⟨StructuredArrow.mk (Y := A.right ⊓ B.right)
-        (homOfLE (le_inf (leOfHom A.hom) (leOfHom B.hom))),
-      StructuredArrow.homMk (homOfLE inf_le_left) (Subsingleton.elim _ _),
-      StructuredArrow.homMk (homOfLE inf_le_right) (Subsingleton.elim _ _), trivial⟩
-  · intro A B a b
-    refine ⟨A, 𝟙 A, ?_⟩
-    rw [show a = b from StructuredArrow.hom_ext a b (Subsingleton.elim _ _)]
-  · exact ⟨StructuredArrow.mk (Y := ⊤) (homOfLE le_top)⟩
 
 /-- Taking inverse images of open sets along a continuous map `g : S ⟶ T` is a morphism of
 sites from the site of opens of `T` to the site of opens of `S`: it is continuous and

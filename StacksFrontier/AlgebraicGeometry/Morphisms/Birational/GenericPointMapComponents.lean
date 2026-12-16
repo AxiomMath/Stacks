@@ -714,7 +714,7 @@ private lemma componentGenericPointMapAux_stalk
         have hUpt : ζ.val = V.ι ζ := rfl
         have hUhom : HEq (U.stalkIso ζ.val).hom
             (U.stalkIso (V.ι ζ)).hom :=
-          heq_apply_of_eq (fun z ↦ (U.stalkIso z).hom) hUpt
+          congr_arg_heq (fun z ↦ (U.stalkIso z).hom) hUpt
         have hUcomp := CategoryTheory.heq_comp
           (f := (U.stalkIso ζ.val).hom)
           (g := (U.stalkIso (V.ι ζ)).inv)
@@ -1325,7 +1325,7 @@ private theorem irreducibleComponentReduction_package :
     have hUpt : xq.val.val = V.ι xq.val := rfl
     have hUhom : HEq (U.stalkIso xq.val.val).hom
         (U.stalkIso (V.ι xq.val)).hom :=
-      heq_apply_of_eq (fun z ↦ (U.stalkIso z).hom) hUpt
+      congr_arg_heq (fun z ↦ (U.stalkIso z).hom) hUpt
     have hAStalk : HEq A.stalkMap
         (q.hom.stalkMap xq ≫ (q.domain.stalkIso xq).hom ≫
           (V.stalkIso xq.val).hom ≫ (U.stalkIso (V.ι xq.val)).hom) :=
@@ -1370,7 +1370,7 @@ private theorem irreducibleComponentReduction_package :
           (f := m x0)
           (g := m x0 ≫ eqToHom (congrArg C.X.presheaf.stalk hresPoint))
           hresPoint (by simp)).symm
-      have hm : HEq (m x0) (m x0') := heq_apply_of_eq m hidx
+      have hm : HEq (m x0) (m x0') := congr_arg_heq m hidx
       exact hκ.trans hm
     have hBStalk : HEq B.stalkMap
         (r.hom.stalkMap x0' ≫ (r.domain.stalkIso x0').hom) :=

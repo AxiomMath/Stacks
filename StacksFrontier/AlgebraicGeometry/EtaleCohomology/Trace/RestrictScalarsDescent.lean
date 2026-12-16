@@ -53,7 +53,7 @@ public theorem toMatrix_restrictScalars_smulTower {V : Type*} [AddCommGroup V] [
   rw [hq, hp, Module.Basis.smulTower_apply, Module.Basis.smulTower_repr,
     LinearMap.restrictScalars_apply]
   dsimp only
-  rw [map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [map_smul, map_smul, smul_apply, smul_eq_mul, mul_comm]
 
 /-- The common construction behind descent: matrices `P`, `Q` in the tower basis, and a monoid
 homomorphism `Φ` on the commutant of `α` with `Q M P = Res_b (Φ M)`. -/

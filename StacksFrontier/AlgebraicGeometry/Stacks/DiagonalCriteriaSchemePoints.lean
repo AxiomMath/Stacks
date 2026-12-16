@@ -61,7 +61,6 @@ lemma iteratedSliceForward_comp_map {T : Type u₁} [Category.{v₁} T] {X : T} 
     (PresheafOfCategories.over_mk_eq m.left (Over.w m.hom))
     (PresheafOfCategories.over_mk_eq m'.left (Over.w m'.hom)) rfl rfl _ _ ?_
   simp
-  rfl
 
 end CategoryTheory.Over
 

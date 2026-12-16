@@ -154,7 +154,7 @@ theorem tensorSheafMap_comp_tensorSheafUnitRightIso {Y : RingedSpace.{u, u}}
 private theorem isIso_of_comm_sq_of_isIso {𝒞 : Type*} [Category 𝒞] {A B C D : 𝒞}
     {f : A ⟶ B} {g : C ⟶ D} {u : A ⟶ C} {v : B ⟶ D} (w : f ≫ v = u ≫ g) (hf : IsIso f)
     (hu : IsIso u) (hv : IsIso v) : IsIso g :=
-  isIso_of_isIso_comp_left u g hu (isIso_of_eq w (isIso_comp_of_isIso _ _ hf hv))
+  isIso_of_isIso_comp_left u g hu (isIso_of_eq w (IsIso.comp_isIso' hf hv))
 
 /-- **Tensoring with the structure sheaf reflects isomorphisms**: `g ⊗ 𝒪_Y` is `g` conjugated by
 the right unitors. -/

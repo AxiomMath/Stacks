@@ -195,7 +195,7 @@ theorem inner_specialize
   -- transport hint along ε
   have hmap := hint.map ε
   rw [htgt, hcrux] at hmap
-  exact isIntegralElem_precomp _ _ _ hmap
+  exact RingHom.isIntegralElem.of_comp _ _ hmap
 
 open LaurentPolynomial in
 /-- **(L3a-C) Monic-quotient descent (the `(t^m − t^n) = 1` specialization + transitivity
@@ -352,15 +352,15 @@ theorem extract_lower_diameter {A B : Type*} [CommRing A] [CommRing B] (ψ : A �
         = if k = j then a else 0 := by
     intro a j k
     rw [← LaurentPolynomial.single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
-      Finsupp.single_apply]; simp [eq_comm]
+      Finsupp.single_apply]
   -- coefficient identity for σ
   have hσcoeff : ∀ (y : LaurentPolynomial (LaurentPolynomial B)) (k : ℤ),
       (σ y).coeff k = LaurentPolynomial.T k * y.coeff k := by
     intro y k
     induction y using LaurentPolynomial.induction_on' with
     | add p q hp hq =>
-      rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq,
-        AddMonoidAlgebra.coeff_add, Finsupp.add_apply, mul_add]
+      rw [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq,
+        AddMonoidAlgebra.coeff_add, add_apply, mul_add]
     | C_mul_T n a =>
       rw [map_mul, hσC, hσT n, ← mul_assoc, ← map_mul]
       rw [hcoeffMon (a * LaurentPolynomial.T n) n k, hcoeffMon a n k]
@@ -380,7 +380,7 @@ theorem extract_lower_diameter {A B : Type*} [CommRing A] [CommRing B] (ψ : A �
   have hσint : Ψ.IsIntegralElem (σ x) := by
     have h1 : (σ.comp Ψ).IsIntegralElem (σ x) := hx.map σ
     rw [hsquare] at h1
-    exact isIntegralElem_precomp Ψ σA (σ x) h1
+    exact RingHom.isIntegralElem.of_comp σA Ψ h1
   -- integrality of C(T p) * x
   have hCTpx : Ψ.IsIntegralElem (LaurentPolynomial.C (LaurentPolynomial.T p) * x) := by
     have := (RingHom.isIntegralElem_map (f := Ψ) (x := LaurentPolynomial.C (LaurentPolynomial.T p))
@@ -398,7 +398,7 @@ theorem extract_lower_diameter {A B : Type*} [CommRing A] [CommRing B] (ψ : A �
           LaurentPolynomial (LaurentPolynomial B))).coeff k
         = (LaurentPolynomial.T k - LaurentPolynomial.T p) * x.coeff k := by
     intro k
-    rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, hσcoeff x k, hCmul k, sub_mul]
+    rw [AddMonoidAlgebra.coeff_sub, sub_apply, hσcoeff x k, hCmul k, sub_mul]
   -- the witness
   refine ⟨σ x - LaurentPolynomial.C (LaurentPolynomial.T p) * x, ?_, ?_, ?_⟩
   · exact hσint.sub Ψ hCTpx
@@ -448,7 +448,7 @@ theorem graded_component_isIntegral {A B : Type*} [CommRing A] [CommRing B] (ψ 
         · subst hj; simp
         · have : j ∉ x.coeff.support := by rw [hsupp]; simp [hj]
           rw [Finsupp.notMem_support_iff] at this
-          rw [this]; simp [Ne.symm hj]
+          rw [this]; simp [hj]
       rw [← hxeq]; exact hx
   · -- Step case: diameter ≥ 2.
     have hcard2 : 2 ≤ x.coeff.support.card := hcard
@@ -470,8 +470,9 @@ theorem graded_component_isIntegral {A B : Type*} [CommRing A] [CommRing B] (ψ 
         (AddMonoidAlgebra.mapRingHom ℤ (AddMonoidAlgebra.mapRingHom ℤ ψ)).IsIntegralElem X := by
       have hmap := hx.map (AddMonoidAlgebra.mapRingHom ℤ Cmap)
       rw [← AddMonoidAlgebra.mapRingHom_comp] at hmap
-      apply isIntegralElem_precomp (AddMonoidAlgebra.mapRingHom ℤ (AddMonoidAlgebra.mapRingHom ℤ ψ))
+      apply RingHom.isIntegralElem.of_comp
         (AddMonoidAlgebra.mapRingHom ℤ (LaurentPolynomial.C : A →+* LaurentPolynomial A))
+        (AddMonoidAlgebra.mapRingHom ℤ (AddMonoidAlgebra.mapRingHom ℤ ψ))
       rw [← AddMonoidAlgebra.mapRingHom_comp]
       have hcomp : ((AddMonoidAlgebra.mapRingHom ℤ ψ).comp
             (LaurentPolynomial.C : A →+* LaurentPolynomial A))

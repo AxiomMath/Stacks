@@ -269,8 +269,8 @@ theorem isLocalCompleteIntersection_of_faithfullyFlat_syntomic (k A B : Type u) 
   have : Q.IsPrime := hQp
   subst hQ
   let _ := Localization.AtPrime.algebraOfLiesOver q
-    (Q.comap (Algebra.TensorProduct.includeRight : B →ₐ[A] q.Fiber B))
-  set q' := Q.comap (Algebra.TensorProduct.includeRight : B →ₐ[A] q.Fiber B)
+    (Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight))
+  set q' := Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)
   have hlh : IsLocalHom (algebraMap (Localization.AtPrime q) (Localization.AtPrime q')) := by
     rw [Localization.AtPrime.algebraMap_eq]
     infer_instance

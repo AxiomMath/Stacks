@@ -102,14 +102,15 @@ lemma pullbackCompOfEq_self {F : C ⥤ D} {G : D ⥤ D'}
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R')
     [(_root_.SheafOfModules.pushforward.{v} φ).IsRightAdjoint]
     [(_root_.SheafOfModules.pushforward.{v} ψ).IsRightAdjoint] :
-    pullbackCompOfEq.{v} φ ψ (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ)
-        rfl HEq.rfl =
+    pullbackCompOfEq.{v} φ ψ (_root_.SheafOfModules.pushforwardCompHom φ ψ) rfl HEq.rfl =
       _root_.SheafOfModules.pullbackComp.{v} φ ψ :=
   Iso.trans_refl _
 
 /-- **The associativity pentagon of `Stacks.SheafOfModules.pullbackCompOfEq`**, on components.
-Substituting the equations that define the composites leaves Mathlib's
-`CategoryTheory.SheafOfModules.pullback_assoc`. -/
+Substituting the equations that define the composites leaves the associativity of
+`CategoryTheory.Adjunction.leftAdjointCompIso` at the pullback-pushforward adjunctions, with one
+adjunction for the triple composite; Mathlib's `CategoryTheory.SheafOfModules.pullback_assoc`
+states it with a `pullbackCongr₂` transport, which is the identity here. -/
 lemma pullbackCompOfEq_assoc_app {F : C ⥤ D} {G : D ⥤ D'} {H : D' ⥤ D''}
     {Fab : C ⥤ D'} {Gbc : D ⥤ D''} {Fabc : C ⥤ D''}
     [Functor.IsContinuous F J K] [Functor.IsContinuous G K K']
@@ -147,7 +148,21 @@ lemma pullbackCompOfEq_assoc_app {F : C ⥤ D} {G : D ⥤ D'} {H : D' ⥤ D''}
   obtain rfl := eq_of_heq hbc
   obtain rfl := eq_of_heq hd
   have key := NatTrans.congr_app (congrArg Iso.hom
-    (_root_.SheafOfModules.pullback_assoc.{v} a b c)) M
+    (Adjunction.leftAdjointCompIso_assoc
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} a)
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} b)
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} c)
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+        (_root_.SheafOfModules.pushforwardCompHom a b))
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+        (_root_.SheafOfModules.pushforwardCompHom b c))
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+        (_root_.SheafOfModules.pushforwardCompHom a (_root_.SheafOfModules.pushforwardCompHom b c)))
+      (_root_.SheafOfModules.pushforwardComp.{v} a b)
+      (_root_.SheafOfModules.pushforwardComp.{v} b c)
+      (_root_.SheafOfModules.pushforwardComp.{v} a (_root_.SheafOfModules.pushforwardCompHom b c))
+      (_root_.SheafOfModules.pushforwardComp.{v} (_root_.SheafOfModules.pushforwardCompHom a b) c)
+      (by ext M U x; rfl))) M
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
     Iso.symm_hom, Functor.associator_inv_app, Category.id_comp] at key

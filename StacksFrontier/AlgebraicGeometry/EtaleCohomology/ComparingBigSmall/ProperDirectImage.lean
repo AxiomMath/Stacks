@@ -373,7 +373,7 @@ public theorem bigSmallEtale_cube_eq :
   rw [mateEquiv_bigEtaleRestrictionPullbackSquare, mateEquiv_bigEtaleRestrictionPullbackSquare]
   refine NatTrans.ext (funext fun H => ?_)
   refine Sheaf.hom_ext (NatTrans.ext (funext fun V => ?_))
-  rw [SmallEtale.ts_whiskerLeft_app, SmallEtale.ts_whiskerRight_app, SmallEtale.ts_vComp_app,
+  rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app, SmallEtale.ts_vComp_app,
     SmallEtale.ts_vComp_app]
   refine id_id_comp_eq _ _ _ _ _ _ _ rfl rfl ?_
   rw [SmallEtale.boundedBaseChangeMate_app_hom_app]

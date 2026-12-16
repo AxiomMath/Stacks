@@ -209,7 +209,7 @@ public theorem chartMapLeft_mk (n : ℕ) (p : MvPolynomial X R)
       HomogeneousLocalization.Away.mk (grading R X Y) (genSub_mem_grading_one R X Y (i, j)) n
         (substLeft R X Y j p) ((substLeftGraded R X Y j).map_mem hp) := by
   rw [chartMapLeft, RingHom.comp_apply, HomogeneousLocalization.Away.map_mk,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, awayCongr_mk]
+    RingEquiv.coe_toRingHom, awayCongr_mk]
   rfl
 
 section Dehomogenise
@@ -255,7 +255,7 @@ public theorem chartMapRight_mk (n : ℕ) (q : MvPolynomial Y R)
       HomogeneousLocalization.Away.mk (grading R X Y) (genSub_mem_grading_one R X Y (i, j)) n
         (substRight R X Y i q) ((substRightGraded R X Y i).map_mem hq) := by
   rw [chartMapRight, RingHom.comp_apply, HomogeneousLocalization.Away.map_mk,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, awayCongr_mk]
+    RingEquiv.coe_toRingHom, awayCongr_mk]
   rfl
 
 section Dehomogenise

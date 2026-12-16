@@ -30,11 +30,12 @@ namespace Stacks.ChartGlue
 
 variable {C : Type u} {D : Type v} [CommRing C] [CommRing D] {F : Type*} [FunLike F C D]
   [RingHomClass F C D] (π : F)
-  (hπ : Function.Surjective π) (hJ : RingHom.ker π ^ 2 = ⊥)
+  (hπ : Function.Surjective π) (hJ : RingHom.ker (π : C →+* D) ^ 2 = ⊥)
 
 include hJ in
 /-- The product of two elements of a square-zero kernel is zero. -/
-lemma sqZero_mul_eq_zero {a b : C} (ha : a ∈ RingHom.ker π) (hb : b ∈ RingHom.ker π) :
+lemma sqZero_mul_eq_zero {a b : C} (ha : a ∈ RingHom.ker (π : C →+* D))
+    (hb : b ∈ RingHom.ker (π : C →+* D)) :
     a * b = 0 := by
   rw [← Ideal.mem_bot, ← hJ, pow_two]
   exact Ideal.mul_mem_mul ha hb
@@ -42,16 +43,18 @@ lemma sqZero_mul_eq_zero {a b : C} (ha : a ∈ RingHom.ker π) (hb : b ∈ RingH
 include hJ in
 /-- Two elements of `C` with the same image under `π` act in the same way on the square-zero
 kernel. -/
-lemma sqZero_smul_congr {c c' : C} (h : π c = π c') (j : RingHom.ker π) : c • j = c' • j := by
+lemma sqZero_smul_congr {c c' : C} (h : π c = π c') (j : RingHom.ker (π : C →+* D)) :
+    c • j = c' • j := by
   apply Subtype.ext
-  have hcc : c - c' ∈ RingHom.ker π := by rw [RingHom.mem_ker, map_sub, h, sub_self]
+  have hcc : c - c' ∈ RingHom.ker (π : C →+* D) := by
+    rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, h, sub_self]
   have := sqZero_mul_eq_zero π hJ hcc j.property
   simp only [Submodule.coe_smul, smul_eq_mul]
   linear_combination this
 
 include hπ hJ in
 /-- **The `D`-module structure on the kernel of a square-zero surjection `C → D`.** -/
-abbrev sqZeroModule : Module D (RingHom.ker π) where
+abbrev sqZeroModule : Module D (RingHom.ker (π : C →+* D)) where
   smul d j := Function.surjInv hπ d • j
   one_smul j := by
     change Function.surjInv hπ 1 • j = j
@@ -74,7 +77,7 @@ abbrev sqZeroModule : Module D (RingHom.ker π) where
 
 include hπ hJ in
 /-- Under `sqZeroModule`, `π c` acts on the kernel as `c` does. -/
-lemma sqZero_smul_eq (c : C) (j : RingHom.ker π) :
+lemma sqZero_smul_eq (c : C) (j : RingHom.ker (π : C →+* D)) :
     (letI := sqZeroModule π hπ hJ; π c • j) = c • j :=
   sqZero_smul_congr π hJ (Function.surjInv_eq hπ (π c)) j
 
@@ -83,7 +86,7 @@ include hπ hJ in
 lemma sqZero_isScalarTower :
     letI := (π : C →+* D).toAlgebra
     letI := sqZeroModule π hπ hJ
-    IsScalarTower C D (RingHom.ker π) := by
+    IsScalarTower C D (RingHom.ker (π : C →+* D)) := by
   let := (π : C →+* D).toAlgebra
   let := sqZeroModule π hπ hJ
   refine ⟨fun c d j ↦ ?_⟩
@@ -94,8 +97,8 @@ lemma sqZero_isScalarTower :
 
 include hπ hJ in
 /-- The action of `D` on the kernel, computed through any lift. -/
-lemma coe_sqZero_smul {c : C} {d : D} (h : π c = d) (j : RingHom.ker π) :
-    ((letI := sqZeroModule π hπ hJ; d • j : RingHom.ker π) : C) = c * j := by
+lemma coe_sqZero_smul {c : C} {d : D} (h : π c = d) (j : RingHom.ker (π : C →+* D)) :
+    ((letI := sqZeroModule π hπ hJ; d • j : RingHom.ker (π : C →+* D)) : C) = c * j := by
   subst h
   rw [sqZero_smul_eq π hπ hJ c j]
   rfl

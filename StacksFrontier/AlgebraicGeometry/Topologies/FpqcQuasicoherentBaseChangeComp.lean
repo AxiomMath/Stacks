@@ -23,8 +23,6 @@ compared by the composition isomorphism `k^*(g^*𝓕) ≅ (k ≫ g)^*𝓕` of th
 
 ## Main results
 
-* `Stacks.Sites.pullbackComp_inv_assoc_app`: the associativity coherence of the pullback
-  pseudofunctor in the inverse direction.
 * `Stacks.Sites.baseChangeSectionsIso_comp`: **base change along `g` followed by base change
   along `k` is base change along `k ≫ g`**, on global sections.
 * `Stacks.Sites.quasiCoherentPresheafBaseChangeIso_comp`: the same for
@@ -55,27 +53,6 @@ open CategoryTheory AlgebraicGeometry Opposite
 universe u
 
 namespace Stacks.Sites
-
-/-! ### The associativity coherence in the inverse direction -/
-
-/-- **The associativity coherence of the pullback pseudofunctor, in the inverse direction.** The
-two ways of identifying `(a ≫ k ≫ g)^*𝓕` with `a^*k^*g^*𝓕` through the inverses of the
-composition isomorphisms agree. -/
-theorem pullbackComp_inv_assoc_app {A U W W' : Scheme.{u}} (a : A ⟶ W') (k : W' ⟶ W) (g : W ⟶ U)
-    (𝓕 : U.Modules) :
-    (Scheme.Modules.pullbackCongr (Category.assoc a k g).symm).hom.app 𝓕 ≫
-        (Scheme.Modules.pullbackComp (a ≫ k) g).inv.app 𝓕 ≫
-        (Scheme.Modules.pullbackComp a k).inv.app ((Scheme.Modules.pullback g).obj 𝓕) =
-      (Scheme.Modules.pullbackComp a (k ≫ g)).inv.app 𝓕 ≫
-        (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp k g).inv.app 𝓕) := by
-  have h1 : (Scheme.Modules.pullbackComp a (k ≫ g)).inv.app 𝓕 ≫
-      (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackComp k g).inv.app 𝓕) ≫
-        (Scheme.Modules.pullbackComp a k).hom.app ((Scheme.Modules.pullback g).obj 𝓕) =
-      (Scheme.Modules.pullbackCongr (Category.assoc a k g).symm).hom.app 𝓕 ≫
-        (Scheme.Modules.pullbackComp (a ≫ k) g).inv.app 𝓕 := by
-    rw [pullbackComp_assoc_app a k g 𝓕, Iso.inv_hom_id_app_assoc]
-  rw [← reassoc_of% h1]
-  simp
 
 /-! ### The composition isomorphism on global sections -/
 
@@ -122,10 +99,11 @@ theorem baseChangeSectionsIso_comp (A : Over W') :
         (baseChangeSectionsIso ((Scheme.Modules.pullback g).obj 𝓕) (Over.mk k) A).hom =
       (baseChangeSectionsIso 𝓕 (Over.mk (k ≫ g)) A).hom ≫
         (pullbackCompSectionsIso 𝓕 g k A).inv := by
-  have key := pullbackComp_inv_assoc_app A.hom k g 𝓕
   simp only [sectionsTopIso_hom, baseChangeSectionsIso_hom, Iso.app_hom,
     pullbackCompSectionsIso_inv, ← Scheme.Modules.Hom.comp_app]
-  exact congrArg (fun t => Scheme.Modules.Hom.app t ⊤) key
+  exact congrArg (Scheme.Modules.Hom.app · ⊤) (by
+    simpa [Scheme.Modules.pullbackCongr] using
+      NatTrans.congr_app (congrArg Iso.inv (Scheme.Modules.pullback_assoc A.hom k g)) 𝓕)
 
 end Comp
 

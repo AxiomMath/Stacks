@@ -186,7 +186,6 @@ abbrev ringStalkInvHom :
   (ringStalkEquiv f O y).symm
 
 section
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 /-- **The ring isomorphism on stalks carries a germ to the germ of the inverse-image section.**
 The germ at `f y` of a section `r` of `O` over `U` is sent to the germ at `y` of the image of
@@ -341,7 +340,6 @@ def inverseImageModuleStalkIso :
   (inverseImageStalkIso f O y).app M
 
 section
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable (U : Opens X) (hU : f y ∈ U) (s : M.val.obj (op U))
 
@@ -434,7 +432,6 @@ def inverseImageModuleStalkEquiv :=
     (inverseImageModuleStalkIso f O y M).symm
 
 section
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 /-- The semilinear equivalence carries the germ of a section `s` of `M` at `f y` to the germ at
 `y` of the inverse-image section of `s`. -/

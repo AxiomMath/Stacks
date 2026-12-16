@@ -206,10 +206,10 @@ theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
           MvPolynomial.monomial (Finsupp.single 0 m + Finsupp.single 1 n) c := by
         simp [equivMvPolynomial, ← C_mul_X_pow_eq_monomial, MvPolynomial.monomial_eq, mul_assoc]
       rw [hmon, MvPolynomial.coeff_monomial, coeff_monomial_apply]
-      by_cases hn : n = j
+      by_cases hn : j = n
       · subst hn
         rw [ite_eq_left rfl, coeff_monomial_apply]
-        by_cases hm : m = i
+        by_cases hm : i = m
         · simp [hm]
         · rw [ite_eq_right, ite_eq_right hm]
           intro h

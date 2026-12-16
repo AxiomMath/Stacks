@@ -906,7 +906,7 @@ theorem nonempty_etaleStalkEquivalence_zmodTwo :
           (GeometricPoint.ofAlgebraicClosure (ZMod 2)))) := by
   obtain ⟨B, -⟩ := exists_common_bigEtaleSite (fun i : PEmpty.{1} ↦ i.elim)
   have hK : B.Contains (Spec (.of (ZMod 2))) := B.contains_spec_of_mk_lt _
-    ((Cardinal.lt_aleph0_of_finite _).trans_le B.aleph0_lt_cutoff.le)
+    ((Cardinal.mk_lt_aleph0 _).trans_le B.aleph0_lt_cutoff.le)
   exact ⟨B, hK, ⟨etaleStalkEquivalence.{0, 0} B (ZMod 2) hK
     (GeometricPoint.ofAlgebraicClosure (ZMod 2))⟩⟩
 

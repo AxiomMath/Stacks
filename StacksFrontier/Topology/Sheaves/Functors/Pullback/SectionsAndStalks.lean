@@ -142,7 +142,7 @@ theorem germ_ambientSection (F : Y.Sheaf C) {U : Opens Y} {V : Opens X}
   have key := ConcreteCategory.congr_hom
     (Presheaf.germ_stalkPullbackHom C f F.presheaf x U (h hx)) s
   simp only [ConcreteCategory.comp_apply] at key
-  exact (congrArg _ (congrArg _ key.symm)).trans (ConcreteCategory.comp_apply _ _ _).symm
+  exact congrArg _ (congrArg _ key.symm)
 
 /-- Restricting a section of `F` to a smaller open of `Y` does not change the section it induces
 on an open of `X` lying inside both inverse images. -/

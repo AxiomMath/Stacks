@@ -330,7 +330,6 @@ open TopCat.Presheaf
 -- as in `StacksFrontier.AlgebraicGeometry.SheafifyStalk.Basic`: `TopCat.Presheaf.stalk` is a `def`,
 -- so the domain of the stalk comparison and the stalk functor applied to the inverse image are
 -- definitionally but not syntactically equal, and `rw` cannot see through that on its own.
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable {X Y : TopCat.{v}} (A : Type w) [Category.{v} A] {FA : A → A → Type*} {CA : A → Type v}
 variable [∀ P Q, FunLike (FA P Q) (CA P) (CA Q)] [ConcreteCategory.{v} A FA] [HasColimits A]

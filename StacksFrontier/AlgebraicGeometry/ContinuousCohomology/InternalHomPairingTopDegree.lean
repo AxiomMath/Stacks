@@ -253,7 +253,7 @@ instance (d : ℤ) : QuasiIso (underlyingTraceTargetι.{v, w} (Q := Q) d) := by
 
 /-- The abelian group underlying `ℚ/ℤ` is an injective object. -/
 instance injective_forgetAb_ratCircle : Injective ((forgetAb ℤ Q).obj (ratCircle.{v, w} Q)) :=
-  AddCommGrpCat.injective_of_divisible (ULift.{max v w} (AddCircle (1 : ℚ)))
+  AddCommGrpCat.injective_of_isDivisibleBy (ULift.{max v w} (AddCircle (1 : ℚ)))
 
 /-- **Base case of the derived Poincaré duality, abstractly**: for a pairing `P` into the trace
 target `T` of degree `d`, if the induced pairing `H^d(A) × H^0(E) → H^0(T[d]) = ℚ/ℤ` is perfect

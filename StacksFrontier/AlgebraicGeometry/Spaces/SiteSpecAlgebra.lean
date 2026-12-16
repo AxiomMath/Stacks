@@ -67,8 +67,8 @@ theorem quotientBaseMap_apply (b : B') :
   have h : (RingHom.quotientKerEquivOfSurjective hπ).symm (π.hom b) =
       Ideal.Quotient.mk _ b := by
     rw [RingEquiv.symm_apply_eq, RingHom.quotientKerEquivOfSurjective_apply_mk]
-  simp only [quotientBaseMap, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, h, Ideal.Quotient.lift_mk]
+  simp only [quotientBaseMap, RingHom.comp_apply, RingEquiv.coe_toRingHom, h,
+    Ideal.Quotient.lift_mk]
 
 /-- A ring map `A₀ → S₁ ⧸ J S₁` which is `B' → S₁ ⧸ J S₁` after `π` is `quotientBaseMap`. -/
 theorem eq_quotientBaseMap_of_comp (φ : A₀ →+* S₁ ⧸ (RingHom.ker π.hom).map (algebraMap B' S₁))

@@ -74,7 +74,7 @@ lemma srcCoeff_srcMono (g : Fin c → R) (e e' : Fin c →₀ ℕ) (m : R) :
   congr 1
   rw [show (MvPolynomial.monomial e') (1 : qrRbar g)
       = (MvPolynomial.basisMonomials (Fin c) (qrRbar g)) e' from rfl,
-    Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
+    Module.Basis.coord_apply, Module.Basis.repr_self_apply]
 
 /-- The zero multi-index has total degree `0`. -/
 lemma qrMdeg_zero : qrMdeg (0 : Fin c →₀ ℕ) = 0 := by simp [qrMdeg]

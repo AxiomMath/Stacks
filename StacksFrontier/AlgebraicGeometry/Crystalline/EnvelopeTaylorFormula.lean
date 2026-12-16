@@ -270,9 +270,8 @@ theorem taylorMonomial_envelopeTaylorVar (K : ι →₀ ℕ) :
 /-- **The Taylor coefficient `θ_K : E → E`**: the coefficient of the divided power monomial
 `t^{[K]}` in `σ(a)`, as an additive map. -/
 def presentationTaylorCoeff (K : ι →₀ ℕ) : E.object →+ E.object :=
-  (Finsupp.lapply (R := (E.object : Type u)) K).toAddMonoidHom.comp
-    ((envelopeTaylorBasis E).repr.toAddMonoidHom.comp
-      (envelopeTaylorMap E).toRingHom.toAddMonoidHom)
+  ((envelopeTaylorBasis E).coord K).toAddMonoidHom.comp
+    (envelopeTaylorMap E).toRingHom.toAddMonoidHom
 
 omit [DecidableEq ι] in
 /-- The Taylor coefficients of `a` are the coordinates of `σ(a)`. -/
@@ -423,17 +422,14 @@ private theorem taylorMonomial_taylorVar₂ (L : ι →₀ ℕ) :
 
 /-- The coordinate functional `z ↦ [t^{[K₀]} s^{[L₀]}] z` of `E⟨t⟩⟨s⟩`. -/
 private def taylorCoord₂ (K₀ L₀ : ι →₀ ℕ) : taylorRing₂ E →+ E.object :=
-  (Finsupp.lapply (R := (E.object : Type u)) K₀).toAddMonoidHom.comp
-    ((envelopeTaylorBasis E).repr.toAddMonoidHom.comp
-      ((Finsupp.lapply (R := (envelopeTaylorRing E : Type u)) L₀).toAddMonoidHom.comp
-        (taylorBasis₂ E).repr.toAddMonoidHom))
+  ((envelopeTaylorBasis E).coord K₀).toAddMonoidHom.comp ((taylorBasis₂ E).coord L₀).toAddMonoidHom
 
 /-- The coordinates of `c • b K` in a basis `b` are `c` at `K` and `0` elsewhere. -/
 private theorem basis_repr_smul_basis {R S κ : Type*} [DecidableEq κ] [Semiring R] [AddCommMonoid S]
     [Module R S]
     (b : Module.Basis κ R S) (c : R) (K K₀ : κ) :
     b.repr (c • b K) K₀ = if K = K₀ then c else 0 := by
-  rw [LinearEquiv.map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_apply]
+  rw [LinearEquiv.map_smul, smul_apply, Module.Basis.repr_self_apply]
   split_ifs <;> simp
 
 private theorem taylorCoord₂_apply (K₀ L₀ : ι →₀ ℕ) (x : envelopeTaylorRing E) (L : ι →₀ ℕ) :
@@ -590,7 +586,7 @@ theorem envelopeDelta_coord (i j : ι) :
         (envelopeTaylorVar_mem E j)]
   change (envelopeTaylorBasis E).repr (envelopeTaylorMap E (envelopeCoord E j))
     (Finsupp.single i 1) = _
-  rw [envelopeTaylorMap_coord, h0, h1, map_add, Finsupp.add_apply, envelopeTaylorBasis_repr_nu_mul,
+  rw [envelopeTaylorMap_coord, h0, h1, map_add, add_apply, envelopeTaylorBasis_repr_nu_mul,
     envelopeTaylorBasis_repr_nu_mul, ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero).symm,
     zero_add]
   by_cases hij : i = j

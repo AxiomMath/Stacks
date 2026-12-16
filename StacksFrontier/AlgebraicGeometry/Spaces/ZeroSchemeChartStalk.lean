@@ -100,7 +100,7 @@ theorem stalk_chartKer_zeroScheme_eq_span_germ (X : AlgebraicSpaces B S hS)
       ⟨⊤, isAffineOpen_top (chartScheme U)⟩ trivial, htop,
     definingIdealAt_zeroScheme_eq_span_generator_of_isInvertible B S hS X L hinv s U hU t l₀ hb]
   exact (Ideal.map_span ((chartScheme U).presheaf.germ ⊤ v trivial).hom
-    {l₀ (s.eval (op U))}).trans (by rw [Set.image_singleton]; rfl)
+    {l₀ (s.eval (op U))}).trans (congrArg Ideal.span Set.image_singleton)
 
 end AlgebraicGeometry.Space
 

@@ -98,9 +98,9 @@ public theorem isGorensteinRing_of_ringEquiv {R S : Type u} [CommRing R] [CommRi
   intro q hq
   let : q.IsPrime := hq
   exact isGorensteinLocalRing_of_ringEquiv
-    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (q.comap e))
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (q.comap (e : R →+* S)))
       (Localization.AtPrime q) e (e.map_primeCompl_comap_eq q)).symm
-    (hR (q.comap e))
+    (hR (q.comap (e : R →+* S)))
 
 end Dualizing
 

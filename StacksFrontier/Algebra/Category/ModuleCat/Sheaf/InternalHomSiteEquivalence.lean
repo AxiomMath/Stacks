@@ -33,8 +33,10 @@ is bijective on each such set of sections.
   comparison on sections over `W`, and the proof that it is a bijection.
 * `Stacks.SheafOfModules.InternalHom.siteEquivInternalHomHom`: the comparison, as a morphism of
   presheaves of modules on `C`.
-* `Stacks.SheafOfModules.InternalHom.psiOfIso`: when `φ` is invertible, the inverse structure map
-  it determines, so that a consumer need supply only `φ`.
+* `Stacks.SheafOfModules.InternalHom.inverseStructureMapOfIso`: when a structure map
+  `φ : S ⟶ e_* R` of sheaves of rings along an equivalence of sites is invertible, the inverse
+  structure map it determines; `Stacks.SheafOfModules.InternalHom.psiOfIso` is the same
+  construction for two ringed sites, so that a consumer need supply only `φ`.
 
 ## Main results
 
@@ -43,9 +45,11 @@ is bijective on each such set of sections.
 * `Stacks.SheafOfModules.InternalHom.siteEquivInternalHomIso_hom_app`: on sections it is
   restriction of a local morphism along the slice functor `C/W ⥤ D/e(W)`. This pins the
   isomorphism down, rather than merely asserting that some isomorphism exists.
-* `Stacks.SheafOfModules.InternalHom.psiOfIso_counit` and
-  `Stacks.SheafOfModules.InternalHom.psiOfIso_unit`: the two compatibilities for `psiOfIso`, the
-  second of them the triangle identity of the equivalence of sites.
+* `Stacks.SheafOfModules.InternalHom.pushforwardIdHom_comp_counit_eq_inverseStructureMapOfIso` and
+  `Stacks.SheafOfModules.InternalHom.comp_inverseStructureMapOfIso_unit`: the two compatibilities
+  of `SheafOfModules.pushforwardPushforwardEquivalence` for `inverseStructureMapOfIso`, the second
+  of them the triangle identity of the equivalence of sites; `psiOfIso_counit` and
+  `psiOfIso_unit` are them for `psiOfIso`.
 * `Stacks.SheafOfModules.InternalHom.siteEquivInternalHomIsoOfIso`: the transport, for an
   equivalence of sites together with an invertible structure map alone.
 
@@ -58,11 +62,13 @@ the other — there the comparison is along the slice projection `C/U ⥤ C`, wh
 equivalence, and here it is along an equivalence of sites, which need not be a localization.
 Nothing below therefore carries a `@[stacks]` attribute.
 
-The hypotheses are exactly the data of Mathlib's
-`SheafOfModules.pushforwardPushforwardEquivalence`, so that a consumer who already has such an
-equivalence — as `AlgebraicGeometry.Scheme.Modules.overEquiv` and
-`Stacks.SheafOfModules.InternalHom.sliceModulesEquiv` both are — can feed it in directly. Only `φ`
-enters the statement; `ψ` and the two compatibilities `H₁`, `H₂` are used
+The hypotheses are the data of Mathlib's `SheafOfModules.pushforwardPushforwardEquivalence`, in
+Mathlib's form (the two compatibilities are equations of morphisms of sheaves of rings through
+`SheafOfModules.pushforwardIdHom` and `SheafOfModules.pushforwardCompHom`), so that a consumer
+who already has such an equivalence — as `AlgebraicGeometry.Scheme.Modules.overEquiv` and
+`Stacks.SheafOfModules.InternalHom.sliceModulesEquiv` both are — can feed it in;
+`siteEquivModulesOver` reads them at the underlying object of a slice object. Only `φ` enters
+the statement; `ψ` and the two compatibilities `H₁`, `H₂` are used
 solely to know that the localized pushforward is fully faithful, which is what makes the
 comparison on sections bijective. A consumer who has `φ` and knows it invertible — the usual
 situation, since the two compatibilities force it — can use `siteEquivInternalHomIsoOfIso`
@@ -157,12 +163,16 @@ def siteEquivPsiOver (W : Y.C) :
   ⟨Functor.whiskerLeft (Over.forget (eqv.functor.obj W)).op ψ.hom⟩
 
 variable
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      _root_.SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- Sheaves of modules on the localization `D/e(W)` and on the localization `C/W` agree, along
 the equivalence of slices `C/W ≌ D/e(W)` induced by `e`. The two structure maps are `φ` and `ψ`
@@ -175,11 +185,11 @@ def siteEquivModulesOver (W : Y.C) :
   _root_.SheafOfModules.pushforwardPushforwardEquivalence (Over.postEquiv (X := W) eqv)
     (siteEquivPhiOver eqv φ W) (siteEquivPsiOver eqv ψ W)
     (by
-      ext T : 2
-      exact congrArg (fun t => NatTrans.app t (op T.unop.left)) H₁)
+      ext T : 3
+      exact NatTrans.congr_app (Sheaf.hom_ext_iff.mp H₁) (op T.unop.left))
     (by
-      ext T : 2
-      exact congrArg (fun t => NatTrans.app t (op T.unop.left)) H₂)
+      ext T : 3
+      exact NatTrans.congr_app (Sheaf.hom_ext_iff.mp H₂) (op T.unop.left))
 
 variable (A B : _root_.SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
@@ -322,6 +332,65 @@ namespace Stacks.SheafOfModules.InternalHom
 
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
+section General
+
+variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
+  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+  (eqv : C ≌ D) [eqv.functor.IsContinuous J K] [eqv.inverse.IsContinuous K J]
+  {S : Sheaf J RingCat.{w}} {R : Sheaf K RingCat.{w}}
+  (φ : S ⟶ (eqv.functor.sheafPushforwardContinuous RingCat.{w} J K).obj R)
+  [hφ : IsIso φ]
+
+/-- **The inverse structure map determined by an invertible `φ : S ⟶ e_* R`**: transport along
+the counit of the equivalence of sites, then invert `φ`.
+
+The two sites have independent object and morphism universes, and the sheaves of rings are bare
+sheaves rather than the structure sheaves of two ringed sites: the only universe the two sides
+must share is that of the sections, which `φ` relates. -/
+def inverseStructureMapOfIso :
+    R ⟶ (eqv.inverse.sheafPushforwardContinuous RingCat.{w} K J).obj S :=
+  ⟨Functor.whiskerRight (NatTrans.op eqv.counit) R.obj ≫
+    Functor.whiskerLeft eqv.inverse.op (inv φ.hom)⟩
+
+/-- The first compatibility of `φ` and `inverseStructureMapOfIso`, in the form of
+`SheafOfModules.pushforwardPushforwardEquivalence`: pushing `inverseStructureMapOfIso` forward
+along `e` and composing with `φ` recovers the counit. It holds because
+`inverseStructureMapOfIso` was defined by cancelling `φ` off it. -/
+theorem pushforwardIdHom_comp_counit_eq_inverseStructureMapOfIso :
+    haveI := Functor.isContinuous_comp eqv.inverse eqv.functor K J K
+    _root_.SheafOfModules.pushforwardIdHom R ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app R =
+      _root_.SheafOfModules.pushforwardCompHom (inverseStructureMapOfIso eqv φ) φ := by
+  ext W x
+  exact (ConcreteCategory.congr_hom
+    (NatTrans.congr_app (IsIso.inv_hom_id φ.hom) (eqv.inverse.op.obj W))
+    ((RingCat.Hom.hom (R.obj.map (eqv.counit.app W.unop).op)) x)).symm
+
+/-- The second compatibility of `φ` and `inverseStructureMapOfIso`, in the form of
+`SheafOfModules.pushforwardPushforwardEquivalence`: pushing `φ` forward along `e⁻¹` and
+composing with `inverseStructureMapOfIso` recovers the unit. Naturality of `φ⁻¹` turns it into
+the triangle identity `e(η_W) ≫ ε_{e(W)} = 𝟙` of the equivalence of sites. -/
+theorem comp_inverseStructureMapOfIso_unit :
+    haveI := Functor.isContinuous_comp eqv.functor eqv.inverse J K J
+    _root_.SheafOfModules.pushforwardCompHom φ (inverseStructureMapOfIso eqv φ) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app S =
+      _root_.SheafOfModules.pushforwardIdHom S := by
+  ext ⟨W⟩ : 3
+  have hn : (inv φ.hom).app (op (eqv.inverse.obj (eqv.functor.obj W))) ≫
+      S.obj.map (eqv.unit.app W).op =
+        R.obj.map (eqv.functor.map (eqv.unit.app W)).op ≫ (inv φ.hom).app (op W) :=
+    ((inv φ.hom).naturality (eqv.unit.app W).op).symm
+  have ht : eqv.functor.map (eqv.unit.app W) ≫ eqv.counit.app (eqv.functor.obj W) = 𝟙 _ :=
+    eqv.functor_unit_comp W
+  change (φ.hom.app (op W) ≫ R.obj.map (eqv.counit.app (eqv.functor.obj W)).op ≫
+      (inv φ.hom).app (op (eqv.inverse.obj (eqv.functor.obj W)))) ≫
+    S.obj.map (eqv.unit.app W).op = 𝟙 _
+  rw [Category.assoc, Category.assoc, hn, ← Category.assoc (R.obj.map _),
+    ← CategoryTheory.Functor.map_comp, ← op_comp, ht]
+  simp
+
+end General
+
 variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
   [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
   (φ : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
@@ -342,48 +411,28 @@ def psiOfIso : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
   ⟨Functor.whiskerRight (NatTrans.op eqv.counit) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj ≫
     Functor.whiskerLeft eqv.inverse.op (inv φ.hom)⟩
 
-/-- The first compatibility, for the inverse structure map built from an invertible `φ`: it
-holds because `psiOfIso` was defined by cancelling `φ` off it. -/
+/-- The first compatibility, for the inverse structure map built from an invertible `φ`, in the
+form of `SheafOfModules.pushforwardPushforwardEquivalence`: it is
+`pushforwardIdHom_comp_counit_eq_inverseStructureMapOfIso`. -/
 theorem psiOfIso_counit :
-    Functor.whiskerRight (NatTrans.op eqv.counit) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-      (psiOfIso eqv φ).hom ≫ eqv.inverse.op.whiskerLeft φ.hom := by
-  ext W x
-  exact (ConcreteCategory.congr_hom
-    (NatTrans.congr_app (IsIso.inv_hom_id φ.hom) (eqv.inverse.op.obj W))
-    ((RingCat.Hom.hom ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map
-      (eqv.counit.app W.unop).op)) x)).symm
+    haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      _root_.SheafOfModules.pushforwardCompHom (psiOfIso eqv φ) φ :=
+  pushforwardIdHom_comp_counit_eq_inverseStructureMapOfIso eqv φ
 
-/-- The second compatibility, for the inverse structure map built from an invertible `φ`. Since
-`φ` is invertible it suffices to check the identity after composing with `φ` again, and then
-naturality of `φ` turns the statement into the triangle identity
-`e(η_W) ≫ ε_{e(W)} = 𝟙` of the equivalence of sites. -/
+/-- The second compatibility, for the inverse structure map built from an invertible `φ`, in the
+form of `SheafOfModules.pushforwardPushforwardEquivalence`: it is
+`comp_inverseStructureMapOfIso_unit`, the triangle identity `e(η_W) ≫ ε_{e(W)} = 𝟙` of the
+equivalence of sites. -/
 theorem psiOfIso_unit :
-    φ.hom ≫ eqv.functor.op.whiskerLeft (psiOfIso eqv φ).hom ≫
-      Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-        𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj := by
-  ext W : 2
-  obtain ⟨W⟩ := W
-  have hn := φ.hom.naturality (eqv.unit.app W).op
-  dsimp only [Functor.id_obj, Functor.op_obj, unop_op, Functor.comp_obj, Functor.op_map] at hn
-  have hi : (inv φ.hom).app (op (eqv.inverse.obj (eqv.functor.obj W))) ≫
-      φ.hom.app (op (eqv.inverse.obj (eqv.functor.obj W))) = 𝟙 _ :=
-    (asIso φ.hom).inv_hom_id_app _
-  simp only [psiOfIso, NatTrans.comp_app, Functor.whiskerLeft_app,
-    Functor.whiskerRight_app, NatTrans.op_app, NatTrans.id_app, Category.assoc]
-  rw [← cancel_mono (φ.hom.app (op W))]
-  dsimp only [Functor.id_obj, Functor.op_obj, unop_op, Functor.comp_obj]
-  simp only [Category.assoc, Category.id_comp]
-  rw [hn, ← Category.assoc ((inv φ.hom).app _) (φ.hom.app _), hi, Category.id_comp]
-  change φ.hom.app (op W) ≫
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map
-        (eqv.counit.app (eqv.functor.obj W)).op ≫
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map (eqv.functor.map (eqv.unit.app W)).op =
-    φ.hom.app (op W)
-  have ht : eqv.functor.map (eqv.unit.app W) ≫ eqv.counit.app (eqv.functor.obj W) = 𝟙 _ :=
-    eqv.functor_unit_comp W
-  rw [← Functor.map_comp, ← op_comp, ht]
-  simp only [Functor.id_obj, Functor.op_obj, op_id, CategoryTheory.Functor.map_id]
-  exact Category.comp_id (φ.hom.app (op W))
+    haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    _root_.SheafOfModules.pushforwardCompHom φ (psiOfIso eqv φ) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      _root_.SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
+  comp_inverseStructureMapOfIso_unit eqv φ
 
 /-- **Internal Hom is invariant under an equivalence of sites with an invertible structure
 map.** This is `siteEquivInternalHomIso` with the inverse structure map and the two

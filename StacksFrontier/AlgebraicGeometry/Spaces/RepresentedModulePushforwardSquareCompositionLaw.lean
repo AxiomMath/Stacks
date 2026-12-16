@@ -145,7 +145,7 @@ theorem smallBaseChangeModulePushforwardFactoredCompIso_eq {X Y Z : AlgebraicSpa
       SheafOfModules.pushforwardComp.{u} (smallBaseChangeSharp B S hS g hg)
           (smallBaseChangeSharp B S hS f hf) ≪≫
         SheafOfModules.pushforwardCongr₂.{u}
-          (SheafOfModules.comparisonComp (smallBaseChangeSharp B S hS g hg)
+          (SheafOfModules.pushforwardCompHom (smallBaseChangeSharp B S hS g hg)
             (smallBaseChangeSharp B S hS f hf))
           (smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).symm
           (smallBaseChangeSharp_factoredCompInv B S hS f g fg hf hg hfg w) :=
@@ -199,7 +199,7 @@ theorem representedSquareThreeFactorIso_eq :
       SheafOfModules.pushforwardComp.{u} (representedEquivSharp B S hS T)
           (representedSchemeStructureMapRing B S hS g) ≪≫
         SheafOfModules.pushforwardCongr₂.{u}
-            (SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+            (SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
               (representedSchemeStructureMapRing B S hS g))
             (representedSmallEtaleBaseChangeIso B S hS g hg)
             (representedStructureMapRing_square B S hS g hg) ≪≫

@@ -248,7 +248,7 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
   let Vgens : Set P := {x | ∃ (t : T) (m : ℕ), 0 < m ∧
     x = dividedPowerPolynomialVariableMonomial B t m}
   let V : Ideal P := Ideal.span Vgens
-  let aug : P →+* B := (dividedPowerPolynomialAugmentation B T).toRingHom
+  let aug : P →+* B := dividedPowerPolynomialAugmentation B T
   have haugCoeff (a : B) : aug (algebraMap B P a) = a :=
     (dividedPowerPolynomialAugmentation B T).commutes a
   have haugDP (n : ℕ) (m : T →₀ B) (hn : n ≠ 0) :

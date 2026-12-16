@@ -273,7 +273,8 @@ theorem etale_baseChange_presentation {R S : Type*} [CommRing R] [CommRing S]
   let f := MvPolynomial.algebraTensorAlgEquiv R S (σ := Fin n)
   let e2 := Ideal.quotientEquivAlg
               (Ideal.map ((Algebra.TensorProduct.includeRight :
-                MvPolynomial (Fin n) R →ₐ[R] S ⊗[R] MvPolynomial (Fin n) R))
+                MvPolynomial (Fin n) R →ₐ[R] S ⊗[R] MvPolynomial (Fin n) R) :
+                MvPolynomial (Fin n) R →+* S ⊗[R] MvPolynomial (Fin n) R)
                 (Ideal.span (Set.range P)))
               (Ideal.span (Set.range (fun i => MvPolynomial.map (algebraMap R S) (P i))))
               f (span_range_map_eq_baseChange_span_range n P)

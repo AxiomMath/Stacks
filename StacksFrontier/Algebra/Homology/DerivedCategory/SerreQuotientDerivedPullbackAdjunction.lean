@@ -200,14 +200,6 @@ theorem hasPointwiseLeftDerivedFunctor_of_hasColocalizations {H : Type*} [Catego
 
 end Single
 
-/-- On the image of a morphism under the localization functor, the functor lifted through
-`CategoryTheory.Localization.Construction` acts as the functor it was lifted from, as an equality
-of arrows: the source and target agree only propositionally (`Localization.Construction.fac`). -/
-theorem constructionLift_map_Q {C D : Type*} [Category* C] [Category* D] {W : MorphismProperty C}
-    (G : C ⥤ D) (hG : W.IsInvertedBy G) {X Y : C} (f : X ⟶ Y) :
-    Arrow.mk ((Localization.Construction.lift G hG).map (W.Q.map f)) = Arrow.mk (G.map f) :=
-  congrArg (fun F => Arrow.mk (F.map f)) (Localization.Construction.fac G hG)
-
 section Pullback
 
 variable {A₁ : Type u₁} [Category.{v₁} A₁] [Abelian A₁] [HasDerivedCategory.{w₁} A₁]

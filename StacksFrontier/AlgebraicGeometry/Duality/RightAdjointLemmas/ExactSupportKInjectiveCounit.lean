@@ -104,7 +104,7 @@ private theorem qh_mapHomotopyCategoryFactors_comp_comparison_comp_counit
               ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.X))
                 (ComplexShape.up ℤ)).obj I)) := by
   rw [qh_map_mapHomotopyCategoryFactors_inv_app]
-  erw [CategoryTheory.Functor.map_id]
+  rw [CategoryTheory.Functor.map_id]
   exact (Category.id_comp _).trans
     (S.derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app _)
 

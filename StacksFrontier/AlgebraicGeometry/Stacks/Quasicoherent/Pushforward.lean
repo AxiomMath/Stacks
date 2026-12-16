@@ -10,9 +10,10 @@ Pushforward of sheaves of modules along a morphism of schemes is *strictly* func
 Scheme.Modules.pushforward b` are the same functor, and `Scheme.Modules.pushforward (𝟙 X)` is
 the identity functor, both on the nose. Consequently the comparison isomorphisms
 `Scheme.Modules.pushforwardId` and `Scheme.Modules.pushforwardComp` have identity components,
-and so does `Scheme.Modules.pushforwardCongr` applied to a reflexivity proof. This file records
-those identities, which turn a composite of coherence comparisons into a composite of
-identities.
+and `Scheme.Modules.pushforwardCongr` at a reflexivity proof is the identity (Mathlib's
+`Scheme.Modules.pushforwardCongr_refl`). This file records the identity components of the first
+two, which turn a composite of coherence comparisons into a composite of identities, and the
+component of `Scheme.Modules.pushforwardCongr` along an arbitrary equality.
 
 ## Main results
 
@@ -22,9 +23,8 @@ identities.
   an identity is the identity functor.
 * `Stacks.Modules.pushforward_comp_obj`, `Stacks.Modules.pushforward_comp_map`: pushforward
   along a composite is the composite of the pushforwards.
-* `Stacks.Modules.pushforwardId_inv_app`, `Stacks.Modules.pushforwardComp_hom_app`,
-  `Stacks.Modules.pushforwardCongr_rfl_inv_app`: the components of the three comparison
-  isomorphisms are identities.
+* `Stacks.Modules.pushforwardId_inv_app`, `Stacks.Modules.pushforwardComp_hom_app`: the
+  components of the two comparison isomorphisms are identities.
 * `Stacks.Modules.pushforwardCongr_inv_app`: the component of the comparison of pushforwards
   along *equal* morphisms is the transport along that equality.
 
@@ -38,7 +38,7 @@ composite of maps of sections: the evaluated forms have a source and a target th
 up to unfolding the identity or composite morphism of schemes, so rewriting with them produces
 a term whose type is correct only at full transparency.
 
-Everything except `pushforwardCongr_rfl_inv_app` holds by `rfl`. That one needs
+Everything except `pushforwardCongr_inv_app` holds by `rfl`. That one needs
 `CategoryTheory.Functor.map_id`, because the component of `pushforwardCongr` is the action of
 the module presheaf on an identity inclusion of opens rather than an identity.
 -/
@@ -91,16 +91,9 @@ the identity. -/
 public lemma pushforwardComp_hom_app (u : X ⟶ Y) (b : Y ⟶ Z) (M : X.Modules) :
     (Scheme.Modules.pushforwardComp u b).hom.app M = 𝟙 _ := rfl
 
-/-- The comparison of pushforwards along a morphism with itself is the identity. -/
-public lemma pushforwardCongr_rfl_inv_app (u : X ⟶ Y) (M : X.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : u = u)).inv.app M = 𝟙 _ := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  simp
-
 /-- The comparison of the pushforwards along two *equal* morphisms is the transport along that
-equality. The reflexivity case is `pushforwardCongr_rfl_inv_app`; this form is what a
-coherence computation needs when the equality of morphisms is itself derived. -/
+equality. The reflexivity case is Mathlib's `Scheme.Modules.pushforwardCongr_refl`; this form is
+what a coherence computation needs when the equality of morphisms is itself derived. -/
 public lemma pushforwardCongr_inv_app {u v : X ⟶ Y} (h : u = v) (M : X.Modules) :
     (Scheme.Modules.pushforwardCongr h).inv.app M = eqToHom (by rw [h]) := by
   subst h

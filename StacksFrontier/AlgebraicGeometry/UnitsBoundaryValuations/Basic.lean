@@ -134,13 +134,16 @@ theorem structMapOpen_eq_structMapLE (V : Y.Opens) :
 
 variable [IsAlgClosed k] [AlgebraicGeometry.IsProperVariety k g] [AlgebraicGeometry.IsNormal Y]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- On a normal proper variety over an algebraically closed field, a unit of the sections over a
 nonempty open subscheme has all its boundary orders zero exactly when it is a constant. -/
 theorem boundaryOrd_eq_zero_iff [IsLocallyNoetherian Y] (V : Y.Opens) [Nonempty V]
     (u : Γ(Y, V)ˣ) :
     boundaryOrd V u = 0 ↔ u ∈ (Units.map (structMapOpen k g V).toMonoidHom).range := by
   have : Nonempty (⊤ : Y.Opens) := ⟨⟨genericPoint Y, trivial⟩⟩
-  have : IsDomain Γ(Y, ⊤) := isDomain_globalSections (X := Y)
   have hgen : genericPoint Y ∈ V :=
     ((genericPoint_spec Y).mem_open_set_iff V.isOpen).mpr (by simpa using ‹Nonempty V›)
   have hres : ∀ a : Γ(Y, ⊤),

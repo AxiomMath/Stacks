@@ -58,6 +58,7 @@ theorem exists_invCap_capOnChow_fundamentalChowClass_eq_pointDifference (k : Typ
     have hE := IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k f hc
     rw [hD] at hE
     refine ⟨_, hE, ?_⟩
+    have := (‹IsCurve k f›).toIsVariety.toIsIntegral
     rw [curvePicardToChowZero_divisorPicardClass k f (IsCurve.topologicalKrullDim_eq_one (f := f)),
       cycleAssociatedToClosedSubscheme_vanishingIdeal_point k f y hy]
     rfl

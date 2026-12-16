@@ -90,6 +90,10 @@ local instance (priority := 3000) connectedSpace_geometricBaseChange_of_isCurve
 
 variable {X : Scheme.{u}} {n ℓ : ℕ}
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The coefficients of the characteristic polynomials of Frobenius of a representation
 `ρ : π₁(X) → GL_n(F_ℓ[[t]])` are algebraic: at every Frobenius element of `π₁(X)`, every
 coefficient of the characteristic polynomial of `ρ` is algebraic over `F_ℓ`. When `ρ` has an

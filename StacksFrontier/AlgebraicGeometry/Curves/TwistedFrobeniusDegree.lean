@@ -131,6 +131,10 @@ theorem isDominant_absoluteFrobenius_curve : IsDominant (absoluteFrobenius X p h
   rw [← relativeFrobenius_comp_fst_curve p pX hX hS]
   infer_instance
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 include pX in
 /-- **The absolute Frobenius of a smooth proper curve over a perfect field of characteristic `p`
 has degree `p`** ([Stacks, Tag 0CCF]). -/

@@ -207,7 +207,7 @@ theorem chartDiagramPullback_pow_mem_chartIdeal_pullbackIdealImage (n : ℕ)
       chartIdeal B S hS X (pullbackIdealImage B S hS g 𝓘) d.U := by
     rw [Ideal.map_le_iff_le_comap]
     exact fun _ hx => chartDiagramPullback_mem_chartIdeal_pullbackIdealImage B S hS g 𝓘 d hx
-  refine pow_le_pow_left' hle n ?_
+  refine pow_le_pow_left hle n ?_
   rw [← Ideal.map_pow]
   exact Ideal.mem_map_of_mem _ hr
 

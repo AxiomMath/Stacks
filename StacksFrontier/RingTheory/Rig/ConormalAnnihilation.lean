@@ -194,7 +194,8 @@ omit [IsNoetherianRing A] in
 transported along `Rig.zeroVarRingEquiv`. -/
 public theorem ker_zeroVarExtension :
     (zeroVarExtension T B hsurj).ker =
-      (RingHom.ker (algebraMap T.carrier B.carrier)).map (zeroVarRingEquiv T) := by
+      (RingHom.ker (algebraMap T.carrier B.carrier)).map
+        (RingHomClass.toRingHom (zeroVarRingEquiv T)) := by
   rw [← Ideal.comap_symm]
   exact Ideal.ext fun x ↦ Iff.rfl
 

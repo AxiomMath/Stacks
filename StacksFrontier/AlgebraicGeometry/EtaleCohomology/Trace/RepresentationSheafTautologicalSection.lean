@@ -128,7 +128,7 @@ abbrev representationSheafLift
 site, with the limits instance used by `AlgebraicGeometry.representationSheaf`. -/
 abbrev representationSheafEquiv :=
   @SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) 0} Λ) _
-    (Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, 0, max (u + 1) 0} Λ)
+    (ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) 0, 0} (R := Λ))
 
 /-- **The representing cover of `ℱ_ρ`, as an étale `X`-scheme of Mathlib's small étale site.** -/
 abbrev representationCover

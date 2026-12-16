@@ -329,20 +329,6 @@ end SpecGenerators
 
 /-! ### Finiteness of the first cohomology after an affine base change -/
 
-/-- Applying an isomorphism of modules and then its inverse is the identity. -/
-private theorem inv_hom_apply_hom {A : Type u} [Ring A] {M N : ModuleCat.{u} A} (e : M ≅ N)
-    (x : M) : e.inv.hom (e.hom.hom x) = x := by
-  change (e.hom ≫ e.inv).hom x = x
-  rw [e.hom_inv_id]
-  rfl
-
-/-- Applying the inverse of an isomorphism of modules and then the isomorphism is the identity. -/
-private theorem hom_inv_apply_inv {A : Type u} [Ring A] {M N : ModuleCat.{u} A} (e : M ≅ N)
-    (y : N) : e.hom.hom (e.inv.hom y) = y := by
-  change (e.inv ≫ e.hom).hom y = y
-  rw [e.inv_hom_id]
-  rfl
-
 section BaseChangeFinite
 
 open Stacks.Cohomology.AffineBase Stacks.Cohomology.AffineComparison
@@ -518,12 +504,12 @@ theorem moduleFinite_cohomologyOne_baseChange_of_isAffine {Z P : Scheme.{u}}
     intro z
     have hmem := mem_iSup_range_rightDerived_one_of_generatingSections _
       (baseChangeGeneratingSections φ sq) h₂ (Θ.hom.hom z)
-    have hz : Θ.inv.hom (Θ.hom.hom z) = z := inv_hom_apply_hom Θ z
+    have hz : Θ.inv.hom (Θ.hom.hom z) = z := ModuleCat.inv_hom_apply Θ z
     rw [← hz]
     refine Submodule.iSup_induction _ (motive := fun y => (Θ.inv.hom y : MB) ∈ Sp) hmem ?_ ?_ ?_
     · rintro (b : B) y ⟨x, rfl⟩
       have hbs := cohomologyIsoPushforward_baseSmul (Y := Over.mk h) g' O' 1 b (fz x)
-      have hz' : Θ.hom.hom (fz x) = (H.map c).hom x := hom_inv_apply_inv Θ _
+      have hz' : Θ.hom.hom (fz x) = (H.map c).hom x := ModuleCat.hom_inv_apply Θ _
       have e0 : (((Scheme.Modules.pushforward g').obj (Scheme.unitModule P)).unitHomEquiv.symm
           ((baseChangeGeneratingSections φ sq).s b)) = pushforwardMulMap g' h b :=
         Equiv.symm_apply_apply _ _
@@ -540,7 +526,7 @@ theorem moduleFinite_cohomologyOne_baseChange_of_isAffine {Z P : Scheme.{u}}
             ((baseChangeGeneratingSections φ sq).s b))).hom x)
           = ρB b • fz x := by
         rw [key]
-        exact inv_hom_apply_hom Θ _
+        exact ModuleCat.inv_hom_apply Θ _
       change Θ.inv.hom _ ∈ Sp
       rw [key2]
       exact Sp.smul_mem b (claim1 x)
@@ -600,7 +586,7 @@ theorem moduleFinite_cohomologyOne_of_isClosedImmersion {X P Y : Scheme.{u}} (k 
   refine ⟨x, ?_⟩
   change Θ.inv.hom ((H.map u).hom x) = z
   rw [hx]
-  exact inv_hom_apply_hom Θ z
+  exact ModuleCat.inv_hom_apply Θ z
 
 end ClosedSubscheme
 

@@ -64,10 +64,8 @@ universe u v w w' r
 namespace Stacks.Cech.CupProduct
 
 attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  HomologicalComplex₂.totalFunctor
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.evalOp
+    HomologicalComplex₂.totalFunctor CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
 
 open scoped TensorProduct
 

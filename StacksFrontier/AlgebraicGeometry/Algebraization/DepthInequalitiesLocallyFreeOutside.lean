@@ -352,7 +352,7 @@ private theorem isLocalizationAtPrimeQuotient {B : Type*} [CommRing B]
       simpa [Ideal.mem_comap, hzz] using hmem
     · intro hx
       exact ⟨y, by subst hqbar; exact hx, rfl⟩
-  have h := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have h := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
     (M := n.primeCompl) (S := Bq) J
   rwa [hsub] at h
 

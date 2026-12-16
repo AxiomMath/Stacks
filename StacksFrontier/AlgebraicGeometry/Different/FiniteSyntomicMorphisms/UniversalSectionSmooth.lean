@@ -312,7 +312,8 @@ private theorem Spec.isNilpotent_ker_map_appTop {B' B : CommRingCat.{u}} {φ : B
       Ideal.map (Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv.symm (RingHom.ker φ.hom) := by
     rw [Ideal.map_symm]
     ext x
-    rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker, Spec.map_appTop_hom_apply,
+    rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.coe_coe, RingHom.mem_ker,
+      Spec.map_appTop_hom_apply,
       map_eq_zero_iff _ (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.injective]
   refine ⟨2, ?_⟩
   rw [hker, ← Ideal.map_pow, hφ, Ideal.map_bot]

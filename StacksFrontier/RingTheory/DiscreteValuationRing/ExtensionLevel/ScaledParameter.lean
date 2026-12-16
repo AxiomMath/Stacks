@@ -63,14 +63,14 @@ private theorem exists_add_pow_sub_no_pow_related_coefficients
       simp only [Q, Polynomial.monomial_pow, Nat.mul_comm i (p ^ r), ← hjr]
       ring
     have hQcoeff : ∀ k, Q.coeff k = P.coeff k -
-        (if i = k then P.coeff i else 0) +
-          (if j = k then P.coeff i ^ (p ^ r) else 0) := by
+        (if k = i then P.coeff i else 0) +
+          (if k = j then P.coeff i ^ (p ^ r) else 0) := by
       intro k
       simp only [Q, Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_monomial_apply]
     have hQsame : ∀ k, P.coeff k ∈ S → Q.coeff k = P.coeff k := by
       intro k hk
-      have hik : i ≠ k := by rintro rfl; exact hi hk
-      have hjk : j ≠ k := by rintro rfl; exact hj hk
+      have hik : k ≠ i := by rintro rfl; exact hi hk
+      have hjk : k ≠ j := by rintro rfl; exact hj hk
       rw [hQcoeff, ite_eq_right hik, ite_eq_right hjk, sub_zero, add_zero]
     have hQzero : Q.coeff 0 ∈ S := by rw [hQsame 0 hzero]; exact hzero
     have hQbad : bad Q ⊆ (bad P).erase i := by
@@ -79,7 +79,7 @@ private theorem exists_add_pow_sub_no_pow_related_coefficients
       have hik : k ≠ i := by
         rintro rfl
         apply hkQ
-        rw [hQcoeff, ite_eq_left rfl, ite_eq_right hij.ne', sub_self, add_zero]
+        rw [hQcoeff, ite_eq_left rfl, ite_eq_right hij.ne, sub_self, add_zero]
         exact S.zero_mem
       refine Finset.mem_erase.mpr ⟨hik, (hmem P k).mpr ?_⟩
       intro hkP
@@ -543,7 +543,7 @@ theorem natDegree_and_coeff_sum_monomial_of_unique_max
     rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single j]
     · exact Polynomial.coeff_monomial_same _ _
     · intro i hi hij
-      rw [Polynomial.coeff_monomial_apply, ite_eq_right (hd i hi hij).ne]
+      rw [Polynomial.coeff_monomial_apply, ite_eq_right (hd i hi hij).ne']
     · exact fun h => (h hj).elim
   refine ⟨le_antisymm ?_ (Polynomial.le_natDegree_of_ne_zero (hc ▸ ha)), hc⟩
   apply Polynomial.natDegree_sum_le_of_forall_le

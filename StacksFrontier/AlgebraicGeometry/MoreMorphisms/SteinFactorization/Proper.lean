@@ -18,10 +18,10 @@ its first factor is again proper.
 ## Implementation notes
 
 The factorization itself and the integrality of its second factor are not restated for a proper
-morphism: a proper morphism is quasi-compact and quasi-separated, so
+morphism: a proper morphism is quasi-compact and quasi-separated, so Mathlib's
 `AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization` and
-`Stacks.SteinFactorization.isIntegralHom_fromNormalization` already apply to it, and they carry
-the corresponding clauses of [Stacks Project, Tag 03H2].
+`AlgebraicGeometry.Scheme.Hom.instIsIntegralHomFromNormalization` already apply to it, and they
+carry the corresponding clauses of [Stacks Project, Tag 03H2].
 
 ## References
 

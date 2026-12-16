@@ -307,7 +307,7 @@ private theorem finite_of_finite_inter_compl_mem_ultrafilter {supportSet : Set �
   obtain ⟨leftSupport, rightSupport, hUnion, hDisjoint, hCard⟩ :=
     Set.Infinite.exists_union_disjoint_cardinal_eq_of_infinite hTinf
   have hiff : leftSupport.Finite ↔ rightSupport.Finite := by
-    rw [← Cardinal.lt_aleph0_iff_set_finite, ← Cardinal.lt_aleph0_iff_set_finite, hCard]
+    rw [← Cardinal.mk_set_lt_aleph0_iff, ← Cardinal.mk_set_lt_aleph0_iff, hCard]
   have hT₁inf : leftSupport.Infinite := by
     by_contra h
     exact hTinf (hUnion ▸ (Set.not_infinite.mp h).union (hiff.mp (Set.not_infinite.mp h)))

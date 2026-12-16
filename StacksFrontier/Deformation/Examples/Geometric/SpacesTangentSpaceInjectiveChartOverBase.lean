@@ -65,14 +65,12 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for products of presheaves of sets times out
 /-- Products of presheaves of sets, supplied directly: instance search for them times out. -/
 local instance (priority := high) hasProducts_presheaf_SpacesTangentSpaceInjectiveChartOverBase
     (C : Type*) [Category C] : HasProducts.{0} (C ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for finite limits of sheaves of sets times out
 /-- Finite limits of sheaves of sets, supplied directly: instance search for them times out. -/
 local instance (priority := high) hasFiniteLimits_sheaf_SpacesTangentSpaceInjectiveChartOverBase
@@ -80,7 +78,6 @@ local instance (priority := high) hasFiniteLimits_sheaf_SpacesTangentSpaceInject
     HasFiniteLimits (Sheaf J (Type u)) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- the `inferInstance` search for the terminal sheaf of sets times out
 /-- The terminal sheaf of sets, supplied directly: instance search for it times out. -/
 local instance (priority := high) hasTerminal_sheaf_SpacesTangentSpaceInjectiveChartOverBase

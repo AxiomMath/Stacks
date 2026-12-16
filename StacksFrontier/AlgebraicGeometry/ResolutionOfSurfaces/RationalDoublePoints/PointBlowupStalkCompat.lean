@@ -134,7 +134,7 @@ theorem isIso_residueFieldMap_and_map_maximalIdeal_of_compat {Z Y : Scheme.{u}} 
         fun _ => Ideal.comap_map_of_bijective _ α.bijective
     apply hinj
     rw [hm, Ideal.map_map, Ideal.map_map, hασ, hmap, Ideal.map_span, Set.image_singleton,
-      RingEquiv.coe_toRingHom, hc, RingEquiv.symm_apply_apply]
+      RingHom.coe_coe, hc, RingEquiv.symm_apply_apply]
 
 end AlgebraicGeometry
 

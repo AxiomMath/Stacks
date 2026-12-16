@@ -137,7 +137,7 @@ public def nodalEliminateEquiv : nodalQuotient R ≃ₐ[R] MvPolynomial (Fin 2) 
       apply Ideal.Quotient.algHom_ext
       apply MvPolynomial.algHom_ext
       intro i
-      fin_cases i <;> simp [Ideal.Quotient.mkₐ_eq_mk, mk_X_two])
+      fin_cases i <;> simp [mk_X_two])
 
 /-- The isomorphism `nodalEliminateEquiv` acts as the algebra map `nodalEliminate`. -/
 @[simp] public theorem nodalEliminateEquiv_apply (x : nodalQuotient R) :
@@ -150,7 +150,7 @@ public theorem nodalEliminateEquiv_comp_nodalParam :
     (nodalEliminateEquiv R).toAlgHom.comp (nodalParam R) =
       Polynomial.aeval (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) R) := by
   apply Polynomial.algHom_ext
-  simp [nodalParam, Ideal.Quotient.mkₐ_eq_mk]
+  simp [nodalParam]
 
 /-! ### The scheme-level comparison -/
 

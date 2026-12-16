@@ -96,11 +96,11 @@ private theorem isMaximalCohenMacaulay_localizationAtPrime_iff (k S K : Type*) [
   set Q : Ideal (q.Fiber (K ⊗[k] S)) :=
     ((PrimeSpectrum.primesOverOrderIsoFiber S (K ⊗[k] S) q)
       ⟨qK, inferInstance, inferInstance⟩).asIdeal with hQdef
-  have hQ : Q.comap (Algebra.TensorProduct.includeRight :
-      (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S)) = qK := by
+  have hQ : Q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight :
+      (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S))) = qK := by
     rw [hQdef, ← PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply, OrderIso.symm_apply_apply]
-  set P := Q.comap (Algebra.TensorProduct.includeRight :
-    (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S)) with hPdef
+  set P := Q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight :
+    (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S))) with hPdef
   have e2 := Localization.localAlgEquiv (R := S) P qK
     (AlgEquiv.refl : (K ⊗[k] S) ≃ₐ[S] (K ⊗[k] S)) (by rw [hQ]; ext x; simp)
   have e1 := Ideal.Fiber.algEquivAux₂ q Q

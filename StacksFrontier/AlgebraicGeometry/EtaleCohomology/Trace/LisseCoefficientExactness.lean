@@ -48,7 +48,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.ConstantSheaf
 universe u
 
 attribute [local instance] discreteForget₂AddCommGrpCat
-  Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+  ModuleCat.hasLimitsOfSize
 
 open scoped Stacks.DiscreteModuleTopology
 

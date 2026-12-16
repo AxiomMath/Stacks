@@ -128,7 +128,7 @@ theorem coeff_coeffEmbedding_mul (a : A) (y : EvenVariableAlgebra A) (n : ℕ) :
           = monomial k (a * b) + coeffEmbedding a * y := by
         rw [mul_add, coeffEmbedding_apply, monomial_mul_monomial]
         simp
-      rw [hstep, coeff_add, Finsupp.add_apply, hy, coeff_add, Finsupp.add_apply,
+      rw [hstep, coeff_add, _root_.add_apply, hy, coeff_add, _root_.add_apply,
         coeff_monomial, coeff_monomial, mul_add]
       congr 1
       rw [Finsupp.single_apply, Finsupp.single_apply]
@@ -205,7 +205,7 @@ theorem coeff_evenPolynomialDifferential_monomial (𝒜 : ℕ → Submodule R A)
       simp
   · obtain ⟨j, rfl⟩ : ∃ j : ℕ, k = j + 1 := ⟨k - 1, by omega⟩
     rw [ite_eq_right (Nat.succ_ne_zero j), Nat.add_sub_cancel, EvenVariableAlgebra.coeff_add,
-      Finsupp.add_apply]
+      _root_.add_apply]
     by_cases hn : j + 1 = n
     · subst hn
       rw [hsame, hne j (j + 1) (signRingHom 𝒜 1 a * c) (by omega), hsame,
@@ -230,7 +230,7 @@ theorem coeff_evenPolynomialDifferential (𝒜 : ℕ → Submodule R A) [GradedA
   | zero => simp
   | add k a y hy =>
       rw [map_add]
-      simp only [EvenVariableAlgebra.coeff_add, Finsupp.add_apply, map_add, add_mul]
+      simp only [EvenVariableAlgebra.coeff_add, _root_.add_apply, map_add, add_mul]
       rw [coeff_evenPolynomialDifferential_monomial 𝒜 dA c k n a, hy]
       abel
 

@@ -151,7 +151,7 @@ theorem coeff_one_formLift [Fintype H] {A : Type} [CommRing A] {I : Type w} [Add
     (hc : ∀ (a : A) (x : I), c (single (1 : H) a • x) = a * c x) (x : I) :
     (formLift c hc x).coeff 1 = c x := by
   classical
-  rw [formLift_apply, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+  rw [formLift_apply, MonoidAlgebra.coeff_sum, sum_apply,
     Finset.sum_eq_single (1 : H)]
   · simp [← MonoidAlgebra.one_def]
   · intro h _ hh
@@ -198,19 +198,19 @@ theorem projective_of_injective_zmod [Finite H] [NeZero n] (I : Type w) [AddComm
     { toFun := σf
       map_add' := fun x y => by
         ext s
-        rw [Finsupp.add_apply, hσf, hσf, hσf, map_add]
+        rw [add_apply, hσf, hσf, hσf, map_add]
       map_smul' := fun r x => by
         ext s
-        rw [Finsupp.smul_apply, hσf, hσf, map_smul, RingHom.id_apply] }
+        rw [_root_.smul_apply, hσf, hσf, map_smul, RingHom.id_apply] }
   have hσ : Function.Injective σ := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
     refine b.repr.injective (Finsupp.ext fun s => ?_)
     have := congrArg (fun f : S →₀ R => (f s).coeff 1) hx
-    simp only [Finsupp.zero_apply, coeff_zero] at this
+    simp only [zero_apply, coeff_zero] at this
     change (σf x s).coeff 1 = 0 at this
     rw [hσf, coeff_one_formLift, hcs] at this
-    rw [this, map_zero, Finsupp.zero_apply]
+    rw [this, map_zero, zero_apply]
   obtain ⟨ρ, hρ⟩ := Module.Injective.extension_property R I I (S →₀ R) σ hσ LinearMap.id
   exact Module.Projective.of_split σ ρ hρ
 

@@ -586,7 +586,7 @@ theorem hasSmallAffineNhdsBasis_of_finite {X : Scheme.{u}} {x : X}
     (h𝒰 : ∀ U : OpenNhds x, ∃ W ∈ 𝒰, W.obj ≤ U) :
     HasSmallAffineNhdsBasis B X x :=
   hasSmallAffineNhdsBasis_of_set B 𝒰
-    ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff_cof) h𝒰
+    ((Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff_cof) h𝒰
 
 /-! ### The presentation -/
 

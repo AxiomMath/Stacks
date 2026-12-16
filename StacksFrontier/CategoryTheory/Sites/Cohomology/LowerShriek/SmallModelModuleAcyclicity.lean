@@ -199,7 +199,7 @@ def sourceModulesEquivalence :
       (CategoryTheory.Equivalence.refl (C := SmallModel.{w} C))
       (modelRingIso J K f O).inv (modelRingIso J K f O).hom
       (by
-        ext X : 2
+        ext X : 3
         change (Stacks.SheafOfModules.reindexRing (topology.{w} J) (equivalence.{w} (C := C))
             (inverseImageRing J K f (targetRing K O))).obj.map (𝟙 X) =
           (targetRing K O).obj.map ((modelFunctorIso f).inv.app X.unop).op ≫
@@ -208,7 +208,7 @@ def sourceModulesEquivalence :
           CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
         rfl)
       (by
-        ext X : 2
+        ext X : 3
         change (targetRing K O).obj.map ((modelFunctorIso f).hom.app X.unop).op ≫
             (targetRing K O).obj.map ((modelFunctorIso f).inv.app X.unop).op ≫
             (inverseImageRing (topology.{w} J) (topology.{w} K) (modelFunctor f)

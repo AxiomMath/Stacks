@@ -49,7 +49,7 @@ universe t u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- The forgetful functor from modules to types preserves filtered colimits. -/
 theorem forget_moduleCat_preservesFilteredColimits (Λ : Type r) [Ring Λ] :

@@ -510,7 +510,7 @@ def spacesEtaleModelChartModulesRestrictionIso (Z : AlgebraicSpaces B S hS) :
     Functor.isoWhiskerLeft _ (spacesEtaleModelChartRestrictScalarsIso B S hS Z).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (SheafOfModules.pushforwardComp _ _ ≪≫
-      SheafOfModules.pushforwardCongr (Category.comp_id _)) _
+      SheafOfModules.pushforwardCongr (by ext : 3; exact Category.comp_id _)) _
 
 /-- `AlgebraicGeometry.Space.spacesEtaleModelChartModules` is the functor of
 `AlgebraicGeometry.Space.spacesEtaleModelModulesEquiv`. -/

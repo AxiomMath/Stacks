@@ -141,7 +141,7 @@ end Perfect
 
 section Dual
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
@@ -193,7 +193,6 @@ public theorem charpoly_contragredient_integralModel [CompactSpace (EtaleFundame
 
 variable {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- instance search through the étale sheaf categories of `ZMod (ℓ ^ (n + 1))`-modules is heavy
 /-- **The geometric Frobenius at a closed point `y` acts on the stalks of `ℱ_{ρ₀^∨}` and of
 `ℱ_{ρ^∨}` with the same characteristic polynomial**, that of `ρ^∨(F_y)`. -/

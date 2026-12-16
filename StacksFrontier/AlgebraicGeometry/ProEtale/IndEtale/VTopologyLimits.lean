@@ -301,7 +301,7 @@ private lemma torsionIdeal_map_le
   intro element hmem
   obtain ⟨scalar, hscalar, heq⟩ := mem_torsionIdeal.mp hmem
   exact mem_torsionIdeal.mpr
-    ⟨scalar, hscalar, by simpa only [map_smul, map_zero] using congrArg map heq⟩
+    ⟨scalar, hscalar, by simpa only [RingHom.coe_coe, map_smul, map_zero] using congrArg map heq⟩
 
 /-- The endofunctor of algebras over a domain which quotients out torsion. -/
 private noncomputable def torsionQuotientFunctor (R : Type*)

@@ -218,11 +218,6 @@ theorem map_comp_homComparison_of_models'
   · rw [hnat₂, key₂ _ _ _ _ _ hσ₂, hev₂]
   · exact hκ₂ _ _
 
-/-- An `eqToHom` is invertible. -/
-private instance isIso_eqToHom' {C : Type*} [Category C] {A B : C} (e : A = B) :
-    IsIso (eqToHom e) :=
-  ⟨⟨eqToHom e.symm, by simp, by simp⟩⟩
-
 /-- A morphism `g` with `f ≫ g` invertible and `f` invertible is invertible. -/
 private lemma isIso_of_comp_eq {C : Type*} [Category C] {A X W : C} (f : A ⟶ X) (g : X ⟶ W)
     (k : A ⟶ W) [IsIso f] [IsIso k] (h : f ≫ g = k) : IsIso g := by

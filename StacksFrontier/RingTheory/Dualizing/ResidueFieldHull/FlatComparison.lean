@@ -245,7 +245,7 @@ public theorem exists_iso_injectiveHull_residueField
       have hpow : Ipow.map f ≤ (maximalIdeal S) ^ (n + 1) := by
         change ((maximalIdeal R) ^ (n + 1)).map f ≤ (maximalIdeal S) ^ (n + 1)
         rw [Ideal.map_pow]
-        exact pow_le_pow_left' hJle (n + 1)
+        exact pow_le_pow_left hJle (n + 1)
       apply hpow
       simpa only [neg_sub] using
         (Ipow.map f).neg_mem (Ideal.Quotient.eq.mp hquotEq)

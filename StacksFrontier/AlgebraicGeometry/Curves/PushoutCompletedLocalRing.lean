@@ -169,10 +169,10 @@ private lemma adicCompletionRingHom_ext
     simp [T, AdicCompletion.eval, AdicCompletion.algebraMap_apply]
   have hJf : Ideal.map f ((IsLocalRing.maximalIdeal T) ^ n) ≤ J ^ n := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' hf n
+    exact pow_le_pow_left hf n
   have hJg : Ideal.map g ((IsLocalRing.maximalIdeal T) ^ n) ≤ J ^ n := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' hg n
+    exact pow_le_pow_left hg n
   have hfx : f (AdicCompletion.mk (IsLocalRing.maximalIdeal A) A c) -
       f (algebraMap A T (c n)) ∈ J ^ n := by
     rw [← map_sub]
@@ -297,8 +297,8 @@ private lemma tensor_completion_bijective_of_annihilated
 /-- A prime ideal of a ring isomorphic to a field is zero. -/
 private lemma eq_bot_of_ringEquiv_field {B K : Type u} [CommRing B] [Field K] (η : B ≃+* K)
     (I : Ideal B) [I.IsPrime] : I = ⊥ :=
-  (Ideal.map_eq_bot_iff_of_injective η.injective).mp
-    (Ideal.eq_bot_of_prime (I.map η) (h := Ideal.map_isPrime_of_equiv η))
+  (Ideal.map_eq_bot_iff_of_injective (f := (η : B →+* K)) η.injective).mp
+    (Ideal.eq_bot_of_prime (I.map (η : B →+* K)) (h := Ideal.map_isPrime_of_equiv η))
 
 /-- Moving a scalar of `R` across a tensor product with an `R`-algebra. -/
 private lemma tmul_algebraMap_eq_smul_tmul_one {R T A : Type u} [CommRing R] [CommRing T]
@@ -962,7 +962,7 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
     rw [← hkerβ']
     change (Ideal.comap β' (⊥ : Ideal k')).IsPrime
     let : (⊥ : Ideal k').IsPrime := inferInstance
-    exact Ideal.comap_isPrime β' (⊥ : Ideal k')
+    exact Ideal.comap_isPrime (⊥ : Ideal k') β'
   let : p.IsPrime := hp
   have : p.IsMaximal := by
     rw [← hkerβ']
@@ -994,7 +994,7 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
         let : q.asIdeal.IsPrime := q.isPrime
         have hγq : Ideal.comap γ q.asIdeal = ⊥ :=
           eq_bot_of_ringEquiv_field eB.commRingCatIsoToRingEquiv _
-        refine ⟨Ideal.comap_isPrime δ q.asIdeal, ⟨?_⟩⟩
+        refine ⟨Ideal.comap_isPrime q.asIdeal δ, ⟨?_⟩⟩
         change p = Ideal.comap α (Ideal.comap δ q.asIdeal)
         rw [Ideal.comap_comap α δ]
         rw [← hcomp]

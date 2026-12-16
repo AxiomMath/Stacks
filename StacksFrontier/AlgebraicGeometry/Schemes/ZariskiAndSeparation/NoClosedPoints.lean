@@ -130,7 +130,7 @@ private theorem leadingIndex_add {g h : LexIntegerGroup} (hg : 0 < g) (hh : 0 < 
       · rw [min_eq_right ho]
         exact add_pos_of_nonneg_of_pos (ofLex_nonneg_of_le_leadingIndex hg ho)
           (leadingIndex_spec h hh).2
-    simpa [Finsupp.coe_add] using hsum
+    simpa [FunLike.coe_add] using hsum
 
 private theorem leadingIndex_le_of_le {g h : LexIntegerGroup} (hg : 0 < g) (hh : 0 < h)
     (hgh : g ≤ h) : leadingIndex h hh ≤ leadingIndex g hg := by

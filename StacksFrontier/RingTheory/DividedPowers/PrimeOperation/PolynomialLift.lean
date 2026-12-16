@@ -104,8 +104,8 @@ private noncomputable def primeGammaPolynomialEval {A : Type*} [CommRing A] {I :
       rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
       apply Finset.prod_congr rfl
       intro i hi
-      simp only [Finsupp.add_apply]
-      simpa [Finsupp.add_apply] using
+      simp only [add_apply]
+      simpa [add_apply] using
         (primeGamma_mul_dpow p hp hA δ factorial_mul (e i) (f i) (x i)).symm
     have hb (e : Fin 2 →₀ ℕ) :
         b e = dividedPowerPolynomialMonomial A e := by

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Opposites
 public import StacksFrontier.CategoryTheory.EssentiallyConstant.Transport
-import StacksCore.Tactic.EgaSgaAttribute
+import StacksCore.Tactic.StacksAttribute
 
 /-! # Essentially constant systems: composition, (co)limits, and a product index category
 
@@ -123,10 +123,10 @@ theorem of_comp_prod_snd {M : J ⥤ C}
 
 end CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantInd
 
-/-- The product of two filtered categories is filtered. -/
-@[stacks 0A2C, sga "4 I 8.5.4"]
-theorem isFiltered_prod [IsFiltered I] [IsFiltered J] : IsFiltered (I × J) :=
-  inferInstance
+-- The product of two filtered categories is filtered: Mathlib's instance
+-- `CategoryTheory.instIsFilteredProd`, on which SGA 4 I 8.5.4 is registered in
+-- `StacksFrontier.EgaSgaIndex.SGA4.ExposeI`.
+add_to_stacks 0A2C CategoryTheory.instIsFilteredProd
 
 variable (I)
 

@@ -99,9 +99,10 @@ step.
 
 **Overlap with `StacksFrontier.Topology.Sheaves.Modules.Colimits`, and why it is not removed
 here.**  That file already has `AlgebraicGeometry.SheafOfModules.stalkObj`, `stalkMap`,
-`stalkFunctor` and `germ_hom_smul`, so `stalkObj`, `stalkMapLinear`, `modulesStalkFunctor` and
-`germ_smul'` below are a second copy of that material — but over the *other* stalk.  Its
-functor is valued in `ModuleCat (TopCat.Presheaf.stalk (C := RingCat) O.obj x)`, the
+`stalkFunctor` and `germ_hom_smul`, so `stalkObj`, `stalkMapLinear` and `modulesStalkFunctor`
+below, with Mathlib's `PresheafOfModules.germ_smul` in the role of `germ_hom_smul`, are a second
+copy of that material — but over the *other* stalk.  Its functor is valued in
+`ModuleCat (TopCat.Presheaf.stalk (C := RingCat) O.obj x)`, the
 `RingCat`-valued stalk of the ring sheaf; this one is valued in `ModuleCat ↑(R.stalk x)`, the
 `CommRingCat`-valued stalk.  The distinction is load-bearing and not cosmetic:
 `ModuleCat.extendScalars` exists only for commutative rings, and
@@ -197,13 +198,6 @@ noncomputable def skyPresheaf {x : X} (A : ModuleCat.{u} (R.stalk x)) :
 noncomputable abbrev stalkObj (M : PresheafOfModules.{u} (ringCat R)) (x : X) :
     ModuleCat.{u} ↑(R.stalk x) :=
   ModuleCat.of _ ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x)
-
-/-- Mathlib's `PresheafOfModules.germ_smul` in the spelling `.hom` produces. -/
-lemma germ_smul' (M : PresheafOfModules.{u} (ringCat R)) (x : X) (U : Opens X) (hx : x ∈ U)
-    (r : ↑(R.obj (op U))) (m : ↑(M.obj (op U))) :
-    (TopCat.Presheaf.germ M.presheaf U x hx).hom (r • m)
-      = (R.germ U x hx).hom r • (TopCat.Presheaf.germ M.presheaf U x hx).hom m :=
-  PresheafOfModules.germ_smul M x U hx r m
 
 variable {M N : PresheafOfModules.{u} (ringCat R)}
 

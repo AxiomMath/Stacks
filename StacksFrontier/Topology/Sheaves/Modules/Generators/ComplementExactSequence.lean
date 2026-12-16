@@ -137,7 +137,6 @@ private lemma pullbackPushforwardAdjunction_unit_comp_pullbackIso
       (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (Opens.map f)
         AddCommGrpCat.{u} (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X)) F)
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk in
 private lemma stalkPushforward_naturality (f : X ⟶ Y)
     {F G : TopCat.Presheaf AddCommGrpCat.{u} X} (α : F ⟶ G) (x : X) :
     (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map
@@ -151,7 +150,6 @@ private lemma stalkPushforward_naturality (f : X ⟶ Y)
     TopCat.Presheaf.stalkPushforward_germ_assoc]
   exact (TopCat.Presheaf.stalkFunctor_map_germ ((Opens.map f).obj V) x hx α).symm
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk in
 private lemma isIso_stalk_unit_of_isInducing (f : X ⟶ Y)
     (hf : Topology.IsInducing f) (F : TopCat.Sheaf AddCommGrpCat.{u} Y) (x : X) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map

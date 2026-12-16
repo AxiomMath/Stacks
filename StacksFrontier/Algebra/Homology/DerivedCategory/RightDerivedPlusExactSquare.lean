@@ -100,16 +100,6 @@ def exactSquarePlusUnitRight :
     Functor.whiskerRight U.mapDerivedCategoryPlusFactorsh.inv F'.rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom
 
-omit [HasDerivedCategory A] [EnoughInjectives A] in
-/-- Bounded below complexes of injectives, through the localizer morphism of the injective
-derivability structure, have injective terms. -/
-private lemma injective_localizerMorphism_obj (Y : HomotopyCategory.Plus (InjectiveObject A))
-    (n : ℤ) :
-    Injective ((((HomotopyCategory.Plus.localizerMorphism A).functor.obj Y).obj.as.X n)) := by
-  obtain ⟨Y, hY⟩ := Y
-  obtain ⟨K, rfl⟩ := HomotopyCategory.quotient_obj_surjective Y
-  exact (K.X n).property
-
 /-- `RF ⋙ V` is a right derived functor of the degreewise `V ∘ F`, with unit
 `exactSquarePlusUnitLeft`. -/
 instance isRightDerivedFunctor_exactSquarePlusUnitLeft :
@@ -117,9 +107,6 @@ instance isRightDerivedFunctor_exactSquarePlusUnitLeft :
       (exactSquarePlusUnitLeft F V) (HomotopyCategory.Plus.quasiIso A) :=
   LocalizerMorphism.Derives.isRightDerivedFunctor_of_isIso
     (HomotopyCategory.Plus.localizerMorphism_derives _) _ (fun Y => by
-        have : ∀ n : ℤ, Injective
-            (((HomotopyCategory.Plus.localizerMorphism A).functor.obj Y).obj.as.X n) :=
-          injective_localizerMorphism_obj Y
         simp only [exactSquarePlusUnitLeft, NatTrans.comp_app, Functor.whiskerLeft_app,
           Functor.whiskerRight_app, Functor.associator_hom_app, Functor.associator_inv_app,
           Category.comp_id, Category.id_comp]
@@ -138,7 +125,8 @@ theorem isRightDerivedFunctor_exactSquarePlusUnitRight
         have := isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F'
           (U.mapHomotopyCategoryPlus.obj
             ((HomotopyCategory.Plus.localizerMorphism A).functor.obj Y))
-          (fun n => hU _ (injective_localizerMorphism_obj Y n))
+          (fun n => hU (((HomotopyCategory.Plus.localizerMorphism A).functor.obj Y).obj.as.X n)
+            inferInstance)
         simp only [exactSquarePlusUnitRight, NatTrans.comp_app, Functor.whiskerLeft_app,
           Functor.whiskerRight_app, Functor.associator_hom_app, Functor.associator_inv_app,
           Category.comp_id, Category.id_comp]

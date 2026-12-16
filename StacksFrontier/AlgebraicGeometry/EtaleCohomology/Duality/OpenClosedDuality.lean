@@ -57,7 +57,7 @@ end CategoryTheory.Abelian.Ext
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {Z U W X : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i]
   (w : U ⟶ W) [IsOpenImmersion w] (hiw : Set.range w.base = (Set.range i.base)ᶜ)

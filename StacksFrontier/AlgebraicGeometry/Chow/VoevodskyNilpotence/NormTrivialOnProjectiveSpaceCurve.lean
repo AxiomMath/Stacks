@@ -162,6 +162,7 @@ theorem pullbackPicardClass_normInvertible_eq_zero_of_curve
     IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f (isClosed_singleton_section t ht)
   have := hcl x hx
   have := hcl x' hx'
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : IsDomain (X.presheaf.stalk (genericPoint X)) :=
     inferInstanceAs (IsDomain X.functionField)
   have : UniqueFactorizationMonoid (X.presheaf.stalk (genericPoint X)) :=

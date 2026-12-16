@@ -343,7 +343,7 @@ theorem kaehlerFrame_punctFrame (s : Fin m ⊕ Fin n) :
       · subst h
         simp
         rfl
-      · simp [Finsupp.single_apply, h, Ne.symm h]
+      · simp [Finsupp.single_apply, h]
 
 /-- The frame `d x_l`, `d log y_j` spans the Kähler differentials of `W₀`. -/
 theorem span_punctFrame :
@@ -794,7 +794,7 @@ theorem kerVal_kerRes_mem (s : Γ(formsKer R m n a, (tupleOpen R m n x).val)) :
   have h2 :
       tupleFrameCoord R m n hn x a ((formsKerι R m n a).app (tupleOpen R m n x).val s) e = 0 := by
     rw [← Finsupp.filter_apply_pos (fun e : FrameIndex m n a ↦ yDegree m n e.2 = 0) _ h0, h1,
-      Finsupp.zero_apply]
+      zero_apply]
   rw [kerVal_kerRes, Finsupp.mem_support_iff] at he
   exact he h2
 

@@ -571,9 +571,8 @@ private theorem graphBlock_eq_zero_of_ne (k : Type u) [Field k] {X P : Scheme.{u
     ((isClopenDecomposition_dimPart sX).eq_of_mem hx
       ((mem_dimPart_iff_of_isOpenImmersion sX sP f hf d x).2 hfx))
 
-set_option maxHeartbeats 1000000 in
--- large `rw` chains through nested `DirectSum.lof` block sums of correspondences
 set_option synthInstance.maxHeartbeats 200000 in
+-- the default limit times out on the `AddMonoidHomClass` instance of `corrCongr` in `map_sum`
 /-- **`[Γ_f] ∘ [Γ_fᵗ] = [Δ_X]`** for an open immersion `f : X ⟶ P` of schemes smooth and
 separated over `k`, with `P` proper and `X` quasi-compact, the degrees `0 + 0` and `0` being
 identified. -/

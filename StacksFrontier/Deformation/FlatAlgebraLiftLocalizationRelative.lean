@@ -761,7 +761,6 @@ theorem not_hasFlatAlgebraLift_of_baseChange_of_presentation_at
   have := isScalarTower_tensorProduct_right A' P' P Q'
   -- the comparison of the two base changes of `Q'`
   obtain ⟨eQQ, heQQ⟩ := exists_algEquiv_tensorBaseChange A' A P' P Q' hsurjA hsurjP hkerP
-    (fun a => IsScalarTower.algebraMap_apply A P (P ⊗[P'] Q') a)
   -- the presentation of `C` over `Q = P ⊗_{P'} Q'`
   let : Algebra (P ⊗[P'] Q') C :=
     (e.toRingHom.comp (algebraMap (P ⊗[P'] Q') ((P ⊗[P'] Q') ⊗[P] B))).toAlgebra

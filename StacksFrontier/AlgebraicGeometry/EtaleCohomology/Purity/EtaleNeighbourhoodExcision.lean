@@ -46,7 +46,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.Purity
 
-attribute [local instance] moduleCat_hasLimitsOfSize etaleModuleInverseImage_preservesFiniteLimits
+attribute [local instance] ModuleCat.hasLimitsOfSize etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable (Λ : Type) [Ring Λ] {U X Z T : Scheme.{u}} (ψ : U ⟶ X) [Etale ψ]

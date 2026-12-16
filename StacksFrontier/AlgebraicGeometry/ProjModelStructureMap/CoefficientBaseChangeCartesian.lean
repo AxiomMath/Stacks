@@ -141,7 +141,9 @@ theorem irrelevant_le_map_of_gradedRightInverse (e : 𝒜 →+*ᵍ ℬ) (e' : �
     (h : e.comp e' = GradedRingHom.id ℬ) : ℬ₊ ≤ 𝒜₊.map e := by
   refine (HomogeneousIdeal.irrelevant_le _).2 fun i hi x hx => ?_
   have hex : e (e' x) = x := congrFun (congrArg DFunLike.coe h) x
-  exact hex ▸ Ideal.mem_map_of_mem e (HomogeneousIdeal.mem_irrelevant_of_mem 𝒜 hi (map_mem e' hx))
+  rw [← hex]
+  exact (Submodule.mem_toAddSubmonoid _ _).mpr <| Ideal.mem_map_of_mem (e : A →+* B) <|
+    HomogeneousIdeal.mem_iff.mpr (HomogeneousIdeal.mem_irrelevant_of_mem 𝒜 hi (map_mem e' hx))
 
 end Irrelevant
 

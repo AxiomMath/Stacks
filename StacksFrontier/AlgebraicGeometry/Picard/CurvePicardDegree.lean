@@ -121,6 +121,7 @@ theorem exists_divisorPicardClass_eq_of_genus_le [IsCurve E f] (z : ofScheme Z)
   have : Stacks.Ample.IsInvertibleModule Z M := hM
   have : SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property M := hM
   have hRR := finrank_cohomologyOverField_zero_sub_one_eq E f hdim M hM
+  have := (‹IsCurve E f›).toIsVariety.toIsIntegral
   have hO := zero_lt_finrank_cohomologyOverField_zero_unit E f
   have hdeg : @invertibleCurveDegree E _ Z f _ hdim M hM = picardDegree f hdim z := rfl
   have hpos : 0 < Module.finrank E (cohomologyOverField E f M 0) := by omega

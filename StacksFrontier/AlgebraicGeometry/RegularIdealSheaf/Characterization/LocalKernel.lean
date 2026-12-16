@@ -401,7 +401,7 @@ private lemma tuplePolynomial_coeff_mem_of_canonicalMap_eq_zero
   intro e
   apply Ideal.Quotient.eq_zero_iff_mem.mp
   have h := congrArg (fun p => p.coeff e) hp
-  simpa only [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ψ,
+  simpa only [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply, ψ,
     RingHom.comp_apply] using h
 
 noncomputable def germInRestriction (X : RingedSpace.{u}) (U : Opens X)

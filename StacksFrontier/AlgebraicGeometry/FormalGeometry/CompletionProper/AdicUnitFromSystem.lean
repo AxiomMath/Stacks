@@ -34,7 +34,7 @@ universe u
 namespace AlgebraicGeometry
 
 open Stacks.Descent (pushUnit pushUnit_app pullbackCompHom
-  unit_pullbackPushforwardAdjunction_comp pushforwardCongr_rfl_hom pullbackCongr_rfl_hom)
+  unit_pullbackPushforwardAdjunction_comp pullbackCongr_rfl_hom)
 open Stacks.AlgebraicGeometry.AffineBaseChange (unitObj pullbackUnitIso structureUnitHom
   unit_comp_map_pullbackUnitIso structureUnitHom_comp)
 

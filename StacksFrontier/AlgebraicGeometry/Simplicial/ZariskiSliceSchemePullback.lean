@@ -63,18 +63,6 @@ namespace AlgebraicGeometry.SimplicialScheme
 variable (X : SimplicialObject Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
   (φ : b ⟶ a)
 
-/-- **The inverse image of opens along a continuous map preserves finite limits.** In a lattice a
-finite limit is the infimum of the finitely many objects of the diagram, and the inverse image of
-an infimum of opens is the infimum of the inverse images. -/
-public instance opensMap_preservesFiniteLimits {S T : TopCat.{u}} (f : S ⟶ T) :
-    PreservesFiniteLimits (Opens.map f) := by
-  refine ⟨fun J _ _ => ⟨fun {K} => preservesLimit_of_preserves_limit_cone
-    (CompleteLattice.finiteLimitCone K).isLimit ?_⟩⟩
-  refine IsLimit.ofIsoLimit (CompleteLattice.finiteLimitCone (K ⋙ Opens.map f)).isLimit
-    (Cone.ext (eqToIso ?_) fun _ => Subsingleton.elim _ _)
-  ext x
-  simp
-
 /-- Intersecting with `W` and then taking the inverse image along `X φ` is a continuous functor
 to the slice of the degree-`b` site at `(X φ)⁻¹W`: it is a composite of two continuous
 functors. -/

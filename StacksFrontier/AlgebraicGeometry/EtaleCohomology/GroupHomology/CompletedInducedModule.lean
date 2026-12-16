@@ -378,7 +378,7 @@ public theorem sum_map_single_map_proj {n : ℕ} (f : CompletedInduced Λ G (Fin
   ext fun U => by
     rw [level_sum]
     refine Finsupp.ext fun x => ?_
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     simp only [map_level, Finsupp.mapRange_apply, LinearMap.coe_proj, Function.eval]
     exact Finset.univ_sum_single (f.level U x)
 

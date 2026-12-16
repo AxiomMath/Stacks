@@ -188,7 +188,7 @@ theorem derivedStalkDerivedPushforwardIsoOfSchemesLocalRing_hom_app_Q
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
       i.toLRSHom.toShHom).hom.app (DerivedCategory.Q.obj C))
     ((modulePushforward i.toLRSHom.toShHom).mapDerivedCategoryFactors.hom.app C)
-  have h₂'' := StacksDraft.DerivedStalkComponentChase.map_comp₂
+  have h₂'' := CategoryTheory.Functor.map_comp
     (AlgebraicGeometry.derivedStalkFunctor (i.toLRSHom.toShHom.hom.base z))
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
       i.toLRSHom.toShHom).hom.app (DerivedCategory.Q.obj C))

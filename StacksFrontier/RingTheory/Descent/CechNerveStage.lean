@@ -277,9 +277,8 @@ theorem exists_isNerveReduction_of_iSup (δ : C →ₐ[R] B) (e₁₃ e₂₃ : 
     intro a
     obtain ⟨b, hb⟩ := hsB (algebraMap A₁ B₁ a)
     have hmem : p₁ b - p₂ b ∈ I.map (p₁ : B →+* C) := by
-      rw [← hkC, RingHom.mem_ker, map_sub, sub_eq_zero]
-      show πC (p₁ b) = πC (p₂ b)
-      rw [(hπC b).1, (hπC b).2, hb, Algebra.TensorProduct.tmul_one_eq_one_tmul]
+      rw [← hkC, RingHom.mem_ker, map_sub, sub_eq_zero, (hπC b).1, (hπC b).2, hb,
+        Algebra.TensorProduct.tmul_one_eq_one_tmul]
     rw [← hKI, Ideal.map_iSup, Submodule.mem_iSup_of_directed _ hdirC] at hmem
     obtain ⟨i, hi⟩ := hmem
     refine ⟨i, ⟨Ideal.Quotient.mk (K i) b, (mem_stageEq_mk (hKinv i) b).2 hi⟩, hinj ?_⟩

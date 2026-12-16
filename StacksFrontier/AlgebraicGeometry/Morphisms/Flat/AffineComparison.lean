@@ -81,7 +81,7 @@ theorem isFlatOverAt_spec_tilde_iff_flat_localizedModule {A B : CommRingCat.{u}}
       Module.Flat (A : Type u) (LocalizedModule.AtPrime q.asIdeal (M : Type u)) := by
   let : q.asIdeal.IsPrime := q.isPrime
   let p : Ideal (A : Type u) := q.asIdeal.comap φ.hom
-  have hp : p.IsPrime := Ideal.comap_isPrime φ.hom q.asIdeal
+  have hp : p.IsPrime := q.asIdeal.comap_isPrime φ.hom
   let : Algebra (B : Type u) ((Spec B).presheaf.stalk q) := StructureSheaf.stalkAlgebra B q
   let : Algebra (A : Type u) ((Spec A).presheaf.stalk ⟨p, hp⟩) :=
     StructureSheaf.stalkAlgebra A ⟨p, hp⟩

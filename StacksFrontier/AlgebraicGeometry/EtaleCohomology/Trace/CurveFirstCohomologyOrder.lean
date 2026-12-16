@@ -41,6 +41,7 @@ theorem exists_sheafH_one_etaleConstantSheaf_dvd_of_nsmul_eq_zero (hg : 1 ≤ ge
   have hn0 := ne_zero_of_isUnit_natCast hn
   have hdim : topologicalKrullDim C ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
   have hX := isUnit_natCast_globalSections C (ℓ ^ j) f hn
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hsurj := surjective_sheafH_map_powMap_zero.{u + 1, u, 0} C (n := ℓ ^ j)
     (exists_pow_eq_globalUnit C (ℓ ^ j) f (Nat.pos_of_ne_zero hn0))
   obtain ⟨J, _, _, E, hJ⟩ :=

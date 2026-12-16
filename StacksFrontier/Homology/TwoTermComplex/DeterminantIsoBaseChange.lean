@@ -271,11 +271,10 @@ theorem ι_mapIso_isoMk {K K' : PerfectTwoTermComplex R} (e : K.obj ≅ K'.obj) 
 /-- The determinant of an isomorphism is the transport between the determinant lines of the
 chosen presentations of its source and target. -/
 theorem detIsoEquiv_eq {K K' : PerfectTwoTermComplex R} (e : K.obj ≅ K'.obj) :
-    detIsoEquiv e = presentationTransport (presentation R K) (presentation R K') e := by
-  change presentationTransport (presentation R K) (presentation R K')
-    ((perfectTwoTermComplexProperty R).ι.mapIso
-      (ObjectProperty.isoMk (perfectTwoTermComplexProperty R) e)) = _
-  rw [ι_mapIso_isoMk]
+    detIsoEquiv e = presentationTransport (presentation R K) (presentation R K') e :=
+  LinearEquiv.ext fun x => (det_map_apply _ x).trans (congrArg
+    (fun b => presentationTransport (presentation R K) (presentation R K') b x)
+    (ι_mapIso_isoMk e))
 
 /-- **The determinant of the identity isomorphism is the identity.** -/
 theorem detIsoEquiv_refl {K : PerfectTwoTermComplex R} :

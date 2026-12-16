@@ -136,7 +136,7 @@ private theorem isRegularLocalRing_closedFibre_of_fiber {R : Type u} {S : Type v
   have : P.asIdeal.IsPrime := P.isPrime
   have hrq : P.asIdeal.comap (includeRight : S →ₐ[R] p.Fiber S) = q := by
     refine SetLike.ext' ?_
-    rw [Ideal.coe_comap,
+    rw [Ideal.coe_comap, RingHom.coe_coe,
       ← PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply_coe (R := R) (S := S) (p := p) P]
     exact congrArg (fun (x : p.primesOver S) => ((x : Ideal S) : Set S))
       ((PrimeSpectrum.primesOverOrderIsoFiber R S p).symm_apply_apply ⟨q, hq_mem⟩)
@@ -149,7 +149,7 @@ private theorem isRegularLocalRing_closedFibre_of_fiber {R : Type u} {S : Type v
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
   have : IsLocalization (algebraMapSubmonoid (S ⧸ pS) q.primeCompl)
       ((Localization.AtPrime q) ⧸ pS.map (algebraMap S (Localization.AtPrime q))) :=
-    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
       q.primeCompl (Localization.AtPrime q) pS
   have hqbar_lo : qbar.LiesOver q := by
     refine ⟨?_⟩

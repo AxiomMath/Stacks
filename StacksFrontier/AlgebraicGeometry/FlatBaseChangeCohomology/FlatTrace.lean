@@ -117,7 +117,7 @@ theorem eq_zero_of_forall_lid_rTensor_eq_zero {A B M : Type u} [CommRing A] [Add
     induction w with
     | tmul x m =>
       simp [e, TensorProduct.finsuppScalarLeft_apply_tmul_apply, Module.Basis.coord_apply]
-    | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+    | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   rw [key, h]
   rfl
 

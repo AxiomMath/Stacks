@@ -361,7 +361,7 @@ public theorem laumonFourierFamilyConjugateWildInput_of_inputs
       Polynomial.C (laumonPointRingHom jV' y.val Polynomial.X) * Polynomial.X) x'
   have hX' : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (V'.obj.residueField y.val)))) :=
     (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
-      (max_lt ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff) B.aleph0_lt_cutoff))
+      (max_lt ((Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff) B.aleph0_lt_cutoff))
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap (V'.obj.residueField y.val)
       (Polynomial (V'.obj.residueField y.val))))) := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]

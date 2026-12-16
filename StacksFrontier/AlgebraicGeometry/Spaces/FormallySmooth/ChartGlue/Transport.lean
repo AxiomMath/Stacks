@@ -63,7 +63,7 @@ structure FormallyEtaleChart where
     pt D (h.hom.hom.comp w) = X.map h (pt C w)
   /-- Unique infinitesimal lifts. -/
   existsUnique_lift : ∀ {C D : P.FullSubcategory} (π : C ⟶ D),
-    Function.Surjective π.hom.hom → RingHom.ker π.hom.hom ^ 2 = ⊥ →
+    Function.Surjective π.hom.hom → RingHom.ker (π.hom.hom : C.obj →+* D.obj) ^ 2 = ⊥ →
       ∀ (g : X.obj C) (w₀ : R →ₐ[A'] D.obj), pt D w₀ = X.map π g →
         ∃! w : R →ₐ[A'] C.obj, π.hom.hom.comp w = w₀ ∧ pt C w = g
 
@@ -92,7 +92,8 @@ lemma trivExtFst_surjective : Function.Surjective (trivExtFst hN).hom.hom :=
 
 variable (hN) in
 /-- The kernel of the projection of the trivial square-zero extension has square zero. -/
-lemma trivExtFst_ker_sq : RingHom.ker (trivExtFst hN).hom.hom ^ 2 = ⊥ :=
+lemma trivExtFst_ker_sq :
+    RingHom.ker ((trivExtFst hN).hom.hom : (trivExtObj hN).obj →+* C.obj) ^ 2 = ⊥ :=
   TrivExt.ker_fstHom_sq A' C.obj N
 
 variable (hN) in

@@ -234,7 +234,7 @@ theorem X_pow_dvd_of_mul_eq (a b : planeRing R) (m n : ℕ)
     rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.X_pow_eq_monomial,
       MvPolynomial.coeff_mul_monomial, mul_one] at hz
     have hnle : ¬ Finsupp.single (0 : Fin 2) m ≤ d + Finsupp.single 1 n := by
-      simpa only [Finsupp.single_le_iff, Finsupp.add_apply,
+      simpa only [Finsupp.single_le_iff, add_apply,
         Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide), add_zero, not_le] using hd0
     rw [MvPolynomial.coeff_mul_monomial', ite_eq_right hnle] at hz
     exact hz

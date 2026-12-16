@@ -261,21 +261,13 @@ section ResidueFieldMap
 residue fields are fields, and surjective because a closed immersion is surjective on stalks. -/
 alias isIso_residueFieldMap_of_isClosedImmersion := residueFieldMap_isIso_of_isClosedImmersion
 
-/-- An open immersion induces an isomorphism on residue fields, because it induces one on
-stalks. -/
-private theorem isIso_residueFieldMap_of_isOpenImmersion {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsOpenImmersion f] (x : X) : IsIso (f.residueFieldMap x) :=
-  (IsLocalRing.ResidueField.mapEquiv
-    (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
-
 /-- An immersion induces an isomorphism on residue fields: it factors as a closed immersion into
 its coborder followed by the open immersion of the coborder. -/
 theorem isIso_residueFieldMap_of_isImmersion {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsImmersion f] (x : X) : IsIso (f.residueFieldMap x) := by
   have : IsIso (f.liftCoborder.residueFieldMap x) :=
     AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion _ x
-  have : IsIso (f.coborderRange.ι.residueFieldMap (f.liftCoborder x)) :=
-    isIso_residueFieldMap_of_isOpenImmersion _ _
+  have : IsIso (f.coborderRange.ι.residueFieldMap (f.liftCoborder x)) := inferInstance
   rw [← f.liftCoborder_ι, Scheme.residueFieldMap_comp]
   exact CategoryTheory.IsIso.comp_isIso' ‹_› ‹_›
 

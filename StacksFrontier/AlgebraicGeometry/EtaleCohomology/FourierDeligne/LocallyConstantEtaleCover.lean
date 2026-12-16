@@ -39,7 +39,7 @@ namespace Stacks.EtaleCohomology
 
 variable (Λ : Type) [CommRing Λ]
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **Local constancy is étale local**: if `{oᵢ : Oᵢ ⟶ X}` is a jointly surjective family of
 étale morphisms and each `oᵢ⁻¹ F` is locally constant with values in `Q`, then `F` is locally
 constant with values in `Q`. -/

@@ -145,6 +145,7 @@ theorem curveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsProper f]
   obtain ⟨hT, hchi⟩ :=
     exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_devissage
       k f E n hdev hclosed hunit h0AYT V
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank V m
     (genericPoint X)] at hchi
   have hchi' : @eulerCharacteristic k _ X f _
@@ -210,6 +211,7 @@ theorem invertibleCurveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsP
   obtain ⟨hT, hchi⟩ :=
     exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_devissage_one
       k f M hdev hclosed hunit N
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank N 1
     (genericPoint X)] at hchi
   rw [@curveDegree_eq_eulerCharacteristic_sub k _ X f _

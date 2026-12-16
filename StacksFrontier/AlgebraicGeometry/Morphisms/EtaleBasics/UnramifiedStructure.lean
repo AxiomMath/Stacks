@@ -53,7 +53,7 @@ theorem exists_standardEtalePair_localization_surjection
     (IsLocalRing.notMem_maximalIdeal.mp (by simpa [qC] using hfq))
   let ξ : P.Ring →ₐ[A] B := j.comp φ
   let qP : Ideal P.Ring := (IsLocalRing.maximalIdeal B).comap ξ
-  have : qP.IsPrime := Ideal.IsPrime.comap ξ
+  have : qP.IsPrime := Ideal.IsPrime.comap (ξ : P.Ring →+* B)
   have hden (s : qP.primeCompl) : IsUnit (ξ s) := IsLocalRing.notMem_maximalIdeal.mp s.property
   refine ⟨P, qP, inferInstance, IsLocalization.liftAlgHom (M := qP.primeCompl)
     (S := Localization.AtPrime qP) (f := ξ) hden, ?_⟩

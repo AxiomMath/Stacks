@@ -66,7 +66,7 @@ namespace Stacks.EtaleCohomology
 
 section Stalks
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type) [Ring Λ]
 
@@ -97,7 +97,7 @@ end Stalks
 
 section Standard
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type) [Ring Λ]
 

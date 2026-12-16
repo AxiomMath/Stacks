@@ -622,7 +622,7 @@ on the ind-side: for `f : Z ⟶ G X`, both `f ≫ G 𝟙` and `𝟙 ≫ f` are `
 and `T.mor₂` are the case `G = 𝟭`, the clause for `T.mor₃` the case `G = ⟦1⟧`. -/
 private lemma comp_idUnder_hom (W : MorphismProperty C) [W.ContainsIdentities] (G : C ⥤ C)
     {X Z : C} (f : Z ⟶ G.obj X) : f ≫ G.map (idUnder W X).hom = (idUnder W Z).hom ≫ f := by
-  simp [idUnder, MorphismProperty.Under.mk]
+  simp [MorphismProperty.Under.mk]
 
 omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] in
@@ -630,7 +630,7 @@ omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
 on the pro-side, the mirror of `comp_idUnder_hom`. -/
 private lemma idOver_hom_comp (W : MorphismProperty C) [W.ContainsIdentities] (G : C ⥤ C)
     {X Z : C} (f : Z ⟶ G.obj X) : (idOver W Z).hom ≫ f = f ≫ G.map (idOver W X).hom := by
-  simp [idOver, MorphismProperty.Over.mk]
+  simp [MorphismProperty.Over.mk]
 
 /-- **Two out of three isomorphisms in a morphism of distinguished triangles** (Stacks 014A), in
 the form both halves below use it: three commuting squares between distinguished triangles are a

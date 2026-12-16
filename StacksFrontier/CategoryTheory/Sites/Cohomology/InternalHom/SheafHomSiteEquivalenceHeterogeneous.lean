@@ -120,12 +120,16 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{u, u, u}} (eqv : Y.C ≌ X.
   (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     (eqv.inverse.sheafPushforwardContinuous RingCat.{u} X.J Y.J).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor X.J Y.J X.J
+    SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =
+      SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse Y.J X.J Y.J
+    SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =
+      SheafOfModules.pushforwardIdHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- Transport of sheaves of modules on the slice over `W`, along the equivalence of slices. -/
 abbrev sliceFunctorHet (W : Y.C) :
@@ -491,12 +495,11 @@ def siteEquivDerivedSheafHomSmallIso
       ((derivedSheafHomBifunctor Y).obj
         (op ((SheafOfModules.pushforward.{u} φ).mapDerivedCategory.obj K))).obj
           ((SheafOfModules.pushforward.{u} φ).mapDerivedCategory.obj L) := by
+  let E := SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂
   letI : PreservesFiniteLimits (SheafOfModules.pushforward.{u} ψ) :=
-    inferInstanceAs (PreservesFiniteLimits (SheafOfModules.pushforwardPushforwardEquivalence eqv φ
-      ψ H₁ H₂).inverse)
+    inferInstanceAs (PreservesFiniteLimits E.inverse)
   letI : PreservesFiniteColimits (SheafOfModules.pushforward.{u} ψ) :=
-    inferInstanceAs (PreservesFiniteColimits (SheafOfModules.pushforwardPushforwardEquivalence eqv
-      φ ψ H₁ H₂).inverse)
+    inferInstanceAs (PreservesFiniteColimits E.inverse)
   letI : (SheafOfModules.pushforward.{u} ψ).Additive := ⟨by intros; rfl⟩
   let N := DerivedCategory.Q.objPreimage K
   let eN : DerivedCategory.Q.obj N ≅ K := DerivedCategory.Q.objObjPreimageIso K
@@ -512,7 +515,7 @@ def siteEquivDerivedSheafHomSmallIso
       (((SheafOfModules.pushforward.{u} φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
     CochainComplex.isKInjective_mapHomologicalComplex_of_exact
       (SheafOfModules.pushforward.{u} φ) (SheafOfModules.pushforward.{u} ψ)
-      (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂).symm.toAdjunction I
+      E.symm.toAdjunction I
   let epN : DerivedCategory.Q.obj (((SheafOfModules.pushforward.{u} φ).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj N) ≅
       (SheafOfModules.pushforward.{u} φ).mapDerivedCategory.obj K :=

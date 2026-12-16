@@ -268,7 +268,7 @@ public theorem topCoeffForms_seriesPartial {a : ℕ → ℕ} (ha : Function.Inje
     rw [map_smul, monomialD, topCoeffForms_smul_topWedge, MvPolynomial.coeff_monomial,
       ite_eq_right, smul_zero]
     intro h
-    exact hj (ha (T.diagMonomial_injective (Fin.cast hs.symm 0) h))
+    exact hj (ha (T.diagMonomial_injective (Fin.cast hs.symm 0) h.symm))
 
 /-- **The coefficient of `x^{m(a(e))} dx_1 ∧ ⋯ ∧ dx_r` in the series is `p^e`.** -/
 public theorem topCoeff_series {a : ℕ → ℕ} (ha : Function.Injective a) (e : ℕ) :

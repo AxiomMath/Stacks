@@ -81,7 +81,7 @@ theorem topologicalKrullDim_le_zero_of_isFinite : topologicalKrullDim X ≤ 0 :=
 
 end Geometry
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),

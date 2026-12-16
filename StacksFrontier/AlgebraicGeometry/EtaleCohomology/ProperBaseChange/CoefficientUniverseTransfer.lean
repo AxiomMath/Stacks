@@ -91,7 +91,7 @@ attribute [local instance high]
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.TwoSquare Opposite
 open Stacks.Sheaves.UniverseLift AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.SmallEtale (ts_vComp_app ts_whiskerLeft_app ts_whiskerRight_app)
+open AlgebraicGeometry.SmallEtale (ts_vComp_app)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -381,7 +381,7 @@ theorem etaleAbelianBaseChange_sheafCompose
         fun _ ↦ mateEquiv_coefficientPullbackTwoSquare _ _ _ _
       rw [hm g', hm g]
       refine NatTrans.ext (funext fun d => ?_)
-      rw [ts_whiskerLeft_app, ts_whiskerRight_app, ts_vComp_app, ts_vComp_app]
+      rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app, ts_vComp_app, ts_vComp_app]
       simp only [coefficientPushforwardTwoSquare_app_eq_id, coefficientDirectImageInv_app]
       change _ = (sheafCompose Y.smallEtaleTopology Φ).map
         ((smallEtalePushforwardComp' g' f (g' ≫ f) rfl _).hom.app d ≫

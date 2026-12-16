@@ -193,10 +193,10 @@ theorem mk_saturationStep_le {g : ∀ U W : X.affineOpens, Γ(F, W.val) → Set 
     exact (Cardinal.mk_sigma _).le.trans (sum_mk_le_of_forall_le hκ hX hT)
   have hdown : Cardinal.mk (⋃ p, restrictionPart F T V p) ≤ κ :=
     mk_iUnion_le_of_forall_le hκ hidx fun p ↦
-      ((subsingleton_restrictionPart F T V p).finite.lt_aleph0.le).trans hκ
+      ((subsingleton_restrictionPart F T V p).finite.mk_lt_aleph0.le).trans hκ
   have hup : Cardinal.mk
       (⋃ p : Σ U : X.affineOpens, (T U : Set Γ(F, U.val)), g V p.1 p.2.val) ≤ κ :=
-    mk_iUnion_le_of_forall_le hκ hidx fun p ↦ ((hg V p.1 p.2.val).lt_aleph0.le).trans hκ
+    mk_iUnion_le_of_forall_le hκ hidx fun p ↦ ((hg V p.1 p.2.val).mk_lt_aleph0.le).trans hκ
   refine (Cardinal.mk_union_le _ _).trans ?_
   refine Cardinal.add_le_of_le hκ ((Cardinal.mk_union_le _ _).trans ?_) hup
   exact Cardinal.add_le_of_le hκ (hT V) hdown

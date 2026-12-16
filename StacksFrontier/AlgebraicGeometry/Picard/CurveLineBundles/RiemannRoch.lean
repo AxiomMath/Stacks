@@ -151,6 +151,7 @@ theorem finrank_cohomologyOverField_zero_eq_of_two_mul_genus_sub_two_lt_invertib
     (hdeg : 2 * (genus f : ℤ) - 2 < invertibleCurveDegree k f hdim L) :
     (Module.finrank k (cohomologyOverField k f L 0) : ℤ) =
       invertibleCurveDegree k f hdim L + 1 - genus f := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
     isIso_globalSections_of_isAlgClosed k f
   have hrr := finrank_cohomologyOverField_zero_sub_one_eq_invertibleCurveDegree_add_one_sub_genus

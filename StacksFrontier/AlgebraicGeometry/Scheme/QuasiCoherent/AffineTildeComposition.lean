@@ -129,25 +129,17 @@ public theorem eq_pullbackTildeIso_of_conjugateEquiv (R S : CommRingCat.{u}) (f 
       (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map f)))).injective
     (he.trans (conjugateEquiv_pullbackTildeIso_hom R S f).symm))
 
-/-- The comparison of the pushforwards along two equal morphisms of schemes is the identity when
-the two morphisms are the same term. -/
-private theorem pushforwardCongr_inv_eq_id {X Y : Scheme.{u}} (p : X ⟶ Y) :
-    (Scheme.Modules.pushforwardCongr (rfl : p = p)).inv = 𝟙 _ := by
-  refine NatTrans.ext (funext fun M => Scheme.Modules.hom_ext _ _ fun U => ?_)
-  rw [Scheme.Modules.pushforwardCongr_inv_app_app, NatTrans.id_app,
-    Scheme.Modules.Hom.id_app, eqToHom_refl, op_id, CategoryTheory.Functor.map_id]
-  rfl
-
 /-- The conjugate of the comparison of the pullbacks along two equal morphisms of schemes is the
-inverse of the comparison of the pushforwards along those morphisms. -/
+inverse of the comparison of the pushforwards along those morphisms: Mathlib's
+`AlgebraicGeometry.Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr`, read on the forward
+morphisms. -/
 public theorem conjugateEquiv_pullbackCongr_hom {X Y : Scheme.{u}} {p q : X ⟶ Y} (h : p = q) :
     conjugateEquiv (Scheme.Modules.pullbackPushforwardAdjunction q)
         (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Scheme.Modules.pullbackCongr h).hom =
-      (Scheme.Modules.pushforwardCongr h).inv := by
-  subst h
-  rw [pushforwardCongr_inv_eq_id,
-    show (Scheme.Modules.pullbackCongr (rfl : p = p)).hom = 𝟙 _ from rfl, conjugateEquiv_id]
+      (Scheme.Modules.pushforwardCongr h).inv :=
+  congrArg Iso.hom ((Equiv.eq_symm_apply _).1
+    (Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr h).symm)
 
 /-- On global sections, the comparison of the pushforwards along two equal morphisms of schemes
 is the identity. -/

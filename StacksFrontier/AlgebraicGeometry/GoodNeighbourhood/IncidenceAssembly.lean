@@ -144,7 +144,7 @@ theorem incidenceFromGoodSections (k : Type u) [Field k] [IsAlgClosed k] :
   let T := 𝔸(ULift.{u} (Fin (d - 1)); Spec (.of k))
   let τ : T ⟶ Spec (.of k) := T ↘ Spec (.of k)
   have : SmoothOfRelativeDimension (d - 1) τ :=
-    Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver _ _
+    AffineSpace.smoothOfRelativeDimension_fin _
   have : Smooth τ := SmoothOfRelativeDimension.smooth (d - 1) τ
   have : IsNormal T := isNormal_of_smooth_over_field τ
   let pr₁ := pullback.fst p τ

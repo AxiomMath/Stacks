@@ -40,6 +40,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Uniqueness of the nonsingular projective model.** Two regular proper curves over a field
 `F` whose function fields are `F`-isomorphic are isomorphic over `F`. -/
 theorem exists_iso_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : Scheme.{u}}

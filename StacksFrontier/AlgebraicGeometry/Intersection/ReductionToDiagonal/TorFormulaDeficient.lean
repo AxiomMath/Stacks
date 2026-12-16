@@ -279,6 +279,7 @@ theorem ringKrullDim_quotient_stalk_sup_comap_lt (k : Type u) [Field k] {X : Sch
   rw [Scheme.IdealSheafData.support_sup] at hz
   have hna := hle I hI hz.1
   have hnb := hle J hJ hz.2
+  have := (‹IsVariety k f›).toIsIntegral
   have hgX : relativeDimension (fieldChowSituation k).dimensionFunction f (genericPoint X) =
       dX := relativeDimension_genericPoint_eq f dX hdX
   have hnd : n ≤ (dX : ℤ) := by

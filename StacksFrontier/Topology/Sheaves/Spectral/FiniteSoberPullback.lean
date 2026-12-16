@@ -615,12 +615,6 @@ private noncomputable abbrev extendedConstantAdj (A : TopCat.{u}) (U : Opens A) 
     (TopCat.Presheaf.ExtensionByInitial.sp (X := A) U)) (Type u) isTerminalTop).comp
     (TopCat.Presheaf.extendByInitialSheafAdjunction (C := Type u) U)
 
-/-- The image of the whole space under the inclusion of an open is that open. -/
-private lemma isOpenMap_functor_top {A : TopCat.{u}} (U : Opens A) :
-    U.isOpenEmbedding.isOpenMap.functor.obj ⊤ = U := by
-  ext x
-  simp
-
 /-- Sections over an inverse image open can be computed after pushforward. -/
 private noncomputable def sections_restrict_pushforward_iso
     {A B : TopCat.{u}} (f : A ⟶ B) (V : Opens B) :
@@ -707,7 +701,7 @@ private noncomputable def extendedConstantHomSections
     (extendedConstantSheaf U S ⟶ H) ≃
       (S → H.presheaf.obj (op U)) := by
   let adj := extendedConstantAdj A U
-  have htop := isOpenMap_functor_top U
+  have htop := U.isOpenEmbedding_obj_top
   let e : (extendedConstantSheaf U S ⟶ H) ≃
       (S → H.presheaf.obj (op
         (U.isOpenEmbedding.isOpenMap.functor.obj ⊤))) :=
@@ -741,7 +735,7 @@ private lemma extendedConstantHomSections_naturality
     (extendedConstantHomSections A U S K) (α ≫ m) s =
       m.hom.app (op U) ((extendedConstantHomSections A U S H) α s) := by
   let adj := extendedConstantAdj A U
-  have htop := isOpenMap_functor_top U
+  have htop := U.isOpenEmbedding_obj_top
   change (cast (congrArg (fun W : Opens A => S → K.presheaf.obj (op W)) htop)
       (TypeCat.homEquiv ((adj.homEquiv S K) (α ≫ m)))) s =
     m.hom.app (op U)
@@ -819,7 +813,7 @@ private lemma extendedConstantHomSections_pullback
   have h := leftAdjointUniq_homEquiv_inv_comp adjF' adjA S
     ((TopCat.Sheaf.pullback (Type u) f).obj H)
     ((TopCat.Sheaf.pullback (Type u) f).map α)
-  have htop := isOpenMap_functor_top U
+  have htop := U.isOpenEmbedding_obj_top
   change (cast (congrArg (fun W : Opens A => S →
       ((TopCat.Sheaf.pullback (Type u) f).obj H).presheaf.obj (op W)) htop)
       (TypeCat.homEquiv ((adjA.homEquiv S
@@ -866,7 +860,7 @@ private lemma extendedConstantHomSections_pullback
           (m ≫ (sections_restrict_pushforward_iso f V).hom.app
             ((TopCat.Sheaf.pullback (Type u) f).obj H)))) s) hB
   refine hB'.trans ?_
-  have vtop := isOpenMap_functor_top V
+  have vtop := V.isOpenEmbedding_obj_top
   let W₁ : Opens A := (Opens.map f).obj
     (V.isOpenEmbedding.isOpenMap.functor.obj ⊤)
   let W₂ : Opens A := U.isOpenEmbedding.isOpenMap.functor.obj ⊤

@@ -258,7 +258,7 @@ private theorem integral_dividedPowerAlgebra_isAddTorsionFree (ι : Type w) :
 
 private def coefficientPresentation (A : Type u) [CommRing A] :
     MvPolynomial A ℤ →+* A :=
-  (MvPolynomial.aeval (fun a : A ↦ a)).toRingHom
+  (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)
 
 private theorem coefficientPresentation_surjective (A : Type u) [CommRing A] :
     Function.Surjective (coefficientPresentation A) := by
@@ -279,12 +279,12 @@ private theorem integralTensorCoefficientPresentation_surjective
 attribute [local instance 2000] Algebra.toModule in
 private theorem integralTensorCoefficientPresentation_ker
     (A : Type u) [CommRing A] (ι : Type w) :
-    RingHom.ker (Algebra.TensorProduct.map
+    RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.map
       (AlgHom.id ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)))
-      (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)) =
+      (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A))) =
     (RingHom.ker (coefficientPresentation A)).map
-      (Algebra.TensorProduct.includeRight :
-        MvPolynomial A ℤ →ₐ[ℤ]
+      (Algebra.TensorProduct.includeRightRingHom :
+        MvPolynomial A ℤ →+*
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ)) :=
   Algebra.TensorProduct.lTensor_ker
     (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)
@@ -318,7 +318,7 @@ private theorem integralAugmentation_surjective (ι : Type w) :
 /-- The positive-degree ideal `A⟨xᵢ : i ∈ ι⟩₊`, defined as the augmentation ideal. -/
 public def dividedPowerPolynomialPositiveIdeal (A : Type u) [CommRing A] (ι : Type w) :
     Ideal (DividedPowerAlgebra A (ι →₀ A)) :=
-  RingHom.ker (dividedPowerPolynomialAugmentation A ι).toRingHom
+  RingHom.ker (dividedPowerPolynomialAugmentation A ι : DividedPowerAlgebra A (ι →₀ A) →+* A)
 
 /-- The ideal `I A⟨xᵢ : i ∈ ι⟩ + A⟨xᵢ : i ∈ ι⟩₊`. -/
 public def dividedPowerPolynomialIdeal {A : Type u} [CommRing A] (I : Ideal A)
@@ -416,7 +416,8 @@ public theorem positiveIdeal_eq_span_monomials (A : Type u) [CommRing A]
     | smul a x _ hx =>
       simpa [Algebra.smul_def, map_mul, mul_sub] using
         Submodule.smul_of_tower_mem P a hx
-  change RingHom.ker (dividedPowerPolynomialAugmentation A ι).toRingHom = P
+  change RingHom.ker
+    (dividedPowerPolynomialAugmentation A ι : DividedPowerAlgebra A (ι →₀ A) →+* A) = P
   apply le_antisymm
   · intro x hx
     have hax : dividedPowerPolynomialAugmentation A ι x = 0 := hx
@@ -519,9 +520,9 @@ private def integralTensorIncludeLeft
       (TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R)
       CommRing.toCommSemiring.toNonAssocSemiring
       CommRing.toCommSemiring.toNonAssocSemiring := by
-  let g := (Algebra.TensorProduct.includeLeft :
-    DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
-      TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R).toRingHom
+  let g := (Algebra.TensorProduct.includeLeftRingHom :
+    DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
+      TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R)
   let : NonAssocSemiring
       (TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R) :=
     (inferInstance : CommRing
@@ -575,9 +576,9 @@ attribute [local instance 2000] Algebra.toModule in
 private noncomputable def integralPositiveDividedPowersTensor
     (R : Type*) [CommRing R] [Algebra ℤ R] [Module.Flat ℤ R] (ι : Type w) :
     _root_.DividedPowers (Ideal.map
-      (Algebra.TensorProduct.includeLeft :
-        DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
-          TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R).toRingHom
+      (Algebra.TensorProduct.includeLeftRingHom :
+        DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
+          TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R)
       (dividedPowerPolynomialPositiveIdeal ℤ ι)) := by
   change _root_.DividedPowers ((integralPositiveDividedPowerRing ι).ideal.map
     (integralTensorIncludeLeft R ι))
@@ -590,9 +591,9 @@ private theorem integralPositiveDividedPowersTensor_isDPMorphism
     (R : Type*) [CommRing R] [Algebra ℤ R] [Module.Flat ℤ R] (ι : Type w) :
     _root_.DividedPowers.IsDPMorphism (integralPositiveDividedPowers ι)
       (integralPositiveDividedPowersTensor R ι)
-      (Algebra.TensorProduct.includeLeft :
-        DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
-          TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R).toRingHom :=
+      (Algebra.TensorProduct.includeLeftRingHom :
+        DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
+          TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R) :=
   by
     change _root_.DividedPowers.IsDPMorphism
       (integralPositiveDividedPowerRing ι).dividedPowers
@@ -618,13 +619,13 @@ private theorem integralPositiveDividedPowersTensor_dpow_variable
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R)
         (dividedPowerPolynomialVariableMonomial ℤ i n) := by
   change (integralPositiveDividedPowersTensor R ι).dpow n
-    ((Algebra.TensorProduct.includeLeft :
-      DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
-        TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R).toRingHom
+    ((Algebra.TensorProduct.includeLeftRingHom :
+      DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
+        TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R)
       (dividedPowerPolynomialVariable ℤ i)) =
-    (Algebra.TensorProduct.includeLeft :
-      DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
-        TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R).toRingHom
+    (Algebra.TensorProduct.includeLeftRingHom :
+      DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
+        TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R)
       (dividedPowerPolynomialVariableMonomial ℤ i n)
   rw [(integralPositiveDividedPowersTensor_isDPMorphism R ι).dpow_comp
     (dividedPowerPolynomialVariable ℤ i) (variable_mem_positiveIdeal ℤ i),
@@ -633,11 +634,11 @@ private theorem integralPositiveDividedPowersTensor_dpow_variable
 attribute [local instance 2000] Algebra.toModule in
 private theorem integralTensorAugmentationMap_ker
     (R : Type*) [CommRing R] [Algebra ℤ R] (ι : Type w) :
-    RingHom.ker (Algebra.TensorProduct.map
-      (dividedPowerPolynomialAugmentation ℤ ι) (AlgHom.id ℤ R)) =
+    RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.map
+      (dividedPowerPolynomialAugmentation ℤ ι) (AlgHom.id ℤ R))) =
     (dividedPowerPolynomialPositiveIdeal ℤ ι).map
-      (Algebra.TensorProduct.includeLeft :
-        DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+      (Algebra.TensorProduct.includeLeftRingHom :
+        DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R) :=
   Algebra.TensorProduct.rTensor_ker
     (dividedPowerPolynomialAugmentation ℤ ι)
@@ -662,15 +663,13 @@ private theorem integralTensorAugmentation_includeRight (R : Type*) [CommRing R]
 attribute [local instance 2000] Algebra.toModule in
 private theorem integralTensorAugmentation_ker (R : Type*) [CommRing R]
     [Algebra ℤ R] (ι : Type w) :
-    RingHom.ker (integralTensorAugmentation R ι) =
+    RingHom.ker (integralTensorAugmentation R ι :
+        TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R →+* R) =
       (dividedPowerPolynomialPositiveIdeal ℤ ι).map
-        (Algebra.TensorProduct.includeLeft :
-          DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+        (Algebra.TensorProduct.includeLeftRingHom :
+          DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
             TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) R) := by
-  change RingHom.ker
-    ((Algebra.TensorProduct.lid ℤ R).toRingHom.comp
-      (Algebra.TensorProduct.map
-        (dividedPowerPolynomialAugmentation ℤ ι) (AlgHom.id ℤ R)).toRingHom) = _
+  rw [integralTensorAugmentation, AlgHom.comp_toRingHom]
   exact (RingHom.ker_comp_of_injective _
     (EquivLike.injective (Algebra.TensorProduct.lid ℤ R))).trans
       (integralTensorAugmentationMap_ker R ι)
@@ -722,18 +721,18 @@ attribute [local instance 2000] Algebra.toModule in
 private theorem integralTensorCoefficientIdeal_inf_positive_eq_mul
     (A : Type u) [CommRing A] (ι : Type w) :
     (RingHom.ker (coefficientPresentation A)).map
-        (Algebra.TensorProduct.includeRight : MvPolynomial A ℤ →ₐ[ℤ]
+        (Algebra.TensorProduct.includeRightRingHom : MvPolynomial A ℤ →+*
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ)) ⊓
       (dividedPowerPolynomialPositiveIdeal ℤ ι).map
-        (Algebra.TensorProduct.includeLeft :
-          DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+        (Algebra.TensorProduct.includeLeftRingHom :
+          DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
             TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ)) =
     (RingHom.ker (coefficientPresentation A)).map
-        (Algebra.TensorProduct.includeRight : MvPolynomial A ℤ →ₐ[ℤ]
+        (Algebra.TensorProduct.includeRightRingHom : MvPolynomial A ℤ →+*
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ)) *
       (dividedPowerPolynomialPositiveIdeal ℤ ι).map
-        (Algebra.TensorProduct.includeLeft :
-          DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+        (Algebra.TensorProduct.includeLeftRingHom :
+          DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
             TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ)) := by
   rw [← integralTensorAugmentation_ker]
   exact map_inf_ker_eq_mul_of_leftInverse _ _ (integralTensorAugmentation_includeRight _ ι) _
@@ -751,12 +750,12 @@ private theorem integralTensorCoefficientKernel_isSubDPIdeal
     letI : Module.Flat ℤ (MvPolynomial A ℤ) :=
       RingHom.flat_algebraMap_iff.mp (coefficientPresentationRing_flat A)
     (integralPositiveDividedPowersTensor (MvPolynomial A ℤ) ι).IsSubDPIdeal
-      (RingHom.ker (Algebra.TensorProduct.map
+      (RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.map
         (AlgHom.id ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)))
-        (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)) ⊓
+        (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A))) ⊓
         (dividedPowerPolynomialPositiveIdeal ℤ ι).map
-          (Algebra.TensorProduct.includeLeft :
-            DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+          (Algebra.TensorProduct.includeLeftRingHom :
+            DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
               TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ))
                 (MvPolynomial A ℤ))) := by
   let : Module.Flat ℤ (MvPolynomial A ℤ) :=
@@ -770,12 +769,12 @@ attribute [local instance 2000] Algebra.toModule in
 private noncomputable def coefficientTensorPositiveDividedPowers
     (A : Type u) [CommRing A] (ι : Type w) :
     _root_.DividedPowers (((dividedPowerPolynomialPositiveIdeal ℤ ι).map
-      (Algebra.TensorProduct.includeLeft :
-        DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+      (Algebra.TensorProduct.includeLeftRingHom :
+        DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ))).map
-      (Algebra.TensorProduct.map
+      (RingHomClass.toRingHom (Algebra.TensorProduct.map
         (AlgHom.id ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)))
-        (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A))) := by
+        (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)))) := by
   let : Module.Flat ℤ (MvPolynomial A ℤ) :=
     RingHom.flat_algebraMap_iff.mp (coefficientPresentationRing_flat A)
   exact _root_.DividedPowers.Quotient.OfSurjective.dividedPowers
@@ -800,25 +799,25 @@ private noncomputable def coefficientTensorDividedPowerAlgebraLift
     Finsupp.linearCombination A v
   have hg (m : ι →₀ A) :
       g m ∈ ((dividedPowerPolynomialPositiveIdeal ℤ ι).map
-        (Algebra.TensorProduct.includeLeft :
-          DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+        (Algebra.TensorProduct.includeLeftRingHom :
+          DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
             TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ))
               (MvPolynomial A ℤ))).map
-        (Algebra.TensorProduct.map
+        (RingHomClass.toRingHom (Algebra.TensorProduct.map
           (AlgHom.id ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)))
-          (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)) := by
+          (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A))) := by
     classical
     change m.sum (fun i a ↦ a • v i) ∈ _
     apply Submodule.sum_mem
     intro i hi
     apply Submodule.smul_of_tower_mem
     have h := Ideal.mem_map_of_mem
-      (Algebra.TensorProduct.map
+      (RingHomClass.toRingHom (Algebra.TensorProduct.map
         (AlgHom.id ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)))
-        (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A))
+        (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)))
       (Ideal.mem_map_of_mem
-      (Algebra.TensorProduct.includeLeft :
-        DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+      (Algebra.TensorProduct.includeLeftRingHom :
+        DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ))
             (MvPolynomial A ℤ)) (variable_mem_positiveIdeal ℤ i))
     simpa [v, Algebra.TensorProduct.map_tmul] using h
@@ -836,8 +835,8 @@ private theorem coefficientTensorDividedPowerAlgebraLift_variableMonomial
           TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) A)
         (dividedPowerPolynomialVariable ℤ i)) := by
   classical
-  simp [coefficientTensorDividedPowerAlgebraLift,
-    dividedPowerPolynomialVariableMonomial, Finsupp.linearCombination_apply]
+  simp only [coefficientTensorDividedPowerAlgebraLift, dividedPowerPolynomialVariableMonomial]
+  rw [DividedPowerAlgebra.lift_apply_dp, Finsupp.linearCombination_single, one_smul]
 
 attribute [local instance 2000] Algebra.toModule in
 private theorem coefficientTensorPositiveDividedPowers_dpow_variable
@@ -860,11 +859,13 @@ private theorem coefficientTensorPositiveDividedPowers_dpow_variable
     DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
       TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ))
   have hv : v (dividedPowerPolynomialVariable ℤ i) ∈
-      (dividedPowerPolynomialPositiveIdeal ℤ ι).map v :=
-    Ideal.mem_map_of_mem v (variable_mem_positiveIdeal ℤ i)
+      (dividedPowerPolynomialPositiveIdeal ℤ ι).map
+        (Algebra.TensorProduct.includeLeftRingHom : DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
+          TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ)) :=
+    Ideal.mem_map_of_mem _ (variable_mem_positiveIdeal ℤ i)
   have hm : _root_.DividedPowers.IsDPMorphism
       (integralPositiveDividedPowersTensor (MvPolynomial A ℤ) ι)
-      (coefficientTensorPositiveDividedPowers A ι) f := by
+      (coefficientTensorPositiveDividedPowers A ι) f.toRingHom := by
     unfold coefficientTensorPositiveDividedPowers
     exact _root_.DividedPowers.Quotient.OfSurjective.isDPMorphism
       (integralPositiveDividedPowersTensor (MvPolynomial A ℤ) ι)
@@ -1106,12 +1107,12 @@ private theorem coefficientTensorPositiveIdeal_equiv
     (A : Type u) [CommRing A] (ι : Type w) :
     Ideal.map (coefficientTensorDividedPowerAlgebraEquiv A ι).toRingEquiv
       (((dividedPowerPolynomialPositiveIdeal ℤ ι).map
-        (Algebra.TensorProduct.includeLeft :
-          DividedPowerAlgebra ℤ (ι →₀ ℤ) →ₐ[ℤ]
+        (Algebra.TensorProduct.includeLeftRingHom :
+          DividedPowerAlgebra ℤ (ι →₀ ℤ) →+*
             TensorProduct ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)) (MvPolynomial A ℤ))).map
-        (Algebra.TensorProduct.map
+        (RingHomClass.toRingHom (Algebra.TensorProduct.map
           (AlgHom.id ℤ (DividedPowerAlgebra ℤ (ι →₀ ℤ)))
-          (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A))) =
+          (MvPolynomial.aeval (fun a : A ↦ a) : MvPolynomial A ℤ →ₐ[ℤ] A)))) =
       dividedPowerPolynomialPositiveIdeal A ι := by
   classical
   rw [positiveIdeal_eq_span_variableMonomials ℤ ι,

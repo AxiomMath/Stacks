@@ -295,7 +295,6 @@ public theorem hasFlatAlgebraLift_imp_baseChange_of_presentation_at
   have : IsScalarTower A' Q' (P ⊗[P'] Q') := isScalarTower_tensorProduct_right A' P' P Q'
   -- the comparison of the two base changes of `Q'`
   obtain ⟨eQQ, heQQ⟩ := exists_algEquiv_tensorBaseChange A' A P' P Q' hsurjA hsurjP hkerP
-    (fun a => IsScalarTower.algebraMap_apply A P (P ⊗[P'] Q') a)
   -- the presentation of the base change of `B`
   let : Algebra (P ⊗[P'] Q') C :=
     (e.toRingHom.comp (algebraMap (P ⊗[P'] Q') ((P ⊗[P'] Q') ⊗[P] B))).toAlgebra
@@ -514,7 +513,8 @@ theorem hasFlatAlgebraLift_adicCompletion_of_hasFlatAlgebraLift_of_isNoetherianR
     (eB'.restrictScalars A').toAlgHom.comp Algebra.TensorProduct.includeRight with hrhodef
   have hrhosurj : Function.Surjective rho :=
     (eB'.restrictScalars A').surjective.comp (surjective_includeRight A' A B' hsurjA)
-  have hrhoker : RingHom.ker rho = (RingHom.ker (algebraMap A' A)).map (algebraMap A' B') :=
+  have hrhoker : RingHom.ker (rho : B' →+* B) =
+      (RingHom.ker (algebraMap A' A)).map (algebraMap A' B') :=
     ker_comp_includeRight B B' hsurjA (eB'.restrictScalars A')
   let : Algebra B' B := rho.toRingHom.toAlgebra
   have hsurjP : Function.Surjective (algebraMap B' B) := hrhosurj
@@ -524,14 +524,14 @@ theorem hasFlatAlgebraLift_adicCompletion_of_hasFlatAlgebraLift_of_isNoetherianR
     IsScalarTower.of_algebraMap_eq fun a' => (rho.commutes a').symm
   have : Module.Finite B' B := Module.Finite.of_surjective (Algebra.linearMap B' B) hsurjP
   -- `B'` is Noetherian: a nilpotent thickening with finitely generated kernel of Noetherian `B`
-  have hrhonil : IsNilpotent (RingHom.ker rho) := by
+  have hrhonil : IsNilpotent (RingHom.ker (rho : B' →+* B)) := by
     rw [hrhoker]
     exact isNilpotent_ideal_map hnilA _
-  have hrhofg : (RingHom.ker rho).FG := by
+  have hrhofg : (RingHom.ker (rho : B' →+* B)).FG := by
     rw [hrhoker]
     exact Ideal.FG.map (IsNoetherian.noetherian (RingHom.ker (algebraMap A' A))) _
   have : IsNoetherianRing B' :=
-    noetherian_of_isAdicComplete_fg B' (RingHom.ker rho) hrhofg
+    noetherian_of_isAdicComplete_fg B' (RingHom.ker (rho : B' →+* B)) hrhofg
       (IsAdicComplete.of_isNilpotent _ hrhonil)
       (isNoetherianRing_of_ringEquiv B
         (Ideal.quotientKerAlgEquivOfSurjective hrhosurj).symm.toRingEquiv)
@@ -541,18 +541,16 @@ theorem hasFlatAlgebraLift_adicCompletion_of_hasFlatAlgebraLift_of_isNoetherianR
   subst hb'
   have : IsScalarTower A' B' (AdicCompletion b' B') :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let : Algebra A (B ⊗[B'] AdicCompletion b' B') :=
-    ((algebraMap B (B ⊗[B'] AdicCompletion b' B')).comp (algebraMap A B)).toAlgebra
   -- the two base changes of the completed lift agree, and `C' ⊗_{B'} B` is the completion
   obtain ⟨e1, -⟩ := exists_algEquiv_tensorBaseChange A' A B' B (AdicCompletion b' B')
-    hsurjA hsurjP hkerP (fun _ => rfl)
+    hsurjA hsurjP hkerP
   let e2 : (B ⊗[B'] AdicCompletion b' B') ≃ₐ[B']
       AdicCompletion (b'.map (algebraMap B' B)) B :=
     (Algebra.TensorProduct.comm B' B (AdicCompletion b' B')).trans
       (ofTensorProductAlgEquiv b' B)
   refine ⟨AdicCompletion b' B', inferInstance, inferInstance,
     Module.Flat.trans A' B' (AdicCompletion b' B'),
-    ⟨AlgEquiv.ofCommutes ((e1 : _ ≃+* _).trans e2.toRingEquiv) fun a => ?_⟩⟩
+    ⟨AlgEquiv.ofCommutes (e1.toRingEquiv.trans e2.toRingEquiv) fun a => ?_⟩⟩
   -- the composite is `A`-linear: `algebraMap A B a` comes from `B'`, over which both are maps
   obtain ⟨x, hx⟩ := hsurjP (algebraMap A B a)
   rw [RingEquiv.trans_apply]
@@ -561,8 +559,8 @@ theorem hasFlatAlgebraLift_adicCompletion_of_hasFlatAlgebraLift_of_isNoetherianR
   rw [e1.commutes a]
   have key : algebraMap A (B ⊗[B'] AdicCompletion b' B') a =
       algebraMap B' (B ⊗[B'] AdicCompletion b' B') x := by
-    change algebraMap B (B ⊗[B'] AdicCompletion b' B') (algebraMap A B a) = _
-    rw [← hx, ← IsScalarTower.algebraMap_apply B' B (B ⊗[B'] AdicCompletion b' B')]
+    rw [IsScalarTower.algebraMap_apply A B (B ⊗[B'] AdicCompletion b' B'), ← hx,
+      ← IsScalarTower.algebraMap_apply B' B (B ⊗[B'] AdicCompletion b' B')]
   rw [key, e2.commutes x]
   change AdicCompletion.of _ B (algebraMap B' B x) =
     AdicCompletion.of _ B (algebraMap A B a)

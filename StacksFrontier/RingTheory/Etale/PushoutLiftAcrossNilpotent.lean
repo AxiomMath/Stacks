@@ -356,12 +356,11 @@ theorem bijective_quotientMap_of_thickening [Algebra.Etale T S]
     · rw [← hkerS]
       intro z hz
       have hz' : πS z = 0 := hz
-      rw [Ideal.mem_comap, hz']
+      rw [Ideal.mem_comap, AlgHom.coe_toRingHom, hz']
       exact zero_mem _
     · rw [hIS, Ideal.map_le_iff_le_comap]
       intro a ha
-      rw [Ideal.mem_comap, Ideal.mem_comap]
-      rw [AlgHom.commutes]
+      rw [Ideal.mem_comap, Ideal.mem_comap, AlgHom.coe_toRingHom, AlgHom.commutes]
       exact Ideal.mem_map_of_mem _ ha
   have hITle : IT = I.map (algebraMap A T) := hIT.symm
   refine bijective_algebraMap_of_formallyEtale_of_bijective_quotientMap _ hnil ⟨?_, ?_⟩
@@ -373,7 +372,7 @@ theorem bijective_quotientMap_of_thickening [Algebra.Etale T S]
     rw [Ideal.Quotient.eq_zero_iff_mem, hmemT]
     change Ideal.Quotient.mk IS (algebraMap T S t) ∈ _ at hx
     have h1 := hle ((hmemS _).mp hx)
-    rw [Ideal.mem_comap, hcomp, ← hIS₀] at h1
+    rw [Ideal.mem_comap, AlgHom.coe_toRingHom, hcomp, ← hIS₀] at h1
     have h3 : Ideal.Quotient.mk (I.map (algebraMap A T₀)) (π t) = 0 :=
       hmod.1 (by rwa [map_zero, Ideal.quotientMap_mk, Ideal.Quotient.eq_zero_iff_mem])
     rw [Ideal.Quotient.eq_zero_iff_mem] at h3

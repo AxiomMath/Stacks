@@ -72,8 +72,10 @@ are the fibre categories of the category fibred in groupoids of Stacks Tag 0EXE.
   two unit conditions. These are the coherences a pseudofunctor out of the big h category over
   `S` into categories of Frobenius-colimit modules needs, and they are the content of the
   canonical morphism being strictly functorial: substituting the equations that present the
-  composite morphisms leaves Mathlib's
-  `CategoryTheory.SheafOfModules.pullback_assoc`, `pullback_id_comp` and `pullback_comp_id`.
+  composite morphisms leaves the coherences of Mathlib's comparisons
+  `CategoryTheory.SheafOfModules.pullbackComp` and `pullbackId`, which are
+  `CategoryTheory.Adjunction.leftAdjointCompIso_assoc`, `leftAdjointCompIso_id_comp` and
+  `leftAdjointCompIso_comp_id`, the corresponding comparisons of pushforwards being identities.
 
 ## Implementation notes
 
@@ -419,8 +421,9 @@ noncomputable def frobeniusColimitPullbackComp (f : X ⟶ Y) (g : Y ⟶ Z)
 /-- **The associativity pentagon at the canonical composites.** The special case of
 `AlgebraicGeometry.frobeniusColimitPullbackCompOfEq_assoc` in which every composite morphism is
 literally the composite, so that each comparison is Mathlib's
-`CategoryTheory.SheafOfModules.pullbackComp` and the pentagon is Mathlib's
-`CategoryTheory.SheafOfModules.pullback_assoc`. -/
+`CategoryTheory.SheafOfModules.pullbackComp` and the pentagon is
+`CategoryTheory.Adjunction.leftAdjointCompIso_assoc`, the comparisons of pushforwards being
+identities. -/
 lemma frobeniusColimitPullbackCompOfEq_assoc_rfl (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (hW : IsInCharacteristic W p)
@@ -440,16 +443,17 @@ lemma frobeniusColimitPullbackCompOfEq_assoc_rfl (f : X ⟶ Y) (g : Y ⟶ Z) (h 
           frobeniusColimitPullbackCompOfEq p f (g ≫ h) hX hY hW
             (a ≫ (h.ringSheafPushforward).map b) c _ rfl := by
   simp only [frobeniusColimitPullbackCompOfEq_self]
-  exact _root_.SheafOfModules.pullback_assoc.{u} a b c
+  exact Adjunction.leftAdjointCompIso_assoc _ _ _ _ _ _ _ _ _ _ (by ext; rfl)
 
 /-- **The associativity pentagon.** For three composable morphisms of schemes in characteristic
 `p` and a choice of morphism of Frobenius-colimit sheaves for each of the four arrows obtained by
 composing them, presented by the equations the comparison isomorphisms are built from, the two
 routes from `pullback a ⋙ pullback b ⋙ pullback c` to `pullback d` agree.
 
-Substituting the three equations that *define* the composite morphisms leaves Mathlib's
-`CategoryTheory.SheafOfModules.pullback_assoc`; the fourth equation then holds definitionally,
-pushforward of sheaves of rings along a morphism of schemes being strictly functorial. -/
+Substituting the three equations that *define* the composite morphisms leaves
+`AlgebraicGeometry.frobeniusColimitPullbackCompOfEq_assoc_rfl`; the fourth equation then holds
+definitionally, pushforward of sheaves of rings along a morphism of schemes being strictly
+functorial. -/
 lemma frobeniusColimitPullbackCompOfEq_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (hW : IsInCharacteristic W p)
@@ -509,7 +513,7 @@ lemma frobeniusColimitPullbackIdOfEq_comp (f : X ⟶ Y)
   rw [frobeniusColimitPullbackIdOfEq_self]
   exact (Iso.trans_refl _).trans
     ((frobeniusColimitPullbackCompOfEq_self p f (𝟙 Y) hX hY hY _ b).trans
-    (_root_.SheafOfModules.pullback_id_comp.{u} b))
+    (Adjunction.leftAdjointCompIso_id_comp _ _ _ _ (by ext; rfl)))
 
 /-- **The right unit coherence.** For `e` equal to the identity of `colim_F 𝒪_X`, the comparison
 of the transition functors of `𝟙 X` and of `f` is the identity comparison of `𝟙 X` whiskered into
@@ -538,7 +542,7 @@ lemma frobeniusColimitPullbackCompOfEq_id (f : X ⟶ Y)
   rw [frobeniusColimitPullbackIdOfEq_self]
   exact (Iso.trans_refl _).trans
     ((frobeniusColimitPullbackCompOfEq_self p (𝟙 X) f hX hX hY a _).trans
-    (_root_.SheafOfModules.pullback_comp_id.{u} a))
+    (Adjunction.leftAdjointCompIso_comp_id _ _ _ _ (by ext; rfl)))
 
 /-- The transition functor of the identity of `X` is the identity functor of the category of
 finite locally free `colim_F 𝒪_X`-modules. -/

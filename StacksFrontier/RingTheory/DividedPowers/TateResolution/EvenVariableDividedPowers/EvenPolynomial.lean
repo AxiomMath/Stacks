@@ -140,14 +140,14 @@ theorem dividedPowerPolynomialAugmentation_evenPolynomialDPAEquiv
       rw [map_add, map_add, ih,
         evenPolynomialDPAEquiv_monomial,
         map_mul, dividedPowerPolynomialAugmentation_dp_single]
-      simp [EvenVariableAlgebra.coeff_add, Finsupp.single_apply]
+      simp [EvenVariableAlgebra.coeff_add, Finsupp.single_apply, eq_comm]
 
 theorem dividedPowerPolynomialIdeal_mem_iff_augmentation_mem
     (B : Type*) [CommRing B] (I : Ideal B)
     (y : DividedPowerAlgebra B (Unit →₀ B)) :
     y ∈ dividedPowerPolynomialIdeal I Unit ↔
       dividedPowerPolynomialAugmentation B Unit y ∈ I := by
-  let ε := dividedPowerPolynomialAugmentation B Unit
+  let ε : DividedPowerAlgebra B (Unit →₀ B) →+* B := dividedPowerPolynomialAugmentation B Unit
   let f := algebraMap B (DividedPowerAlgebra B (Unit →₀ B))
   have hmap : Ideal.map f I ≤ Ideal.comap ε I := by
     rw [Ideal.map_le_iff_le_comap]
@@ -297,7 +297,7 @@ private noncomputable def evenPolynomialDividedPowers
       exact hcomp ▸ (by simpa using hy)
     · intro hx
       simpa using Ideal.mem_map_of_mem e.symm.toRingHom hx
-  have hmap' : I.map e.symm.toRingHom = evenPolynomialPositiveIdeal γ := by
+  have hmap' : I.map (e.symm : _ →+* _) = evenPolynomialPositiveIdeal γ := by
     simpa [evenPolynomialPositiveIdeal, e, I] using hmap
   DividedPowers.ofRingEquiv hmap' (canonicalEvenPolynomialDividedPowers γ)
 
@@ -626,7 +626,7 @@ private theorem evenDPAPositiveIdeal_map_eq (d : ℕ)
         positiveEvenIdeal (EvenVariableAlgebra.grade 𝒜 d) := by
   ext x
   rw [Ideal.mem_map_iff_of_surjective
-    (evenDPAToExtensionEquiv (𝒜 := 𝒜) d)
+    (RingHomClass.toRingHom (evenDPAToExtensionEquiv (𝒜 := 𝒜) d))
     (evenDPAToExtensionEquiv (𝒜 := 𝒜) d).surjective]
   constructor
   · rintro ⟨y, hy, rfl⟩

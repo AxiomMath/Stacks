@@ -75,7 +75,7 @@ end StacksDraft.Perfect
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Finite k] (Y : Over (Spec (.of k)))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Etale Y.hom] [IsFinite Y.hom]

@@ -20,14 +20,13 @@ is computed by finite Čech complexes, and that is what makes it commute with fi
 
 * `Stacks.Cohomology.CompactBasis.compactCovers`: the finite open covers all of whose members
   are quasi-compact. The basis of quasi-compact opens itself is
-  `Stacks.Cohomology.Basis.compactOpens`.
+  `Stacks.Cohomology.Basis.compactOpens`; that it is a basis under (H1) is Mathlib's
+  `PrespectralSpace.isBasis_opens`.
 
 ## Main results
 
 * `Stacks.Cohomology.CompactBasis.isCompact_coe_iInf`: under (H2) a nonempty finite infimum
   of quasi-compact opens is quasi-compact.
-* `Stacks.Cohomology.CompactBasis.isBasis_compactOpens`: under (H1) the quasi-compact opens
-  form a basis.
 * `Stacks.Cohomology.CompactBasis.exists_compactCover_refines`: under (H1) and (H2) the finite
   covers by quasi-compact opens are cofinal among the open covers of a quasi-compact open.
 * `Stacks.Cohomology.CompactBasis.isZero_hgroup_of_cechCohomologyIsZero`: under (H1) and (H2),
@@ -100,17 +99,6 @@ theorem isCompact_coe_iInf (h2 : QuasiSeparatedSpace X) :
     rw [key]
     simpa using h2.inter_isCompact _ _ (V 0).isOpen (hV 0)
       (⨅ k : Fin (m + 1), V k.succ).isOpen (ih (fun k => V k.succ) (fun k => hV k.succ))
-
-/-- Under hypothesis (H1) of Stacks 0069 the quasi-compact opens form a basis: they contain a
-basis and consist of opens. -/
-theorem isBasis_compactOpens (h1 : PrespectralSpace X) :
-    Opens.IsBasis (compactOpens X) := by
-  refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
-  · rintro _ ⟨V, -, rfl⟩
-    exact V.isOpen
-  · intro a s ha hs
-    obtain ⟨t, htB, hat, hts⟩ := h1.isTopologicalBasis.exists_subset_of_mem_open ha hs
-    exact ⟨t, ⟨⟨t, h1.isTopologicalBasis.isOpen htB⟩, htB.2, rfl⟩, hat, hts⟩
 
 /-- The finite open covers of `X` whose members are all quasi-compact. This is the collection
 `Cov` at which Stacks 01EW is instantiated in the proof of Stacks 01FF. -/
@@ -185,7 +173,7 @@ theorem isZero_hgroup_of_cechCohomologyIsZero
     (U : Opens X) (hU : IsCompact (U : Set X)) (n : ℕ) (hn : 0 < n) :
     IsZero (Hgroup R U n F) :=
   Stacks.Cohomology.BasisCycles.isZero_hgroup_of_cech_isZero_on_basis
-    R F (compactOpens X) (isBasis_compactOpens h1) (compactCovers X)
+    R F (compactOpens X) (@PrespectralSpace.isBasis_opens X _ h1) (compactCovers X)
     (fun W hW => ⟨isCompact_carrier_of_mem_compactCovers hW, hW.2,
       fun p s => isCompact_coe_iInf h2 p (fun k => W.obj (s k)) fun k => hW.2 (s k)⟩)
     (exists_compactCover_refines h1 h2) (fun W hW m hm => hCech W hW.1 hW.2 m hm) U hU n hn

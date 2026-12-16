@@ -42,6 +42,10 @@ universe v u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **[Stacks, Tag 0AYV] from the dévissage of [Stacks, Tag 01YH] and a family of twists.** For
 `ℰ` finite locally free of rank `n` and `ℱ` coherent on a proper curve over a field,
 `χ(X, ℰ ⊗ ℱ) = r · deg(ℰ) + n · χ(X, ℱ)` with `r` the fibre rank of `ℱ` at the generic point.

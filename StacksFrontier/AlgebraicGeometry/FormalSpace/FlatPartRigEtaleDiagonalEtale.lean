@@ -215,12 +215,11 @@ theorem isRepresentableEtale_comp_of_isRigEtale_of_isRigSurjective_diagonal
   have hl := hμε ρ₁ _ _ (pullback.diagonal_fst _) hρ₁ hε₁
   have hr := hμε ρ₂ _ _ (pullback.diagonal_snd _) hρ₂ hε₂
   have hJ' : IsIdempotentElem (RingHom.ker μ') := by
-    have hk : RingHom.ker μ' = (RingHom.ker μ.toRingHom).map ε.symm := by
+    have hk : RingHom.ker μ' = (RingHom.ker μ.toRingHom).map
+        (ε.symm : R →+* TopologicalRing.CompletedTensorProduct (R := A) (M := Bu) (N := Bu)) := by
       rw [Ideal.map_symm]
       exact (RingHom.comap_ker μ.toRingHom ε.toRingHom).symm
-    rw [hk]
-    change (RingHom.ker μ.toRingHom).map ε.symm * (RingHom.ker μ.toRingHom).map ε.symm = _
-    rw [← Ideal.map_mul, hidem.eq]
+    rw [hk, IsIdempotentElem, ← Ideal.map_mul, hidem.eq]
   -- every ideal of `Bu` is closed
   have hcl : ∀ J : Ideal Bu, Ideal.closure J = J := by
     obtain ⟨⟨K, -, hKadic⟩, hT2, hCompl⟩ := hBu.1

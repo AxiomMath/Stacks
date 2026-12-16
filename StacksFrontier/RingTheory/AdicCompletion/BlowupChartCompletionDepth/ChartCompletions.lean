@@ -538,18 +538,18 @@ section FibreTransport
 variable {R T R' T' : Type*} [CommRing R] [CommRing T] [CommRing R'] [CommRing T']
   [Algebra R T] [Algebra T T'] (φ : R →+* R') (ψ : T →+* R')
   (hφ : ψ.comp (algebraMap R T) = φ) (E : R' ≃+* T') (hE : ∀ t, E (ψ t) = algebraMap T T' t)
-  (p' : Ideal R') [p'.IsPrime] [(p'.map E).IsPrime]
+  (p' : Ideal R') [p'.IsPrime] [(p'.map (E : R' →+* T')).IsPrime]
 
-omit [p'.IsPrime] [(p'.map E).IsPrime] in
+omit [p'.IsPrime] [(p'.map (E : R' →+* T')).IsPrime] in
 include hE in
 /-- If `E : R' ≅ T'` identifies `ψ` with `T → T'`, then `ψ⁻¹𝔭'` is the contraction of `E𝔭'` to
 `T`. -/
 theorem comap_eq_comap_map_of_ringEquiv :
-    p'.comap ψ = (p'.map E).comap (algebraMap T T') := by
+    p'.comap ψ = (p'.map (E : R' →+* T')).comap (algebraMap T T') := by
   ext t
-  change ψ t ∈ p' ↔ algebraMap T T' t ∈ p'.map E
+  change ψ t ∈ p' ↔ algebraMap T T' t ∈ p'.map (E : R' →+* T')
   rw [← hE]
-  conv_lhs => rw [← Ideal.comap_map_of_bijective E E.bijective (I := p')]
+  conv_lhs => rw [← Ideal.comap_map_of_bijective (E : R' →+* T') E.bijective (I := p')]
   rfl
 
 include hφ hE in
@@ -563,27 +563,27 @@ theorem depth_fibre_eq_of_ringEquiv
     letI := φ.toAlgebra
     Module.depth (Localization.AtPrime p') (maximalIdeal _)
         (Localization.AtPrime p' ⧸ (p'.comap φ).map (algebraMap R (Localization.AtPrime p'))) =
-      Module.depth (Localization.AtPrime (p'.map E)) (maximalIdeal _)
-        (Localization.AtPrime (p'.map E) ⧸
-          (p'.comap ψ).map (algebraMap T (Localization.AtPrime (p'.map E)))) := by
+      Module.depth (Localization.AtPrime (p'.map (E : R' →+* T'))) (maximalIdeal _)
+        (Localization.AtPrime (p'.map (E : R' →+* T')) ⧸
+          (p'.comap ψ).map (algebraMap T (Localization.AtPrime (p'.map (E : R' →+* T'))))) := by
   let := φ.toAlgebra
   obtain ⟨L, hL⟩ := AdicCompletionFibreUniverse.exists_localizationAtPrime_ringEquiv E p'
-    (p'.map E) rfl
+    (p'.map (E : R' →+* T')) rfl
   refine AdicCompletionFibreUniverse.depth_quotient_eq_of_ringEquiv L _ _ ?_
   have hpT := comap_eq_comap_map_of_ringEquiv ψ E hE p'
   have hp : p'.comap φ = (p'.comap ψ).comap (algebraMap R T) := by
     rw [← hφ, Ideal.comap_comap]
-  have c1 : (L : Localization.AtPrime p' →+* Localization.AtPrime (p'.map E)).comp
+  have c1 : (L : Localization.AtPrime p' →+* Localization.AtPrime (p'.map (E : R' →+* T'))).comp
       (algebraMap R (Localization.AtPrime p')) =
-      (algebraMap T (Localization.AtPrime (p'.map E))).comp (algebraMap R T) := by
+      (algebraMap T (Localization.AtPrime (p'.map (E : R' →+* T')))).comp (algebraMap R T) := by
     ext r
     simp only [RingHom.comp_apply, RingHom.coe_coe]
     rw [IsScalarTower.algebraMap_apply R R' (Localization.AtPrime p'), hL]
     change algebraMap T' _ (E (φ r)) = _
     rw [← hφ, RingHom.comp_apply, hE, ← IsScalarTower.algebraMap_apply]
-  let h := Localization.localRingHom (p'.comap ψ) (p'.map E) (algebraMap T T') hpT
+  let h := Localization.localRingHom (p'.comap ψ) (p'.map (E : R' →+* T')) (algebraMap T T') hpT
   have c2 : h.comp (algebraMap T (Localization.AtPrime (p'.comap ψ))) =
-      algebraMap T (Localization.AtPrime (p'.map E)) := by
+      algebraMap T (Localization.AtPrime (p'.map (E : R' →+* T'))) := by
     ext t
     simp only [RingHom.comp_apply]
     rw [Localization.localRingHom_to_map, ← IsScalarTower.algebraMap_apply]
@@ -605,7 +605,7 @@ theorem depth_fibre_add_ringKrullDim_of_ringEquiv {R R' T : Type u} [CommRing R]
     [CommRing T] [IsNoetherianRing T] [IsLocalRing T] [Algebra R T] (φ : R →+* R')
     (p' : Ideal R') [p'.IsPrime] {J : Ideal T} (hJ : J ≤ maximalIdeal T)
     (ψ : T →+* R') (hφ : ψ.comp (algebraMap R T) = φ) (E : R' ≃+* AdicCompletion J T)
-    (hE : ∀ t, E (ψ t) = algebraMap T _ t) [(p'.map E).IsPrime]
+    (hE : ∀ t, E (ψ t) = algebraMap T _ t) [(p'.map (E : R' →+* AdicCompletion J T)).IsPrime]
     [IsLocalization.AtPrime (Localization.AtPrime (p'.comap ψ))
       ((p'.comap ψ).comap (algebraMap R T))]
     (hdual : ∃ K : @DerivedCategory (ModuleCat.{u} T) _ _ (HasDerivedCategory.standard _),
@@ -621,14 +621,17 @@ theorem depth_fibre_add_ringKrullDim_of_ringEquiv {R R' T : Type u} [CommRing R]
   let := HasDerivedCategory.standard (ModuleCat.{u} T)
   obtain ⟨K, hK⟩ := hdual
   have hcat := Dualizing.isUniversallyCatenary_of_isDualizingComplex hK
-  have : (p'.map E).LiesOver (p'.comap ψ) := ⟨comap_eq_comap_map_of_ringEquiv ψ E hE p'⟩
+  have : (p'.map (E : R' →+* AdicCompletion J T)).LiesOver (p'.comap ψ) :=
+    ⟨comap_eq_comap_map_of_ringEquiv ψ E hE p'⟩
   have hp : p'.comap φ = (p'.comap ψ).comap (algebraMap R T) := by
     rw [← hφ, Ideal.comap_comap]
   rw [depth_fibre_eq_of_ringEquiv φ ψ hφ E hE p',
-    AdicCompletionFibre.depth_fibre_localization_eq_height hK J (p'.comap ψ) (p'.map E),
-    ringKrullDim_eq_of_ringEquiv (Ideal.quotientEquiv p' (p'.map E) E rfl),
+    AdicCompletionFibre.depth_fibre_localization_eq_height hK J (p'.comap ψ)
+      (p'.map (E : R' →+* AdicCompletion J T)),
+    ringKrullDim_eq_of_ringEquiv
+      (Ideal.quotientEquiv p' (p'.map (E : R' →+* AdicCompletion J T)) E rfl),
     ringKrullDim_eq_of_ringEquiv (Ideal.quotEquivOfEq hp), ← hdim,
     ← AdicCompletionDimension.height_add_ringKrullDim_quotient_eq_ringKrullDim_quotient hcat hJ
-      (p'.comap ψ) (p'.map E), add_assoc]
+      (p'.comap ψ) (p'.map (E : R' →+* AdicCompletion J T)), add_assoc]
 
 end Stacks.Algebraization

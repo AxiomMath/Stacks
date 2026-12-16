@@ -539,7 +539,7 @@ private theorem exteriorPower_eq_common_kernel_of_finBasis {R : Type u} [CommRin
     have hdual : ∀ i j : Fin n, b.coord i (b j) = if i = j then 1 else 0 := by
       intro i j
       rw [Module.Basis.coord_apply]
-      simp [Module.Basis.repr_self, Finsupp.single_apply, eq_comm]
+      simp [Module.Basis.repr_self, Finsupp.single_apply]
     have hspan :
         Submodule.span R (Set.range fun i : Fin n => ExteriorAlgebra.ι R (b i)) =
           LinearMap.range (ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M) := by

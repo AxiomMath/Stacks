@@ -76,6 +76,22 @@ abbrev baseCoefficientMap : constantRingPresheaf (C := C) (baseRing O U₀) ⟶ 
 def baseChangePresheafFunctor : ModuleCat.{w} (baseRing O U₀) ⥤ PMod O.obj :=
   constantModulePresheaf (C := C) (baseRing O U₀) ⋙ changeOfRings (baseCoefficientMap O hU₀)
 
+omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
+  [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
+/-- Over `U`, the map of abelian groups underlying `(baseChangePresheafFunctor O hU₀).map f` is
+injective exactly when the base change `O(U) ⊗_A f` is, for the `A`-algebra structure
+`coefficientAlgebra` on `O(U)`: the two are the same map. It is stated as an equivalence of
+injectivity statements, so that `rw` turns the goals `Function.Injective (φ.app U)` about the
+underlying morphism `φ` of presheaves of abelian groups into statements about
+`LinearMap.baseChange`. -/
+lemma toPresheaf_map_baseChangePresheafFunctor_map_app_injective_iff
+    {M' M : ModuleCat.{w} (baseRing O U₀)} (f : M' ⟶ M) (U : Cᵒᵖ) :
+    letI := coefficientAlgebra (baseRing O U₀) hU₀ (RingHom.id _) U
+    Function.Injective
+        (((PresheafOfModules.toPresheaf _).map ((baseChangePresheafFunctor O hU₀).map f)).app U) ↔
+      Function.Injective (LinearMap.baseChange (O.obj.obj U) f.hom) :=
+  Iff.rfl
+
 /-- **The functor `M ↦ O ⊗_A M`** from `A`-modules to sheaves of `O`-modules, where
 `A = O(U₀)`: the presheaf `U ↦ O(U) ⊗_A M`, sheafified. -/
 def baseChangeFunctor : ModuleCat.{w} (baseRing O U₀) ⥤ SheafOfModules.{w} (ringSheaf J O) :=
@@ -321,8 +337,8 @@ lemma baseChangeFunctor_map_mono {M' M : ModuleCat.{w} (baseRing O U₀)} (f : M
     refine isLocallyInjective_of_injective_app_of_generate_mem _ 𝒰 hcov fun Z hZ => ?_
     let := coefficientAlgebra (baseRing O U₀) hU₀ (RingHom.id _) (op Z)
     have : Module.Flat (baseRing O U₀) (O.obj.obj (op Z)) := hflat Z hZ
-    change Function.Injective (LinearMap.baseChange (O.obj.obj (op Z)) f.hom)
-    rw [LinearMap.baseChange_eq_lTensor]
+    rw [toPresheaf_map_baseChangePresheafFunctor_map_app_injective_iff,
+      LinearMap.baseChange_eq_lTensor]
     exact Module.Flat.lTensor_preserves_injective_linearMap _
       ((ModuleCat.mono_iff_injective f).1 inferInstance)
   have : Sheaf.IsLocallyInjective ((SheafOfModules.toSheaf _).map

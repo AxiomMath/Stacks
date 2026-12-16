@@ -108,6 +108,10 @@ def firstChern (C : Scheme.{u}) [IsIntegral C] [IsLocallyNoetherian C] :
     Stacks.Picard.ofScheme C →+ weilDivisorClassGroup C :=
   picardToWeilDivisorClassGroup C
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 omit [IsAlgClosed Ω] [IsProper g] in
 /-- **The first Chern class of a point class** is the class of the prime divisor of the
 point. -/
@@ -129,7 +133,7 @@ theorem firstChern_pointClass (x : ClosedPoint C) :
     rw [hmax] at hc
     have hirr : Irreducible c := (IsDiscreteValuationRing.irreducible_iff_uniformizer c).2 hc
     exact (Scheme.ord_algebraMap_irreducible hirr).symm
-  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hZx)]
+  · rw [Finsupp.single_apply, ite_eq_right hZx]
     have hnot : Z.genericPoint ∉ (pointIdeal x).support := by
       intro h
       have h' : Z.genericPoint ∈ ((pointIdeal x).support : Set C) := h

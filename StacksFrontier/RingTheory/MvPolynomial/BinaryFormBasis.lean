@@ -116,15 +116,15 @@ private theorem coeff_sum_binaryMonomial_eq_ite (d : ℕ) (c : ℕ → R) (m : F
     · intro j _ hj
       simp only [ite_eq_right_iff]
       intro h
-      exact absurd (binaryExponent_injective (h.trans hkey.symm)) hj
+      exact absurd (binaryExponent_injective (hkey.trans h).symm) hj
     · intro h
       exact absurd (Finset.mem_range.2 (by omega)) h
   · refine Finset.sum_eq_zero fun j hj => ?_
     simp only [ite_eq_right_iff]
     intro h
     exact absurd (by
-      have h0 : m 0 = d - j := by rw [← h, binaryExponent_apply_zero]
-      have h1 : m 1 = j := by rw [← h, binaryExponent_apply_one]
+      have h0 : m 0 = d - j := by rw [h, binaryExponent_apply_zero]
+      have h1 : m 1 = j := by rw [h, binaryExponent_apply_one]
       have : j ≤ d := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
       omega) hm
 
@@ -159,7 +159,7 @@ if every coefficient does. -/
 theorem eq_zero_of_sum_binaryMonomial_eq_zero (d : ℕ) (c : ℕ → R)
     (h : ∑ j ∈ Finset.range (d + 1), c j • binaryMonomial R d j = 0) {i : ℕ} (hi : i ≤ d) :
     c i = 0 := by
-  rw [← coeff_sum_binaryMonomial d c hi, h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [← coeff_sum_binaryMonomial d c hi, h, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 /-! ### The monomial basis -/
 

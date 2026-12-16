@@ -108,9 +108,8 @@ public noncomputable def projectiveSpaceIntegralIso (n : ℕ) :
       exact hx.map e.symm.toRingHom
     have hxy : gradedPolynomialMap e y = x := by
       exact (MvPolynomial.mapEquiv (Fin (n + 1)) e).apply_symm_apply x
-    rw [← hxy]
-    exact Ideal.mem_map_of_mem (gradedPolynomialMap e)
-      (HomogeneousIdeal.mem_irrelevant_of_mem _ hi hy)
+    rw [← hxy, ← RingHom.coe_coe (gradedPolynomialMap e)]
+    exact Ideal.mem_map_of_mem _ (HomogeneousIdeal.mem_irrelevant_of_mem _ hi hy)
   let : GradedAlgebra (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) ℤ) :=
     MvPolynomial.gradedAlgebra
   let : GradedAlgebra

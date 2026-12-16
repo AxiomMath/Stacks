@@ -61,7 +61,7 @@ private theorem natCard_ker_mulVecMod_eq_natCard_tors {N : ℕ}
         rw [← RingHom.mapMatrix_apply, hB] at hz
         rw [hz, map_zero]
         rfl⟩, by
-          rw [mem_tors]
+          rw [AddSubgroup.torsionBy.nsmul_iff]
           apply Subtype.ext
           have := (E.symm z.val).property
           rw [Submodule.mem_torsionBy_iff] at this
@@ -70,7 +70,7 @@ private theorem natCard_ker_mulVecMod_eq_natCard_tors {N : ℕ}
           exact this⟩
       invFun := fun x => ⟨E ⟨x.val.val, by
           rw [Submodule.mem_torsionBy_iff]
-          have h' := congrArg Subtype.val (mem_tors.1 x.property)
+          have h' := congrArg Subtype.val (AddSubgroup.torsionBy.nsmul_iff.1 x.property)
           rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero, ← natCast_zsmul] at h'
           push_cast at h'
           exact h'⟩, by

@@ -108,7 +108,7 @@ public theorem isIdealOfDefinition_of_le_of_isOpen {I J : Ideal R}
     IsIdealOfDefinition I := by
   refine ⟨hI, fun U hU ↦ ?_⟩
   obtain ⟨n, hn⟩ := hJ.2 U hU
-  exact ⟨n, fun _ hx ↦ hn (pow_le_pow_left' hIJ n hx)⟩
+  exact ⟨n, fun _ hx ↦ hn (pow_le_pow_left hIJ n hx)⟩
 
 /-- A weakly pre-admissible Noetherian topological ring is pre-admissible. -/
 public theorem isPreAdmissible_of_isWeaklyPreAdmissible [IsTopologicalRing R]

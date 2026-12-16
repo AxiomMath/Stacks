@@ -483,31 +483,16 @@ theorem orthogonalIdempotents_below_of_decomp (R : Type) [CommRing R] [IsLocalRi
       rw [Ideal.map_span, Set.image_singleton]
       congr 2
       rw [map_sub, map_one, he, map_mul, hqc1, one_mul, hs i]
-    have hmkα :
-      (Ideal.span {1 - e}).map (Ideal.Quotient.mkₐ R (Ideal.span {1 - c})) =
-        Ideal.span {1 - ε i} := by
-      have hcoe :
-        (Ideal.Quotient.mkₐ R (Ideal.span {1 - c}) : S →+* (S ⧸ Ideal.span {1 - c})) =
-          Ideal.Quotient.mk (Ideal.span {1 - c}) := by
-        ext x; rfl
-      rw [show
-          (Ideal.span {1 - e}).map (Ideal.Quotient.mkₐ R (Ideal.span {1 - c})) =
-            (Ideal.span {1 - e}).map
-              (Ideal.Quotient.mkₐ R (Ideal.span {1 - c}) : S →+* (S ⧸ Ideal.span {1 - c}))
-          from rfl,
-        hcoe, ← hq, ← hmap]
     let f1 :
-      ((S ⧸ Ideal.span {1 - c}) ⧸
-          (Ideal.span {1 - e}).map (Ideal.Quotient.mkₐ R (Ideal.span {1 - c}))) ≃ₐ[R]
+      ((S ⧸ Ideal.span {1 - c}) ⧸ (Ideal.span {1 - e}).map q) ≃ₐ[R]
         S ⧸ (Ideal.span {1 - c} ⊔ Ideal.span {1 - e}) :=
       DoubleQuot.quotQuotEquivQuotSupₐ R (Ideal.span {1 - c}) (Ideal.span {1 - e})
     let f2 : (S ⧸ (Ideal.span {1 - c} ⊔ Ideal.span {1 - e})) ≃ₐ[R] (S ⧸ Ideal.span {1 - e}) :=
       Ideal.quotientEquivAlgOfEq R hsup
     let f3 :
       ((S ⧸ Ideal.span {1 - c}) ⧸ Ideal.span {1 - ε i}) ≃ₐ[R]
-        ((S ⧸ Ideal.span {1 - c}) ⧸
-          (Ideal.span {1 - e}).map (Ideal.Quotient.mkₐ R (Ideal.span {1 - c}))) :=
-      Ideal.quotientEquivAlgOfEq R hmkα.symm
+        ((S ⧸ Ideal.span {1 - c}) ⧸ (Ideal.span {1 - e}).map q) :=
+      Ideal.quotientEquivAlgOfEq R hmap
     exact ⟨(f3.trans (f1.trans f2)).symm⟩
   -- now assemble
   refine ⟨fun i => c * s i, ?_, ?_, ?_, ?_, ?_⟩

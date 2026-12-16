@@ -420,8 +420,7 @@ private theorem factor_presentation_jacobian
   let L := truncatedPresentation hm f
   let P := NaiveCotangent.NL (presentation f)
   let q : P.X₀ →ₗ[B] L.X₀ := LinearMap.pi fun i ↦
-    (Finsupp.lapply (Fin.castLE hm i)) ∘ₗ
-      (presentation f).cotangentSpaceBasis.repr.toLinearMap
+    (presentation f).cotangentSpaceBasis.coord (Fin.castLE hm i)
   obtain ⟨t, ht⟩ := factor_truncated_jacobian f hm
   exact ⟨t ∘ₗ q, LinearMap.ext fun x => congrArg (fun z : L.X₁ →ₗ[B] L.X₁ => z x) ht⟩
 

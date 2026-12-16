@@ -278,7 +278,7 @@ theorem pushforwardComp_hom_comp_pushforwardCongr_inv_comp_inv :
         ((Scheme.Modules.pushforwardCongr
               (rfl : f''.left ≫ f'.left = (f'' ≫ f').left)).inv ≫
           (Scheme.Modules.pushforwardComp f''.left f'.left).inv) = 𝟙 _ := by
-  rw [pushforwardCongr_rfl_inv, Category.id_comp, Iso.hom_inv_id]
+  rw [Scheme.Modules.pushforwardCongr_refl, Iso.refl_inv, Category.id_comp, Iso.hom_inv_id]
 
 omit [IsAffineHom f'.left] [IsAffineHom f''.left] in
 /-- `AlgebraicGeometry.pushforwardComp_hom_comp_pushforwardCongr_inv_comp_inv` restricted along a

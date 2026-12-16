@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Irreducible
 public import Mathlib.Topology.Sheaves.Abelian
 import StacksCore.Tactic.StacksAttribute
+import StacksFrontier.Algebra.Module.Injective.Criteria
 
 /-!
 # Cohomology of a constant sheaf on an irreducible space
@@ -359,12 +360,12 @@ private def irreducibleConstantModelLift (A : AddCommGrpCat.{v})
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
   [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma irreducibleConstantModel_injective (A : AddCommGrpCat.{v})
-    [DivisibleBy A ℤ] : Injective (irreducibleConstantModel (TopCat.of X) A) := by
+    [IsDivisibleBy A ℕ] : Injective (irreducibleConstantModel (TopCat.of X) A) := by
   have := nonemptyOpens_isCofiltered (X := X)
   have : AB5OfSize.{u, u} AddCommGrpCat.{max u v} := AB5OfSize_shrink _
   let e := (nonemptyOpensInclusion (X := X)).op
   let L := AddCommGrpCat.uliftFunctor.{u, v}
-  have : Injective (L.obj A) := AddCommGrpCat.injective_of_divisible (ULift.{u} A)
+  have : Injective (L.obj A) := AddCommGrpCat.injective_of_isDivisibleBy (ULift.{u} A)
   have : Injective ((Functor.const (NonemptyOpens X)ᵒᵖ).obj (L.obj A)) :=
     Injective.injective_of_adjoint colimConstAdj (L.obj A)
   constructor
@@ -396,43 +397,18 @@ private lemma irreducibleConstantModel_injective (A : AddCommGrpCat.{v})
     (NatTrans.congr_app hb (op ⟨U.unop, h.down⟩)) (ULift.up s))
 
 omit [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
-private lemma constantSheaf_injective_of_divisible (A : AddCommGrpCat.{v})
-    [DivisibleBy A ℤ] :
+private lemma constantSheaf_injective_of_isDivisibleBy (A : AddCommGrpCat.{v})
+    [IsDivisibleBy A ℕ] :
     Injective ((constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}).obj A) :=
   Injective.of_iso (constantSheafIsoIrreducibleModel (TopCat.of X) A).symm
     ((sheafToPresheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}).injective_of_map_injective
       (I := irreducibleConstantModelSheaf (TopCat.of X) A)
       (irreducibleConstantModel_injective (X := X) A))
 
-@[instance_reducible]
-private noncomputable def divisibleBy_of_injective (A : AddCommGrpCat.{v}) [Injective A] :
-    DivisibleBy A ℤ := by
-  apply divisibleByOfSMulRightSurj
-  intro n hn a
-  let f : AddCommGrpCat.of (ULift.{v} ℤ) ⟶ AddCommGrpCat.of (ULift.{v} ℤ) := AddCommGrpCat.ofHom {
-      toFun := fun z => ULift.up (z.down * n)
-      map_zero' := ULift.ext (by simp)
-      map_add' x y := ULift.ext (by simp [add_mul]) }
-  let g : AddCommGrpCat.of (ULift.{v} ℤ) ⟶ A := AddCommGrpCat.ofHom {
-      toFun := fun z => z.down • a
-      map_zero' := by simp
-      map_add' x y := by simp [add_zsmul] }
-  have hf : Mono f := (AddCommGrpCat.mono_iff_injective f).mpr (by
-    intro x y hxy
-    apply ULift.ext
-    exact (mul_right_cancel₀ hn) (congrArg ULift.down hxy))
-  obtain ⟨l, hl⟩ := Injective.factors g f
-  refine ⟨l (ULift.up 1), ?_⟩
-  have heq : l (ULift.up n) = a := by
-    simpa [f, g] using congrArg (fun q : _ ⟶ A => q (ULift.up 1)) hl
-  simpa only [show (ULift.up n : ULift.{v} ℤ) = n • ULift.up 1 by ext; simp,
-    map_zsmul] using heq
-
 private lemma exists_mono_divisible (A : AddCommGrpCat.{v}) :
-    ∃ (B : AddCommGrpCat.{v}) (_ : DivisibleBy B ℤ) (f : A ⟶ B), Mono f := by
+    ∃ (B : AddCommGrpCat.{v}) (_ : IsDivisibleBy B ℕ) (f : A ⟶ B), Mono f := by
   let p := Classical.choice (EnoughInjectives.presentation A)
-  let _ := p.injective
-  exact ⟨p.J, divisibleBy_of_injective p.J, p.f, p.mono⟩
+  exact ⟨p.J, (AddCommGrpCat.injective_iff_divisible p.J).mp p.injective, p.f, p.mono⟩
 
 /-! ### Surjectivity of the constant sheaf on sections -/
 
@@ -494,13 +470,13 @@ theorem subsingleton_sheafH_constantSheaf_of_irreducibleSpace (A : AddCommGrpCat
   let S := ShortComplex.mk f (cokernel.π f) (cokernel.condition f)
   have hS : S.ShortExact := ⟨ShortComplex.exact_cokernel f⟩
   have hKS : (S.map K).ShortExact := hS.map K
-  have : Injective (S.map K).X₂ := constantSheaf_injective_of_divisible (X := X) B
-  have : DivisibleBy (cokernel f : AddCommGrpCat.{v}) ℤ :=
-    Function.Surjective.divisibleBy (cokernel.π f).hom
+  have : Injective (S.map K).X₂ := constantSheaf_injective_of_isDivisibleBy (X := X) B
+  have : IsDivisibleBy (cokernel f : AddCommGrpCat.{v}) ℕ :=
+    Function.Surjective.isDivisibleBy (cokernel.π f).hom
     ((AddCommGrpCat.epi_iff_surjective _).mp inferInstance)
-    (fun a n => map_zsmul (cokernel.π f).hom n a)
+    (fun a n => map_nsmul (cokernel.π f).hom n a)
   have : Injective (S.map K).X₃ :=
-    constantSheaf_injective_of_divisible (X := X) (cokernel f)
+    constantSheaf_injective_of_isDivisibleBy (X := X) (cokernel f)
   apply subsingleton_of_forall_eq 0
   intro x
   obtain ⟨y, hy⟩ := Abelian.Ext.covariant_sequence_exact₁ _ hKS x

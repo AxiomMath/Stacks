@@ -517,7 +517,7 @@ private theorem henselianLocalRing_of_ringEquiv
   refine ⟨fun f hf a ha hu => ?_⟩
   have heval (p : Polynomial S) (a : S) :
       (p.map (e.symm : S →+* R)).eval (e.symm a) = e.symm (p.eval a) := by
-    simpa only [Polynomial.eval_map, RingEquiv.coe_toRingHom] using
+    simpa only [Polynomial.eval_map, RingHom.coe_coe] using
       (Polynomial.eval₂_at_apply (e.symm : S →+* R) a (p := p))
   have ha' : (f.map (e.symm : S →+* R)).eval (e.symm a) ∈ IsLocalRing.maximalIdeal R := by
     rw [heval]
@@ -532,7 +532,7 @@ private theorem henselianLocalRing_of_ringEquiv
     simpa only [Polynomial.IsRoot, ← heval, RingEquiv.symm_apply_apply, map_zero] using hb
   · have h := (IsLocalRing.map_maximalIdeal_le (e : R →+* S))
       (Ideal.mem_map_of_mem (e : R →+* S) hba)
-    simpa only [map_sub, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply] using h
+    simpa only [map_sub, RingHom.coe_coe, RingEquiv.apply_symm_apply] using h
 
 private theorem henselization_of_base_equiv
     {R S A : Type u} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
@@ -767,7 +767,7 @@ theorem numberOfGeometricBranches_eq_iSup_encard
   let stageNeighborhood (j : J) : EtaleNeighborhood X x := by
     let B := (pres.diag.obj j : Type u)
     let q := (G.obj j).prime
-    let : q.IsPrime := RingHom.ker_isPrime (G.obj j).hom.hom
+    let : q.IsPrime := inferInstanceAs (G.obj j).prime.IsPrime
     let fAB : CommRingCat.of A ⟶ CommRingCat.of B :=
       CommRingCat.ofHom (algebraMap A B)
     let z : Spec (CommRingCat.of B) := ⟨q, inferInstance⟩

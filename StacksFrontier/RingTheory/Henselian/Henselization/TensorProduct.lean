@@ -76,15 +76,17 @@ theorem tensorProduct_prime_eq_of_surjectiveOnStalks {R S A K : Type*} [CommRing
     [CommRing S] [CommRing A] [Field K] [Algebra R S] [Algebra R A] [Algebra R K]
     (π : A →ₐ[R] K) (hπ : Function.Surjective π) (hK : (algebraMap R K).SurjectiveOnStalks)
     (P Q : Ideal (S ⊗[R] A)) [P.IsPrime] [Q.IsPrime]
-    (hP : RingHom.ker π ≤ P.comap Algebra.TensorProduct.includeRight)
-    (hQ : RingHom.ker π ≤ Q.comap Algebra.TensorProduct.includeRight)
+    (hP : RingHom.ker (π : A →+* K) ≤ P.comap Algebra.TensorProduct.includeRightRingHom)
+    (hQ : RingHom.ker (π : A →+* K) ≤ Q.comap Algebra.TensorProduct.includeRightRingHom)
     (hS : P.comap (algebraMap S (S ⊗[R] A)) = Q.comap (algebraMap S (S ⊗[R] A))) : P = Q := by
-  let t : S ⊗[R] A →ₐ[R] S ⊗[R] K := Algebra.TensorProduct.map (AlgHom.id R S) π
+  let t : S ⊗[R] A →+* S ⊗[R] K := Algebra.TensorProduct.map (AlgHom.id R S) π
   have ht : Function.Surjective t :=
     Algebra.TensorProduct.map_surjective _ _ Function.surjective_id hπ
-  have hker : RingHom.ker t = (RingHom.ker π).map Algebra.TensorProduct.includeRight :=
+  have hker : RingHom.ker t =
+      (RingHom.ker (π : A →+* K)).map Algebra.TensorProduct.includeRightRingHom :=
     Algebra.TensorProduct.lTensor_ker π hπ
-  have hc (I : Ideal (S ⊗[R] A)) (hI : RingHom.ker π ≤ I.comap Algebra.TensorProduct.includeRight) :
+  have hc (I : Ideal (S ⊗[R] A))
+      (hI : RingHom.ker (π : A →+* K) ≤ I.comap Algebra.TensorProduct.includeRightRingHom) :
       (I.map t).comap t = I := by
     rw [Ideal.comap_map_of_surjective' t ht, sup_eq_left, hker]
     exact Ideal.map_le_iff_le_comap.mpr hI
@@ -92,16 +94,14 @@ theorem tensorProduct_prime_eq_of_surjectiveOnStalks {R S A K : Type*} [CommRing
   have hQk : RingHom.ker t ≤ Q := hker ▸ Ideal.map_le_iff_le_comap.mpr hQ
   have := Ideal.map_isPrime_of_surjective ht hPk
   have := Ideal.map_isPrime_of_surjective ht hQk
-  have htS : (t : S ⊗[R] A →+* S ⊗[R] K).comp (algebraMap S (S ⊗[R] A)) =
-      algebraMap S (S ⊗[R] K) := by
+  have htS : t.comp (algebraMap S (S ⊗[R] A)) = algebraMap S (S ⊗[R] K) := by
     ext s
     simp [t]
   have he : P.map t = Q.map t := congrArg PrimeSpectrum.asIdeal
     ((PrimeSpectrum.isEmbedding_tensorProductTo_of_surjectiveOnStalks R S K hK).injective
       (a₁ := ⟨P.map t, inferInstance⟩) (a₂ := ⟨Q.map t, inferInstance⟩) (Prod.ext
         (PrimeSpectrum.ext (by
-          simp [PrimeSpectrum.tensorProductTo, ← htS, Ideal.comap_coe, hc P hP, hc Q hQ,
-            hS]))
+          simp [PrimeSpectrum.tensorProductTo, ← htS, hc P hP, hc Q hQ, hS]))
         (PrimeSpectrum.ext ((Ideal.eq_bot_of_prime _).trans (Ideal.eq_bot_of_prime _).symm))))
   rw [← hc P hP, ← hc Q hQ, he]
 
@@ -112,21 +112,23 @@ theorem tensorProduct_prime_eq_of_residue {R S A : Type*} [CommRing R] [CommRing
     (hA : (algebraMap R (ResidueField A)).SurjectiveOnStalks) (P Q : Ideal (A ⊗[R] S))
     [P.IsPrime] [Q.IsPrime] (hP : P.comap (algebraMap A (A ⊗[R] S)) = maximalIdeal A)
     (hQ : Q.comap (algebraMap A (A ⊗[R] S)) = maximalIdeal A)
-    (hS : P.comap Algebra.TensorProduct.includeRight = Q.comap Algebra.TensorProduct.includeRight) :
+    (hS : P.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) =
+      Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)) :
     P = Q := by
-  let e := Algebra.TensorProduct.comm R S A
-  have he (I : Ideal (A ⊗[R] S)) : (I.comap e).comap Algebra.TensorProduct.includeRight =
+  let e : S ⊗[R] A →+* A ⊗[R] S := Algebra.TensorProduct.comm R S A
+  have he (I : Ideal (A ⊗[R] S)) : (I.comap e).comap Algebra.TensorProduct.includeRightRingHom =
       I.comap (algebraMap A (A ⊗[R] S)) := by
     ext a
     simp [e]
   have he' (I : Ideal (A ⊗[R] S)) : (I.comap e).comap (algebraMap S (S ⊗[R] A)) =
-      I.comap Algebra.TensorProduct.includeRight := by
+      I.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) := by
     ext a
     simp [e]
-  have hker : RingHom.ker (IsScalarTower.toAlgHom R A (ResidueField A)) = maximalIdeal A := by
+  have hker : RingHom.ker (IsScalarTower.toAlgHom R A (ResidueField A) : A →+* ResidueField A) =
+      maximalIdeal A := by
     ext a
     exact residue_eq_zero_iff a
-  exact Ideal.comap_injective_of_surjective e e.surjective
+  exact Ideal.comap_injective_of_surjective e (Algebra.TensorProduct.comm R S A).surjective
     (tensorProduct_prime_eq_of_surjectiveOnStalks (IsScalarTower.toAlgHom R A (ResidueField A))
       residue_surjective hA _ _ (by rw [he, hP, hker]) (by rw [he, hQ, hker])
       (by rw [he', he', hS]))
@@ -197,14 +199,14 @@ private theorem exists_isHenselization_of_ind_etale {B C : Type u} {L : Type v} 
   let : Algebra (ResidueField B) L :=
     (e.symm.toRingHom.comp (ResidueField.map (algebraMap B C))).toAlgebra
   refine ⟨this, of_ind_etale (henselian (R := A) (L := L)) hi ⟨e, fun b => ?_⟩, fun hs => ?_⟩
-  · rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply, ResidueField.map_residue]
+  · rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+      RingEquiv.apply_symm_apply, ResidueField.map_residue]
   · have : IsScalarTower (ResidueField A) (ResidueField B) L := .of_algebraMap_eq' <| by
       ext a
       obtain ⟨a, rfl⟩ := residue_surjective a
       rw [RingHom.comp_apply, RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
-        ResidueField.algebraMap_residue, ResidueField.map_residue, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.eq_symm_apply, he, ← IsScalarTower.algebraMap_apply]
+        ResidueField.algebraMap_residue, ResidueField.map_residue, RingEquiv.coe_toRingHom,
+        RingEquiv.eq_symm_apply, he, ← IsScalarTower.algebraMap_apply]
     exact ⟨IsSepClosure.sep_closed (ResidueField A),
       Algebra.isSeparable_tower_top_of_isSeparable (ResidueField A) (ResidueField B) L⟩
 

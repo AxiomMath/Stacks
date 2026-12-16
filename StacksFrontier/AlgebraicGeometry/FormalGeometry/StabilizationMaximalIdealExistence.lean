@@ -260,7 +260,7 @@ private theorem exists_isStabilizingData_maximalIdeal_of_forall_le {I : Ideal A}
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M))
     infer_instance
   · intro J _ _ i _
-    exact le_trans (le_trans (pow_le_pow_left' Ideal.mul_le_right n) hn) bot_le
+    exact le_trans (le_trans (pow_le_pow_left Ideal.mul_le_right n) hn) bot_le
 
 /-- **The existence statement of Stacks 0EFI at `J = 𝔪`.** Under hypotheses (1)–(4) of Stacks
 0DXM there is a pair `(J₀, n)` with the stabilization property of Stacks 0EFI for `J = 𝔪`.

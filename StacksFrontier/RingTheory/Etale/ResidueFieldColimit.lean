@@ -943,7 +943,7 @@ private theorem exists_directedUnion_finiteEtale_residueField_surjective (R : Ty
       (ResidueField.mapEquiv (e.symm : R ≃+* ULift.{v} R)) (f.symm : K ≃+* ULift.{u} K) ?_
     refine RingHom.ext fun x => ?_
     rw [RingHom.comp_apply, hamF]
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    simp only [RingHom.comp_apply, RingHom.coe_coe,
       show ResidueField.map (e : ULift.{v} R →+* R)
           (ResidueField.mapEquiv (e.symm : R ≃+* ULift.{v} R) x) = x from
         residueField_map_map_symm e x]
@@ -979,7 +979,7 @@ private theorem exists_directedUnion_finiteEtale_residueField_surjective (R : Ty
     simp only [RingHom.coe_comp, Function.comp_apply] at h2
     change f (g.gl.ι (ResidueField.map (algebraMap R g.gl.carrier) (residue R x))) = _
     rw [h1, h2, hamF]
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, ResidueField.map_residue,
+    simp only [RingHom.comp_apply, RingHom.coe_coe, ResidueField.map_residue,
       RingEquiv.apply_symm_apply]
   let ιK : ResidueField g.gl.carrier →ₐ[ResidueField R] K :=
     { toRingHom := (f : ULift.{u} K →+* K).comp g.gl.ι,

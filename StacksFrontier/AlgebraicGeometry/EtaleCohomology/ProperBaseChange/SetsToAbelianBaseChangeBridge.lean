@@ -195,9 +195,8 @@ private lemma coefficient_cube_eq :
         mateEquiv (abAdjAt g) (setsAdjAt g) (pullbackForgetAt g) := by
   rw [mateEquiv_coefficientPullbackTwoSquare, mateEquiv_coefficientPullbackTwoSquare]
   refine NatTrans.ext (funext fun F => ?_)
-  rw [AlgebraicGeometry.SmallEtale.ts_whiskerLeft_app,
-    AlgebraicGeometry.SmallEtale.ts_whiskerRight_app, AlgebraicGeometry.SmallEtale.ts_vComp_app,
-    AlgebraicGeometry.SmallEtale.ts_vComp_app]
+  rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app,
+    AlgebraicGeometry.SmallEtale.ts_vComp_app, AlgebraicGeometry.SmallEtale.ts_vComp_app]
   have pad : ∀ {𝒟 : Type _} [Category 𝒟] {X₀ Y₀ : 𝒟} (m n : X₀ ⟶ Y₀) (a b : X₀ ⟶ X₀)
       (c d : Y₀ ⟶ Y₀), m = n → a = 𝟙 X₀ → b = 𝟙 X₀ → c = 𝟙 Y₀ → d = 𝟙 Y₀ →
         (a ≫ b ≫ m) ≫ c = n ≫ d := by

@@ -78,6 +78,7 @@ theorem subsingleton_compactSupportRepresentationHomology_two_of_not_isProper [F
       (representationSheafIsoEtaleSite B (fieldBaseChangeObj B X f kbar hK) y Λ).app _
   have hf : ¬ IsProper ((geometricSmoothModel f j kbar).j ≫ (geometricSmoothModel f j kbar).q) := by
     rwa [geometricSmoothModel_j_comp_q]
+  have := (isCurve_pullback_snd_specAlgebraMap f kbar).toIsVariety.toIsIntegral
   have h := subsingleton_globalSections_extensionByZero_uliftFunctor.{u, 0} Λ
     (geometricSmoothModel f j kbar).j kbar (geometricSmoothModel f j kbar).q hf HK.obj HK.property
   have e' : ((compactSupportRepresentationHomology B X _ Λ f j kbar).functor 2).obj M ≅

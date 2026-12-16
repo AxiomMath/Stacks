@@ -97,7 +97,7 @@ open AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
   (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))

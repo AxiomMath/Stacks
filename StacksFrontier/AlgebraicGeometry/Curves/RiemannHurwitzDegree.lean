@@ -145,6 +145,7 @@ one** ([Stacks, Tag 02G1]): it is finite locally free, and its rank at the gener
 dimension of the curve. -/
 theorem isFiniteLocallyFreeOfRank_one_relativeDifferentials :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials pX) 1 := by
+  have := (‹IsCurve k pX›).toIsVariety.toIsIntegral
   have := pX.isFiniteLocallyFree_relativeDifferentials
   have : (Scheme.Hom.relativeDifferentials pX).IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentKernel.isQuasicoherent_isFiniteType_of_isFiniteLocallyFree
@@ -177,6 +178,7 @@ theorem curveDegree_relativeDifferentials_eq_add_finrank
       curveDegree k pX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pX)))
           ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) 1 +
         Module.finrank k (cohomologyOverField k pX (Scheme.Hom.relativeDifferentials f) 0) := by
+  have := (‹IsCurve k pX›).toIsVariety.toIsIntegral
   subst hf
   let := isFiniteLocallyFreeOfRank_one_relativeDifferentials (f ≫ pY)
   let := isFiniteLocallyFreeOfRank_one_relativeDifferentials pY

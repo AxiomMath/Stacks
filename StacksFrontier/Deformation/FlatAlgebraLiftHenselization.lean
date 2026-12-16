@@ -162,36 +162,37 @@ private theorem exists_algHom_henselization_of_algebraLift
   have hrhoapp : ∀ y : C', rho y = eC (1 ⊗ₜ[A'] y) := fun _ => rfl
   have hrhosurj : Function.Surjective rho :=
     (eC.restrictScalars A').surjective.comp (surjective_includeRight A' A C' hsurjA)
-  have hrhoker : RingHom.ker rho = (RingHom.ker (algebraMap A' A)).map (algebraMap A' C') :=
+  have hrhoker : RingHom.ker (rho : C' →+* C) =
+      (RingHom.ker (algebraMap A' A)).map (algebraMap A' C') :=
     ker_comp_includeRight C C' hsurjA (eC.restrictScalars A')
-  have hrhonil : IsNilpotent (RingHom.ker rho) := by
+  have hrhonil : IsNilpotent (RingHom.ker (rho : C' →+* C)) := by
     rw [hrhoker]
     exact isNilpotent_ideal_map hnilA _
   -- `C'` is henselian along the preimage of `𝔠`, by Stacks 0ALI and Stacks 0DYD
   set c' : Ideal C' := Ideal.comap rho.toRingHom c with hc'def
-  have hkerle : RingHom.ker rho ≤ c' := by
+  have hkerle : RingHom.ker (rho : C' →+* C) ≤ c' := by
     intro x hx
     rw [hc'def, Ideal.mem_comap]
     have hx0 : rho x = 0 := hx
     change rho x ∈ c
     rw [hx0]
     exact Ideal.zero_mem c
-  set eρ : (C' ⧸ RingHom.ker rho) ≃ₐ[A'] C :=
+  set eρ : (C' ⧸ RingHom.ker (rho : C' →+* C)) ≃ₐ[A'] C :=
     Ideal.quotientKerAlgEquivOfSurjective hrhosurj with heρdef
-  let : Algebra C (C' ⧸ RingHom.ker rho) := eρ.symm.toRingHom.toAlgebra
-  have hsymmsurj : Function.Surjective (algebraMap C (C' ⧸ RingHom.ker rho)) :=
+  let : Algebra C (C' ⧸ RingHom.ker (rho : C' →+* C)) := eρ.symm.toRingHom.toAlgebra
+  have hsymmsurj : Function.Surjective (algebraMap C (C' ⧸ RingHom.ker (rho : C' →+* C))) :=
     eρ.symm.surjective
-  have : Algebra.IsIntegral C (C' ⧸ RingHom.ker rho) :=
+  have : Algebra.IsIntegral C (C' ⧸ RingHom.ker (rho : C' →+* C)) :=
     Algebra.isIntegral_of_surjective hsymmsurj
-  have hquothens : HenselianPair (C' ⧸ RingHom.ker rho)
-      (c.map (algebraMap C (C' ⧸ RingHom.ker rho))) :=
+  have hquothens : HenselianPair (C' ⧸ RingHom.ker (rho : C' →+* C))
+      (c.map (algebraMap C (C' ⧸ RingHom.ker (rho : C' →+* C)))) :=
     henselianPair_map_of_isIntegral c hc
-  have hmapeq : c.map (algebraMap C (C' ⧸ RingHom.ker rho)) =
-      c'.map (Ideal.Quotient.mk (RingHom.ker rho)) := by
+  have hmapeq : c.map (algebraMap C (C' ⧸ RingHom.ker (rho : C' →+* C))) =
+      c'.map (Ideal.Quotient.mk (RingHom.ker (rho : C' →+* C))) := by
     have hcomp : (eρ.toRingEquiv.toRingHom).comp
-        (Ideal.Quotient.mk (RingHom.ker rho)) = rho.toRingHom :=
+        (Ideal.Quotient.mk (RingHom.ker (rho : C' →+* C))) = rho.toRingHom :=
       RingHom.ext fun x => Ideal.quotientKerAlgEquivOfSurjective_mk hrhosurj x
-    have h1 : c' = Ideal.comap (Ideal.Quotient.mk (RingHom.ker rho))
+    have h1 : c' = Ideal.comap (Ideal.Quotient.mk (RingHom.ker (rho : C' →+* C)))
         (Ideal.comap eρ.toRingEquiv.toRingHom c) := by
       rw [hc'def, Ideal.comap_comap, hcomp]
     rw [h1, Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective]
@@ -201,7 +202,7 @@ private theorem exists_algHom_henselization_of_algebraLift
       rw [eρ.apply_symm_apply]
       exact hx
     · rw [Ideal.mem_comap] at hy
-      have hyval : y = algebraMap C (C' ⧸ RingHom.ker rho) (eρ y) := by
+      have hyval : y = algebraMap C (C' ⧸ RingHom.ker (rho : C' →+* C)) (eρ y) := by
         change y = eρ.symm (eρ y)
         rw [eρ.symm_apply_apply]
       rw [hyval]

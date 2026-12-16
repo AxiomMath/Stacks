@@ -168,6 +168,10 @@ namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-! ### The transcendence degree of the function field -/
 
 /-- For a variety over `k`, the function field is `k`-algebra isomorphic to the residue field at
@@ -644,7 +648,7 @@ theorem exists_isCurve_isProjectiveMorphism_isOpenImmersion (k : Type u) [Field 
     le_antisymm hdimY (hdimX ▸ Topology.IsInducing.topologicalKrullDim_le
       (f := (j.base : X → Y)) j.isOpenEmbedding.isEmbedding.isInducing)
   let _ : IsCurve k q :=
-    { toIsVariety := { }
+    { toIsVariety := { toIsIntegral := inferInstance }
       topologicalKrullDim_eq_one := hdim }
   exact ⟨Y, q, j, hj, hdom, hjq, inferInstance, hproj⟩
 

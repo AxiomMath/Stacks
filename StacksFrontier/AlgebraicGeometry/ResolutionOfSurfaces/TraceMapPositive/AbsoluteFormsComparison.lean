@@ -492,9 +492,9 @@ theorem mvPolynomial_kaehler_eq_zero_of_natCast_smul {σ : Type*} {d : ℕ} (hd 
   apply (KaehlerDifferential.mvPolynomialBasis ℤ σ).repr.injective
   refine Finsupp.ext fun i => ?_
   have h' := congrArg (fun w => (KaehlerDifferential.mvPolynomialBasis ℤ σ).repr w i) h
-  simp only [map_smul, map_zero, Finsupp.smul_apply, smul_eq_mul, Finsupp.coe_zero,
+  simp only [map_smul, map_zero, smul_apply, smul_eq_mul, FunLike.coe_zero,
     Pi.zero_apply] at h'
-  rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+  rw [map_zero, FunLike.coe_zero, Pi.zero_apply]
   exact (mul_eq_zero.mp h').resolve_left hd'
 
 /-- **Example 0FLD in the universal case.**  Over `ℤ[T]` with `x ^ d = T`, any map

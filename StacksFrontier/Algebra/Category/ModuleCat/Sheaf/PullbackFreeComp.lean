@@ -76,12 +76,11 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
   (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R')
 
-omit [Functor.IsContinuous (F ⋙ G) J K'] in
 /-- **The comparison of the unit sheaves with their pushforwards is compatible with the
 contraction of an iterated pushforward.** Both sides send a section of `S` over `U` to the image
 of its image under `φ` under `ψ`. -/
 theorem unitToPushforwardObjUnit_comp_pushforwardComp_inv :
-    unitToPushforwardObjUnit (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ) ≫
+    unitToPushforwardObjUnit (_root_.SheafOfModules.pushforwardCompHom φ ψ) ≫
         (_root_.SheafOfModules.pushforwardComp.{u} φ ψ).inv.app (unit R') =
       unitToPushforwardObjUnit φ ≫
         (_root_.SheafOfModules.pushforward.{u} φ).map (unitToPushforwardObjUnit ψ) := by
@@ -104,12 +103,12 @@ No finality hypothesis appears: the three morphisms compared are the transposes 
 theorem pullbackComp_hom_app_unit_comp_pullbackObjUnitToUnit :
     (_root_.SheafOfModules.pullbackComp.{u} φ ψ).hom.app (unit S) ≫
         pullbackObjUnitToUnit (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ) =
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ) =
       (_root_.SheafOfModules.pullback.{u} ψ).map (pullbackObjUnitToUnit φ) ≫
         pullbackObjUnitToUnit ψ := by
   have hconj : conjugateEquiv
       (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (F := F ⋙ G)
-        (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ))
+        (_root_.SheafOfModules.pushforwardCompHom φ ψ))
       ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).comp
         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} ψ))
       (_root_.SheafOfModules.pullbackComp.{u} φ ψ).hom =
@@ -119,14 +118,14 @@ theorem pullbackComp_hom_app_unit_comp_pullbackObjUnitToUnit :
         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} ψ)).homEquiv (unit S) (unit R')
         ((_root_.SheafOfModules.pullbackComp.{u} φ ψ).hom.app (unit S) ≫
           pullbackObjUnitToUnit (F := F ⋙ G)
-            (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ)) =
+            (_root_.SheafOfModules.pushforwardCompHom φ ψ)) =
       unitToPushforwardObjUnit (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ) ≫
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ) ≫
         (_root_.SheafOfModules.pushforwardComp.{u} φ ψ).inv.app (unit R') := by
     rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc,
       ← unit_conjugateEquiv
         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ))
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ))
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} ψ))
         (_root_.SheafOfModules.pullbackComp.{u} φ ψ).hom (unit S),
@@ -212,7 +211,7 @@ unit compatibility is
 theorem pullbackComp_hom_app_free_comp_pullbackObjFreeIso_hom (I : Type u) :
     (_root_.SheafOfModules.pullbackComp.{u} φ ψ).hom.app (free (R := S) I) ≫
         (pullbackObjFreeIso (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ) I).hom =
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ) I).hom =
       (_root_.SheafOfModules.pullback.{u} ψ).map (pullbackObjFreeIso φ I).hom ≫
         (pullbackObjFreeIso ψ I).hom :=
   free_comp_pullbackObjFreeIso_hom_of_unit φ ψ _

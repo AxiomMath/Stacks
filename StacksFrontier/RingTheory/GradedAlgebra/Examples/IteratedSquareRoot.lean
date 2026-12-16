@@ -138,11 +138,11 @@ private lemma eq_C_of_mem_weight_zero {p : polynomialRing}
     MvPolynomial.nonTorsionWeight_of fun i => (pow_pos (by norm_num : 0 < 2) i).ne'
   refine MvPolynomial.ext _ _ fun d => ?_
   rw [MvPolynomial.coeff_C]
-  by_cases hd : (0 : ℕ →₀ ℕ) = d
+  by_cases hd : d = 0
   · subst hd; simp
   · rw [ite_eq_right hd]
     by_contra hcoeff
-    refine hd (Finsupp.ext fun j => ?_).symm
+    refine hd (Finsupp.ext fun j => ?_)
     simpa using
       (MvPolynomial.weightedDegree_eq_zero_iff hnontorsion).mp
         ((MvPolynomial.mem_weightedHomogeneousSubmodule _ _ _ _).mp hp hcoeff) j

@@ -79,6 +79,7 @@ namespace SmoothProjective
 dimension, which is then the dimension of the space. -/
 theorem relativeDimension_hom (X : (SmoothProjective k).FullSubcategory) {d : ℕ}
     (hd : topologicalKrullDim X.obj.left = (d : WithBot ℕ∞)) : RelativeDimension X.obj.hom d := by
+  have := X.property.1.toIsVariety.toIsIntegral
   obtain ⟨d', hd'⟩ := exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom
   have h := topologicalKrullDim_eq_of_relativeDimension X.obj.hom hd'
   rw [hd] at h
@@ -90,6 +91,7 @@ equidimensional of dimension `d`. -/
 theorem isNonemptyEquidimensional (X : (SmoothProjective k).FullSubcategory) {d : ℕ}
     (hd : topologicalKrullDim X.obj.left = (d : WithBot ℕ∞)) :
     IsNonemptyEquidimensional ((toSchemeCat k).obj X) d :=
+  have := X.property.1.toIsVariety.toIsIntegral
   ⟨inferInstanceAs (Nonempty X.obj.left), relativeDimension_hom X hd⟩
 
 /-- **A smooth projective variety over an algebraically closed field has a `k`-point**: a closed
@@ -97,6 +99,7 @@ point, which exists as the space is quasi-compact and nonempty, has residue fiel
 theorem nonempty_hom_point [IsAlgClosed k] (X : (SmoothProjective k).FullSubcategory) :
     Nonempty (SmoothProjective.specPoint k ⟶ X) := by
   have : CompactSpace X.obj.left := QuasiCompact.compactSpace_of_compactSpace X.obj.hom
+  have := X.property.1.toIsVariety.toIsIntegral
   obtain ⟨x, -, hx⟩ := isClosed_univ.exists_closed_singleton
     (Set.univ_nonempty (α := X.obj.left))
   exact ⟨ObjectProperty.homMk (Over.homMk (pointOfClosedPoint X.obj.hom x hx)

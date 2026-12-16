@@ -628,18 +628,18 @@ theorem mvpoly_coeff_rename_map
     · subst hr; simp
     · rw [MvPolynomial.support_monomial, ite_eq_right hr, Finset.filter_singleton]
       by_cases hd : Finsupp.mapDomain g' u = d
-      · rw [ite_eq_left hd, ite_eq_left hd, Finset.sum_singleton, MvPolynomial.coeff_monomial,
+      · rw [ite_eq_left hd, ite_eq_left hd.symm, Finset.sum_singleton, MvPolynomial.coeff_monomial,
             ite_eq_left rfl]
-      · rw [ite_eq_right hd, ite_eq_right hd, Finset.sum_empty]
+      · rw [ite_eq_right hd, ite_eq_right (Ne.symm hd), Finset.sum_empty]
   | add p q hp hq =>
-    rw [map_add, map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq,
+    rw [map_add, map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq,
       ext p (p.support ∪ q.support) Finset.subset_union_left,
       ext q (p.support ∪ q.support) Finset.subset_union_right,
       ext (p + q) (p.support ∪ q.support) MvPolynomial.support_add,
       ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro m _
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add]
+    rw [AddMonoidAlgebra.coeff_add, add_apply, map_add]
 
 open Classical in
 /-- **Abstract descent for `rename`/`map` of a multivariate polynomial.** If the
@@ -659,7 +659,7 @@ theorem mvpoly_rename_map_descends
   classical
   apply MvPolynomial.ext
   intro d
-  rw [mvpoly_coeff_rename_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [mvpoly_coeff_rename_map, AddMonoidAlgebra.coeff_zero, zero_apply]
   set Sd := qt.support.filter (fun m => Finsupp.mapDomain g' m = d) with hSd
   rw [← Finset.sum_fiberwise_of_maps_to (g := fun m => Finsupp.mapDomain g m)
       (t := Sd.image (fun m => Finsupp.mapDomain g m))
@@ -816,7 +816,7 @@ theorem polyColim_zero_exact [IsDirected Λ (· ≤ ·)] [Nonempty Λ] {j : Λ}
     rw [hσfun]
     simp only [map_sum]
     rw [← mvpoly_coeff_rename_map qt (sys.toSinf j) (sys.toRinf j) e, hq,
-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      AddMonoidAlgebra.coeff_zero, zero_apply]
   -- realize variable collisions at a stage k1
   set xsV : Finset (sys.S j) :=
     ((V ×ˢ V).image (fun p => p.fst - p.snd)).filter (fun z => sys.toSinf j z = 0) with hxsV
@@ -1531,11 +1531,11 @@ theorem comparisonCotangentSpace_injective [IsDirected Λ (· ≤ ·)] [Nonempty
   have hfib : ∀ b ∈ t, sys.toSinf i (σ b) = 0 := by
     intro b hb
     have hval := congrArg (fun (F : sys.Sinf →₀ sys.Sinf) => F (sys.toSinf i b)) hrepr0
-    simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, Finsupp.coe_zero,
-      Pi.zero_apply] at hval
+    simp only [sum_apply, Finsupp.single_apply, zero_apply] at hval
     rw [hσdef, hfibdef, map_sum]
     rw [← hval]
     rw [Finset.sum_filter]
+    exact Finset.sum_congr rfl fun x _ => if_congr eq_comm rfl rfl
   -- Assemble the finite set of stage-`i` elements that vanish in `Sinf`.
   set xs : Finset (sys.S i) :=
     (t.image σ) ∪ (((t ×ˢ t).image (fun p => p.fst - p.snd)).filter

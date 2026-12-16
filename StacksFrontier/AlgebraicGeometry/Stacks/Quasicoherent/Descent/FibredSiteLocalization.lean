@@ -159,7 +159,7 @@ public theorem hasGlobalPresentation_overIteratedSlice (M : SheafOfModules.{w} R
   let eHi : SheafOfModules.{max (max u v) v w} (R.over V.left) ≌
       SheafOfModules.{max (max u v) v w} ((R.over U).over V) :=
     SheafOfModules.pushforwardPushforwardEquivalence E φ (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+      (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
   have : F.IsLeftAdjoint := eHi.isLeftAdjoint_functor
   have : F.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have hη₁ : F.obj (SheafOfModules.uliftForPresentation.{max u v, v, w, w,

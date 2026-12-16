@@ -118,7 +118,7 @@ private lemma height_eq_of_isMaximal_mvPolynomial (k : Type u) [Field k] {r : �
       (by simp [ringKrullDim_eq_zero_of_field]) 𝔮
   | succ r ih =>
     have e := (MvPolynomial.finSuccEquiv k r).toRingEquiv
-    have : (Ideal.map e 𝔮).IsMaximal := Ideal.map_isMaximal_of_equiv e
+    have : (Ideal.map (RingHomClass.toRingHom e) 𝔮).IsMaximal := Ideal.map_isMaximal_of_equiv e
     rw [← RingEquiv.height_map e 𝔮, height_eq_of_isMaximal_polynomial fun p hp => @ih p hp]
     push_cast
     ring

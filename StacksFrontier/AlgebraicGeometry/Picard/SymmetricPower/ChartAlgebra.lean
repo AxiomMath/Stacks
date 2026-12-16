@@ -344,8 +344,8 @@ theorem isChartFunction_coordinates (σ : A →ₐ[R] B) (b : Module.Basis (Fin 
     · simp [h]
   · change b.repr (σ (a * c)) l = _
     conv_lhs => rw [map_mul, eq_sum_coordinates_smul σ b hb c, Finset.mul_sum]
-    simp only [mul_smul_comm, ← map_mul, map_sum, map_smul, Finsupp.coe_finsetSum,
-      Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+    simp only [mul_smul_comm, ← map_mul, map_sum, map_smul, FunLike.coe_sum,
+      Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     rfl
 
 /-- The `R'`-algebra map `R' ⊗_R A → B` induced by an `R`-algebra map `σ : A → B`. -/
@@ -360,17 +360,18 @@ theorem tensorLift_tmul (σ : A →ₐ[R] B) (r : R') (a : A) :
 /-- **The kernel of `R' ⊗_R A → B` is the chart ideal of the coordinates.** -/
 theorem ker_tensorLift_eq_chartIdeal (σ : A →ₐ[R] B) (b : Module.Basis (Fin d) R' B)
     (hb : ∀ l, b l = σ (w l)) :
-    RingHom.ker (tensorLift (R' := R') σ) = chartIdeal R w (coordinates σ b) := by
+    RingHom.ker (tensorLift (R' := R') σ : R' ⊗[R] A →+* B) = chartIdeal R w (coordinates σ b) := by
   apply le_antisymm
   · intro x hx
+    rw [RingHom.mem_ker, RingHom.coe_coe] at hx
     obtain ⟨c, hc⟩ := exists_sub_mem_chartIdeal (w := w) (coordinates σ b) x
     have h0 : tensorLift σ (∑ l, c l ⊗ₜ w l) = 0 := by
       have h1 : tensorLift σ (x - ∑ l, c l ⊗ₜ w l) = 0 := by
-        refine (RingHom.mem_ker).mp ?_
+        refine (RingHom.mem_ker (f := (tensorLift (R' := R') σ : R' ⊗[R] A →+* B))).mp ?_
         refine (Ideal.span_le.mpr ?_) hc
         rintro _ ⟨a, rfl⟩
         simp [chartGenerator, ← eq_sum_coordinates_smul σ b hb a]
-      rw [map_sub, (RingHom.mem_ker).mp hx, zero_sub, neg_eq_zero] at h1
+      rw [map_sub, hx, zero_sub, neg_eq_zero] at h1
       exact h1
     have hc0 : c = 0 := by
       simp only [map_sum, tensorLift_tmul, ← hb] at h0

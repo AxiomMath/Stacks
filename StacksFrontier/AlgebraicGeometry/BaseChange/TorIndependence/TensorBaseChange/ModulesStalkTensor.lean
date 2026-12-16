@@ -90,7 +90,7 @@ theorem modulesStalk_smul_eq (M : X.Modules) (r : X.presheaf.stalk x)
     rwa [TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u}) M.val.presheaf
       (homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂)) x hmem m₀]
   rw [← hr', ← hm']
-  exact (germ_smul' M.val x (U₁ ⊓ U₂) hmem _ _).symm.trans
+  exact (PresheafOfModules.germ_smul M.val x (U₁ ⊓ U₂) hmem _ _).symm.trans
     (stalkModule_germ_smul X.toSheafedSpace M.val x (U₁ ⊓ U₂) hmem _ _)
 
 /-- The module structure of Stacks 01CB on the stalk of a sheaf of modules on a scheme. -/

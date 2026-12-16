@@ -84,8 +84,6 @@ public noncomputable def integralClosure_minimalPrimeResidueFieldProduct_ringEqu
         integralClosure (A ⧸ p.val) (@Ideal.ResidueField A _ p.val p.property.1.1) := by
   classical
   letI (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-  letI : Algebra A (∀ p : minimalPrimes A, p.val.ResidueField) :=
-    (RingHom.pi fun p : minimalPrimes A => algebraMap A p.val.ResidueField).toAlgebra
   have key (p : minimalPrimes A) (y : p.val.ResidueField) :
       letI : Algebra A p.val.ResidueField := (algebraMap A p.val.ResidueField).toAlgebra
       IsIntegral A y ↔ IsIntegral (A ⧸ p.val) y := by
@@ -181,10 +179,6 @@ public theorem isFiniteProductOfDedekindDomains_normalizationPushforwardStalk
   have : IsNoetherianRing (X.presheaf.stalk x) := (stalk_isNagataRing X hNagata x).isNoetherianRing
   have : Ring.KrullDimLE 1 (X.presheaf.stalk x) := Ring.krullDimLE_iff.mpr
     ((ringKrullDim_stalk_le_topologicalKrullDim X x).trans hdim.le)
-  have (p : minimalPrimes (X.presheaf.stalk x)) : p.val.IsPrime := p.property.1.1
-  let : Algebra (X.presheaf.stalk x)
-      (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-    (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
   obtain ⟨n, D, hComm, hDed, hn, ⟨e⟩⟩ :=
     isFiniteProductOfDedekindDomains_integralClosure_minimalPrimeResidueFieldProduct
       (X.presheaf.stalk x)

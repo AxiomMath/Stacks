@@ -145,7 +145,7 @@ private theorem nonempty_algEquiv_quotient_span_one_sub_single {ι : Type*} [Dec
     {B : Type*} [CommRing B] (X : ι → Type*) [∀ i, CommRing (X i)] [∀ i, Algebra B (X i)] (j : ι) :
     Nonempty ((((i : ι) → X i) ⧸ Ideal.span {1 - Pi.single j (1 : X j)}) ≃ₐ[B] X j) := by
   have hsurj : Function.Surjective (Pi.evalAlgHom B X j) := fun a => ⟨Pi.single j a, by simp⟩
-  have hker : RingHom.ker (Pi.evalAlgHom B X j).toRingHom
+  have hker : RingHom.ker (Pi.evalAlgHom B X j : ((i : ι) → X i) →+* X j)
       = Ideal.span {1 - Pi.single j (1 : X j)} := by
     apply le_antisymm
     · intro z hz

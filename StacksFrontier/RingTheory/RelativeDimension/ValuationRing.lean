@@ -443,7 +443,7 @@ private theorem exists_smul_eq_coeff_one_of_valuationRing {R σ : Type*} [CommRi
       rw [MvPolynomial.smul_monomial, smul_eq_mul, hcmul i]
   · rw [MvPolynomial.coeff_sum,
       Finset.sum_eq_single_of_mem i₀ hi₀ fun b _ hb ↦ by
-        simp [MvPolynomial.coeff_monomial, hb]]
+        simp [MvPolynomial.coeff_monomial, hb.symm]]
     have hone : c i₀ = 1 := mul_left_cancel₀ ha0 (by rw [hcmul i₀, mul_one])
     simp [MvPolynomial.coeff_monomial, hone]
 

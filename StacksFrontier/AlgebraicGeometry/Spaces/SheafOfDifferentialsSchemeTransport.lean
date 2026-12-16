@@ -36,8 +36,8 @@ carries no content about derivations; what it needs is
   equivalence an equivalence: its counit is the *identity*, so the identification composes with
   its inverse to the identity functor on objects and on morphisms alike — the two coherence
   identities are
-  `AlgebraicGeometry.Space.representedStructureMap_counit_whiskerRight` and
-  `AlgebraicGeometry.Space.representedStructureMap_unit_whiskerRight`; and
+  `AlgebraicGeometry.Space.representedStructureMap_pushforwardIdHom_comp_counit` and
+  `AlgebraicGeometry.Space.representedStructureMap_pushforwardCompHom_comp_unit`; and
 * that the two descriptions of the class of relative derivations agree.  Spaces-side the
   vanishing condition is tested on the chartwise pullbacks of regular functions
   (`AlgebraicGeometry.Space.Derivation'.ofChartPullback`); scheme-side it is tested on the

@@ -62,7 +62,7 @@ namespace Stacks.EtaleCohomology
 
 section Standard
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **The core of the proof of [Stacks, Tag 03UG]** (end of Step 3), for a finite ring `Λ` with
 `#Λ` invertible in the finite field `k`: for every smooth connected affine curve `U` over `k`
@@ -292,7 +292,8 @@ theorem compactSupportTraceVanishes_of_curveTraceCore [IsAlgClosed kbar] [CharP 
   have : IsSeparated e := IsSeparated.isSeparated_of_mono e
   have : QuasiCompact (e ≫ fX) := quasiCompact_of_compactSpace _
   have : IsCurve k (e ≫ fX) :=
-    { topologicalKrullDim_eq_one :=
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one :=
         (IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso φ).isHomeomorph).trans hZdim }
   have : IsEmpty (rationalPoints (e ≫ fX)) := ⟨fun x => hZrat.false
     (rationalPointsMap (Z.ι ≫ fX) φ.hom (by rw [← Category.assoc, hφ]) x)⟩

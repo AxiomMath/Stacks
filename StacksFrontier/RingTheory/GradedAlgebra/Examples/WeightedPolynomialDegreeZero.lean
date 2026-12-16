@@ -106,27 +106,27 @@ def normalizedExponent (d : Fin 3 →₀ ℕ) : Fin 3 →₀ ℕ :=
 /-- The `X₀`-exponent of `normalizedExponent d` is `d 0 - min (d 0) (d 2)`. -/
 lemma normalizedExponent_apply0 (d : Fin 3 →₀ ℕ) :
     normalizedExponent d 0 = d 0 - min (d 0) (d 2) := by
-  simp [normalizedExponent, Finsupp.add_apply]
+  simp [normalizedExponent]
 
 /-- The `X₁`-exponent of `normalizedExponent d` is `d 1 + 3 * min (d 0) (d 2)`. -/
 lemma normalizedExponent_apply1 (d : Fin 3 →₀ ℕ) :
     normalizedExponent d 1 = d 1 + 3 * min (d 0) (d 2) := by
-  simp [normalizedExponent, Finsupp.add_apply]
+  simp [normalizedExponent]
 
 /-- The `X₂`-exponent of `normalizedExponent d` is `d 2 - min (d 0) (d 2)`. -/
 lemma normalizedExponent_apply2 (d : Fin 3 →₀ ℕ) :
     normalizedExponent d 2 = d 2 - min (d 0) (d 2) := by
-  simp [normalizedExponent, Finsupp.add_apply]
+  simp [normalizedExponent]
 
 /-- A normalized exponent vector is canonical: it is not divisible by both `X₀` and `X₂`. -/
 lemma normalizedExponent_canonical (d : Fin 3 →₀ ℕ) :
     normalizedExponent d 0 = 0 ∨ normalizedExponent d 2 = 0 := by
   by_cases h : d 0 ≤ d 2
   · left
-    simp [normalizedExponent, Finsupp.add_apply, min_eq_left h]
+    simp [normalizedExponent, min_eq_left h]
   · right
     have h' : d 2 ≤ d 0 := by omega
-    simp [normalizedExponent, Finsupp.add_apply, min_eq_right h']
+    simp [normalizedExponent, min_eq_right h']
 
 /-- On canonical exponent vectors the toric exponent map is injective. -/
 lemma exponentImage_injective_of_canonical {d e : Fin 3 →₀ ℕ}
@@ -134,10 +134,10 @@ lemma exponentImage_injective_of_canonical {d e : Fin 3 →₀ ℕ}
     (h : exponentImage d = exponentImage e) : d = e := by
   have h0 : 3 * d 0 + d 1 = 3 * e 0 + e 1 := by
     have := congrArg (fun x : Fin 2 →₀ ℕ => x 0) h
-    simpa [exponentImage, Finsupp.add_apply, Finsupp.single_apply] using this
+    simpa [exponentImage, Finsupp.single_apply] using this
   have h1 : d 1 + 3 * d 2 = e 1 + 3 * e 2 := by
     have := congrArg (fun x : Fin 2 →₀ ℕ => x 1) h
-    simpa [exponentImage, Finsupp.add_apply, Finsupp.single_apply] using this
+    simpa [exponentImage, Finsupp.single_apply] using this
   ext i
   fin_cases i
   · change d 0 = e 0
@@ -153,7 +153,7 @@ lemma toricMap_monomial (k : Type u) [CommRing k] (d : Fin 3 →₀ ℕ) (c : k)
     toricMap k (MvPolynomial.monomial d c) = MvPolynomial.monomial (exponentImage d) c := by
   rw [monomial_fin3_eq, MvPolynomial.monomial_fin_two]
   simp [toricMap, MvPolynomial.aeval_X]
-  simp [exponentImage, Finsupp.add_apply, ← pow_mul, mul_pow]
+  simp [exponentImage, ← pow_mul, mul_pow]
   ring_nf
 
 /-- Modulo the relation, a monomial equals its normalized monomial. -/
@@ -228,7 +228,7 @@ private theorem eq_zero_of_map_monomial_of_injOn {k σ τ : Type*} [CommRing k]
       · simp [hf, MvPolynomial.coeff_monomial]
       · intro e he hne
         have hge : g e ≠ g d := fun heq => hne (hg he hd heq)
-        simp [hf, MvPolynomial.coeff_monomial, hge]
+        simp [hf, MvPolynomial.coeff_monomial, hge.symm]
       · exact fun hnot => (hnot hd).elim
     simpa [h] using hcoeff.symm
   · simpa using hd
@@ -465,8 +465,7 @@ lemma degreeZeroCoefficient (E : WeightedPolynomialSituation) (p : E.naturalGrad
         ext i
         fin_cases i <;> simp at * <;> omega
       exact hd hz
-    have hd' : 0 ≠ d := fun h => hd h.symm
-    simp [q, hd', hcoeff]
+    simp [q, hd, hcoeff]
 
 /-- A degree-zero element of `S` equal to the constant `C c` maps to the image of `c` in `S₍z₎`. -/
 lemma degreeZeroScalar (E : WeightedPolynomialSituation) (p : E.naturalGrading 0)
@@ -490,7 +489,7 @@ lemma evalAtZOne_monomial (E : WeightedPolynomialSituation) (d : Fin 3 →₀ �
     evalAtZOne E (MvPolynomial.monomial d c) =
       MvPolynomial.monomial (exponentPair d) c := by
   rw [monomial_fin3_eq, MvPolynomial.monomial_fin_two]
-  simp [evalAtZOne, exponentPair, MvPolynomial.aeval_X, Finsupp.add_apply]
+  simp [evalAtZOne, exponentPair, MvPolynomial.aeval_X]
 
 /-- A weighted homogeneous polynomial killed by evaluation at `z = 1` is zero: its
 `z`-exponent is determined by the weight and the exponents of `x` and `y`. -/

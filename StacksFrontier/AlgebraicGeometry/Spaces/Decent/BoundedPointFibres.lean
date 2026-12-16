@@ -142,7 +142,7 @@ theorem finite_pointFiber_of_hasUniversallyBoundedFibers
     (hf : HasUniversallyBoundedFibers B S hS U f) (x : points B S hS X) :
     (pointsMap B S hS (yoneda.obj U) f ⁻¹' {x}).Finite := by
   obtain ⟨n, hn⟩ := cardinalMk_pointFiber_le_of_hasUniversallyBoundedFibers B S hS U f hf
-  exact Cardinal.lt_aleph0_iff_set_finite.mp ((hn x).trans_lt Cardinal.natCast_lt_aleph0)
+  exact Cardinal.mk_set_lt_aleph0_iff.mp ((hn x).trans_lt Cardinal.natCast_lt_aleph0)
 
 end AlgebraicGeometry.Space
 

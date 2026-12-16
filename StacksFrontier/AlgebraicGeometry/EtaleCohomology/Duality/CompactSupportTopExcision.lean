@@ -39,7 +39,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize comp_preservesFiniteLimits
+attribute [local instance] ModuleCat.hasLimitsOfSize comp_preservesFiniteLimits
 
 -- `AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives` has a free universe; with it in scope
 -- the instance problems `EnoughInjectives (EtaleModules Λ X)` below get stuck on a universe

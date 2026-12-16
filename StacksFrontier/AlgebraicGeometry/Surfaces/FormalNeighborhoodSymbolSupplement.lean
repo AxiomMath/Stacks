@@ -53,7 +53,7 @@ theorem ideal_succ_le_mul_ideal_sup (n : ℕ) :
   have hpow : Ideal.span ({S.gen₁, S.gen₂} : Set A) ^ (n + 1) ≤ S.ideal 1 * S.ideal n := by
     rw [pow_succ']
     exact Ideal.mul_mono S.span_gen_le_ideal_one
-      ((pow_le_pow_left' S.span_gen_le_ideal_one n).trans (S.ideal_one_pow_le n))
+      ((pow_le_pow_left S.span_gen_le_ideal_one n).trans (S.ideal_one_pow_le n))
   have h := S.ideal_le_span_gen_pow_sup (n + 1)
   rw [show n + 1 + 1 = n + 2 from rfl] at h
   exact h.trans (sup_le (le_sup_of_le_left hpow) le_sup_right)

@@ -151,6 +151,7 @@ public theorem coherentDevissage_of_isCurve [IsCurve k f] [IsProper f] :
       P (SheafOfModules.unit X.ringCatSheaf) →
       ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G :=
   have _ : IsNoetherian X := isNoetherian_of_isProper_of_locallyOfFiniteType k f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   fun P hexact hproper hunit =>
     Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent_of_isIntegral X P hexact
       hproper hunit
@@ -204,6 +205,7 @@ public theorem invertibleCurveDegree_tensorPower_pos_of_nonvanishingLocus_ne_uni
           (tensorPower_isInvertible X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) := by
   intro n _ s ⟨x, hx⟩ hne
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   exact invertibleCurveDegree_pos_of_eval_top_ne_zero
     (hL := tensorPower_isInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L (n : ℤ)) k f hdim _ s

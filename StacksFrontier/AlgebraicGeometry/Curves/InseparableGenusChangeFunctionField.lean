@@ -227,7 +227,7 @@ def planeCubicChartEquivAdjoinRoot (k : Type u) [Field k] (a : k) :
       bivariateEquivSwap_X_one, chartCubic]
     ring
   refine Ideal.quotientEquiv _ (Ideal.span {chartCubic k a}) (bivariateEquivSwap k) ?_
-  rw [Ideal.map_span, Set.image_singleton, RingEquiv.coe_toRingHom, hneg]
+  rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, hneg]
   exact le_antisymm (Ideal.span_singleton_le_span_singleton.mpr (neg_dvd.mpr dvd_rfl))
     (Ideal.span_singleton_le_span_singleton.mpr (dvd_neg.mpr dvd_rfl))
 
@@ -262,7 +262,7 @@ instance algebra_planeCubicChart_curveFunctionField (k : Type u) [Field k] (a : 
 @[simp] theorem planeCubicChartToCurveFunctionField_X_zero (k : Type u) [Field k] (a : k) :
     planeCubicChartToCurveFunctionField k a (Ideal.Quotient.mk _ (MvPolynomial.X 0)) =
       algebraMap (RatFunc k) (curveFunctionField k a) RatFunc.X := by
-  rw [planeCubicChartToCurveFunctionField, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+  rw [planeCubicChartToCurveFunctionField, RingHom.comp_apply, RingHom.coe_coe,
     planeCubicChartEquivAdjoinRoot_mk, bivariateEquivSwap_X_zero,
     show (AdjoinRoot.mk (chartCubic k a)) (Polynomial.C Polynomial.X) =
       AdjoinRoot.of (chartCubic k a) Polynomial.X from rfl,
@@ -273,7 +273,7 @@ instance algebra_planeCubicChart_curveFunctionField (k : Type u) [Field k] (a : 
 @[simp] theorem planeCubicChartToCurveFunctionField_X_one (k : Type u) [Field k] (a : k) :
     planeCubicChartToCurveFunctionField k a (Ideal.Quotient.mk _ (MvPolynomial.X 1)) =
       AdjoinRoot.root _ := by
-  rw [planeCubicChartToCurveFunctionField, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+  rw [planeCubicChartToCurveFunctionField, RingHom.comp_apply, RingHom.coe_coe,
     planeCubicChartEquivAdjoinRoot_mk, bivariateEquivSwap_X_one,
     show (AdjoinRoot.mk (chartCubic k a)) Polynomial.X = AdjoinRoot.root (chartCubic k a) from rfl,
     Stacks.AdjoinRootFraction.toMapAdjoinRoot_root]

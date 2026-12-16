@@ -81,18 +81,18 @@ theorem coefficientIdeal_map :
 comparison of the base-changed polynomial ring with the polynomial ring over `S`. -/
 theorem coefficientIdeal_baseChange_eq_map :
     coefficientIdeal (baseChange K S) =
-      Ideal.map (MvPolynomial.algebraTensorAlgEquiv R S)
-        (Ideal.map (Algebra.TensorProduct.includeRight :
-            MvPolynomial (Fin (m + 1)) R →ₐ[R] S ⊗[R] MvPolynomial (Fin (m + 1)) R)
+      Ideal.map (MvPolynomial.algebraTensorAlgEquiv (σ := Fin (m + 1)) R S :
+          S ⊗[R] MvPolynomial (Fin (m + 1)) R →+* MvPolynomial (Fin (m + 1)) S)
+        (Ideal.map (Algebra.TensorProduct.includeRightRingHom :
+            MvPolynomial (Fin (m + 1)) R →+* S ⊗[R] MvPolynomial (Fin (m + 1)) R)
           (coefficientIdeal K)) := by
-  have hgf : (MvPolynomial.algebraTensorAlgEquiv R S).toRingHom.comp
-      (Algebra.TensorProduct.includeRight (R := R) (A := S)).toRingHom =
-        MvPolynomial.map (algebraMap R S) :=
+  have hgf : (MvPolynomial.algebraTensorAlgEquiv (σ := Fin (m + 1)) R S :
+        S ⊗[R] MvPolynomial (Fin (m + 1)) R →+* MvPolynomial (Fin (m + 1)) S).comp
+      Algebra.TensorProduct.includeRightRingHom = MvPolynomial.map (algebraMap R S) :=
     RingHom.ext fun p : MvPolynomial (Fin (m + 1)) R => by
       change MvPolynomial.algebraTensorAlgEquiv R S (1 ⊗ₜ[R] p) = _
       simp
   rw [← coefficientIdeal_map K S, ← hgf, ← Ideal.map_map]
-  rfl
 
 /-- The base change of the quotient is the quotient over the extended base. -/
 def baseChangeAlgEquiv :

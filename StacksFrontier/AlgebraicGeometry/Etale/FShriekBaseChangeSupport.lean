@@ -108,17 +108,6 @@ private theorem range_eq_preimage_range_of_isPullback {P Q R S : Scheme.{u}}
     ← congrArg (fun k : P ⟶ R => Set.range k.base) h.isoPullback_hom_snd,
     Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
 
-/-- The inverse image of the largest open in which a subset is closed is contained in the
-largest open in which its inverse image is closed. -/
-private theorem preimage_coborder_subset {α β : Type*} [TopologicalSpace α]
-    [TopologicalSpace β] {h : α → β} (hc : Continuous h) (Z : Set β) :
-    h ⁻¹' coborder Z ⊆ coborder (h ⁻¹' Z) := by
-  intro x hx
-  have hx' : h x ∈ coborder Z := hx
-  rw [mem_coborder_iff_imp] at hx'
-  rw [mem_coborder_iff_imp]
-  exact fun hxc => hx' (hc.closure_preimage_subset Z hxc)
-
 end Pullbacks
 
 section Projection
@@ -676,7 +665,7 @@ public theorem fiberBaseChangeSupportOpen_le (sq : IsPullback p f' f g)
         (fiberBaseChangeSupport B p f' f g sq V E).val
         (finiteSupport_isLocallyClosed B f' (baseChange B g V)
           (fiberBaseChangeSupport B p f' f g sq V E)) :=
-  preimage_coborder_subset (Scheme.Hom.continuous _) E.val
+  Continuous.preimage_coborder_subset (Scheme.Hom.continuous _) E.val
 
 /-- The pullback map on supported sections is, on the inverse image of the canonical open of
 the support, the pullback of the section along the unit of the inverse-image adjunction. -/

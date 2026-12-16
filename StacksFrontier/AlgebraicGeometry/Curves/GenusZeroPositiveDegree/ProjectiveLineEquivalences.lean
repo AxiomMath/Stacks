@@ -111,6 +111,7 @@ theorem projectiveLine_tfae [IsCurve k f] [IsProper f] :
     exact ⟨h1, exists_invertibleCurveDegree_eq_one_of_gcd f hdim1.le x hx hnorm hgcd⟩
   tfae_have 6 → 1 := by
     rintro ⟨hH0, hg, L, hL, hdeg⟩
+    have := (‹IsCurve k f›).toIsVariety.toIsIntegral
     exact exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one f hdim1 hg L hdeg
   tfae_finish
 

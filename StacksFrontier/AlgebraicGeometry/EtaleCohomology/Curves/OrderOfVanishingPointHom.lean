@@ -110,6 +110,10 @@ namespace IsCurve
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
   [IsLocallyNoetherian X]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **On a locally Noetherian curve the order of vanishing of a unit of the function field is
 nonzero at only finitely many points.**
 

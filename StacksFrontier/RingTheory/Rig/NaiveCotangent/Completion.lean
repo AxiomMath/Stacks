@@ -353,14 +353,15 @@ other words `B^ = A[x₁, …, xₙ]^ / J^`. -/
 private theorem surjective_and_ker_completedPresentationMap
     (α : MvPolynomial (Fin n) A →ₐ[A] B) (hα : Function.Surjective α) :
     Function.Surjective (completedPresentationMap I α) ∧
-      RingHom.ker (completedPresentationMap I α).toRingHom =
-        (RingHom.ker α.toRingHom).map
+      RingHom.ker (completedPresentationMap I α :
+          adicCompletionMvPolynomial I n →+* adicCompletionAlgebra I (B := B)) =
+        (RingHom.ker (α : MvPolynomial (Fin n) A →+* B)).map
           (algebraMap (MvPolynomial (Fin n) A) (adicCompletionMvPolynomial I n)) := by
   let _ : Algebra (MvPolynomial (Fin n) A) B := α.toRingHom.toAlgebra
   have halg : ∀ p, algebraMap (MvPolynomial (Fin n) A) B p = α p := fun _ => rfl
   have hKL : (polynomialAdicIdeal I n).map (algebraMap (MvPolynomial (Fin n) A) B) =
       I.map (algebraMap A B) := map_polynomialAdicIdeal I α
-  set J : Ideal (MvPolynomial (Fin n) A) := RingHom.ker α.toRingHom with hJdef
+  set J : Ideal (MvPolynomial (Fin n) A) := RingHom.ker (α : MvPolynomial (Fin n) A →+* B)
   set g : MvPolynomial (Fin n) A →ₗ[MvPolynomial (Fin n) A] B :=
     Algebra.linearMap (MvPolynomial (Fin n) A) B with hgdef
   have hg : Function.Surjective g := hα
@@ -402,8 +403,9 @@ public theorem surjective_completedPresentationMap (α : MvPolynomial (Fin n) A 
 @[stacks 0GAF "B^ = A[x₁, …, xₙ]^ / J^: the kernel of the completed presentation is J^"]
 public theorem ker_completedPresentationMap (α : MvPolynomial (Fin n) A →ₐ[A] B)
     (hα : Function.Surjective α) :
-    RingHom.ker (completedPresentationMap I α).toRingHom =
-      (RingHom.ker α.toRingHom).map
+    RingHom.ker (completedPresentationMap I α :
+        adicCompletionMvPolynomial I n →+* adicCompletionAlgebra I (B := B)) =
+      (RingHom.ker (α : MvPolynomial (Fin n) A →+* B)).map
         (algebraMap (MvPolynomial (Fin n) A) (adicCompletionMvPolynomial I n)) :=
   (surjective_and_ker_completedPresentationMap I α hα).2
 
