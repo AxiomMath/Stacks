@@ -470,7 +470,7 @@ public theorem isLocalCompleteIntersection_iff_forall_isCompleteIntersectionHom
       exact π.commutes a
     let p : Ideal A := q.comap f
     let Q : Ideal P := q.comap π.toRingHom
-    have : Q.IsPrime := Ideal.comap_isPrime π.toRingHom q
+    have : Q.IsPrime := Ideal.comap_isPrime q π.toRingHom
     have hQI : RingHom.ker π.toRingHom ≤ Q := Ideal.ker_le_comap _
     obtain ⟨rs, hreg, hgen⟩ :=
       exists_regular_generators_of_koszulRegularIdeal
@@ -501,7 +501,7 @@ public theorem isLocalCompleteIntersection_iff_forall_isCompleteIntersectionHom
         rw [Ideal.comap_map_of_surjective π.toRingHom hπ Q₀,
           ← RingHom.ker_eq_comap_bot, sup_eq_left.mpr hz]
       let Q : Ideal P := q.comap π.toRingHom
-      have : Q.IsPrime := Ideal.comap_isPrime π.toRingHom q
+      have : Q.IsPrime := Ideal.comap_isPrime q π.toRingHom
       let p : Ideal A := q.comap f
       let h := Localization.localRingHom p q f rfl
       let f' := Localization.localRingHom p Q (algebraMap A P) (by

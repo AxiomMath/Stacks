@@ -225,10 +225,11 @@ lemma mapComp'_hom_app_rfl {Y X U : BigHOver B S hS} (a : X ⟶ U) (b : Y ⟶ X)
       (𝓡.pullComp a.op b.op).inv.app M :=
   (𝓡.mapComp'_hom_app_eq a b (b ≫ a) rfl M).trans (Category.id_comp _)
 
-/-- **The unit of extension of scalars along a composite, at the literal composite of sheaves
-of rings.** This is Mathlib's `CategoryTheory.SheafOfModules.pullbackComp` read through units:
-the unit along `φ ≫ F_* ψ`, followed by pushforward of the comparison, is the unit along `φ`
-followed by pushforward of the unit along `ψ`. -/
+/-- **The unit of extension of scalars along a composite**, at the composite
+`CategoryTheory.SheafOfModules.pushforwardCompHom φ ψ` of the morphisms of sheaves of rings. This
+is Mathlib's `CategoryTheory.SheafOfModules.pullbackComp` read through units: the unit along the
+composite, followed by pushforward of the comparison, is the unit along `φ` followed by
+pushforward of the unit along `ψ`. -/
 lemma unit_comp_pullbackComp_inv {C : Type u} [Category.{u} C] {D : Type u} [Category.{u} D]
     {D' : Type u} [Category.{u} D'] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     {K' : GrothendieckTopology D'} {F : C ⥤ D} {G : D ⥤ D'} [F.IsContinuous J K]
@@ -237,10 +238,9 @@ lemma unit_comp_pullbackComp_inv {C : Type u} [Category.{u} C] {D : Type u} [Cat
     (φ : R₀ ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R₁)
     (ψ : R₁ ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R₂)
     (M : SheafOfModules.{u} R₀) :
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ)).unit.app M ≫
-        (SheafOfModules.pushforward.{u} (F := F ⋙ G)
-          (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ)).map
+    (SheafOfModules.pullbackPushforwardAdjunction.{u}
+          (SheafOfModules.pushforwardCompHom φ ψ)).unit.app M ≫
+        (SheafOfModules.pushforward.{u} (SheafOfModules.pushforwardCompHom φ ψ)).map
           ((SheafOfModules.pullbackComp.{u} φ ψ).inv.app M) =
       (SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app M ≫
         (SheafOfModules.pushforward.{u} φ).map
@@ -249,11 +249,9 @@ lemma unit_comp_pullbackComp_inv {C : Type u} [Category.{u} C] {D : Type u} [Cat
   have h := unit_conjugateEquiv
     ((SheafOfModules.pullbackPushforwardAdjunction.{u} φ).comp
       (SheafOfModules.pullbackPushforwardAdjunction.{u} ψ))
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (F := F ⋙ G)
-      (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ))
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (SheafOfModules.pushforwardCompHom φ ψ))
     (SheafOfModules.pullbackComp.{u} φ ψ).inv M
-  rw [SheafOfModules.pullbackComp, Adjunction.conjugateEquiv_leftAdjointCompIso_inv,
-    Adjunction.comp_unit_app] at h
+  rw [SheafOfModules.conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at h
   exact h.symm.trans (Category.comp_id _)
 
 /-- `CategoryTheory.SheafOfModules.pushforwardCongr` at a reflexivity proof is the identity. -/

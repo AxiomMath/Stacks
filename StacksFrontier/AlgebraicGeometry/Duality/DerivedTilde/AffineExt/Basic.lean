@@ -60,9 +60,6 @@ lemma locMap_comp_resMap {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
     locMap R f ≫ resMap R h = locMap R g :=
   (Category.assoc _ _ _).trans (congrArg _ ((Spec R).presheaf.map_comp _ _).symm)
 
-/-- The ring `R_f` is a localization of `R` away from `f`. -/
-instance (f : R) : IsLocalization.Away f (locRing R f) := inferInstance
-
 /-- The localization map `R ⟶ R_f` is flat. -/
 instance flat_locMap (f : R) : Fact (locMap R f).hom.Flat :=
   ⟨RingHom.flat_algebraMap_iff.2 (IsLocalization.flat (locRing R f) (Submonoid.powers f))⟩

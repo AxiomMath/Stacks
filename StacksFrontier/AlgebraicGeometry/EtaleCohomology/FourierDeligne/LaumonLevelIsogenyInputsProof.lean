@@ -44,7 +44,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **`Stacks.EtaleCohomology.HigherDirectImageShriekLevelIsogenyInput` holds**: the levels of
 `Rʳ g_! G` and `Rʳ g_!` of the levels of `G` are isogenous with an exponent independent of the

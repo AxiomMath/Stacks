@@ -209,10 +209,9 @@ theorem bijective_directImageProjectionPresheaf_app (M : quasicoherentModules B 
     { toFun := fun s => ((pullbackRingHom g).hom.app (op ((affineRightAdjoint g hg).obj y))).hom s
       map_add' := map_add _
       map_smul' := fun a s => by
-        have hres := congrArg (fun φ => (φ.app (op y)).hom a)
-          (whiskerRight_counit_eq_of_eq (affineAdjunction g hg)
-            (structureSheaf_obj_eq_homFunctor g)).1
-        simp only [NatTrans.comp_app, RingCat.hom_comp] at hres
+        have hres := congrArg (fun φ => (φ.hom.app (op y)).hom a) (pushforwardRingHom_counit g hg)
+        simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
+          SheafOfModules.pushforwardCompHom_hom, RingCat.hom_comp] at hres
         exact (map_mul ((pullbackRingHom g).hom.app (op ((affineRightAdjoint g hg).obj y))).hom
           (((pushforwardCommRingHom g hg).app (op y)).hom a)
           (s : (fppfStructureRingSheaf B S hS 𝒰).obj.obj

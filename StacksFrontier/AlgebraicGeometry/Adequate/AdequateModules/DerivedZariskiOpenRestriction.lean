@@ -131,10 +131,10 @@ def openRestrictAdjunction : openRestrict 𝒮 hS hT g ⊣ openPushforward 𝒮 
     (isContinuous_overPullback_ofAmbient 𝒮 hS hT g) (Over.mapPullbackAdj (ambientHom 𝒮 hS hT g))
     (𝟙 (BigSite.ofAmbient 𝒮 T hT).structureSheaf) (openPushforwardStructureMap 𝒮 hS hT g)
     (by
-      ext X : 2
-      exact (Category.comp_id _).symm)
+      ext X : 3
+      exact (Category.id_comp _).trans (Category.comp_id _).symm)
     (by
-      ext X : 2
+      ext X : 3
       change (Sites.structurePresheaf S (BigSite.ofAmbient 𝒮 S hS).toOver).map
           ((Over.mapPullbackAdj (ambientHom 𝒮 hS hT g)).counit.app
             ((Over.map (ambientHom 𝒮 hS hT g)).obj X.unop)).op ≫

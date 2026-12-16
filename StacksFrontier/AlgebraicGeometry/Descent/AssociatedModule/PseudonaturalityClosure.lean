@@ -204,16 +204,23 @@ namespace Stacks.Scheme.Modules
 variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The mate of `AlgebraicGeometry.Scheme.Modules.pullbackCongr` along an equality `f = g` of
-morphisms of schemes is the transport of the pushforward, in the reverse orientation. -/
+morphisms of schemes is the transport of the pushforward, in the reverse orientation.
+
+This is Mathlib's `AlgebraicGeometry.Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr`
+read through the equivalence, with the transport
+`AlgebraicGeometry.Scheme.Modules.pushforwardCongr hf` written as an `eqToIso`: that is the form
+in which its callers (the pentagon of the comparison of sections, and the transposes of
+functionals across a commutative square) use it. -/
 public theorem conjugateIsoEquiv_pullbackCongr {f g : X ⟶ Y} (hf : f = g) :
     conjugateIsoEquiv (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g)
         (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f)
         (AlgebraicGeometry.Scheme.Modules.pullbackCongr hf) =
       eqToIso (congrArg (fun k : X ⟶ Y => AlgebraicGeometry.Scheme.Modules.pushforward k)
         hf).symm := by
+  rw [← AlgebraicGeometry.Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr hf,
+    Equiv.apply_symm_apply]
   subst hf
-  refine Iso.ext ?_
-  simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
+  simp
 
 /-- The mate of the contraction `AlgebraicGeometry.Scheme.Modules.pullbackComp f g` of an
 iterated pullback of modules on schemes is the inverse of the contraction of the iterated
@@ -251,7 +258,7 @@ public instance sheafPushforward_objHom_isRightAdjoint (T : BigFppfOver B S hS) 
 /-- With respect to the two composite pullback–pushforward adjunctions, the mate of
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjIso` is the composite of the comparisons of
 pushforwards of sheaves of modules supplied by the square of ringed sites of
-`AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso`. -/
+`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_objStarIso`. -/
 public theorem conjugateIsoEquiv_associatedModuleObjIso (T : BigFppfOver B S hS) :
     conjugateIsoEquiv
         ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).comp
@@ -263,7 +270,7 @@ public theorem conjugateIsoEquiv_associatedModuleObjIso (T : BigFppfOver B S hS)
       SheafOfModules.pushforwardComp.{u} (structureMap B S hS)
           (SheafOfModules.pushforwardOver T) ≪≫
         SheafOfModules.pushforwardCongr₂.{u} _ (objStarIso B S hS T)
-            (comparisonComp_objStarIso B S hS T) ≪≫
+            (pushforwardCompHom_objStarIso B S hS T) ≪≫
           (SheafOfModules.pushforwardComp.{u} (objHom B S hS T).toRingCatSheafHom
             (objSliceStructureMap B S hS T)).symm := by
   have hA : conjugateIsoEquiv
@@ -295,10 +302,10 @@ public theorem conjugateIsoEquiv_associatedModuleObjIso (T : BigFppfOver B S hS)
       (SheafOfModules.pullbackSquareIso.{u} (objHom B S hS T).toRingCatSheafHom
         (objSliceStructureMap B S hS T) (structureMap B S hS)
         (SheafOfModules.pushforwardOver T) (objStarIso B S hS T)
-        (comparisonComp_objStarIso B S hS T))) hA) ?_
+        (pushforwardCompHom_objStarIso B S hS T))) hA) ?_
   exact Eq.trans (Iso.refl_trans _)
     (Stacks.SheafOfModules.conjugateIsoEquiv_pullbackSquareIso _ _ _ _ _
-      (comparisonComp_objStarIso B S hS T))
+      (pushforwardCompHom_objStarIso B S hS T))
 
 /-! ### The two spellings of restriction to an object, on the adjunctions -/
 

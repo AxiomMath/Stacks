@@ -680,7 +680,7 @@ theorem unram_transport {R S M : Type*} [CommRing R] [CommRing S]
     rw [Ideal.under, Ideal.comap_comap, hτ, ← Ideal.comap_comap, ← Ideal.under, ← hlies.over]
     rw [hmax, Ideal.map_comap_of_equiv]
     ext x
-    simp [Ideal.mem_comap]
+    simp
   obtain ⟨hram, hsep⟩ := h m hmmax hmlies
   refine ⟨?_, ?_⟩
   · rw [hmm', ← Stacks.DiscreteValuationRing.EppLevelInduction.ramificationIdx_map σ τ

@@ -179,7 +179,8 @@ private lemma exists_algHom_quotient_of_aeval_eq_zero {R T : Type*} [CommRing R]
     (hs : ∀ i, MvPolynomial.aeval s (P i) = 0) :
     ∃ g : MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range P) →ₐ[R] T,
       ∀ i, g (Ideal.Quotient.mk _ (MvPolynomial.X i)) = s i := by
-  have hv : Ideal.span (Set.range P) ≤ RingHom.ker (MvPolynomial.aeval (R := R) s) := by
+  have hv : Ideal.span (Set.range P) ≤
+      RingHom.ker (MvPolynomial.aeval (R := R) s : MvPolynomial (Fin n) R →+* T) := by
     rw [Ideal.span_le]; rintro _ ⟨i, rfl⟩; exact hs i
   have hv' : ∀ x ∈ Ideal.span (Set.range P), MvPolynomial.aeval (R := R) s x = 0 :=
     fun x hx => RingHom.mem_ker.1 (hv hx)

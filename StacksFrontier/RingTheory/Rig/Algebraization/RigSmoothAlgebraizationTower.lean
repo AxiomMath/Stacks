@@ -76,7 +76,7 @@ public theorem SmoothAwayFrom.of_le_radical (h : SmoothAwayFrom A I B) (hJI : J 
   intro q hq hJq
   refine h q hq fun hIq => hJq ?_
   rw [Ideal.map_le_iff_le_comap] at hIq ⊢
-  exact hJI.trans ((Ideal.radical_mono hIq).trans (Ideal.comap_isPrime _ q).radical.le)
+  exact hJI.trans ((Ideal.radical_mono hIq).trans (Ideal.comap_isPrime q _).radical.le)
 
 /-- **Smoothness off `V(I)` depends only on the radical of `I`.** -/
 public theorem smoothAwayFrom_iff_of_radical_eq (hIJ : I.radical = J.radical) :
@@ -275,7 +275,7 @@ private def quotientKerFactorAlgEquiv (B : Type*) [CommRing B] [Algebra A B] (n 
         (B ⧸ (Ideal.span {a ^ (n + 1 + 1)}).map (algebraMap A B)))) ≃ₐ[A]
       B ⧸ (Ideal.span {a ^ (n + 1)}).map (algebraMap A B) :=
   (Ideal.quotientEquivAlgOfEq A (J := ((Ideal.span {a ^ (n + 1)}).map (algebraMap A B)).map
-      (Ideal.Quotient.mkₐ A ((Ideal.span {a ^ (n + 1 + 1)}).map (algebraMap A B)))) (by
+      (Ideal.Quotient.mk ((Ideal.span {a ^ (n + 1 + 1)}).map (algebraMap A B)))) (by
     rw [Ideal.Quotient.factor_ker hle, map_map_quotientMk]
     exact (Ideal.map_map (algebraMap A B) (Ideal.Quotient.mk _)).symm)).trans
     (DoubleQuot.quotQuotEquivQuotOfLEₐ A (Ideal.map_mono hle))

@@ -228,7 +228,7 @@ theorem bijective_aeval_mul_X [Finite σ] {c : σ → MvPolynomial σ B} (hc : �
     rcases eq_or_ne m 0 with rfl | hm
     · simp
     · have hC : (C ((c i).coeff 0) : MvPolynomial σ B).coeff m = 0 := by
-        rw [coeff_C, ite_eq_right (Ne.symm hm)]
+        rw [coeff_C, ite_eq_right hm]
       simpa [hC] using (MvPolynomial.isUnit_iff.mp (hc i)).2 m hm
   obtain ⟨J, hJnil, hJmem⟩ :=
     exists_nilpotent_ideal_of_coeff_nilpotent (fun i => c i - C ((c i).coeff 0)) hn

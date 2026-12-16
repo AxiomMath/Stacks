@@ -253,6 +253,7 @@ private theorem exists_picardClass_eq_of_schemePullbackClass_basicOpen_eq_zero
   have hUne : (U : Set S.X).Nonempty := by
     rw [← (S.toRegularModelSituation.range_genericFiberToModel S.uniformizer :
       Set.range _ = (U : Set S.X))]
+    have := S.isCurve.toIsVariety.toIsIntegral
     exact Set.range_nonempty _
   set M := Stacks.Picard.picardRepresentative S.X.toRingedSpace x
   have hMx : Stacks.SheafOfModules.picardClass S.X.presheaf

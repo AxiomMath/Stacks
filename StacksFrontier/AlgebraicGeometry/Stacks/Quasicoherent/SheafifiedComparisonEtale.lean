@@ -111,7 +111,7 @@ noncomputable def smallEtalePostcomposeModulesAdjunction :
     (smallEtalePostcomposeBaseChangeAdjunction E f)
     (smallEtalePostcomposeStructureMap E f) (SmallEtale.smallEtaleStructureMapRing E f)
     (by
-      ext W : 2
+      ext W : 3
       have hc := congrArg (fun g => E.inclusion.map (Over.Hom.left g))
         (smallEtalePostcomposeBaseChangeAdjunction_counit_map E f W.unop)
       simp only [Over.mapPullbackAdj_counit_app, Over.homMk_left] at hc
@@ -123,7 +123,7 @@ noncomputable def smallEtalePostcomposeModulesAdjunction :
       rw [hc, Category.comp_id]
       rfl)
     (by
-      ext W : 2
+      ext W : 3
       change 𝟙 _ ≫ (forget₂ CommRingCat RingCat).map (Scheme.Γ.map
           (E.inclusion.map (pullback.fst (W.unop.obj.hom ≫ f) f)).op) ≫
           (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (E.inclusion.map

@@ -75,6 +75,10 @@ private theorem familyBaseChange_zeroSection_apply {X P : Scheme.{u}}
   exact congrArg (fun f : X ⟶ projectiveLineProduct sP => f.base u)
     (constantSection_comp_familyBaseChange sP ι integralZeroSection)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 section ZeroFibre
 
 variable {K} [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [IsVariety K sP]

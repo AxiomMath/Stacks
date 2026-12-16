@@ -44,8 +44,7 @@ ideal.
 `I`-power-torsion submodule as the colimit of the modules `Hom(A / Iⁿ, M)`. The required
 degree-zero identification of `Ext` is `CategoryTheory.Abelian.Ext.linearEquiv₀`, which is natural
 in the first argument because `CategoryTheory.Abelian.Ext.mk₀` turns composition of morphisms into
-composition of `Ext` classes. The file also records that `Hom(-, M)` preserves finite limits, for
-the reason that it does so after composing with the forgetful functor to types.
+composition of `Ext` classes.
 
 The colimit cocone sends a homomorphism `A / Iⁿ ⟶ M` to its value on the class of `1`, which is
 killed by `Iⁿ`. The induced map out of the colimit is shown to be bijective rather than to be a
@@ -94,34 +93,6 @@ end Module
 namespace Stacks.LocalCohomologyZero
 
 variable {A : Type u} [CommRing A]
-
-/-- Taking `unop` componentwise turns an isomorphism of functors into `Dᵒᵖ` into an isomorphism
-of the associated functors out of `Cᵒᵖ`. -/
-def natIsoLeftOp {C D : Type*} [Category* C] [Category* D] {F G : C ⥤ Dᵒᵖ} (α : F ≅ G) :
-    G.leftOp ≅ F.leftOp where
-  hom := NatTrans.leftOp α.hom
-  inv := NatTrans.leftOp α.inv
-  hom_inv_id := by rw [← NatTrans.leftOp_comp, α.inv_hom_id, NatTrans.leftOp_id]
-  inv_hom_id := by rw [← NatTrans.leftOp_comp, α.hom_inv_id, NatTrans.leftOp_id]
-
-/-- The functor of homomorphisms into a fixed module, `Hom(-, M)`, preserves finite limits. -/
-instance linearYonedaObj_preservesFiniteLimits (M : ModuleCat.{u} A) :
-    PreservesFiniteLimits ((linearYoneda A (ModuleCat.{u} A)).obj M) := by
-  constructor
-  intro J _ _
-  constructor
-  intro K
-  have : PreservesLimit K
-      ((linearYoneda A (ModuleCat.{u} A)).obj M ⋙ forget (ModuleCat.{u} A)) := by
-    change PreservesLimit K (yoneda.obj M)
-    infer_instance
-  exact preservesLimit_of_reflects_of_preserves _ (forget (ModuleCat.{u} A))
-
-/-- The opposite of the functor `Hom(-, M)`, as a functor into the opposite category, preserves
-finite colimits. -/
-instance linearYonedaObjRightOp_preservesFiniteColimits (M : ModuleCat.{u} A) :
-    PreservesFiniteColimits ((linearYoneda A (ModuleCat.{u} A)).obj M).rightOp :=
-  preservesFiniteColimits_rightOp _
 
 /-- Degree-zero `Ext` into a fixed module is the module of homomorphisms into it. -/
 noncomputable def extZeroNatIso (M : ModuleCat.{u} A) :

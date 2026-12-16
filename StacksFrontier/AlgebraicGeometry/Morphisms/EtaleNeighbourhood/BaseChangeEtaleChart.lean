@@ -317,13 +317,13 @@ theorem exists_etale_tensorProduct_chart
       (fun φ : Γ(Spec Λ, ⊤) ⟶ Γ(W, UW) => φ.hom ((Scheme.ΓSpecIso Λ).inv.hom l))
       (Scheme.Hom.appLE_comp_appLE p (pullback.snd g b) ⊤ (pullback.fst g b ⁻¹ᵁ VY) UW
         le_top hWZ)
-    rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, hχl l, ← h, CommRingCat.hom_comp,
+    rw [RingHom.comp_apply, RingHom.coe_coe, hχl l, ← h, CommRingCat.hom_comp,
       RingHom.comp_apply]
   · -- The right tensor factor: the restriction map on sections of `p ≫ pr₁`.
     have h := congrArg (fun φ : Γ(Y, VY) ⟶ Γ(W, UW) => φ.hom s)
       (Scheme.Hom.appLE_comp_appLE p (pullback.fst g b) VY (pullback.fst g b ⁻¹ᵁ VY) UW
         le_rfl hWZ)
-    rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, hχr s, ← h, CommRingCat.hom_comp,
+    rw [RingHom.comp_apply, RingHom.coe_coe, hχr s, ← h, CommRingCat.hom_comp,
       RingHom.comp_apply]
   · exact hbij'
 

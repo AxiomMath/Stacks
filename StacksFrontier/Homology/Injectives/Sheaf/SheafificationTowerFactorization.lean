@@ -116,11 +116,8 @@ private noncomputable def baseEmb : 𝟭 AddCommGrpCat.{u} ⟶ baseFunc where
 
 /-- Each value `baseFunc.obj M` is injective. -/
 private theorem baseInjective_obj (M : AddCommGrpCat.{u}) : Injective (baseFunc.obj M) := by
-  have instInjQ : Module.Injective ℤ (AddCircle (1:ℚ)) :=
-    Module.Baer.injective (Module.Baer.of_divisible (AddCircle (1:ℚ)))
   change Injective (AddCommGrpCat.of (CharacterModule (↑M : Type u) → AddCircle (1:ℚ)))
-  rw [← AddCommGrpCat.injective_as_module_iff]
-  exact Module.injective_object_of_injective_module ℤ _
+  exact AddCommGrpCat.injective_of_isDivisibleBy _
 
 /-- Each embedding component `baseEmb.app M` is a monomorphism. -/
 private theorem baseMono_emb (M : AddCommGrpCat.{u}) : Mono (baseEmb.app M) := by

@@ -124,7 +124,7 @@ private lemma exists_isLocalization_stalkBaseChange (k K : Type u) [Field k] [Fi
     erw [Category.assoc, CommRingCat.hom_comp, RingHom.comp_apply,
       show (X.residue x).hom r = 0 from (IsLocalRing.residue_eq_zero_iff _).2 hr, map_zero]
   exact ((IsLocalRing.maximalIdeal.isMaximal _).eq_of_le
-    (Ideal.comap_isPrime _ _).ne_top hle).symm
+    (Ideal.comap_isPrime (stalkBaseChangePrime f x θ (RingHom.ker ψ.hom)) _).ne_top hle).symm
 
 /-- Geometric normality at a point is equivalent both to normality at every point above it after
 every finite purely inseparable field extension and to geometric normality of its local ring over

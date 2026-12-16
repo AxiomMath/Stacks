@@ -18,8 +18,8 @@ quasi-compact opens with quasi-compact pairwise intersections.
 * The hypotheses (H1) and (H2) are Mathlib's `PrespectralSpace` and `QuasiSeparatedSpace`.
 * `HasCofinalCompactRefinements`: the conclusion (C3), that an open has a cofinal system of finite
   coverings by quasi-compact opens with quasi-compact pairwise intersections.
-* `locallyCompactSpace_of_hasBasisOfCompactOpens` (C1),
-  `isRetrocompact_of_isCompact_isOpen` (C2),
+* Mathlib's instance `instLocallyCompactSpaceOfPrespectralSpace` (C1),
+  Mathlib's `IsCompact.isRetrocompact` (C2),
   `hasCofinalCompactRefinements_of_isCompact_isOpen` (C3): the three conclusions.
 * `locallyCompactSpace_and_isRetrocompact_and_hasCofinalCompactRefinements` (Stacks 0069): the
   three conclusions together.
@@ -40,23 +40,15 @@ def HasCofinalCompactRefinements (U : Set X) : Prop :=
       (∀ j ∈ J, ∀ j' ∈ J, IsCompact (W j ∩ W j')) ∧
       (∀ j ∈ J, ∃ k, W j ⊆ V k)
 
-/-- **Stacks 0069**, conclusion (C1). A space with a basis of quasi-compact opens is locally
-quasi-compact. -/
-theorem locallyCompactSpace_of_hasBasisOfCompactOpens
-    (h1 : PrespectralSpace X) :
-    LocallyCompactSpace X := by
-  refine ⟨fun x n hn => ?_⟩
-  obtain ⟨t, ht, hxt, hts⟩ := h1.isTopologicalBasis.mem_nhds_iff.mp hn
-  exact ⟨t, h1.isTopologicalBasis.mem_nhds ht hxt, hts, ht.2⟩
+-- Stacks 0069, conclusion (C1), is Mathlib's low-priority instance
+-- `instLocallyCompactSpaceOfPrespectralSpace`: a space with a basis of quasi-compact opens is
+-- locally quasi-compact.
 
-/-- **Stacks 0069**, conclusion (C2). If the intersection of two quasi-compact opens of `X` is
-quasi-compact, then every quasi-compact open subset of `X` is retrocompact. -/
-@[ega "0 9.1.6" "partial", sga "3 VIB 3.7" "partial"]
-theorem isRetrocompact_of_isCompact_isOpen
-    (h2 : QuasiSeparatedSpace X)
-    {U : Set X} (hUopen : IsOpen U) (hUcomp : IsCompact U) :
-    IsRetrocompact U :=
-  fun _ hVcomp hVopen => h2.inter_isCompact _ _ hUopen hUcomp hVopen hVcomp
+-- Stacks 0069, conclusion (C2), is Mathlib's `IsCompact.isRetrocompact`: if the intersection of
+-- two quasi-compact opens of `X` is quasi-compact, then every quasi-compact open subset of `X` is
+-- retrocompact. EGA 0 (9.1.6) and SGA 3 VIB 3.7 (both "partial") are registered on it in
+-- `StacksFrontier.EgaSgaIndex.EGA0.HomologicalAlgebraRegularRings` and
+-- `StacksFrontier.EgaSgaIndex.SGA3.ExposesVtoVI`.
 
 /-- **Stacks 0069**, conclusion (C3). Under (H1) and (H2), every quasi-compact open admits a
 cofinal system of finite open coverings by quasi-compact opens with quasi-compact pairwise
@@ -117,5 +109,6 @@ theorem locallyCompactSpace_and_isRetrocompact_and_hasCofinalCompactRefinements
     LocallyCompactSpace X ∧
     (∀ {U : Set X}, IsOpen U → IsCompact U → IsRetrocompact U) ∧
     (∀ {U : Set X}, IsOpen U → IsCompact U → HasCofinalCompactRefinements U) :=
-  ⟨locallyCompactSpace_of_hasBasisOfCompactOpens h1, isRetrocompact_of_isCompact_isOpen h2,
+  ⟨inferInstance,
+    fun hUopen hUcomp => hUcomp.isRetrocompact hUopen,
     hasCofinalCompactRefinements_of_isCompact_isOpen h1 h2⟩

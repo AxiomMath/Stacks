@@ -2023,9 +2023,8 @@ private theorem proZero_of_delta_injective_of_finsupp_delta_surjective
   choose x hx using bad
   obtain ⟨z, hz⟩ := hsurj (fun m ↦ Finsupp.single m (x m))
   have step (m i : ℕ) (hmi : m ≠ i) :
-      z m i = transition E (Nat.le_succ m) (z (m + 1) i) := by
-    apply sub_eq_zero.mp
-    simpa only [Finsupp.single_apply, ite_eq_right hmi] using hz m i
+      z m i = transition E (Nat.le_succ m) (z (m + 1) i) :=
+    sub_eq_zero.mp ((hz m i).trans (Finsupp.single_eq_of_ne' hmi))
   let i := max n ((z n).support.sup id + 1)
   have hni : n ≤ i := le_max_left _ _
   have hzero : z n i = 0 := by

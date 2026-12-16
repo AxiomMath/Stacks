@@ -233,6 +233,10 @@ section NonTorsion
 variable {A : Over (Spec (.of k))} [GrpObj A] [IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
   (hRA : ∀ n : ℕ, 𝒞.Contains (Spec (.of (triangleLevel A.left.functionField n))))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The Čech class of `ξ_0` has infinite order.** Let `A` be a nonzero abelian variety over an
 infinite field `k` and `K = k(A)`. The Čech cocycle of the covering `{U, W}` of the reduced
 triangle `X_0` over `K` with values in the points of `A`, given by the glueing cocycle along

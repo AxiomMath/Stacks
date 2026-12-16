@@ -62,7 +62,7 @@ theorem idealKernel_ι_comp_eq_zero_of_le {X : Scheme.{u}} {P Q : X.IdealSheafDa
 def idealPowerKernelMono {X : Scheme.{u}} {P Q : X.IdealSheafData} (hle : P ≤ Q) (n : ℕ) :
     idealPowerKernel P n ⟶ idealPowerKernel Q n :=
   kernel.lift (C := X.Modules) _ (kernel.ι _)
-    (idealKernel_ι_comp_eq_zero_of_le (pow_le_pow_left' hle n))
+    (idealKernel_ι_comp_eq_zero_of_le (pow_le_pow_left hle n))
 
 /-- The inclusion `Pⁿ ⟶ Qⁿ` does not change the underlying section of `𝒪_X`. -/
 theorem idealPowerKernelAmbient_mono {X : Scheme.{u}} {P Q : X.IdealSheafData} (hle : P ≤ Q)
@@ -70,7 +70,7 @@ theorem idealPowerKernelAmbient_mono {X : Scheme.{u}} {P Q : X.IdealSheafData} (
     idealPowerKernelAmbient Q n U ((idealPowerKernelMono hle n).val.app (op U) x) =
       idealPowerKernelAmbient P n U x :=
   congrArg (fun φ => φ.val.app (op U) x) (kernel.lift_ι (C := X.Modules) _ (kernel.ι _)
-    (idealKernel_ι_comp_eq_zero_of_le (pow_le_pow_left' hle n)))
+    (idealKernel_ι_comp_eq_zero_of_le (pow_le_pow_left hle n)))
 
 end Stacks.Blowup
 

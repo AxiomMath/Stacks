@@ -87,6 +87,7 @@ theorem curvePicardToChowZero_pointIdealClass (t : Spec (.of k) ⟶ X) (ht : t �
   have hE : Stacks.Divisors.IsEffectiveCartierDivisor
       (Scheme.IdealSheafData.vanishingIdeal (⟨{GenusOne.point t}, hc⟩ : Closeds X)) :=
     hker ▸ isEffectiveCartierDivisor_ker_section t ht
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [show Stacks.Divisors.pointIdealClass f t ht = -Stacks.Divisors.picardClass t.ker from
       Stacks.Divisors.negativeTwistPicardClass_eq_neg t.ker, map_neg,
     Stacks.Divisors.picardClass_congr hker,

@@ -120,7 +120,7 @@ theorem morphismRestrict_comp_cechLiftAt
     (hj : T'.basicOpen (cechSection g x) ≤ T'.basicOpen (g j)) :
     (i ∣_ T'.basicOpen (cechSection g x)) ≫ cechLiftAt g b x j hj
       = (i ⁻¹ᵁ T'.basicOpen (cechSection g x)).ι ≫ a := by
-  rw [cechLiftAt, ← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hba,
+  rw [cechLiftAt, ← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba,
     ← Category.assoc, Scheme.homOfLE_ι]
 
 omit [IsAffine T'] in
@@ -481,13 +481,13 @@ theorem formallySmoothScheme_of_smooth {X S : Scheme.{u}} (f : X ⟶ S)
     have hpa : (i ∣_ T'.basicOpen (cechSection g x)) ≫ (T'.homOfLE h₁ ≫ b'
       (fun m ↦ x ((1 : Fin 2).succAbove m)))
         = (i ⁻¹ᵁ T'.basicOpen (cechSection g x)).ι ≫ a := by
-      rw [← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hb'a
+      rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hb'a
         (fun m ↦ x ((1 : Fin 2).succAbove m)),
         ← Category.assoc, Scheme.homOfLE_ι]
     have hta : (i ∣_ T'.basicOpen (cechSection g x)) ≫ (T'.homOfLE h₂ ≫ b'
       (fun m ↦ x ((0 : Fin 2).succAbove m)))
         = (i ⁻¹ᵁ T'.basicOpen (cechSection g x)).ι ≫ a := by
-      rw [← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hb'a
+      rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hb'a
         (fun m ↦ x ((0 : Fin 2).succAbove m)),
         ← Category.assoc, Scheme.homOfLE_ι]
     have hpW : (⊤ : ((T'.basicOpen (cechSection g x) : T'.Opens) : Scheme.{u}).Opens) ≤

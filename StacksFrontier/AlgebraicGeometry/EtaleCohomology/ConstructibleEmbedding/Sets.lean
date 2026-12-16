@@ -121,7 +121,7 @@ abbrev IsConstructibleEtaleSetSheaf {X : Scheme.{u}}
     ((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
       (Type (u + 1))).inverse.obj F)
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 

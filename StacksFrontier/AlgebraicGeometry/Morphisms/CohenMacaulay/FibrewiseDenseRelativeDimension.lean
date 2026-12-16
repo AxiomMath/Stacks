@@ -53,32 +53,27 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Applying a point map to a composite is applying the two maps in turn. -/
-private theorem source_comp_apply_explicit {X Y S : Scheme.{u}}
-    (j : X ⟶ Y) (f : Y ⟶ S) (x : X) : (j ≫ f) x = f (j x) :=
-  rfl
-
 /-- The morphism of fibres sends the canonical fibre point of `x` to that of `j x`. -/
 private theorem fiberMapOfSourceHom_asFiber {X Y S : Scheme.{u}}
     (j : X ⟶ Y) (f : Y ⟶ S) (x : X) :
     fiberMapOfSourceHom j f (f (j x))
-      ((fiberIsoOfEq (j ≫ f) (source_comp_apply_explicit j f x)).hom
+      ((fiberIsoOfEq (j ≫ f) (Scheme.Hom.comp_apply j f x)).hom
         ((j ≫ f).asFiber x)) = f.asFiber (j x) := by
   apply (f.fiberι (f (j x))).isEmbedding.injective
   change (fiberMapOfSourceHom j f (f (j x)) ≫ f.fiberι (f (j x)))
-      ((fiberIsoOfEq (j ≫ f) (source_comp_apply_explicit j f x)).hom
+      ((fiberIsoOfEq (j ≫ f) (Scheme.Hom.comp_apply j f x)).hom
         ((j ≫ f).asFiber x)) = _
   have hfst : fiberMapOfSourceHom j f (f (j x)) ≫ f.fiberι (f (j x)) =
       (j ≫ f).fiberι (f (j x)) ≫ j := pullback.lift_fst _ _ _
   rw [hfst]
   have hpoint : (j ≫ f).fiberι (f (j x))
-      ((fiberIsoOfEq (j ≫ f) (source_comp_apply_explicit j f x)).hom
+      ((fiberIsoOfEq (j ≫ f) (Scheme.Hom.comp_apply j f x)).hom
         ((j ≫ f).asFiber x)) = x := by
     dsimp [fiberIsoOfEq]
-    cases source_comp_apply_explicit j f x
+    cases Scheme.Hom.comp_apply j f x
     exact (j ≫ f).fiberι_asFiber x
   change j ((j ≫ f).fiberι (f (j x))
-      ((fiberIsoOfEq (j ≫ f) (source_comp_apply_explicit j f x)).hom
+      ((fiberIsoOfEq (j ≫ f) (Scheme.Hom.comp_apply j f x)).hom
         ((j ≫ f).asFiber x))) = _
   rw [hpoint]
   simp [Scheme.Hom.fiberι_asFiber]
@@ -99,7 +94,7 @@ public theorem cohenMacaulayAt_of_openImmersion_source {X Y S : Scheme.{u}}
     (he : ∀ y : S, IsLocallyNoetherian ((j ≫ f).fiber y)) (x : X)
     (h : Scheme.Hom.IsCohenMacaulayAt f hf (j x)) :
     Scheme.Hom.IsCohenMacaulayAt (j ≫ f) he x := by
-  have hy : (j ≫ f) x = f (j x) := source_comp_apply_explicit j f x
+  have hy : (j ≫ f) x = f (j x) := Scheme.Hom.comp_apply j f x
   have := he (f (j x))
   have := hf (f (j x))
   have : IsOpenImmersion (fiberMapOfSourceHom j f (f (j x))) :=

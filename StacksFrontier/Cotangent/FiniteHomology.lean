@@ -438,7 +438,7 @@ theorem isPolynomialAlgebraBelow_of_finiteType_terms {A : Type u} [CommRing A]
     (p : SimplexCategoryᵒᵖ) : IsPolynomialAlgebraBelow A κ (P.obj p) := by
   obtain ⟨m, rfl⟩ : ∃ m, p = op ⦋m⦌ := ⟨p.unop.len, by rw [SimplexCategory.mk_len]⟩
   obtain ⟨k, ⟨e⟩⟩ := hP m
-  exact ⟨ULift.{u} (Fin k), le_of_lt (lt_of_lt_of_le Cardinal.mk_lt_aleph0 hκ),
+  exact ⟨ULift.{u} (Fin k), le_of_lt (lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) hκ),
     ⟨(MvPolynomial.renameEquiv A Equiv.ulift).trans e.symm⟩⟩
 
 /-- The terms of a simplicial `A`-algebra that are polynomial algebras on finitely many variables

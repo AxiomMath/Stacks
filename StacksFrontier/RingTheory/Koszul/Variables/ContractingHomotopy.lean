@@ -253,8 +253,7 @@ lemma variableKoszulMultidegree_apply_of_not_mem {E : Type v}
     (j : ℕ) (p : (E →₀ ℕ) × {s : Finset E // s.card = j})
     (e : E) (he : e ∉ p.2.val) : variableKoszulMultidegree j p e = p.1 e := by
   classical
-  simp [variableKoszulMultidegree, Finsupp.single_apply,
-    Finset.sum_ite_eq', he]
+  simp [variableKoszulMultidegree, Finsupp.single_apply, he]
 
 /-- If `e ∉ s` and the multidegree of `(m, s)` is nonzero at `e`, then `m e ≠ 0`. -/
 lemma variableKoszulMultidegree_coefficient_ne_zero_of_not_mem

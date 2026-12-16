@@ -164,7 +164,7 @@ theorem idealPowSmul_mono_left {I J : X.IdealSheafData} (h : I ≤ J) (n : ℕ) 
   refine SheafOfModules.Submodule.le_iff.mpr (PresheafOfModules.Submodule.le_iff.mpr ?_)
   intro V s hs W hW
   exact Submodule.smul_mono_left
-    (pow_le_pow_left' (Scheme.IdealSheafData.le_def.mp h W) n) (hs W hW)
+    (pow_le_pow_left (Scheme.IdealSheafData.le_def.mp h W) n) (hs W hW)
 
 /-! ### Where the ideal is the unit ideal -/
 

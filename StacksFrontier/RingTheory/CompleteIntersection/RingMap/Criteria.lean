@@ -1016,7 +1016,7 @@ private lemma isRegular_localization_noetherian_model
         (algebraMap (MvPolynomial ι R₀) (Localization.AtPrime q₀))) := by
   set q₀ : Ideal (MvPolynomial ι R₀) :=
     q.comap (MvPolynomial.map (algebraMap R₀ R)) with hq₀def
-  have : q₀.IsPrime := Ideal.comap_isPrime _ q
+  have : q₀.IsPrime := Ideal.comap_isPrime q _
   have hq₀ : Ideal.span (Set.range f₀) ≤ q₀ := by
     apply Ideal.span_le.mpr
     rintro x ⟨i, rfl⟩
@@ -1045,9 +1045,7 @@ private lemma nontrivial_fiber_of_prime_over_relations
     exact hq
   have hm : m.IsPrime := by
     dsimp [m]
-    exact @Ideal.map_isPrime_of_surjective P.Ring S (P.Ring →+* S)
-      inferInstance inferInstance inferInstance inferInstance f
-      P.toExtension.algebraMap_surjective q ‹q.IsPrime› hker
+    exact Ideal.map_isPrime_of_surjective (f := f) P.toExtension.algebraMap_surjective hker
   have hcomap : m.comap f = q := by
     change (q.map f).comap f = q
     calc
@@ -1455,7 +1453,8 @@ private theorem isLocalCompleteIntersection_of_isRelativeGlobalCompleteIntersect
   rw [RingHom.IsLocalCompleteIntersection, _root_.toAlgebra_algebraMap]
   refine ⟨RingHom.finiteType_algebraMap.mpr inferInstance,
     n, MvPolynomial.aeval P.val, P.aeval_val_surjective, ?_⟩
-  change Ideal.IsKoszulRegular (RingHom.ker (MvPolynomial.aeval (R := R) P.val))
+  change Ideal.IsKoszulRegular
+    (RingHom.ker (MvPolynomial.aeval (R := R) P.val : MvPolynomial (Fin n) R →+* S))
   rw [← P.ker_eq_ker_aeval_val]
   rw [← P.span_range_relation_eq_ker]
   exact isKoszulRegularIdeal_span P.relation
@@ -1563,9 +1562,9 @@ private theorem isH1RegularIdeal_baseChange
     [Algebra R B] [Algebra R K] (I : Ideal B) [Module.Flat R (B ⧸ I)]
     (hI : Ideal.IsH1Regular I) :
     Ideal.IsH1Regular
-      (I.map (Algebra.TensorProduct.includeRight (R := R) (A := K))) := by
+      (I.map (Algebra.TensorProduct.includeRightRingHom (R := R) (A := K))) := by
   intro p hp
-  let inc : B →+* K ⊗[R] B := Algebra.TensorProduct.includeRight.toRingHom
+  let inc : B →+* K ⊗[R] B := Algebra.TensorProduct.includeRightRingHom
   let q : PrimeSpectrum B := PrimeSpectrum.comap inc p
   have hIq : I ≤ q.asIdeal := (Ideal.map_le_iff_le_comap).mp hp
   obtain ⟨g, hg, r, f, hf, hspan⟩ := hI q hIq
@@ -1629,7 +1628,7 @@ private theorem isLocalCompleteIntersection_baseChange_field
   have ht := isH1RegularIdeal_baseChange (R := R) (K := k) P.ker hP
   let e := MvPolynomial.algebraTensorAlgEquiv R k (σ := Fin n)
   have he : (P.baseChange k).ker.map e.symm.toRingHom =
-      P.ker.map (Algebra.TensorProduct.includeRight (R := R) (A := k)) := by
+      P.ker.map (Algebra.TensorProduct.includeRightRingHom (R := R) (A := k)) := by
     rw [← map_ker_baseChange P, Ideal.map_map]
     congr 1
     apply RingHom.ext

@@ -43,7 +43,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   GeometricPoint.residueFieldAlgebra
 
 /-- **The stalk at a missing point of `j_*` of the levels of `ℱ_{ρ₀}` lies in the inertia

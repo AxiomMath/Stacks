@@ -32,8 +32,6 @@ be as large as the set of points of that scheme.
 
 ## Main results
 
-* `AlgebraicGeometry.mono_left_of_mono_over`: a monomorphism of `Over B` has monic underlying
-  morphism.
 * `AlgebraicGeometry.Scheme.size_sigma_lt_of_mono`: the coproduct of a family of sources of
   monomorphisms into one scheme `Y`, indexed by at most the points of `Y`, has size below any
   strong prelimit above the size of `Y`.
@@ -59,22 +57,6 @@ open CategoryTheory CategoryTheory.Limits Cardinal Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
-
-/-! ### Monomorphisms of a slice category -/
-
-/-- A monomorphism of `Over B` is a monomorphism on underlying objects.
-
-A morphism `a : Z ⟶ X.left` equalized after composition with `f.left` is a morphism of
-`Over B` out of `Over.mk (a ≫ X.hom)`, and `f` cancels there. -/
-theorem mono_left_of_mono_over {C : Type*} [Category C] {B : C} {X Y : Over B} (f : X ⟶ Y)
-    [Mono f] : Mono f.left := by
-  constructor
-  intro Z a b hab
-  have hw : b ≫ X.hom = a ≫ X.hom := by
-    rw [← Over.w f, ← Category.assoc, ← Category.assoc, hab]
-  have h : (Over.homMk a : Over.mk (a ≫ X.hom) ⟶ X) = Over.homMk b hw :=
-    (cancel_mono f).mp (Over.OverMorphism.ext hab)
-  exact congrArg Over.Hom.left h
 
 /-! ### The coproduct of the sources of monomorphisms into a fixed scheme -/
 
@@ -125,7 +107,7 @@ theorem BigFppfSite.contains_arrows_of_isEquivalenceRelation (B : BigFppfSite.{u
   have _ : Mono (groupoidPreRelation G) :=
     ((isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation
       (groupoidPreRelation G)).mp hrel).1
-  have _ : Mono (groupoidPreRelation G).left := mono_left_of_mono_over _
+  have _ : Mono (groupoidPreRelation G).left := Over.mono_left_of_mono _
   refine Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit
     (groupoidPreRelation G).left ?_
   rw [Scheme.size_congr (Over.prodLeftIsoPullback G.objects G.objects)]

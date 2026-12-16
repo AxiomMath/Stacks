@@ -75,17 +75,6 @@ section Sections
 
 variable {S : Scheme.{u}}
 
-/-- A sieve on an object of `S_proét` whose underlying scheme has empty underlying space is
-covering: the empty family is a pro-étale covering of such a scheme. -/
-theorem bot_mem_topology_of_isEmpty (Z : S.ProEt) (hZ : IsEmpty Z.left) :
-    (⊥ : Sieve Z) ∈ ProEt.topology S Z := by
-  rw [← Sieve.generate_bot]
-  refine Precoverage.generate_mem_toGrothendieck ?_
-  change (⊥ : Presieve Z).map (ProEt.forget S ⋙ Over.forget S) ∈
-    Scheme.proetalePrecoverage.coverings Z.left
-  rw [Presieve.map_bot]
-  exact Scheme.bot_mem_propQCPrecoverage (P := @WeaklyEtale) Z.left
-
 /-- **Sections over a w-contractible affine are exact.** Let `W` be an affine object of
 `S_proét` whose ring of global sections is w-contractible. A locally surjective morphism of
 sheaves of types on `S_proét`, in any universe, is surjective on sections over `W`. -/
@@ -94,7 +83,7 @@ theorem surjective_app_of_isWContractible (W : S.ProEt) [IsAffine W.left]
     {F G : Sheaf (ProEt.topology S) (Type t)} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op W)) :=
   GrothendieckTopology.surjective_sections_of_clopenRefinements _
-    (ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ bot_mem_topology_of_isEmpty Z hZ)
+    (ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ @bot_mem_topology _ Z hZ)
     (fun _ hf ↦ (ProEt.forget S ⋙ Over.forget S).mono_of_mono_map hf)
     (exists_clopenRefinement_of_isWContractible W hW) F G φ hφ
 
@@ -108,7 +97,7 @@ theorem surjective_app_over_of_isWContractible (W : S.ProEt) [IsAffine W.left]
     (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op (Over.mk (𝟙 W)))) :=
   GrothendieckTopology.surjective_sections_over_of_clopenRefinements _
-    (ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ bot_mem_topology_of_isEmpty Z hZ)
+    (ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ @bot_mem_topology _ Z hZ)
     (fun _ hf ↦ (ProEt.forget S ⋙ Over.forget S).mono_of_mono_map hf)
     (exists_clopenRefinement_of_isWContractible W hW) φ hφ
 
@@ -179,7 +168,7 @@ one section. -/
 theorem subsingleton_sections_of_isEmpty (G : Sheaf (ProEt.topology S) (Type t)) (Z : S.ProEt)
     (hZ : IsEmpty Z.left) : Subsingleton (G.obj.obj (op Z)) :=
   ⟨fun _ _ => ((isSheaf_iff_isSheaf_of_type _ G.obj).mp G.property _
-    (bot_mem_topology_of_isEmpty Z hZ)).isSeparatedFor.ext fun _ _ h => h.elim⟩
+    (bot_mem_topology Z)).isSeparatedFor.ext fun _ _ h => h.elim⟩
 
 /-- **Sections over a clopen decomposition.** For a finite decomposition of the underlying scheme
 of an object `W` of `S_proét` into disjoint clopen subschemes `W_i`, the sections over `W` of a

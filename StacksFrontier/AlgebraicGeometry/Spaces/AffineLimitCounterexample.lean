@@ -95,7 +95,7 @@ theorem contains_scheme_obj (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)
   refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hR ?_
   refine MvPolynomial.cardinalMk_le_max.trans (max_le (max_le (le_max_right _ _) ?_)
     (le_max_left _ _))
-  exact (Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _)
+  exact (Cardinal.mk_lt_aleph0 _).le.trans (le_max_left _ _)
 
 variable (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)))
 

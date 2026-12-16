@@ -299,7 +299,7 @@ private theorem chart_conormal_span (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z'
       (cotangent_span_map (g.appLE C.target.val C.source.val C.le_preimage).hom J I hker hmem)
       (e.hom.hom y)
   have hy := Submodule.mem_comap.mp (hle hspan)
-  have hback := (ModuleCat.hom_comp_apply e.hom e.inv y).symm.trans
+  have hback := (ModuleCat.comp_apply e.hom e.inv y).symm.trans
     (ModuleCat.hom_apply_congr e.hom_inv_id y)
   exact (congrArg (fun w => w ∈ Q) hback).mp hy
 

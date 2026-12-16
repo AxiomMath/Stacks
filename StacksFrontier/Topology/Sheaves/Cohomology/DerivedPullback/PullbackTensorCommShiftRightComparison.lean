@@ -138,8 +138,7 @@ attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
 Pure `CategoryTheory.Category.id_comp` arithmetic for a chain with three identity-valued
 associators and two pinning isomorphisms whose components are `CategoryTheory.Iso.refl`, stated
 over an abstract category so that the single identification it is applied across is one `isDefEq`
-rather than a dozen keyed rewrites — the four-factor analogue of
-`Stacks.Cohomology.DerivedPullbackTensor.id_paste`. -/
+rather than a dozen keyed rewrites. -/
 
 /-- Three factors of a chain, interleaved with the identities its associators contribute, against
 their bare composite — with the last two factors replaced along given equalities. -/
@@ -150,12 +149,8 @@ theorem id_paste₄ {D : Type*} [Category D] {A B C E : D} (g : A ⟶ B) {d d' :
   simp
 
 /-- A morphism against itself wrapped in the identities that the components of a pinning
-isomorphism with `CategoryTheory.Iso.refl` components contribute. -/
-theorem id_wrap {D : Type*} [Category D] {A B : D} (x : A ⟶ B) : x = 𝟙 A ≫ x ≫ 𝟙 B := by
-  simp
-
-/-- `id_wrap` with the first identity a composite of two identities, as it comes out of a pinning
-isomorphism that is a composite of two isomorphisms with `CategoryTheory.Iso.refl` components.
+isomorphism contribute, when that isomorphism is a composite of two isomorphisms with
+`CategoryTheory.Iso.refl` components, so that the first identity is a composite of two identities.
 In a localized category such as `DerivedCategory` the elaborator does not identify `𝟙 A ≫ 𝟙 A`
 with `𝟙 A`: the composition there is not exposed. -/
 theorem id_id_wrap {D : Type*} [Category D] {A B : D} (x : A ⟶ B) :

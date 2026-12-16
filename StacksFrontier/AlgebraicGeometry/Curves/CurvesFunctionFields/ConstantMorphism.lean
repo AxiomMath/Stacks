@@ -62,6 +62,7 @@ theorem isClosed_singleton_of_range_eq_singleton (k : Type u) [Field k] {X Y : S
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace sX
   have : LocallyOfFiniteType (f ≫ sY) := by rw [hf]; infer_instance
   have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f sY
+  have := ‹IsVariety k sX›.toIsIntegral
   obtain ⟨x, -, hx⟩ :=
     nonempty_inter_closedPoints (Set.univ_nonempty (α := X)) isClosed_univ.isLocallyClosed
   have hfx : f.base x ∈ closedPoints Y := f.closedPoints_subset_preimage_closedPoints hx

@@ -472,7 +472,7 @@ theorem map_adicIdeal_pow_eq_bot {R : Type u} [CommRing R]
       exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))
   refine le_bot_iff.mp ?_
   calc Ideal.map ρ (adicIdeal k ^ n) = Ideal.map ρ (adicIdeal k) ^ n := Ideal.map_pow _ _ _
-    _ ≤ Ideal.span {MvPolynomial.C z} ^ n := pow_le_pow_left' hI _
+    _ ≤ Ideal.span {MvPolynomial.C z} ^ n := pow_le_pow_left hI _
     _ = ⊥ := by
         rw [Ideal.span_singleton_pow, ← map_pow, hz, map_zero, Ideal.span_singleton_zero]
 

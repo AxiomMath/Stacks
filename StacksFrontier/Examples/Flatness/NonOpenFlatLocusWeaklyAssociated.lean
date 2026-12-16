@@ -141,13 +141,15 @@ theorem axisHom_u (i j : ℤ) :
   simp [axisHom, ambU]
 
 /-- The line `(u_i : i ∈ ℤ)` of `Spec A`, as a prime. -/
-def linePrime : PrimeSpectrum A := ⟨RingHom.ker lineHom, RingHom.ker_isPrime _⟩
+def linePrime : PrimeSpectrum A := ⟨RingHom.ker (lineHom : A →+* ℚ[X]), RingHom.ker_isPrime _⟩
 
 /-- The `i`-th axis `(t - i, u_j : j ≠ i)` of `Spec A`, as a prime. -/
-def axisPrime (i : ℤ) : PrimeSpectrum A := ⟨RingHom.ker (axisHom i), RingHom.ker_isPrime _⟩
+def axisPrime (i : ℤ) : PrimeSpectrum A :=
+  ⟨RingHom.ker (axisHom i : A →+* ℚ[X]), RingHom.ker_isPrime _⟩
 
 /-- A prime containing every `u_i` contains the line. -/
-theorem ker_lineHom_le {p : Ideal A} (hp : ∀ i, u i ∈ p) : RingHom.ker lineHom ≤ p := by
+theorem ker_lineHom_le {p : Ideal A} (hp : ∀ i, u i ∈ p) :
+    RingHom.ker (lineHom : A →+* ℚ[X]) ≤ p := by
   have h : (Ideal.Quotient.mkₐ ℚ p).comp ((Polynomial.aeval t).comp lineHom) =
       Ideal.Quotient.mkₐ ℚ p := by
     refine algHom_ext' ?_ fun i ↦ ?_
@@ -155,7 +157,7 @@ theorem ker_lineHom_le {p : Ideal A} (hp : ∀ i, u i ∈ p) : RingHom.ker lineH
     · simp only [AlgHom.coe_comp, Function.comp_apply, lineHom_u, map_zero]
       exact ((Ideal.Quotient.eq_zero_iff_mem).mpr (hp i)).symm
   intro x hx
-  rw [RingHom.mem_ker] at hx
+  rw [RingHom.mem_ker, AlgHom.coe_toRingHom] at hx
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   have := congrArg (fun φ : A →ₐ[ℚ] A ⧸ p ↦ φ x) h
   simp only [AlgHom.coe_comp, Function.comp_apply, hx, map_zero,
@@ -164,7 +166,7 @@ theorem ker_lineHom_le {p : Ideal A} (hp : ∀ i, u i ∈ p) : RingHom.ker lineH
 
 /-- A prime containing `t - i` and every `u_j`, `j ≠ i`, contains the `i`-th axis. -/
 theorem ker_axisHom_le {p : Ideal A} (i : ℤ) (ht : t - (i : A) ∈ p)
-    (hp : ∀ j, j ≠ i → u j ∈ p) : RingHom.ker (axisHom i) ≤ p := by
+    (hp : ∀ j, j ≠ i → u j ∈ p) : RingHom.ker (axisHom i : A →+* ℚ[X]) ≤ p := by
   have h : (Ideal.Quotient.mkₐ ℚ p).comp ((Polynomial.aeval (u i)).comp (axisHom i)) =
       Ideal.Quotient.mkₐ ℚ p := by
     refine algHom_ext' ?_ fun j ↦ ?_
@@ -181,7 +183,7 @@ theorem ker_axisHom_le {p : Ideal A} (i : ℤ) (ht : t - (i : A) ∈ p)
       · rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, map_zero]
         exact ((Ideal.Quotient.eq_zero_iff_mem).mpr (hp j hj)).symm
   intro x hx
-  rw [RingHom.mem_ker] at hx
+  rw [RingHom.mem_ker, AlgHom.coe_toRingHom] at hx
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   have := congrArg (fun φ : A →ₐ[ℚ] A ⧸ p ↦ φ x) h
   simp only [AlgHom.coe_comp, Function.comp_apply, hx, map_zero,

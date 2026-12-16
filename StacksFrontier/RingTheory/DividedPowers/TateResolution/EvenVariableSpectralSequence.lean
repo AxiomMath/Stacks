@@ -159,7 +159,7 @@ public theorem monomial_coeff_sub_mem (S : Type v) [CommRing S] [Algebra S A] (i
     EvenVariableAlgebra.monomial i (b.coeff i) - b ∈
       EvenVariableAlgebra.coeffFiltration S A ((i : ℤ) - 1) := by
   intro k hk
-  rw [EvenVariableAlgebra.coeff_sub, Finsupp.sub_apply, EvenVariableAlgebra.coeff_monomial]
+  rw [EvenVariableAlgebra.coeff_sub, sub_apply, EvenVariableAlgebra.coeff_monomial]
   rcases eq_or_lt_of_le (show i ≤ k by omega) with rfl | hik
   · rw [Finsupp.single_eq_same, sub_self]
   · rw [Finsupp.single_eq_of_ne (by omega), hb k (by omega), sub_self]
@@ -741,7 +741,7 @@ public theorem ker_evenVariablePageOneRep (i q : ℕ) :
       (((2 * i + q : ℕ) : ℤ) + 1) y₂).1 hy₂
     have hcoe := congrArg
       (fun z => (evenVariableToCoeff 𝒜 dA f h0 (-((2 * i + q : ℕ) : ℤ)) z).coeff i) hsum
-    simp only [map_add, EvenVariableAlgebra.coeff_add, Finsupp.add_apply] at hcoe
+    simp only [map_add, EvenVariableAlgebra.coeff_add, add_apply] at hcoe
     rw [evenVariableToCoeff_monomialRep, evenVariableToCoeff_d 𝒜 dA f h0
       (show (-((2 * i + q : ℕ) : ℤ)) = -(((2 * i + q : ℕ) : ℤ) + 1) + 1 by ring),
       hy₁'.1 i (by omega), evenPolynomialDifferential_coeff 𝒜 dA f,

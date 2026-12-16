@@ -201,7 +201,7 @@ section Trace
 
 open CategoryTheory.FilteredDerived
 
-attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
+attribute [local instance] ModuleCat.hasLimitsOfSize HasDerivedCategory.standard
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k)))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Etale Y.hom] [IsFinite Y.hom]

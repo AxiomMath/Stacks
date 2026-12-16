@@ -462,7 +462,7 @@ public theorem not_propertyIsLocalNoetherian_rigEtaleCondition :
       continuousCompletedMap := hcm_cont
       commutes := by
         ext b
-        simp only [RingHom.comp_apply, cm, RingEquiv.coe_toRingHom]
+        simp only [RingHom.comp_apply, cm, RingHom.coe_coe]
         rw [← hεB b, RingEquiv.symm_apply_apply, hεT]
         rfl }
   have hvac : Rig.RigEtaleCondition φ := by

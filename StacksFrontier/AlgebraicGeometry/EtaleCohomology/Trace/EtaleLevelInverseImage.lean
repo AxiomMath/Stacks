@@ -29,7 +29,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) {X X' : B.Scheme} [IsNoetherian X.obj] [IsNoetherian X'.obj]
   (g : X' ⟶ X) (ℓ : ℕ) [Fact ℓ.Prime]

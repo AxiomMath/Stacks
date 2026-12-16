@@ -103,7 +103,7 @@ theorem dual_exact {R : Type u} [CommRing R]
       gr.liftOfRightInverse (Function.surjInv hgr)
         (Function.rightInverse_surjInv hgr) ⟨χ, hker⟩
     obtain ⟨ψ, hψ⟩ :=
-      (Module.Baer.of_divisible (AddCircle (1 : ℚ))).extension_property_addMonoidHom
+      (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
         (LinearMap.range g).subtype.toAddMonoidHom
         (Submodule.injective_subtype (LinearMap.range g)) χrange
     refine ⟨ψ, DFunLike.ext _ _ fun b ↦ (DFunLike.congr_fun hψ ⟨g b, b, rfl⟩).trans ?_⟩

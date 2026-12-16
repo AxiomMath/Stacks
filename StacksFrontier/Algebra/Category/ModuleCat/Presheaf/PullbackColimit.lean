@@ -86,9 +86,10 @@ installs, which is definitionally but not syntactically `Module.compHom B f`, an
 `simp` lemma whose left-hand side mentions a bare `⊗ₜ` silently fails to fire.  Every statement
 here is therefore phrased through `Stacks.PullbackModel.tmul`, and the computation rules
 `tmul_add`, `tmul_one_add`, `tmul_one_smul`, `tmul_smul_right` are derived from the fact that
-the unit of `ModuleCat.extendRestrictScalarsAdj` *is* `m ↦ tmul f 1 m` (`adj_unit_apply`), so
-that additivity and semilinearity come from its being a morphism of `ModuleCat` rather than from
-`TensorProduct` lemmas that would need the instance spelled a particular way.
+the unit of `ModuleCat.extendRestrictScalarsAdj` *is* `m ↦ tmul f 1 m`
+(`ModuleCat.extendRestrictScalarsAdj_unit_app_apply`), so that additivity and semilinearity come
+from its being a morphism of `ModuleCat` rather than from `TensorProduct` lemmas that would need
+the instance spelled a particular way.
 
 The second is that a ring of sections carries two definitionally equal `Ring` structures, one
 through `R.obj U` as a `CommRingCat` and one through `(R ⋙ forget₂ CommRingCat RingCat).obj U`
@@ -172,10 +173,6 @@ lemma baseChangeHom_tmul (αV : A →+* B) (αW : A' →+* B) {ρ : A →+* A'}
 lemma tmul_eq_smul (f : A →+* B) {M : ModuleCat.{u} A} (b : B) (m : M) :
     tmul f b m = b • tmul f 1 m := by
   rw [smul_tmul, mul_one]
-
-/-- The unit of `ModuleCat.extendRestrictScalarsAdj` sends `m` to `1 ⊗ m`. -/
-lemma adj_unit_apply (f : A →+* B) {M : ModuleCat.{u} A} (m : M) :
-    (ModuleCat.extendRestrictScalarsAdj f).unit.app M m = tmul f 1 m := rfl
 
 /-- The pure tensor `1 ⊗ m` is additive in `m`. -/
 lemma tmul_one_add (f : A →+* B) {M : ModuleCat.{u} A} (m m' : M) :

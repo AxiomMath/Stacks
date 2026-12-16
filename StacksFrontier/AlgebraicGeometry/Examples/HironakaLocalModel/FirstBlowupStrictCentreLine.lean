@@ -136,7 +136,8 @@ theorem lineParam_surjective : Function.Surjective (lineParam k) := by
 
 /-- The kernel of the parametrization is `(x₁ - y, z)`. -/
 theorem ker_lineParam :
-    RingHom.ker (lineParam k) = Ideal.span {X 0 - X 1, (X 2 : Ring3 k)} := by
+    RingHom.ker (lineParam k : Ring3 k →+* Polynomial k) =
+      Ideal.span {X 0 - X 1, (X 2 : Ring3 k)} := by
   set P : Ideal (Ring3 k) := Ideal.span {X 0 - X 1, X 2}
   refine le_antisymm (fun f hf ↦ ?_) ?_
   · have hσ : (Polynomial.aeval (X 1 : Ring3 k)).comp (lineParam k) =

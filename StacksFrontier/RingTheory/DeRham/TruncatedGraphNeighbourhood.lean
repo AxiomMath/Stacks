@@ -266,7 +266,7 @@ theorem graphMult_tmul (r : R) (r' : R') : graphMult π π' (r ⊗ₜ r') = π r
   Algebra.TensorProduct.lift_tmul _ _ _ r r'
 
 /-- **The ideal of the graph**: the kernel of `R ⊗_A R' → R₀`. -/
-def graphIdeal : Ideal (R ⊗[A] R') := RingHom.ker (graphMult π π')
+def graphIdeal : Ideal (R ⊗[A] R') := RingHom.ker (graphMult π π' : R ⊗[A] R' →+* R₀)
 
 /-- **The `N`-th infinitesimal neighbourhood of the graph**, `(R ⊗_A R') / I^N`. -/
 abbrev GraphNeighbourhood (N : ℕ) := (R ⊗[A] R') ⧸ graphIdeal π π' ^ N
@@ -289,7 +289,7 @@ omit [Algebra (MvPolynomial (Fin d) A) R'] [IsScalarTower A (MvPolynomial (Fin d
 graph. -/
 theorem algebraMap_mem_graphIdeal (hm : ∀ a ∈ m, algebraMap A R₀ a = 0) {a : A} (ha : a ∈ m) :
     algebraMap A (R ⊗[A] R') a ∈ graphIdeal π π' := by
-  rw [graphIdeal, RingHom.mem_ker, AlgHom.commutes, hm a ha]
+  rw [graphIdeal, RingHom.mem_ker, AlgHom.coe_toRingHom, AlgHom.commutes, hm a ha]
 
 /-- The map `R[y]/J → (R ⊗_A R')/I^N`, `y_i ↦ 1 ⊗ x'_i - x̃_i ⊗ 1`. -/
 def truncatedToGraph (hm : ∀ a ∈ m, algebraMap A R₀ a = 0)
@@ -302,8 +302,8 @@ def truncatedToGraph (hm : ∀ a ∈ m, algebraMap A R₀ a = 0)
       Ideal.Quotient.mk _ ((1 : R) ⊗ₜ[A] coord (A := A) (R' := R') i - x i ⊗ₜ[A] (1 : R'))
     have hI : ∀ i, (1 : R) ⊗ₜ[A] coord (A := A) (R' := R') i - x i ⊗ₜ[A] (1 : R') ∈
         graphIdeal π π' := fun i => by
-      rw [graphIdeal, RingHom.mem_ker, map_sub, graphMult_tmul, graphMult_tmul, map_one, map_one,
-        one_mul, mul_one, hx, sub_self]
+      rw [graphIdeal, RingHom.mem_ker, AlgHom.coe_toRingHom, map_sub, graphMult_tmul,
+        graphMult_tmul, map_one, map_one, one_mul, mul_one, hx, sub_self]
     have h1 : (Ideal.span (Set.range (X : Fin d → MvPolynomial (Fin d) R))).map g.toRingHom ≤
         (graphIdeal π π').map (Ideal.Quotient.mk _) := by
       rw [Ideal.map_span, Ideal.span_le]
@@ -332,14 +332,14 @@ structure GraphHyp : Prop where
   pos : N ≠ 0
   pow : m ^ N = ⊥
   surj : Function.Surjective π
-  ker : RingHom.ker π = m.map (algebraMap A R)
+  ker : RingHom.ker (π : R →+* R₀) = m.map (algebraMap A R)
   coord : ∀ i, π (x i) = π' (coord (A := A) i)
 
 omit [IsScalarTower A (MvPolynomial (Fin d) A) R'] in
 /-- Under the standing hypotheses, `𝔪` maps to zero in `R₀`. -/
 theorem GraphHyp.algebraMap_eq_zero (h : GraphHyp π π' m N x) {a : A} (ha : a ∈ m) :
     algebraMap A R₀ a = 0 := by
-  rw [← π.commutes, ← RingHom.mem_ker, h.ker]
+  rw [← π.commutes, ← AlgHom.coe_toRingHom, ← RingHom.mem_ker, h.ker]
   exact Ideal.mem_map_of_mem _ ha
 
 /-- The reduction `R[y]/J → R₀`, `y ↦ 0` followed by `π`. -/
@@ -376,8 +376,8 @@ theorem ker_truncatedReduction_pow (h : GraphHyp π π' m N x) :
       L.map (Ideal.Quotient.mk _) := by
     intro t ht
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective t
-    rw [RingHom.mem_ker, AlgHom.coe_toRingHom, truncatedReduction_mk, ← RingHom.mem_ker,
-      h.ker] at ht
+    rw [RingHom.mem_ker, AlgHom.coe_toRingHom, truncatedReduction_mk, ← AlgHom.coe_toRingHom,
+      ← RingHom.mem_ker, h.ker] at ht
     refine Ideal.mem_map_of_mem _ ?_
     rw [← sub_add_cancel p (C (p.coeff 0))]
     refine Ideal.add_mem _ (Ideal.mem_sup_left ?_) (Ideal.mem_sup_right ?_)
@@ -473,7 +473,7 @@ private theorem coordLift_spec (h : GraphHyp π π' m N x) :
   let q : TruncatedAlgebra (R := R) m d N →ₐ[MvPolynomial (Fin d) A] R₀ :=
     { (truncatedReduction h).toRingHom with
       commutes' := fun p => AlgHom.congr_fun (truncatedReduction_comp_truncatedCoord h) p }
-  have hq : ∃ n : ℕ, (RingHom.ker q) ^ n = 0 :=
+  have hq : ∃ n : ℕ, (RingHom.ker (q : TruncatedAlgebra (R := R) m d N →+* R₀)) ^ n = 0 :=
     ⟨N, by rw [Ideal.zero_eq_bot]; exact ker_truncatedReduction_pow h⟩
   exact ⟨fun r' => Algebra.FormallySmooth.liftOfSurjective_apply g q
     (surjective_truncatedReduction h) hq r',
@@ -668,7 +668,7 @@ polynomial ring `A[x_1, …, x_d]`. Write `I` for the kernel of `R ⊗_A R' → 
 restriction of forms `Ω^•_{R/A} → Ω^•_{(R ⊗_A R')/I^N / A}` is a quasi-isomorphism. -/
 theorem quasiIso_deRhamComplexMap_graphNeighbourhood [Algebra ℚ A] (hN0 : N ≠ 0)
     (hN : m ^ N = ⊥) (hsurj : Function.Surjective π)
-    (hker : RingHom.ker π = m.map (algebraMap A R)) :
+    (hker : RingHom.ker (π : R →+* R₀) = m.map (algebraMap A R)) :
     QuasiIso (deRhamComplexMap A R (GraphNeighbourhood π π' N)) := by
   choose x hx using fun i : Fin d => hsurj (π' (coord (A := A) i))
   have h : GraphHyp π π' m N x := ⟨hN0, hN, hsurj, hker, hx⟩

@@ -186,7 +186,8 @@ variable (X : Scheme.{u}) [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : 
 
 /-- **Cohomology of a quasi-compact quasi-separated scheme commutes with filtered colimits**, as
 a functor valued in `Γ(X, ⊤)`-modules. The two topological hypotheses of [Stacks, Tag 01FF] are
-discharged by `hasBasisOfCompactOpens_scheme` and `interCompactOpenIsCompact_scheme`.
+discharged by Mathlib's `PrespectralSpace` instance on a scheme and
+`interCompactOpenIsCompact_scheme`.
 
 `preservesColimitsOfShape_discrete_rightDerived_moduleGlobalSections` is the direct-sum
 statement; a coproduct is not a filtered colimit, so neither statement implies the other
@@ -195,7 +196,7 @@ theorem preservesColimitsOfShape_rightDerived_moduleGlobalSections_of_isFiltered
     (q : ℕ) (I : Type u) [SmallCategory I] [IsFiltered I] :
     PreservesColimitsOfShape I ((moduleGlobalSections X).rightDerived q) :=
   Stacks.Cohomology.ModuleColimit.preservesColimitsOfShape_rightDerived_evaluation_of_isCompact
-    X.ringCatSheaf (hasBasisOfCompactOpens_scheme X) (interCompactOpenIsCompact_scheme X) ⊤
+    X.ringCatSheaf inferInstance (interCompactOpenIsCompact_scheme X) ⊤
     (by simpa using CompactSpace.isCompact_univ) q I
 
 /-- The canonical-map form of the previous statement: on a quasi-compact quasi-separated scheme
@@ -212,7 +213,7 @@ theorem preservesColimitsOfShape_rightDerivedPlus_moduleGlobalSections_of_isFilt
     (q : ℕ) (I : Type u) [SmallCategory I] [IsFiltered I] :
     PreservesColimitsOfShape I ((moduleGlobalSections X).rightDerivedPlus (q : ℤ)) :=
   Stacks.Cohomology.ModuleColimit.preservesColimitsOfShape_rightDerivedPlus_evaluation_of_isCompact
-    X.ringCatSheaf (hasBasisOfCompactOpens_scheme X) (interCompactOpenIsCompact_scheme X) ⊤
+    X.ringCatSheaf inferInstance (interCompactOpenIsCompact_scheme X) ⊤
     (by simpa using CompactSpace.isCompact_univ) q I
 
 /-- **Vanishing of absolute cohomology passes to a filtered colimit.** On a quasi-compact

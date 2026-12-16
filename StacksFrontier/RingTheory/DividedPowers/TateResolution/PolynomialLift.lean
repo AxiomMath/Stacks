@@ -65,8 +65,7 @@ public theorem coeff_polynomialOfSupportCoeffs
     (polynomialOfSupportCoeffs p c).coeff e =
       if e ∈ p.support then c e else 0 := by
   classical
-  simp [polynomialOfSupportCoeffs, MvPolynomial.coeff_monomial,
-    Finset.sum_ite_eq']
+  simp [polynomialOfSupportCoeffs, MvPolynomial.coeff_monomial]
 
 /-- A polynomial over `R'` annihilated by a surjection `q : R' → R` with principal kernel
 `(f)` is divisible by the constant polynomial `f`: each coefficient is a multiple of `f`, and

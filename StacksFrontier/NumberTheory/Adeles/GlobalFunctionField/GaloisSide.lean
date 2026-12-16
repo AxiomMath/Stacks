@@ -156,6 +156,10 @@ public theorem fieldToStalk_mem_valuationSubring (V : ValuationSubring X.functio
 
 variable [IsCurve k f] [Smooth f] [IsProper f]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Every place of `K` is centred at a closed point of `X`.** -/
 public theorem exists_isCentreOf (v : Place X.functionField) :
     ∃ x : closedPoints X, IsCentreOf v x.val := by

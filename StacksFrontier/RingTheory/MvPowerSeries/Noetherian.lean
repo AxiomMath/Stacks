@@ -94,7 +94,7 @@ private noncomputable def reindexRingEquiv {σ τ : Type*} (R : Type*) [CommRing
 /-- The exponent-splitting equivalence `Finsupp.optionEquiv` is additive. -/
 private theorem optionEquiv_add {α : Type*} (x y : Option α →₀ ℕ) :
     Finsupp.optionEquiv (x + y) = Finsupp.optionEquiv x + Finsupp.optionEquiv y := by
-  simp [Finsupp.optionEquiv_apply, Finsupp.some_add, Prod.add_def, Finsupp.add_apply]
+  simp [Finsupp.optionEquiv_apply, Finsupp.some_add, Prod.add_def, add_apply]
 
 /-- The inverse of the exponent-splitting equivalence respects addition: the
 `none`-exponent and the `σ`-exponent add independently. -/

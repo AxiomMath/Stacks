@@ -103,6 +103,10 @@ theorem genus_pullback_snd_toSpecΓ_eq (k : Type u) [Field k] {C : Scheme.{u}}
   let : IsProper C.toSpecΓ := isProper_toSpecΓ f
   exact fun t ↦ genus_pullback_snd_eq Γ(C, ⊤) (AlgebraicClosure k) t.toRingHom C.toSpecΓ
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- For a proper curve `C` over a field `k` with field of global functions `κ = Γ(C, ⊤)`, the
 geometric genus of `C/k` is at most `[κ : k]_s · dim_κ H¹(C, 𝒪_C)`, provided the geometric genus
 of `C/k` is the sum `hsum` of the geometric genera of the fibres of `C ⟶ Spec κ` over the

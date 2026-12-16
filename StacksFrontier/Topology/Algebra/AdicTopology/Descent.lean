@@ -199,7 +199,7 @@ private theorem open_closure_pow_of_open {R : Type*} [CommRing R]
     intro x hx; exact hm (by simpa only [Submodule.topologicalClosure_coe] using
       (show x ∈ closure ((K ^ m : Ideal R) : Set R) from subset_closure hx))
   have hpow : K ^ (m * n) ≤ J ^ n := by
-    rw [pow_mul]; exact pow_le_pow_left' hm' n
+    rw [pow_mul]; exact pow_le_pow_left hm' n
   exact Ideal.isOpen_of_isOpen_subideal (Submodule.topologicalClosure_mono hpow)
     (hKopen (m * n))
 
@@ -286,13 +286,13 @@ public theorem isWeaklyPreAdic_of_isTaut_of_faithfullyFlat_quotient
     obtain ⟨m, _, hm⟩ := hKbasis.mem_iff.mp hLB
     have hIK' : Ideal.closure (I.map φ) ≤ K.closure := hIK
     have hpowIK : (Ideal.closure (I.map φ)) ^ m ≤ (K ^ m).closure := by
-      exact (pow_le_pow_left' hIK' m).trans (closure_pow_le_closure_pow K m)
+      exact (pow_le_pow_left hIK' m).trans (closure_pow_le_closure_pow K m)
     have hmapIL : Ideal.closure ((I ^ m).map φ) ≤ Ideal.closure (L.map φ) := by
       have h1 : Ideal.closure ((I ^ m).map φ) ≤
           ((Ideal.closure (I.map φ)) ^ m).closure := by
         apply Submodule.topologicalClosure_mono
         simpa only [Ideal.map_pow] using
-          (pow_le_pow_left' (show I.map φ ≤ Ideal.closure (I.map φ) from
+          (pow_le_pow_left (show I.map φ ≤ Ideal.closure (I.map φ) from
             fun _ hx ↦ subset_closure hx) m)
       exact ((h1.trans ((Submodule.topologicalClosure_mono hpowIK).trans_eq
         (Ideal.closure_eq_of_isClosed _ isClosed_closure)))).trans hm
@@ -578,7 +578,7 @@ public theorem exists_fg_ideal_of_definition_of_taut
       calc
         Ideal.map q (I ^ (n * m)) = (Ideal.map q (I ^ n)) ^ m := by
           rw [pow_mul, Ideal.map_pow]
-        _ ≤ (Ideal.map q I') ^ m := pow_le_pow_left' hmapBase m
+        _ ≤ (Ideal.map q I') ^ m := pow_le_pow_left hmapBase m
         _ = Ideal.map q (I' ^ m) := (Ideal.map_pow q I' m).symm
     intro x hx
     have hqx : q x ∈ Ideal.map q (I' ^ m) := hmapPow (Ideal.mem_map_of_mem q hx)
@@ -620,7 +620,7 @@ public theorem exists_fg_ideal_of_definition_of_taut
     have hm : 1 ≤ m := le_max_right _ _
     have hI'close : (I' ^ m).topologicalClosure ≤ L := by
       apply Submodule.topologicalClosure_minimal
-      · exact (pow_le_pow_left' hI'I m).trans
+      · exact (pow_le_pow_left hI'I m).trans
           ((Ideal.pow_le_pow_right (Nat.le_max_left r 1)).trans (SetLike.coe_subset_coe.mp hr))
       · exact L.toAddSubgroup.isClosed_of_isOpen hLopen
     exact ⟨m, Set.Subset.trans (SetLike.coe_subset_coe.mpr hI'close) (by simpa using hLU)⟩

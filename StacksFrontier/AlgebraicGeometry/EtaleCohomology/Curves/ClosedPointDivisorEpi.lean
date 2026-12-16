@@ -116,6 +116,10 @@ local instance noetherianSpace_left_of_affineEtale (X : Scheme.{u}) [IsLocallyNo
     (W : X.AffineEtale) : NoetherianSpace ((Scheme.AffineEtale.Spec X).obj W).left :=
   noetherianSpace_affineEtale_left X W
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-! ### A closed point of a curve is not its generic point -/
 
 /-- **A closed point of a curve is not its generic point.** If the generic point were closed it

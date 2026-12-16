@@ -128,7 +128,8 @@ lemma comp_topUnitMap (j : T₁ ⟶ T₂) {M M' : T₂.Modules} {N : T₁.Module
   rfl
 
 /-- The associativity coherence of the pullback pseudofunctor, in the form that compares the
-two ways of identifying `f⁺ g⁺ h⁺ M` with `(f ≫ g ≫ h)⁺ M`. -/
+two ways of identifying `f⁺ g⁺ h⁺ M` with `(f ≫ g ≫ h)⁺ M`: Mathlib's
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc` at `M`, rearranged. -/
 lemma pullbackComp_assoc_app {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D)
     (M : D.Modules) :
     (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).inv.app M) ≫
@@ -136,15 +137,10 @@ lemma pullbackComp_assoc_app {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) 
       (Scheme.Modules.pullbackComp f (g ≫ h)).hom.app M ≫
         (Scheme.Modules.pullbackCongr (Category.assoc f g h).symm).hom.app M ≫
         (Scheme.Modules.pullbackComp (f ≫ g) h).inv.app M := by
-  have hassoc := NatTrans.congr_app (Scheme.Modules.pseudofunctor_associativity f g h) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.associator_hom_app, Category.id_comp, eqToHom_app] at hassoc
-  have key := congrArg (fun t => (Scheme.Modules.pullbackComp f (g ≫ h)).hom.app M ≫ t ≫
-    (Scheme.Modules.pullbackComp (f ≫ g) h).inv.app M) hassoc
-  simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app,
-    Category.comp_id] at key
-  rw [key]
-  simp [Scheme.Modules.pullbackCongr]
+  rw [← cancel_epi ((Scheme.Modules.pullbackComp f (g ≫ h)).inv.app M)]
+  simpa [Scheme.Modules.pullbackCongr] using
+    (NatTrans.congr_app (congrArg Iso.inv (Scheme.Modules.pullback_assoc f g h)) M =≫
+      (Scheme.Modules.pullbackComp f g).hom.app _).symm
 
 end Modules
 

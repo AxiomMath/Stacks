@@ -84,6 +84,7 @@ theorem isIso_globalSections_of_invertibleCurveDegree_eq_one [IsCurve k f] [IsPr
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     Stacks.ProjectiveFromSections.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule L
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hdvd := finrank_globalSections_dvd_curveDegree k f hdim L 1
   rw [← invertibleCurveDegree_eq_curveDegree, hdeg] at hdvd
   refine isIso_globalSections_of_finrank_eq_one f ?_

@@ -167,7 +167,7 @@ end ModuleExtensionByZero
 
 section EtaleSite
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] [Finite Λ] (B : BigEtaleSite.{u}) (Y : B.Scheme)
   [ConnectedSpace Y.obj] (y : GeometricPoint Y.obj) {Xbar : Scheme.{u}} (hXbar : B.Contains Xbar)
@@ -306,7 +306,7 @@ end EtaleSite
 
 section Independent
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] [Finite Λ] {Y Xbar : Scheme.{u}} [ConnectedSpace Y] [IsIntegral Y]
   (j : Y ⟶ Xbar) [IsOpenImmersion j]

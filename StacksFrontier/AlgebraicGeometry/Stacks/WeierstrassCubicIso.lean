@@ -546,9 +546,10 @@ variable (C : WeierstrassCurve R) (S : Type u) [CommRing S] [Algebra R S]
 of `C` along `R[x, y, z] → S ⊗[R] R[x, y, z] ≅ S[x, y, z]`. -/
 theorem cubicIdealOf_map_eq :
     (cubicIdealOf (C.map (algebraMap R S))).toIdeal =
-      Ideal.map (MvPolynomial.algebraTensorAlgEquiv R S)
-        (Ideal.map (Algebra.TensorProduct.includeRight :
-            MvPolynomial (Fin 3) R →ₐ[R] S ⊗[R] MvPolynomial (Fin 3) R)
+      Ideal.map (MvPolynomial.algebraTensorAlgEquiv (σ := Fin 3) R S :
+          S ⊗[R] MvPolynomial (Fin 3) R →+* MvPolynomial (Fin 3) S)
+        (Ideal.map (Algebra.TensorProduct.includeRightRingHom :
+            MvPolynomial (Fin 3) R →+* S ⊗[R] MvPolynomial (Fin 3) R)
           (cubicIdealOf C).toIdeal) := by
   change Ideal.span {cubicOf (C.map (algebraMap R S))} =
     Ideal.map _ (Ideal.map _ (Ideal.span {cubicOf C}))

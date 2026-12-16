@@ -179,13 +179,6 @@ private theorem ιMulti_one_smul {K M : Type*} [CommRing K] [AddCommGroup M] [Mo
     exteriorPower.ιMulti K 1 (fun _ => c • m) = c • exteriorPower.ιMulti K 1 (fun _ => m) := by
   rw [← exteriorPower.oneEquiv_symm_apply, ← exteriorPower.oneEquiv_symm_apply, map_smul]
 
-/-- Appending to the empty tuple produces the constant tuple of length one. -/
-private theorem fin_snoc_zero {M : Type*} (f : Fin 0 → M) (m : M) :
-    Fin.snoc f m = fun _ => m := by
-  funext j
-  refine Fin.lastCases ?_ (fun k => k.elim0) j
-  exact Fin.snoc_last ..
-
 /-- **The trace on differential forms in degree one**, `Ω_{S/Λ} → Ω_{R/Λ}`: the degree-one part
 of the trace of [Stacks, Tag 0AX5], read through the identification of a module with the first
 exterior power of itself. -/
@@ -221,11 +214,11 @@ public theorem higherTraceOne_rootPow (hp : p.Prime) [CharP Λ p] (a : R)
   split_ifs with h
   · subst h
     have hval := higherTrace_apply_top (t := 0) (Λ := Λ) hp a e (fun j => j.elim0)
-    rw [fin_snoc_zero, fin_snoc_zero] at hval
+    rw [Fin.snoc_zero, Fin.snoc_zero] at hval
     rw [hval, ← exteriorPower.oneEquiv_symm_apply, LinearEquiv.apply_symm_apply]
   · have hle : i ≤ p - 2 := by have := hp.two_le; omega
     have hval := higherTrace_apply_of_le (t := 0) (Λ := Λ) hp a e i hle (fun j => j.elim0)
-    rw [fin_snoc_zero] at hval
+    rw [Fin.snoc_zero] at hval
     rw [hval, map_zero]
 
 /-- The trace of a wedge of base differentials with an arbitrary multiple of `dx` appended is the
@@ -288,7 +281,7 @@ private theorem higherTraceOne_smul_rootDifferential [Nontrivial R] (hp : p.Prim
   rw [higherTraceOne_apply]
   have hval := higherTrace_snoc_smul_rootDifferential (t := 0) (Λ := Λ) hp a e
     (fun j => j.elim0) s
-  rw [fin_snoc_zero, fin_snoc_zero] at hval
+  rw [Fin.snoc_zero, Fin.snoc_zero] at hval
   rw [hval, map_smul, ← exteriorPower.oneEquiv_symm_apply, LinearEquiv.apply_symm_apply]
 
 /-- Appending a multiple of a differential pulled back from `R` to a wedge of differentials
@@ -536,7 +529,7 @@ public theorem trace_pthRoot_eq_zero (hp : p.Prime) [CharP Λ p] (a : R)
     have hj := rootPowerBasis_lt hp a e j
     rw [Algebra.leftMulMatrix_eq_repr_mul, rootPowerBasis_basis, rootPowerBasis_basis, ← pow_add]
     by_cases hlt : (k : ℕ) + (j : ℕ) < p
-    · have hm : (⟨(k : ℕ) + (j : ℕ), by omega⟩ : Fin (rootPowerBasis hp a e).dim) = j ↔
+    · have hm : j = (⟨(k : ℕ) + (j : ℕ), by omega⟩ : Fin (rootPowerBasis hp a e).dim) ↔
           (k : ℕ) = 0 := by
         simp only [Fin.ext_iff]
         omega
@@ -547,10 +540,10 @@ public theorem trace_pthRoot_eq_zero (hp : p.Prime) [CharP Λ p] (a : R)
         rw [rootPowerBasis_basis, Algebra.smul_def, ← hxp, ← pow_add]
         congr 1
         exact (Nat.add_sub_cancel' (show p ≤ (k : ℕ) + (j : ℕ) by omega)).symm
-      have hne : ¬((⟨(k : ℕ) + (j : ℕ) - p, by omega⟩ : Fin (rootPowerBasis hp a e).dim) = j) := by
+      have hne : ¬(j = (⟨(k : ℕ) + (j : ℕ) - p, by omega⟩ : Fin (rootPowerBasis hp a e).dim)) := by
         simp only [Fin.ext_iff]
         omega
-      rw [hexp, map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_apply,
+      rw [hexp, map_smul, Module.Basis.repr_self, smul_apply, Finsupp.single_apply,
         ite_eq_right hne, smul_zero, ite_eq_right (show ¬(k : ℕ) = 0 by omega)]
   simp only [Algebra.trace_eq_matrix_trace (rootPowerBasis hp a e).basis, Matrix.trace,
     Matrix.diag_apply, hdiag, Finset.sum_const, Finset.card_univ, Fintype.card_fin, hdim,
@@ -566,7 +559,7 @@ private theorem topRootCoeff_rootPow [Nontrivial R] (hp : p.Prime) (a : R)
         (rootPowerBasis_basis hp a e ⟨k, by omega⟩).symm, topRootCoeff,
     Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
   refine if_congr ?_ rfl rfl
-  rw [Fin.ext_iff]
+  rw [Fin.ext_iff, eq_comm]
 
 private theorem higherTrace_deRhamDifferential_smul_baseForm (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (s : S) (r : Fin (t + 1) → R) :
@@ -1209,11 +1202,11 @@ public theorem eq_higherTraceComplexMap_f_of_comm (hp : p.Prime) [CharP Λ p] (a
   by_cases hkp : k = p - 1
   · subst hkp
     have hval := higherTrace_apply_top (t := 0) (Λ := Λ) hp a e (fun j => j.elim0)
-    rw [fin_snoc_zero, fin_snoc_zero] at hval
+    rw [Fin.snoc_zero, Fin.snoc_zero] at hval
     rw [htop, hval]
   · have hle : k ≤ p - 2 := by have := hp.two_le; omega
     have hval := higherTrace_apply_of_le (t := 0) (Λ := Λ) hp a e k hle (fun j => j.elim0)
-    rw [fin_snoc_zero] at hval
+    rw [Fin.snoc_zero] at hval
     rw [hval]
     have hexact : deRhamDifferential (A := Λ) 0
         ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm (x ^ (k + 1))) =

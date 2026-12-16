@@ -70,8 +70,8 @@ ones used there.
   `AlgebraicGeometry.SmallEtale.associatedModuleObjRestrictObjIso`: **the same comparison read on
   the small étale site of `Y`**, `(f^*𝓕)^a ≅ (𝓕^a)|_{Y_étale}`, where the right-hand side is the
   crossover `AlgebraicGeometry.SmallEtale.objRestrict`.
-* `AlgebraicGeometry.SmallEtale.comparisonComp_objStarIso`: the two routes round the square carry
-  the same comparison of structure sheaves, the second proviso of
+* `AlgebraicGeometry.SmallEtale.pushforwardCompHom_objStarIso`: the two routes round the square
+  carry the same comparison of structure sheaves, the second proviso of
   `SheafOfModules.pullbackSquareIso`.
 * `AlgebraicGeometry.SmallEtale.subsingleton_hom_objToSmallEtaleOver` and
   `AlgebraicGeometry.SmallEtale.subsingleton_hom_starOpens`: the two uniqueness statements that
@@ -107,7 +107,7 @@ site of `Y` restricted along its own small Zariski site, both being the global f
 underlying scheme.  The type ascription is what records that, and it is why no comparison of
 structure sheaves has to be built for the right-hand column of the square.
 
-`AlgebraicGeometry.SmallEtale.objSliceStructureMap_comparisonComp` is proved by `congrArg` and
+`AlgebraicGeometry.SmallEtale.objSliceStructureMap_pushforwardCompHom` is proved by `congrArg` and
 `Eq.trans` rather than by `simp` or `rw`: the goal mentions
 `AlgebraicGeometry.Scheme.ringCatSheaf`, whose type `TopCat.Sheaf` is the Grothendieck-topology
 `CategoryTheory.Sheaf` only at default transparency, and the tactics elaborate the motive at a
@@ -318,12 +318,12 @@ then along the comparison `f⁻¹(V) ⟶ U ⨯ V`, whose composite is the unique
 `f⁻¹(V) ⟶ V`; going round the small Zariski sites one applies `f^♯` and then identifies global
 functions.  The two agree by
 `AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_comp`. -/
-theorem comparisonComp_objStarIso :
-    SheafOfModules.comparisonComp (structureMap B S hS) (SheafOfModules.pushforwardOver U) ≫
+theorem pushforwardCompHom_objStarIso :
+    SheafOfModules.pushforwardCompHom (structureMap B S hS) (SheafOfModules.pushforwardOver U) ≫
         (Functor.sheafPushforwardContinuousNatTrans (objStarIso B S hS U).hom RingCat.{u}
           (Opens.grothendieckTopology ↥S) ((topology B S hS).over U)).app
           ((structureSheaf B S hS).over U) =
-      SheafOfModules.comparisonComp (objHom B S hS U).toRingCatSheafHom
+      SheafOfModules.pushforwardCompHom (objHom B S hS U).toRingCatSheafHom
         (objSliceStructureMap B S hS U) := by
   ext : 2
   funext V
@@ -404,7 +404,7 @@ noncomputable def associatedModuleObjIso :
   SheafOfModules.pullbackSquareIso.{u} (objHom B S hS U).toRingCatSheafHom
       (objSliceStructureMap B S hS U) (structureMap B S hS)
       (SheafOfModules.pushforwardOver U) (objStarIso B S hS U)
-      (comparisonComp_objStarIso B S hS U) ≪≫
+      (pushforwardCompHom_objStarIso B S hS U) ≪≫
     Functor.isoWhiskerLeft _ (SheafOfModules.pullbackPushforwardOverIso.{u} U)
 
 /-- **Stacks 03DV, the step the source leaves implicit, at an arbitrary object of the small étale
@@ -419,8 +419,8 @@ noncomputable def associatedModuleObjObjIso (𝓕 : S.Modules) :
 
 /-- The comparison of structure sheaves of the composite morphism of ringed sites is the
 comparison of the small étale site of the scheme of `U`: the second factor is the identity. -/
-theorem objSliceStructureMap_comparisonComp :
-    SheafOfModules.comparisonComp
+theorem objSliceStructureMap_pushforwardCompHom :
+    SheafOfModules.pushforwardCompHom
         (structureMap B (objScheme B S hS U) (contains_objScheme B S hS U))
         (𝟙 (Stacks.SheafOfModules.reindexRing
           (topology B (objScheme B S hS U) (contains_objScheme B S hS U))
@@ -442,7 +442,7 @@ noncomputable def pushforwardObjSliceCompIso :
       (𝟙 (Stacks.SheafOfModules.reindexRing
         (topology B (objScheme B S hS U) (contains_objScheme B S hS U))
         (localizationEquivalence B S hS U) ((structureSheaf B S hS).over U))) ≪≫
-    SheafOfModules.pushforwardCongr.{u} (objSliceStructureMap_comparisonComp B S hS U)
+    SheafOfModules.pushforwardCongr.{u} (objSliceStructureMap_pushforwardCompHom B S hS U)
 
 /-- The right adjoint of the slice associated-module functor, composed with the inverse of the
 reindexing equivalence, is restriction along the small Zariski site of the scheme of `U`. -/

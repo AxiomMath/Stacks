@@ -183,7 +183,8 @@ This is the affine line again, but presented as `𝔸¹_k` rather than as
 `Spec k[T]`, which is the presentation the standard charts of `ℙᴺ_k` carry. -/
 public theorem isCurve_affineSpace (k : Type u) [Field k] (ι : Type u) [Unique ι] :
     IsCurve k (AffineSpace ι (Spec (.of k)) ↘ Spec (.of k)) :=
-  { topologicalKrullDim_eq_one := topologicalKrullDim_affineSpace k ι }
+  { toIsIntegral := inferInstance
+    topologicalKrullDim_eq_one := topologicalKrullDim_affineSpace k ι }
 
 /-- **Affine space on a one-element set of coordinates over a field is not proper over that
 field.** It is a curve by `AlgebraicGeometry.isCurve_affineSpace` and it is affine, and a proper
@@ -324,7 +325,8 @@ public theorem isCurve_projectiveSpaceOver_one (k : Type u) [Field k] :
     isIntegral_projectiveSpace_one k
   have hproper : IsProper (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) := inferInstance
   have hqc : QuasiCompact (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) := inferInstance
-  have hvar : IsVariety k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) := IsVariety.mk
+  have hvar : IsVariety k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) :=
+    IsVariety.mk hint
   exact (isCurve_iff k _).mpr ⟨hvar, topologicalKrullDim_projectiveSpace_one k⟩
 
 /-- **The assembly of [Stacks, Tag 0A27] fires on the projective line, and returns the projective

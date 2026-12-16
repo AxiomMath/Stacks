@@ -78,7 +78,7 @@ theorem map_inclPoly_le (N : ℕ) :
   rintro x rfl
   have h : inclPoly (A := A) N (MvPolynomial.C x) = MvPolynomial.C (MvPolynomial.C x) := by
     simp [inclPoly, MvPolynomial.algebraMap_apply]
-  simp only [SetLike.mem_coe, Ideal.mem_comap, h]
+  simp only [SetLike.mem_coe, Ideal.mem_comap, RingHom.coe_coe, h]
   exact Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self x))
 
 /-- The inclusion `A⟨x⟩ → A[X]⟨x', T⟩`, `xᵢ ↦ x'ᵢ`. -/

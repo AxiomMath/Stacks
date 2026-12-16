@@ -94,6 +94,7 @@ private theorem surjective_zpow_id_left_of_isFinite
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
   have := isLocallyNoetherian_left A
   have : IsNoetherian A.left := {}
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   surjective_of_isFinite_of_topologicalKrullDim_le _
     (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
 
@@ -118,6 +119,7 @@ theorem flat_zpow_id_left_of_hasCubeRelation
   intro x
   have := isRegularLocalRing_stalk_of_smooth_over_field A.hom x
   have := isRegularLocalRing_stalk_of_smooth_over_field A.hom (((𝟙 A : A ⟶ A) ^ d).left x)
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   exact flat_stalkMap_of_quasiFiniteAt _ x (Scheme.Hom.quasiFiniteAt _ x)
     (ringKrullDim_stalk_eq_of_locallyQuasiFinite _ hS x)
 
@@ -130,6 +132,10 @@ theorem isFiniteLocallyFree_zpow_id_left_of_hasCubeRelation
   have := isFinite_zpow_id_left_of_hasCubeRelation A hcr d hd
   have := flat_zpow_id_left_of_hasCubeRelation A hcr d hd
   isFiniteLocallyFree_of_isFinite_of_flat A _
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- **The degree of multiplication by a nonzero integer `d` on an abelian variety is
 `|d| ^ (2 dim A)`**, given the cube relation for `A`. For the symmetric ample module `N`,

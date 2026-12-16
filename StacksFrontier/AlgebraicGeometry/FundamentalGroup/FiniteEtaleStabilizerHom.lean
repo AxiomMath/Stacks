@@ -103,6 +103,10 @@ theorem not_constant_finiteEtaleOver (V : FiniteEtaleOver X) [Nonempty V.left] :
   obtain ⟨b', rfl⟩ := hsurj b
   exact hab ((hy a').trans (hy b').symm)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The degree of a connected finite étale cover of a curve is the size of a geometric
 fibre.** -/
 theorem degreeOver_eq_natCard_finiteEtaleFiber (V : FiniteEtaleOver X) [ConnectedSpace V.left]

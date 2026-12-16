@@ -77,17 +77,10 @@ theorem hasFiniteGlobalGenerators_over_postcomp (f : Y ⟶ X) (hf : IsEtale B S 
         ((smallEtaleRingedSite B S hS X.obj X.property).J.over
           ((ringedSitePostcomp B S hS f hf).obj V))
         ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)).obj (RY.over V) := 𝟙 _
-  have H₁ : Functor.whiskerRight (NatTrans.op E.counit)
-      (RX.over ((ringedSitePostcomp B S hS f hf).obj V)).obj =
-      ψ.hom ≫ E.inverse.op.whiskerLeft φ.hom := by
-    ext : 2
-    exact rfl
-  have H₂ : φ.hom ≫ E.functor.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op E.unit) (RY.over V).obj = 𝟙 (RY.over V).obj := by
-    ext : 2
-    exact rfl
-  let e₀ := SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ H₁ H₂
-  let eHi := SheafOfModules.pushforwardPushforwardEquivalence.{u + 1} E φ ψ H₁ H₂
+  let e₀ := SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ
+    (by ext : 3; exact rfl) (by ext : 3; exact rfl)
+  let eHi := SheafOfModules.pushforwardPushforwardEquivalence.{u + 1} E φ ψ
+    (by ext : 3; exact rfl) (by ext : 3; exact rfl)
   let F₀ := SheafOfModules.pushforward.{u} φ
   let G₀ := SheafOfModules.pushforward.{u} ψ
   let G := SheafOfModules.pushforward.{u + 1} ψ

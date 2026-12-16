@@ -115,11 +115,12 @@ theorem exists_flat_quotient_adicCompletion
       Module.Flat A' (AdicCompletion (b.comap π.toRingHom) P' ⧸ 𝔍) ∧
       𝔍 ⊔ (RingHom.ker (algebraMap A' A)).map
           (algebraMap A' (AdicCompletion (b.comap π.toRingHom) P')) =
-        (RingHom.ker π).map (algebraMap P' (AdicCompletion (b.comap π.toRingHom) P')) := by
+        (RingHom.ker (π : P' →+* B)).map
+          (algebraMap P' (AdicCompletion (b.comap π.toRingHom) P')) := by
   classical
   set I := RingHom.ker (algebraMap A' A) with hI
   set 𝔭 := b.comap π.toRingHom with h𝔭
-  set 𝔧 := RingHom.ker π with h𝔧
+  set 𝔧 := RingHom.ker (π : P' →+* B) with h𝔧
   let : Algebra P' B := π.toRingHom.toAlgebra
   have : IsScalarTower A' P' B := IsScalarTower.of_algebraMap_eq fun a => (π.commutes a).symm
   have : Module.Finite P' B := Module.Finite.of_surjective (Algebra.linearMap P' B) hπ
@@ -138,14 +139,14 @@ theorem exists_flat_quotient_adicCompletion
   have hCcomplete : IsAdicComplete (c₀.map (algebraMap B (AdicCompletion c₀ B)))
       (AdicCompletion c₀ B) := (completion_noetherian B c₀ hc₀quot hc₀fg).2
   -- the map `Q' → B^∧`, as `Q' → Q' ⧸ 𝔧Q' ≅ Q' ⊗_{P'} B ≅ B^∧`
-  let eB : (P' ⧸ RingHom.ker (Algebra.ofId P' B)) ≃ₐ[P'] B :=
+  let eB : (P' ⧸ RingHom.ker (Algebra.ofId P' B : P' →+* B)) ≃ₐ[P'] B :=
     Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId P' B) hπ
-  have h𝔧' : RingHom.ker (Algebra.ofId P' B) = 𝔧 := rfl
-  let E : ((AdicCompletion 𝔭 P') ⧸ (RingHom.ker (Algebra.ofId P' B)).map
+  have h𝔧' : RingHom.ker (Algebra.ofId P' B : P' →+* B) = 𝔧 := rfl
+  let E : ((AdicCompletion 𝔭 P') ⧸ (RingHom.ker (Algebra.ofId P' B : P' →+* B)).map
       (algebraMap P' (AdicCompletion 𝔭 P'))) ≃ₐ[AdicCompletion 𝔭 P']
       (AdicCompletion 𝔭 P') ⊗[P'] B :=
     (Algebra.TensorProduct.quotIdealMapEquivTensorQuot (AdicCompletion 𝔭 P')
-      (RingHom.ker (Algebra.ofId P' B))).trans
+      (RingHom.ker (Algebra.ofId P' B : P' →+* B))).trans
       (Algebra.TensorProduct.congr AlgEquiv.refl eB)
   have hE : ∀ q : AdicCompletion 𝔭 P', E (Ideal.Quotient.mk _ q) = q ⊗ₜ[P'] (1 : B) := by
     intro q
@@ -187,7 +188,7 @@ theorem exists_flat_quotient_adicCompletion
   set ρ : C' →ₐ[A'] AdicCompletion c₀ B := (eC.restrictScalars A').toAlgHom.comp
     Algebra.TensorProduct.includeRight with hρdef
   have hρψ : ∀ x, ρ (ψ x) = gh x := fun x => hψ x
-  have hρker : RingHom.ker ρ = I.map (algebraMap A' C') :=
+  have hρker : RingHom.ker (ρ : C' →+* AdicCompletion c₀ B) = I.map (algebraMap A' C') :=
     ker_comp_includeRight (AdicCompletion c₀ B) C' hsurjA (eC.restrictScalars A')
   -- `ψ` is onto, by Nakayama
   have hψsurj : Function.Surjective ψ := by
@@ -195,7 +196,7 @@ theorem exists_flat_quotient_adicCompletion
       refine eq_top_iff.mpr fun y _ => ?_
       obtain ⟨x, hx⟩ := hghsurj (ρ y)
       have hmem : y - ψ x ∈ I.map (algebraMap A' C') := by
-        rw [← hρker, RingHom.mem_ker, map_sub, hρψ, hx, sub_self]
+        rw [← hρker, RingHom.mem_ker, RingHom.coe_coe, map_sub, hρψ, hx, sub_self]
       have : y = ψ x + (y - ψ x) := by ring
       rw [this]
       refine Submodule.add_mem _ (Submodule.mem_sup_left ⟨x, rfl⟩) (Submodule.mem_sup_right ?_)
@@ -209,7 +210,7 @@ theorem exists_flat_quotient_adicCompletion
       (I.map (algebraMap A' (AdicCompletion 𝔭 P'))).map ψ.toRingHom := by
     rw [Ideal.map_map, show ψ.toRingHom.comp (algebraMap A' (AdicCompletion 𝔭 P')) =
       algebraMap A' C' from RingHom.ext fun a => ψ.commutes a]
-  refine ⟨RingHom.ker ψ, ?_, ?_⟩
+  refine ⟨RingHom.ker (ψ : AdicCompletion 𝔭 P' →+* C'), ?_, ?_⟩
   · exact Module.Flat.of_linearEquiv
       (Ideal.quotientKerAlgEquivOfSurjective (f := ψ) hψsurj).toLinearEquiv
   · apply le_antisymm
@@ -222,7 +223,7 @@ theorem exists_flat_quotient_adicCompletion
         exact this
     · intro x hx
       have hψx : ψ x ∈ I.map (algebraMap A' C') := by
-        rw [← hρker, RingHom.mem_ker, hρψ]; exact (hkergh x).mpr hx
+        rw [← hρker, RingHom.mem_ker, RingHom.coe_coe, hρψ]; exact (hkergh x).mpr hx
       rw [hmap] at hψx
       obtain ⟨y, hy, hxy⟩ := (Ideal.mem_map_iff_of_surjective ψ.toRingHom hψsurj).mp hψx
       have : x = (x - y) + y := by ring
@@ -252,7 +253,7 @@ theorem hasFlatAlgebraLift_of_hasFlatAlgebraLift_adicCompletion_of_obstructionTo
     (hnilA : IsNilpotent (RingHom.ker (algebraMap A' A)))
     (π : P' →ₐ[A'] B) (hπ : Function.Surjective π) (b : Ideal B)
     (hT : ∀ (m s : ℕ) (fh : Fin m → P') (rh : Fin s → Fin m → P'),
-      Ideal.span (Set.range fh) = RingHom.ker π →
+      Ideal.span (Set.range fh) = RingHom.ker (π : P' →+* B) →
       SyzygyGenerators ((RingHom.ker (algebraMap A' A)).map (algebraMap A' P')) fh rh →
       (∀ j, ∑ i, rh j i * fh i ∈ (RingHom.ker (algebraMap A' A)).map (algebraMap A' P')) →
       ∀ k, 1 ≤ k → ObstructionTorsion ((RingHom.ker (algebraMap A' A)).map (algebraMap A' P'))
@@ -262,14 +263,14 @@ theorem hasFlatAlgebraLift_of_hasFlatAlgebraLift_adicCompletion_of_obstructionTo
   classical
   set I := RingHom.ker (algebraMap A' A) with hI
   set 𝔭 := b.comap π.toRingHom with h𝔭
-  set 𝔧 := RingHom.ker π with h𝔧
+  set 𝔧 := RingHom.ker (π : P' →+* B) with h𝔧
   have : IsScalarTower A' P' (AdicCompletion 𝔭 P') :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hI𝔧 : I.map (algebraMap A' P') ≤ 𝔧 := by
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
-    rw [Ideal.mem_comap, h𝔧, RingHom.mem_ker, π.commutes, IsScalarTower.algebraMap_apply A' A B,
-      show algebraMap A' A a = 0 from ha, map_zero]
+    rw [Ideal.mem_comap, h𝔧, RingHom.mem_ker, RingHom.coe_coe, π.commutes,
+      IsScalarTower.algebraMap_apply A' A B, show algebraMap A' A a = 0 from ha, map_zero]
   obtain ⟨n₀, hn₀⟩ := hnilA
   have hn : I ^ (max n₀ 1) = ⊥ :=
     le_bot_iff.mp ((Ideal.pow_le_pow_right (le_max_left _ _)).trans (le_of_eq hn₀))

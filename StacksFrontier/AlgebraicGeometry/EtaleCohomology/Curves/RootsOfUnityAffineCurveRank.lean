@@ -82,6 +82,7 @@ theorem nonempty_compl_range [IsAffine X] (hj : j ≫ fbar = f) :
   have : UniversallyClosed f := by
     rw [← hj]
     infer_instance
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : Subsingleton X := by
     have : Subsingleton ↥(Spec Γ(X, ⊤)) :=
       subsingleton_primeSpectrum_of_isField (isField_of_universallyClosed k f)
@@ -92,6 +93,10 @@ theorem nonempty_compl_range [IsAffine X] (hj : j ≫ fbar = f) :
   norm_num at h₁
 
 end NotProper
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-! ### Enumerating the punctures -/
 

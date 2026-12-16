@@ -209,7 +209,7 @@ private theorem toMatrix_rankDropWitness
   rw [LinearMap.toMatrix_apply, rankDropWitness, Module.Basis.constr_basis]
   by_cases hj : (j : ℕ) + 1 = Module.finrank k V
   · simp [hj]
-  · simp [hj, Module.Basis.repr_self, Finsupp.single_apply, eq_comm]
+  · simp [hj, Module.Basis.repr_self, Finsupp.single_apply]
 
 omit [IsAlgClosed k] in
 private theorem submatrix_rankDropWitness :

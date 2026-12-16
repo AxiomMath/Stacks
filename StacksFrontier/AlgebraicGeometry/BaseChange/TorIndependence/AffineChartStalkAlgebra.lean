@@ -74,20 +74,12 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-! ### Two elementary facts about isomorphisms of commutative rings -/
-
-/-- An isomorphism of commutative rings is undone by its inverse, on elements. -/
-public theorem commRingCatIso_inv_hom_apply {B C : CommRingCat.{u}} (ε : B ≅ C) (x : B) :
-    ε.inv.hom (ε.hom.hom x) = x := by simp
-
-/-- An isomorphism of commutative rings undoes its inverse, on elements. -/
-public theorem commRingCatIso_hom_inv_apply {B C : CommRingCat.{u}} (ε : B ≅ C) (z : C) :
-    ε.hom.hom (ε.inv.hom z) = z := by simp
+/-! ### An elementary fact about isomorphisms of commutative rings -/
 
 /-- An isomorphism of commutative rings is injective on elements. -/
 public theorem commRingCatIso_injective {B C : CommRingCat.{u}} (ε : B ≅ C) :
     Function.Injective (fun x : B => ε.hom.hom x) :=
-  Function.LeftInverse.injective (commRingCatIso_inv_hom_apply ε)
+  Function.LeftInverse.injective (CommRingCat.inv_hom_apply ε)
 
 /-! ### Germs and the specialization isomorphism -/
 
@@ -173,10 +165,10 @@ public theorem toStalkA_a :
     (ch.stalkCompAIso y).hom.hom ((f.stalkMap (g' (ch.incU' y))).hom
       ((ch.stalkCompRIso y).inv.hom
         (specGermRingHom ch.R (Spec.map ch.a (Spec.map ch.c y)) r)))
-  refine Eq.trans (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y) _) ?_
+  refine Eq.trans (CommRingCat.hom_inv_apply (ch.stalkCompAIso y) _) ?_
   refine Eq.trans hgerm.symm ?_
   refine Eq.trans (congrArg ((Spec.map ch.a).stalkMap (Spec.map ch.c y)).hom
-    (commRingCatIso_hom_inv_apply (ch.stalkCompRIso y) _).symm) hcomp.symm
+    (CommRingCat.hom_inv_apply (ch.stalkCompRIso y) _).symm) hcomp.symm
 
 /-- **The compatibility for `ch.c`.** The chart's `𝒪_X(U) → 𝒪_{X'}(U')`, followed by the map to
 the local ring of `X'` at `x'`, is the stalk map of `g'` precomposed with the map to the local
@@ -196,7 +188,7 @@ public theorem toStalkA'_c (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (ch.incU'.stalkMap y).hom (ε' (specGermRingHom ch.A' y (ch.c.hom a)))
   refine Eq.trans hcomp ?_
   refine Eq.trans (congrArg ((Spec.map ch.c).stalkMap y).hom
-    (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y) _)) ?_
+    (CommRingCat.hom_inv_apply (ch.stalkCompAIso y) _)) ?_
   exact hgerm.trans (h₂ (specGermRingHom ch.A' y (ch.c.hom a))).symm
 
 /-- **The compatibility for `ch.d`.** The chart's `𝒪_{S'}(V') → 𝒪_{X'}(U')`, followed by the map
@@ -218,7 +210,7 @@ public theorem toStalkA'_d (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
   refine Eq.trans (h₂ (specGermRingHom ch.A' y (ch.d.hom r))) ?_
   refine Eq.trans hgerm.symm ?_
   refine Eq.trans (congrArg ((Spec.map ch.d).stalkMap y).hom
-    (commRingCatIso_hom_inv_apply (ch.stalkCompR'Iso y) _).symm) hcomp.symm
+    (CommRingCat.hom_inv_apply (ch.stalkCompR'Iso y) _).symm) hcomp.symm
 
 /-- **The compatibility for `ch.b`.** The chart's `𝒪_S(V) → 𝒪_{S'}(V')`, followed by the map to
 the local ring of `S'` at `f' x'`, is the base stalk map of the square of schemes precomposed
@@ -245,8 +237,8 @@ public theorem toStalkR'_b (w : g' ≫ f = f' ≫ g) :
   refine Eq.trans hcomp ?_
   refine Eq.trans (congrArg
     (baseStalkMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d) (Spec.map ch.c) ch.specW y)
-    (commRingCatIso_hom_inv_apply (ch.stalkCompRIso y) _)) ?_
-  refine Eq.trans ?_ (commRingCatIso_hom_inv_apply (ch.stalkCompR'Iso y) _).symm
+    (CommRingCat.hom_inv_apply (ch.stalkCompRIso y) _)) ?_
+  refine Eq.trans ?_ (CommRingCat.hom_inv_apply (ch.stalkCompR'Iso y) _).symm
   refine Eq.trans ?_ hgerm
   exact congrArg ((Spec.map ch.b).stalkMap (Spec.map ch.d y)).hom hcongr
 

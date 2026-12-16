@@ -206,8 +206,7 @@ theorem exists_etale_algebra_of_etaleSystem (JB : IdealBasis R I)
             (algebraMap R A) Ideal.le_comap_map) := by
       rw [hkerN i hi, ← Ideal.Quotient.factor_ker hEle]
       refine Ideal.ext fun x => ?_
-      simp only [RingHom.mem_ker, RingHom.coe_comp, Function.comp_apply,
-        RingEquiv.coe_toRingHom]
+      simp only [RingHom.mem_ker, RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe]
       exact ⟨fun h => ψbar.injective (by rw [h, map_zero]), fun h => by rw [h, map_zero]⟩
     have hpq : ((ψbar : (A ⧸ (JB.ideal i₀).map (algebraMap R A)) →+* P.B.obj (op i₀)).comp
           (Ideal.Quotient.factor hEle)).comp
@@ -221,7 +220,7 @@ theorem exists_etale_algebra_of_etaleSystem (JB : IdealBasis R I)
           ψ (algebraMap R A r) := by
         rw [Ideal.quotientMap_mk, Ideal.Quotient.factor_mk, hψbar]
       have hr := DFunLike.congr_fun (P.compatible hi) (Ideal.Quotient.mk (JB.ideal i) r)
-      simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom] at *
+      simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe] at *
       rw [hl, hr, Ideal.Quotient.factor_mk]
       exact (ψ.commutes r).trans rfl
     obtain ⟨g, hg, -⟩ := RingHom.Etale.existsUnique_ringEquiv_of_isLocallyNilpotent

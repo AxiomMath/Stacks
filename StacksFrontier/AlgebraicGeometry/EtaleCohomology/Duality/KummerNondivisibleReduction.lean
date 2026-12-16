@@ -116,7 +116,7 @@ def KummerPointClassLevelReduction (K : Type u) [Field K] (ℓ : ℕ) : Prop :=
 
 section NonZero
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- The adjunction map of `L ⊣ R` commutes with precomposition in degree zero. -/
 theorem extMap_mk₀_comp {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D]

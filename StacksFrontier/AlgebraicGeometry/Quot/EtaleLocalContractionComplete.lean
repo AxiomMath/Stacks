@@ -85,7 +85,7 @@ private theorem flat_pullback_comp {X S T U : Scheme.{u}} (f : X ⟶ S)
 
 private theorem comap_pow_equiv {R T : Type u} [CommRing R] [CommRing T]
     (e : R ≃+* T) (I : Ideal T) (n : ℕ) :
-    (I ^ n).comap e = (I.comap e) ^ n := by
+    (I ^ n).comap (e : R →+* T) = (I.comap (e : R →+* T)) ^ n := by
   have h := Ideal.map_pow (e.symm : T →+* R) I n
   rwa [Ideal.map_comap_of_equiv, Ideal.map_comap_of_equiv] at h
 

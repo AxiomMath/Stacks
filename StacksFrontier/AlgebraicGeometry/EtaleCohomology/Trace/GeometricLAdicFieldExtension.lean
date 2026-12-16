@@ -48,7 +48,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-! ### The base change as an object of the big étale site -/
 

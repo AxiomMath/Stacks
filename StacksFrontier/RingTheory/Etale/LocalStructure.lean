@@ -63,15 +63,17 @@ over the same base prime. -/
 private lemma exists_isPrime_liesOver_comap_eq_of_ker_le {R A B : Type*} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] (Q : Ideal R) {ψ : A →ₐ[R] B}
     (hψ : Function.Surjective ψ) (q : Ideal A) [hq : q.IsPrime] [q.LiesOver Q]
-    (hkq : RingHom.ker ψ.toRingHom ≤ q) :
+    (hkq : RingHom.ker (ψ : A →+* B) ≤ q) :
     ∃ (q' : Ideal B) (_ : q'.IsPrime) (_ : q'.LiesOver Q), q = q'.comap ψ := by
-  have hround : (q.map ψ).comap ψ = q := by
-    rw [Ideal.comap_map_of_surjective _ hψ, ← RingHom.ker_eq_comap_bot]
+  have hround : (q.map (ψ : A →+* B)).comap ψ = q := by
+    rw [Ideal.comap_map_of_surjective (ψ : A →+* B) hψ, ← RingHom.ker_eq_comap_bot]
     exact sup_eq_left.mpr hkq
-  have hunder : (q.map ψ).comap (algebraMap R B) = q.comap (algebraMap R A) := by
+  have hunder : (q.map (ψ : A →+* B)).comap (algebraMap R B) = q.comap (algebraMap R A) := by
     ext y
-    rw [Ideal.mem_comap, Ideal.mem_comap, ← ψ.commutes y, ← Ideal.mem_comap, hround]
-  refine ⟨q.map ψ, Ideal.map_isPrime_of_surjective hψ hkq, ⟨?_⟩, hround.symm⟩
+    rw [Ideal.mem_comap, Ideal.mem_comap, ← ψ.commutes y, ← RingHom.coe_coe ψ, ← Ideal.mem_comap,
+      hround]
+  refine ⟨q.map (ψ : A →+* B), Ideal.map_isPrime_of_surjective (f := (ψ : A →+* B)) (I := q) hψ
+    hkq, ⟨?_⟩, hround.symm⟩
   rw [Ideal.under, hunder]
   exact q.over_def Q
 
@@ -119,20 +121,23 @@ private lemma ncard_minPrimesOver_congr {R₂ A₂ : Type*} [CommRing R₂] [Com
 primes over `P` of `A`, with image the primes containing `I`. -/
 private def primesOverQuotient (P : Ideal R) (I : Ideal A) :
     ↥(P.primesOver (A ⧸ I)) ↪o ↥(P.primesOver A) where
-  toFun Q := ⟨Q.val.comap (Ideal.Quotient.mkₐ R I), inferInstance, inferInstance⟩
-  inj' _ _ h := Subtype.ext (Ideal.comap_injective_of_surjective _
+  toFun Q := ⟨Q.val.comap (Ideal.Quotient.mkₐ R I : A →+* A ⧸ I), inferInstance, inferInstance⟩
+  inj' _ _ h := Subtype.ext (Ideal.comap_injective_of_surjective
+    (Ideal.Quotient.mkₐ R I : A →+* A ⧸ I)
     (Ideal.Quotient.mkₐ_surjective R I) congr(($h).val))
   map_rel_iff' :=
-    Ideal.comap_le_comap_iff_of_surjective _ (Ideal.Quotient.mkₐ_surjective R I) _ _
+    Ideal.comap_le_comap_iff_of_surjective (Ideal.Quotient.mkₐ R I : A →+* A ⧸ I)
+      (Ideal.Quotient.mkₐ_surjective R I) _ _
 
 private lemma mem_range_primesOverQuotient (P : Ideal R) (I : Ideal A)
     {q : ↥(P.primesOver A)} : q ∈ Set.range (primesOverQuotient P I) ↔ I ≤ q.val := by
-  refine ⟨fun ⟨Q, hQ⟩ ↦ hQ ▸ Ideal.mk_ker.symm.trans_le (Ideal.ker_le_comap (K := Q.val) _),
+  refine ⟨fun ⟨Q, hQ⟩ ↦
+    hQ ▸ (Ideal.Quotient.mkₐ_ker R I).symm.trans_le (Ideal.ker_le_comap (K := Q.val) _),
     fun hI ↦ ?_⟩
   have := q.property.1
   have := q.property.2
   obtain ⟨Q, hQ, hQo, hq⟩ := exists_isPrime_liesOver_comap_eq_of_ker_le P
-    (Ideal.Quotient.mkₐ_surjective R I) q.val (Ideal.mk_ker.trans_le hI)
+    (Ideal.Quotient.mkₐ_surjective R I) q.val ((Ideal.Quotient.mkₐ_ker R I).trans_le hI)
   exact ⟨⟨Q, hQ, hQo⟩, Subtype.ext hq.symm⟩
 
 /-- A prime contained in a prime containing an idempotent contains that idempotent. -/
@@ -217,7 +222,7 @@ private lemma finite_away_of_finite_away_quotient {R A : Type*} [CommRing R] [Co
     rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_span_singleton']
     exact ⟨ε, by linear_combination -h⟩
   have hmap : Ideal.span {1 - Ideal.Quotient.mk (Ideal.span {ε}) a} =
-      (Ideal.span {1 - a}).map (Ideal.Quotient.mkₐ R (Ideal.span {ε})) := by
+      (Ideal.span {1 - a}).map (Ideal.Quotient.mk (Ideal.span {ε})) := by
     rw [Ideal.map_span]; simp
   finite_away_of_quotientEquiv (ha.map _) ha
     ((Ideal.quotientEquivAlgOfEq R hmap).trans
@@ -258,7 +263,7 @@ surjection `ψ` with kernel `(ε)`: it is the contraction of a prime over the sa
 avoiding the image of `x`. -/
 private lemma exists_isPrime_liesOver_comap_eq_of_notMem {R A B : Type*} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] (Q : Ideal R) {ψ : A →ₐ[R] B}
-    (hψ : Function.Surjective ψ) {ε : A} (hker : RingHom.ker ψ.toRingHom = Ideal.span {ε})
+    (hψ : Function.Surjective ψ) {ε : A} (hker : RingHom.ker (ψ : A →+* B) = Ideal.span {ε})
     (q : Ideal A) [hq : q.IsPrime] [q.LiesOver Q] {x : A} (hx : ε * x = 0) (hxq : x ∉ q) :
     ∃ (q' : Ideal B) (_ : q'.IsPrime) (_ : q'.LiesOver Q), q = q'.comap ψ ∧ ψ x ∉ q' := by
   obtain ⟨q', _, _, hq'⟩ := exists_isPrime_liesOver_comap_eq_of_ker_le Q hψ q (by
@@ -309,7 +314,8 @@ private lemma base {R : Type u} {S : Type w} [CommRing R] [CommRing S] [Algebra 
   · intro q _ hover _ hqf
     have := hover
     have := hqf
-    exact h (q.comap (Algebra.TensorProduct.lid R S).symm.toAlgHom) inferInstance inferInstance
+    exact h (q.comap (RingHomClass.toRingHom (Algebra.TensorProduct.lid R S).symm.toAlgHom))
+      inferInstance inferInstance
       (Algebra.QuasiFiniteAt.comap_algEquiv (R := R) q (Algebra.TensorProduct.lid R S).symm)
 
 /-- The inductive step: having split off one quasi-finite prime by Stacks 00UJ, a solution for the
@@ -343,7 +349,7 @@ private lemma step {R : Type u} {S : Type w} [CommRing R] [CommRing S] [Algebra 
   have hψe : ∀ i, ψ (e'' i) = e' i := fun i ↦ by
     change e₁.symm (Ideal.Quotient.mk (Ideal.span {φ e}) (e'' i)) = e' i
     rw [hmk, e₁.symm_apply_apply]
-  have hker : RingHom.ker ψ.toRingHom = Ideal.span {φ e} := by
+  have hker : RingHom.ker (RingHomClass.toRingHom ψ) = Ideal.span {φ e} := by
     ext x
     have hx : ψ x = e₁.symm (Ideal.Quotient.mk (Ideal.span {φ e}) x) := rfl
     rw [RingHom.mem_ker]
@@ -355,15 +361,15 @@ private lemma step {R : Type u} {S : Type w} [CommRing R] [CommRing S] [Algebra 
   have : P'φ.val.IsPrime := P'φ.property.1
   have : P'φ.val.LiesOver Q := P'φ.property.2
   have : P'φ.val.LiesOver P := .trans _ Q _
-  have : (P'φ.val.comap φ.toRingHom).LiesOver P := inferInstanceAs ((P'φ.val.comap φ).LiesOver P)
-  have hP'φ : P'φ.val.comap φ.toRingHom = P' := by
+  have : (P'φ.val.comap (RingHomClass.toRingHom φ)).LiesOver P := inferInstance
+  have hP'φ : P'φ.val.comap (RingHomClass.toRingHom φ) = P' := by
     apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hpP
     rw [Ideal.comap_comap]
     convert Ideal.comap_fiberIsoOfBijectiveResidueField_symm hpQ _
     · ext; simp [φ]
-    · simp; rfl
+    · simp
   have hcomap : ∀ J : Ideal (R'' ⊗[R] S),
-      (J.comap φ.toRingHom).comap
+      (J.comap (RingHomClass.toRingHom φ)).comap
         (Algebra.TensorProduct.includeRight (R := R) (A := R') (B := S)).toRingHom =
       J.comap (Algebra.TensorProduct.includeRight (R := R) (A := R'') (B := S)).toRingHom := by
     intro J
@@ -373,7 +379,7 @@ private lemma step {R : Type u} {S : Type w} [CommRing R] [CommRing S] [Algebra 
     simp [φ]
   refine ⟨R'', inferInstance, inferInstance, .comp R R' R'', Q, inferInstance, inferInstance,
     n + 1, Fin.cons (φ e) e'', completeOrthogonalIdempotents_fin_cons he'',
-    Fin.cons P'φ.val fun j ↦ (r j).comap ψ, ?_, ?_, hpQ, ?_, ?_, ?_, ?_⟩
+    Fin.cons P'φ.val fun j ↦ (r j).comap (RingHomClass.toRingHom ψ), ?_, ?_, hpQ, ?_, ?_, ?_, ?_⟩
   · refine Fin.cases ?_ fun j ↦ ?_
     · simpa only [Fin.cons_zero] using P'φ.property.1
     · simp only [Fin.cons_succ]; infer_instance
@@ -391,14 +397,15 @@ private lemma step {R : Type u} {S : Type w} [CommRing R] [CommRing S] [Algebra 
       exact finite_away_of_finite_away_quotient (he''idem _) (hortho _) h₁
   · refine Fin.cases ?_ fun j ↦ ?_
     · simp only [Fin.castSucc_zero, Fin.cons_zero]
-      exact fun hmem ↦ heP' (hP'φ ▸ (show e ∈ P'φ.val.comap φ.toRingHom from hmem))
-    · simpa only [← Fin.succ_castSucc, Fin.cons_succ, Ideal.mem_comap, hψe] using hr' j
+      exact fun hmem ↦ heP' (hP'φ ▸ (show e ∈ P'φ.val.comap (RingHomClass.toRingHom φ) from hmem))
+    · simpa only [← Fin.succ_castSucc, Fin.cons_succ, Ideal.mem_comap, RingHom.coe_coe, hψe]
+        using hr' j
   · refine Fin.cases ?_ fun j ↦ ?_
     · intro q hq hqQ hmem
       simp only [Fin.castSucc_zero, Fin.cons_zero] at hmem ⊢
       have : q.LiesOver P := .trans _ Q _
-      have : (q.comap φ.toRingHom).LiesOver P := inferInstanceAs ((q.comap φ).LiesOver P)
-      have hqφ : q.comap φ.toRingHom = P' := H _ inferInstance inferInstance hmem
+      have : (q.comap (RingHomClass.toRingHom φ)).LiesOver P := inferInstance
+      have hqφ : q.comap (RingHomClass.toRingHom φ) = P' := H _ inferInstance inferInstance hmem
       refine Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hpQ _ _ ?_
       rw [← hcomap q, ← hcomap P'φ.val, hqφ, hP'φ]
     · intro q hq hqQ hmem
@@ -465,16 +472,19 @@ public theorem solution {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Alg
   let e₁ : R' ⊗[R] S ≃ₐ[R'] R' ⊗[R] ULift.{u} S :=
     Algebra.TensorProduct.congr .refl ULift.algEquiv.symm
   refine ⟨R', _, _, ‹_›, P, ‹_›, ‹_›, n, e₁.symm ∘ e, he.map _,
-    fun i => (P' i).comap e₁.toAlgHom, inferInstance, inferInstance, hP, ?_, by simpa,
+    fun i => (P' i).comap (RingHomClass.toRingHom e₁.toAlgHom), inferInstance, inferInstance, hP,
+    ?_, by simpa,
     fun i q _ _ hq => ?_, fun q _ _ hq => ?_⟩
   · intro i
     have := hfin i
     exact finite_away_of_algEquiv (e₁.symm.restrictScalars R') (he.idem _)
-  · have := H i (q.comap e₁.symm.toAlgHom) inferInstance inferInstance (by simpa using hq)
-    simp [← this, Ideal.comap_comapₐ]
+  · have := H i (q.comap (RingHomClass.toRingHom e₁.symm.toAlgHom)) inferInstance inferInstance
+      (by simpa using hq)
+    simp only [← this, Ideal.comap_comapₐ, AlgEquiv.symm_comp, AlgHom.id_toRingHom,
+      Ideal.comap_id]
   · intro hqf
-    exact Hlast (q.comap e₁.symm.toAlgHom) inferInstance (by simpa using hq)
-      (Algebra.QuasiFiniteAt.comap_algEquiv (R := R') q e₁.symm)
+    exact Hlast (q.comap (RingHomClass.toRingHom e₁.symm.toAlgHom)) inferInstance
+      (by simpa using hq) (Algebra.QuasiFiniteAt.comap_algEquiv (R := R') q e₁.symm)
 
 end Stacks.Etale.FibreSplitting
 
@@ -858,7 +868,8 @@ private lemma IsSplitFibre.of_algEquiv {R' T T' : Type*} [CommRing R'] [CommRing
     [Algebra R' T] [Algebra R' T'] {p' : Ideal R'} [p'.IsPrime] (f : T ≃ₐ[R'] T')
     (h : IsSplitFibre R' T p') : IsSplitFibre R' T' p' := by
   obtain ⟨n, e, he, r, hrp, hro, hfin, hnot, huniq, hres, hlast⟩ := h
-  refine ⟨n, ⇑f ∘ e, he.map (f : T →+* T'), fun i => (r i).comap f.symm.toAlgHom,
+  refine ⟨n, ⇑f ∘ e, he.map (f : T →+* T'),
+    fun i => (r i).comap (RingHomClass.toRingHom f.symm.toAlgHom),
     fun i => inferInstance, fun i => inferInstance, fun i => ?_, fun i => ?_, ?_, fun i => ?_, ?_⟩
   · -- each factor stays finite over `R'`
     have := hfin i
@@ -867,8 +878,9 @@ private lemma IsSplitFibre.of_algEquiv {R' T T' : Type*} [CommRing R'] [CommRing
     simpa using hnot i
   · -- the transported prime is the only one
     intro i q hq hqo hne
-    change q = (r i).comap f.symm.toAlgHom
-    rw [← huniq i (q.comap f.toAlgHom) inferInstance inferInstance (by simpa using hne)]
+    change q = (r i).comap (RingHomClass.toRingHom f.symm.toAlgHom)
+    rw [← huniq i (q.comap (RingHomClass.toRingHom f.toAlgHom)) inferInstance inferInstance
+      (by simpa using hne)]
     ext z
     simp
   · -- the residue field extension is unchanged
@@ -877,14 +889,15 @@ private lemma IsSplitFibre.of_algEquiv {R' T T' : Type*} [CommRing R'] [CommRing
     obtain ⟨h1, h2⟩ := hres i
     have := h1
     have := h2
-    let E : ((r i).comap f.symm.toAlgHom).ResidueField ≃ₐ[p'.ResidueField]
+    let E : ((r i).comap (RingHomClass.toRingHom f.symm.toAlgHom)).ResidueField ≃ₐ[p'.ResidueField]
         (r i).ResidueField :=
-      Ideal.residueFieldAlgEquiv' p' ((r i).comap f.symm.toAlgHom) (r i) f.symm rfl
+      Ideal.residueFieldAlgEquiv' p' ((r i).comap (RingHomClass.toRingHom f.symm.toAlgHom)) (r i)
+        f.symm (by rw [AlgEquiv.toAlgHom_toRingHom])
     exact ⟨Module.Finite.equiv E.symm.toLinearEquiv, E.symm.isPurelyInseparable⟩
   · -- the remaining factor is still nowhere quasi-finite
     intro q hq hqo hne hcontra
     have := hcontra
-    exact hlast (q.comap f.toAlgHom) inferInstance (by simpa using hne)
+    exact hlast (q.comap (RingHomClass.toRingHom f.toAlgHom)) inferInstance (by simpa using hne)
       (Algebra.QuasiFiniteAt.comap_algEquiv q f)
 
 /-- The conclusion of Stacks 00UL for the data `R`, `S`, `p`: an étale `R`-algebra `R'` and a prime

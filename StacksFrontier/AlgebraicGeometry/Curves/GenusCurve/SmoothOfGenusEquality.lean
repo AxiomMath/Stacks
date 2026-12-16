@@ -98,7 +98,7 @@ theorem smooth_of_geometricGenus_pullback_eq_genus [IsProper f]
   have hbir : IsBirational (normalizationOverField L c) := Scheme.isBirational_normalization Z hfin
   have : IsProper (normalizationOverField L c ≫ c) := isProper_normalizationOverField_comp L c
   have hsurj : Function.Surjective (normalizationOverField L c).appTop.hom := by
-    have : IsProperVariety L (normalizationOverField L c ≫ c) := { }
+    have : IsProperVariety L (normalizationOverField L c ≫ c) := { toIsIntegral := inferInstance }
     have h := surjective_appTop_of_isAlgClosed L (normalizationOverField L c ≫ c)
     rw [Scheme.Hom.comp_appTop] at h
     intro b
@@ -107,6 +107,10 @@ theorem smooth_of_geometricGenus_pullback_eq_genus [IsProper f]
   have : IsIso (normalizationOverField L c) :=
     isIso_of_isProper_of_isBirational_of_genus_eq L c _ hbir hZdim.le hsurj heq
   exact smooth_of_isIso_normalizationOverField_pullback F L φ f hdim.le
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- **A proper curve with a smooth rational point whose geometric genus is `[κ : k] · g` is smooth
 over its field of constants.** Let `C` be a proper curve over `k`, `κ = Γ(C, 𝒪_C)` and
@@ -135,7 +139,7 @@ theorem smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq (k : Type u) [Field
     exact (finite_appTop_of_universallyClosed k f).comp
       (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of k)).inv.hom) fun x ↦
         ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
-  have : IsVariety Γ(C, ⊤) C.toSpecΓ := { }
+  have : IsVariety Γ(C, ⊤) C.toSpecΓ := { toIsIntegral := inferInstance }
   have hgi : GeometricallyIntegral C.toSpecΓ :=
     geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint C.toSpecΓ
       (ptOfIsRationalPoint _ c hc) (ptOfIsRationalPoint_comp _ c hc)

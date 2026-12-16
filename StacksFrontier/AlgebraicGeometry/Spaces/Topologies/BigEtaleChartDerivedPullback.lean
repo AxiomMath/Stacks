@@ -115,9 +115,9 @@ theorem isEquivalence_sliceRingedSiteHom_pushforwardTopos (W : Over X) :
     (S := Stacks.SheafOfModules.Tensor.ringSheaf ((E.bigEtaleRingedSite X).over W).O)
     (R := Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite W.left).O)
     (𝟙 _) (sliceRingedSiteHom E W).toRingedToposSiteHom.fSharpRing
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf
+    (by ext : 3; exact (Stacks.SheafOfModules.Tensor.ringSheaf
       (E.bigEtaleRingedSite W.left).O).obj.map_id _)
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf
+    (by ext : 3; exact (Stacks.SheafOfModules.Tensor.ringSheaf
       ((E.bigEtaleRingedSite X).over W).O).obj.map_id _)).isEquivalence_inverse
 
 attribute [local instance]
@@ -145,9 +145,9 @@ theorem isEquivalence_smallSliceRingedSiteHom_pushforwardTopos
     (R := Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Q.obj.left).O)
     (𝟙 _) (smallSliceRingedSiteHom E Q).toRingedToposSiteHom.fSharpRing
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf
+    (by ext : 3; exact (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Q.obj.left).O).obj.map_id _)
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf
+    (by ext : 3; exact (Stacks.SheafOfModules.Tensor.ringSheaf
       ((Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem X).over Q).O).obj.map_id _))
 
 attribute [local instance]
@@ -362,9 +362,9 @@ theorem isEquivalence_sliceRingedSiteHom_pushforwardTopos (W : Over X) :
     (S := Stacks.SheafOfModules.Tensor.ringSheaf ((bigFppfRingedSite T X).over W).O)
     (R := Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfRingedSite T W.left).O)
     (𝟙 _) (sliceRingedSiteHom T W).toRingedToposSiteHom.fSharpRing
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf
+    (by ext : 3; exact (Stacks.SheafOfModules.Tensor.ringSheaf
       (bigFppfRingedSite T W.left).O).obj.map_id _)
-    (by ext : 2; exact (Stacks.SheafOfModules.Tensor.ringSheaf
+    (by ext : 3; exact (Stacks.SheafOfModules.Tensor.ringSheaf
       ((bigFppfRingedSite T X).over W).O).obj.map_id _)).isEquivalence_inverse
 
 attribute [local instance]

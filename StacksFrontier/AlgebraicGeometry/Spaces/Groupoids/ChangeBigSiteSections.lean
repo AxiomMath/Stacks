@@ -52,10 +52,6 @@ private theorem sheafHom_congr_app {𝒞 : Type (u + 1)} [Category.{u} 𝒞]
     {J : GrothendieckTopology 𝒞} {F G : Sheaf J (Type u)} {a b : F ⟶ G} (hab : a = b)
     (T : 𝒞ᵒᵖ) : a.hom.app T = b.hom.app T := by rw [hab]
 
-/-- Two equal maps of sets agree at every element. -/
-private theorem congr_hom_apply {A C : Type u} {a b : A ⟶ C} (hab : a = b) (x : A) :
-    ConcreteCategory.hom a x = ConcreteCategory.hom b x := by rw [hab]
-
 variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
   (hS : B.Contains S)
 
@@ -122,7 +118,7 @@ theorem changeBigSiteSectionEquiv_map {X Y : AlgebraicSpaces B S hS} (φ : X ⟶
     changeBigSiteSectionEquiv B B' h S hS Y T (φ.hom.app (op T) x) =
       ((changeBigSite B B' h S hS).map φ).hom.app (op ((inclusionOver h S hS).obj T))
         (changeBigSiteSectionEquiv B B' h S hS X T x) :=
-  congr_hom_apply (changeBigSitePresheafIso_naturality B B' h S hS φ T) x
+  types_congr_hom (changeBigSitePresheafIso_naturality B B' h S hS φ T) x
 
 /-- **Transport of sections commutes with restriction along a morphism of test objects.** -/
 theorem changeBigSiteSectionEquiv_restrict (X : AlgebraicSpaces B S hS)

@@ -130,6 +130,7 @@ theorem flat_zpow_id_left_of_isAmple [AlgebraicGeometry.IsAbelianVariety k A]
     (hamp : Scheme.Modules.IsAmple A.left L) : Flat ((𝟙 A : A ⟶ A) ^ d).left := by
   have := isFinite_zpow_id_left_of_isAmple A hcube d hd L hamp
   have : Smooth A.hom := smooth_hom A
+  have := (‹AlgebraicGeometry.IsAbelianVariety k A›).toIsProperVariety.toIsVariety.toIsIntegral
   exact flat_of_isFinite_of_isRegularLocalRing k A.hom
     (fun x => isRegularLocalRing_stalk_of_smooth_over_field A.hom x) _
 
@@ -153,6 +154,7 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_isAmple_of_ne_zero
   obtain ⟨e⟩ := nonempty_zpowId_pullback_symmetrize_iso A L hLs hcube d
   have hm : ((d.natAbs * d.natAbs : ℕ) : ℤ) = d * d := by
     push_cast; rw [← abs_mul, abs_of_nonneg (mul_self_nonneg d)]
+  have := (‹AlgebraicGeometry.IsAbelianVariety k A›).toIsProperVariety.toIsVariety.toIsIntegral
   have hdeg : degreeOver ((𝟙 A : A ⟶ A) ^ d).left =
       (d.natAbs * d.natAbs) ^ abelianVarietyDimension A :=
     degreeOver_eq_pow_of_pullback_iso_tensorPower k A.hom ((𝟙 A : A ⟶ A) ^ d).left

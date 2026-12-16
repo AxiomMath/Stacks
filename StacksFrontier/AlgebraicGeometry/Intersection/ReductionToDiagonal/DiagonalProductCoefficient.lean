@@ -136,6 +136,10 @@ private theorem diagonal_mem_closure_productPointAt_iff [IsAlgClosed k]
 
 /-! ### The equality of coefficients -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The coefficientwise form of part (2) of [Stacks, Tag 0B0U] for one pair of closed
 subvarieties.** Let `X` be a nonsingular variety over an algebraically closed field, let `V`, `W`
 be the reduced closures of two points `a`, `b` of `X`, and let `Δ` be the diagonal of `X` inside

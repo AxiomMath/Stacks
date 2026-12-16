@@ -143,7 +143,7 @@ theorem not_oneTwoDeg_le_single (k : ℕ) :
     ¬ oneTwoDeg ≤ Finsupp.single (Fin.last 2) k := by
   intro h
   have h1 := h (1 : Fin 3)
-  rw [Finsupp.single_apply, ite_eq_right (by decide : ¬ (Fin.last 2 : Fin 3) = 1)] at h1
+  rw [Finsupp.single_eq_of_ne' (by decide : (Fin.last 2 : Fin 3) ≠ 1)] at h1
   simp at h1
 
 /-- The plane family is monotone in the monomial. -/

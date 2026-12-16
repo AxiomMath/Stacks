@@ -148,7 +148,8 @@ theorem isCurve_of_iso_projectiveLine : IsCurve k f := by
   have := Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj k 1
   have : Nonempty X := ⟨e.inv (Nonempty.some inferInstance)⟩
   have : IsIntegral X := isIntegral_of_isOpenImmersion e.hom
-  exact (isCurve_iff k f).mpr ⟨{ }, topologicalKrullDim_of_iso_projectiveLine e⟩
+  exact (isCurve_iff k f).mpr
+    ⟨{ toIsIntegral := inferInstance }, topologicalKrullDim_of_iso_projectiveLine e⟩
 
 include he in
 /-- A scheme isomorphic over `k` to `𝐏¹_k` has genus zero. -/

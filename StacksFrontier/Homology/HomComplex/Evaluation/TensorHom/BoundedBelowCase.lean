@@ -44,7 +44,6 @@ attribute [local instance] HasDerivedCategory.standard
 
 universe u v w w'
 
-set_option maxRecDepth 4096
 
 namespace Stacks.DerivedTensorHomDiagonal
 

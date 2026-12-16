@@ -130,6 +130,7 @@ theorem ampleTwistStart (k K : Type u) [Field k] [Field K] [Algebra k K]
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have hS : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨A, hAinv, hAamp⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
     (IsCurve.topologicalKrullDim_eq_one (k := k) f)
   have hA : Stacks.Ample.IsInvertibleModule X A := hAinv

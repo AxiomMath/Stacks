@@ -369,12 +369,12 @@ theorem pIndependent_of_linearIndependent_differentials
       (scaleRel i l) E = (E.val i : (compositumFrobenius k K p)) * l E := by
     intro i l E
     classical
-    rw [hscaleRel, Finsupp.sum, Finsupp.finsetSum_apply]
+    rw [hscaleRel, Finsupp.sum, sum_apply]
     by_cases hE : E ∈ l.support
     · rw [Finset.sum_eq_single E]
       · rw [Finsupp.single_apply, ite_eq_left rfl]
       · intro b _ hbE
-        rw [Finsupp.single_apply, ite_eq_right hbE]
+        rw [Finsupp.single_apply, ite_eq_right hbE.symm]
       · exact fun h => absurd hE h
     · have hlE0 : l E = 0 := by simpa [Finsupp.mem_support_iff] using hE
       rw [hlE0, mul_zero]
@@ -428,7 +428,7 @@ theorem pIndependent_of_linearIndependent_differentials
     classical
     set v : I → KaehlerDifferential k K := fun i => (KaehlerDifferential.D k K) (x i) with hv
     let g0 : (Submodule.span K (Set.range v)) →ₗ[K] K :=
-      (Finsupp.lapply i : (I →₀ K) →ₗ[K] K) ∘ₗ hd.repr
+      FunLike.evalLinearMap K (I →₀ K) i ∘ₗ hd.repr
     obtain ⟨g, hg⟩ := LinearMap.exists_extend g0
     refine ⟨(KaehlerDifferential.linearMapEquivDerivation k K) g, ?_⟩
     intro j
@@ -449,7 +449,7 @@ theorem pIndependent_of_linearIndependent_differentials
       intro F hF
       have hF0 := hsupp F hF
       ext j
-      simp only [Finsupp.coe_zero, Pi.zero_apply]
+      simp only [FunLike.coe_zero, Pi.zero_apply]
       by_contra hj
       have hle : F.val j ≤ td F.val := Finset.single_le_sum (by intros; exact Nat.zero_le _)
         (Finsupp.mem_support_iff.mpr hj)
@@ -467,7 +467,7 @@ theorem pIndependent_of_linearIndependent_differentials
       intro F hF
       rw [hmf1 F hF, show l F • (1:K) = ((l F : K)) * 1 from smul_eq_mul _ _, mul_one]
     ext F
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_zero, Pi.zero_apply]
     by_cases hF : F ∈ l.support
     · exfalso
       have hsupeq : l.support = {F} := by
@@ -529,7 +529,7 @@ theorem pIndependent_of_linearIndependent_differentials
         obtain ⟨i, hi⟩ := hex
         have hval := Drel_apply_shift i l E hi
         rw [hD0 i] at hval
-        simp only [Finsupp.coe_zero, Pi.zero_apply] at hval
+        simp only [FunLike.coe_zero, Pi.zero_apply] at hval
         have hne : (E.val i : (compositumFrobenius k K p)) ≠ 0 := by
           have hcp : CharP (compositumFrobenius k K p) p := inferInstance
           rw [Ne, CharP.cast_eq_zero_iff (compositumFrobenius k K p) p (E.val i)]
@@ -571,9 +571,9 @@ private theorem monomialPow_mul_sub_single {I : Type*} (x : I → K) (E F : I �
   rcases eq_or_ne j i₀ with hj | hj
   · subst hj
     have hs : (Finsupp.single j 1) j = 1 := Finsupp.single_eq_same
-    simp only [Finsupp.add_apply, Finsupp.tsub_apply, hs]; omega
+    simp only [add_apply, Finsupp.tsub_apply, hs]; omega
   · have hs : (Finsupp.single i₀ 1) j = 0 := Finsupp.single_eq_of_ne hj
-    simp only [Finsupp.add_apply, Finsupp.tsub_apply, hs]; omega
+    simp only [add_apply, Finsupp.tsub_apply, hs]; omega
 
 /-- Exponent arithmetic: `(x^q)^p · x^{r - 1_{i₀}} = x^{(p•q + r) - 1_{i₀}}` when `r(i₀) ≥ 1`. -/
 private theorem monomialPow_pow_mul_sub_single {I : Type*} (x : I → K) (p : ℕ) (q r : I →₀ ℕ)
@@ -602,7 +602,7 @@ private theorem constr_apply_monomialPow {I : Type*} (x : I → K) (p : ℕ)
     exists_monomialPow_eq_smul (k := k) x p hp.out.pos G
   rw [hGsmul, map_smul, hbasis ⟨r, hrbound⟩]
   have hGi : G i₀ = p * q i₀ + r i₀ := by
-    simpa [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] using
+    simpa [add_apply, smul_apply, smul_eq_mul] using
       congrArg (fun (f : I →₀ ℕ) => f i₀) hdecomp
   have hcast : (G i₀ : K) = (r i₀ : K) := by
     rw [hGi]; push_cast; rw [CharP.cast_eq_zero K p]; ring
@@ -640,7 +640,7 @@ private theorem linearIndependent_differentials_of_pBasis {I : Type*} (x : I →
       rw [← monomialPow_add, hGf (E + F), hGf E, hGf F]
       simp only [smul_eq_mul]
       have hEF : ((E + F) i₀ : K) = (E i₀ : K) + (F i₀ : K) := by
-        rw [Finsupp.add_apply]; push_cast; ring
+        rw [add_apply]; push_cast; ring
       rw [hEF]
       have hF0 : (F i₀ : K) * (monomialPow x E * monomialPow x (F - Finsupp.single i₀ 1))
           = (F i₀ : K) * monomialPow x ((E + F) - Finsupp.single i₀ 1) := by
@@ -1246,7 +1246,7 @@ theorem PIndependent.injective {I : Type*} {x : I → K} {p : ℕ}
   have heq := hmono hmeq
   have hsingle : (Finsupp.single i 1 : I →₀ ℕ) = Finsupp.single j 1 := congrArg Subtype.val heq
   have hval := congrArg (fun (f : I →₀ ℕ) => f i) hsingle
-  simp only [Finsupp.single_eq_same, Finsupp.single_apply, ite_eq_right (Ne.symm hne)] at hval
+  simp only [Finsupp.single_eq_same, Finsupp.single_apply, ite_eq_right hne] at hval
   exact one_ne_zero hval
 
 /-- The monomial family of an injective family `x` is the monomial family of `Set.range x`,

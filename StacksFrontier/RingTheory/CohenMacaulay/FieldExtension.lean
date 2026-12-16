@@ -609,10 +609,11 @@ private lemma depth_eq_ringKrullDim_of_isCohenMacaulay_fiber {S T : Type*} [Comm
       ⟨r, inferInstance, inferInstance⟩).asIdeal with hQdef
   have hQ : Q.comap (Algebra.TensorProduct.includeRight : T →ₐ[S] q.Fiber T) = r := by
     rw [hQdef, ← PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply, OrderIso.symm_apply_apply]
-  have : (Q.comap (Algebra.TensorProduct.includeRight : T →ₐ[S] q.Fiber T)).LiesOver q :=
+  have : (Q.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight : T →ₐ[S] q.Fiber T))).LiesOver q :=
     ⟨by rw [hQ]; exact Ideal.LiesOver.over⟩
-  have e2 : Localization.AtPrime (Q.comap (Algebra.TensorProduct.includeRight :
-      T →ₐ[S] q.Fiber T)) ≃ₐ[S] Localization.AtPrime r :=
+  have e2 : Localization.AtPrime (Q.comap (RingHomClass.toRingHom
+      (Algebra.TensorProduct.includeRight : T →ₐ[S] q.Fiber T))) ≃ₐ[S] Localization.AtPrime r :=
     Localization.localAlgEquiv _ r (AlgEquiv.refl : T ≃ₐ[S] T) (by rw [hQ]; ext x; simp)
   have E : Localization.AtPrime Q ≃+* Localization.AtPrime r ⧸
       (maximalIdeal (Localization.AtPrime q)).map

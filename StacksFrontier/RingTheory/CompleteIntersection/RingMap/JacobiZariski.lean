@@ -262,7 +262,6 @@ public theorem cotangentMap_toComp_injective_of_isLocalCompleteIntersection
         (β.ofComp α).toAlgHom.toRingHom) := by
       ext x
       simp [Generators.ker_eq_ker_aeval_val]
-      rfl
     rw [hK]
     exact inf_sq_eq_mul_of_surjective (β.ofComp α).toAlgHom.toRingHom
       (Generators.toAlgHom_ofComp_surjective β α) (algebraMap β.Ring C) hβ.isH1Regular
@@ -344,7 +343,7 @@ private theorem polynomial_inf_sq_eq_mul_of_surjective_presentations
   · rintro x ⟨hxI, hxK⟩
     have hlxI : l x ∈ I₀ := hlI ▸ Ideal.mem_map_of_mem l hxI
     have hlxK : l x ∈ K₀ ^ 2 := by
-      apply pow_le_pow_left' hlK
+      apply pow_le_pow_left hlK
       rw [← Ideal.map_pow]
       exact Ideal.mem_map_of_mem l hxK
     have hlx : l x ∈ I₀ * K₀ := hsq ▸ ⟨hlxI, hlxK⟩
@@ -462,7 +461,7 @@ private theorem polynomialEquiv_eval {D E : Type*} [CommRing D] [CommRing E]
   apply MvPolynomial.ringHom_ext
   · intro r
     simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, polynomialEquiv_C, eval₂Hom_C]
+      RingHom.coe_coe, polynomialEquiv_C, eval₂Hom_C]
     exact (DFunLike.congr_fun hcomm r).symm
   · intro s
     simp [polynomialEquiv_X]

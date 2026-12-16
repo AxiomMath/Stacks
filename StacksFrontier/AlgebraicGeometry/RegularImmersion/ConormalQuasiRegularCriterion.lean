@@ -243,7 +243,7 @@ theorem chartIdeal_map_of_le (i : Z ⟶ X) [IsImmersion i] (U U' : X.affineOpens
     Scheme.IdealSheafData.map_ideal (coborderIdeal i) hW
   refine le_antisymm (fun b hb => ?_) (Ideal.map_le_iff_le_comap.mpr fun a ha => ?_)
   · have hkey : (coborderIdeal i).ideal (coborderAffineChart i U' hU')
-        ≤ Ideal.map (coborderSectionEquiv i U' hU')
+        ≤ Ideal.map (RingHomClass.toRingHom (coborderSectionEquiv i U' hU'))
           (Ideal.map (X.presheaf.map (homOfLE hle).op).hom (chartIdeal i U)) := by
       rw [← hmapW]
       refine Ideal.map_le_iff_le_comap.mpr fun x hx => ?_

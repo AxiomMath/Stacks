@@ -126,7 +126,7 @@ theorem freeAlgebraPushMap_comp_presentation :
       (Opens.grothendieckTopology X) A₁ B₁ E₁ a₁ α₁).symm).trans ?_
     exact Category.assoc _ _ _
   · rw [whiskerRight_map_comp_pushforward_map]
-    erw [Functor.map_comp, Functor.whiskerRight_comp]
+    rw [Functor.map_comp, Functor.whiskerRight_comp]
     refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (· ≫ _) (freeAlgebraSheafVariable_comp_freeAlgebraPushMap f A₁ E₁ A₂
       E₂ ρ ε)).trans ?_
@@ -339,7 +339,7 @@ theorem freeAlgebraPushMap_naturality :
       (Opens.grothendieckTopology X) A₁ E₁ E₁' k₁).symm).trans ?_
     exact Category.assoc _ _ _
   · rw [whiskerRight_map_comp_pushforward_map]
-    erw [Functor.map_comp, Functor.whiskerRight_comp]
+    rw [Functor.map_comp, Functor.whiskerRight_comp]
     refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (· ≫ _) (freeAlgebraSheafVariable_comp_freeAlgebraPushMap f A₁ E₁ A₂
       E₂ ρ ε)).trans ?_

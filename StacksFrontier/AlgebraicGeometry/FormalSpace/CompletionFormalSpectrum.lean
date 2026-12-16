@@ -698,7 +698,8 @@ private theorem exists_quotientStage_factor (hI : I.FG)
   have hφ : J.val ≤ RingHom.ker φ := by
     intro a ha
     have ha' : AdicCompletion.evalₐ I (n + 1) a = 0 := by
-      change a ∈ RingHom.ker (AdicCompletion.evalₐ I (n + 1)).toRingHom
+      change a ∈ RingHom.ker (AdicCompletion.evalₐ I (n + 1) :
+        AdicCompletion I A →+* A ⧸ I ^ (n + 1))
       rw [AdicCompletion.ker_evalₐ_eq_map_pow I hI]
       exact ha
     change ρq (AdicCompletion.evalₐ I (n + 1) a) = 0

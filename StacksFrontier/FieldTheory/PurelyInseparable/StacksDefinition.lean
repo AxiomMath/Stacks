@@ -64,7 +64,7 @@ theorem not_isPurelyInseparableStacks_of_charZero [CharZero k] :
 @[stacks 030J "item (3): in characteristic zero Mathlib's `IsPurelyInseparable` means `K = k`"]
 theorem isPurelyInseparable_iff_surjective_algebraMap_of_charZero [CharZero k] :
     IsPurelyInseparable k K ↔ Function.Surjective (algebraMap k K) := by
-  simp [isPurelyInseparable_iff_pow_mem k 1, RingHom.mem_range, Function.Surjective]
+  simp [isPurelyInseparable_iff_pow_mem k 1, Function.Surjective]
 
 /-- **Stacks 030J (3)**, in every characteristic: `K/k` is purely inseparable in the sense of
 the Stacks Project if and only if it is so in Mathlib's sense and `k` has positive

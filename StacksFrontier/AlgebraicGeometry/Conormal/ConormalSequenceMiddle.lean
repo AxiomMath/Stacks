@@ -38,12 +38,11 @@ commutative-algebra exactness statement that the conormal sequence is an instanc
 
 ## Implementation notes
 
-`Stacks.Immersion.iso_inv_hom_apply` and `Stacks.Immersion.iso_hom_inv_apply` record the round
-trips of an isomorphism of modules on elements; injectivity of the inverse is
-`Stacks.ConormalSequenceTwoImmersions.injective_iso_inv`. They are stated separately because the
-isomorphisms they are used at —
-the affine identifications of [Stacks Project, Tag 01R3] part (2) — have very large types, and
-the round trip has to be proved once, generically, rather than unfolded at each use.
+The round trips of an isomorphism of modules on elements are `ModuleCat.inv_hom_apply` and
+`ModuleCat.hom_inv_apply`; injectivity of the inverse is
+`Stacks.ConormalSequenceTwoImmersions.injective_iso_inv`. The isomorphisms they are used at —
+the affine identifications of [Stacks Project, Tag 01R3] part (2) — have very large types, so
+the round trip is applied through these generic lemmas rather than unfolded at each use.
 
 The three ideals of a chart are not parameters: they are the kernels of the maps on sections of
 the three immersions over the chart, which is what makes them comparable to one another. The
@@ -183,17 +182,6 @@ theorem hom_eq_zero_of_val_app {Zr : RingedSpace.{u, u}}
   refine SheafOfModules.hom_ext ((PresheafOfModules.toPresheaf _).map_injective ?_)
   ext A x
   exact h A.unop x
-
-/-- **An isomorphism of modules is undone by its inverse.** -/
-theorem iso_inv_hom_apply {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (A : M ≅ N) (x : M) :
-    A.inv.hom (A.hom.hom x) = x := by
-  rw [← ModuleCat.hom_comp_apply, A.hom_inv_id]
-  rfl
-
-/-- **An isomorphism of modules is undone by its inverse, the other way round.** -/
-theorem iso_hom_inv_apply {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (A : M ≅ N) (y : N) :
-    A.hom.hom (A.inv.hom y) = y :=
-  iso_inv_hom_apply A.symm y
 
 /-- **Every open of the source of an immersion is the preimage of an open of the target.** An
 immersion is an embedding, so its underlying map is inducing. -/

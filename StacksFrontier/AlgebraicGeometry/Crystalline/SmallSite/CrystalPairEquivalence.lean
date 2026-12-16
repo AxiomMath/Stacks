@@ -561,8 +561,8 @@ theorem levelTheta_stratCrystal {M : Type u} [AddCommGroup M] [Module (envD S hp
     rw [ha₀]
     rfl
   rw [levelTheta, TaylorExpansion.theta_apply, T.coeffs_eq_of_taylorSum hg]
-  simp only [g, Finsupp.finsetSum_apply, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  simp only [g, sum_apply, Finsupp.single_apply]
+  rw [Finset.sum_ite_eq]
   split_ifs with hK
   · rfl
   · exact (wholeSpaceSectionsVal_stratLimitEquiv_symm_eq_zero hp E hM e (hout K hK)).symm

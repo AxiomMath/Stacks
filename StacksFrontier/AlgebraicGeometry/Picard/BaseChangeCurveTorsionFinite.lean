@@ -56,7 +56,8 @@ theorem isCurve_baseChange_of_geometricallyIrreducible {k : Type u} [Field k]
     GeometricallyIntegral.isIntegral_of_subsingleton
       (pullback.snd Y.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))))
   exact
-    { topologicalKrullDim_eq_one := by
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one := by
         rw [AlgebraicGeometry.topologicalKrullDim_baseChange k K (pullback.fst _ _) _ Y.hom
           (IsPullback.of_hasPullback _ _)]
         exact IsCurve.topologicalKrullDim_eq_one Y.hom }

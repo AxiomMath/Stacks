@@ -398,7 +398,7 @@ public theorem transpose_congrTail :
 /-- **The transpose of the trivialisation of the open domain is the congruence isomorphism of
 pushforwards.** The clean form of `transpose_twistTail`: no isomorphism has to be cancelled,
 because `transpose_cocycle` is applied at `γ := p ≫ ι` with `hγ := rfl`, where the congruence of
-pushforwards is the identity by `…PushforwardCocycle.pushforwardCongr_refl_hom_app`. -/
+pushforwards is the identity by `AlgebraicGeometry.Scheme.Modules.pushforwardCongr_refl`. -/
 public theorem transpose_twistTail' :
     transpose ι N (𝟙 ((Scheme.Modules.pullback ι).obj N)) ≫
         (Scheme.Modules.pushforward ι).map
@@ -426,7 +426,7 @@ public theorem transpose_twistTail' :
       (Scheme.Modules.pullbackId X).hom.app N)
     ((Scheme.Modules.pullbackCongr hpi).hom.app N ≫
       (Scheme.Modules.pullbackId X).hom.app N) hcoc
-  rw [pushforwardCongr_refl_hom_app] at hstep
+  simp only [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app] at hstep
   have hci : (Scheme.Modules.pushforward ι).map
         (transpose p ((Scheme.Modules.pullback ι).obj N)
           ((Scheme.Modules.pullbackComp p ι).hom.app N ≫

@@ -65,8 +65,8 @@ public theorem equivPi_apply_eq_castHom (x : ZMod N) (p : N.primeFactors) :
 public theorem castHom_profiniteMod (z : ProfiniteIntegers) (p : N.primeFactors) :
     ZMod.castHom (Nat.ordProj_dvd N p) (ZMod ((p : ℕ) ^ N.factorization p)) (profiniteMod N hN z) =
       PadicInt.toZModPow (N.factorization p) (z (primeFactorIndex N p)) := by
-  rw [← equivPi_apply_eq_castHom N hN, profiniteMod, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+  rw [← equivPi_apply_eq_castHom N hN, profiniteMod, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    RingEquiv.apply_symm_apply]
   rfl
 
 include hN in

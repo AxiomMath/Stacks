@@ -54,6 +54,7 @@ theorem exists_divisorClass_eq (c : Stacks.Picard.ofScheme C) :
     (Stacks.Picard.picardRepresentative C.toRingedSpace c).property
   have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
     hL.toAlgebraicGeometry
+  have := (‹IsCurve Ω g›).toIsVariety.toIsIntegral
   obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral C L
   exact ⟨_, (divisorClass_sectionDivisor g L s hs hL).trans
     (Stacks.Picard.classOf_picardRepresentative C.toRingedSpace c)⟩
@@ -61,6 +62,9 @@ theorem exists_divisorClass_eq (c : Stacks.Picard.ofScheme C) :
 variable (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] (n : ℕ) (Ψ : C ≅ C)
   (hΨ : Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p n)))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 omit [IsAlgClosed Ω] in
 /-- **`div (τ f) = div f ∘ σ`.** -/

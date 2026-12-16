@@ -151,7 +151,7 @@ theorem exists_local_factor_d {Y : C} {A : SheafOfModules.{u} (R.over Y)}
     simp
   refine ⟨l, ?_⟩
   rw [hd]
-  erw [Functor.map_comp, ← Category.assoc, hl, ← Functor.map_comp, ShortComplex.liftCycles_i]
+  rw [Functor.map_comp, ← Category.assoc, hl, ← Functor.map_comp, ShortComplex.liftCycles_i]
 
 end Site
 

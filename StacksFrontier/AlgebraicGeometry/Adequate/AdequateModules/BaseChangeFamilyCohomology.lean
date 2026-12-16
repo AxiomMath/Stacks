@@ -4,7 +4,6 @@ public import StacksFrontier.AlgebraicGeometry.Adequate.AdequateModules.BigSiteM
 public import StacksFrontier.AlgebraicGeometry.Adequate.AdequateModules.OpenRestriction
 public import StacksFrontier.AlgebraicGeometry.Adequate.AdequateModules.AffineSectionExactness
 public import StacksFrontier.AlgebraicGeometry.Adequate.AdequateFunctors.DomainCoreflection
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
 public import StacksFrontier.Algebra.Homology.DerivedFunctorLongExact
 public import StacksFrontier.Algebra.Homology.RightDerivedBiprod
 public import StacksFrontier.CategoryTheory.Abelian.RightDerivedPostcompose
@@ -411,8 +410,8 @@ public theorem openFamilyRingMap_comp {U V : X.left.obj.Opens} (h : U ≤ V) :
 public def openFamilyRestriction {U V : X.left.obj.Opens} (h : U ≤ V) :
     openFamilySections C W X π φ V ⟶ openFamilySections C W X π φ U :=
   Functor.whiskerLeft (SheafOfModules.forget C.structureSheaf)
-    (Stacks.PresheafOfModules.pushforwardIndexMap.{u}
-      (NatTrans.op (openFamilyHomOfLE C W X π h)) (openFamilyRingMap_comp C W X π φ h))
+    (PresheafOfModules.pushforwardNatTrans _ (openFamilyHomOfLE C W X π h) ≫
+      (PresheafOfModules.pushforwardCongr (openFamilyRingMap_comp C W X π φ h)).hom)
 
 /-- The restriction of sections is the restriction map of the sheaf. -/
 public theorem openFamilyRestriction_app_app_apply {U V : X.left.obj.Opens} (h : U ≤ V)
@@ -544,12 +543,7 @@ public instance isIso_openFamilyι_top : IsIso (openFamilyι C W X π ⊤) := by
 public def openFamilySectionsTopIso :
     openFamilySections C W X π φ ⊤ ≅ sectionsAlong C W φ :=
   Functor.isoWhiskerLeft (SheafOfModules.forget C.structureSheaf)
-    (Stacks.PresheafOfModules.pushforwardIsoOfIndexIso.{u} (asIso (openFamilyι C W X π ⊤)) (by
-      rw [openFamilyRingMap, Category.assoc, ← Functor.whiskerRight_comp]
-      change φ ≫ Functor.whiskerRight (NatTrans.op (openFamilyι C W X π ⊤) ≫
-        NatTrans.op (inv (openFamilyι C W X π ⊤))) C.structureSheaf.obj = φ
-      rw [← NatTrans.op_comp, IsIso.inv_hom_id, NatTrans.op_id, Functor.whiskerRight_id',
-        Category.comp_id]))
+    (PresheafOfModules.pushforwardNatIso φ (asIso (openFamilyι C W X π ⊤))).symm
 
 end Top
 

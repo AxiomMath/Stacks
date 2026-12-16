@@ -15,19 +15,20 @@ public import StacksFrontier.RingTheory.Spectrum.Prime.IrreducibleComponents
 # Stalk of the normalization
 
 Let `X` be a scheme such that every quasi-compact open has finitely many irreducible
-components, and let `Xⁿ ⟶ X` be its normalization. At a point `x`, the stalk of the
-pushforward of `𝒪_{Xⁿ}` is canonically the integral closure of `𝒪_{X,x}` both in the total
-ring of fractions of its reduction and in the product of the residue fields of its minimal
-primes. The set of those minimal primes is finite.
+components, and let `Xⁿ ⟶ X` be its normalization. This module collects the ring theory and
+the localization statements from which the stalks of the pushforward of `𝒪_{Xⁿ}` are computed:
+the local rings of `X` have finitely many minimal primes, the stalk of a quasi-compact
+quasi-separated pushforward is a localization of its sections over an affine open, and both the
+total ring of fractions of the reduction and the integral closure commute with localization.
+The identification of the stalk itself with an integral closure, [Stacks, Tag 0C3B], is
+`Stacks.NormalizationStalkAmbient.normalizationStalkAlgEquivIntegralClosureFractionRing` and
+`Stacks.NormalizationStalkAmbient.normalizationStalkAlgEquivIntegralClosureMinimalPrimes`.
 
 ## Main definitions
 
-* `Stacks.NormalizationStalkAmbient.reductionFractionRingHom` and
-  `minimalPrimes.residueFieldProductHom` are the canonical maps from a ring into the two ambient
-  algebras: the total ring of fractions of its reduction, and the product of the residue fields
-  of its minimal primes.
-* `AlgebraicGeometry.Scheme.normalizationPushforwardStalk` is the stalk at `x` of the
-  pushforward of the structure sheaf of the normalization.
+* `minimalPrimes.reductionFractionRingAlgEquivResidueFieldProduct`: the total ring of fractions
+  of the reduction of a ring with finitely many minimal primes, written as the product of the
+  residue fields of its minimal primes.
 
 ## Main results
 
@@ -37,23 +38,19 @@ primes. The set of those minimal primes is finite.
 
 The remaining results live in the `AlgebraicGeometry.Scheme` namespace.
 
-* `normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing` identifies the
-  normalization stalk with the integral closure in the total ring of fractions of the reduction.
-* `normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields` identifies it with
-  the integral closure in the product of the residue fields of the minimal primes.
-* `finite_minimalPrimes_stalk`: those minimal primes form a finite set.
+* `finite_minimalPrimes_stalk`: the local rings of `X` have finitely many minimal primes.
 * `pushforwardStalk_isLocalization`: for an affine open `U` containing `x` and a quasi-compact
   quasi-separated `f : Y ⟶ X`, the stalk at `x` of `f _* 𝒪_Y` is the localization of
   `Γ(Y, f ⁻¹ᵁ U)` at the image of the prime of `x`.
+* `fractionRingReductionLocalizationEquiv`: the total ring of fractions of the reduction of a
+  localization is the localization of the total ring of fractions of the reduction.
+* `integralClosureLocalizationEquiv`: taking the integral closure commutes with localization.
 
 ## Implementation notes
 
 The reduction of a ring `A` is represented by `A ⧸ nilradical A`, and the residue field at a
-prime `p` by `Ideal.ResidueField p`. The algebra structure on the pushforward stalk is induced
-by the stalk of the structure-sheaf map of the normalization morphism. Thus both displayed
-equivalences are equivalences over `𝒪_{X,x}` and in particular record the canonical
-compatibility with the local-ring maps. The subalgebra form of the integral closure is
-Mathlib's `integralClosure`.
+prime `p` by `Ideal.ResidueField p`. The subalgebra form of the integral closure is Mathlib's
+`integralClosure`.
 
 ## References
 
@@ -67,14 +64,6 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace minimalPrimes
-
-/-- The canonical map from a ring to the product of the residue fields of its minimal
-primes. -/
-public noncomputable def residueFieldProductHom (A : Type*) [CommRing A] :
-    A →+* residueFieldProduct A :=
-  RingHom.pi fun p : minimalPrimes A ↦
-    letI : p.val.IsPrime := p.property.1.1
-    algebraMap A p.val.ResidueField
 
 /-- The total fraction ring of a ring's reduction, written as the product of the residue
 fields at the ring's minimal primes. -/
@@ -106,200 +95,6 @@ public theorem isFractionRing_localization_of_artinian
           (Algebra.algebraMapSubmonoid A (nonZeroDivisors R)) B ha)
 
 namespace AlgebraicGeometry.Scheme
-
-/-- The stalk at `x` of the pushforward of the structure sheaf of the normalization of `X`. -/
-public abbrev normalizationPushforwardStalk (X : Scheme.{u})
-    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X) : CommRingCat.{u} :=
-  let ν := normalization X hX
-  (TopCat.Presheaf.stalkFunctor CommRingCat x).obj
-    ((TopCat.Sheaf.pushforward CommRingCat ν.base).obj
-      (normalizationScheme X hX).sheaf).presheaf
-
-/-- The canonical `𝒪_{X,x}`-algebra structure on the stalk of the pushforward of the
-structure sheaf of the normalization. -/
-@[instance_reducible]
-public noncomputable def normalizationPushforwardStalkAlgebra (X : Scheme.{u})
-    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X) : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
-  let ν := normalization X hX
-  ((TopCat.Presheaf.stalkFunctor CommRingCat x).map ν.c).hom.toAlgebra
-
-private lemma residueFieldCongr_evaluation_eq {X : Scheme.{u}} (U : X.Opens)
-    {x y : X} (h : x = y) (hx : x ∈ U) (hy : y ∈ U)
-    (a : Γ(X, U)) :
-    (X.residueFieldCongr h).symm.hom (X.evaluation U y hy a) =
-      X.evaluation U x hx a := by
-  cases h
-  rfl
-
-private def residueFieldEquivOfEq {R : Type*} [CommRing R]
-    (p q : Ideal R) [p.IsPrime] [q.IsPrime] (h : p = q) :
-    p.ResidueField ≃+* q.ResidueField := by
-  subst q
-  exact RingEquiv.refl _
-
-private lemma residueFieldEquivOfEq_algebraMap {R : Type*} [CommRing R]
-    (p q : Ideal R) [p.IsPrime] [q.IsPrime] (h : p = q) (r : R) :
-    residueFieldEquivOfEq p q h (algebraMap R p.ResidueField r) =
-      algebraMap R q.ResidueField r := by
-  subst q
-  rfl
-
-/-- The affine chart sends a generic point of `U` to itself. -/
-private lemma fromSpec_isoSpec_hom_generic {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    (η : {η : genericPoints X // η.val ∈ U}) :
-    hU.fromSpec (hU.isoSpec.hom ⟨η.val.val, η.property⟩) = η.val.val := by
-  change (hU.isoSpec.hom ≫ hU.fromSpec) ⟨η.val.val, η.property⟩ = η.val.val
-  rw [hU.isoSpec_hom_fromSpec]
-  rfl
-
-/-- The minimal prime attached to a generic point is the prime of its image in `Spec`. -/
-private lemma genericPointsInOpenEquivMinimalPrimes_eq_isoSpec {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (η : {η : genericPoints X // η.val ∈ U}) :
-    (genericPointsInOpenEquivMinimalPrimes hU η : Ideal Γ(X, U)) =
-      (hU.isoSpec.hom ⟨η.val.val, η.property⟩).asIdeal := by
-  simpa [IsAffineOpen.primeIdealOf] using genericPointsInOpenEquivMinimalPrimes_asIdeal hU η
-
-private noncomputable def genericPointResidueFieldEquivMinimalPrime
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsAffineOpen U)
-    (η : {η : genericPoints X // η.val ∈ U}) :
-    X.residueField η.val.val ≃+*
-      @Ideal.ResidueField (Γ(X, U)) _
-        (genericPointsInOpenEquivMinimalPrimes hU η).val
-        (genericPointsInOpenEquivMinimalPrimes hU η).property.1.1 := by
-  let A := Γ(X, U)
-  let eIndex := genericPointsInOpenEquivMinimalPrimes hU
-  let : (eIndex η).val.IsPrime := (eIndex η).property.1.1
-  let xU : U.toScheme := ⟨η.val.val, η.property⟩
-  let xSpec : Spec (.of A) := hU.isoSpec.hom xU
-  let : xSpec.asIdeal.IsPrime := xSpec.isPrime
-  let eSpec : Spec (.of A) ≅ U.toScheme := hU.isoSpec.symm
-  let j : Spec (.of A) ⟶ X := eSpec.hom ≫ U.ι
-  have hj : j xSpec = η.val.val := fromSpec_isoSpec_hom_generic hU η
-  have hq : (eIndex η : Ideal A) = xSpec.asIdeal :=
-    genericPointsInOpenEquivMinimalPrimes_eq_isoSpec hU η
-  let eCast : (eIndex η).val.ResidueField ≃+* xSpec.asIdeal.ResidueField :=
-    residueFieldEquivOfEq (eIndex η).val xSpec.asIdeal hq
-  let eRes : X.residueField η.val.val ≃+* xSpec.asIdeal.ResidueField :=
-    (X.residueFieldCongr hj).symm.commRingCatIsoToRingEquiv.trans
-      ((asIso (j.residueFieldMap xSpec)).commRingCatIsoToRingEquiv.trans
-        ((Scheme.Spec.residueFieldIso (.of A) xSpec).commRingCatIsoToRingEquiv))
-  exact eRes.trans eCast.symm
-
-private lemma genericPointResidueFieldEquivMinimalPrime_evaluation
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsAffineOpen U)
-    (η' : {η : genericPoints X // η.val ∈ U}) (a : Γ(X, U)) :
-    let q := genericPointsInOpenEquivMinimalPrimes hU η'
-    let : q.val.IsPrime := q.property.1.1
-    genericPointResidueFieldEquivMinimalPrime X U hU η'
-      (X.evaluation U η'.val.val η'.property a) = algebraMap Γ(X, U) q.val.ResidueField a := by
-  let A := Γ(X, U)
-  let eIndex := genericPointsInOpenEquivMinimalPrimes hU
-  let ePoint := genericPointResidueFieldEquivMinimalPrime X U hU
-  let z := η'.val.val
-  have hηU : z ∈ U := η'.property
-  let xU : U.toScheme := ⟨z, hηU⟩
-  let xSpec : (Spec (.of A)) := hU.isoSpec.hom xU
-  let : xSpec.asIdeal.IsPrime := xSpec.isPrime
-  let q := eIndex η'
-  let : q.val.IsPrime := q.property.1.1
-  let j : Spec (.of A) ⟶ X := hU.fromSpec
-  have hj : j xSpec = z := fromSpec_isoSpec_hom_generic hU η'
-  have hq : (q : Ideal A) = xSpec.asIdeal :=
-    genericPointsInOpenEquivMinimalPrimes_eq_isoSpec hU η'
-  let eSpecRes : (Spec (.of A)).residueField xSpec ≃+* xSpec.asIdeal.ResidueField :=
-    (Scheme.Spec.residueFieldIso (.of A) xSpec).commRingCatIsoToRingEquiv
-  let eJRes : X.residueField z ≃+* (Spec (.of A)).residueField xSpec :=
-    (X.residueFieldCongr hj).symm.commRingCatIsoToRingEquiv.trans
-      ((asIso (j.residueFieldMap xSpec)).commRingCatIsoToRingEquiv)
-  let eCast : q.val.ResidueField ≃+* xSpec.asIdeal.ResidueField :=
-    residueFieldEquivOfEq q.val xSpec.asIdeal hq
-  change ePoint η' (X.evaluation U z hηU a) = _
-  unfold ePoint
-  change eCast.symm (eSpecRes (eJRes (X.evaluation U z hηU a))) = _
-  have hxj : j xSpec ∈ U := by rwa [hj]
-  have hxpre : xSpec ∈ j ⁻¹ᵁ U := hxj
-  have hcongr : (X.residueFieldCongr hj).symm.hom
-      (X.evaluation U z hηU a) = X.evaluation U (j xSpec) hxj a :=
-    residueFieldCongr_evaluation_eq U hj hxj hηU a
-  have hnat := Scheme.evaluation_naturality_apply j xSpec hxj a
-  unfold eJRes
-  change eCast.symm (eSpecRes (j.residueFieldMap xSpec
-    ((X.residueFieldCongr hj).symm.hom (X.evaluation U z hηU a)))) = _
-  have hspec : eSpecRes
-      ((Spec (.of A)).evaluation (j ⁻¹ᵁ U) xSpec hxpre (j.app U a)) =
-        algebraMap A xSpec.asIdeal.ResidueField a := by
-    rw [← eSpecRes.apply_symm_apply (algebraMap A xSpec.asIdeal.ResidueField a)]
-    apply congrArg eSpecRes
-    have heval : (Spec (.of (Γ(X, U)))).evaluation
-        (j ⁻¹ᵁ U) xSpec hxpre (j.app U a) =
-        (Spec (.of (Γ(X, U)))).evaluation ⊤ xSpec (by simp)
-          ((Scheme.ΓSpecIso (Γ(X, U))).inv a) := by
-      change (((Spec (.of (Γ(X, U)))).presheaf.germ
-          (j ⁻¹ᵁ U) xSpec hxpre) ≫ (Spec (.of (Γ(X, U)))).residue xSpec)
-          (hU.fromSpec.app U a) =
-        (((Spec (.of (Γ(X, U)))).presheaf.germ ⊤ xSpec (by simp)) ≫
-          (Spec (.of (Γ(X, U)))).residue xSpec)
-          ((Scheme.ΓSpecIso (Γ(X, U))).inv a)
-      have hi : (eqToHom hU.fromSpec_preimage_self) =
-          (homOfLE (show j ⁻¹ᵁ U ≤ ⊤ from le_top)) := Subsingleton.elim _ _
-      rw [hU.fromSpec_app_self, CommRingCat.comp_apply, hi, CommRingCat.comp_apply]
-      have hgerm := (Spec (CommRingCat.of (↑Γ(X, U)))).presheaf.germ_res_apply
-        (homOfLE (show j ⁻¹ᵁ U ≤ ⊤ from le_top)) xSpec hxpre
-        ((Scheme.ΓSpecIso Γ(X, U)).inv a)
-      exact congrArg
-        (fun t : (Spec (CommRingCat.of (Γ(X, U)))).presheaf.stalk xSpec =>
-          ((Spec (CommRingCat.of (Γ(X, U)))).residue xSpec) t) hgerm
-    rw [heval]
-    have hmap := congrArg (fun φ => φ a)
-      (Scheme.Spec.algebraMap_residueFieldIso_inv (.of A) xSpec)
-    change (((Spec (.of A)).presheaf.germ ⊤ xSpec (by simp)) ≫
-        (Spec (.of A)).residue xSpec) ((Scheme.ΓSpecIso (.of A)).inv a) =
-      (Scheme.Spec.residueFieldIso (.of A) xSpec).inv
-        (algebraMap A xSpec.asIdeal.ResidueField a)
-    exact hmap.symm
-  have hcast : eCast (algebraMap A q.val.ResidueField a) =
-      algebraMap A xSpec.asIdeal.ResidueField a :=
-    residueFieldEquivOfEq_algebraMap q.val xSpec.asIdeal hq a
-  rw [hcongr, hnat, hspec, ← hcast, RingEquiv.symm_apply_apply]
-
-/-- The generic-point sections over an affine open form the total fraction ring of its
-reduction. -/
-private noncomputable def genericPreimageSectionsAlgEquivReductionFractionRing
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsAffineOpen U)
-    (hMin : (minimalPrimes Γ(X, U)).Finite)
-    [Finite {η : genericPoints X // η.val ∈ U}] :
-    let A := Γ(X, U)
-    let f := fromGenericPointResidueFields X
-    let S := Γ(genericPointResidueSpectrum X, f ⁻¹ᵁ U)
-    letI : Algebra A S := (f.app U).hom.toAlgebra
-    S ≃ₐ[A] FractionRing (A ⧸ _root_.nilradical A) := by
-  classical
-  let A := Γ(X, U)
-  let f := fromGenericPointResidueFields X
-  let S := Γ(genericPointResidueSpectrum X, f ⁻¹ᵁ U)
-  let I := {η : genericPoints X // η.val ∈ U}
-  let : Algebra A S := (f.app U).hom.toAlgebra
-  let (η : I) : Algebra A (X.residueField η.val.val) :=
-    (X.evaluation U η.val.val η.property).hom.toAlgebra
-  let eG : S ≃ₐ[A] (∀ η : I, X.residueField η.val.val) :=
-    AlgEquiv.ofCommutes
-      (genericPreimageSectionsRingEquiv X U)
-      (fun a => funext fun η => congrArg (fun g => g.hom a)
-        (genericPreimageSectionsRingEquiv_comp_app X U η))
-  let eIndex := genericPointsInOpenEquivMinimalPrimes hU
-  let (q : minimalPrimes A) : q.val.IsPrime := q.property.1.1
-  let eFields : (∀ η : I, X.residueField η.val.val) ≃ₐ[A]
-      (∀ η : I, (eIndex η).val.ResidueField) :=
-    AlgEquiv.piCongrRight fun η => AlgEquiv.ofCommutes
-      (genericPointResidueFieldEquivMinimalPrime X U hU η)
-      (genericPointResidueFieldEquivMinimalPrime_evaluation X U hU η)
-  let eReindex : (∀ η : I, (eIndex η).val.ResidueField) ≃ₐ[A]
-      minimalPrimes.residueFieldProduct A :=
-    AlgEquiv.piCongrLeft (R := A) (A₁ := fun q : minimalPrimes A => q.val.ResidueField) eIndex
-  exact eG.trans (eFields.trans (eReindex.trans
-    (minimalPrimes.reductionFractionRingAlgEquivResidueFieldProduct A hMin).symm))
 
 /-- The local ring of `X` at `x` has only finitely many minimal primes. -/
 public theorem finite_minimalPrimes_stalk (X : Scheme.{u})
@@ -506,118 +301,5 @@ localizations at `M` of `R` and of `S`, then `C` is the integral closure of `A` 
       ← IsScalarTower.algebraMap_apply R A (integralClosure A L)]
     exact congrArg Subtype.val (e'.commutes r)
   exact DFunLike.congr_fun h
-
-/-- The stalk of the pushforward of the structure sheaf of the normalization is canonically
-isomorphic, as an `𝒪_{X,x}`-algebra, to the integral closure of `𝒪_{X,x}` in the total ring of
-fractions of its reduction. -/
-@[stacks 0C3B "the total ring of fractions of the reduction"]
-public noncomputable def
-    normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing
-    (X : Scheme.{u})
-    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X) :
-    let A := X.presheaf.stalk x
-    letI : Algebra A (normalizationPushforwardStalk X hX x) :=
-      normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra A (FractionRing (A ⧸ _root_.nilradical A)) :=
-      (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A).toAlgebra
-    normalizationPushforwardStalk X hX x ≃ₐ[A]
-      integralClosure A (FractionRing (A ⧸ _root_.nilradical A)) := Classical.choice (by
-  classical
-  let := quasiCompactFromGenericPointResidueFields X hX
-  let := quasiSeparatedFromGenericPointResidueFields X
-  let f := fromGenericPointResidueFields X
-  let ν := normalization X hX
-  let C := normalizationPushforwardStalk X hX x
-  let F := ν.base _* (normalizationScheme X hX).presheaf
-  let A := X.presheaf.stalk x
-  let : Algebra A C := normalizationPushforwardStalkAlgebra X hX x
-  obtain ⟨U, hU, hx, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
-  let R := Γ(X, U)
-  let S := FractionRing (R ⧸ _root_.nilradical R)
-  let T := Γ(normalizationScheme X hX, ν ⁻¹ᵁ U)
-  let M := (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
-  let L := Localization (Algebra.algebraMapSubmonoid S M)
-  let : Algebra R A := X.presheaf.algebra_section_stalk ⟨x, hx⟩
-  have : IsLocalization M A := hU.isLocalization_stalk ⟨x, hx⟩
-  let : Algebra R T := (ν.app U).hom.toAlgebra
-  let : Algebra T C := (F.germ U x hx).hom.toAlgebra
-  let : Algebra R C := ((F.germ U x hx).hom.comp (ν.app U).hom).toAlgebra
-  have : IsScalarTower R T C := .of_algebraMap_eq' rfl
-  have : IsScalarTower R A C := .of_algebraMap_eq' (by
-    change ((F.germ U x hx).hom.comp (ν.app U).hom) =
-      (((TopCat.Presheaf.stalkFunctor CommRingCat x).map ν.c).hom.comp
-        (X.presheaf.germ U x hx).hom)
-    exact congrArg CommRingCat.Hom.hom
-      (TopCat.Presheaf.stalkFunctor_map_germ U x hx ν.c).symm)
-  have : IsLocalization (Algebra.algebraMapSubmonoid T M) C :=
-    pushforwardStalk_isLocalization ν U hU x hx
-  let : Algebra R Γ(genericPointResidueSpectrum X, f ⁻¹ᵁ U) :=
-    (f.app U).hom.toAlgebra
-  have hmin : (minimalPrimes R).Finite :=
-    finite_minimalPrimes_of_affine_open hX U hU.isoSpec.symm
-  let : Finite (minimalPrimes R) := hmin
-  let : Finite {η : genericPoints X // η.val ∈ U} :=
-    Finite.of_equiv (minimalPrimes R)
-      (genericPointsInOpenEquivMinimalPrimes hU).symm
-  let eS := genericPreimageSectionsAlgEquivReductionFractionRing X U hU hmin
-  let eT : T ≃ₐ[R] integralClosure R S :=
-    (AlgEquiv.ofCommutes
-      (f.normalizationObjIso hU).commRingCatIsoToRingEquiv (fun r => by
-        change (f.normalizationObjIso hU).hom (ν.app U r) = _
-        have he := congrArg (fun g => g r) (f.fromNormalization_app hU)
-        rw [he]
-        exact (f.normalizationObjIso hU).inv_hom_id_apply _)).trans eS.mapIntegralClosure
-  let : Algebra A L := localizationAlgebra M S
-  have : IsScalarTower R A L := isScalarTower_localizationAlgebra M S
-  let eC : C ≃ₐ[A] integralClosure A L := integralClosureLocalizationEquiv M eT
-  let (p : minimalPrimes R) : p.val.IsPrime := p.property.1.1
-  have : IsArtinianRing S :=
-    (minimalPrimes.reductionFractionRingAlgEquivResidueFieldProduct R
-      hmin).toRingEquiv.symm.isArtinianRing
-  let eL := fractionRingReductionLocalizationEquiv R A M
-  let eLRing : L ≃+* FractionRing (A ⧸ _root_.nilradical A) := eL.toRingEquiv
-  have heL (a : A) :
-      eLRing (algebraMap A L a) = Stacks.NormalizationStalkAmbient.reductionFractionRingHom A a :=
-    eL.commutes a
-  let : Algebra A (FractionRing (A ⧸ _root_.nilradical A)) :=
-    (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A).toAlgebra
-  exact ⟨eC.trans (AlgEquiv.ofCommutes (R := A) eLRing heL).mapIntegralClosure⟩)
-
-/-- The stalk of the pushforward of the structure sheaf of the normalization is canonically
-isomorphic, as an `𝒪_{X,x}`-algebra, to the integral closure of `𝒪_{X,x}` in the product of the
-residue fields of its minimal primes. -/
-@[stacks 0C3B "the product of the minimal-prime residue fields"]
-public noncomputable def
-    normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields
-    (X : Scheme.{u})
-    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X) :
-    let A := X.presheaf.stalk x
-    letI (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-    letI : Algebra A (normalizationPushforwardStalk X hX x) :=
-      normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra A (minimalPrimes.residueFieldProduct A) :=
-      (minimalPrimes.residueFieldProductHom A).toAlgebra
-    normalizationPushforwardStalk X hX x ≃ₐ[A]
-      integralClosure A (minimalPrimes.residueFieldProduct A) := Classical.choice (by
-  let A := X.presheaf.stalk x
-  let (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-  let : Algebra A (normalizationPushforwardStalk X hX x) :=
-    normalizationPushforwardStalkAlgebra X hX x
-  let e₀ := minimalPrimes.reductionFractionRingAlgEquivResidueFieldProduct A
-    (finite_minimalPrimes_stalk X hX x)
-  let e₀Ring : FractionRing (A ⧸ _root_.nilradical A) ≃+* minimalPrimes.residueFieldProduct A :=
-    e₀.toRingEquiv
-  have he₀ (a : A) : e₀Ring (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A a) =
-      minimalPrimes.residueFieldProductHom A a := e₀.commutes a
-  let : Algebra A (FractionRing (A ⧸ _root_.nilradical A)) :=
-    (Stacks.NormalizationStalkAmbient.reductionFractionRingHom A).toAlgebra
-  let : Algebra A (minimalPrimes.residueFieldProduct A) :=
-    (minimalPrimes.residueFieldProductHom A).toAlgebra
-  exact
-    ⟨(normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing X hX x).trans
-      (AlgEquiv.ofCommutes (R := A) e₀Ring he₀).mapIntegralClosure⟩)
 
 end AlgebraicGeometry.Scheme

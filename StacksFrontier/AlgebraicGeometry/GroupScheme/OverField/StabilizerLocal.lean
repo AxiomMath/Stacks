@@ -500,7 +500,8 @@ theorem StabilizerChartData.rightStabilisesOn_iff (D : StabilizerChartData U V f
     (φ : T ⟶ G) {V' : T.left.Opens} (hV' : IsAffineOpen V') (hφ : V' ≤ φ.left ⁻¹ᵁ V) :
     letI := sectionsAlgebra G.hom V
     letI := sectionsAlgebra T.hom V'
-    RightStabilisesOn φ U V' f ↔ D.ideal hU hV ≤ RingHom.ker (sectionsAlgHom φ V V' hφ) := by
+    RightStabilisesOn φ U V' f ↔
+      D.ideal hU hV ≤ RingHom.ker (sectionsAlgHom φ V V' hφ : Γ(G.left, V) →+* Γ(T.left, V')) := by
   let := sectionsAlgebra G.hom U
   let := sectionsAlgebra G.hom V
   let := sectionsAlgebra T.hom V'

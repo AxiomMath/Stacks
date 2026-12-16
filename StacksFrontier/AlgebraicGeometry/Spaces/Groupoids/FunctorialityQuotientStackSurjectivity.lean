@@ -170,11 +170,6 @@ private theorem comp_map_three {D : Type*} [Category* D] {E : Type*} [Category* 
   rw [F.map_comp, F.map_comp]
   exact hw
 
-/- Congruence of a functor in its morphism argument, over plain variables: the shape in which the
-identities between arrows of the evaluated groupoids below are transported. -/
-private theorem map_congr {D : Type*} [Category* D] {E : Type*} [Category* E]
-    (F : D ⥤ E) {a b : D} {g g' : a ⟶ b} (h : g = g') : F.map g = F.map g' := by rw [h]
-
 /- Cancelling a two-sided conjugation against an inverse, over plain variables: the shape in
 which the comparison arrow at `(u, r')` and the arrow `arr'` it inverts cancel in the evaluated
 groupoid `G'(V)`. -/
@@ -505,7 +500,7 @@ private theorem exists_hom_of_point (φ : Hom G G')
           Grpd.forgetToCat).toPseudofunctor' V) (eqToHom hBf) arr')).symm.trans
       ((Functor.map_comp (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor' V) ρ (eqToHom hBf ≫ arr')).symm.trans
-        ((map_congr (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
+        ((Functor.congr_map (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor' V) hρarr).trans
           (eqToHom_map (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor' V) hA)))
@@ -541,7 +536,7 @@ private theorem exists_hom_of_point (φ : Hom G G')
             ((quotientPointwiseMap φ).map (eqToHom hfstO) ≫
               (CoGrothendieck.ι (evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
                 Grpd.forgetToCat).toPseudofunctor' V).map arr')).symm.trans
-          ((map_congr (pointwiseToQuotientStack G') h5pt).trans
+          ((Functor.congr_map (pointwiseToQuotientStack G') h5pt).trans
             (eqToHom_map (pointwiseToQuotientStack G') hPt)))).trans
       (eqToHom_map (liftedQuotientStackProjection G').toFunctor hsndO).symm
   -- the filler at the presented point, in the shape the commuting square consumes it

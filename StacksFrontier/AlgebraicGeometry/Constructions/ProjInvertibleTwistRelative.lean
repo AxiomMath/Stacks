@@ -83,20 +83,18 @@ theorem heq_reix {a b : ℤ} (h : a = b) (U : (Opens S)ᵒᵖ) (x : (tp L a).val
     HEq ((reix L h).hom.val.app U x) x :=
   TensorPower.heq_reindex S.sheaf.obj S.ringCatSheaf.property L U h x
 
-/-- The cast of a successor: `(d : ℤ) + 1 = ((d + 1 : ℕ) : ℤ)`. -/
-theorem succ_cast (d : ℕ) : ((d : ℤ) + 1) = ((d + 1 : ℕ) : ℤ) := by push_cast; ring
-
 /-- The `d`-th power of a global section of the twisting module, as a global section of the
 `d`-th tensor power. -/
 def powSec (ℓ : (tp L 1).sections) : ∀ d : ℕ, (tp L (d : ℤ)).sections
   | 0 => TensorPower.oneSection S.sheaf.obj S.ringCatSheaf.property L
   | (d + 1) =>
       PresheafOfModules.sectionsMk
-        (fun U => (reix L (succ_cast d)).hom.val.app U
+        (fun U => (reix L (Int.natCast_add_one d).symm).hom.val.app U
           ((lmul L (d : ℤ) 1).app U ((powSec ℓ d).eval U) (ℓ.eval U)))
         (fun {_ V} f =>
-          (PresheafOfModules.naturality_apply ((reix L (succ_cast d)).hom.val) f _).trans
-            (congrArg ((reix L (succ_cast d)).hom.val.app V)
+          (PresheafOfModules.naturality_apply ((reix L (Int.natCast_add_one d).symm).hom.val)
+              f _).trans
+            (congrArg ((reix L (Int.natCast_add_one d).symm).hom.val.app V)
               (((lmul L (d : ℤ) 1).naturality f _ _).trans
                 (congrArg₂ (fun x y => (lmul L (d : ℤ) 1).app V x y)
                   (PresheafOfModules.sections_property (powSec ℓ d) f)
@@ -108,10 +106,10 @@ theorem powSec_zero_eval (ℓ : (tp L 1).sections) (U : (Opens S)ᵒᵖ) :
       (TensorPower.oneSection S.sheaf.obj S.ringCatSheaf.property L).eval U := rfl
 
 /-- The `(d + 1)`-st power of a global section is the `d`-th power multiplied by it, reindexed
-along `succ_cast`. -/
+along `(Int.natCast_add_one d).symm`. -/
 theorem powSec_succ_eval (ℓ : (tp L 1).sections) (d : ℕ) (U : (Opens S)ᵒᵖ) :
     (powSec L ℓ (d + 1)).eval U =
-      (reix L (succ_cast d)).hom.val.app U
+      (reix L (Int.natCast_add_one d).symm).hom.val.app U
         ((lmul L (d : ℤ) 1).app U ((powSec L ℓ d).eval U) (ℓ.eval U)) := rfl
 
 /-- The `(d + 1)`-st power of a global section is heterogeneously equal to the unreindexed product
@@ -119,7 +117,7 @@ of the `d`-th power with it. -/
 private theorem heq_powSec_succ_eval (ℓ : (tp L 1).sections) (d : ℕ) (U : (Opens S)ᵒᵖ) :
     HEq ((powSec L ℓ (d + 1)).eval U)
       ((lmul L (d : ℤ) 1).app U ((powSec L ℓ d).eval U) (ℓ.eval U)) :=
-  (heq_of_eq (powSec_succ_eval L ℓ d U)).trans (heq_reix L (succ_cast d) U _)
+  (heq_of_eq (powSec_succ_eval L ℓ d U)).trans (heq_reix L (Int.natCast_add_one d).symm U _)
 
 /-- Multiplication in the Laurent algebra respects heterogeneous equality of its two arguments,
 once the degrees agree. -/
@@ -144,7 +142,7 @@ theorem heq_powSec_mul (ℓ : (tp L 1).sections) (U : (Opens S)ᵒᵖ) :
       exact TensorPower.mulBilinear_mul_one S.sheaf.obj S.ringCatSheaf.property L
         (i : ℤ) U ((powSec L ℓ i).eval U)
   | succ j ih =>
-      refine HEq.trans (heq_lmul L U (rfl : (i : ℤ) = (i : ℤ)) (succ_cast j).symm
+      refine HEq.trans (heq_lmul L U (rfl : (i : ℤ) = (i : ℤ)) (Int.natCast_add_one j)
         (HEq.refl ((powSec L ℓ i).eval U)) (heq_powSec_succ_eval L ℓ j U)) ?_
       refine HEq.trans (TensorPower.mulBilinear_assoc S.sheaf.obj S.ringCatSheaf.property L
         (i : ℤ) (j : ℤ) 1 U ((powSec L ℓ i).eval U) ((powSec L ℓ j).eval U) (ℓ.eval U)).symm ?_
@@ -242,7 +240,7 @@ end MulRight
 def powStep (ℓ : (tp L 1).sections) (d : ℕ) : tp L (d : ℤ) ⟶ tp L ((d + 1 : ℕ) : ℤ) :=
   mulRightHom (tp L (d : ℤ)) (tp L 1) (powHom L ℓ 1) ≫
     (TensorPower.coherentMulIso S.sheaf.obj S.ringCatSheaf.property L (d : ℤ) 1).hom ≫
-      (reix L (succ_cast d)).hom
+      (reix L (Int.natCast_add_one d).symm).hom
 
 /-- If `ℓ` trivializes the twisting module, multiplication by `ℓ` is an isomorphism
 `ℒ^{⊗ d} ⟶ ℒ^{⊗ (d + 1)}`. -/
@@ -251,7 +249,7 @@ theorem isIso_powStep (ℓ : (tp L 1).sections) (d : ℕ) (h1 : IsIso (powHom L 
   IsIso.comp_isIso' (isIso_mulRightHom (tp L (d : ℤ)) (tp L 1) (powHom L ℓ 1))
     (IsIso.comp_isIso'
       (TensorPower.coherentMulIso S.sheaf.obj S.ringCatSheaf.property L (d : ℤ) 1).isIso_hom
-      (reix L (succ_cast d)).isIso_hom)
+      (reix L (Int.natCast_add_one d).symm).isIso_hom)
 
 /-- **The `(d + 1)`-st power of `ℓ` is the `d`-th followed by multiplication by `ℓ`.** -/
 theorem powHom_succ (ℓ : (tp L 1).sections) (d : ℕ) :
@@ -261,11 +259,11 @@ theorem powHom_succ (ℓ : (tp L 1).sections) (d : ℕ) :
   refine Eq.trans (powSec_succ_eval L ℓ d U) ?_
   change _ = (powStep L ℓ d).val.app U ((powHom L ℓ d).val.app U _)
   refine Eq.trans ?_ (congrArg ((powStep L ℓ d).val.app U) (powHom_app L ℓ d U)).symm
-  change _ = (reix L (succ_cast d)).hom.val.app U
+  change _ = (reix L (Int.natCast_add_one d).symm).hom.val.app U
     ((TensorPower.coherentMulIso S.sheaf.obj S.ringCatSheaf.property L (d : ℤ) 1).hom.val.app U
       ((mulRightHom (tp L (d : ℤ)) (tp L 1) (powHom L ℓ 1)).val.app U
         ((powSec L ℓ d).eval U)))
-  refine congrArg ((reix L (succ_cast d)).hom.val.app U) ?_
+  refine congrArg ((reix L (Int.natCast_add_one d).symm).hom.val.app U) ?_
   refine Eq.trans (TensorPower.mulBilinear_app S.sheaf.obj S.ringCatSheaf.property L
     (d : ℤ) 1 U ((powSec L ℓ d).eval U) (ℓ.eval U)) ?_
   refine congrArg ((TensorPower.coherentMulIso S.sheaf.obj S.ringCatSheaf.property L

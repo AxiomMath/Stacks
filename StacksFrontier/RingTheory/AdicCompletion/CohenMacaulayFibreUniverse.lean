@@ -175,7 +175,7 @@ private theorem depth_eq_height_of_ringEquiv {B C : Type*} [CommRing B] [CommRin
     RingHom.ext fun y => by
     have hy := hE (e.symm y)
     rw [RingEquiv.apply_symm_apply] at hy
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe]
     rw [← hy, RingEquiv.symm_apply_apply]
   -- the transported prime of the completion lies over `PC`
   have hP'Cp : (P'.map (E : AdicCompletion J B →+* AdicCompletion JC C)).IsPrime :=
@@ -201,7 +201,7 @@ private theorem depth_eq_height_of_ringEquiv {B C : Type*} [CommRing B] [CommRin
       (algebraMap C (Localization.AtPrime
         (P'.map (E : AdicCompletion J B →+* AdicCompletion JC C)))).comp (e : B →+* C) := by
     ext x
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe]
     rw [IsScalarTower.algebraMap_apply B (AdicCompletion J B) (Localization.AtPrime P'), hL, hE,
       ← IsScalarTower.algebraMap_apply]
   -- the two ideals of the localization, and the two ideals of the completion, correspond

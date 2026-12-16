@@ -579,13 +579,6 @@ section SigmaUnfold
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- The underlying morphism of the identification of two equal objects of a full subcategory. -/
-theorem fullSubcategory_eqToHom_hom {C : Type*} [Category C] {P : ObjectProperty C}
-    {X Y : P.FullSubcategory} (h : X = Y) :
-    (eqToHom h).hom = eqToHom (congrArg ObjectProperty.FullSubcategory.obj h) := by
-  subst h
-  rfl
-
 /-- A commutative square of the site, read on the schemes through the inclusion of the small
 étale sites. -/
 theorem schemeHom_comp_eq_of_comp_eq {W V V' U : BigFppfOver B S hS} {τ : W ⟶ V} {c : V ⟶ U}
@@ -621,7 +614,7 @@ theorem quasicoherentPullbackCompIso_hom_comp_eqToHom_comp_inv_comp_map_hom
         (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B) c'.left)).map
           t.hom := by
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
-    ObjectProperty.FullSubcategory.comp_hom, fullSubcategory_eqToHom_hom]
+    ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.eqToHom_hom]
   rfl
 
 end SigmaUnfold

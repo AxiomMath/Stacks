@@ -556,7 +556,7 @@ theorem schemeFormallyEtale_of_formallyEtale_yonedaMap
     have hres : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
         (i ∣_ (V' j ⊓ V' k)) ≫ T'.homOfLE e ≫ b l = (i ⁻¹ᵁ (V' j ⊓ V' k)).ι ≫ g := by
       intro l e
-      rw [← Category.assoc, Stacks.Smooth.morphismRestrict_comp_homOfLE, Category.assoc, hba l,
+      rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba l,
         ← Category.assoc, Scheme.homOfLE_ι]
     have hresf : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
         (T'.homOfLE e ≫ b l) ≫ (BigFppfOver.toScheme B S hS).map ψ =

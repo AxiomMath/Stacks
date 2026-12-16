@@ -54,8 +54,6 @@ fields of its minimal primes, as an isomorphism of `A`-algebras. -/
 @[ega "II 6.3.6" "special case"]
 private def integralClosureMinimalPrimesAlgEquivPi (A : Type u) [CommRing A]
     [Finite (minimalPrimes A)] :
-    letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-      (minimalPrimeResidueFieldProductHom A).toAlgebra
     letI (p : minimalPrimes A) :
         Algebra A (integralClosure (A ⧸ p.val) (@Ideal.ResidueField A _ p.val p.property.1.1)) :=
       ((algebraMap (A ⧸ p.val)
@@ -65,8 +63,6 @@ private def integralClosureMinimalPrimesAlgEquivPi (A : Type u) [CommRing A]
       ∀ p : minimalPrimes A,
         integralClosure (A ⧸ p.val) (@Ideal.ResidueField A _ p.val p.property.1.1) := by
   letI (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-  letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
   letI (p : minimalPrimes A) :
       Algebra A (integralClosure (A ⧸ p.val) (@Ideal.ResidueField A _ p.val p.property.1.1)) :=
     ((algebraMap (A ⧸ p.val)
@@ -83,13 +79,9 @@ primes of the integral closures of the quotients `A ⧸ 𝔭`, and Krull–Akizu
 quasi-finite. -/
 theorem quasiFinite_integralClosure_minimalPrimeResidueFieldProduct (A : Type u) [CommRing A]
     [IsNoetherianRing A] (hdim : Ring.KrullDimLE 1 A) :
-    letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-      (minimalPrimeResidueFieldProductHom A).toAlgebra
     Algebra.QuasiFinite A (integralClosure A (minimalPrimeResidueFieldProduct A)) := by
   let : Finite (minimalPrimes A) := minimalPrimes.finite_of_isNoetherianRing _
   let (p : minimalPrimes A) : p.val.IsPrime := p.property.1.1
-  let : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
   let (p : minimalPrimes A) :
       Algebra A (integralClosure (A ⧸ p.val) (@Ideal.ResidueField A _ p.val p.property.1.1)) :=
     ((algebraMap (A ⧸ p.val)
@@ -118,9 +110,6 @@ theorem quasiFinite_normalizationPushforwardStalk {X : Scheme.{u}} [IsLocallyNoe
     Ring.krullDimLE_iff.mpr
       ((Stacks.AlgebraicGeometry.NormalizationQuotient.ringKrullDim_stalk_le_topologicalKrullDim
         X x).trans hdim)
-  let : Algebra (X.presheaf.stalk x)
-      (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-    (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
   have : Algebra.QuasiFinite (X.presheaf.stalk x)
       (integralClosure (X.presheaf.stalk x)
         (minimalPrimeResidueFieldProduct (X.presheaf.stalk x))) :=
@@ -136,9 +125,6 @@ theorem isIntegral_normalizationPushforwardStalk {X : Scheme.{u}}
     letI := normalizationPushforwardStalkAlgebra X hfin x
     Algebra.IsIntegral (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x) := by
   let := normalizationPushforwardStalkAlgebra X hfin x
-  let : Algebra (X.presheaf.stalk x)
-      (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-    (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
   have : Algebra.IsIntegral (X.presheaf.stalk x)
       (integralClosure (X.presheaf.stalk x)
         (minimalPrimeResidueFieldProduct (X.presheaf.stalk x))) :=

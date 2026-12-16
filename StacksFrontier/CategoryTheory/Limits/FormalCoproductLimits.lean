@@ -15,9 +15,10 @@ objects of `C`, and the functor `F : SR(C) ⥤ PSh(C)` sending a family `{U_i}` 
 
 Mathlib already constructs the arbitrary coproducts, the pullbacks and the terminal object of
 `FormalCoproduct C`, and the fact that `F` commutes with coproducts, but it does so with
-anonymous instances; this file restates each of them under a name, so that the corresponding
-clause of Tag 01G2 has a declaration to be attached to. The one clause proved here from scratch is
-that `F` commutes with *all* limits, for an arbitrary category `C`.
+anonymous instances. The fibre products and final object clauses of Tag 01G2 are registered here
+on Mathlib's instances themselves; the coproduct statements are restated under a name, so that
+the corresponding clause has a declaration to be attached to. The one clause proved here from
+scratch is that `F` commutes with *all* limits, for an arbitrary category `C`.
 
 ## Main results
 
@@ -26,10 +27,10 @@ that `F` commutes with *all* limits, for an arbitrary category `C`.
   01G2**, coproducts clause — `SR(C)` has coproducts and `F` commutes with them.
 * `CategoryTheory.Limits.FormalCoproduct.preservesLimitsOfSize_yoneda`: **Stacks Project, Tag
   01G2**, limits clause — `F : SR(C) ⥤ PSh(C)` commutes with limits.
-* `CategoryTheory.Limits.FormalCoproduct.hasPullbacks_formalCoproduct`: **Stacks Project, Tag
-  01G2**, fibre products clause.
-* `CategoryTheory.Limits.FormalCoproduct.hasTerminal_formalCoproduct`: **Stacks Project, Tag
-  01G2**, final object clause.
+* Mathlib's `CategoryTheory.Limits.FormalCoproduct.instHasPullbacks`, tagged here: **Stacks
+  Project, Tag 01G2**, fibre products clause.
+* Mathlib's `CategoryTheory.Limits.FormalCoproduct.instHasTerminal`, tagged here: **Stacks
+  Project, Tag 01G2**, final object clause.
 
 The two remaining clauses of the lemma about `SR(C)` are proved elsewhere:
 `CategoryTheory.Limits.FormalCoproduct.instHasBinaryProducts` in
@@ -137,33 +138,19 @@ noncomputable instance preservesLimitsOfSize_yoneda :
 
 end Limits
 
-section FibreProducts
-
-variable (C) in
-/-- **Stacks Project, Tag 01G2**, fibre products clause. If `C` has fibre products, then so does
+/- **Stacks Project, Tag 01G2**, fibre products clause. If `C` has fibre products, then so does
 its category of formal coproducts — equivalently, the category `SR(C)` of semi-representable
 objects of `C` has fibre products. They are computed componentwise, the index type of
 `{U_i} ×_{{V_j}} {W_k}` being the set of triples `(i, j, k)` with `j` the common image of `i` and
-of `k`. -/
-@[stacks 01G2 "fibre products in SR(C)"]
-theorem hasPullbacks_formalCoproduct [HasPullbacks C] :
-    HasPullbacks (FormalCoproduct.{w} C) :=
-  inferInstance
+of `k`. This is Mathlib's instance `CategoryTheory.Limits.FormalCoproduct.instHasPullbacks`. -/
+add_to_stacks 01G2 "fibre products in SR(C)"
+  CategoryTheory.Limits.FormalCoproduct.instHasPullbacks
 
-end FibreProducts
-
-section Terminal
-
-variable (C) in
-/-- **Stacks Project, Tag 01G2**, final object clause. If `C` has a final object `X`, then the
+/- **Stacks Project, Tag 01G2**, final object clause. If `C` has a final object `X`, then the
 one-member family `{X}` is a final object of the category of formal coproducts of `C` —
-equivalently, of the category `SR(C)` of semi-representable objects of `C`. -/
-@[stacks 01G2 "final object in SR(C)"]
-theorem hasTerminal_formalCoproduct [HasTerminal C] :
-    HasTerminal (FormalCoproduct.{w} C) :=
-  inferInstance
-
-end Terminal
+equivalently, of the category `SR(C)` of semi-representable objects of `C`. This is Mathlib's
+instance `CategoryTheory.Limits.FormalCoproduct.instHasTerminal`. -/
+add_to_stacks 01G2 "final object in SR(C)" CategoryTheory.Limits.FormalCoproduct.instHasTerminal
 
 end CategoryTheory.Limits.FormalCoproduct
 

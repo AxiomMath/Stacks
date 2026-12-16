@@ -417,6 +417,7 @@ include f in
 omit [IsAlgClosed k] [IsCurve k f] in
 /-- The global functions of a curve over a field form a domain, the curve being integral. -/
 theorem isDomain_globalSections : IsDomain (Scheme.Γ.obj (Opposite.op X)) :=
+  have := (‹IsProjectiveVariety k f›).toIsVariety.toIsIntegral
   inferInstanceAs (IsDomain Γ(X, ⊤))
 
 include f in
@@ -426,6 +427,7 @@ algebraically closed field has exactly `n` elements: the global roots of unity o
 scheme over an algebraically closed field are the constants, and `k` has `n` of them. -/
 theorem etaleH0RootsOfUnity_card (hn : IsUnit (n : k)) :
     Nat.card (Sheaf.H (smallEtaleRootsOfUnitySheaf B X hX n) 0) = n := by
+  have := (‹IsProjectiveVariety k f›).toIsVariety.toIsIntegral
   calc
     _ = Nat.card (Additive ↥(_root_.rootsOfUnity n (Scheme.Γ.obj (Opposite.op X)))) :=
       Nat.card_congr (etaleH0RootsOfUnityAddEquiv X B hX n).toEquiv

@@ -78,7 +78,7 @@ theorem MvPolynomial.comap_map_span_X_image {σ A B : Type*} [CommRing A] [CommR
     have hy : ∀ m, y.coeff m = if (∀ i ∈ s, m i = 0) then x.coeff m else 0 := by
       intro m
       simp only [y, coeff_sum, coeff_monomial]
-      rw [Finset.sum_ite_eq']
+      rw [Finset.sum_ite_eq]
       by_cases hm : m ∈ x.support
       · simp [Finset.mem_filter, hm]
       · rw [mem_support_iff, not_not] at hm
@@ -474,7 +474,7 @@ theorem Algebra.exists_quasiFinite_mvPolynomial_away_comap_map_eq
     have hadd := lift_trdeg_residueField_ker_eq Q₀ θ (map (algebraMap R k))
       (hθπ.trans (IsScalarTower.algebraMap_eq _ T L).symm) qbar rfl
     rw [htrL, Cardinal.lift_natCast] at hadd
-    exact Cardinal.lift_eq_nat_iff.mp hadd
+    exact Cardinal.lift_eq_natCast_iff.mp hadd
   -- Step 3: Noether normalization adapted to `𝔮̄'` (Stacks 051P).
   obtain ⟨φb, hφb, hφbq⟩ := MvPolynomial.exists_finite_comap_eq_span_X_image_of_trdeg_eq qbar htr
   -- Step 4: lift the images of the variables to `R_f[t]`.

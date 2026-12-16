@@ -412,16 +412,18 @@ private lemma exists_isPrime_comap_eq_of_isAssociatedPrimeStacks_closedFibre
   have hqOver : q ∈ p.primesOver S := ⟨hq, ⟨rfl⟩⟩
   let qF : PrimeSpectrum (p.Fiber S) :=
     PrimeSpectrum.primesOverOrderIsoFiber R S p ⟨q, hqOver⟩
-  have hqF : qF.asIdeal.comap Algebra.TensorProduct.includeRight = q := by
+  have hqF :
+      qF.asIdeal.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) = q := by
     have h' := RelIso.symm_apply_apply
       (PrimeSpectrum.primesOverOrderIsoFiber R S p) (⟨q, hqOver⟩ : p.primesOver S)
     change (PrimeSpectrum.primesOverOrderIsoFiber R S p).symm qF = _ at h'
     simpa only [PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply] using
       congrArg Subtype.val h'
   let Aq := Localization.AtPrime qF.asIdeal
-  let sFiber := qF.asIdeal.comap Algebra.TensorProduct.includeRight
+  let sFiber := qF.asIdeal.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)
   let : sFiber.LiesOver p := ⟨by
-    change p = (qF.asIdeal.comap Algebra.TensorProduct.includeRight).under R
+    change p = (qF.asIdeal.comap
+      (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)).under R
     rw [hqF]⟩
   -- `S_q` is also the localization of `S` at `sFiber`, which `hqF` identifies with `q`.
   let Tq := Localization.AtPrime sFiber
@@ -463,7 +465,7 @@ private lemma exists_isPrime_comap_eq_of_isAssociatedPrimeStacks_closedFibre
   let SpS := S ⧸ pS
   let e₁ : A ≃ₐ[S] Sp ⧸ pS.map (algebraMap S Sp) := by
     simpa [pS] using Ideal.Fiber.algEquivAux₁ (R := R) (S := S) p
-  let q' : Ideal (Sp ⧸ pS.map (algebraMap S Sp)) := qF.asIdeal.comap e₁.symm
+  let q' : Ideal (Sp ⧸ pS.map (algebraMap S Sp)) := qF.asIdeal.comap e₁.symm.toAlgHom
   have hunder : qF.asIdeal.under S = sFiber := rfl
   have : (q'.under SpS).LiesOver (qF.asIdeal.under S) :=
     Ideal.under_liesOver_of_liesOver SpS q' (qF.asIdeal.under S)

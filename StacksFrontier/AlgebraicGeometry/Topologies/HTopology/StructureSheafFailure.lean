@@ -337,7 +337,7 @@ private theorem algebra_finiteType_dualNumber (A : Type u) [CommRing A] :
   rw [show (AlgHom.range (inlAlgHom A A A)) = ⊥ from ?_] at h
   · simpa using h
   · ext x
-    simp [Algebra.mem_bot, AlgHom.mem_range, algebraMap_eq_inlHom]
+    simp [Algebra.mem_bot, algebraMap_eq_inlHom]
 
 namespace BigHOver
 

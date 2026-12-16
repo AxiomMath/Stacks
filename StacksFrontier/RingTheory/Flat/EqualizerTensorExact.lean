@@ -185,10 +185,9 @@ theorem EqualizerTensorExact.of_faithfullyFlat [Module.FaithfullyFlat k N]
     (h : EqualizerTensorExact p₁ p₂ N) : EqualizerTensorExact p₁ p₂ k := by
   obtain ⟨hinj, hex⟩ := (equalizerTensorExact_iff_lTensor_baseChange k).mp h
   refine ⟨?_, ?_⟩
-  · change Function.Injective ((Algebra.linearMap A C).baseChange k)
+  · rw [← LinearMap.baseChange_eq_lTensor]
     rwa [← Module.FaithfullyFlat.lTensor_injective_iff_injective k N]
-  · change Function.Exact ((Algebra.linearMap A C).baseChange k)
-      ((p₁.toLinearMap - p₂.toLinearMap).baseChange k)
+  · rw [← LinearMap.baseChange_eq_lTensor, ← LinearMap.baseChange_eq_lTensor]
     rwa [← Module.FaithfullyFlat.lTensor_exact_iff_exact k N]
 
 end BaseChange

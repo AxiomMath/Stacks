@@ -178,7 +178,7 @@ lemma exists_height_one_prime_comap_eq_maximalIdeal
   have := hqmin.isPrime
   refine ⟨q, this, le_antisymm
     (Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ q hqmin) ?_,
-    le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime _ q).ne_top)
+    le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime q _).ne_top)
       (Ideal.map_le_iff_le_comap.mp (hmx.trans hqmin.le))⟩
   refine Order.one_le_iff_pos.mpr (pos_iff_ne_zero.mpr fun h => hx0 ?_)
   have hx := (Submodule.eq_bot_iff q).mp (Ideal.height_eq_zero_iff_eq_bot.mp h) _

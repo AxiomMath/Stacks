@@ -99,7 +99,7 @@ theorem isIntegral_pullback_of_smooth [Smooth f] [GeometricallyIrreducible f] :
 theorem isCurve_pullback_snd [IsCurve k f] [Smooth f] [GeometricallyIrreducible f] :
     IsCurve K (pullback.snd f 𝔞) := by
   have := isIntegral_pullback_of_smooth k K f
-  refine (isCurve_iff K _).2 ⟨{}, ?_⟩
+  refine (isCurve_iff K _).2 ⟨{ toIsIntegral := this }, ?_⟩
   rw [topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback f 𝔞)]
   exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
 
@@ -196,6 +196,7 @@ theorem exists_hasPrescribedLowCohomology_picardRepresentative_pullback
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have _ : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   obtain ⟨A, hA, hample⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
     (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property A := hA
@@ -237,6 +238,7 @@ theorem exists_hasPrescribedLowCohomology_picardRepresentative_pullback
       (cohomologyOverField K 𝔣 (M ⊗ tensorPowerModule N (-1) : (𝔛).Modules) 0) := by
     rw [hdegMN, hdegM, hdegm] at hrrMN
     omega
+  have := ‹IsCurve K 𝔣›.toIsVariety.toIsIntegral
   have hvan : IsZero (cohomologyOverField K 𝔣 M 1) :=
     @isZero_cohomologyOverField_one_of_tensorInverse_section K _ 𝔛 𝔣 _ _ hdimK N M hNs hNa hMa
       hN1 hsec
@@ -384,6 +386,7 @@ theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k
   have hVo : IsOpen (Stacks.Ample.nonvanishingLocus M s) := by
     rw [← hbridge]
     exact Stacks.SheafOfModules.isOpen_nonvanishingLocus (X := (𝔛).toRingedSpace) M _
+  have := ‹IsCurve K 𝔣›.toIsVariety.toIsIntegral
   have hVne : (Stacks.Ample.nonvanishingLocus M s).Nonempty :=
     hbridge ▸ nonempty_nonvanishingLocus_of_ne_zero M s hs
   have hUo : IsOpen (𝔭 '' Stacks.Ample.nonvanishingLocus M s) :=
@@ -507,6 +510,7 @@ theorem exists_finrank_cohomologyOverField_add_schemePullbackClass_eq_one
       IsZero (cohomologyOverField K 𝔣
         (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace
           (c + Stacks.Picard.schemePullbackClass 𝔭 c₀)).obj 1) := by
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have := geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   obtain ⟨c₀, t, h⟩ := exists_hasPrescribedLowCohomology_picardRepresentative_pullback k K f c
   obtain ⟨c₁, h₁⟩ := exists_hasPrescribedLowCohomology_one_of_add_schemePullbackClass k K f c t c₀ h
@@ -572,6 +576,7 @@ theorem exists_invertibleCurveDegreeHom_eq_zero_finrank_cohomologyOverField_eq_o
         (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace
           (c + Stacks.Picard.schemePullbackClass 𝔭 c₀ +
             Stacks.Picard.schemePullbackClass 𝔭 θ)).obj 1) := by
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have := geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   set hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   obtain ⟨D, h0, h1⟩ :=

@@ -106,20 +106,6 @@ private theorem whiskerRight_iso_cancel {C D E : Type*} [Category C] [Category D
 
 /-! ### Comparisons of direct and inverse images along equal morphisms -/
 
-/-- The comparison of the direct images along two equal morphisms is the identity when the
-equality is reflexive. -/
-private theorem pushforwardCongr_rfl_hom {A B : Scheme.{u}} {f : A ⟶ B} (hf : f = f) :
-    (Scheme.Modules.pushforwardCongr hf).hom = 𝟙 _ := by
-  ext : 3
-  simp
-
-/-- The inverse comparison of the direct images along two equal morphisms is the identity when
-the equality is reflexive. -/
-theorem pushforwardCongr_rfl_inv {A B : Scheme.{u}} {f : A ⟶ B} (hf : f = f) :
-    (Scheme.Modules.pushforwardCongr hf).inv = 𝟙 _ := by
-  ext : 3
-  simp
-
 /-- The comparison of the inverse images along two equal morphisms is the identity when the
 equality is reflexive. -/
 theorem pullbackCongr_rfl_hom {A B : Scheme.{u}} {f : A ⟶ B} (hf : f = f) :
@@ -131,7 +117,7 @@ private theorem pushforwardCongr_symm_hom {A B : Scheme.{u}} {f g : A ⟶ B} (h 
     (Scheme.Modules.pushforwardCongr h.symm).hom =
       (Scheme.Modules.pushforwardCongr h).inv := by
   subst h
-  rw [pushforwardCongr_rfl_hom, pushforwardCongr_rfl_inv]
+  simp
 
 /-! ### Identities among the comparisons of direct and inverse images -/
 
@@ -340,7 +326,8 @@ theorem baseChangeNatTrans_vpaste' {b : S₂ ⟶ S₀}
         Functor.whiskerLeft (Scheme.Modules.pullback p₂)
           ((Scheme.Modules.pushforwardComp b₂ b₁).hom ≫
             (Scheme.Modules.pushforwardCongr hb).hom) := by
-  rw [baseChangeNatTrans_vpaste w₁ w₂ w rfl hb, pushforwardCongr_rfl_inv, Category.id_comp]
+  rw [baseChangeNatTrans_vpaste w₁ w₂ w rfl hb, Scheme.Modules.pushforwardCongr_refl,
+    Iso.refl_inv, Category.id_comp]
 
 end VerticalPaste
 
@@ -440,7 +427,7 @@ theorem projectionFormulaSourceNatTrans_comp' {X₂ X₁ X₀ : Scheme.{u}} (g :
   cases hm
   obtain rfl : ψ = (Scheme.Modules.pullbackComp g k).hom.app H := by
     simpa only [pullbackCongr_rfl_hom, NatTrans.id_app, Category.comp_id] using hψ
-  rw [pushforwardCongr_rfl_inv (rfl : g ≫ k = g ≫ k),
+  rw [Scheme.Modules.pushforwardCongr_refl (g ≫ k), Iso.refl_inv,
     Category.id_comp ((Scheme.Modules.pushforwardComp g k).inv)]
   exact projectionFormulaSourceNatTrans_comp_whisker g k H
 

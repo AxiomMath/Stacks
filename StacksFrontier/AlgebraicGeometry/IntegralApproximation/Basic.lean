@@ -95,7 +95,7 @@ theorem exists_fg_ideal_approximation
     (ht : ∀ F ∈ t, (MvPolynomial.aeval g : MvPolynomial (Fin n) R →ₐ[R] S) F = 0) :
     ∃ I : Ideal (MvPolynomial (Fin n) R), I.FG ∧
       (t : Set (MvPolynomial (Fin n) R)) ⊆ (I : Set (MvPolynomial (Fin n) R)) ∧
-      I ≤ RingHom.ker (MvPolynomial.aeval g : MvPolynomial (Fin n) R →ₐ[R] S) ∧
+      I ≤ RingHom.ker (MvPolynomial.aeval (R := R) g : MvPolynomial (Fin n) R →+* S) ∧
       Module.Finite R (MvPolynomial (Fin n) R ⧸ I) ∧
       Algebra.FinitePresentation R (MvPolynomial (Fin n) R ⧸ I) ∧
       ∃ f : (MvPolynomial (Fin n) R ⧸ I) →ₐ[R] S,
@@ -112,10 +112,10 @@ theorem exists_fg_ideal_approximation
   have htI : (t : Set (MvPolynomial (Fin n) R)) ⊆ (I : Set (MvPolynomial (Fin n) R)) :=
     fun _ hF => Ideal.subset_span (Or.inr hF)
   -- Evaluating the variables at `g` kills every generator, hence the whole ideal.
-  have hker : I ≤ RingHom.ker (MvPolynomial.aeval g : MvPolynomial (Fin n) R →ₐ[R] S) := by
+  have hker : I ≤ RingHom.ker (MvPolynomial.aeval (R := R) g : MvPolynomial (Fin n) R →+* S) := by
     rw [hIdef, Ideal.span_le]
     rintro F (⟨i, rfl⟩ | hF)
-    · simp only [SetLike.mem_coe, RingHom.mem_ker, hqdef]
+    · simp only [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, hqdef]
       rw [← Polynomial.aeval_algHom_apply, MvPolynomial.aeval_X]
       exact hpz i
     · exact ht F hF

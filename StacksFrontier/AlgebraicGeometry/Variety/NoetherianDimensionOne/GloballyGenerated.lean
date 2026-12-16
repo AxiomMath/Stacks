@@ -1109,7 +1109,7 @@ lemma isField_subring_of_contains_sections_and_stalk
   let := hpmax
   let : Ring.KrullDimLE 1 (X.presheaf.stalk x) := Ring.krullDimLE_iff.mpr (by simp [hdim])
   have hpB : (p.comap β).IsMaximal :=
-    (Ideal.comap_isPrime β p).isMaximal_of_ne_bot (comap_ne_bot_of_fractionRing T β hβ p hp)
+    (Ideal.comap_isPrime p β).isMaximal_of_ne_bot (comap_ne_bot_of_fractionRing T β hβ p hp)
   have hpoint : (Spec.map (CommRingCat.ofHom β)) (⟨p, hpmax.isPrime⟩ : PrimeSpectrum T) =
       IsLocalRing.closedPoint (X.presheaf.stalk x) :=
     PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal hpB)

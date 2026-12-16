@@ -131,7 +131,7 @@ public theorem bijective_classOfElement (F : C ⥤ Type t)
       have : (Elements.π F).IsHomLift (𝟙 A) i.hom.val := i.hom.property
       have h := (IsHomLift.fac (p := Elements.π F) (𝟙 A) i.hom.val).symm
       simp only [Elements.π] at h
-      erw [eqToHom_refl, Category.id_comp, Category.comp_id] at h
+      rw [eqToHom_refl, Category.id_comp, Category.comp_id] at h
       exact h
     simpa [hbase] using i.hom.val.map_val
   · obtain ⟨⟨@⟨B, b⟩, hB⟩, hx⟩ :=

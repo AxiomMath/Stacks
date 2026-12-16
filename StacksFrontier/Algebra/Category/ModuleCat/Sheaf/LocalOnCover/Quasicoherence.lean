@@ -207,6 +207,16 @@ private theorem iteratedSliceBackward_obj_eq
       (M.over f.left) = (M.over U).over f :=
   rfl
 
+/-- Sheaves of modules on the slice at `f.left` and on the iterated slice at `f` agree along
+`Over.iteratedSliceEquiv`, both structure maps being identities. -/
+private noncomputable def iteratedSliceModulesEquiv
+    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+    (R : Sheaf J RingCat.{w}) (U : C) (f : Over U) :
+    SheafOfModules.{t} (R.over f.left) ≌ SheafOfModules.{t} ((R.over U).over f) :=
+  SheafOfModules.pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv f)
+    (S := (R.over U).over f) (R := R.over f.left) (𝟙 _) (𝟙 _)
+    (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
+
 -- Comparing the module functors unfolds the equivalence between iterated slice sites.
 private theorem hasGlobalPresentation_iteratedSlice
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -219,13 +229,11 @@ private theorem hasGlobalPresentation_iteratedSlice
         ((R.over U).over f) := 𝟙 _
   let F₀ := SheafOfModules.pushforward.{t} ψ
   let e₀ : SheafOfModules.{t} (R.over f.left) ≌ SheafOfModules.{t} ((R.over U).over f) :=
-    SheafOfModules.pushforwardPushforwardEquivalence E (𝟙 _) ψ
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    iteratedSliceModulesEquiv R U f
   let F := SheafOfModules.pushforward.{max (max u v) v w t} ψ
   let eHi : SheafOfModules.{max (max u v) v w t} (R.over f.left) ≌
       SheafOfModules.{max (max u v) v w t} ((R.over U).over f) :=
-    SheafOfModules.pushforwardPushforwardEquivalence E (𝟙 _) ψ
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    iteratedSliceModulesEquiv R U f
   let : F.IsLeftAdjoint := eHi.symm.isLeftAdjoint_functor
   let : F.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have hη₁ : F.obj (SheafOfModules.uliftForPresentation.{max u v, v, w, w,
@@ -259,13 +267,11 @@ private theorem hasGlobalPresentation_iteratedSlice_symm
         (R.over f.left) := 𝟙 _
   let F₀ := SheafOfModules.pushforward.{t} φ
   let e₀ : SheafOfModules.{t} (R.over f.left) ≌ SheafOfModules.{t} ((R.over U).over f) :=
-    SheafOfModules.pushforwardPushforwardEquivalence E φ (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    iteratedSliceModulesEquiv R U f
   let F := SheafOfModules.pushforward.{max (max u v) v w t} φ
   let eHi : SheafOfModules.{max (max u v) v w t} (R.over f.left) ≌
       SheafOfModules.{max (max u v) v w t} ((R.over U).over f) :=
-    SheafOfModules.pushforwardPushforwardEquivalence E φ (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    iteratedSliceModulesEquiv R U f
   let : F.IsLeftAdjoint := eHi.isLeftAdjoint_functor
   let : F.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have hη₁ : F.obj (SheafOfModules.uliftForPresentation.{max u v, v, w, w,

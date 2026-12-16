@@ -393,8 +393,10 @@ theorem doubleEquiv_detPresentationIso (K : PerfectTwoTermComplex B)
   have e₃ := TwoTermComplex.Hom.detEquiv_congr hcomp
     ((isDegreewiseSurjective_doubleHom D).comp hs') ((isQuasiIso_doubleHom D).comp hq')
     (hg₁.comp (isDegreewiseSurjective_doubleHom C)) (hgq.comp (isQuasiIso_doubleHom C))
-  exact congrArg (fun e => e (detPresentationIso K (ofTwoTerm C eC) x))
-    (e₁.symm.trans (e₃.trans e₂))
+  have h := LinearEquiv.congr_fun (e₁.symm.trans (e₃.trans e₂))
+    (detPresentationIso K (ofTwoTerm C eC) x)
+  rw [LinearEquiv.trans_apply] at h
+  exact h.trans (LinearEquiv.trans_apply _)
 
 end Comparison
 

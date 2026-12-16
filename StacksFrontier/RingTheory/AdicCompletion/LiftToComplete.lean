@@ -141,7 +141,7 @@ theorem algHom_ext_of_isHausdorff {A R T : Type*} [CommRing A] [CommRing R] [Com
         ((I ^ n).map (algebraMap R (AdicCompletion I R))) :=
       Ideal.mem_map_of_mem _ hz
     rw [Ideal.map_map, Ideal.map_pow] at h1
-    exact pow_le_pow_left' hbase n h1
+    exact pow_le_pow_left hbase n h1
   refine AlgHom.ext fun z => eq_of_sub_mem_pow J fun n => ?_
   obtain ⟨p, hp⟩ := exists_sub_mem_map_pow I hI n z
   have hfz : f (z - algebraMap R (AdicCompletion I R) p) ∈ J ^ n := key f hfJ n _ hp

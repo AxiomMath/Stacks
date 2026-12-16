@@ -233,12 +233,12 @@ theorem flat_equational_criterion {R Mod : Type u} [CommRing R] [AddCommGroup Mo
         rw [Finsupp.smul_single, smul_eq_mul, mul_one]]
       rw [map_smul]
     have hcoord : (a fv) j = ∑ i, φ i * (a (Finsupp.single i 1)) j := by
-      rw [key, Finsupp.finsetSum_apply]
+      rw [key, sum_apply]
       apply Finset.sum_congr rfl
       intro i _
-      rw [Finsupp.smul_apply, smul_eq_mul]
+      rw [smul_apply, smul_eq_mul]
     rw [haf] at hcoord
-    simp only [Finsupp.coe_zero, Pi.zero_apply] at hcoord
+    simp only [FunLike.coe_zero, Pi.zero_apply] at hcoord
     exact hcoord.symm
 
 -- Main Statement(s)

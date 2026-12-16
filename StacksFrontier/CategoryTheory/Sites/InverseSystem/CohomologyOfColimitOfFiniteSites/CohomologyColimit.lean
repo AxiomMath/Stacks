@@ -874,7 +874,6 @@ end ColimitPullbacks
 
 section CoveringProducts
 
-attribute [local implicit_reducible] CategoryTheory.extendFan
 
 private theorem hasProduct_fin_of_binaryProducts
     {C : Type*} [Category* C] [HasTerminal C] {α : Type*} (f : α → C)

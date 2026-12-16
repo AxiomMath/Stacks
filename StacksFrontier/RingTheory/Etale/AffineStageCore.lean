@@ -447,7 +447,7 @@ theorem bijective_quotientMap_iff_bijective_tensorLift :
     · ext r
       apply e₂.injective
       simp only [RingHom.comp_apply, Ideal.quotientMap_mk, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+        RingHom.coe_coe, RingEquiv.apply_symm_apply]
       change e₂ (Ideal.Quotient.mk _ (φ (r ⊗ₜ 1))) =
         tensorLift σ τ hστ (ε (Ideal.Quotient.mk _ (r ⊗ₜ 1)))
       have : φ (r ⊗ₜ 1) = algebraMap R Q r := by
@@ -459,13 +459,13 @@ theorem bijective_quotientMap_iff_bijective_tensorLift :
     · ext b
       apply e₂.injective
       simp only [RingHom.comp_apply, Ideal.quotientMap_mk, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+        RingHom.coe_coe, RingEquiv.apply_symm_apply]
       change e₂ (Ideal.Quotient.mk _ (φ (1 ⊗ₜ b))) =
         tensorLift σ τ hστ (ε (Ideal.Quotient.mk _ (1 ⊗ₜ b)))
       rw [← hτ]
       simp [ε, e₁']
   rw [key]
-  simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+  simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   rw [Function.Bijective.of_comp_iff _ ε.bijective,
     Function.Bijective.of_comp_iff' e₂.symm.bijective]
 
@@ -840,7 +840,7 @@ theorem bijective_tensorLift_of_ringEquiv {A D D' F F' P : Type u} [CommRing A] 
       have h1 : eD 1 = 1 := map_one eD
       simp [ε, eD', hτ, h1]
   rw [key]
-  simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+  simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   exact (eF.symm.bijective.comp hb).comp ε.bijective
 
 /-- `Stacks.AffineStageCore.exists_stage_data` with the colimit ideal given as any ideal equal to

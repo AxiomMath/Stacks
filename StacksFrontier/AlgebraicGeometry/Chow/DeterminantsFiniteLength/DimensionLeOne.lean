@@ -49,11 +49,6 @@ universe u v
 variable {R : Type u} {M : Type v} [CommRing R] [IsLocalRing R]
   [AddCommGroup M] [Module R M]
 
-/-- Membership in a line is transitive. -/
-private lemma mem_span_singleton_trans {K V : Type*} [Semiring K] [AddCommMonoid V] [Module K V]
-    {x y z : V} (hxy : x ∈ K ∙ y) (hyz : y ∈ K ∙ z) : x ∈ K ∙ z :=
-  (Submodule.span_singleton_le_iff_mem _ _).mpr hyz hxy
-
 /-- Move the entry at `i` left to position `j` using the adjacent-transposition relation,
 keeping the span of the whole sequence, the entries before `j`, and the line spanned by the
 symbol. -/
@@ -92,7 +87,7 @@ private lemma move_entry (e : AdmissibleSequence R M)
     have hkb : k ≠ b := by intro h; subst k; omega
     simp [swapEntries, Equiv.swap_apply_of_ne_of_ne hki hkb]
   · simpa [g, swapEntries] using hfj
-  · exact mem_span_singleton_trans hfsym (symbol_swap_mem e i b hbi ha)
+  · exact Submodule.mem_span_singleton_trans hfsym (symbol_swap_mem e i b hbi ha)
 termination_by i.val
 
 /-- Inductively match the target sequence entry by entry, keeping its symbol in the line
@@ -141,7 +136,7 @@ private lemma symbol_mem_of_agree (e f : AdmissibleSequence R M)
       change Function.update f.val i (e.val a) k = e.val k
       rw [Function.update_of_ne (show k ≠ i by intro heq; subst k; omega), hprev k hkj]
   have ih := symbol_mem_of_agree e f' (hf'span.trans hgspan) (j + 1) (by omega) hagree
-  exact mem_span_singleton_trans (mem_span_singleton_trans ih hf'mem) hgmem
+  exact Submodule.mem_span_singleton_trans (Submodule.mem_span_singleton_trans ih hf'mem) hgmem
 termination_by moduleLength R M - j
 
 /-- **Stacks Project, Tags 02P7 and 02P9.** The symbol of every admissible sequence that

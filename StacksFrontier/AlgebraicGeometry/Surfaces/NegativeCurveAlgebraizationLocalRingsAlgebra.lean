@@ -157,8 +157,8 @@ theorem factorPow_comp_adicCompletionToQuotientPow {m n : ℕ} (hmn : m ≤ n) :
       adicCompletionToQuotientPow φ ψ hφs hψs hφk hψk m := by
   refine factorPow_comp_eq_of_succ _ _ (fun n => ?_) hmn
   ext x
-  simp only [adicCompletionToQuotientPow, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    AlgHom.toRingHom_eq_coe, RingEquiv.coe_toRingHom, AlgHom.coe_toRingHom]
+  simp only [adicCompletionToQuotientPow, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
+    RingEquiv.coe_toRingHom, AlgHom.coe_toRingHom]
   rw [factorPow_quotientPowEquivOfTower π φ ψ hφ hψ hφs hψs hφk hψk n]
   congr 1
   obtain ⟨y, rfl⟩ := AdicCompletion.mk_surjective (maximalIdeal R) R x

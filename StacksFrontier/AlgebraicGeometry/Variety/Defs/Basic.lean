@@ -45,10 +45,17 @@ universe u
 namespace AlgebraicGeometry
 
 /-- A scheme over a field is a variety when it is integral and its structure morphism is
-separated and of finite type. -/
+separated and of finite type.
+
+Integrality is a field, not a parent, as for Mathlib's `IsAlgClosure`. As a parent it would
+be an instance `IsVariety k f → IsIntegral X` whose field `k` and morphism `f` the goal
+`IsIntegral X` does not determine, so a failing `IsIntegral X` search would try every field.
+Proofs that need integrality take it from the hypothesis, `have := hX.toIsIntegral`. -/
 @[stacks 020D, stacks 03RE "the variety clause"]
 class IsVariety (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : Prop
-    extends IsIntegral X, IsSeparated f, LocallyOfFiniteType f, QuasiCompact f
+    extends IsSeparated f, LocallyOfFiniteType f, QuasiCompact f where
+  /-- The source of a variety is integral. -/
+  toIsIntegral : IsIntegral X
 
 add_to_stacks 04L1 "affine_variety_2" AlgebraicGeometry.IsAffine
 add_to_ega "I 1.7.1" AlgebraicGeometry.IsAffine

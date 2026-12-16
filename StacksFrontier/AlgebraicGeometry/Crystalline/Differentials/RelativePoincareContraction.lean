@@ -92,8 +92,11 @@ sector. -/
 def relativeFormsRetraction (n : ℕ) :
     dividedPowerPolynomialForms A B W n →ₗ[A]
       dividedPowerDifferentialForms (A := A) B.dividedPowers n :=
-  Finsupp.lapply (R := A) (0 : W →₀ ℕ) ∘ₗ
-    Finsupp.lapply (R := A) (emptyPowersetCard W) ∘ₗ
+  FunLike.evalLinearMap A ((W →₀ ℕ) →₀ dividedPowerDifferentialForms (A := A) B.dividedPowers n)
+      (0 : W →₀ ℕ) ∘ₗ
+    FunLike.evalLinearMap A (Set.powersetCard W 0 →₀
+        ((W →₀ ℕ) →₀ dividedPowerDifferentialForms (A := A) B.dividedPowers n))
+      (emptyPowersetCard W) ∘ₗ
     (((polynomialBidegreeFormsMonomialEquiv A B W n 0).toLinearMap).restrictScalars A) ∘ₗ
     DirectSum.component A {ij : ℕ × ℕ // ij.1 + ij.2 = n}
       (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(n, 0), rfl⟩ ∘ₗ

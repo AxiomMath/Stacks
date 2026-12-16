@@ -75,7 +75,7 @@ def spacesEtalePostcompPushforwardAdjunction :
     (Space.spacesEtalePostcompAdjunction T.fppfSite S T.fppf_mem a ha)
     (spacesEtalePostcompRingSheafHom T a ha) (smallEtaleRingedSiteHom T a).fSharpRing
     (by ext V x; rfl) (by
-      refine NatTrans.ext (funext fun W ↦ ?_)
+      ext W : 3
       have key := congrArg (Space.SpacesEtale.toSpaces T.fppfSite S T.fppf_mem X).map
         ((Space.spacesEtalePostcompAdjunction T.fppfSite S T.fppf_mem a ha).left_triangle_components
           W.unop)
@@ -85,7 +85,7 @@ def spacesEtalePostcompPushforwardAdjunction :
         ((Space.globalFunctionsPresheaf T.fppfSite S T.fppf_mem).map g.op)) key
       simp only [op_comp, Functor.map_comp, op_id] at h
       rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id] at h
-      exact (Category.id_comp _).trans h)
+      exact (Category.assoc _ _ _).trans ((Category.id_comp _).trans h))
 
 /-- **The pullback of modules along an étale morphism of algebraic spaces is restriction along
 postcomposition**, on the spaces-étale sites: both are left adjoint to the direct image. -/

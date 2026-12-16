@@ -45,7 +45,7 @@ private theorem isIPowerTorsion_mono {A : Type u} [CommRing A] {I J : Ideal A} (
     IsIPowerTorsion A X I := by
   intro x
   obtain ⟨n, hn, hkill⟩ := hX x
-  exact ⟨n, hn, fun c hc => hkill c ((pow_le_pow_left' hIJ n) hc)⟩
+  exact ⟨n, hn, fun c hc => hkill c ((pow_le_pow_left hIJ n) hc)⟩
 
 /-- A localization of an `I`-power-torsion module is `I`-power torsion. -/
 private theorem isIPowerTorsion_of_isLocalizedModule {A : Type u} [CommRing A]

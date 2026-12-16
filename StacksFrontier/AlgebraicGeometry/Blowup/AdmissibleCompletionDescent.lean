@@ -251,8 +251,6 @@ private theorem comap_ofIdealTop_eq_of_ideal_top {R S : Type u} [CommRing R] [Co
   have hLtop : (C.comap c).ideal U₁ = J.ideal U₁ := by
     apply Ideal.comap_injective_of_surjective γ₁.inv.hom
       (ConcreteCategory.bijective_of_isIso γ₁.inv).2
-    change Ideal.comap γ₁.inv.hom ((C.comap c).ideal U₁) =
-      Ideal.comap γ₁.inv.hom (J.ideal U₁)
     rw [Stacks.IdealSheaf.ideal_comap_top_of_isAffine, hCtop, Ideal.map_map, happ,
       ← Ideal.map_map, comap_map_ΓSpecIso_inv]
     exact hJ.symm

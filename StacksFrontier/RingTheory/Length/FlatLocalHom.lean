@@ -117,10 +117,10 @@ theorem length_baseChange_quotient_eq (I : Ideal B) :
   let : Algebra B C := g.toAlgebra
   let e1 := Algebra.TensorProduct.tensorQuotientEquiv (R := B) C B C I
   let r := Algebra.TensorProduct.rid B C C
-  let J : Ideal (C ⊗[B] B) := Ideal.map (Algebra.TensorProduct.includeRight) I
+  let J : Ideal (C ⊗[B] B) := Ideal.map Algebra.TensorProduct.includeRightRingHom I
   have hJ : Ideal.map g I = Ideal.map (r : (C ⊗[B] B) →+* C) J := by
     change Ideal.map g I = Ideal.map (r : (C ⊗[B] B) →+* C)
-      (Ideal.map (Algebra.TensorProduct.includeRight : B →ₐ[B] C ⊗[B] B).toRingHom I)
+      (Ideal.map Algebra.TensorProduct.includeRightRingHom I)
     rw [Ideal.map_map]
     congr 1
     ext b

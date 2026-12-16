@@ -98,7 +98,8 @@ is the pullback along the composite `(Sch/T)_τ ⟶ T_Zar ⟶ S_Zar` of `id_{τ,
 `id_{τ, Zar}`.  These two composite morphisms of ringed sites are not equal, but their functors are
 isomorphic, `V ↦ f⁻¹(V)` against `V ↦ T ×_S V`
 (`AlgebraicGeometry.BigFppfOver.opensBaseChangeIso`), compatibly with the structure maps
-(`AlgebraicGeometry.BigFppfOver.comparisonComp_baseOpensBaseChangeIso`, which is a statement about
+(`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_baseOpensBaseChangeIso`, which is a statement
+about
 sections and so holds verbatim on the carried site); that is the content of the remark of Section
 03FE that a composite of two morphisms of its list is the morphism attached to the composite, and
 `AlgebraicGeometry.RingedSite.HomGeneral.pullbackModulesGeneralIsoOfIso` turns it into an
@@ -335,7 +336,7 @@ public def associatedModuleBigBaseChangeRingedSiteHomPullbackIso (τ : CoveringT
       (BigFppfOver.opensBaseChangeIso B hT hS f.hom) (by
         ext U : 3
         exact (forget₂ CommRingCat RingCat).map_injective <| congrArg (fun φ => φ.hom.app U)
-          (BigFppfOver.comparisonComp_baseOpensBaseChangeIso B hT hS f.hom τ.toSiteKind)) ≪≫
+          (BigFppfOver.pushforwardCompHom_baseOpensBaseChangeIso B hT hS f.hom τ.toSiteKind)) ≪≫
     (B.bigBaseChangeRingedSiteHom τ f).pullbackModulesGeneralCompIso
       (B.carriedOverToZariskiRingedSiteHom S hS τ)
 

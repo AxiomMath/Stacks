@@ -211,7 +211,7 @@ lemma coindEval_eq_sum {M : ModuleCat.{v} Λ}
   | add a b ha hb =>
     rw [coindEval_add, ha, hb, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun g _ => ?_
-    rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, add_smul]
+    rw [MonoidAlgebra.coeff_add, add_apply, add_smul]
   | single h c =>
     rw [coindEval_single]
     simp [MonoidAlgebra.coeff_single, Finsupp.single_apply]

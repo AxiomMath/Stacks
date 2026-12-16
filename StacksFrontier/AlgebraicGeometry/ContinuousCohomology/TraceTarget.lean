@@ -143,7 +143,7 @@ instance (d n : ℤ) : Injective ((underlyingAb ℤ (singleComplex (ratCircle.{v
   · subst hn
     exact Injective.of_iso ((forgetAb ℤ Q).mapIso
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) n (ratCircle.{v, w} Q))).symm
-      (AddCommGrpCat.injective_of_divisible (ULift.{max v w} (AddCircle (1 : ℚ))))
+      (AddCommGrpCat.injective_of_isDivisibleBy (ULift.{max v w} (AddCircle (1 : ℚ))))
   · exact (isZero_underlyingAb_singleComplex_X _ d n hn).injective
 
 /-- The underlying complex of abelian groups of `ℚ/ℤ[-d]` is K-injective. -/

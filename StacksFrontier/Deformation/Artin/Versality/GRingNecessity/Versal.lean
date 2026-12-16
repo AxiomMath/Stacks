@@ -242,7 +242,7 @@ theorem nonempty_hom_artinian
       AlgHom.commutes]
     rfl
   have hψm : ∀ x ∈ maximalIdeal A.R, ψ x ∈ maximalIdeal D := fun x hx =>
-    map_maximalIdeal_completion_le 𝔪 hD L (Ideal.mem_map_of_mem L
+    map_maximalIdeal_completion_le 𝔪 hD L (Ideal.mem_map_of_mem (L : Completion 𝔪 →+* D)
       (ringEquiv_map_maximalIdeal_le σ.symm (Ideal.mem_map_of_mem _ hx)))
   have hloc : IsLocalHom ψ := ((IsLocalRing.local_hom_tfae ψ).out 4 1).mp
     (show maximalIdeal A.R ≤ (maximalIdeal D).comap ψ from hψm)

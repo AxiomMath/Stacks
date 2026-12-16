@@ -86,7 +86,7 @@ public theorem exists_ringEquiv_adicCompletion_localization_chartOrigin_of_isAdi
       (MvPowerSeries.X 0 * MvPowerSeries.X 1 -
         MvPowerSeries.C (algebraMap A (AdicCompletion (maximalIdeal A) A) h)) =
       MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C h := by
-    rw [map_sub, map_mul, RingEquiv.coe_toRingHom, hFC, hε]
+    rw [map_sub, map_mul, RingHom.coe_coe, hFC, hε]
     simp [F]
   have hI : Ideal.span ({MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C h} :
         Set (MvPowerSeries (Fin 2) A)) =

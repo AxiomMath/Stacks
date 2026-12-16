@@ -211,6 +211,10 @@ public theorem intersectionNumber_eq_intersectionNumber_id (k : Type u) [Field k
 
 /-! ### Stacks Tag 0BEX -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **[Stacks, Tag 0BEX].** Let `k` be a field, let `f : Y ⟶ X` be a finite dominant morphism of
 proper varieties over `k` of dimension `d` and let `𝓛` be an invertible `𝒪_X`-module.  Then
 

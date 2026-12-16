@@ -382,7 +382,7 @@ def relativeCotangentSpaceMap
         exact f.hom.commutes a
       rw [hfcomp]
     · rw [Ideal.map_pow]
-      exact pow_le_pow_left' (map_maximalIdeal_le f.hom.toRingHom) 2
+      exact pow_le_pow_left (map_maximalIdeal_le f.hom.toRingHom) 2
   exact h hx
 
 private lemma surjective_residue {R S : CompleteLocalAlgCat.{u, v, w} Λ k} (f : R ⟶ S) :
@@ -674,7 +674,7 @@ public theorem surjective_of_residueDerivation_comap_injective
     change (rho.comp q) s = y
     rw [hrho_comp]
     exact hs
-  let I : Ideal T := RingHom.ker rho.toRingHom
+  let I : Ideal T := RingHom.ker (rho : T →+* k)
   have hIeq : I = Ideal.map q.toRingHom (maximalIdeal S) := by
     rw [← Ideal.map_comap_of_surjective q.toRingHom Ideal.Quotient.mk_surjective I]
     congr 1
@@ -734,7 +734,7 @@ public theorem surjective_of_residueDerivation_comap_injective
       exact (Ideal.Quotient.eq_zero_iff_mem).mp hxq)
   let : Nontrivial I.Cotangent := not_subsingleton_iff_nontrivial.mp hI_nontrivial
   let K := T ⧸ I
-  let : I.IsMaximal := RingHom.ker_isMaximal_of_surjective rho.toRingHom hrho_surj
+  let : I.IsMaximal := RingHom.ker_isMaximal_of_surjective (rho : T →+* k) hrho_surj
   let : CommRing K := Ideal.Quotient.commRing I
   let e : K ≃ₐ[Λ] k := Ideal.quotientKerAlgEquivOfSurjective hrho_surj
   have he_apply (t : T) : e (Ideal.Quotient.mk I t) = rho t := by

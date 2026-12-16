@@ -41,6 +41,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **For a proper curve over an algebraically closed field, `geometricGenus` is the geometric
 genus of [Stacks, Tag 0BYF].** Let `K` be algebraically closed, `C` a proper curve over `K`,
 `L/K` a field extension and `M` a nonsingular projective model of `(C_L)_red` over `L`. Then
@@ -73,7 +77,7 @@ theorem isCurve_irreducibleComponentIdeal_subschemeι_comp (K : Type u) [Field K
     isIntegral_of_irreducibleSpace_of_isReduced _
   have hP : IsProper ((irreducibleComponentIdeal Z).subschemeι ≫ q) := inferInstance
   exact { toLocallyOfFiniteType := hP.toLocallyOfFiniteType, toIsSeparated := hP.toIsSeparated,
-          topologicalKrullDim_eq_one := h }
+          toIsIntegral := inferInstance, topologicalKrullDim_eq_one := h }
 
 /-- **`geometricGenus` is the sum of the geometric genera of [Stacks, Tag 0BYF] of the
 one-dimensional geometric components.** Let `X` be proper over a field `k`, with base change

@@ -128,12 +128,6 @@ lemma isIso_stalkMap_toΓSpec_subsetLocallyRingedSpace (X : Scheme.{u}) [IsIndQu
     rw [PresheafedSpace.stalkMap.comp]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ hR hL)
 
-/-- An isomorphism of locally ringed spaces has inverse base map a left inverse of its base map. -/
-private lemma inv_base_hom_base_apply {X Y : LocallyRingedSpace.{u}} (e : X ≅ Y) (z : X) :
-    e.inv.base (e.hom.base z) = z :=
-  congrArg (fun t : TopCat.Hom _ _ => t.hom z)
-    (congrArg (fun q : LocallyRingedSpace.Hom _ _ => q.base) e.hom_inv_id)
-
 /-- **The canonical embedding of an intersection of quasi-compact opens in an ind-quasi-affine
 scheme is injective on points.** -/
 lemma injective_toΓSpec_base_subsetLocallyRingedSpace (X : Scheme.{u}) [IsIndQuasiAffine X]
@@ -148,8 +142,10 @@ lemma injective_toΓSpec_base_subsetLocallyRingedSpace (X : Scheme.{u}) [IsIndQu
       (⋂ i, (U i : Set X))).toΓSpec.base z = (e.hom.base z).val := fun z =>
     (congrArg (fun t : TopCat.Hom _ _ => t.hom z) hbase0).symm
   intro a b hab
-  exact ((inv_base_hom_base_apply e a).symm.trans (congrArg (fun z => e.inv.base z)
-    (Subtype.ext ((hb a).symm.trans (hab.trans (hb b)))))).trans (inv_base_hom_base_apply e b)
+  exact ((LocallyRingedSpace.iso_hom_base_inv_base_apply e a).symm.trans
+    (congrArg (fun z => e.inv.base z)
+      (Subtype.ext ((hb a).symm.trans (hab.trans (hb b)))))).trans
+    (LocallyRingedSpace.iso_hom_base_inv_base_apply e b)
 
 /-- **The morphism of restrictions induced by an open immersion is an isomorphism on stalks.**
 Through the isomorphisms `AlgebraicGeometry.isIso_ofSubset_stalkMap` its stalk map is the stalk
@@ -328,7 +324,8 @@ lemma subsetΓSpecLift_opensι_base {X : Scheme.{u}} (E : Set X) (W : X.Opens)
       (subsetLocallyRingedSpace X.toLocallyRingedSpace E).toΓSpec.base
         ⟨y.val.val, hWE y.val.property⟩ := fun _ ↦ rfl
   have hpt : ((ofSubsetUnivIso W.toScheme.toLocallyRingedSpace).inv.base x).val = x :=
-    inv_base_hom_base_apply (ofSubsetUnivIso W.toScheme.toLocallyRingedSpace).symm x
+    LocallyRingedSpace.iso_hom_base_inv_base_apply
+      (ofSubsetUnivIso W.toScheme.toLocallyRingedSpace).symm x
   have h := hcbase ((ofSubsetUnivIso W.toScheme.toLocallyRingedSpace).inv.base x)
   rwa [hpt] at h
 

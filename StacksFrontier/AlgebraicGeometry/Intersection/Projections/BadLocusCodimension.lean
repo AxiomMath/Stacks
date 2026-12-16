@@ -417,7 +417,7 @@ private theorem toMatrix_hyperplaneProjection_of_ne (f : Module.Dual k V)
       (1 : Matrix (Fin (Module.finrank k V)) (Fin (Module.finrank k V)) k) i j := by
   classical
   rw [LinearMap.toMatrix_apply, hyperplaneProjection_apply]
-  simp [Module.Basis.repr_self, Finsupp.single_apply, Matrix.one_apply, hi, eq_comm]
+  simp [Module.Basis.repr_self, Finsupp.single_apply, Matrix.one_apply, hi]
 
 /-- **The diagonal entry of the adjugate at the distinguished row is `1`.** Replacing that row of
 the matrix by the corresponding standard basis vector turns it into the identity. -/

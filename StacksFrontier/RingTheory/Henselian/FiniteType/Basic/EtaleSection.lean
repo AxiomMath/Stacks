@@ -48,8 +48,8 @@ lemma not_qf_over_maximal_of_algEquiv (R : Type u) [CommRing R] [IsLocalRing R] 
         ¬ Algebra.QuasiFiniteAt R 𝔮 := by
   intro 𝔮 h𝔮prime h𝔮 Hqf
   set 𝔮' : Ideal C := 𝔮.comap e.toRingHom with h𝔮'def
-  have : 𝔮'.IsPrime := Ideal.comap_isPrime e.toRingHom 𝔮
-  have : 𝔮'.LiesOver (IsLocalRing.maximalIdeal R) := Ideal.comap_liesOver _ _ e
+  have : 𝔮'.IsPrime := Ideal.comap_isPrime 𝔮 e.toRingHom
+  have : 𝔮'.LiesOver (IsLocalRing.maximalIdeal R) := Ideal.comap_liesOver _ _ e.toAlgHom
   -- submonoid map
   have hmap : Submonoid.map (e : C →+* B) (𝔮'.primeCompl) = 𝔮.primeCompl := by
     have hc : 𝔮'.primeCompl = Submonoid.comap (e : C →+* B) (𝔮.primeCompl) := by

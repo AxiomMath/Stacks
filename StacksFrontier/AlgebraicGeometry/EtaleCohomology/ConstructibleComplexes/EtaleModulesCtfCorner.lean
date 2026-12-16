@@ -523,7 +523,7 @@ theorem isConstructibleFlatModuleSheaf_sheafCorner (B : BigEtaleSite.{u}) (X : B
       (AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i))).app F)
     (isFiniteProjectiveLocallyConstant_sheafCorner he hc _ (hs i))
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 /-- **`eF` is constructible flat over `eΛ`** when `F` is constructible flat over `Λ`, on Mathlib's

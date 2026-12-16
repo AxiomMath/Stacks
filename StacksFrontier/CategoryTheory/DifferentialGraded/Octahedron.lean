@@ -58,11 +58,6 @@ private lemma functor_map_eq_transport {C : Type u} [Category C]
   cases h
   simp
 
-private lemma category_assoc_generic {C : Type u} [Category C]
-    {W X Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    (f ≫ g) ≫ h = f ≫ (g ≫ h) :=
-  Category.assoc f g h
-
 private lemma cancel_shift_iso {C : Type u} [Category C]
     {X B C' D E : C} (f : X ⟶ C') (h : B = C')
     (g : C' ⟶ D) (k : D ⟶ E) :
@@ -694,7 +689,7 @@ theorem admissibleMonomorphisms_octahedronIso
       _ = (Quotient.mk (A.homotopySetoid q₁ q₂) E₄.a ≫
             Quotient.mk (A.homotopySetoid q₂ ((S.shift.shiftFunctor 1).obj x))
               (S.shift.connectingCocycle E₂)) ≫ eqToHom hKx.symm :=
-          (category_assoc_generic _ _ _).symm
+          (Category.assoc _ _ _).symm
       _ = _ := by
         change A.compK
             (Quotient.mk (A.homotopySetoid q₂ ((S.shift.shiftFunctor 1).obj x))
@@ -731,7 +726,7 @@ theorem admissibleMonomorphisms_octahedronIso
                   Quotient.mk (A.homotopySetoid q₃ ((S.shift.shiftFunctor 1).obj y))
                     (S.shift.connectingCocycle E₃) := hn₂K
             exact congrArg (fun f => f ≫ eqToHom hKy.symm) hn₂Cat
-        _ = _ := category_assoc_generic _ _ _
+        _ = _ := Category.assoc _ _ _
     · change Quotient.mk (A.homotopySetoid q₃ ((S.shift.shiftFunctor 1).obj q₁))
         (S.shift.connectingCocycle E₄) ≫ eqToHom hKq₁.symm =
       (Quotient.mk (A.homotopySetoid q₃ ((S.shift.shiftFunctor 1).obj y))

@@ -90,12 +90,15 @@ noncomputable def shift {n m : ℕ} (P : Presentation R A (Fin n) (Fin m)) (c : 
     (surjective_aeval_sub_algebraMap P c)
   relation j := shiftVars c (P.relation j)
   span_range_relation_eq_ker := by
-    have hker : RingHom.ker (aeval (R := R) fun i => P.val i - algebraMap R A (c i)) =
-        (RingHom.ker (aeval (R := R) P.val)).map (shiftVars c).toRingHom := by
+    have hker : RingHom.ker (aeval (R := R) (fun i => P.val i - algebraMap R A (c i)) :
+          MvPolynomial (Fin n) R →+* A) =
+        (RingHom.ker (aeval (R := R) P.val : MvPolynomial (Fin n) R →+* A)).map
+          (shiftVars c).toRingHom := by
       refine le_antisymm (fun q hq => ?_) ?_
-      · rw [RingHom.mem_ker] at hq
-        have hr : (shiftVars c).symm q ∈ RingHom.ker (aeval (R := R) P.val) := by
-          rw [RingHom.mem_ker, ← aeval_shiftVars P.val c ((shiftVars c).symm q),
+      · rw [RingHom.mem_ker, RingHom.coe_coe] at hq
+        have hr : (shiftVars c).symm q ∈
+            RingHom.ker (aeval (R := R) P.val : MvPolynomial (Fin n) R →+* A) := by
+          rw [RingHom.mem_ker, RingHom.coe_coe, ← aeval_shiftVars P.val c ((shiftVars c).symm q),
             AlgEquiv.apply_symm_apply]
           exact hq
         have hmem := Ideal.mem_map_of_mem (shiftVars c).toRingHom hr
@@ -103,7 +106,7 @@ noncomputable def shift {n m : ℕ} (P : Presentation R A (Fin n) (Fin m)) (c : 
           (shiftVars c).apply_symm_apply q] at hmem
       · rw [Ideal.map_le_iff_le_comap]
         intro q hq
-        rw [RingHom.mem_ker] at hq
+        rw [RingHom.mem_ker, RingHom.coe_coe] at hq
         rw [Ideal.mem_comap, RingHom.mem_ker]
         change aeval (R := R) (fun i => P.val i - algebraMap R A (c i)) (shiftVars c q) = 0
         rw [aeval_shiftVars, hq]

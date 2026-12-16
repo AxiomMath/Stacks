@@ -248,9 +248,9 @@ This is the computation that was missing for
 a composite of comparisons of *pushforwards* of sheaves of modules, and those are the identity on
 sections. -/
 public theorem conjugateIsoEquiv_pullbackSquareIso (e : a ⋙ b ≅ c ⋙ d)
-    (he : SheafOfModules.comparisonComp φc φd ≫
+    (he : SheafOfModules.pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      SheafOfModules.comparisonComp φa φb) :
+      SheafOfModules.pushforwardCompHom φa φb) :
     conjugateIsoEquiv
         ((SheafOfModules.pullbackPushforwardAdjunction.{v} φc).comp
           (SheafOfModules.pullbackPushforwardAdjunction.{v} φd))

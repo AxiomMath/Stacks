@@ -68,7 +68,7 @@ theorem reindexHom_comp_reindexInv (n : ℕ) :
     reindexHom D e P n ≫ reindexInv D e P n = 𝟙 _ := by
   refine hom_ext D P fun x ↦ ?_
   rw [Category.assoc, reindexInv_comp_π, ← Category.assoc]
-  erw [reindexHom_comp_π]
+  rw [reindexHom_comp_π]
   exact (π_comp_eqToHom D P (funext fun a ↦ e.apply_symm_apply (x a))).trans
     (Category.id_comp _).symm
 

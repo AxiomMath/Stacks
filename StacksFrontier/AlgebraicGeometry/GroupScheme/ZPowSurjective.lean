@@ -84,6 +84,7 @@ theorem surjective_zpow_id_left_of_flat [AlgebraicGeometry.IsAbelianVariety k A]
     (Scheme.Hom.isOpenMap _).isOpen_range
   refine ⟨?_⟩
   rw [← Set.range_eq_univ]
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   exact IsClopen.eq_univ ⟨hcl, hop⟩ (Set.range_nonempty _)
 
 /-- Multiplication by `d` on an abelian variety is surjective as soon as it is finite locally

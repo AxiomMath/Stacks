@@ -116,6 +116,7 @@ theorem intersectionNumber_graph (hC : topologicalKrullDim C.left = 1) (m : ℕ)
     (((Scheme.Modules.pullbackId _).app (L 0)) ≪≫ hL0)
   rw [h1, intersectionNumber_congr_immersion k _ (Category.comp_id Dv.subschemeι) m _
     (fun t : Fin m => L t.succ)]
+  have : IsIntegral (power C m).left := (isVariety_power C m).toIsIntegral
   have h2 := intersectionNumber_subschemeι_ker_eq k (power C (m + 1)).hom (graphSection C m y) m
     (topologicalKrullDim_power hC m)
     (topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor_of_isProper k

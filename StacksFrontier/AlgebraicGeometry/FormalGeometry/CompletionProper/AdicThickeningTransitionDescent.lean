@@ -96,7 +96,7 @@ universe u
 namespace AlgebraicGeometry
 
 open Stacks.Descent (pushUnit pushUnit_app pullbackCompHom
-  unit_pullbackPushforwardAdjunction_comp pushforwardCongr_rfl_hom pullbackCongr_rfl_hom)
+  unit_pullbackPushforwardAdjunction_comp pullbackCongr_rfl_hom)
 open Stacks.AlgebraicGeometry.AffineBaseChange (unitObj pullbackUnitIso structureUnitHom
   unit_comp_map_pullbackUnitIso structureUnitHom_comp)
 
@@ -137,8 +137,8 @@ public theorem unit_comp_pushUnit_comp_map_pullbackCompHom (h : Z' ⟶ Z) (c : Z
       (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M := by
   subst hk
   rw [pushUnit_app, pullbackCompHom, unit_pullbackPushforwardAdjunction_comp]
-  simp only [pushforwardCongr_rfl_hom, pullbackCongr_rfl_hom, NatTrans.id_app, Category.comp_id,
-    Category.assoc]
+  simp only [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, pullbackCongr_rfl_hom,
+    NatTrans.id_app, Category.comp_id, Category.assoc]
 
 /-- **The structure morphism cocycle, read on the pushed-forward unit.** For `c ≫ h = k` the
 structure morphism of `h`, followed by `Stacks.Descent.pushUnit` at the structure sheaf and by the
@@ -156,7 +156,8 @@ public theorem structureUnitHom_comp_pushUnit_comp_map_pullbackUnitIso (h : Z' �
       structureUnitHom k := by
   subst hk
   rw [pushUnit_app]
-  simp only [pushforwardCongr_rfl_hom, NatTrans.id_app, Category.comp_id, Category.assoc]
+  simp only [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app,
+    Category.comp_id, Category.assoc]
   rw [← NatTrans.naturality (Scheme.Modules.pushforwardComp c h).hom (pullbackUnitIso c).hom]
   simp only [Functor.comp_map, ← Functor.map_comp_assoc, unit_comp_map_pullbackUnitIso]
   exact (comp_comp_pushforwardComp_hom_app c h (unitObj Z'') _ _).trans

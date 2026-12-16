@@ -42,8 +42,10 @@ theorem exists_algHom_apply_eq_of_injective_of_isIntegral {K T k : Type*} [Field
   have : Algebra.IsIntegral (MvPolynomial (Fin n) K) T := ⟨hint⟩
   let ev : MvPolynomial (Fin n) K →ₐ[K] K := aeval a
   have hev : Function.Surjective ev := fun x => ⟨C x, by simp [ev]⟩
-  have : (RingHom.ker ev).IsMaximal := RingHom.ker_isMaximal_of_surjective ev hev
-  obtain ⟨P, hP, hPc⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := T) (RingHom.ker ev)
+  have : (RingHom.ker (ev : MvPolynomial (Fin n) K →+* K)).IsMaximal :=
+    RingHom.ker_isMaximal_of_surjective _ hev
+  obtain ⟨P, hP, hPc⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := T)
+    (RingHom.ker (ev : MvPolynomial (Fin n) K →+* K))
     (by
       have h : RingHom.ker (algebraMap (MvPolynomial (Fin n) K) T) = ⊥ :=
         (RingHom.injective_iff_ker_eq_bot _).mp hinj

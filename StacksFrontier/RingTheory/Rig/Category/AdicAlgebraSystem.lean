@@ -531,7 +531,7 @@ public noncomputable def adicQuotientFunctor (A : Type u) [CommRing A]
                       congr 1
                       ext a
                       simp
-                    have hmem := Ideal.mem_map_of_mem f.hom.hom hx
+                    have hmem := Ideal.mem_map_of_mem (f.hom.hom : X.carrier →+* Y.carrier) hx
                     rwa [hmap] at hmem))
           commutes_algebraMap := by
             intro n

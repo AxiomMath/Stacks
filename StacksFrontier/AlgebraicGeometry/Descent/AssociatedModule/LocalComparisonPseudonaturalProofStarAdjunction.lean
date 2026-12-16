@@ -25,7 +25,7 @@ adjoints of restriction to an object `T`, as the comparison of two adjunctions o
 
 ## Main results
 
-* `Stacks.SheafOfModules.comparisonComp_starIteratedSliceForwardIsoPullback`: the two functors
+* `Stacks.SheafOfModules.pushforwardCompHom_starIteratedSliceForwardIsoPullback`: the two functors
   of sites related by the isomorphism of [Stacks, Tag 04IR] carry the same comparison of structure
   sheaves.
 * `Stacks.SheafOfModules.heq_overMapStarAdjunction`: `overMapStarAdjunction` is the composite of
@@ -94,19 +94,18 @@ function on the underlying object of `Z` is carried to the underlying object of 
 two ways: by restricting along the first projection of the fibre product `Z ×_U V` and then along
 the comparison `CategoryTheory.starIteratedSliceForwardIsoPullback f` of [Stacks, Tag 04IR], or by
 restricting along the second projection of the product. The two agree. -/
-public theorem comparisonComp_starIteratedSliceForwardIsoPullback :
+public theorem pushforwardCompHom_starIteratedSliceForwardIsoPullback :
     Sheaf.toPushforwardOverPullback R f ≫
         (@Functor.sheafPushforwardContinuousNatTrans (Over U) _ (Over V) _ _ _
           (starIteratedSliceForwardIsoPullback f).hom RingCat.{w} _ (J.over U) (J.over V)
           (isContinuous_starIteratedSliceForward f)
           (isContinuous_overPullback f)).app (R.over V) =
-      @SheafOfModules.comparisonComp (Over U) _ (Over (Over.mk f)) _ (Over V) _
-        (J.over U) ((J.over U).over (Over.mk f)) (J.over V)
-        (Over.star (Over.mk f)) ((Over.mk f).iteratedSliceForward)
-        _ (isContinuous_iteratedSliceForward' f) (isContinuous_starIteratedSliceForward f)
-        _ _ (R.over V)
+      @SheafOfModules.pushforwardCompHom (Over U) _ (Over (Over.mk f)) _ (Over V) _
+        (J.over U) ((J.over U).over (Over.mk f)) (Over.star (Over.mk f)) _ _ _
         (SheafOfModules.pushforwardOver (R := R.over U) (Over.mk f))
-        (𝟙 ((R.over U).over (Over.mk f))) := by
+        (J.over V) ((Over.mk f).iteratedSliceForward) (R.over V)
+        (isContinuous_iteratedSliceForward' f) (𝟙 ((R.over U).over (Over.mk f)))
+        (isContinuous_starIteratedSliceForward f) := by
   ext : 2
   funext Z
   change R.obj.map (Quiver.Hom.op (pullback.fst (Over.hom Z.unop) f)) ≫

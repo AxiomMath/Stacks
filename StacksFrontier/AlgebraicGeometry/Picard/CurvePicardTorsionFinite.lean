@@ -76,6 +76,7 @@ theorem finite_setOf_isOfFinAddOrder [Finite E] :
   classical
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian f
   have hdim : topologicalKrullDim Z ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have := (‹IsCurve E f›).toIsVariety.toIsIntegral
   have hdvr : ∀ x : Z, IsClosed ({x} : Set Z) → IsDiscreteValuationRing (Z.presheaf.stalk x) :=
     fun x hx => IsCurve.isDiscreteValuationRing_stalk_of_isClosed E f hx
   -- a closed point and its divisor

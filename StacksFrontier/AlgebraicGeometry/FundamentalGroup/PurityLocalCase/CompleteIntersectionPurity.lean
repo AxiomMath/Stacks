@@ -247,7 +247,7 @@ private lemma ringKrullDim_quotient_comap_le_one
   classical
   let F := Localization.Away f
   let q := p.comap (algebraMap A F)
-  have hq : q.IsPrime := Ideal.comap_isPrime _ p
+  have hq : q.IsPrime := Ideal.comap_isPrime p _
   let B := A ⧸ q
   have : IsLocalRing B := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
   let x : B := Ideal.Quotient.mk q f

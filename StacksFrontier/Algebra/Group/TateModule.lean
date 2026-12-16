@@ -680,7 +680,7 @@ private theorem linearCombination_tateReduction_injective {ι : Type*} [Fintype 
     (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 ((tateReduction_eq_zero_iff n _).1 hred)
   funext i
   have := congrArg (fun x => b.repr x i) hy
-  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Fintype.linearCombination_apply,
+  simp only [map_smul, smul_apply, smul_eq_mul, Fintype.linearCombination_apply,
     Module.Basis.repr_sum_self] at this
   rw [Pi.zero_apply, ← ZMod.natCast_zmod_val (c i), ← map_natCast (toZModPow n), ← this,
     map_mul, toZModPow_pow_self, zero_mul]

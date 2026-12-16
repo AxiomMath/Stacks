@@ -205,10 +205,10 @@ theorem card_invariantFinsupps_union [DecidableEq S] {F₁ F₂ : Finset S} (h�
     have hz₂ : ∀ x ∈ F₁, D₂ x = 0 := fun x hx =>
       apply_eq_zero_of_notMem hsupp₂ (Finset.disjoint_left.1 hdisj hx)
     have e₁ : F₁.sum (D₁ + D₂) = p.1 := by
-      rw [Finsupp.coe_add, show F₁.sum (⇑D₁ + ⇑D₂) = ∑ x ∈ F₁, (D₁ x + D₂ x) from rfl,
+      rw [FunLike.coe_add, show F₁.sum (⇑D₁ + ⇑D₂) = ∑ x ∈ F₁, (D₁ x + D₂ x) from rfl,
         Finset.sum_add_distrib, Finset.sum_eq_zero hz₂, hs₁, add_zero]
     have e₂ : F₂.sum (D₁ + D₂) = p.2 := by
-      rw [Finsupp.coe_add, show F₂.sum (⇑D₁ + ⇑D₂) = ∑ x ∈ F₂, (D₁ x + D₂ x) from rfl,
+      rw [FunLike.coe_add, show F₂.sum (⇑D₁ + ⇑D₂) = ∑ x ∈ F₂, (D₁ x + D₂ x) from rfl,
         Finset.sum_add_distrib, Finset.sum_eq_zero hz₁, hs₂, zero_add]
     simp only [Finset.coe_filter, Set.mem_ofPred_eq, mem_invariantFinsupps]
     refine ⟨⟨?_, ?_, fun y => by simp [hinv₁, hinv₂]⟩, Prod.ext e₁ e₂⟩
@@ -219,7 +219,7 @@ theorem card_invariantFinsupps_union [DecidableEq S] {F₁ F₂ : Finset S} (h�
     simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hD
     obtain ⟨hsupp, -⟩ := (mem_invariantFinsupps.1 hD.1).2
     ext x
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.filter_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.filter_apply]
     by_cases hx₁ : x ∈ F₁
     · have : x ∉ F₂ := Finset.disjoint_left.1 hdisj hx₁
       simp [hx₁, this]
@@ -232,14 +232,14 @@ theorem card_invariantFinsupps_union [DecidableEq S] {F₁ F₂ : Finset S} (h�
     obtain ⟨⟨-, hsupp₁, -⟩, ⟨-, hsupp₂, -⟩⟩ := hE
     refine Prod.ext ?_ ?_
     · ext x
-      simp only [Finsupp.filter_apply, Finsupp.coe_add, Pi.add_apply]
+      simp only [Finsupp.filter_apply, FunLike.coe_add, Pi.add_apply]
       by_cases hx : x ∈ F₁
       · have := apply_eq_zero_of_notMem hsupp₂ (Finset.disjoint_left.1 hdisj hx)
         simp [hx, this]
       · have := apply_eq_zero_of_notMem hsupp₁ hx
         simp [hx, this]
     · ext x
-      simp only [Finsupp.filter_apply, Finsupp.coe_add, Pi.add_apply]
+      simp only [Finsupp.filter_apply, FunLike.coe_add, Pi.add_apply]
       by_cases hx : x ∈ F₂
       · have := apply_eq_zero_of_notMem hsupp₁ (Finset.disjoint_right.1 hdisj hx)
         simp [hx, this]
@@ -319,7 +319,7 @@ def orbitConst (x : S) (n : ℕ) : S →₀ ℕ := ∑ y ∈ orbitFinset σ x, F
 /-- `orbitConst σ x n` takes the value `n` on the orbit of `x` and `0` elsewhere. -/
 theorem orbitConst_apply (n : ℕ) (z : S) :
     orbitConst σ x n z = if z ∈ orbitFinset σ x then n else 0 := by
-  simp [orbitConst, Finsupp.finsetSum_apply, Finsupp.single_apply]
+  simp [orbitConst, sum_apply, Finsupp.single_apply]
 
 /-- An invariant function supported in the orbit of `x` is the constant function on that orbit with
 value `D x`. -/

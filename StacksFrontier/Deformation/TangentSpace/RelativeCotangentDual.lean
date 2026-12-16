@@ -260,7 +260,7 @@ private theorem derivationToRelativeCotangentDual_apply
     derivationToRelativeCotangentDual hAK e D (Submodule.Quotient.mk a) = D a := by
   simp only [derivationToRelativeCotangentDual, LinearEquiv.trans_apply,
     LinearEquiv.dualMap_apply, he]
-  erw [LinearMap.liftBaseChange_one_tmul]
+  rw [LinearMap.liftBaseChange_one_tmul]
   exact D.liftKaehlerDifferential_comp_D a
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]

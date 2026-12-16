@@ -138,7 +138,8 @@ theorem hilbertScheme_geometry [IsCurve k f] [GeometricallyIrreducible f] [Smoot
     exact exists_represents (Over.mk f) (hasAffineFinitePointsInFibres_of_isCurve f) d
   obtain ⟨hd, hpr, hint⟩ := smoothOfRelativeDimension_and_isProper_of_represents f d H hH
   have := SmoothOfRelativeDimension.smooth d H.hom
-  exact ⟨inferInstance, hpr, { }, topologicalKrullDim_eq_of_smoothOfRelativeDimension H.hom d⟩
+  exact ⟨inferInstance, hpr, { toIsIntegral := hint },
+    topologicalKrullDim_eq_of_smoothOfRelativeDimension H.hom d⟩
 
 /-- **Every scheme representing the degree-`d` Hilbert functor of a geometrically irreducible
 smooth proper curve is smooth of relative dimension `d`.** -/

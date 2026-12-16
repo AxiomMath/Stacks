@@ -136,7 +136,7 @@ private lemma split_of_injective_from_rankOne
     obtain ⟨r, hrI, hr0⟩ := hAnn
     have hra : r • a = 0 := by
       ext i
-      simpa [Finsupp.smul_apply, smul_eq_mul, mul_comm] using
+      simpa [smul_apply, smul_eq_mul, mul_comm] using
         Submodule.mem_annihilator.mp hrI (a i) (Ideal.subset_span (Set.mem_range_self i))
     have hrfa : r • f 1 = 0 := by
       apply hs.injective
@@ -147,7 +147,7 @@ private lemma split_of_injective_from_rankOne
   have hone : (1 : R) ∈ Ideal.span (Set.range a) := by simp [I, hItop]
   obtain ⟨c, hc⟩ := (Finsupp.mem_span_range_iff_exists_finsupp.mp hone)
   let q : (M →₀ R) →ₗ[R] R :=
-    c.sum fun i ci ↦ ci • (Finsupp.lapply i : (M →₀ R) →ₗ[R] R)
+    c.sum fun i ci ↦ ci • FunLike.evalLinearMap R (M →₀ R) i
   refine ⟨q ∘ₗ s, ?_⟩
   apply LinearMap.ext
   intro r
@@ -159,7 +159,7 @@ private lemma split_of_injective_from_rankOne
       _ = r • s (f 1) := by rw [map_smul]
       _ = r • a := rfl
   rw [hsfr]
-  simpa [Finsupp.smul_apply, smul_eq_mul, mul_assoc, mul_left_comm, mul_comm] using
+  simpa [smul_apply, smul_eq_mul, mul_assoc, mul_left_comm, mul_comm] using
     congrArg (r * ·) hc
 
 private lemma split_of_injective_from_fin
@@ -501,17 +501,18 @@ private theorem triangularShift_single {R : Type*} [CommRing R] (x : ℕ → R) 
       Finsupp.single i 1 - x i • Finsupp.single (i + 1) 1 := by
   simp [triangularShift]
 
-private theorem lapply_zero_comp_triangularShift {R : Type*} [CommRing R] (x : ℕ → R) :
-    (Finsupp.lapply 0).comp (triangularShift R x) = Finsupp.lapply 0 := by
+private theorem evalLinearMap_zero_comp_triangularShift {R : Type*} [CommRing R] (x : ℕ → R) :
+    (FunLike.evalLinearMap R (ℕ →₀ R) 0).comp (triangularShift R x) =
+      FunLike.evalLinearMap R (ℕ →₀ R) 0 := by
   classical
   apply Finsupp.lhom_ext
   intro j b
   simp [triangularShift, Finsupp.linearCombination_single, Finsupp.single_apply]
 
-private theorem lapply_succ_comp_triangularShift {R : Type*} [CommRing R]
+private theorem evalLinearMap_succ_comp_triangularShift {R : Type*} [CommRing R]
     (x : ℕ → R) (i : ℕ) :
-    (Finsupp.lapply (i + 1)).comp (triangularShift R x) =
-      Finsupp.lapply (i + 1) - x i • Finsupp.lapply i := by
+    (FunLike.evalLinearMap R (ℕ →₀ R) (i + 1)).comp (triangularShift R x) =
+      FunLike.evalLinearMap R (ℕ →₀ R) (i + 1) - x i • FunLike.evalLinearMap R (ℕ →₀ R) i := by
   classical
   apply Finsupp.lhom_ext
   intro j b
@@ -526,12 +527,12 @@ private theorem lapply_succ_comp_triangularShift {R : Type*} [CommRing R]
 private theorem triangularShift_apply_zero {R : Type*} [CommRing R]
     (x : ℕ → R) (a : ℕ →₀ R) :
     (triangularShift R x a) 0 = a 0 :=
-  LinearMap.congr_fun (lapply_zero_comp_triangularShift x) a
+  LinearMap.congr_fun (evalLinearMap_zero_comp_triangularShift x) a
 
 private theorem triangularShift_apply_succ {R : Type*} [CommRing R]
     (x : ℕ → R) (a : ℕ →₀ R) (i : ℕ) :
     (triangularShift R x a) (i + 1) = a (i + 1) - x i * a i :=
-  LinearMap.congr_fun (lapply_succ_comp_triangularShift x i) a
+  LinearMap.congr_fun (evalLinearMap_succ_comp_triangularShift x i) a
 
 private theorem triangularShift_injective {R : Type*} [CommRing R]
     (x : ℕ → R) : Function.Injective (triangularShift R x) := by
@@ -552,22 +553,23 @@ private theorem triangularShift_universallyInjective {R : Type*} [CommRing R]
   intro Q _ _
   apply (injective_iff_map_eq_zero _).mpr
   intro a ha
-  have hcoord : ∀ i : ℕ, ((Finsupp.lapply i : (ℕ →₀ R) →ₗ[R] R).rTensor Q) a = 0 := by
+  have hcoord : ∀ i : ℕ, ((FunLike.evalLinearMap R (ℕ →₀ R) i).rTensor Q) a = 0 := by
     intro i
     induction i with
     | zero =>
-        have h := congrArg ((Finsupp.lapply 0 : (ℕ →₀ R) →ₗ[R] R).rTensor Q) ha
+        have h := congrArg ((FunLike.evalLinearMap R (ℕ →₀ R) 0).rTensor Q) ha
         rw [← LinearMap.comp_apply, ← LinearMap.rTensor_comp,
-          lapply_zero_comp_triangularShift] at h
+          evalLinearMap_zero_comp_triangularShift] at h
         simpa using h
     | succ i ih =>
-        have h := congrArg ((Finsupp.lapply (i + 1) : (ℕ →₀ R) →ₗ[R] R).rTensor Q) ha
+        have h := congrArg ((FunLike.evalLinearMap R (ℕ →₀ R) (i + 1)).rTensor Q) ha
         rw [← LinearMap.comp_apply, ← LinearMap.rTensor_comp,
-          lapply_succ_comp_triangularShift, LinearMap.rTensor_sub, LinearMap.rTensor_smul] at h
+          evalLinearMap_succ_comp_triangularShift, LinearMap.rTensor_sub,
+          LinearMap.rTensor_smul] at h
         simpa [ih] using h
   apply (TensorProduct.finsuppLeft R R R Q ℕ).injective
   ext i
-  simpa only [TensorProduct.finsuppLeft_apply, map_zero, Finsupp.zero_apply] using hcoord i
+  simpa only [TensorProduct.finsuppLeft_apply, map_zero, zero_apply] using hcoord i
 
 private theorem triangularShift_linearIndependent {R : Type*} [CommRing R]
     [Nontrivial R] (x : ℕ → R) (n : ℕ) :
@@ -677,7 +679,7 @@ private theorem triangularShift_not_split {R : Type*} [CommRing R]
   obtain ⟨n, hn⟩ := Infinite.exists_notMem_finset (p (e 0)).support
   have hcoord : (p (e 0)) n = 0 := Finsupp.notMem_support_iff.mp hn
   have hzero : (∑ i ∈ Finset.range n, (∏ j ∈ Finset.range i, x j) • e i) n = 0 := by
-    change (Finsupp.lapply n : (ℕ →₀ R) →ₗ[R] R)
+    change FunLike.evalLinearMap R (ℕ →₀ R) n
       (∑ i ∈ Finset.range n, (∏ j ∈ Finset.range i, x j) • e i) = 0
     rw [map_sum]
     apply Finset.sum_eq_zero
@@ -685,9 +687,9 @@ private theorem triangularShift_not_split {R : Type*} [CommRing R]
     have hin : i ≠ n := Nat.ne_of_lt (Finset.mem_range.mp hi)
     simp [e, hin]
   have hmain := congrArg (fun a : ℕ →₀ R => a n) (hiter n)
-  rw [hcoord, Finsupp.add_apply, hzero, zero_add, Finsupp.smul_apply] at hmain
+  rw [hcoord, add_apply, hzero, zero_add, smul_apply] at hmain
   have hrecn := congrArg (fun a : ℕ →₀ R => a n) (hrec n)
-  simp only [Finsupp.add_apply, Finsupp.smul_apply] at hrecn
+  simp only [add_apply, smul_apply] at hrecn
   have he : (e n) n = (1 : R) := by simp [e]
   rw [he] at hrecn
   have hlast : (∏ j ∈ Finset.range n, x j) * x n = 0 := by

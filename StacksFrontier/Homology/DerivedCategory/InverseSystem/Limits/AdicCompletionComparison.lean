@@ -242,8 +242,6 @@ def quotientPowUliftRingEquiv (I : Ideal A) (n : ℕ) :
     A ⧸ I ^ (n + 1) ≃+* ULift.{u} A ⧸ uliftIdeal I ^ (n + 1) :=
   Ideal.quotientEquiv _ _ (ULift.ringEquiv : ULift.{u} A ≃+* A).symm (by
     ext r
-    change r ∈ uliftIdeal I ^ (n + 1) ↔
-      r ∈ Ideal.map (ULift.ringEquiv : ULift.{u} A ≃+* A).symm (I ^ (n + 1))
     rw [mem_uliftIdeal_pow_iff, ← Ideal.symm_apply_mem_of_equiv_iff]
     rfl)
 

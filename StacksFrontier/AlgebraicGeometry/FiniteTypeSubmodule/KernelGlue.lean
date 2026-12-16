@@ -19,18 +19,11 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.FiniteTypeSubmodule
 
-/-! ### Two generalities about kernels and cokernels -/
+/-! ### A generality about cokernels -/
 
 section Generalities
 
 variable {C : Type*} [Category C] [Limits.HasZeroMorphisms C]
-
-/-- The kernel inclusion of a morphism which is zero is an isomorphism. -/
-theorem isIso_kernel_ι_of_eq_zero {A B : C} (g : A ⟶ B) [HasKernel g] (hg : g = 0) :
-    IsIso (kernel.ι g) := by
-  refine ⟨kernel.lift g (𝟙 A) (by simp [hg]), ?_, kernel.lift_ι _ _ _⟩
-  rw [← cancel_mono (kernel.ι g), Category.assoc, kernel.lift_ι, Category.comp_id,
-    Category.id_comp]
 
 /-- The cokernel of an epimorphism is a zero object. -/
 theorem isZero_cokernel_of_epi [HasZeroObject C] {A B : C} (g : A ⟶ B) [Epi g] [HasCokernel g] :
@@ -147,7 +140,7 @@ theorem exists_isFiniteType_submodule_isIso_restrict_sup (H : X.Modules)
           kernel.ι ((Scheme.Modules.restrictFunctor W.ι).map q) from
       (kernelComparison_comp_ι q _).symm]
     have : IsIso (kernel.ι ((Scheme.Modules.restrictFunctor W.ι).map q)) :=
-      isIso_kernel_ι_of_eq_zero _ hqW
+      kernel.ι_of_zero hqW
     infer_instance
   -- quasi-coherence is [Stacks Project, Tag 01LC]; finite type is local on the two charts
   have hWiso : (Scheme.Modules.restrictFunctor W.ι).obj (kernel q) ≅

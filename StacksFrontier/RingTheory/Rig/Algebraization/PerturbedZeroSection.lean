@@ -222,7 +222,7 @@ private theorem surjective_mkₐ_comp_of_ker_le {A : Type u} [CommRing A] (a : A
     {C : Type w} [CommRing C] [Algebra A C] [IsNoetherianRing C]
     [IsAdicComplete (Ideal.span {algebraMap A C a}) C] {N n : ℕ}
     (β : B →ₐ[A] C) (s : C →ₐ[A] B) (hs : ∀ b, s (β b) = b) (T t H : Fin N → C)
-    (hker : RingHom.ker s ≤ Ideal.span (Set.range T))
+    (hker : RingHom.ker (s : C →+* B) ≤ Ideal.span (Set.range T))
     (hH : ∀ i, T i = t i - algebraMap A C a ^ (n + 1) * H i) :
     Function.Surjective ((Ideal.Quotient.mkₐ A (Ideal.span (Set.range t))).comp β) := by
   set α := algebraMap A B a
@@ -246,7 +246,7 @@ private theorem surjective_mkₐ_comp_of_ker_le {A : Type u} [CommRing A] (a : A
     refine ⟨s y, ?_⟩
     rw [RingHom.comp_apply, Ideal.Quotient.eq]
     have hy : y - β (s y) ∈ Ideal.span (Set.range T) :=
-      hker (by rw [RingHom.mem_ker, map_sub, hs, sub_self])
+      hker (by rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, hs, sub_self])
     obtain ⟨d, hdT⟩ := Ideal.mem_span_range_iff_exists_fun.mp hy
     set r : C := -(αC ^ n * ∑ i, d i * H i) with hr
     have hsum : ∑ i, d i * T i = ∑ i, d i * t i + αC * r := by
@@ -287,7 +287,7 @@ theorem exists_algEquiv_quotient_of_perturbed_zeroSection
     {C : Type w} [CommRing C] [Algebra A C] [IsNoetherianRing C]
     [IsAdicComplete (Ideal.span {algebraMap A C a}) C]
     {N c : ℕ} (β : B →ₐ[A] C) (s : C →ₐ[A] B) (hs : ∀ b, s (β b) = b)
-    (T : Fin N → C) (hker : RingHom.ker s ≤ Ideal.span (Set.range T))
+    (T : Fin N → C) (hker : RingHom.ker (s : C →+* B) ≤ Ideal.span (Set.range T))
     (E : Matrix (Fin N) (Fin N) B) (hE : E * E = algebraMap A B (a ^ c) • E)
     (ev : (τ : Fin N → B) → algebraMap A B (a ^ c) • τ = E.mulVec τ → (C →ₐ[A] B))
     (hevβ : ∀ τ h b, ev τ h (β b) = b)
@@ -313,7 +313,7 @@ theorem exists_algEquiv_quotient_of_perturbed_zeroSection
       (by lia) E hE (fun τ h i ↦ ev τ h (H i)) fun τ h τ' h' m hm i ↦ hcong τ h τ' h' m hm (H i)
   set K := Ideal.span (Set.range t)
   set u := ev τs hτ
-  have hKu : K ≤ RingHom.ker u := Ideal.span_le.mpr <| Set.range_subset_iff.mpr fun i ↦
+  have hKu : K ≤ RingHom.ker (u : C →+* B) := Ideal.span_le.mpr <| Set.range_subset_iff.mpr fun i ↦
     map_eq_zero_of_perturbed a hk0 β u (hevβ τs hτ) T t H hH E (by rw [hE, map_pow])
       (fun i ↦ (hevT τs hτ i).trans (congrFun hfix i)) E0 hE0 (by rwa [← map_pow]) i
   let φ : B →ₐ[A] C ⧸ K := (Ideal.Quotient.mkₐ A K).comp β

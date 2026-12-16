@@ -13,7 +13,7 @@ and it is formalized at an open of the target of a morphism of schemes:
 > `Rf_* ⋙ L(V.ι)^* ≅ L((f ⁻¹ᵁ V).ι)^* ≫ R(f ∣_ V)_*`,
 
 which is `Stacks.Cohomology.derivedPushforwardRestrictIso` at the standard derived functors and at
-the cartesian square `AlgebraicGeometry.DerivedChow.isPullback_morphismRestrict`. Nothing about
+the cartesian square `AlgebraicGeometry.isPullback_morphismRestrict`. Nothing about
 that comparison is re-proved here, and no `@[stacks 08FE]` attribute is placed: it sits where the
 comparison is built and where its scheme form is instantiated.
 

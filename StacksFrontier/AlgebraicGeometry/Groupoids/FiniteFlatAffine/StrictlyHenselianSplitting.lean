@@ -219,7 +219,8 @@ theorem exists_algEquiv_prod_appTop_of_strictlyHenselian
       (τ : Γ(G'.objects.left, ⊤) →ₐ[Γ(G.objects.left, ⊤)] Γ(G.objects.left, ⊤))
       (e : Γ(G'.objects.left, ⊤) ≃ₐ[Γ(G.objects.left, ⊤)] Γ(G.objects.left, ⊤) × A''),
       (∀ x : Γ(G'.objects.left, ⊤), (e x).1 = τ x) ∧
-        RingHom.ker τ ≤ invariantFibreIdeal G' p' := by
+        RingHom.ker (τ : Γ(G'.objects.left, ⊤) →+* Γ(G.objects.left, ⊤)) ≤
+          invariantFibreIdeal G' p' := by
   let : Algebra Γ(G.objects.left, ⊤) Γ(G'.objects.left, ⊤) :=
     F.mapObjects.left.appTop.hom.toAlgebra
   let : Algebra (invariantRing G) Γ(G.objects.left, ⊤) := (invariantRing G).subtype.toAlgebra
@@ -266,7 +267,8 @@ theorem exists_algEquiv_prod_appTop_of_strictlyHenselian
     exists_algEquiv_prod_of_etale_of_henselianPair_of_le hI Γ(G'.objects.left, ⊤) hJ' hbij
   refine ⟨A'', inferInstance, inferInstance, τ, e, he, fun x hx => ?_⟩
   have hq := hred x
-  rw [RingHom.mem_ker.mp hx, map_zero, map_zero] at hq
+  rw [RingHom.mem_ker, RingHom.coe_coe] at hx
+  rw [hx, map_zero, map_zero] at hq
   exact Ideal.Quotient.eq_zero_iff_mem.mp hq.symm
 
 end StrictlyHenselian

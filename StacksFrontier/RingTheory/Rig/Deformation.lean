@@ -244,7 +244,7 @@ private lemma polynomialRemainder_monomial_mem_pow_mul
       have hab : a = b := by simpa using congrArg (fun q : MvPolynomial _ _ ↦ q.coeff s) hEq
       simpa [hab] using ha
     · have hb0 : b = 0 := by
-        simpa [MvPolynomial.coeff_monomial, Ne.symm hts] using
+        simpa [MvPolynomial.coeff_monomial, hts] using
           (congrArg (fun q : MvPolynomial _ _ ↦ q.coeff t) hEq).symm
       exact hb0 ▸ (I ^ n).zero_mem
   have hJa : Ja b ≤ Jn := by

@@ -338,8 +338,10 @@ public theorem _root_.Algebra.PseudoCoherent.of_flat_of_finitePresentation (A : 
     [Algebra.FinitePresentation A B] : Algebra.PseudoCoherent A B := by
   obtain ⟨n, α, hα, -⟩ := Algebra.FinitePresentation.out (R := A) (A := B)
   let e := Ideal.quotientKerAlgEquivOfSurjective hα
-  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ ker α) := .of_linearEquiv e.toLinearEquiv
-  have : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ ker α) := .equiv e.symm
+  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ ker (α : MvPolynomial (Fin n) A →+* B)) :=
+    .of_linearEquiv e.toLinearEquiv
+  have : Algebra.FinitePresentation A
+      (MvPolynomial (Fin n) A ⧸ ker (α : MvPolynomial (Fin n) A →+* B)) := .equiv e.symm
   refine Algebra.PseudoCoherent.equiv ?_ e
   exact Algebra.pseudoCoherent_iff_isModuleRelativelyPseudoCoherent.mpr fun m k f hf ↦
     (pseudoCoherent_iff_all _).mp (pseudoCoherent_restrictScalars_of_surjective k f hf) m

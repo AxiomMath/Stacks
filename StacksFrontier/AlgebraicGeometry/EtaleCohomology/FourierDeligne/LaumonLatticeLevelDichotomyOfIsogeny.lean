@@ -95,7 +95,7 @@ end Matrix
 
 section Generic
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
   (B : BigEtaleSite.{u})
@@ -337,7 +337,7 @@ end Isogeny
 section Reduction
 
 attribute [local instance] padicIntAlgebraOfRat HasDerivedCategory.standard
-    moduleCat_hasLimitsOfSize
+    ModuleCat.hasLimitsOfSize
 
 /-- **The lattice level dichotomy of `τ ⊗ E''` from the level isogeny with `H¹Φ`**: for every
 finite `E''`, the level `N' = c₀ + 2c` works, where `c₀` is the dichotomy exponent of the model of

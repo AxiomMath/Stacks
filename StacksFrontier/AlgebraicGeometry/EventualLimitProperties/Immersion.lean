@@ -71,13 +71,6 @@ namespace AlgebraicGeometry
 
 namespace EventualLimit
 
-/-- A point of an open subscheme lies in an affine open contained in that subscheme. -/
-private lemma exists_isAffineOpen_mem_le {X : Scheme.{u}} {x : X} {O : X.Opens} (hx : x ∈ O) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ O := by
-  obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWO⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx O.isOpen
-  exact ⟨W, hW, hxW, hWO⟩
-
 /-- A quasi-compact subset of an open subscheme of a scheme lies in a quasi-compact open
 contained in that open subscheme: it is covered by finitely many affine opens contained in it. -/
 lemma exists_isCompact_le_of_subset (X : Scheme.{u}) {K : Set X} (hK : IsCompact K)
@@ -85,7 +78,7 @@ lemma exists_isCompact_le_of_subset (X : Scheme.{u}) {K : Set X} (hK : IsCompact
     ∃ U : X.Opens, IsCompact (U : Set X) ∧ K ⊆ U ∧ U ≤ O := by
   classical
   have hW : ∀ x ∈ K, ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ O := fun _ hx =>
-    exists_isAffineOpen_mem_le (hKO hx)
+    exists_isAffineOpen_mem_and_subset (hKO hx)
   choose! W hWa hxW hWO using hW
   obtain ⟨t, htK, hcov⟩ := hK.elim_nhds_subcover (fun x => (W x : Set X))
     (fun x hx => (W x).isOpen.mem_nhds (hxW x hx))
@@ -472,7 +465,7 @@ theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
   have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   -- cover `Y` by finitely many affine opens of `c.pt`, each inside the coborder of `f`
   have hcov : ∀ y : Y, ∃ V : c.pt.Opens, IsAffineOpen V ∧ y ∈ f ⁻¹ᵁ V ∧ V ≤ f.coborderRange :=
-    fun y => exists_isAffineOpen_mem_le (O := f.coborderRange) (subset_coborder ⟨y, rfl⟩)
+    fun y => exists_isAffineOpen_mem_and_subset (U := f.coborderRange) (subset_coborder ⟨y, rfl⟩)
   choose V hV hyV hVc using hcov
   obtain ⟨σ, hσ⟩ := isCompact_univ.elim_finite_subcover
     (fun y : Y => ((f ⁻¹ᵁ (V y) : Y.Opens) : Set Y)) (fun y => (f ⁻¹ᵁ (V y)).isOpen)
@@ -494,7 +487,7 @@ theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
   -- cover `U₀` by finitely many affine opens
   have hcov₀ : ∀ x : (U₀ : Set (D.obj j₀)), ∃ W : (D.obj j₀).Opens, IsAffineOpen W ∧
       (x : D.obj j₀) ∈ W ∧ W ≤ U₀ :=
-    fun x => exists_isAffineOpen_mem_le (O := U₀) x.property
+    fun x => exists_isAffineOpen_mem_and_subset (U := U₀) x.property
   choose W hW hxW hWU₀ using hcov₀
   obtain ⟨σ₀, hσ₀⟩ := hU₀compact.elim_finite_subcover
     (fun x : (U₀ : Set (D.obj j₀)) => (W x : Set (D.obj j₀))) (fun x => (W x).isOpen)

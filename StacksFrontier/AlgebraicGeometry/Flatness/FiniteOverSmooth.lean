@@ -36,10 +36,10 @@ dimension `n`.
   transcendental over the residue field of `𝔭`.
 * `Stacks.Flatness.comap_C_sup_map_C_span_X` and `Stacks.Flatness.isPrime_sup_map_C_span_X`
   record that this ideal is prime and contracts to `𝔭` along the constants.
-* `Stacks.Flatness.isStandardSmoothOfRelativeDimension_mvPolynomial` and
-  `Stacks.Flatness.smoothOfRelativeDimension_SpecMap_C` state that a polynomial ring in `n`
-  variables is standard smooth of relative dimension `n` over its coefficient ring, and that
-  affine `n`-space over an affine scheme is therefore smooth of relative dimension `n`.
+* `Stacks.Flatness.smoothOfRelativeDimension_SpecMap_C` states that affine `n`-space over an
+  affine scheme is smooth of relative dimension `n`, a polynomial ring in `n` variables being
+  standard smooth of relative dimension `n` over its coefficient ring
+  (`Algebra.IsStandardSmoothOfRelativeDimension.mvPolynomial_fin`).
 
 ## Implementation notes
 
@@ -336,12 +336,6 @@ private noncomputable def mvPolynomialSubmersivePresentation (R : Type u) [CommR
       Matrix.det_isEmpty, map_one]
     exact isUnit_one
 
-/-- **A polynomial ring in `n` variables is standard smooth of relative dimension `n`.** -/
-theorem isStandardSmoothOfRelativeDimension_mvPolynomial (R : Type u) [CommRing R] (n : ℕ) :
-    Algebra.IsStandardSmoothOfRelativeDimension n R (MvPolynomial (Fin n) R) :=
-  (mvPolynomialSubmersivePresentation R (Fin n)).isStandardSmoothOfRelativeDimension
-    (by simp [Algebra.Presentation.dimension])
-
 /-- **Affine `n`-space over an affine scheme is smooth of relative dimension `n`.** The
 structure morphism `Spec (R[x_1, …, x_n]) ⟶ Spec R`, that is `Spec.map` of the inclusion of the
 constants, is smooth of relative dimension `n`. -/
@@ -352,7 +346,7 @@ theorem smoothOfRelativeDimension_SpecMap_C (R : CommRingCat.{u}) (n : ℕ) :
   refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
   exact MvPolynomial.algebraMap_eq (R := (R : Type u)) (σ := Fin n) ▸
     (RingHom.isStandardSmoothOfRelativeDimension_algebraMap n).mpr
-      (isStandardSmoothOfRelativeDimension_mvPolynomial R n)
+      (Algebra.IsStandardSmoothOfRelativeDimension.mvPolynomial_fin (R := R) (n := n))
 
 end AffineSpace
 

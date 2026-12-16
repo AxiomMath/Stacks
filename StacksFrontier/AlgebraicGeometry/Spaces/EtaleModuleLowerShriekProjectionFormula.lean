@@ -305,16 +305,8 @@ theorem etaleModulePullback_restrFun_hom_existsUnique (a : X' ⟶ X) (ha : IsEta
         ((smallEtaleRingedSite B S hS X.obj X.property).J.over
             ((ringedSitePostcomp B S hS a ha).obj U))
         ((smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)).obj (RY.over U) := 𝟙 _
-  have H₁ : Functor.whiskerRight (NatTrans.op E.counit)
-      (RX.over ((ringedSitePostcomp B S hS a ha).obj U)).obj =
-      ψ'.hom ≫ E.inverse.op.whiskerLeft φ.hom := by
-    ext : 2
-    exact rfl
-  have H₂ : φ.hom ≫ E.functor.op.whiskerLeft ψ'.hom ≫
-      Functor.whiskerRight (NatTrans.op E.unit) (RY.over U).obj = 𝟙 (RY.over U).obj := by
-    ext : 2
-    exact rfl
-  let e₀ := SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ' H₁ H₂
+  let e₀ := SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ' (by ext : 3; rfl)
+    (by ext : 3; rfl)
   let hff := e₀.fullyFaithfulFunctor
   let ψs : e₀.functor.obj (M.over ((ringedSitePostcomp B S hS a ha).obj U)) ⟶
       e₀.functor.obj (K.over ((ringedSitePostcomp B S hS a ha).obj U)) := ⟨ψ⟩

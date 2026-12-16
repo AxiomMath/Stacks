@@ -41,7 +41,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.KummerFlag
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {N : ℕ} {U : Scheme.{u}}
 

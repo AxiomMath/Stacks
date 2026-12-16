@@ -82,8 +82,8 @@ variable (k : Type*) [Field k]
 private noncomputable def coeffComponent (d : ℕ) : Submodule k (MvPolynomial (Fin 2) (Cone k)) where
   carrier := {A | ∀ m, A.coeff m ∈ Cone.component k d}
   add_mem' ha hb m := by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact add_mem (ha m) (hb m)
-  zero_mem' m := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact zero_mem _
+    rw [AddMonoidAlgebra.coeff_add, add_apply]; exact add_mem (ha m) (hb m)
+  zero_mem' m := by rw [AddMonoidAlgebra.coeff_zero, zero_apply]; exact zero_mem _
   smul_mem' c A hA m := by
     rw [AddMonoidAlgebra.coeff_smul_apply]; exact Submodule.smul_mem _ c (hA m)
 
@@ -176,7 +176,7 @@ theorem sq_zs_div_sq_xs_ne_sq_sub_self [CharP k 2] {d : ℕ} {α β : segre k}
     apply Subtype.ext
     ext m
     have hm := congrArg (fun p => p.coeff m) h0
-    rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hm
+    rw [coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply] at hm
     exact Cone.dehomogenize_injOn k (segreComponent_le_coeffComponent k d hβ m) hm
   obtain ⟨u, hu⟩ := MvPolynomial.exists_eq_sq_sub_of_mul_sq_eq (γ := CurveField.v k ^ 2) hB0
     (by rw [map_pow]; exact hL)

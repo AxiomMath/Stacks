@@ -150,13 +150,22 @@ theorem gamma_map_comp_gamma_map_eq_id_of_comp_eq_id {X Y : E.Scheme} (g : X ⟶
 
 /-- The first compatibility asked for by `SheafOfModules.pushforwardPushforwardAdj`: restriction of
 global functions along the counit of the adjunction between composition with `a` and base change
-along `a` is the structure map of `ε_a` followed by the identity. -/
-theorem whiskerRight_op_counit_etalePostcompose :
-    Functor.whiskerRight (NatTrans.op (smallEtalePostcomposeBaseChangeAdjunction E a).counit)
-        (SmallEtale.structureSheaf E V.obj V.property).obj =
-      (SmallEtale.smallEtaleStructureMapRing E a).hom ≫
-        (smallEtaleBaseChange E a).op.whiskerLeft (etalePostcomposeStructureMap E a).hom := by
-  ext W : 2
+along `a` is the structure map of `ε_a` followed by the identity, as an equation of morphisms of
+sheaves of rings through `SheafOfModules.pushforwardIdHom` and
+`SheafOfModules.pushforwardCompHom`. -/
+theorem etalePostcompose_pushforwardIdHom_comp_counit :
+    haveI := isContinuous_smallEtalePostcompose_ofEtaleHom E a
+    haveI := Functor.isContinuous_comp (smallEtaleBaseChange E a)
+      (smallEtalePostcompose E V.obj V.property (SmallEtale.ofEtaleHom E a))
+      (SmallEtale.topology E V.obj V.property) (SmallEtale.topology E U.obj U.property)
+      (SmallEtale.topology E V.obj V.property)
+    SheafOfModules.pushforwardIdHom (SmallEtale.structureSheaf E V.obj V.property) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (smallEtalePostcomposeBaseChangeAdjunction E a).counit _ _ _).app
+          (SmallEtale.structureSheaf E V.obj V.property) =
+      SheafOfModules.pushforwardCompHom (SmallEtale.smallEtaleStructureMapRing E a)
+        (etalePostcomposeStructureMap E a) := by
+  ext W : 3
   induction W using Opposite.rec with | op W => ?_
   change (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (E.inclusion.map
       ((smallEtalePostcomposeBaseChangeAdjunction E a).counit.app W).hom.left).op) =
@@ -167,14 +176,21 @@ theorem whiskerRight_op_counit_etalePostcompose :
 
 /-- The second compatibility asked for by `SheafOfModules.pushforwardPushforwardAdj`: the identity,
 followed by the structure map of `ε_a` at a composite and restriction along the unit, is the
-identity, the unit being a section of the projection the structure map pulls back along. -/
-theorem etalePostcomposeStructureMap_comp_unit :
-    (etalePostcomposeStructureMap E a).hom ≫
-      (smallEtalePostcompose E V.obj V.property (SmallEtale.ofEtaleHom E a)).op.whiskerLeft
-        (SmallEtale.smallEtaleStructureMapRing E a).hom ≫
-      Functor.whiskerRight (NatTrans.op (smallEtalePostcomposeBaseChangeAdjunction E a).unit)
-        (SmallEtale.structureSheaf E U.obj U.property).obj = 𝟙 _ := by
-  ext T : 2
+identity, the unit being a section of the projection the structure map pulls back along. It is
+stated through `SheafOfModules.pushforwardCompHom` and `SheafOfModules.pushforwardIdHom`. -/
+theorem etalePostcompose_pushforwardCompHom_comp_unit :
+    haveI := isContinuous_smallEtalePostcompose_ofEtaleHom E a
+    haveI := Functor.isContinuous_comp
+      (smallEtalePostcompose E V.obj V.property (SmallEtale.ofEtaleHom E a))
+      (smallEtaleBaseChange E a) (SmallEtale.topology E U.obj U.property)
+      (SmallEtale.topology E V.obj V.property) (SmallEtale.topology E U.obj U.property)
+    SheafOfModules.pushforwardCompHom (etalePostcomposeStructureMap E a)
+        (SmallEtale.smallEtaleStructureMapRing E a) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+          (smallEtalePostcomposeBaseChangeAdjunction E a).unit _ _ _).app
+        (SmallEtale.structureSheaf E U.obj U.property) =
+      SheafOfModules.pushforwardIdHom (SmallEtale.structureSheaf E U.obj U.property) := by
+  ext T : 3
   induction T using Opposite.rec with | op T => ?_
   change 𝟙 _ ≫ (SmallEtale.smallEtaleStructureMapRing E a).hom.app (Opposite.op
       ((smallEtalePostcompose E V.obj V.property (SmallEtale.ofEtaleHom E a)).obj T)) ≫
@@ -207,7 +223,8 @@ noncomputable def etalePostcomposePushforwardAdjunction :
     smallEtaleBaseChange_isContinuous E a
   SheafOfModules.pushforwardPushforwardAdj (smallEtalePostcomposeBaseChangeAdjunction E a)
     (etalePostcomposeStructureMap E a) (SmallEtale.smallEtaleStructureMapRing E a)
-    (whiskerRight_op_counit_etalePostcompose E a) (etalePostcomposeStructureMap_comp_unit E a)
+    (etalePostcompose_pushforwardIdHom_comp_counit E a)
+    (etalePostcompose_pushforwardCompHom_comp_unit E a)
 
 /-- **Invertibility is detected after restriction along a jointly surjective étale family.** A
 morphism of sheaves of modules on the small étale site of `V` whose restrictions along
@@ -263,7 +280,7 @@ the composite of `a` and `b`. The direct image along `ε_c` is the direct image 
 followed by the one along `ε_b`: both are restriction of sections along the identification
 `AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso` of the two successive base changes with
 the base change along `c`, which is
-`AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp`. -/
+`AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_pushforwardCompHom`. -/
 noncomputable def smallEtalePushforwardFactoredCompIsoUnivLE {X Y Z : E.Scheme} (a : X ⟶ Y)
     (b : Y ⟶ Z) (c : X ⟶ Z) (hab : a ≫ b = c) :
     SheafOfModules.pushforward.{m} (SmallEtale.smallEtaleStructureMapRing E c) ≅
@@ -272,7 +289,7 @@ noncomputable def smallEtalePushforwardFactoredCompIsoUnivLE {X Y Z : E.Scheme} 
   subst hab
   exact SheafOfModules.pushforwardCongr₂.{m} _
       (smallEtaleBaseChange_factoredCompIso E X Y Z a b (a ≫ b) rfl)
-      (smallEtaleStructureMapRing_comparisonComp E a b) ≪≫
+      (smallEtaleStructureMapRing_pushforwardCompHom E a b) ≪≫
     (SheafOfModules.pushforwardComp.{m} (SmallEtale.smallEtaleStructureMapRing E b)
       (SmallEtale.smallEtaleStructureMapRing E a)).symm
 

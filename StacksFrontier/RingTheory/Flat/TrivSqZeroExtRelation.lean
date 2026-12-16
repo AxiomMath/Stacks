@@ -47,7 +47,8 @@ theorem mem_ker_fst_smul_top_of_sum_inr_smul_eq_zero {N : Type*} [AddCommGroup N
     [Module (TrivSqZeroExt k M) N] [Module.Flat (TrivSqZeroExt k M) N]
     {ι : Type*} [Fintype ι] (b : Module.Basis ι k M) (n : ι → N)
     (h : ∑ j, (inr (b j) : TrivSqZeroExt k M) • n j = 0) (j : ι) :
-    n j ∈ (RingHom.ker (fstHom k k M)) • (⊤ : Submodule (TrivSqZeroExt k M) N) := by
+    n j ∈ (RingHom.ker (fstHom k k M : TrivSqZeroExt k M →+* k)) •
+      (⊤ : Submodule (TrivSqZeroExt k M) N) := by
   obtain ⟨l, a, y, hx, hrel⟩ := Module.Flat.isTrivialRelation_of_sum_smul_eq_zero h
   have hfst : ∀ i l', (a i l').fst = 0 := by
     intro i l'

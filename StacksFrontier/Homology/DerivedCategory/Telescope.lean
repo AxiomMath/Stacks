@@ -53,7 +53,7 @@ public theorem telescopeDifferential_apply_zero (A : Type u) [CommRing A]
   induction x using Finsupp.induction with
   | zero => simp
   | @single_add p a x hp ha ih =>
-      rw [map_add, Finsupp.add_apply, ih, telescopeDifferential_single]
+      rw [map_add, add_apply, ih, telescopeDifferential_single]
       simp [Finsupp.single_apply]
 
 public theorem telescopeDifferential_apply_succ (A : Type u) [CommRing A]
@@ -69,8 +69,8 @@ public theorem telescopeDifferential_apply_succ (A : Type u) [CommRing A]
       change (telescopeDifferential A f (Finsupp.single p a)) (n + 1) +
         (telescopeDifferential A f x) (n + 1) = _
       rw [ih, telescopeDifferential_single]
-      simp only [Finsupp.sub_apply, Finsupp.single_apply]
-      split_ifs <;> simp_all [mul_add, sub_eq_add_neg, add_comm]
+      simp only [add_apply, sub_apply, Finsupp.single_apply, add_left_inj]
+      split_ifs <;> ring
 
 public theorem telescopeAugmentation_surjective (A : Type u) [CommRing A] (f : A) :
     Function.Surjective (telescopeAugmentation A f) := by
@@ -119,7 +119,7 @@ public theorem telescope_shift_range (A : Type u) [CommRing A]
         (index + length)
       convert (LinearMap.range (telescopeDifferential A f)).add_mem ih ⟨_, hsingle⟩ using 1
       ext n
-      simp only [Finsupp.add_apply, Finsupp.sub_apply, Finsupp.single_apply]
+      simp only [add_apply, sub_apply, Finsupp.single_apply]
       split_ifs <;> (try omega) <;> ring_nf
 
 public theorem telescope_collect_range (A : Type u) [CommRing A]

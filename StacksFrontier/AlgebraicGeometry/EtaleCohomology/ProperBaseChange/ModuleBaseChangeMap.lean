@@ -115,7 +115,7 @@ sheafifications of Kan extensions.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.TwoSquare
-open AlgebraicGeometry.SmallEtale (ts_vComp_app ts_whiskerLeft_app ts_whiskerRight_app)
+open AlgebraicGeometry.SmallEtale (ts_vComp_app)
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
@@ -492,7 +492,7 @@ theorem etaleModuleBaseChange_forget (c : EtaleModules.{u, r} Λ X) :
       rw [etaleModuleInverseImageForget, etaleModuleInverseImageForget, Equiv.apply_symm_apply,
         Equiv.apply_symm_apply]
       refine NatTrans.ext (funext fun d => ?_)
-      rw [ts_whiskerLeft_app, ts_whiskerRight_app, ts_vComp_app, ts_vComp_app]
+      rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app, ts_vComp_app, ts_vComp_app]
       simp only [etaleModuleDirectImageForget_app, etaleModuleDirectImageForgetInv_app]
       change _ = (_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ Y).map
         ((smallEtalePushforwardComp' g' f (g' ≫ f) rfl _).hom.app d ≫

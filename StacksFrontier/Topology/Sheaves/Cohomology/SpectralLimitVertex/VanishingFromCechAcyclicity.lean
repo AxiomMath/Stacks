@@ -103,8 +103,8 @@ once, and the space and coefficient universes are pinned to `u` inside
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.Basis (OpenCover compactOpens)
-open Stacks.Cohomology.Vanishing (compactCovers isBasis_compactOpens
-  compactCovers_mem_compactOpens exists_compactCover_refines)
+open Stacks.Cohomology.Vanishing (compactCovers compactCovers_mem_compactOpens
+  exists_compactCover_refines)
 open Stacks.Cohomology.AbelianColimit (abSections nonempty_H'functor_iso_rightDerived)
 
 universe u
@@ -159,8 +159,8 @@ theorem isZero_H'_of_cechAcyclic (hBasis : PrespectralSpace X)
       IsZero (((cechComplexFunctor W.obj).obj F.obj).homology n))
     (U : Opens X) (hU : IsCompact (U : Set X)) (n : ℕ) (hn : 0 < n) :
     IsZero (Sheaf.H'.{u, u, u} F n U) :=
-  cechToCohomologyOnBasis F (compactOpens X) (isBasis_compactOpens hBasis) (compactCovers X)
-    (compactCovers_mem_compactOpens hInter)
+  cechToCohomologyOnBasis F (compactOpens X) (@PrespectralSpace.isBasis_opens X _ hBasis)
+    (compactCovers X) (compactCovers_mem_compactOpens hInter)
     (fun V hV => exists_compactCover_refines hBasis hInter V hV) hCech U hU n hn
 
 end Stacks.Cohomology.AbelianBasis

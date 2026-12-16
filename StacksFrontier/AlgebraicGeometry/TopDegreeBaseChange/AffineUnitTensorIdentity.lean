@@ -19,8 +19,6 @@ pure-tensor identity in conclusion (c) of [Stacks, Tag 0EX3].
 
 * `Stacks.AlgebraicGeometry.TopDegreeBaseChange.tensorSheafUnitRightIso_inv_comp_tensorSheaf_map`:
   the identity above.
-* `Stacks.AlgebraicGeometry.TopDegreeBaseChange.bifunctor_map_id_comp`: a bifunctor applied to
-  `𝟙 A ×ₘ (x ≫ y)` is the composite of its values at `𝟙 A ×ₘ x` and `𝟙 A ×ₘ y`.
 * `Stacks.AlgebraicGeometry.TopDegreeBaseChange.comp_insert_iso`: an isomorphism inserted against
   its inverse in the middle of a composite.
 
@@ -39,16 +37,6 @@ open scoped CategoryTheory.Prod
 universe u
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
-
-/-- A bifunctor applied to the identity in the first variable splits a composite in the
-second: `B (𝟙 A ×ₘ (x ≫ y)) = B (𝟙 A ×ₘ x) ≫ B (𝟙 A ×ₘ y)`. -/
-theorem bifunctor_map_id_comp {C D E : Type*} [Category C] [Category D] [Category E]
-    (B : C × D ⥤ E) (A : C) {X Y Z : D} (x : X ⟶ Y) (y : Y ⟶ Z) :
-    B.map ((𝟙 A ×ₘ (x ≫ y) : ((A, X) : C × D) ⟶ (A, Z))) =
-      B.map ((𝟙 A ×ₘ x : ((A, X) : C × D) ⟶ (A, Y))) ≫
-        B.map ((𝟙 A ×ₘ y : ((A, Y) : C × D) ⟶ (A, Z))) := by
-  rw [← B.map_comp]
-  simp
 
 /-- Inserting an isomorphism against its inverse in the middle of a composite: if
 `a ≫ b ≫ i.hom = e`, then `a ≫ b ≫ c = e ≫ i.inv ≫ c`. -/
@@ -110,7 +98,7 @@ theorem tensorSheafUnitRightIso_inv_comp_tensorSheaf_map
   exact Eq.trans
     (congrArg (fun z => (tensorSheafUnitRightIso (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace
         ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).inv ≫ z)
-      (bifunctor_map_id_comp (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+      (Bifunctor.map_id_comp (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
             (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩))
         ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')

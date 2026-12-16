@@ -274,7 +274,7 @@ public theorem IsLocalCompleteIntersection.perfect {A : Type u} {B : Type v} [Co
   let := f.toAlgebra
   obtain ⟨n, p, hp, hquot⟩ := exists_perfect_quotient_presentation f h
   refine Algebra.Perfect.equiv ?_ (Ideal.quotientKerAlgEquivOfSurjective hp)
-  let I := RingHom.ker p
+  let I := RingHom.ker (p : MvPolynomial (Fin n) A →+* B)
   refine Algebra.perfect_iff_exists_finite_projective_resolution.mpr
     ⟨n, Ideal.Quotient.mkₐ A I, Ideal.Quotient.mkₐ_surjective A I, ?_⟩
   let : Module (MvPolynomial (Fin n) A) (MvPolynomial (Fin n) A ⧸ I) :=

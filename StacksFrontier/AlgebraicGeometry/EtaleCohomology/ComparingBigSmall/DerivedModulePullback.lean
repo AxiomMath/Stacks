@@ -208,7 +208,8 @@ restriction to the small étale site of `T`.
 The Stacks 021F functor *is* `SmallEtale.inclusion B T.obj T.property ⋙ Over.map f`, all three
 functors are direct images of sheaves of modules with the identity structure map, and
 `SheafOfModules.pushforwardComp` composes two such; the structure map of the composite is
-`𝟙 ≫ map 𝟙`, which `SheafOfModules.pushforwardCongr` identifies with `𝟙`. -/
+`SheafOfModules.pushforwardCompHom 𝟙 𝟙`, which `SheafOfModules.pushforwardCongr` identifies
+with `𝟙`. -/
 public def smallEtaleModuleRestrictionFactorIso :
     bigEtaleInverseImageModules B T S f ⋙
         Stacks.SheafOfModules.inverseImage.{u + 1}
@@ -228,8 +229,7 @@ public def smallEtaleModuleRestrictionFactorIso :
         (BigEtaleOver.topology B S.obj S.property)
         (Over.map f)
         (BigEtaleOver.structureSheaf B S.obj S.property)) ≪≫
-    SheafOfModules.pushforwardCongr
-      ((Category.id_comp _).trans (CategoryTheory.Functor.map_id _ _))
+    SheafOfModules.pushforwardCongr (by ext : 3; exact Category.comp_id _)
 
 section Mate
 

@@ -31,7 +31,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **Forgetting supports along an open immersion, up to the local terms.** -/
 theorem forgetSupports_bounds_extensionByZero {N : ℕ} {U Y : Scheme.{u}} (j : U ⟶ Y)

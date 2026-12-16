@@ -341,7 +341,7 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
     calc #Sig ≤ #Uo.affineOpens * ⨆ W, #((μW W).down : Set σ) := Cardinal.mk_iUnion_le _
       _ < B.cutoff := Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le
         ((Uo.mk_affineOpens_le_size).trans_lt U.left.property)
-        ((ciSup_le' fun W ↦ (Finset.finite_toSet _).lt_aleph0.le).trans_lt B.aleph0_lt_cutoff)
+        ((ciSup_le' fun W ↦ (Finset.finite_toSet _).mk_lt_aleph0.le).trans_lt B.aleph0_lt_cutoff)
   obtain ⟨s, hs⟩ : ∃ s, s ∉ Sig := by
     by_contra! hcon
     rw [Set.eq_univ_of_forall hcon, Cardinal.mk_univ] at hSig

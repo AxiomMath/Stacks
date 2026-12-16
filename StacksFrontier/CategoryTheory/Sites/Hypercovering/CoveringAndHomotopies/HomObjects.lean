@@ -699,6 +699,7 @@ lemma matchingSkeletonHomEquiv_postcomp {H K : SimplicialObject D} (e : H ⟶ K)
     ((SSet.truncation n).obj (Δ[n + 1] : SSet.{v'}))
     (K ⋙ coyoneda.obj (op X))).symm ?_)
     ((SSet.skAdj n).homEquiv_naturality_right_symm _ _)
+  simp only [Equiv.toFun_as_coe]
   rw [hy]
   exact rightKanHomEquiv_naturality_right (matchingCoyonedaCounit_postcomp n e X) _ _
 

@@ -137,7 +137,7 @@ private theorem seq_quotient_of_surjective
     rw [RingHom.quotientKerEquivOfSurjective_symm_apply, Ideal.quotEquivOfEq_mk]
   have h := hQflat (e : B →+* A ⧸ Ideal.span (Set.range f))
     (RingHom.Flat.of_bijective e.bijective) (fun k => q (g' k)) hg
-  simpa only [RingEquiv.coe_toRingHom, he] using h
+  simpa only [RingHom.coe_coe, he] using h
 
 end Algebra
 

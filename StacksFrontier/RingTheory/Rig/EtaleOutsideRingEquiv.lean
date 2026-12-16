@@ -36,10 +36,9 @@ theorem IsEtaleOutside.of_ringEquiv {A : Type u} {A₁ : Type u₁} {B : Type v}
     (h : IsEtaleOutside (I.map (α : A →+* A₁)) B₁) : IsEtaleOutside I B := by
   rw [isEtaleOutside_iff] at h ⊢
   intro q hq hqI
-  set q₁ : Ideal B₁ := q.map (β : B →+* B₁) with hq₁def
+  set q₁ : Ideal B₁ := q.map (β : B →+* B₁)
   have hq₁ : q₁.IsPrime := Ideal.map_isPrime_of_equiv β
-  have hmem : ∀ b : B, β b ∈ q₁ ↔ b ∈ q := fun b ↦ by
-    rw [hq₁def, Ideal.map_comap_of_equiv, Ideal.mem_comap, RingEquiv.symm_apply_apply]
+  have hmem : ∀ b : B, β b ∈ q₁ ↔ b ∈ q := fun _ ↦ Ideal.apply_mem_of_equiv_iff
   have hnot : ¬ I.map (α : A →+* A₁) ≤ q₁.comap (algebraMap A₁ B₁) := fun hle ↦ hqI fun a ha ↦ by
     rw [Ideal.mem_comap, ← hmem, hcomm]
     exact hle (Ideal.mem_map_of_mem _ ha)

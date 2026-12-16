@@ -90,7 +90,7 @@ theorem isLocalization_quotient_atPrime {R : Type u} [CommRing R]
         simpa [Ideal.Quotient.algebraMap_eq] using hzy
       simpa [Ideal.mem_comap, hzz] using hmem
     · exact fun hx ↦ ⟨y, by subst hq; exact hx, rfl⟩
-  have := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
     (M := p.primeCompl) (S := Rₚ) I
   rwa [hsub] at this
 
@@ -291,7 +291,7 @@ theorem map_norm_pow_length_eq_prod_norm_pow_length_support
           ((LinearMap.lsmul B (B ⧸ Ideal.span {π}) u).restrictScalars A)) := by
     rwa [hdetA'] at hbaseEq
   set T := S ⊗[A] B with hT
-  let I : Ideal T := Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})
+  let I : Ideal T := Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π})
   have hIle (r : MaximalSpectrum T) :
       I ≤ r.asIdeal ↔ (Algebra.TensorProduct.includeRight π : T) ∈ r.asIdeal :=
     ⟨fun h => h (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self π)), fun h =>
@@ -321,9 +321,9 @@ theorem map_norm_pow_length_eq_prod_norm_pow_length_support
         Ideal.span {(algebraMap T (Localization.AtPrime (q p).asIdeal)
           (Algebra.TensorProduct.includeRight π))} := by
     change (Ideal.map (algebraMap T (Localization.AtPrime (q p).asIdeal))
-      (Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π}))) = _
+      (Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π}))) = _
     rw [Ideal.map_span, Ideal.map_span]
-    simp
+    simp [T]
   let : ∀ p : MaximalSpectrum Q, IsLocalization.AtPrime (Rq p) p.asIdeal := fun p =>
     isLocalization_quotient_atPrime (q p).asIdeal (Localization.AtPrime (q p).asIdeal)
       I p.asIdeal rfl
@@ -426,7 +426,7 @@ theorem map_norm_pow_length_eq_prod_norm_pow_length_support
       have hz : eQ (1 ⊗ₜ[A] Ideal.Quotient.mk (Ideal.span {π}) u) = z := by
         change Algebra.TensorProduct.tensorQuotientEquiv S B S (Ideal.span {π})
             (1 ⊗ₜ[A] Ideal.Quotient.mk (Ideal.span {π}) u) =
-          Ideal.Quotient.mk (Ideal.map (Algebra.TensorProduct.includeRight (A := S))
+          Ideal.Quotient.mk (Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S))
             (Ideal.span {π})) (Algebra.TensorProduct.includeRight u)
         rw [Algebra.TensorProduct.tensorQuotientEquiv_apply_tmul]
         rfl

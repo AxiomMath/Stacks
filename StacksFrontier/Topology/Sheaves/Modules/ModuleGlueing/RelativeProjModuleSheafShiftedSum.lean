@@ -264,9 +264,6 @@ public theorem moduleChartShiftComparison_degreeZeroToGlobalSections (W : s.base
   exact DirectSum.of_eq_of_gradedMonoid_eq (Sigma.ext (zero_add n)
     (heq_shiftPieceZeroIso ℳ n (op W.val) m))
 
-/-- An isomorphism of modules cancels its inverse on elements. -/
-private alias iso_hom_inv_apply' := iso_hom_inv_apply
-
 /-- **The degree-`n` component of property (7) of Tag 01O7 generalizes the map of Tag 01MR.** Over
 an affine open `W` of the base, transpose the component `π^*ℳ_n ⟶ (ℳ(n))~` across
 `π^* ⊣ π_*`, apply it to a section `m` of `ℳ_n` over `W`, read the resulting section of `(ℳ(n))~`

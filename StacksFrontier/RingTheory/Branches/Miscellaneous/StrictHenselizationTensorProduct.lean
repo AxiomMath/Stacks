@@ -187,19 +187,13 @@ private theorem quotient_tensor_kernel_eq
     (k A B : Type u) [Field k]
     [CommRing A] [Algebra k A] [CommRing B] [Algebra k B]
     (p : Ideal A) (q : Ideal B) :
-    RingHom.ker
-      (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k p)
-        (Ideal.Quotient.mkₐ k q)) =
-      p.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] B) ⊔
-      q.map (Algebra.TensorProduct.includeRight : B →ₐ[k] A ⊗[k] B) := by
-  have hp : RingHom.ker (Ideal.Quotient.mkₐ k p) = p := by
-    rw [← RingHom.ker_coe_toRingHom]
-    exact Ideal.Quotient.mkₐ_ker k p
-  have hq : RingHom.ker (Ideal.Quotient.mkₐ k q) = q := by
-    rw [← RingHom.ker_coe_toRingHom]
-    exact Ideal.Quotient.mkₐ_ker k q
+    RingHom.ker (RingHomClass.toRingHom
+      (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k p) (Ideal.Quotient.mkₐ k q))) =
+      p.map (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[k] B) ⊔
+      q.map (Algebra.TensorProduct.includeRightRingHom : B →+* A ⊗[k] B) := by
   rw [Algebra.TensorProduct.map_ker _ _
-    (Ideal.Quotient.mkₐ_surjective k p) (Ideal.Quotient.mkₐ_surjective k q), hp, hq]
+    (Ideal.Quotient.mkₐ_surjective k p) (Ideal.Quotient.mkₐ_surjective k q),
+    Ideal.Quotient.mkₐ_ker, Ideal.Quotient.mkₐ_ker]
 
 /-- The quotient-tensor kernel contracts to the chosen ideal in the left factor. -/
 private theorem quotient_tensor_kernel_comap_left
@@ -301,8 +295,8 @@ private theorem minimalPrime_tensorProduct_eq_quotient_kernel
       (Ideal.Quotient.mkₐ k q)).toRingHom
   have hK : K.IsPrime := quotient_tensor_kernel_isPrime k A B p q
   have hle : K ≤ r := by
-    rw [show K = p.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] B) ⊔
-      q.map (Algebra.TensorProduct.includeRight : B →ₐ[k] A ⊗[k] B) from
+    rw [show K = p.map (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[k] B) ⊔
+      q.map (Algebra.TensorProduct.includeRightRingHom : B →+* A ⊗[k] B) from
         quotient_tensor_kernel_eq k A B p q]
     exact sup_le (Ideal.map_le_iff_le_comap.mpr le_rfl)
       (Ideal.map_le_iff_le_comap.mpr le_rfl)
@@ -407,9 +401,9 @@ private theorem minimalPrime_tensorProduct_le_residue_ker
     rw [hresB]
     exact IsLocalRing.le_maximalIdeal_of_isPrime q
   rw [minimalPrime_tensorProduct_eq_quotient_kernel k A B r hr]
-  change RingHom.ker
-    (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k p)
-      (Ideal.Quotient.mkₐ k q)) ≤ RingHom.ker f.toRingHom
+  change RingHom.ker (RingHomClass.toRingHom
+    (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k p) (Ideal.Quotient.mkₐ k q))) ≤
+      RingHom.ker f.toRingHom
   rw [quotient_tensor_kernel_eq]
   refine sup_le ?_ ?_
   · apply Ideal.map_le_iff_le_comap.mpr
@@ -760,11 +754,11 @@ private theorem normalization_tensor_kernel
     (k A B : Type u) [Field k] [CommRing A] [Algebra k A]
     [CommRing B] [Algebra k B] (p : Ideal A) (q : Ideal B)
     [p.IsPrime] [q.IsPrime] :
-    RingHom.ker (Algebra.TensorProduct.map
+    RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.map
       (IsScalarTower.toAlgHom k A (integralClosure (A ⧸ p) (FractionRing (A ⧸ p))))
-      (IsScalarTower.toAlgHom k B (integralClosure (B ⧸ q) (FractionRing (B ⧸ q))))) =
-    RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k p)
-      (Ideal.Quotient.mkₐ k q)) := by
+      (IsScalarTower.toAlgHom k B (integralClosure (B ⧸ q) (FractionRing (B ⧸ q)))))) =
+    RingHom.ker (RingHomClass.toRingHom
+      (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k p) (Ideal.Quotient.mkₐ k q))) := by
   let NA := integralClosure (A ⧸ p) (FractionRing (A ⧸ p))
   let NB := integralClosure (B ⧸ q) (FractionRing (B ⧸ q))
   let f := IsScalarTower.toAlgHom k (A ⧸ p) NA
@@ -781,9 +775,9 @@ private theorem normalization_tensor_kernel
         (IsScalarTower.toAlgHom k B NB) := by
     rw [← Algebra.TensorProduct.map_comp]
     rfl
-  change RingHom.ker (Algebra.TensorProduct.map (IsScalarTower.toAlgHom k A NA)
-    (IsScalarTower.toAlgHom k B NB)).toRingHom = _
-  rw [← hcomp]
+  change RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.map
+    (IsScalarTower.toAlgHom k A NA) (IsScalarTower.toAlgHom k B NB))) = _
+  rw [← hcomp, AlgHom.comp_toRingHom]
   exact RingHom.ker_comp_of_injective _ hi
 
 /-- The integral closure of a domain in its fraction ring is a normal ring. -/
@@ -1009,8 +1003,8 @@ theorem minimalPrimes_localized_tensorProduct_eq_sup
   have hpB : pB.IsPrime := (minimalPrimes_tensorProduct_mapsTo k A B hr).2.isPrime
   have hrsup : r = pA.map iA ⊔ pB.map iB := by
     rw [minimalPrime_tensorProduct_eq_quotient_kernel k A B r hr]
-    change RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k pA)
-      (Ideal.Quotient.mkₐ k pB)) = _
+    change RingHom.ker (RingHomClass.toRingHom
+      (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k pA) (Ideal.Quotient.mkₐ k pB))) = _
     rw [quotient_tensor_kernel_eq k A B pA pB]
     rfl
   have hmap : r.map (algebraMap (A ⊗[k] B) R) = q.comap (algebraMap R C) :=

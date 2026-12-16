@@ -59,7 +59,7 @@ Worth recording because it shapes everything downstream: the composition
 comparison `CategoryTheory.SheafOfModules.pushforwardComp` must be *kept* in such a composite
 and never cancelled at a geometric instantiation.  It is `CategoryTheory.Iso.refl`, so
 `CategoryTheory.SheafOfModules.pushforward` of a
-`CategoryTheory.SheafOfModules.comparisonComp` and the composite of the two pushforwards are
+`SheafOfModules.pushforwardCompHom` and the composite of the two pushforwards are
 definitionally equal; but asking for that definitional equality *here* — by ascribing the bare
 `CategoryTheory.SheafOfModules.pushforwardCongr₂` to the type
 `f_* ⋙ g_* ≅ (fg)_*` — is a deterministic 200,000-heartbeat timeout, while the same ascription
@@ -121,7 +121,7 @@ of restriction functors it is, and with the composite presented by a separate mo
 theorem smallBaseChangeSharp_factoredCompInv (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg) :
-    SheafOfModules.comparisonComp (smallBaseChangeSharp B S hS g hg)
+    SheafOfModules.pushforwardCompHom (smallBaseChangeSharp B S hS g hg)
           (smallBaseChangeSharp B S hS f hf) ≫
         (Functor.sheafPushforwardContinuousNatTrans
           (smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv RingCat.{u}

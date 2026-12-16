@@ -87,13 +87,6 @@ private theorem existsUnique_iff_nonempty_subsingleton {α : Type*} (p : α → 
   · rintro ⟨⟨c, hc⟩, hsub⟩
     exact ⟨c, hc, fun d hd => congrArg Subtype.val (Subsingleton.elim ⟨d, hd⟩ ⟨c, hc⟩)⟩
 
-/-- Two unique-existence statements agree once their types of witnesses are identified. -/
-private theorem existsUnique_congr_equiv {α β : Type*} {p : α → Prop} {q : β → Prop}
-    (e : {a // p a} ≃ {b // q b}) : (∃! a, p a) ↔ ∃! b, q b := by
-  rw [existsUnique_iff_nonempty_subsingleton, existsUnique_iff_nonempty_subsingleton]
-  exact and_congr e.nonempty_congr
-    ⟨fun _ => e.symm.injective.subsingleton, fun _ => e.injective.subsingleton⟩
-
 /-! ### Irreducible components through a point -/
 
 /-- The irreducible components of a space through a point, packaged as subsets carrying both
@@ -156,7 +149,7 @@ private theorem existsUnique_irreducibleComponent_congr {X Y : Type*} [Topologic
     [TopologicalSpace Y] {f : X → Y} (hf : Topology.IsOpenEmbedding f) (x : X) :
     (∃! C : irreducibleComponents X, x ∈ (C : Set X)) ↔
       ∃! D : irreducibleComponents Y, f x ∈ (D : Set Y) :=
-  existsUnique_congr_equiv ((componentsThroughPack x).trans
+  Equiv.existsUnique_subtype_congr ((componentsThroughPack x).trans
     ((componentsThroughEquivOfIsOpenEmbedding hf x).trans (componentsThroughPack (f x)).symm))
 
 /-- A scheme has a unique irreducible component through a point exactly when its local ring
@@ -179,7 +172,7 @@ private theorem existsUnique_irreducibleComponent_iff_existsUnique_minimalPrimes
     hU.isLocalization_stalk ⟨x, hxU⟩
   have h := existsUnique_irreducibleComponent_congr hU.fromSpec.isOpenEmbedding p
   rw [hp] at h
-  exact h.symm.trans <| existsUnique_congr_equiv ((componentsThroughPack p).trans
+  exact h.symm.trans <| Equiv.existsUnique_subtype_congr ((componentsThroughPack p).trans
     (PrimeSpectrum.irreducibleComponentsThroughEquiv Γ(X, U) p.asIdeal (X.presheaf.stalk x)))
 
 /-! ### Local rings with a single minimal prime -/
@@ -214,7 +207,7 @@ private theorem isGeometricallyUnibranch_stalk_of_forall_etaleNeighborhood (X : 
       Set.encard {Z ∈ irreducibleComponents N.scheme | N.point ∈ Z} = 1 := by
     intro N
     rw [← existsUnique_mem_iff_encard_eq_one]
-    exact existsUnique_congr_equiv (componentsThroughPack N.point) |>.mp (h N)
+    exact Equiv.existsUnique_subtype_congr (componentsThroughPack N.point) |>.mp (h N)
   have hsup : _root_.AlgebraicGeometry.numberOfGeometricBranches X y = 1 := by
     rw [_root_.AlgebraicGeometry.numberOfGeometricBranches_eq_iSup_encard]
     simp only [hone, iSup_const]
@@ -409,7 +402,7 @@ private theorem isGeometricallyUnibranch_chart_iff_existsUnique_minimalPrimes
       V.chart.obj.left.left.property T
   exact (_root_.isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
     R T.strictHenselization κ).trans
-      (existsUnique_congr_equiv (bijOn_minimalPrimes_ringEquiv e).equiv).symm
+      (Equiv.existsUnique_subtype_congr (bijOn_minimalPrimes_ringEquiv e).equiv).symm
 
 /-- Condition (4) implies condition (5): a geometric point above `x` has a small étale
 neighbourhood, and the étale local ring there is a strict henselization of the chart's local

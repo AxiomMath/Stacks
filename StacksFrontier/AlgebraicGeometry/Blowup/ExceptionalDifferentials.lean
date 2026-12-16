@@ -463,7 +463,7 @@ theorem ker_residuePoint (A : Type u) [CommRing A] [IsLocalRing A] :
   congr 1
   rw [residuePoint, ← RingHom.ker_equiv_comp _
     (Scheme.ΓSpecIso (.of (IsLocalRing.ResidueField A))).commRingCatIsoToRingEquiv,
-    RingEquiv.toRingHom_eq_coe, Iso.commRingCatIsoToRingEquiv_toRingHom, ← CommRingCat.hom_comp,
+    Iso.commRingCatIsoToRingEquiv_toRingHom, ← CommRingCat.hom_comp,
     Scheme.ΓSpecIso_naturality, CommRingCat.hom_comp]
   ext x
   change IsLocalRing.residue A ((Scheme.ΓSpecIso (.of A)).hom.hom x) = 0 ↔ _

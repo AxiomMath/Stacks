@@ -73,8 +73,8 @@ theorem transcendental_adjoin_of_ringEquiv {K L K' L' : Type*} [Field K] [Field 
     intro g hg
     have h0 : Polynomial.aeval t (g.map (eK.symm : K' →+* K)) = 0 := by
       apply eL.injective
-      rw [map_zero, Polynomial.aeval_def, ← RingEquiv.coe_toRingHom, Polynomial.hom_eval₂,
-        Polynomial.eval₂_map, RingEquiv.coe_toRingHom, hcomp, ← Polynomial.aeval_def, hg]
+      rw [map_zero, Polynomial.aeval_def, ← RingHom.coe_coe eL, Polynomial.hom_eval₂,
+        Polynomial.eval₂_map, RingHom.coe_coe, hcomp, ← Polynomial.aeval_def, hg]
     have h3 := congrArg (Polynomial.map (eK : K →+* K')) (ht _ h0)
     rwa [Polynomial.map_map, show (eK : K →+* K').comp (eK.symm : K' →+* K) = RingHom.id K' from
       RingHom.ext fun k => by simp, Polynomial.map_id, Polynomial.map_zero] at h3

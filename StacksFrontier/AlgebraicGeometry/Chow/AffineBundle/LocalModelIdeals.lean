@@ -73,7 +73,7 @@ theorem basis_eq_map : basis B f = Finsupp.basisSingleOne.map (equivFinsupp B f)
 /-- **The coefficient of index `n`** of an element of the local model in the `ℤ`-indexed
 basis. -/
 def coeff (n : ℤ) : LocalModel B f →ₗ[B] B :=
-  (Finsupp.lapply n).comp (equivFinsupp B f).symm.toLinearMap
+  (FunLike.evalLinearMap B (ℤ →₀ B) n).comp (equivFinsupp B f).symm.toLinearMap
 
 /-- The coefficient of index `n` of `x` is the value at `n` of the preimage of `x` in `ℤ →₀ B`. -/
 theorem coeff_apply (n : ℤ) (x : LocalModel B f) :
@@ -88,7 +88,6 @@ theorem coeff_basis (m n : ℤ) : coeff B f n (basis B f m) = if n = m then 1 el
   rw [basis_eq_map, Module.Basis.map_apply,
     show (Finsupp.basisSingleOne : Module.Basis ℤ B (ℤ →₀ B)) m = Finsupp.single m 1 from rfl,
     coeff_equivFinsupp, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 /-- **Multiplication by the first coordinate shifts the basis up by one**, picking up a factor
 `f` exactly on the negative indices. -/
@@ -182,7 +181,7 @@ theorem span_coord_zero_inf_span_coord_one :
     have hcoeff : ∀ n : ℤ,
         coeff B f n y = if 0 < n then coeff B f (n + 1) b else coeff B f (n - 1) a := by
       intro n
-      rw [hy, coeff_equivFinsupp, Finsupp.add_apply, Finsupp.filter_apply, Finsupp.filter_apply,
+      rw [hy, coeff_equivFinsupp, add_apply, Finsupp.filter_apply, Finsupp.filter_apply,
         coeff_mapDomain_of_eq B f _ (sub_left_injective (b := 1)) b (m := n + 1) (by simp),
         coeff_mapDomain_of_eq B f _ (add_left_injective 1) a (m := n - 1) (by simp)]
       by_cases hn : 0 < n

@@ -34,19 +34,9 @@ proves the permanence properties the proof of [Stacks, Tag 0F0X] uses:
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
-universe u v w
+universe u v
 
 namespace AlgebraicGeometry
-
-/-- If `g ∘ f` is integral and `g` is injective, then `f` is integral. -/
-theorem RingHom.isIntegral_of_isIntegral_comp_of_injective {R : Type u} {S : Type v}
-    {T : Type w} [CommRing R] [CommRing S] [CommRing T] (f : R →+* S) (g : S →+* T)
-    (h : (g.comp f).IsIntegral) (hg : Function.Injective g) : f.IsIntegral := by
-  let := f.toAlgebra
-  let := g.toAlgebra
-  let := (g.comp f).toAlgebra
-  have : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  exact fun x => IsIntegral.tower_bot hg (h (g x))
 
 /-- **A residue field map is integral as soon as the images of the ring are.** -/
 theorem isIntegral_residueFieldMap_of_forall {R : Type u} {S : Type v} [CommRing R]
@@ -189,10 +179,9 @@ private theorem isIntegral_residueFieldMap_pullback_snd_specTensorTo {S : Scheme
     exact isIntegral_residueFieldMap_Spec_map T.tensorInr
       (fun P _ => isIntegral_residueFieldMap_of_isIntegral _ hinr P) p
   rw [Scheme.residueFieldMap_comp] at hcomp
-  exact RingHom.isIntegral_of_isIntegral_comp_of_injective
+  exact RingHom.IsIntegral.tower_bot
     ((pullback.snd f g).residueFieldMap (T.SpecTensorTo p)).hom
-    (T.SpecTensorTo.residueFieldMap p).hom hcomp
-    (RingHom.injective _)
+    (T.SpecTensorTo.residueFieldMap p).hom (RingHom.injective _) hcomp
 
 /-- **Integral residue field extensions are stable under base change.** If `f : X ⟶ S` has
 integral residue field extensions, so does the second projection `X ×_S Y ⟶ Y`: a point of the

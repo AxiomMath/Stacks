@@ -91,7 +91,8 @@ theorem chernClassSub_tensorObj_two_source (E F : X.Modules) (r s : ℕ)
   rw [chernClassSub_tensorObj_two C sX E F r s]
   simp only [nsmul_eq_mul, zsmul_eq_mul]
   push_cast
-  ring
+  rw [add_comm ((s : chernSubring C sX) * chernClassSub C sX E r 2), sq, sq,
+    mul_comm (chernClassSub C sX E r 1) (chernClassSub C sX F s 1)]
 
 set_option synthInstance.maxHeartbeats 100000 in
 -- instance search in the `simpa` over the Chern subring and graded cap families is slow

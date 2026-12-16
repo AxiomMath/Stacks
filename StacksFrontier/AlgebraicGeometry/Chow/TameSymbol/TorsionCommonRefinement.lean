@@ -487,7 +487,7 @@ theorem maximalIdeal_pow_le_map_maximalIdeal_pow (N : ℕ) :
   obtain ⟨M, hM⟩ := maximalIdeal_pow_le_map_maximalIdeal (A := A) q
   refine ⟨M * N, ?_⟩
   rw [pow_mul, Ideal.map_pow]
-  exact pow_le_pow_left' hM N
+  exact pow_le_pow_left hM N
 
 omit [Ring.KrullDimLE 1 A] in
 /-- **A power of the maximal ideal of `B_𝔮` annihilates `C_𝔮 / B_𝔮`.** An element `a` of `𝔪 ^ N`

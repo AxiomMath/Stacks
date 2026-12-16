@@ -693,8 +693,8 @@ private theorem ringHom_ext_of_polynomialEquiv {R S T : Type*} [CommRing R]
     rw [show e.symm (MvPolynomial.C a) = algebraMap R S a from e.symm.commutes a]
     exact hR a
   ext x
-  simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    AlgEquiv.coe_toRingEquiv, AlgEquiv.symm_apply_apply] using
+  simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
+    AlgEquiv.symm_apply_apply] using
     RingHom.congr_fun he (e x)
 
 /-- The faces of an `(n + 2)`-simplex, pushed through a map defined on a subcomplex which contains

@@ -59,15 +59,9 @@ def objRestrictPostAdjunction :
       SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B U.obj.hom) :=
   SheafOfModules.pushforwardPushforwardAdj (postcomposeBaseChangeAdjunction B X hX U) (𝟙 _)
     (smallEtaleStructureMapRing B U.obj.hom) (by
-      ext W : 2
-      simp only [Functor.whiskerRight_app, NatTrans.op_app]
+      ext W : 3
       rfl) (by
-      ext W : 2
-      simp only [ObjectProperty.FullSubcategory.id_hom, NatTrans.id_app, Category.id_comp]
-      refine (NatTrans.comp_app _ _ W).trans ?_
-      simp only [Functor.whiskerLeft_app, Functor.whiskerRight_app, NatTrans.op_app,
-        Functor.op_obj]
-      rw [smallEtaleStructureMapRing_hom_app]
+      ext W : 3
       have hu : ((postcompose B X hX U).map
             ((postcomposeBaseChangeAdjunction B X hX U).unit.app W.unop)).hom.left ≫
           pullback.fst ((postcompose B X hX U).obj W.unop).obj.hom U.obj.hom = 𝟙 _ :=

@@ -206,8 +206,8 @@ theorem modelKPoint_comp_chartP (c : Fin 3 → k) (p : Fin 4 → k) (h0 : p 0 = 
     ext x
     obtain ⟨n, a, ha, rfl⟩ :=
       HomogeneousLocalization.Away.mk_surjective (homogeneousSubmodule (Fin 4) k) (X_mem_one k 0) x
-    rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      chartRingEquivP_symm_mk, Stacks.ProjPoint.awayEval_mk]
+    rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, chartRingEquivP_symm_mk,
+      Stacks.ProjPoint.awayEval_mk]
     have hunit : hu.unit = 1 := Units.ext (by simp [h0])
     rw [hunit, inv_one, one_pow, Units.val_one, mul_one]
     have hcomp : (MvPolynomial.eval c).comp ((ofChartP k).toRingHom.comp (setOneHom k 3 0)) =
@@ -231,8 +231,8 @@ theorem modelKPoint_comp_chartQ (c : Fin 3 → k) (p : Fin 4 → k) (h0 : p 0 = 
     ext x
     obtain ⟨n, a, ha, rfl⟩ :=
       HomogeneousLocalization.Away.mk_surjective (homogeneousSubmodule (Fin 4) k) (X_mem_one k 1) x
-    rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      chartRingEquivQ_symm_mk, Stacks.ProjPoint.awayEval_mk]
+    rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, chartRingEquivQ_symm_mk,
+      Stacks.ProjPoint.awayEval_mk]
     have hunit : hu.unit = 1 := Units.ext (by simp [h1])
     rw [hunit, inv_one, one_pow, Units.val_one, mul_one]
     have hcomp : (MvPolynomial.eval c).comp ((ofChartQ k).toRingHom.comp (setOneHom k 3 1)) =

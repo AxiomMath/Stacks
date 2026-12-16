@@ -263,6 +263,10 @@ namespace IsCurve
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
   [IsLocallyNoetherian X]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The divisor of a nonzero rational function on a curve has coefficient zero at a point
 exactly when the order of vanishing there is trivial.** The left-hand side is Mathlib's integer
 valued `AlgebraicGeometry.Scheme.ord`, the right-hand side the multiplicative

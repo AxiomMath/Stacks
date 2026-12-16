@@ -353,16 +353,6 @@ section Vanishing
 
 universe w₁ w₂ w₃ w₄
 
-/-- A type with an injective map to a subsingleton is a subsingleton. -/
-theorem subsingleton_of_injective {α : Sort*} {β : Sort*} {f : α → β}
-    (hf : Function.Injective f) [Subsingleton β] : Subsingleton α :=
-  hf.subsingleton
-
-/-- The image of a surjective map out of a subsingleton is a subsingleton. -/
-theorem subsingleton_of_surjective {α : Sort*} {β : Sort*} {f : α → β}
-    (hf : Function.Surjective f) [Subsingleton α] : Subsingleton β :=
-  hf.subsingleton
-
 /-- `Ext` groups between isomorphic objects vanish together. -/
 theorem subsingleton_ext_of_iso {𝒞 : Type w₁} [Category.{w₂} 𝒞] {_ : Abelian 𝒞} [HasExt.{w₃} 𝒞]
     {A A' B B' : 𝒞} (eA : A ≅ A') (eB : B ≅ B') {n : ℕ}
@@ -379,8 +369,8 @@ theorem subsingleton_ext_iff_of_isEquivalence {𝒞 : Type w₁} [Category.{w₂
   obtain ⟨_, _, _⟩ := additive_and_preserves_finite_of_isEquivalence e.functor
   obtain ⟨_, _, _⟩ := additive_and_preserves_finite_of_isEquivalence e.inverse
   have hb := bijective_mapExactFunctor_of_equivalence.{w, w'} e A B n
-  exact ⟨fun h => @subsingleton_of_surjective _ _ _ hb.2 h,
-    fun h => @subsingleton_of_injective _ _ _ hb.1 h⟩
+  exact ⟨fun h => @Function.Surjective.subsingleton _ _ _ h hb.2,
+    fun h => @Function.Injective.subsingleton _ _ _ hb.1 h⟩
 
 end Vanishing
 

@@ -177,8 +177,7 @@ theorem exists_surjective_tensor_stalk_of_epi_of_eq_stalkMap {R : CommRingCat.{u
     ((Spec R).presheaf.stalk (f x)) (X.presheaf.stalk x) (X.presheaf.stalk x) J
   let v' := v.baseChange (X.presheaf.stalk x)
   have hv' : Function.Surjective v' := by
-    change Function.Surjective (v.baseChange (X.presheaf.stalk x) :
-      _ → X.presheaf.stalk x ⊗[(Spec R).presheaf.stalk (f x)] _)
+    unfold v'
     rw [LinearMap.baseChange_eq_lTensor]
     exact LinearMap.lTensor_surjective _ (surjective_liftBaseChange_toStalk J (f x))
   let e₁ : X.presheaf.stalk x ⊗[(Spec R).presheaf.stalk (f x)] (tilde J).presheaf.stalk (f x)

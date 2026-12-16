@@ -223,9 +223,8 @@ private lemma coefficient_cube_eq_general :
   by
   rw [mateEquiv_coefficientPullbackTwoSquare, mateEquiv_coefficientPullbackTwoSquare]
   refine NatTrans.ext (funext fun F => ?_)
-  rw [AlgebraicGeometry.SmallEtale.ts_whiskerLeft_app,
-    AlgebraicGeometry.SmallEtale.ts_whiskerRight_app, AlgebraicGeometry.SmallEtale.ts_vComp_app,
-    AlgebraicGeometry.SmallEtale.ts_vComp_app]
+  rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app,
+    AlgebraicGeometry.SmallEtale.ts_vComp_app, AlgebraicGeometry.SmallEtale.ts_vComp_app]
   exact pad_identities _ _ _ _ _ _
     (unboundedBaseChangeMate_forget_general.{u, v} B f g g' f' P hP₁ hP₂ F)
     rfl (CategoryTheory.Functor.map_id _ _) (CategoryTheory.Functor.map_id _ _) rfl

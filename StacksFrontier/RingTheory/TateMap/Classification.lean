@@ -421,7 +421,7 @@ theorem exists_quasiFiniteAt_lci_one {A P : Type u} [CommRing A] [CommRing P] {n
       (algebraMap A (A ⊗[P] (localizedCompleteIntersection P n 1 F)) 1 * D.elt)
       (localizedCompleteIntersection A n h f) := by
     rw [map_one, one_mul]; exact hloc
-  have hq' : q'.IsPrime := Ideal.comap_isPrime _ q
+  have hq' : q'.IsPrime := Ideal.comap_isPrime q _
   have hp : (q'.comap (algebraMap A (A ⊗[P] (localizedCompleteIntersection P n 1 F)))).IsPrime :=
     Ideal.comap_isPrime _ _
   have : q'.LiesOver (q'.comap (algebraMap A (A ⊗[P] (localizedCompleteIntersection P n 1 F)))) :=

@@ -136,8 +136,7 @@ public noncomputable def Module.freeMapAtResidueField
     refine (Pi.basisFun S _ |>.baseChange p.ResidueField).ext fun i => ?_
     simp [f, b', b, Basis.coe_reindex, e, Function.comp_def]
   apply (LinearMap.lTensor_bij_iff_rTensor_bij p.ResidueField f).mp
-  change Function.Bijective (f.baseChange p.ResidueField)
-  rw [hf]
+  rw [← LinearMap.baseChange_eq_lTensor, hf]
   exact b'.equivFun.symm.bijective.comp
     (TensorProduct.piScalarRight S p.ResidueField p.ResidueField _).bijective
 

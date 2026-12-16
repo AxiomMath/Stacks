@@ -192,8 +192,7 @@ private theorem mvPowerSeries_maximalIdeal_pow_of_finite_coefficients
         (IsLocalRing.maximalIdeal (MvPowerSeries (Fin 0) R) ^ N) := by
       rw [hepow]
       simpa [heval] using hcoeff
-    obtain ⟨g, hg, hgf⟩ :=
-      (Ideal.mem_map_iff_of_surjective e e.surjective).1 hfmap
+    obtain ⟨g, hg, hgf⟩ := (Ideal.mem_map_of_equiv e _).1 hfmap
     have : g = f := e.injective hgf
     simpa [this] using hg
   | succ n ih =>
@@ -231,8 +230,7 @@ private theorem mvPowerSeries_maximalIdeal_pow_of_finite_coefficients
         (IsLocalRing.maximalIdeal (MvPowerSeries (Fin (n + 1)) R) ^ N) := by
       rw [hmapPow]
       exact hle hsum
-    obtain ⟨g, hg, hgf⟩ :=
-      (Ideal.mem_map_iff_of_surjective e e.surjective).1 hmem
+    obtain ⟨g, hg, hgf⟩ := (Ideal.mem_map_of_equiv e _).1 hmem
     have : g = f := e.injective hgf
     simpa [this] using hg
 
@@ -1025,8 +1023,7 @@ private theorem exists_characteristic_refined_mvPowerSeries (R : Type u) [CommRi
     exists_surjective_eval₂Hom (maximalIdeal R) y hy c hres
   have hfield (hzero : ringChar (ResidueField R) = 0) : IsField Λ := by
     apply isField_iff_maximalIdeal_eq.mpr
-    rw [hmax, hzero]
-    simp
+    rw [hmax, hzero, Nat.cast_zero, Ideal.span_singleton_zero]
   refine ⟨n, Λ, inferInstance, inferInstance, inferInstance, hfield, hpos, hmax, c, F,
     hlocal, hres, hFsurj, ?_, hFC⟩
   intro i

@@ -245,7 +245,7 @@ theorem chartAwayCoordEquiv_chartAwayMap (hij : i ≠ j) (I : Ideal (MvPolynomia
       blowupChartMap k i j r := by
   rw [chartAwayCoordEquiv, RingEquiv.trans_apply, Stacks.Blowup.chartAwayMap,
     RingHom.comp_apply, Stacks.Blowup.reesAwayEquivAffineBlowup_fromZeroRingHom]
-  simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+  simp only [RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
   exact affineBlowupCoordEquiv_algebraMap hij I hI r
 
 /-! ### The two charts of the blow-up -/

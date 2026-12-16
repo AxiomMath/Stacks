@@ -267,6 +267,7 @@ theorem exists_eq_towerPoint_comp_deck (m : ℕ) (ψ : Ring (towerField k m) →
           frobAut k m ^ (redF m (-((i.val : ℕ) : ProfiniteIntegers))).val = 1 := by
         rw [← pow_add, hc, pow_mul, frobAut_pow_factorial, one_pow]
       rw [inv_pow, ← eq_inv_of_mul_eq_one_left h1]
+    rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, deck_apply]
     change ψ (algebraMap _ _ (C a)) =
       towerPoint k m (scaleHom _ _ (coeffHom _ _ (algebraMap _ (Ring (towerField k m)) (C a))))
     rw [coeffHom_C, scaleHom_C, towerPoint_algebraMap, eval₂_C]
@@ -280,7 +281,8 @@ theorem exists_eq_towerPoint_comp_deck (m : ℕ) (ψ : Ring (towerField k m) →
         (Ring (towerField k m)), ← C_eq_algebraMap]
     rw [← hρ, ← hi, AlgHom.coe_pow, FiniteField.coe_frobeniusAlgHom, pow_iterate,
       IntermediateField.coe_pow]
-  · change s = towerPoint k m (scaleHom _ _ (coeffHom _ _ (coord _)))
+  · rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, deck_apply]
+    change s = towerPoint k m (scaleHom _ _ (coeffHom _ _ (coord _)))
     rw [coeffHom_coord, scaleHom_coord, map_mul, towerPoint_algebraMap, eval₂_C, towerPoint_coord]
     change s = (((zetaPow k m (redN k m (j : RestrictedProfiniteIntegers (Fintype.card k))) :
       (towerField k m)ˣ) : towerField k m) : Omega k) * towerRoot k m

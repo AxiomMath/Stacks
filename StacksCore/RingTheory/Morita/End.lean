@@ -233,8 +233,8 @@ private noncomputable def Module.End.End_map {ι} (M : Type*) [AddCommGroup M] [
     have eq (i j k : ι) : g ((f (.single i (v k))) j) = (f (.single i (g (v k)))) j := by
       simpa using g.map_smul (Module.End.of_coord A M f i j) (v k)
     conv_lhs => rw [← Finsupp.sum_single v]
-    simp only [Finsupp.sum, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply, eq]
-    rw [← Finset.sum_apply, ← Finsupp.coe_finsetSum, ← map_sum]
+    simp only [Finsupp.sum, map_sum, FunLike.coe_sum, Finset.sum_apply, eq]
+    rw [← Finset.sum_apply, ← FunLike.coe_sum, ← map_sum]
     congr
     simp_all [Finsupp.ext_iff, Finsupp.single_apply]
 

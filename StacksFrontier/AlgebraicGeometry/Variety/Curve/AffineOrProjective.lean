@@ -174,6 +174,7 @@ theorem exists_isCurve_isProjectiveMorphism_completion
               IsDiscreteValuationRing (Y.presheaf.stalk y) := by
   have hdimX : topologicalKrullDim (X : Type u) = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := p)
+  have := (‹IsCurve k p›).toIsVariety.toIsIntegral
   obtain ⟨Y, q, j, hj, hjq, hproj, hdom, -, -, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k p hdimX.le
@@ -198,8 +199,9 @@ theorem exists_isCurve_isProjectiveMorphism_completion
       (topologicalKrullDim_le_one_of_isOpenImmersion_of_isDVR_stalk_compl j hdimX.le hdvr)
       (hdimX ▸ Topology.IsInducing.topologicalKrullDim_le
         (f := (j.base : X → Y)) j.isOpenEmbedding.isEmbedding.isInducing)
-  exact ⟨Y, q, j, hj, hjq, { toIsVariety := { }, topologicalKrullDim_eq_one := hdimY }, hproj,
-    hbdry⟩
+  exact ⟨Y, q, j, hj, hjq,
+    { toIsVariety := { toIsIntegral := inferInstance }, topologicalKrullDim_eq_one := hdimY },
+    hproj, hbdry⟩
 
 /-! ### Stacks Tag 0A27 -/
 
@@ -213,6 +215,7 @@ theorem isAffine_or_isProjectiveMorphism
     exists_isCurve_isProjectiveMorphism_completion k f
   have hq : IsProper q := isProper_of_isProjectiveMorphism q hproj
   have _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
+  have := hcq.toIsVariety.toIsIntegral
   have hinner : ∀ z : Y, z ∉ Set.range j.base →
       ∃ U : Y.Opens, (U : Set Y) = ({z} : Set Y)ᶜ ∧ IsAffineOpen U := by
     intro z hz

@@ -141,7 +141,7 @@ public def constTwisted (m : M) : H →₀ M := ∑ y : H, Finsupp.single y (y�
 /-- The value of `constTwisted m` at `y` is `y⁻¹ m`. -/
 public theorem constTwisted_apply (m : M) (y : H) : constTwisted m y = y⁻¹ • m := by
   classical
-  rw [constTwisted, Finsupp.finsetSum_apply, Finset.sum_eq_single y]
+  rw [constTwisted, sum_apply, Finset.sum_eq_single y]
   · simp
   · intro b _ hb
     simp [hb]
@@ -421,7 +421,7 @@ public theorem mapDomain_eq_zero_of_levelShift_eq {V W : OpenNormalSubgroup G}
   have hcM : ∀ x : G ⧸ (V : Subgroup G) →₀ M, c • x = 0 := by
     intro x
     refine Finsupp.ext fun y => ?_
-    rw [Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply, ← one_smul Λ (x y), ← smul_assoc,
+    rw [smul_apply, FunLike.coe_zero, Pi.zero_apply, ← one_smul Λ (x y), ← smul_assoc,
       hca, zero_smul]
   rw [eq_constTwisted_of_shift_eq hs hf', constTwisted, Finsupp.mapDomain_finsetSum,
     sum_univ_eq_sum_range hs]

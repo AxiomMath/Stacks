@@ -52,8 +52,9 @@ proof.
 Pullback of modules is a pseudofunctor rather than a functor, so `baseComparison` is built from
 Mathlib's `AlgebraicGeometry.Scheme.Modules.pullbackComp` and `pullbackCongr` instead of from an
 equality of functors.  Consequently the cocycle and identity laws are consequences of the
-associativity coherence of that pseudofunctor, used through the componentwise form
-`Stacks.AlgebraicGeometry.RelativeCech.pullbackComp_assoc_app`.  What
+associativity coherence of that pseudofunctor, Mathlib's
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc`, used through its componentwise form
+`Stacks.Groupoids.map_pullbackComp_hom_app_comp`.  What
 `reindexHom_baseComparison` packages is exactly that coherence, and the two laws then follow
 formally because a composite of comparisons is the comparison of the composite equality.
 
@@ -90,8 +91,11 @@ theorem map_pullbackComp_hom_app_comp (u : W' ⟶ W) (d : W ⟶ V) (φ : V ⟶ X
       (Scheme.Modules.pullbackComp u d).hom.app ((Scheme.Modules.pullback φ).obj F) ≫
         (Scheme.Modules.pullbackComp (u ≫ d) φ).hom.app F ≫
           (Scheme.Modules.pullbackCongr (Category.assoc u d φ)).hom.app F := by
-  rw [Stacks.AlgebraicGeometry.RelativeCech.pullbackComp_assoc_app u d φ F rfl]
-  simp [Scheme.Modules.pullbackCongr]
+  have h := NatTrans.congr_app (congrArg Iso.hom (Scheme.Modules.pullback_assoc u d φ)) F
+  simp only [Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerLeft_hom,
+    Functor.isoWhiskerRight_hom, NatTrans.comp_app, Functor.whiskerLeft_app,
+    Functor.whiskerRight_app, Functor.associator_inv_app, Category.id_comp] at h
+  exact h.symm
 
 /-- Pulling the transport along an equality of morphisms back once more is the transport along
 the composed equality. -/

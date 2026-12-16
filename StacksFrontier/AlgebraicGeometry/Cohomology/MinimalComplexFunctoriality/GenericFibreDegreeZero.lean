@@ -74,7 +74,7 @@ theorem fibreElt_eq_zero_iff_of_injective (hχ : Function.Injective χ) (M : Mod
     have h4 : (χ (b.repr x i) * 1 : K) = 0 := h1
     simpa using h4
   refine b.repr.injective (Finsupp.ext fun i => ?_)
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   exact hχ ((hcoord i).trans (map_zero χ).symm)
 
 /-- The homology of a short complex of `K`-vector spaces with finite dimensional middle term is

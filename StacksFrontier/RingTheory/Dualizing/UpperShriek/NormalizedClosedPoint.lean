@@ -62,7 +62,7 @@ private theorem ringKrullDim_localizationAtPrime_mvPolynomial_of_isMaximal_aux
         (MvPolynomial.C : R →+* MvPolynomial (Fin n) R) q) ≃+*
         MvPolynomial (Fin n) (R ⧸ q) :=
       (MvPolynomial.quotientEquivQuotientMvPolynomial q).symm.toRingEquiv
-    have hMemax : (Ideal.map he (m.map (Ideal.Quotient.mk (Ideal.map
+    have hMemax : (Ideal.map (RingHomClass.toRingHom he) (m.map (Ideal.Quotient.mk (Ideal.map
         (MvPolynomial.C : R →+* MvPolynomial (Fin n) R) q)))).IsMaximal := inferInstance
     rw [← he.height_map]
     exact @height_maximal_ideal_eq (R ⧸ q) (Ideal.Quotient.field _) n _ hMemax
@@ -99,7 +99,7 @@ theorem ringKrullDim_localizationAtPrime_mvPolynomial_of_isMaximal
   have hcomap : m'.comap (MvPolynomial.C : Rq →+* MvPolynomial (Fin n) Rq) =
       IsLocalRing.maximalIdeal Rq := by
     refine ((IsLocalRing.maximalIdeal.isMaximal Rq).eq_of_le
-      (Ideal.comap_isPrime _ m').ne_top ?_).symm
+      (Ideal.comap_isPrime m' _).ne_top ?_).symm
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal q Rq, Ideal.map_le_iff_le_comap]
     intro r hr
     change MvPolynomial.C (algebraMap R Rq r) ∈ m'

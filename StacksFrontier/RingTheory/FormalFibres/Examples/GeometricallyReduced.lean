@@ -256,7 +256,7 @@ private theorem isReduced_tensorProduct_field
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     ((Subalgebra.fg_iff_finiteType B).mp hB)
   let e := Ideal.quotientKerAlgEquivOfSurjective hf
-  let T := MvPolynomial (Fin n) k ⧸ RingHom.ker f
+  let T := MvPolynomial (Fin n) k ⧸ RingHom.ker (f : MvPolynomial (Fin n) k →+* B)
   have : IsDomain T := Function.Injective.isDomain e.toRingHom e.injective
   have : IsReduced (FractionRing T ⊗[k] R) := hsmall (FractionRing T)
   have : IsReduced (R ⊗[k] FractionRing T) :=

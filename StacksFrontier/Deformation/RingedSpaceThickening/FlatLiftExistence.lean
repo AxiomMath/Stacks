@@ -68,9 +68,9 @@ but only the former is reducible, so a morphism built from a tensor product and 
 `i_*` or `i^*` carries one of two `Category` instances that are not interchangeable at the
 transparency at which `rw` matches and typeclass synthesis fires. Every step that would need
 such a match is therefore routed through a lemma stated over clean variables in an abstract
-category — `isIso_of_eq`, `epi_of_eq`, `epi_comp_of_epi`, `isIso_comp_of_isIso`,
-`CategoryTheory.Functor.isIso_map_of_isIso`, `epi_of_isIso`, `isIso_of_epi_fac`, `isoOfEpiMonoFac`
-— and applied in term mode.
+category — `isIso_of_eq`, `epi_of_eq`, `CategoryTheory.epi_comp'`,
+`CategoryTheory.IsIso.comp_isIso'`, `CategoryTheory.Functor.isIso_map_of_isIso`, `epi_of_isIso`,
+`isIso_of_epi_fac`, `isoOfEpiMonoFac` — and applied in term mode.
 
 ## References
 
@@ -130,16 +130,6 @@ theorem epi_of_eq {A B : C} {f g : A ⟶ B} (h : f = g) (hf : Epi f) : Epi g := 
 /-- An isomorphism is an epimorphism. -/
 theorem epi_of_isIso {A B : C} (f : A ⟶ B) (hf : IsIso f) : Epi f := by
   have := hf; infer_instance
-
-/-- A composite of epimorphisms is an epimorphism. -/
-theorem epi_comp_of_epi {A B D : C} (f : A ⟶ B) (g : B ⟶ D) (hf : Epi f) (hg : Epi g) :
-    Epi (f ≫ g) := by
-  have := hf; have := hg; infer_instance
-
-/-- A composite of isomorphisms is an isomorphism. -/
-theorem isIso_comp_of_isIso {A B D : C} (f : A ⟶ B) (g : B ⟶ D) (hf : IsIso f) (hg : IsIso g) :
-    IsIso (f ≫ g) := by
-  have := hf; have := hg; infer_instance
 
 /-- A functor carries a composite whose two factors it inverts to an isomorphism. -/
 theorem isIso_map_of_eq_comp {D' : Type*} [Category D'] (G : C ⥤ D') {A B E : C} {p : A ⟶ E}
@@ -255,7 +245,7 @@ theorem isIso_baseIdealTensorComparison_of_iso (D : MorphismOfThickenings.{u})
     (baseIdealTensorComparison D G)
     (isIso_tensorSheafMap_id_left _ e.hom e.isIso_hom)
     (isIso_of_eq (baseIdealTensorComparison_naturality D e.hom)
-      (isIso_comp_of_isIso _ _ hF (isIso_tensorSheafMap_id_left _ e.hom e.isIso_hom)))
+      (IsIso.comp_isIso' hF (isIso_tensorSheafMap_id_left _ e.hom e.isIso_hom)))
 
 /-! ### The ideal action of an extension with invertible canonical map -/
 
@@ -271,7 +261,7 @@ theorem epi_extensionTensorComparison (hi : IsThickening i)
   epi_of_eq
     ((modulePullbackPushforwardAdjunction i).homEquiv_unit _ _
       (extensionTensorIso i hi F).hom).symm
-    (epi_comp_of_epi _ _
+    (epi_comp'
       (epi_unit_app_of_isThickening i hi
         ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             (⟨X'.presheaf, X'.IsSheaf⟩ : Sheaf (JX X') CommRingCat.{u})).obj
@@ -284,8 +274,8 @@ theorem epi_extensionTensorComparison (hi : IsThickening i)
 factorization of the action through its image followed by an isomorphism. -/
 theorem epi_idealMultipleFactor (hi : IsThickening i)
     (M : SheafOfModules.{u} (structureSheafRing X')) : Epi (idealMultipleFactor i hi M) :=
-  epi_comp_of_epi (Abelian.factorThruImage (idealAction i M))
-    (idealMultipleIso i hi M).val.hom inferInstance
+  epi_comp' (f := Abelian.factorThruImage (idealAction i M))
+    (g := (idealMultipleIso i hi M).val.hom) inferInstance
     (epi_of_isIso _ (idealMultipleIso i hi M).val.isIso_hom)
 
 variable (hi : IsFirstOrderThickening i) (F K : SheafOfModules.{u} (structureSheafRing X))
@@ -342,13 +332,12 @@ theorem extensionIdealPairing_eq :
 theorem epi_extensionIdealPairing
     (hact : IsIso (firstOrderExtensionAction i F K hi E).val) :
     Epi (extensionIdealPairing i hi F K E) :=
-  epi_comp_of_epi
-    _
-    (extensionTensorComparison i F ≫
+  epi_comp'
+    (g := extensionTensorComparison i F ≫
       (modulePushforward i).map (firstOrderExtensionAction i F K hi E).val)
     (idealTensorFunctor_epi i E.g E.epi_g)
-    (epi_comp_of_epi (extensionTensorComparison i F)
-      ((modulePushforward i).map (firstOrderExtensionAction i F K hi E).val)
+    (epi_comp' (f := extensionTensorComparison i F)
+      (g := (modulePushforward i).map (firstOrderExtensionAction i F K hi E).val)
       (epi_extensionTensorComparison i hi.1 F)
       (epi_of_isIso _ (CategoryTheory.Functor.isIso_map_of_isIso (modulePushforward i) _ hact)))
 
@@ -451,9 +440,9 @@ theorem isIso_restrictedIdealAction_of_isIso_action (D : MorphismOfThickenings.{
                 ⟶ (_, _)))) ≫
         (modulePushforward D.i).map (firstOrderExtensionAction D.i F K hi E).val)) :=
     CategoryTheory.Functor.isIso_map_of_isIso (modulePullback D.i) _
-      (isIso_comp_of_isIso _ _
+      (IsIso.comp_isIso'
         (CategoryTheory.Functor.isIso_map_of_isIso (modulePushforward D.i) _
-          (isIso_comp_of_isIso _ _ hcmp
+          (IsIso.comp_isIso' hcmp
             (isIso_tensorSheafMap_id_left (idealSheafPullback D.i) _
               (isIso_homEquiv_symm_g_of_isIso_action D.i hi F K E hact))))
         (CategoryTheory.Functor.isIso_map_of_isIso (modulePushforward D.i) _ hact))
@@ -500,8 +489,8 @@ noncomputable def FlatLift.ofExtension (D : MorphismOfThickenings.{u})
     (AlgebraicGeometry.isFlatOver_iff_of_moduleIso D.f q).2 hF
   { module' := E.Z.left
     flat := (isFlatOver_iff_baseToInfinitesimal_isIso D hi ht hs E.Z.left hrestr).2
-      (isIso_comp_of_isIso (baseToSourceIdealTensor D E.Z.left)
-        (sourceIdealActionImage D E.Z.left)
+      (IsIso.comp_isIso' (f := baseToSourceIdealTensor D E.Z.left)
+        (h := sourceIdealActionImage D E.Z.left)
         (isIso_baseIdealTensorComparison_of_iso D q.symm hcomp)
         (isIso_sourceIdealActionImage_of_isIso_action D hi F (idealTensor D F) E hact))
     identification := q }

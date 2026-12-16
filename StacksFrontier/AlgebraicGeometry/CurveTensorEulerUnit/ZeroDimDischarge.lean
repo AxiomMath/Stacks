@@ -45,6 +45,10 @@ namespace AlgebraicGeometry
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **[Stacks, Tag 0AYV] from Tag 02O6 and the Tag 01YH dévissage alone.** For `ℰ` finite
 locally free of rank `n` and `ℱ` coherent on a proper curve over a field,
 `χ(X, ℰ ⊗ ℱ) = r · deg(ℰ) + n · χ(X, ℱ)` with `r` the fibre rank of `ℱ` at the generic point.

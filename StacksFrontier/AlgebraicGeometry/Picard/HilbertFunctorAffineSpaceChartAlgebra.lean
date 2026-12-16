@@ -137,21 +137,23 @@ theorem aeval_coordMap_gens {B : Type*} [CommRing B] [Algebra R B]
 variables form a datum. -/
 theorem relations_subset_ker_iff {B : Type*} [CommRing B] [Algebra R B]
     (f : MvPolynomial (Vars n d) R →ₐ[R] B) :
-    relations W ⊆ RingHom.ker f ↔ IsDatum W (fun m l ↦ f (gens m l)) := by
+    relations W ⊆ RingHom.ker (f : MvPolynomial (Vars n d) R →+* B) ↔
+      IsDatum W (fun m l ↦ f (gens m l)) := by
   constructor
   · intro h
     refine ⟨fun l ↦ funext fun k ↦ ?_, fun m m' ↦ funext fun k ↦ ?_⟩
     · have := h (Or.inl ⟨l, k, rfl⟩)
-      rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, aeval_coordMap_gens, sub_eq_zero] at this
+      rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, map_sub, aeval_coordMap_gens,
+        sub_eq_zero] at this
       rw [this, map_single_one_apply]
     · have := h (Or.inr ⟨m, m', k, rfl⟩)
-      rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, sub_eq_zero, map_sum] at this
+      rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, map_sub, sub_eq_zero, map_sum] at this
       simpa only [map_mul, aeval_coordMap_gens, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
         using this
   · rintro ⟨h₁, h₂⟩ P (⟨l, k, rfl⟩ | ⟨m, m', k, rfl⟩)
-    · rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, aeval_coordMap_gens, h₁ l,
+    · rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, map_sub, aeval_coordMap_gens, h₁ l,
         map_single_one_apply, sub_eq_zero]
-    · rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, sub_eq_zero, map_sum]
+    · rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, map_sub, sub_eq_zero, map_sum]
       simp only [map_mul, aeval_coordMap_gens]
       simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using congrFun (h₂ m m') k
 

@@ -111,6 +111,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 open CategoryTheory CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
+open Algebra.TensorProduct (includeLeftRingHom)
 
 universe u
 
@@ -173,8 +174,8 @@ public def germDerivedStalkSectionsIso
   haveI := ch.isOpenImmersion_incU
   derivedStalkAffineSectionsCongrIso ch.incU (Spec.map ch.c y) (g' (ch.incU' y))
     (ch.apply_g'_incU' y) K hK (ch.stalkCompAIso y).inv.hom
-    (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-    (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))
+    (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+    (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))
 
 /-- **The same identification read over `𝒪_X(U)`.** Restricting
 `AlgebraicGeometry.BaseChangeChart.germDerivedStalkSectionsIso` along the germ map merges the two
@@ -298,15 +299,15 @@ public def germBaseChangeCohomologyIso (n : ℤ) :
       IsScalarTower.of_algebraMap_eq' rfl
     (ModuleCat.extendScalars.{u, u, u} (specGermRingHom ch.A (Spec.map ch.c y))).obj
         ((ModuleCat.restrictScalars.{u}
-            (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-              (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
+            (includeLeftRingHom (R := ch.R) (A := ch.A)
+              (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
           (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
             (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
             ((affineDerivedSections ch.incU).obj K) n)) ≅
       (ModuleCat.restrictScalars.{u}
-          (RingTheory.TorIndependence.includeLeftRingHom
-            ch.R (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
-            (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
+          (includeLeftRingHom
+            (R := ch.R) (A := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
+            (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
         (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
           (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
           ((totalDerivedExtensionScalars.{u, u, u}
@@ -356,16 +357,16 @@ public theorem germBaseChangeCohomologyIso_hom_includeRight_smul (n : ℤ)
           (x • (show (ModuleCat.extendScalars.{u, u, u}
               (specGermRingHom ch.A (Spec.map ch.c y))).obj
                 ((ModuleCat.restrictScalars.{u}
-                    (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-                      (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
+                    (includeLeftRingHom (R := ch.R) (A := ch.A)
+                      (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
                   (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
                     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
                     ((affineDerivedSections ch.incU).obj K) n)) from
             (1 : ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
               ⊗ₜ[ch.A, specGermRingHom ch.A (Spec.map ch.c y)]
               (show (ModuleCat.restrictScalars.{u}
-                  (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-                    (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
+                  (includeLeftRingHom (R := ch.R) (A := ch.A)
+                    (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
                 (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
                   (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
                   ((affineDerivedSections ch.incU).obj K) n) from
@@ -383,8 +384,8 @@ public theorem germBaseChangeCohomologyIso_hom_includeRight_smul (n : ℤ)
               (x • (show (ModuleCat.extendScalars.{u, u, u}
                   (specGermRingHom ch.A (Spec.map ch.c y))).obj
                     ((ModuleCat.restrictScalars.{u}
-                        (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-                          (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
+                        (includeLeftRingHom (R := ch.R) (A := ch.A)
+                          (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
                       (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
                         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
                         ((affineDerivedSections ch.incU).obj K) n)) from

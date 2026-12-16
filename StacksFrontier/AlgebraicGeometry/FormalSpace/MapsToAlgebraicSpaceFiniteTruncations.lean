@@ -125,7 +125,7 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
   let e : A ≃+* Π i, Ai i := e₀.trans (RingEquiv.piCongrLeft A₀ Equiv.ulift).symm
   have hAi : ∀ i, IsNoetherianCompleteLocalRing (Ai i) := fun i => hA₀ i.down
   have : ∀ i, IsLocalRing (Ai i) := fun i => (hAi i).isLocal
-  let pr : ∀ i, A →+* Ai i := fun i => (Pi.evalRingHom Ai i).comp e.toRingHom
+  let pr : ∀ i, A →+* Ai i := fun i => (Pi.evalRingHom Ai i).comp (e : A →+* Π i, Ai i)
   have hpr : ∀ i, Function.Surjective (pr i) := fun i =>
     (Function.surjective_eval i).comp e.surjective
   let : ∀ i, Algebra R (Ai i) := fun i => ((pr i).comp (algebraMap R A)).toAlgebra
@@ -189,7 +189,8 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
         intro a ha
         obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
         rw [Ideal.Quotient.eq_zero_iff_mem]
-        have hmem : e a ∈ (maximalIdeal R ^ (n + 1)).map (e.toRingHom.comp (algebraMap R A)) := by
+        have hmem : e a ∈
+            (maximalIdeal R ^ (n + 1)).map ((e : A →+* Π i, Ai i).comp (algebraMap R A)) := by
           rw [mem_map_iff_forall]
           intro i
           have := congrFun ha i

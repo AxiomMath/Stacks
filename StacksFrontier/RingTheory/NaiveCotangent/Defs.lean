@@ -527,8 +527,7 @@ theorem nlMap_isHomotopyEquiv_and_isQuasiIso (hR : Function.Bijective (algebraMa
     refine IsScalarTower.of_algebraMap_eq (fun x => ?_)
     have heS : (eS : S → S') = ⇑(algebraMap S S') := rfl
     rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingEquiv.coe_toRingHom]
+      RingEquiv.coe_toRingHom, RingEquiv.coe_toRingHom]
     rw [eq_comm, RingEquiv.symm_apply_eq, heS, ← IsScalarTower.algebraMap_apply R S S',
       IsScalarTower.algebraMap_apply R R' S']
     congr 1

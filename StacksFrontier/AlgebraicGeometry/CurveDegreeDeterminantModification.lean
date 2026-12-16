@@ -139,6 +139,7 @@ theorem curveDegree_eq_curveDegree_exteriorPower_of_isCurve (k : Type u) [Field 
     curveDegree k f hdim E (n + 1) =
       @curveDegree k _ X f _ hdim (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)) 1
         (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self E (n + 1)) := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨X', g, hg, hfilt⟩ :=
     Stacks.ProjectiveBundleSplitting.exists_modification_hasInvertibleFiltration' (n + 1) X E
       inferInstance

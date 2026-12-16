@@ -209,10 +209,8 @@ add_to_ega "0 19.1.15" "direction" ContinuousLinearMap.closedComplemented_ker_of
 add_to_ega "0 19.3.1" Algebra.FormallySmooth
 add_to_ega "0 19.3.1" "discrete case" Algebra.FormallySmooth.iff_comp_surjective
 add_to_ega "0 19.3.2" "special case" Algebra.instFormallySmoothMvPolynomial
-add_to_ega "0 19.3.2" "special case" Algebra.mvPolynomial
 add_to_ega "0 19.3.3" "special case" Algebra.FormallySmooth.polynomial
 add_to_ega "0 19.3.3" Algebra.instFormallySmoothMvPolynomial
-add_to_ega "0 19.3.3" Algebra.mvPolynomial
 add_to_ega "0 19.3.4" MvPowerSeries
 add_to_ega "0 19.3.4" "partial" MvPowerSeries.WithPiTopology.instIsTopologicalRing
 add_to_ega "0 19.3.4" "partial" MvPowerSeries.WithPiTopology.instIsTopologicalSemiring
@@ -354,7 +352,6 @@ add_to_ega "0 19.10.3" "partial" Algebra.instFiniteResidueFieldOfFormallyUnramif
 add_to_ega "0 19.10.3" Algebra.instFormallySmoothMvPolynomial
 add_to_ega "0 19.10.3" "special case" Algebra.instFormallyUnramifiedResidueField
 add_to_ega "0 19.10.3" "partial" Algebra.instIsSeparableResidueFieldOfFormallyUnramified
-add_to_ega "0 19.10.3" Algebra.mvPolynomial
 add_to_ega "0 19.10.3" DiscreteTopology
 add_to_ega "0 19.10.3" "(ii)" RingHom.FormallySmooth.holdsForLocalizationAway
 add_to_ega "0 19.10.3" "(ii)" RingHom.FormallyUnramified.holdsForLocalization

@@ -67,6 +67,7 @@ theorem exists_global (hall : ∀ (z : Spec (.of k) ⟶ A.left) (hzk : z ≫ A.h
   have : Smooth A.hom := Stacks.Groupoids.smooth_hom A
   have hU : ∀ (n : ℕ) (i : Fin (n + 1) → ι), IsAffineOpen (CechCochains.inter U i) :=
     fun n i => Stacks.Cech.inter_isAffineOpen A.hom U hUaff i
+  have := ‹IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hAc := surjective_globalSections A.hom
   have hBc := surjective_globalSections (A ⊗ A).hom
   have hallV : ∀ (V : A.left.Opens) (z : Spec (.of k) ⟶ A.left) (hzk : z ≫ A.hom = 𝟙 _)
@@ -205,6 +206,7 @@ theorem isTrivial_of_faces (N : (P A).Modules)
     AlgebraicGeometry.SheafOfModules.IsTrivial (P A).presheaf (P A).ringCatSheaf.property N := by
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
   obtain ⟨ι, _, _, U, a₀, hUaff, hUcov, ha₀⟩ := exists_cover (A := A)
+  have := ‹IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hAc := surjective_globalSections A.hom
   have := isInvertible_inv N
   obtain ⟨g₁, hg₁⟩ := exists_isGen_of_iso e1

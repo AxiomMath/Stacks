@@ -576,7 +576,7 @@ private lemma mk_iUnion_finset_lt {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < �
     Cardinal.mk (⋃ a, (F a : Set I)) < κ := by
   refine (Cardinal.mk_iUnion_le _).trans_lt ?_
   exact Cardinal.mul_lt_of_lt hκ.le hA <|
-    (ciSup_le' fun a => (Cardinal.lt_aleph0_of_finite (F a)).le).trans_lt hκ
+    (ciSup_le' fun a => (Cardinal.mk_lt_aleph0 (F a)).le).trans_lt hκ
 
 /-- A supremum of opens of affine space on `I`, each coming from a subset `F a` of `I`, comes
 from the union of these subsets. -/
@@ -878,7 +878,7 @@ private lemma quotientMap_affineSpace_map_of_small {κ : Cardinal.{u}}
   obtain ⟨V, hUV, hVW, hVsat, J, hJ, VJ, hVJ⟩ :=
     exists_small_open_saturated hκ hcof I (Scheme.size_pullback_lt f f hX hX)
       (pullback.fst f f) (pullback.snd f f) W U (map_fst_preimage_le_map_snd_preimage f hA) hUW
-      ⟨J₀, (Cardinal.lt_aleph0_of_finite J₀).trans hκ, V₀, hV₀⟩
+      ⟨J₀, (Cardinal.mk_lt_aleph0 J₀).trans hκ, V₀, hV₀⟩
   let jX := AffineSpace.reindex (Subtype.val : J → I) X
   let jY := AffineSpace.reindex (Subtype.val : J → I) Y
   let FJ := AffineSpace.map J f

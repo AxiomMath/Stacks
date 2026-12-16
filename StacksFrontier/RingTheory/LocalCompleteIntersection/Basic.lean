@@ -840,7 +840,7 @@ public theorem isCompleteIntersection_atPrime_iff_isCompleteIntersectionRing
       ∀ (R : Type (max u (max u v))) (hR : CommRing R) (hRk : Algebra k R)
         (hreg : IsRegularLocalRing R) (hess : Algebra.EssFiniteType k R)
         (f : R →ₐ[k] A), Function.Surjective f →
-          ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker f := by
+          ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker (f : R →+* A) := by
     intro R _ _ hreg _ f hf
     let : IsRegularRing R := ((IsLocalRing.isRegularRing_tfae (R := R)).out 1 3).mp hreg
     let eA : ULift.{max u v} A ≃+* A := ULift.ringEquiv

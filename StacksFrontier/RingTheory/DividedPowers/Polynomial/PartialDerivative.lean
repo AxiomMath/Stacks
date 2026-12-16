@@ -60,7 +60,7 @@ universe u w
 and `J` is below the truncated difference `L - K`. -/
 private theorem natFinsupp_add_le_iff_le_tsub {ι : Type w} (J K L : ι →₀ ℕ) :
     J + K ≤ L ↔ K ≤ L ∧ J ≤ L - K := by
-  simp only [Finsupp.le_def, Finsupp.add_apply, Finsupp.tsub_apply, ← forall_and]
+  simp only [Finsupp.le_def, add_apply, Finsupp.tsub_apply, ← forall_and]
   exact forall_congr' fun _ ↦ by lia
 
 variable (A : Type u) [CommRing A] (ι : Type w)

@@ -146,6 +146,7 @@ private theorem bijective_appTop_and_genus_genericFibre (hn : 1 ≤ n)
         (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
         (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))) : ℤ) =
         n * (genus f - 1) + 1 := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have := AlgebraicGeometry.isIso_globalSections_of_isAlgClosed k f
   have hdim : topologicalKrullDim Z ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   have hn0 : n ≠ 0 := by omega
@@ -366,6 +367,7 @@ theorem no_universal_bound (k : Type u) [Field k] [IsAlgClosed k] (B : ℕ) :
       (structureIsSheaf Z.toRingedSpace) L ‹_›) = ℓ := by
     rw [hclass, addOrderOf_eq_prime hxℓ hx0]
   obtain ⟨φ⟩ := nonempty_tensorPow_iso_unit (L := L) (n := ℓ) (by rwa [hclass])
+  have := hcurve.toIsVariety.toIsIntegral
   exact ⟨Z, f, hcurve, hproj, hsmooth, L, hL, ℓ, φ, (genus_genericFibre f φ hn hord).2 hg,
     (globalSections_cover f φ hn hord).2, fun K' _ _ _ _ _ hss =>
       lt_of_lt_of_le hBℓ (le_finrank_of_semistable f φ hn K' hss)⟩

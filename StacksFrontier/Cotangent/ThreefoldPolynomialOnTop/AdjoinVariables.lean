@@ -189,7 +189,7 @@ lemma coeff_sum_monomial {R : Type u} [CommRing R] (s : Finset (E →₀ ℕ))
   · simp [MvPolynomial.coeff_monomial]
   · intro j _ hji
     rw [MvPolynomial.coeff_monomial, ite_eq_right]
-    exact fun h => hji (Subtype.ext h)
+    exact fun h => hji (Subtype.ext h.symm)
   · exact fun h => absurd (Finset.mem_attach s i) h
 
 /-- Two polynomials supported in a finite set of exponents and with the same coefficients

@@ -205,7 +205,7 @@ theorem isLocalization_away_of_squareZero
     · rw [map_mul, map_pow, ← hs']
       ring
   -- The kernel of `φ` has square zero.
-  have hkφsq : RingHom.ker φ ^ 2 = ⊥ := by
+  have hkφsq : RingHom.ker (φ : Localization.Away a →+* B') ^ 2 = ⊥ := by
     refine le_antisymm ?_ bot_le
     rw [pow_two]
     refine Ideal.mul_le.mpr fun r hr s hs => ?_
@@ -216,26 +216,28 @@ theorem isLocalization_away_of_squareZero
     refine hcancelL (n + m) _ _ ?_
     rw [zero_mul, pow_add, mul_mul_mul_comm, er, es, ← map_mul, hyz, map_zero]
   -- `φ` is injective: formal smoothness splits it, formal unramifiedness pins the splitting.
-  have hnil : IsNilpotent (RingHom.ker φ) := ⟨2, hkφsq⟩
+  have hnil : IsNilpotent (RingHom.ker (φ : Localization.Away a →+* B')) := ⟨2, hkφsq⟩
   obtain ⟨ψ, hψ⟩ : ∃ ψ : B' →ₐ[A'] Localization.Away a, ∀ b : B', φ (ψ b) = b := by
-    refine ⟨Algebra.FormallySmooth.lift (RingHom.ker φ) hnil
+    refine ⟨Algebra.FormallySmooth.lift (RingHom.ker (φ : Localization.Away a →+* B')) hnil
       (Ideal.quotientKerAlgEquivOfSurjective hφsurj).symm.toAlgHom, fun b => ?_⟩
     obtain ⟨c, rfl⟩ := hφsurj b
-    have hmk := Algebra.FormallySmooth.mk_lift (RingHom.ker φ) hnil
+    have hmk := Algebra.FormallySmooth.mk_lift (RingHom.ker (φ : Localization.Away a →+* B')) hnil
       (Ideal.quotientKerAlgEquivOfSurjective hφsurj).symm.toAlgHom (φ c)
-    have hmk2 : Ideal.Quotient.mk (RingHom.ker φ)
-        (Algebra.FormallySmooth.lift (RingHom.ker φ) hnil
+    have hmk2 : Ideal.Quotient.mk (RingHom.ker (φ : Localization.Away a →+* B'))
+        (Algebra.FormallySmooth.lift (RingHom.ker (φ : Localization.Away a →+* B')) hnil
           (Ideal.quotientKerAlgEquivOfSurjective hφsurj).symm.toAlgHom (φ c))
-        = Ideal.Quotient.mk (RingHom.ker φ) c :=
+        = Ideal.Quotient.mk (RingHom.ker (φ : Localization.Away a →+* B')) c :=
       hmk.trans (Ideal.quotientKerAlgEquivOfSurjective_symm_apply hφsurj c)
     have hmem := RingHom.mem_ker.mp ((Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp hmk2)
     rwa [map_sub, sub_eq_zero] at hmem
   have hφinj : Function.Injective φ := by
     have hid : ψ.comp φ = AlgHom.id A' (Localization.Away a) := by
-      refine Algebra.FormallyUnramified.comp_injective (RingHom.ker φ) hkφsq
+      refine Algebra.FormallyUnramified.comp_injective
+        (RingHom.ker (φ : Localization.Away a →+* B')) hkφsq
         (AlgHom.ext fun c => ?_)
       simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, AlgHom.id_apply]
-      rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem, RingHom.mem_ker, map_sub, hψ, sub_self]
+      rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem, RingHom.mem_ker, RingHom.coe_coe, map_sub, hψ,
+        sub_self]
     intro x y hxy
     have hx := AlgHom.congr_fun hid x
     have hy := AlgHom.congr_fun hid y

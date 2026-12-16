@@ -279,7 +279,7 @@ theorem single_mem_M {i : I} {c : I →₀ ℚ} (hc : Box c) {v : V Sy K i}
   · subst hd
     rw [Finsupp.single_eq_same, W_of_box Sy K hc]
     exact hv
-  · rw [Finsupp.single_apply, ite_eq_right hd]
+  · rw [Finsupp.single_eq_of_ne' hd]
     exact Submodule.zero_mem _
 
 /-! ### The action of the monomials -/
@@ -325,7 +325,7 @@ theorem shiftAmb_mem {i : I} {a : I →₀ ℚ} (ha : Nonneg a) {m : (I →₀ �
       rw [W_of_box Sy K hc]
       refine U_anti Sy K (fun l hl => ?_) h
       rw [Finsupp.mem_support_iff] at hl ⊢
-      rw [Finsupp.sub_apply]
+      rw [sub_apply]
       intro h3
       linarith [lt_of_le_of_ne (hc l).2 hl, ha l]
   · exact Submodule.zero_mem _
@@ -359,7 +359,7 @@ theorem shift_add (i : I) {a b : I →₀ ℚ} (ha : Nonneg a) (hb : Nonneg b) :
   · by_contra h
     refine hca fun l => ?_
     have h1 := (box_of_mem_M Sy K m.property h l).1
-    simp only [Finsupp.sub_apply, Finsupp.add_apply] at h1 ⊢
+    simp only [sub_apply, add_apply] at h1 ⊢
     constructor <;> linarith [(hc l).2, ha l, hb l]
   · rfl
 
@@ -455,7 +455,7 @@ theorem ideal_anti {i j : I} (h : j ≤ i) : ideal K i ≤ ideal K j := by
 theorem shift_eq_zero_of_mem_gens {i : I} {a : G I} (ha : a ∈ gens i) (m : M Sy K i) :
     shift Sy K i (toRat a) (nonneg_toRat a) m = 0 := by
   refine Subtype.ext (Finsupp.ext fun c => ?_)
-  rw [shift_apply_coe, shiftAmb_apply, Submodule.coe_zero, Finsupp.zero_apply]
+  rw [shift_apply_coe, shiftAmb_apply, Submodule.coe_zero, zero_apply]
   split_ifs with hc
   · by_contra h
     have hb := box_of_mem_M Sy K m.property h
@@ -463,11 +463,11 @@ theorem shift_eq_zero_of_mem_gens {i : I} {a : G I} (ha : a ∈ gens i) (m : M S
     · have h1 := (hb l).1
       have h2 := (hc l).2
       have h3 : (1 : ℚ) ≤ a l := by exact_mod_cast hl
-      simp only [Finsupp.sub_apply, toRat_apply] at h1
+      simp only [sub_apply, toRat_apply] at h1
       linarith
     · have hmem := m.property (c - toRat a)
       have hl' : l ∈ (c - toRat a).support := by
-        rw [Finsupp.mem_support_iff, Finsupp.sub_apply, toRat_apply]
+        rw [Finsupp.mem_support_iff, sub_apply, toRat_apply]
         have h2 := (hc l).2
         have h3 : (0 : ℚ) < a l := by exact_mod_cast hl
         intro h0
@@ -532,7 +532,7 @@ theorem isNilpotent_of_mem_ker_Amap {i j : I} (h : j ≤ i) {x : A K i}
       refine of'_mem_ideal K (Or.inl ⟨l, ?_⟩)
       have hpos : (0 : ℚ) < a l := by exact_mod_cast hl
       rw [div_le_iff₀ hpos] at hn
-      rw [Finsupp.smul_apply, nsmul_eq_mul]
+      rw [smul_apply, nsmul_eq_mul]
       exact_mod_cast hn
   obtain ⟨n, hn⟩ := hle hx
   exact ⟨n, by rwa [← map_pow, Ideal.Quotient.eq_zero_iff_mem]⟩
@@ -676,7 +676,7 @@ theorem Mmap_eq_zero_iff {i j : I} (h : j ≤ i) (m : M Sy K i) :
       set c' := c - toRat e with hc'
       have hc'l : ∀ l, c' l = if l = j then (c j - 1) / 2 else c l := by
         intro l
-        rw [hc', Finsupp.sub_apply, he]
+        rw [hc', sub_apply, he]
         by_cases hl : l = j
         · subst hl; simp; ring
         · simp [hl]
@@ -712,15 +712,12 @@ theorem Mmap_eq_zero_iff {i j : I} (h : j ≤ i) (m : M Sy K i) :
         by_cases hd : d = c
         · subst hd
           rw [ite_eq_left hb, Finsupp.single_eq_same, Finsupp.single_eq_same]
-        · have hR : Finsupp.single c v d = 0 := by
-            rw [Finsupp.single_apply, ite_eq_right (Ne.symm hd)]
+        · have hR : Finsupp.single c v d = 0 := Finsupp.single_eq_of_ne hd
           have hL : Finsupp.single c' v (d - toRat e) = 0 := by
-            rw [Finsupp.single_apply, ite_eq_right]
-            intro hcd
-            apply hd
+            refine Finsupp.single_eq_of_ne fun hcd => hd ?_
             have := congrArg (· + toRat e) hcd
             simp only [hc', sub_add_cancel] at this
-            exact this.symm
+            exact this
           change (if Box d then Finsupp.single c' v (d - toRat e) else 0) = _
           rw [hR, hL, ite_self]
       · refine Submodule.smul_mem_smul ?_ Submodule.mem_top

@@ -132,15 +132,10 @@ private theorem enatCard_le_enatCard_sigma {ι : Type*} {T : ι → Type*}
   exact ENat.card_le_card_of_injective (f := fun i => (⟨i, (h i).some⟩ : Σ i, T i))
     fun _ _ hab => by simpa using congrArg Sigma.fst hab
 
-/-- The type of ordinals below the initial ordinal of a nonzero cardinal is nonempty. -/
-private theorem nonempty_ord_toType {c : Cardinal} (h : c ≠ 0) : Nonempty c.ord.ToType := by
-  rw [← Cardinal.mk_ne_zero_iff, Cardinal.mk_ord_toType]
-  exact h
-
 /-- The type indexing a separable degree is nonempty, since a separable degree is never zero. -/
 private theorem nonempty_ord_toType_sepDegree (F : Type*) (E : Type*) [Field F] [Field E]
     [Algebra F E] : Nonempty (Field.sepDegree F E).ord.ToType :=
-  nonempty_ord_toType (NeZero.ne _)
+  Cardinal.nonempty_ord_toType (NeZero.ne _)
 
 /-- **Stacks 0C4A** (the counting step of the final assertion). Let `A` be a reduced Noetherian
 local ring with exactly two geometric branches. Then the integral closure of `A` in its total

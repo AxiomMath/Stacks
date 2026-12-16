@@ -118,7 +118,7 @@ lemma representationSheafForgetIso_naturality (R : Type) [Ring R] [Finite R]
       (representationSheafForgetIso B X x R N).hom ≫
         (SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).functor.map
           (representationAbelianSheafSmallMap B X x R g).hom := by
-  let := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, 0, u + 1} R
+  let := ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0} (R := R)
   have h₁ := (CommSq.mk ((sheafEquivFunctorIsoModuleLift B X R).hom.naturality
     ((sheafCompose (SmallEtale.topology B X.obj X.property)
         (ModuleCat.uliftFunctor.{0, u + 1} R)).map
@@ -220,7 +220,7 @@ lemma representationSheafForgetIso_smul (R : Type) [Ring R] [Finite R]
         (SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).functor.map
           (sheafScalarEnd R (SmallEtale.topology B X.obj X.property)
             (representationModuleSheafSmall B X x R N).obj a).asHom := by
-  let := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, 0, u + 1} R
+  let := ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0} (R := R)
   have h₁ := CommSq.mk (sheafScalarEnd_naturality R X.obj.smallEtaleTopology
     ((sheafEquivFunctorIsoModuleLift B X R).hom.app
       ((sheafCompose (SmallEtale.topology B X.obj X.property)

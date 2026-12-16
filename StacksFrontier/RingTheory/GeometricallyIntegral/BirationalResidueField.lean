@@ -14,16 +14,17 @@ generic points `x` and `y`, the following are equivalent: (1) `X` and `Y` are `S
 image `s` in `S` and `κ(x) ≅ κ(y)` as `κ(s)`-extensions.
 
 Here `S`-birational is Stacks' notion (Stacks 0A20 (2)): isomorphic in the category of
-irreducible schemes over `S` and dominant `S`-rational maps,
-`AlgebraicGeometry.Scheme.DominantBirationalOver`. By
-`AlgebraicGeometry.Scheme.dominantBirationalOver_iff_birationalOver` it agrees with Mathlib's
-`AlgebraicGeometry.Scheme.BirationalOver`, which is equivalent to (2) without any finiteness
-hypothesis by `AlgebraicGeometry.birationalOver_iff_exists_nonempty_open_iso`. This file proves
-the equivalence of `BirationalOver` with (3); the statement of Stacks 0552 itself is
-`AlgebraicGeometry.tfae_dominantBirationalOver_residueField_genericPoint`. This equivalence is
-the content that the first proof of Stacks 0559 applies: there one has a presentation
-`B' = A[x_1, …, x_{r+1}]/(P)` whose fraction field is `κ(x)` as a `κ(η)`-extension, and one
-needs a `Y`-isomorphism between nonempty opens of `X` and of `Spec B'`.
+irreducible schemes over `S` and dominant `S`-rational maps, that is, related by a birational
+map defined over `S` (`AlgebraicGeometry.Scheme.BirationalMap.IsOver`). By
+`AlgebraicGeometry.Scheme.exists_birationalMap_isOver_iff_birationalOver` its existence agrees
+with Mathlib's `AlgebraicGeometry.Scheme.BirationalOver`, which is equivalent to (2) without any
+finiteness hypothesis by `AlgebraicGeometry.birationalOver_iff_exists_nonempty_open_iso`. This
+file proves the equivalence of `BirationalOver` with (3); the statement of Stacks 0552 itself is
+`AlgebraicGeometry.tfae_exists_birationalMap_isOver_residueField_genericPoint`. This
+equivalence is the content that the first proof of Stacks 0559 applies: there one has a
+presentation `B' = A[x_1, …, x_{r+1}]/(P)` whose fraction field is `κ(x)` as a
+`κ(η)`-extension, and one needs a `Y`-isomorphism between nonempty opens of `X` and of
+`Spec B'`.
 
 ## Main results
 

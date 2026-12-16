@@ -43,7 +43,7 @@ For `H⁰(K) ≅ A` the field `nonempty_homology_iso` in degree zero gives
 `CategoryTheory.Functor.rightDerivedZeroIsoSelf`. Left exactness of `A`-linear global sections
 holds because `AlgebraicGeometry.globalSectionsOver` is by definition evaluation at the
 terminal open followed by restriction of scalars: evaluation is left exact on any site by
-`Stacks.SheafOfModules.evaluationPreservesFiniteLimits`, and restriction of scalars preserves
+`SheafOfModules.Finite.evaluationPreservesFiniteLimits`, and restriction of scalars preserves
 limits. What remains is `Γ(X, 𝒪_X) ≅ A`, which for a modification of the spectrum of a normal
 domain is `AlgebraicGeometry.IsModification.isIso_appTop`; the isomorphism is transported to
 `ModuleCat` by hand because the ring map `A ⟶ Γ(X, 𝒪_X)` being inverted is the very map along

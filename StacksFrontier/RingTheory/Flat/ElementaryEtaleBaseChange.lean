@@ -136,7 +136,7 @@ theorem Ideal.exists_isPrime_comap_eq_and_residueField_map_bijective_tensorProdu
     have h1 : e (algebraMap E p.ResidueField x) =
         algebraMap E' p'.ResidueField (algebraMap E E' x) :=
       Ideal.ResidueField.map_algebraMap p p' (algebraMap E E') hp' x
-    simp only [ψ', φ, RingHom.coe_comp, Function.comp_apply, ← h1, RingEquiv.coe_toRingHom,
+    simp only [ψ', φ, RingHom.coe_comp, Function.comp_apply, ← h1, RingHom.coe_coe,
       RingEquiv.symm_apply_apply]
     exact Ideal.ResidueField.map_algebraMap p q (algebraMap E F) hq x
   -- The `κ(q)`-point of the fibre, as a map out of the tensor product.

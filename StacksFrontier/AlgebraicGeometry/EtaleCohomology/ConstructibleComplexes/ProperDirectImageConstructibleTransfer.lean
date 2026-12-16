@@ -43,7 +43,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   etaleModules_ab5OfSize
 attribute [local instance high] smallEtale_hasSheafify_moduleCat_of_type
   hasWeakSheafify_over_moduleCat_type isRightAdjoint_smallEtalePushforward_moduleCat_type

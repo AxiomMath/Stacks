@@ -223,8 +223,7 @@ theorem isRegularRing_chartZero (k : Type u) [Field k] [ExpChar k 3] (a : k)
   rw [Ideal.map_span, Set.image_singleton]
   congr 1
   rw [Set.singleton_eq_singleton_iff, hg]
-  push_cast
-  simp only [map_sub, map_add, map_pow, bivariateEquiv_C, bivariateEquiv_X_zero,
+  simp only [RingHom.coe_coe, map_sub, map_add, map_pow, bivariateEquiv_C, bivariateEquiv_X_zero,
     bivariateEquiv_X_one, Polynomial.map_pow, Polynomial.map_X]
   ring
 

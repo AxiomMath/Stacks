@@ -91,7 +91,7 @@ theorem isCurve_smooth_isProjectiveVariety_of_isNormal (k : Type u) [Field k] [P
     (hdim : topologicalKrullDim X = 1) :
     IsCurve k f ∧ Smooth f ∧ IsProjectiveVariety k f := by
   have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
-  have : IsCurve k f := { topologicalKrullDim_eq_one := hdim }
+  have : IsCurve k f := { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdim }
   exact ⟨inferInstance, smooth_of_isNormal_of_isCurve k f,
     { isProjective := isProjectiveMorphism_of_isProper_of_isCurve k f }⟩
 
@@ -106,6 +106,7 @@ theorem isCurve_smooth_isProjectiveVariety_scalarExtension (k k' : Type u) [Fiel
       Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) ∧
       IsProjectiveVariety k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
   let f' := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   have : GeometricallyReduced f := geometricallyReduced_of_isReduced f
@@ -121,7 +122,7 @@ theorem isCurve_smooth_isProjectiveVariety_scalarExtension (k k' : Type u) [Fiel
     rw [topologicalKrullDim_baseChange k k' (pullback.fst _ _) f' f
       (IsPullback.of_hasPullback _ _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
-  have : IsCurve k' f' := { topologicalKrullDim_eq_one := hdim }
+  have : IsCurve k' f' := { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdim }
   exact ⟨inferInstance, inferInstance,
     { isProjective := isProjectiveMorphism_of_isProper_of_isCurve k' f' }⟩
 

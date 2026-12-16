@@ -104,10 +104,10 @@ theorem isIso_comp_specMap_of_isQuasicoherent (h : IsPushout a b c d)
     (hE' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing (Spec A').toSheafedSpace)) n).obj E').IsQuasicoherent)
     (hp : ∀ (x' : Spec A') (n : ℤ), IsIso (baseChangeCohomologyMap (Spec.map a) (Spec.map b)
-      (Spec.map d) (Spec.map c) (isPullback_specMap h).w E E' χ x' n)) :
+      (Spec.map d) (Spec.map c) (isPullback_SpecMap_of_isPushout _ _ _ _ h).w E E' χ x' n)) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w) E ≫
+        (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w) E ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map χ) := by
   obtain ⟨M₀, ⟨e₁⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory A E hE
   obtain ⟨M, π, hM, -, hπ, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u}
@@ -171,7 +171,7 @@ theorem isIso_comp_specMap_of_isQuasicoherent (h : IsPushout a b c d)
   have key2 : (P ≫ DerivedCategory.Q.map θ) ≫ v'.hom = φQ :=
     model_chase _ _ _ _ _ _ _ _ _ _ (DerivedCategory.Q.map_comp _ _) hkey
       (IsIso.hom_inv_id (DerivedCategory.Q.map θ₀)) (asIso P).hom_inv_id v₀.inv_hom_id
-  have hw := (isPullback_specMap h).w
+  have hw := (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
   let uu := (DerivedCategory.quotientCompQhIso (Spec A).Modules).app _ ≪≫ u₀
   let vv := (DerivedCategory.quotientCompQhIso (Spec A').Modules).app _ ≪≫ v'
   refine (@Stacks.Cohomology.BaseChangeCover.isIso_bc_iff_of_iso _ _ _ _ _ _ _ _ _ _ _ _ _

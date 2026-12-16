@@ -390,7 +390,8 @@ private theorem completion_mem_fg_ideal {R : Type u} [CommRing R] (I : Ideal R)
     change w a i ∉ I ^ n at ha
     change z a ∉ I ^ (n + c)
     intro hza
-    exact ha (apply_mem_of_mem_smul_top (I ^ n) (Finsupp.lapply i) (hwdecay a n hza))
+    exact ha (apply_mem_of_mem_smul_top (I ^ n) (FunLike.evalLinearMap R (Fin k →₀ R) i)
+      (hwdecay a n hza))
   let u : Fin k → completedDirectSum R I A := fun i =>
     decayAssemble I A (fun a => w a i) (fun n => hcoeff i n)
   let y : completedDirectSum R I A := ∑ i, g i • u i

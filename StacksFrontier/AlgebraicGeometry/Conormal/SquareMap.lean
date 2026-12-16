@@ -221,7 +221,7 @@ private theorem exists_affineModel_of_le_coborderRange (i : Z ⟶ X) [IsImmersio
 inverse. -/
 private theorem eq_inv_apply {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (A : M ≅ N)
     (x : M) (y : N) (h : A.hom.hom x = y) : x = A.inv.hom y :=
-  h ▸ ((ModuleCat.hom_comp_apply A.hom A.inv x).symm.trans
+  h ▸ ((ModuleCat.comp_apply A.hom A.inv x).symm.trans
     (ModuleCat.hom_apply_congr A.hom_inv_id x)).symm
 
 /-- Two morphisms satisfying the affine characterisation have the same transpose on the conormal

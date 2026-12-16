@@ -93,6 +93,7 @@ theorem geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint
     change Smooth (j ≫ f)
     rw [← hcomp]
     infer_instance
+  have := ‹IsVariety k f›.toIsIntegral
   have : IrreducibleSpace X := inferInstance
   have : Nonempty U := ⟨⟨s.base (genericPoint (Spec (.of k))), hxU⟩⟩
   have : IrreducibleSpace U := U.ι.isOpenEmbedding.irreducibleSpace
@@ -187,7 +188,7 @@ theorem geometricallyIntegral_toSpecΓ_of_isRegularLocalRing
     simp
   have : IsProper (X.toSpecΓ ≫ a) := hfa ▸ inferInstance
   have : IsProper X.toSpecΓ := IsProper.of_comp (f := X.toSpecΓ) (g := a)
-  have : IsVariety A X.toSpecΓ := ⟨⟩
+  have : IsVariety A X.toSpecΓ := ⟨inferInstance⟩
   let s : Spec (.of A) ⟶ X := Spec.map (inv (X.Γevaluation x)) ≫ X.fromSpecResidueField x
   have hs : s ≫ X.toSpecΓ = 𝟙 _ := fromSpecResidueField_comp_toSpecΓ_of_isIso_Γevaluation x
   have hsx : s.base (genericPoint (Spec (.of A))) = x := by
@@ -210,6 +211,6 @@ theorem geometricallyIntegral_toSpecΓ_of_isRegularLocalRing
           rw [hev]; rfl }
       (ConcreteCategory.bijective_of_isIso (X.Γevaluation x))).symm
   have : Algebra.IsSeparable A (X.residueField x) := Algebra.IsSeparable.of_algHom A _ e.toAlgHom
-  exact Algebra.IsTranscendentalSeparable.of_isSeparable A _
+  exact inferInstance
 
 end AlgebraicGeometry

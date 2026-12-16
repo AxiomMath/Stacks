@@ -92,7 +92,7 @@ general-index lemma named below is not needed.
 `AlgebraicGeometry.Space.BaseChangeDiagram.isIso_affineCohomologyBaseChangeMap`
 (`StacksFrontier/AlgebraicGeometry/Spaces/FlatAffineCohomologyBaseChangeCanonicalIsIso.lean`)
 reaches the conclusion **without** going through the criterion
-below.  Item 1 is `ModuleCat.extendRestrictScalarsAdj_homEquiv_hom_apply`
+below.  Item 1 is Mathlib's `ModuleCat.extendRestrictScalarsAdj_homEquiv_apply`
 (`StacksFrontier/AlgebraicGeometry/Spaces/FlatAffineCohomologyBaseChangeTranspose.lean`).  Item 3
 needs nothing, `IsAffineSpace` being a proposition.  Item 2 — the chart-versus-global passage —
 is `AlgebraicGeometry.Space.BaseChangeDiagram.chartTensorToSource`

@@ -216,7 +216,7 @@ theorem span_range_choose_eq_top (I : Ideal R)
   obtain ⟨m, hm_max, hm_le⟩ := Ideal.exists_le_maximal _ h
   have : m.IsPrime := hm_max.isPrime
   set p₀ : Ideal R := Ideal.comap (Ideal.Quotient.mk I) m with hp₀
-  have : p₀.IsPrime := Ideal.comap_isPrime _ m
+  have : p₀.IsPrime := m.comap_isPrime _
   have hIp₀ : I ≤ p₀ := by
     intro x hx
     rw [hp₀, Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]
@@ -314,8 +314,7 @@ private theorem degOneIota_apply_single (g : R) {r : ℕ}
     (f : Fin r → Localization.Away g)
     (c : Fin r → (Localization.Away g ⧸ jpow (Ideal.span (Set.range f)) (Localization.Away g) 1))
     (i : Fin r) : (degOneIota g f c) (Finsupp.single i 1) = c i := by
-  simp [degOneIota_apply, Finset.sum_apply', Finsupp.single_apply,
-    Finsupp.single_left_inj one_ne_zero]
+  simp [degOneIota_apply, Finsupp.single_apply, Finsupp.single_left_inj one_ne_zero]
 
 /-- The image `qregPhi f (degOneIota g f c)` lies in degree one and equals
 `lof 1 (degOnePsi g f c)`. -/
@@ -495,7 +494,7 @@ theorem locAway_quot_ringEquiv (I : Ideal R) (g : R) {J : Ideal (Localization.Aw
   rw [← hJ]
   have hloc : IsLocalization (Algebra.algebraMapSubmonoid (R ⧸ I) (Submonoid.powers g))
       (Localization.Away g ⧸ Ideal.map (algebraMap R (Localization.Away g)) I) :=
-    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
       (Submonoid.powers g) (Localization.Away g) I
   rw [Algebra.algebraMapSubmonoid_powers] at hloc
   set AE := IsLocalization.algEquiv (Submonoid.powers (algebraMap R (R ⧸ I) g))

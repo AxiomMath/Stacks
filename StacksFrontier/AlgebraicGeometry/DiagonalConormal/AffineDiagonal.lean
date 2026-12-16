@@ -37,10 +37,10 @@ diagonal itself up to the canonical identification `↑(⊤ : X.Opens) ≅ X`.
   `Stacks.DiagonalConormal.toCotangent_one_tmul_sub_tmul_one`: `Ω[S⁄R]` *is* the conormal
   module `I ⧸ I²` of that ideal, and the generator `1 ⊗ b - b ⊗ 1` goes to `d b`; both by
   `rfl`.
-* `Stacks.DiagonalConormal.diagonal_specMap_eq` and
-  `Stacks.DiagonalConormal.isClosedImmersion_diagonal_specMap`: the diagonal of a morphism of
-  affine schemes is `Spec` of the multiplication map followed by an isomorphism, hence a
-  closed immersion; and `Stacks.DiagonalConormal.coborderRange_diagonal_specMap_eq_top`.
+* `Stacks.DiagonalConormal.isClosedImmersion_diagonal_specMap`: the diagonal of a morphism of
+  affine schemes is `Spec` of the multiplication map followed by an isomorphism
+  (`AlgebraicGeometry.diagonal_SpecMap`), hence a closed immersion; and
+  `Stacks.DiagonalConormal.coborderRange_diagonal_specMap_eq_top`.
 * `Stacks.DiagonalConormal.appTop_fst_specMap`,
   `Stacks.DiagonalConormal.appTop_snd_specMap` and
   `Stacks.DiagonalConormal.appTop_snd_sub_fst_specMap`: **the sign.** On global sections the
@@ -168,7 +168,7 @@ instance isClosedImmersion_specMap_lmulHom : IsClosedImmersion (Spec.map (lmulHo
 because the geometric side names the ideal as a kernel and the differentials side names it as
 `KaehlerDifferential.ideal`. -/
 theorem ker_lmulHom :
-    RingHom.ker (ConcreteCategory.hom (lmulHom R S)) = KaehlerDifferential.ideal R S :=
+    RingHom.ker (lmulHom R S).hom = KaehlerDifferential.ideal R S :=
   rfl
 
 /-- **`Ω[S⁄R]` is the conormal module of the Kähler ideal.** `KaehlerDifferential` is
@@ -182,7 +182,7 @@ theorem kaehlerDifferential_eq_cotangent :
 
 /-- `1 ⊗ b - b ⊗ 1` lies in the ideal of the affine diagonal. -/
 theorem one_tmul_sub_tmul_one_mem_ker (b : S) :
-    (1 : S) ⊗ₜ[R] b - b ⊗ₜ[R] (1 : S) ∈ RingHom.ker (ConcreteCategory.hom (lmulHom R S)) :=
+    (1 : S) ⊗ₜ[R] b - b ⊗ₜ[R] (1 : S) ∈ RingHom.ker (lmulHom R S).hom :=
   KaehlerDifferential.one_smul_sub_smul_one_mem_ideal R b
 
 /-- **The generator formula of the affine case.** The conormal class of `1 ⊗ b - b ⊗ 1` is
@@ -190,27 +190,19 @@ theorem one_tmul_sub_tmul_one_mem_ker (b : S) :
 content is that the ideal is spelled as `RingHom.ker` of the multiplication map, which is the
 spelling the geometric side produces. -/
 theorem toCotangent_one_tmul_sub_tmul_one (b : S) :
-    (RingHom.ker (ConcreteCategory.hom (lmulHom R S))).toCotangent
+    (RingHom.ker (lmulHom R S).hom).toCotangent
         ⟨(1 : S) ⊗ₜ[R] b - b ⊗ₜ[R] (1 : S), one_tmul_sub_tmul_one_mem_ker R S b⟩ =
       KaehlerDifferential.D R S b :=
   rfl
 
 /-! ### The diagonal of a morphism of affine schemes -/
 
-/-- The diagonal of `Spec S ⟶ Spec R` is `Spec` of the multiplication map followed by the
-comparison of `Spec (S ⊗[R] S)` with the fibre product. This is Mathlib's
-`AlgebraicGeometry.diagonal_SpecMap`, restated with the multiplication map named. -/
-theorem diagonal_specMap_eq :
-    pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      Spec.map (lmulHom R S) ≫ (pullbackSpecIso R S S).inv :=
-  diagonal_SpecMap R S
-
 /-- The diagonal of a morphism of affine schemes is a closed immersion: it is `Spec` of a
 surjection followed by an isomorphism. -/
 @[ega "IV 16.3.1" "special case"]
 instance isClosedImmersion_diagonal_specMap :
     IsClosedImmersion (pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S)))) := by
-  rw [diagonal_specMap_eq R S]
+  rw [diagonal_SpecMap R S]
   infer_instance
 
 /-- The coborder neighbourhood used to build the conormal sheaf of the affine diagonal is the
@@ -290,8 +282,8 @@ theorem toCotangent_appTop_snd_sub_fst_specMap (b : S)
           (((pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R S)))
               (Spec.map (CommRingCat.ofHom (algebraMap R S)))).appTop).hom
             ((Scheme.ΓSpecIso (CommRingCat.of S)).inv b)))) :
-    ∃ hmem : c ∈ RingHom.ker (ConcreteCategory.hom (lmulHom R S)),
-      (RingHom.ker (ConcreteCategory.hom (lmulHom R S))).toCotangent ⟨c, hmem⟩ =
+    ∃ hmem : c ∈ RingHom.ker (lmulHom R S).hom,
+      (RingHom.ker (lmulHom R S).hom).toCotangent ⟨c, hmem⟩ =
         KaehlerDifferential.D R S b := by
   have hceq : c = (1 : S) ⊗ₜ[R] b - b ⊗ₜ[R] (1 : S) :=
     (ConcreteCategory.bijective_of_isIso

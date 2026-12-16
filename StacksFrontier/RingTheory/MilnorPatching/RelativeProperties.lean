@@ -482,7 +482,8 @@ public theorem finite_relativeRightAdjoint_obj_of_finite_components
   have hker : RingHom.ker s.C'toC = I.map s.A'toC' := by
     let g : A' →ₐ[base.fibreProduct] A :=
       { surjection with commutes' := fun x => x.property.symm }
-    change RingHom.ker (Algebra.TensorProduct.map (AlgHom.id base.fibreProduct D') g) = _
+    change RingHom.ker (RingHomClass.toRingHom
+      (Algebra.TensorProduct.map (AlgHom.id base.fibreProduct D') g)) = _
     rw [Algebra.TensorProduct.lTensor_ker g base.surjective_surjection]
     change (RingHom.ker surjection).map s.A'toC' = _
     rw [base.ker_surjection]
@@ -839,11 +840,11 @@ private theorem finitePresentation_of_restrictScalars_of_surjective
 private theorem finitePresentation_tensorProduct_map
     (R P S T : Type*) [CommRing R] [CommRing P] [CommRing S] [CommRing T]
     [Algebra R P] [Algebra R S] [Algebra R T]
-    (f : P →ₐ[R] S) (hf : Function.Surjective f) (hker : (RingHom.ker f).FG) :
+    (f : P →ₐ[R] S) (hf : Function.Surjective f) (hker : (RingHom.ker (f : P →+* S)).FG) :
     (Algebra.TensorProduct.map f (AlgHom.id R T)).toRingHom.FinitePresentation := by
   apply RingHom.FinitePresentation.of_surjective
   · exact Algebra.TensorProduct.map_surjective f (AlgHom.id R T) hf Function.surjective_id
-  · change (RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id R T))).FG
+  · change (RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id R T) : P ⊗[R] T →+* S ⊗[R] T)).FG
     rw [Algebra.TensorProduct.rTensor_ker f hf]
     exact hker.map _
 

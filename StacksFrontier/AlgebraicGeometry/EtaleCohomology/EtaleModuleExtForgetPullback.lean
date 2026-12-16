@@ -513,12 +513,6 @@ theorem etaleModuleExtRestriction_apply (M : EtaleModules.{u, 0} Λ X) {i : ℕ}
       (a.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ g)) (zero_add i) :=
   rfl
 
-private lemma mk₀_comp_mk₀_comp {𝒞 : Type*} [Category* 𝒞] [Abelian 𝒞] [HasExt.{u + 1} 𝒞]
-    {A B C D : 𝒞} (f : A ⟶ B) (f' : B ⟶ C) {i : ℕ} (x : Ext.{u + 1} C D i) :
-    (Ext.mk₀ f).comp ((Ext.mk₀ f').comp x (zero_add i)) (zero_add i) =
-      (Ext.mk₀ (f ≫ f')).comp x (zero_add i) := by
-  rw [← Ext.mk₀_comp_mk₀, Ext.comp_assoc_of_second_deg_zero]
-
 /-- Restriction on `Ext` is natural in the sheaf of modules. -/
 theorem etaleModuleExtRestriction_comp_mk₀ {M N : EtaleModules.{u, 0} Λ X} (h : M ⟶ N) {i : ℕ}
     (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
@@ -546,12 +540,12 @@ theorem extForgetSheafH_etaleModuleExtRestriction (M : EtaleModules.{u, 0} Λ X)
         (Ext.mk₀ ((etaleModuleUnderlyingAbelianInverseImageIso Λ g).hom.app M)) (add_zero i) := by
   rw [extForgetSheafH_apply, extForgetSheafH_apply, etaleModuleExtRestriction_apply,
     etaleCohomologyRestrictionMap_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_comp,
-    Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_mk₀, mk₀_comp_mk₀_comp,
+    Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀_assoc,
     Stacks.ExtFunctorial.mapExactFunctor_comp_functor,
-    Stacks.ExtFunctorial.mapExactFunctor_comp_functor, mk₀_comp_mk₀_comp,
+    Stacks.ExtFunctorial.mapExactFunctor_comp_functor, Ext.mk₀_comp_mk₀_assoc,
     Ext.comp_assoc_of_third_deg_zero,
     ← Stacks.ExtFunctorial.mk₀_comp_mapExactFunctor
-      (etaleModuleUnderlyingAbelianInverseImageIso Λ g).hom, mk₀_comp_mk₀_comp,
+      (etaleModuleUnderlyingAbelianInverseImageIso Λ g).hom, Ext.mk₀_comp_mk₀_assoc,
     etaleModuleUnderlyingAbelianConstantMap_comp_inverseImageConstantIso, Iso.app_inv,
     Category.assoc]
 

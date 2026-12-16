@@ -88,8 +88,8 @@ theorem IsWeaklyAssociatedPrime.of_finsupp {ι : Type*} {p : Ideal R}
       rw [Submodule.mem_annihilator_span_singleton]
       ext j
       by_cases hj : j ∈ c.support
-      · rw [Finsupp.smul_apply, ← Finset.mul_prod_erase _ _ hj, mul_comm, mul_smul, (ha j hj).1,
-          smul_zero, Finsupp.zero_apply]
+      · rw [smul_apply, ← Finset.mul_prod_erase _ _ hj, mul_comm, mul_smul, (ha j hj).1,
+          smul_zero, zero_apply]
       · simp [Finsupp.notMem_support_iff.mp hj]
     obtain ⟨j, hj, hjp⟩ := Ideal.IsPrime.prod_mem_iff.mp (hc.1.2 hprod)
     exact (ha j hj).2 hjp
@@ -369,7 +369,7 @@ theorem Algebra.TensorProduct.map_residueField_ne_zero_of_notMem {k R L : Type*}
     induction G using TensorProduct.inductionOn with
     | tmul r l =>
       simp only [Algebra.TensorProduct.map_tmul, IsScalarTower.coe_toAlgHom', AlgHom.coe_id,
-        id_eq, Bκ, B, Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply,
+        id_eq, Bκ, B, Algebra.TensorProduct.basis_repr_tmul, smul_apply,
         Finsupp.mapRange_apply, smul_eq_mul, map_mul]
       rw [← IsScalarTower.algebraMap_apply]
     | add x y hx hy => simp [hx, hy]
@@ -380,7 +380,7 @@ theorem Algebra.TensorProduct.map_residueField_ne_zero_of_notMem {k R L : Type*}
   rw [Algebra.smul_def]
   refine Q.mul_mem_right _ ?_
   rw [← Ideal.mem_comap, hQ, ← Ideal.algebraMap_residueField_eq_zero, ← hrepr, h0, map_zero,
-    Finsupp.zero_apply]
+    zero_apply]
 
 /-- Let `𝔮 ⊂ R ⊗[k] L` be an ideal lying over the prime `𝔭 ⊂ R` and suppose that
 `κ(𝔭) ⊗[k] L` is a domain. Then every `G ∉ 𝔮` acts injectively on
@@ -493,7 +493,7 @@ theorem IsWeaklyAssociatedPrime.comap_tensorProduct_field {k K R M : Type*} [Fie
   obtain ⟨z, hz⟩ := hq
   have hqp : q.IsPrime := hz.1.1
   set p := q.comap (algebraMap R (R ⊗[k] K))
-  have hpp : p.IsPrime := Ideal.comap_isPrime _ q
+  have hpp : p.IsPrime := Ideal.comap_isPrime q _
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k K
   let L := IntermediateField.adjoin k (Set.range ((↑) : s → K))
   have : Algebra.IsAlgebraic L K := hs.isAlgebraic_field

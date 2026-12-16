@@ -119,11 +119,11 @@ theorem mem_pow_smul_top_of_tmul_basis_mem (b : Module.Basis ι D Omega) (I : Id
     x ∈ (I ^ n • ⊤ : Submodule D M) := by
   classical
   have h1 := map_mem_pow_smul_top_of_mem I
-    ((Finsupp.lapply (M := M) (R := D) i).comp
+    ((FunLike.evalLinearMap D (ι →₀ M) i).comp
       (TensorProduct.equivFinsuppOfBasisRight b).toLinearMap) n h
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.equivFinsuppOfBasisRight_apply_tmul, Module.Basis.repr_self,
-    Finsupp.mapRange_single, Finsupp.lapply_apply, Finsupp.single_eq_same, one_smul] using h1
+    Finsupp.mapRange_single, FunLike.evalLinearMap_apply, Finsupp.single_eq_same, one_smul] using h1
 
 end Coordinate
 

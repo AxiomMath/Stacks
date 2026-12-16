@@ -60,7 +60,7 @@ public theorem trace_restrictScalars_eq_trace_trace_of_basis {ι κ : Type*} [Fi
   simp only [Matrix.diag, LinearMap.toMatrix_apply, Module.Basis.smulTower_apply,
     Module.Basis.smulTower_repr_mk, LinearMap.restrictScalars_apply, LinearMap.map_smul_of_tower,
     Algebra.leftMulMatrix_eq_repr_mul]
-  rw [c.repr.map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [c.repr.map_smul, smul_apply, smul_eq_mul, mul_comm]
 
 /-- **The trace of a linear map after restriction of scalars along a finite free extension.** -/
 public theorem trace_restrictScalars_eq_trace_trace [Module.Free R S] [Module.Finite R S]

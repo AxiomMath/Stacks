@@ -342,7 +342,8 @@ public def chartRestrict (r q : AmbientRing k) (h : r ∣ q) (n : ℕ) :
     intro z hz
     rw [Set.mem_singleton_iff] at hz
     subst hz
-    rw [SetLike.mem_coe, Ideal.mem_comap, map_pow, localizationRestrict_algebraMap]
+    rw [SetLike.mem_coe, Ideal.mem_comap, AlgHom.coe_toRingHom, map_pow,
+      localizationRestrict_algebraMap]
     exact Ideal.mem_span_singleton_self _
 
 /-- Restriction between charts is computed on representatives. -/
@@ -1085,7 +1086,7 @@ private lemma laurent_recurrence_eq_zero (ψ : ℕ → ℕ)
     have hs : (∑ j ∈ Finset.range (n + d + 1),
         AddMonoidAlgebra.single (-(ψ j : ℤ), -(ψ j : ℤ)) (1 : k) * f (n + d - j)).coeff
           (z.1 - ψ n, z.2 - ψ n) = (f d).coeff z := by
-      simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+      simp only [AddMonoidAlgebra.coeff_sum, sum_apply]
       rw [Finset.sum_eq_single n]
       · simp only [Nat.add_sub_cancel_left, AddMonoidAlgebra.coeff_single_mul_apply, one_mul]
         congr 1

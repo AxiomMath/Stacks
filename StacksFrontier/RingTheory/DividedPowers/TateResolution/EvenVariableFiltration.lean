@@ -86,9 +86,9 @@ public def coeffFiltration (S : Type u) (A : Type v) [CommRing S] [Ring A] [Alge
   carrier := {x | ∀ n : ℕ, p < (n : ℤ) → x.coeff n = 0}
   zero_mem' n _ := by simp
   add_mem' {x y} hx hy n hn := by
-    rw [coeff_add, Finsupp.add_apply, hx n hn, hy n hn, add_zero]
+    rw [coeff_add, add_apply, hx n hn, hy n hn, add_zero]
   smul_mem' c x hx n hn := by
-    rw [coeff_smul, Finsupp.smul_apply, hx n hn, smul_zero]
+    rw [coeff_smul, smul_apply, hx n hn, smul_zero]
 
 variable (S : Type u) [CommRing S] [Algebra S A]
 
@@ -156,9 +156,9 @@ variable {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 public def coeffLinearMap (S : Type w) (A : Type v) [CommRing S] [Ring A] [Algebra S A]
     (n : ℕ) : EvenVariableAlgebra A →ₗ[S] A where
   toFun x := x.coeff n
-  map_add' x y := by rw [coeff_add, Finsupp.add_apply]
+  map_add' x y := by rw [coeff_add, add_apply]
   map_smul' c x := by
-    rw [coeff_smul, Finsupp.smul_apply]
+    rw [coeff_smul, smul_apply]
     rfl
 
 /-- `coeffLinearMap S A n` sends `x` to its coefficient of `T⁽ⁿ⁾`. -/

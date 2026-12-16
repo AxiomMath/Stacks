@@ -507,7 +507,7 @@ theorem eq_zero_of_aeval_eq_zero (D : Data 𝒜 3) {x y : A} (hx : x ∈ 𝒜 1)
       refine Finset.sum_congr rfl fun s _ ↦ ?_
       rw [← map_smul, smul_monomial, smul_eq_mul, mul_one])
   ext s
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   by_contra hs
   exact hs (hli ⟨s, hr s (mem_support_iff.2 hs)⟩ (Finset.mem_subtype.2 (mem_support_iff.2 hs)))
 
@@ -626,8 +626,8 @@ theorem exists_weierstrassCurve (D : Data 𝒜 3) {X Y : A} (hX : X ∈ 𝒜 1) 
     ∃ (C : WeierstrassCurve k) (l n : k), l ≠ 0 ∧ n ≠ 0 ∧
       Function.Surjective (MvPolynomial.aeval ![l • X, n • Y, D.Z] :
         MvPolynomial (Fin 3) k →ₐ[k] A) ∧
-      RingHom.ker (MvPolynomial.aeval ![l • X, n • Y, D.Z] :
-        MvPolynomial (Fin 3) k →ₐ[k] A) = Ideal.span {C.toProjective.polynomial} := by
+      RingHom.ker (MvPolynomial.aeval (R := k) ![l • X, n • Y, D.Z] :
+        MvPolynomial (Fin 3) k →+* A) = Ideal.span {C.toProjective.polynomial} := by
   obtain ⟨c, d₁, d₂, d₃, d₄, d₅, hc, hrel⟩ := exists_relation D hX hXo hY hYo
   have hx : c • X ∈ 𝒜 1 := Submodule.smul_mem _ _ hX
   have hxo : D.ord (c • X) = 1 := by rw [D.ord_smul hX hc, hXo]

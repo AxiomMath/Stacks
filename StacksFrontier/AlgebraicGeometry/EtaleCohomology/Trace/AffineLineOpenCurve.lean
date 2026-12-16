@@ -52,7 +52,8 @@ include eW in
 public theorem isCurve_of_isOpenImmersion_affineLine [Nonempty W] [LocallyOfFiniteType fW]
     [QuasiCompact fW] [IsSeparated fW] [SmoothOfRelativeDimension 1 fW] : IsCurve k fW :=
   have := isIntegral_of_isOpenImmersion_affineLine eW
-  { topologicalKrullDim_eq_one := by
+  { toIsIntegral := inferInstance
+    topologicalKrullDim_eq_one := by
       rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW]
       rfl }
 

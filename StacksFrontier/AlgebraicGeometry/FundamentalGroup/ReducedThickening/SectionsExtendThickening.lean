@@ -207,9 +207,9 @@ theorem toSchemeHom_preimage_comp_baseChangeLift_eq {V V' : Neighborhood X Y} (e
     {U : FiniteEtaleOver (Neighborhood.open X Y V).toScheme}
     {s₁ s₂ : (Neighborhood.open X Y V').toScheme ⟶ U.left}
     (h₁ : ((i ∣_ Neighborhood.open X Y V') ≫ s₁) ≫ U.hom
-      = X'.homOfLE (opens_preimage_mono i e.le) ≫ (i ∣_ Neighborhood.open X Y V))
+      = X'.homOfLE (i.preimage_mono e.le) ≫ (i ∣_ Neighborhood.open X Y V))
     (h₂ : ((i ∣_ Neighborhood.open X Y V') ≫ s₂) ≫ U.hom
-      = X'.homOfLE (opens_preimage_mono i e.le) ≫ (i ∣_ Neighborhood.open X Y V))
+      = X'.homOfLE (i.preimage_mono e.le) ≫ (i ∣_ Neighborhood.open X Y V))
     (hs : Neighborhood.toSchemeHom X Y V' ≫ s₁ = Neighborhood.toSchemeHom X Y V' ≫ s₂) :
     Neighborhood.toSchemeHom X' Y' (Neighborhood.preimage hi Y Y' jY hjY hjYt V') ≫
         baseChangeLift U (i ∣_ Neighborhood.open X Y V) h₁
@@ -217,7 +217,7 @@ theorem toSchemeHom_preimage_comp_baseChangeLift_eq {V V' : Neighborhood X Y} (e
         baseChangeLift U (i ∣_ Neighborhood.open X Y V) h₂ := by
   have hcommon : ∀ (s : (Neighborhood.open X Y V').toScheme ⟶ U.left)
       (h : ((i ∣_ Neighborhood.open X Y V') ≫ s) ≫ U.hom
-        = X'.homOfLE (opens_preimage_mono i e.le) ≫ (i ∣_ Neighborhood.open X Y V)),
+        = X'.homOfLE (i.preimage_mono e.le) ≫ (i ∣_ Neighborhood.open X Y V)),
       (Neighborhood.toSchemeHom X' Y' (Neighborhood.preimage hi Y Y' jY hjY hjYt V') ≫
           baseChangeLift U (i ∣_ Neighborhood.open X Y V) h) ≫
           finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U
@@ -262,7 +262,7 @@ theorem sectionsExtendNearSubscheme_eq_of_isThickening
   have hlift : ∀ s : (Neighborhood.open X Y V').toScheme ⟶ U.left,
       s ≫ U.hom = X.homOfLE iVV'.le →
       ((i ∣_ Neighborhood.open X Y V') ≫ s) ≫ U.hom
-        = X'.homOfLE (opens_preimage_mono i iVV'.le) ≫ (i ∣_ Neighborhood.open X Y V) :=
+        = X'.homOfLE (i.preimage_mono iVV'.le) ≫ (i ∣_ Neighborhood.open X Y V) :=
     fun s hsU => (Category.assoc _ _ _).trans
       ((congrArg (fun k => (i ∣_ Neighborhood.open X Y V') ≫ k) hsU).trans
         (morphismRestrict_comp_homOfLE (i := i) iVV'.le))

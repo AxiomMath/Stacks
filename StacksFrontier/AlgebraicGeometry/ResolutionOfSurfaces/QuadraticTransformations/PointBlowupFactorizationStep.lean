@@ -512,10 +512,10 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
   have hIZξ : AlgebraicGeometry.IdealSheafData.stalk (IW.comap π) ξ =
       IsLocalRing.maximalIdeal ((pointBlowUp hw).presheaf.stalk ξ) := by
     rw [hIZ, AlgebraicGeometry.stalk_comap, hstD']
-    let eR := (asIso (g'.stalkMap ξ)).commRingCatIsoToRingEquiv
-    have hmax : ((IsLocalRing.maximalIdeal ((pointBlowUp ha).presheaf.stalk η)).map
-        eR).IsMaximal := Ideal.map_isMaximal_of_equiv eR
-    exact IsLocalRing.eq_maximalIdeal hmax
+    have hbij : Function.Bijective (g'.stalkMap ξ).hom :=
+      (asIso (g'.stalkMap ξ)).commRingCatIsoToRingEquiv.bijective
+    exact IsLocalRing.eq_maximalIdeal
+      ((IsLocalRing.maximalIdeal.isMaximal _).map_bijective _ hbij)
   have hmapJ : (AlgebraicGeometry.IdealSheafData.stalk IW (π ξ)).map (π.stalkMap ξ).hom =
       IsLocalRing.maximalIdeal ((pointBlowUp hw).presheaf.stalk ξ) := by
     rw [← AlgebraicGeometry.stalk_comap]; exact hIZξ

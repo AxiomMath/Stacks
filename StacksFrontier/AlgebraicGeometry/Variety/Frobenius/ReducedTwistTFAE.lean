@@ -92,6 +92,7 @@ theorem isReduced_frobeniusTwist_tfae_of_isVariety
         GeometricallyReduced f,
         ∃ U : X.Opens, (U : Set X).Nonempty ∧ Smooth (U.ι ≫ f)] := by
   intro hS
+  have := ‹IsVariety k f›.toIsIntegral
   have h23 := geometricallyReduced_iff_exists_dense_open_smooth f
   tfae_have 1 ↔ 2 := (geometricallyReduced_iff_isReduced_frobeniusTwist p f).symm
   tfae_have 2 → 3 := fun h ↦ (h23.mp h).imp fun _ ⟨hd, hs⟩ ↦ ⟨hd.nonempty, hs⟩

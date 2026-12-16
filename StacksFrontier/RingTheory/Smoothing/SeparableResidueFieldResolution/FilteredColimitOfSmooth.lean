@@ -234,7 +234,7 @@ private lemma mul_X_pow_mem_parameter_prefix_cancel
   have hji : (j.castLE (Nat.le_of_lt i.isLt)) ≠ i := by
     intro h
     exact (Nat.ne_of_lt j.isLt) (congrArg Fin.val h)
-  simpa [Finsupp.add_apply, Finsupp.single_apply, hji] using hj
+  simpa [add_apply, Finsupp.single_apply, hji] using hj
 
 private lemma parameter_prefix_ann_stable
     {k : Type u} [Field k] {d c : ℕ} (i : Fin d)

@@ -123,7 +123,8 @@ theorem limitSections_colimit [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (W
   let D := W ⋙ Scheme.Etale.forget X ⋙ Over.forget X
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) := fun a =>
     inferInstanceAs (IsAffineHom (W.map a).left)
-  have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), Etale (D.map a) := fun a => etale_left (W.map a)
+  have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), Etale (D.map a) := fun a =>
+    inferInstanceAs (Etale (W.map a).left)
   obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small (Set.range D.obj ∪ {c.pt})
   have hD : ∀ i, B.Contains (D.obj i) := fun i => hB _ (Or.inl ⟨i, rfl⟩)
   have hX : B.Contains c.pt := hB _ (Or.inr rfl)

@@ -165,7 +165,7 @@ public theorem adeleLattice_sup_le (D D' : Place K →₀ ℤ) :
     · exact Finset.sum_eq_zero fun v hv => singleAdele_apply_ne (fun h : w = v => hw (h ▸ hv)) _
   have hT : ∀ w, w ∈ T ↔ D w < D' w := by
     intro w
-    simp only [T, Finsupp.mem_support_iff, Finsupp.coe_sub, Pi.sub_apply, Finsupp.sup_apply]
+    simp only [T, Finsupp.mem_support_iff, FunLike.coe_sub, Pi.sub_apply, Finsupp.sup_apply]
     omega
   have hz' : z ∈ adeleLattice K D' := by
     intro w
@@ -219,7 +219,7 @@ public theorem diag_mul_mem_adeleLattice {E F : Place K →₀ ℤ} {ξ : K}
   · exact absurd h hξ0
   have hle : F ≤ E + F + principalDivisor k K ξ := fun v => by
     have := h v
-    simp only [Finsupp.coe_add, Pi.add_apply, principalDivisor_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, principalDivisor_apply]
     omega
   have := (mul_mem_adeleLattice_iff k hξ0 (D := E + F + principalDivisor k K ξ)).2
     (adeleLattice_mono k hle ha)

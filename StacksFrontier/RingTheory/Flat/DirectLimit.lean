@@ -261,13 +261,13 @@ theorem flat_of_forall_flat
     intro b c
     ext j
     simp only [hup_def, Finsupp.mapRange_apply,
-      Finsupp.smul_apply, smul_eq_mul, map_mul]
+      smul_apply, smul_eq_mul, map_mul]
   have hsmul_upk : ∀ (b : G i) (d : Fin k →₀ G i),
       upk (b • d) = structHom G φ i b • upk d := by
     intro b d
     ext t
     simp only [hupk_def, Finsupp.mapRange_apply,
-      Finsupp.smul_apply, smul_eq_mul, map_mul]
+      smul_apply, smul_eq_mul, map_mul]
   have ha_mapRange : ∀ c : Fin l →₀ G i, a (up c) = upk (a' c) := by
     have hsingle : ∀ (j : Fin l) (b : G i),
         a (up (Finsupp.single j b)) = upk (a' (Finsupp.single j b)) := by

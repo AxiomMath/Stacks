@@ -130,7 +130,7 @@ theorem valuation_aeval_le_one {π : L} (hπ : v.valuation L π ≤ 1) (p : k[X]
     rcases eq_or_ne c 0 with rfl | hc
     · simp
     · rw [v.valuation_algebraMap_of_ne_zero hc, one_mul]
-      exact pow_le_one' hπ n
+      exact pow_le_one hπ n
 
 /-- If `k` maps onto the residue field of `v`, every `v`-integral element of `L` is congruent to an
 element of `k` modulo the maximal ideal of the valuation ring. -/

@@ -184,8 +184,7 @@ theorem Ring.DirectLimit.exists_ringHom_baseChange_right {B : Type*} [CommRing B
     rw [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.includeRight_apply,
       Algebra.TensorProduct.map_tmul]
     rfl
-  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, he,
-      Ring.DirectLimit.map_apply_of]
+  · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, he, Ring.DirectLimit.map_apply_of]
     rfl
 
 /-- An identification `B ≃ colimᵢ G i` yields a ring map `K ⊗[A] B → colimᵢ (K ⊗[A] G i)`
@@ -481,7 +480,7 @@ theorem Ideal.nonempty_fiber_residue_algEquiv {A : Type u} {B : Type v} [CommRin
       exact nonZeroDivisors.ne_zero hd
     rw [← hxd, div_eq_mul_inv]
     exact R.mul_mem (hQmem x) (Subring.inv_mem_of_isField hfield (hQmem d) hadne)
-  have hkerΦ : RingHom.ker Φ = P.asIdeal := hker.symm
+  have hkerΦ : RingHom.ker (RingHomClass.toRingHom Φ) = P.asIdeal := hker.symm
   exact ⟨hkerΦ ▸ Ideal.quotientKerAlgEquivOfSurjective (f := Φ) hsurjA⟩
 
 /-- The fiber `κ(p) ⊗[A] B` of a Noetherian `A`-algebra `B` at a prime `p` is Noetherian. -/

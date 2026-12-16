@@ -262,7 +262,7 @@ theorem isPowAnnihilated_baseChangeDirectImage (k : ℕ)
       (chartSectionsIdeal B S hS X (pullbackIdealSubsheaf B S hS f hf 𝓙)
         ((smallBaseChange B S hS f hf).obj V)).comap (chartIdealPullbackHom B S hS f hf V) :=
     fun a ha => chartIdealPullbackHom_mem_pullbackIdealSubsheaf B S hS f hf 𝓙 V ha
-  exact ((pow_le_pow_left' hle k).trans (Ideal.le_comap_pow _ k)) hr
+  exact ((pow_le_pow_left hle k).trans (Ideal.le_comap_pow _ k)) hr
 
 /-- **`𝓙 ^ k f_*𝓕` dies in `f_*(𝓕/(f⁻¹𝓙 𝒪_X) ^ k 𝓕)`.** -/
 theorem idealPowerMultiple_ι_comp_pushforward_map_π (k : ℕ)

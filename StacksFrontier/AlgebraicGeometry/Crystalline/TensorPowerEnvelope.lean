@@ -1480,8 +1480,7 @@ public theorem tensorEnvelopeDPEquiv_structureMap (n : ℕ) (a : s.A) :
           (tensorPowerPresentation s f n)).structureMap.toRingHom a) =
       (differenceEnvelope s f n).algebraMap.toRingHom
         (MvPolynomial.C (algebraMap s.A (MvPolynomial ι s.A) a)) by
-    simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom] using hstruct.trans hbase.symm,
+    simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hstruct.trans hbase.symm,
     (addVariablesEquiv_spec s f n).2.2.1,
     show (polynomialDividedPowerEnvelope s f).algebraMap.toRingHom
         (algebraMap s.A (MvPolynomial ι s.A) a) =
@@ -1711,7 +1710,7 @@ private theorem coprojectionDifference_mem_envelopeIdeal (n : ℕ) (q : ι × Fi
   have h := (tensorEnvelopeDPEquiv_symm_isDPMorphism s f n).ideal_comp
     (Ideal.mem_map_of_mem _
       (variable_mem_polynomialIdeal (polynomialDividedPowerEnvelope s f).object q))
-  simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h
+  simp only [RingEquiv.coe_toRingHom] at h
   rwa [← tensorEnvelopeDPEquiv_coprojectionDifference s f n q, RingEquiv.symm_apply_apply] at h
 
 private theorem dpCoefficients_dividedPowerPolynomialVariableMonomial {R S : Type*}
@@ -1737,7 +1736,7 @@ private theorem tensorPowerCoprojectionEquiv_dpow (n : ℕ) (q : ι × Fin n) (k
           (pAdicCompletedDividedPowerEnvelope s f hf) q k) := by
   have h := (tensorEnvelopeDPEquiv_isDPMorphism s f n).dpow_comp (n := k) _
     (coprojectionDifference_mem_envelopeIdeal s f n q)
-  simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h
+  simp only [RingEquiv.coe_toRingHom] at h
   rw [tensorEnvelopeDPEquiv_coprojectionDifference,
     setIndexedDividedPowerPolynomialDividedPowers_dpow_variable] at h
   rw [tensorPowerCoprojectionEquiv_algebraMap, ← h,
@@ -1879,11 +1878,11 @@ public theorem existsUnique_ringEquiv_pAdicCompletedDividedPowerPolynomial_dpow 
   have h : e.symm.toRingHom = (tensorPowerCoprojectionEquiv s f hf n).symm.toRingHom := by
     apply pAdicCompletedDividedPowerPolynomial_ringHom_ext s f hf n
     · intro y
-      simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+      simp only [RingEquiv.coe_toRingHom]
       rw [e.symm_apply_eq.mpr (hD y).symm, (RingEquiv.symm_apply_eq _).mpr
         (tensorPowerCoprojectionEquiv_pAdicCompletedCoprojection s f hf n y).symm]
     · intro q k
-      simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+      simp only [RingEquiv.coe_toRingHom]
       rw [e.symm_apply_eq.mpr (hξ q k).symm, (RingEquiv.symm_apply_eq _).mpr
         (tensorPowerCoprojectionEquiv_dpow s f hf n q k).symm]
   have h' : e.symm = (tensorPowerCoprojectionEquiv s f hf n).symm :=

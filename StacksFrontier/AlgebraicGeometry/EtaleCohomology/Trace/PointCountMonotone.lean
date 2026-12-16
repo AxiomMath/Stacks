@@ -70,6 +70,7 @@ theorem infinite_closedPoints_of_isCurve [IsCurve k f] : (closedPoints X).Infini
   have huniv : closedPoints X = Set.univ := by
     have := closure_closedPoints (X := X)
     rwa [hclosed.closure_eq] at this
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   have hη : IsClosed ({genericPoint X} : Set X) :=
     (huniv ▸ Set.mem_univ _ : genericPoint X ∈ closedPoints X)
   have hsub : Subsingleton X := by

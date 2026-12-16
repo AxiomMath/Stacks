@@ -60,7 +60,7 @@ lemma smallPolynomialAugmentationIdeal_eq_comap
       Ideal.comap (smallPolynomialQuotientAlgEquiv A B κ X)
         (MvPolynomial.augmentationIdeal (smallSitePoint A B κ X)) := by
   ext x
-  rw [mem_smallPolynomialAugmentationIdeal, Ideal.mem_comap,
+  rw [mem_smallPolynomialAugmentationIdeal, Ideal.mem_comap, RingHom.coe_coe,
     MvPolynomial.mem_augmentationIdeal, smallPolynomialQuotientAug_apply]
 
 /-- The identification `Ō(U) = B[S]` carries the augmentation ideal onto the augmentation ideal
@@ -104,7 +104,8 @@ lemma map_smallPolynomialAugmentationIdealPowSubmodule (n : ℕ)
   refine le_antisymm ?_ fun y hy => ?_
   · rintro _ ⟨x, hx, rfl⟩
     have hx' : x ∈ smallPolynomialAugmentationIdeal A B κ X ^ n := hx
-    have := Ideal.mem_map_of_mem (smallPolynomialQuotientAlgEquiv A B κ X) hx'
+    have := Ideal.mem_map_of_mem
+      (RingHomClass.toRingHom (smallPolynomialQuotientAlgEquiv A B κ X)) hx'
     rwa [map_smallPolynomialAugmentationIdeal_pow] at this
   · refine ⟨(smallPolynomialQuotientAlgEquiv A B κ X).symm y, ?_, by simp⟩
     have hy' : y ∈ MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n := hy

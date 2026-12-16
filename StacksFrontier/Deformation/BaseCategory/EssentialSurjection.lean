@@ -126,7 +126,8 @@ private theorem exists_maximalIdeal_lift_of_idealQuotientMap_surjective
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
   have hdiff : f.hom b - a ∈ QA := Ideal.Quotient.eq.mp hx
   refine ⟨b, ?_, hdiff⟩
-  rw [← comap_maximalIdeal_eq f, Ideal.mem_comap, ← sub_add_cancel (f.hom b) a]
+  rw [← comap_maximalIdeal_eq f, Ideal.mem_comap, AlgHom.coe_toRingHom,
+    ← sub_add_cancel (f.hom b) a]
   exact add_mem (hA hdiff) ha
 
 /-- Surjectivity of the morphism induced on the relative cotangent quotients implies

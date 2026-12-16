@@ -354,7 +354,7 @@ public def grade (𝒜 : ℕ → Submodule R A) (d m : ℕ) :
   zero_mem' := by intro n; simp
   add_mem' := by
     intro x y hx hy n
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, _root_.add_apply]
     split_ifs with h
     · have hxn : x.coeff n ∈ 𝒜 (m - n * d) := by simpa [h] using hx n
       have hyn : y.coeff n ∈ 𝒜 (m - n * d) := by simpa [h] using hy n
@@ -364,7 +364,7 @@ public def grade (𝒜 : ℕ → Submodule R A) (d m : ℕ) :
       simp [hxn, hyn]
   smul_mem' := by
     intro r x hx n
-    rw [coeff_smul, Finsupp.smul_apply]
+    rw [coeff_smul, _root_.smul_apply]
     split_ifs with h
     · have hxn : x.coeff n ∈ 𝒜 (m - n * d) := by simpa [h] using hx n
       exact Submodule.smul_mem _ r hxn

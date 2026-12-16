@@ -128,12 +128,6 @@ public theorem pushforwardComp_hom_app_eq_id (f : X ⟶ X') (g : X' ⟶ Y) (N : 
       𝟙 ((Scheme.Modules.pushforward (f ≫ g)).obj N) :=
   Scheme.Modules.hom_ext _ _ fun _ => rfl
 
-/-- The congruence isomorphism of the pushforward at a reflexive equality is the identity. -/
-public theorem pushforwardCongr_refl_hom_app (f : X ⟶ X') (hf : f = f) (M : X.Modules) :
-    (Scheme.Modules.pushforwardCongr hf).hom.app M = 𝟙 _ :=
-  Scheme.Modules.hom_ext _ _ fun U =>
-    (Scheme.Modules.pushforwardCongr_hom_app_app hf U).trans (presheaf_map_eqToHom_self M _)
-
 /-- The pushforward along a composite, on a morphism, is the two pushforwards in turn. -/
 public theorem pushforward_comp_map (α : X ⟶ X') (β : X' ⟶ Y) {A B : X.Modules} (ξ : A ⟶ B) :
     (Scheme.Modules.pushforward (α ≫ β)).map ξ
@@ -277,7 +271,8 @@ public theorem comp_of_transpose_cocycle (cY : Y ⟶ Z) (cX' : X' ⟶ Z) (cX : X
       (Scheme.Modules.pushforward cY).map Θγ ≫ pushforwardCompCongr γ cY hc N := by
   subst hγ hβ hα hcoc
   have hid : ∀ U : Z.Opens, ((Scheme.Modules.pushforwardCongr hc).hom.app N).app U = 𝟙 _ :=
-    fun U => congrArg (·.app U) (pushforwardCongr_refl_hom_app _ hc N)
+    fun U => congrArg (Scheme.Modules.Hom.app · U) (NatTrans.congr_app
+      (congrArg Iso.hom (Scheme.Modules.pushforwardCongr_refl ((α ≫ β) ≫ cY))) N)
   simp only [pushforwardCompCongr, Functor.map_comp, Category.assoc]
   ext V x
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,

@@ -190,7 +190,7 @@ omit [LocallyOfFiniteType (X ↘ Spec (.of k))] in
 theorem isCurve_componentStructure [IsProper (X ↘ Spec (.of k))] (hequi : Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (Z : irreducibleComponents X) :
     IsCurve k (componentStructure (k := k) Z) :=
-  { toIsVariety := {}
+  { toIsVariety := { toIsIntegral := inferInstance }
     topologicalKrullDim_eq_one := topologicalKrullDim_reducedComponent_eq_one k hequi hdim Z }
 
 /-- **If a component is the whole curve, the genus of the curve is at most the genus of the

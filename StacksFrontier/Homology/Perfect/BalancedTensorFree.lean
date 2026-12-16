@@ -113,7 +113,7 @@ theorem balancedTensorFreeCoord_balanced (M : ModuleCat.{v} Λ) (n : N) (a : Λ)
     balancedTensorFreeCoord b M (MulOpposite.op a • n) m =
       balancedTensorFreeCoord b M n (a • m) := by
   funext i
-  simp only [balancedTensorFreeCoord_apply, map_smul, Finsupp.smul_apply, smul_eq_mul,
+  simp only [balancedTensorFreeCoord_apply, map_smul, smul_apply, smul_eq_mul,
     MulOpposite.unop_mul, MulOpposite.unop_op, mul_smul]
 
 /-- The comparison `N ⊗_Λ M ⟶ (ι → M)`, `n ⊗ m ↦ (bᵢ*(n) m)ᵢ`. -/

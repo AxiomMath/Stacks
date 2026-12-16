@@ -162,7 +162,7 @@ public lemma ord_quotient_eq_length {R : Type*} [CommRing R] (x : R) (I : Ideal 
       Module.length R (R ⧸ (Ideal.span {x} ⊔ I)) := by
   unfold Ring.ord
   rw [← Module.length_eq_of_surjective (S := R) Ideal.Quotient.mk_surjective]
-  have he : Ideal.map (Ideal.Quotient.mkₐ R I) (Ideal.span {x}) =
+  have he : Ideal.map (Ideal.Quotient.mk I) (Ideal.span {x}) =
       Ideal.span {Ideal.Quotient.mk I x} := by simp [Ideal.map_span]
   rw [← he, (DoubleQuot.quotQuotEquivQuotSupₐ R I (Ideal.span {x})).toLinearEquiv.length_eq]
   exact (Submodule.quotEquivOfEq _ _ (sup_comm I (Ideal.span {x}))).length_eq

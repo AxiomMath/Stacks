@@ -126,8 +126,6 @@ theorem isZero_sections_pullback_twistMinusOneSum (hn : 2 ≤ n) (d : ℤ)
         ((Scheme.Modules.pullback (zeroScheme (𝐏)
           (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
             (twistMinusOneSum k n))) := by
-  have := AlgebraicGeometry.pullback_additive (zeroScheme (𝐏)
-    (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι
   let G : SheafOfModules.{u}
       (Stacks.AlgebraicGeometry.ProjTrivialization.projRingSheaf (polyGrading k n)) ⥤
         ModuleCat.{u} _ :=

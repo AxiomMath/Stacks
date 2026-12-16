@@ -72,7 +72,7 @@ private theorem toRationalMap_injective
   change X.left.homOfLE hUl ≫ pf.hom = X.left.homOfLE hUr ≫ pg.hom at hEq
   have key (h : X.left ⟶ Y.left) (hU : U ≤ h.toPartialMap.domain) :
       U.ι ≫ h = X.left.homOfLE hU ≫ h.toPartialMap.hom := by
-    simp [Scheme.Hom.toPartialMap, Scheme.topIso_hom, ← Scheme.homOfLE_ι X.left hU]
+    exact (Scheme.homOfLE_ι_assoc X.left hU h).symm
   have hfgU : U.ι ≫ f.left = U.ι ≫ g.left :=
     (key f.left hUl).trans (hEq.trans (key g.left hUr).symm)
   exact eq_of_isSchemeTheoreticallyDense f g U (((dense_open_tfae U).out 1 3).mp hU) hfgU
@@ -91,6 +91,7 @@ private theorem Scheme.RationalMap.domain_eq_top_of_isCurve
   let p : X.left.PartialMap Y.left := r.toPartialMap
   have hpOver : p.IsOver X.hom Y.hom := inferInstance
   have hpDense : Dense (p.domain : Set X.left) := p.dense_domain
+  have := (‹IsCurve k X.hom›).toIsVariety.toIsIntegral
   obtain ⟨x₀, hx₀⟩ := hpDense.nonempty
   have hgeneric : genericPoint X.left ∈ p.domain :=
     (genericPoint_spec X.left).mem_open_set_iff p.domain.is_open' |>.mpr

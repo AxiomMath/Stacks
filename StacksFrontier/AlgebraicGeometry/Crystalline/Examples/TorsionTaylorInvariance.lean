@@ -219,8 +219,7 @@ theorem envelopeDelta_envelopeTau (i : Fin 2) :
   simp only at hcoord
   change b.repr (dividedPowerDifferential (A := ℤ_[p]) (envelope p).object.dividedPowers
       (envelopeTau p)) i = _ at hcoord
-  rw [dividedPowerDifferential_envelopeTau, map_zero, Finsupp.zero_apply, map_sum,
-    Finsupp.finsetSum_apply] at hcoord
+  rw [dividedPowerDifferential_envelopeTau, map_zero, zero_apply, map_sum, sum_apply] at hcoord
   have key : ∀ x : Fin 2, b.repr ((DPMorphism.id (envelope p).object.dividedPowers)
         ((envelopeDelta (envelope p) x) (envelopeTau p)) •
       universalDividedPowerDerivation.toDerivation
@@ -230,7 +229,7 @@ theorem envelopeDelta_envelopeTau (i : Fin 2) :
     have hbx : universalDividedPowerDerivation.toDerivation
         ((DPMorphism.id (envelope p).object.dividedPowers) (envelopeCoord (envelope p) x)) =
         b x := (envelopeDifferentialsBasis_apply (envelope p) x).symm
-    rw [hbx, LinearEquiv.map_smul, b.repr_self, Finsupp.smul_apply, Finsupp.single_apply]
+    rw [hbx, LinearEquiv.map_smul, smul_apply, b.repr_self_apply]
     split_ifs <;> simp [smul_eq_mul]
     rfl
   simp_rw [key, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hcoord

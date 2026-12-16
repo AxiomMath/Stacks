@@ -636,7 +636,7 @@ theorem conormalResLE_liftDiffDerivation_spec_chart [LocallyOfFinitePresentation
       (i ∣_ T'.basicOpen c) ≫ b = (i ⁻¹ᵁ T'.basicOpen c).ι ≫ a →
         (i ∣_ T'.basicOpen c') ≫ (T'.homOfLE hcc' ≫ b) = (i ⁻¹ᵁ T'.basicOpen c').ι ≫ a :=
     fun b hba ↦ by
-      rw [← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hba, ← Category.assoc,
+      rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba, ← Category.assoc,
         Scheme.homOfLE_ι]
   have hbW : ∀ (b : ((T'.basicOpen c : T'.Opens) : Scheme.{u}) ⟶ X) (W' : X.Opens),
       (⊤ : ((T'.basicOpen c : T'.Opens) : Scheme.{u}).Opens) ≤ b ⁻¹ᵁ W' →

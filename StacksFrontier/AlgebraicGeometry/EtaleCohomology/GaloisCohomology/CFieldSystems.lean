@@ -135,12 +135,12 @@ theorem of_module_finite (K L : Type*) [Field K] [Field L] [Algebra K L] [Module
     rw [hG, MvPolynomial.coeff_sum]
     by_cases hμ : μ ∈ (F p.1).support
     · rw [Finset.sum_eq_single_of_mem μ hμ fun c _ hc => by
-        simp [MvPolynomial.coeff_monomial, hc]]
+        simp [MvPolynomial.coeff_monomial, hc.symm]]
       simp
     · rw [Finset.sum_eq_zero fun c hc => by
         have hcμ : c ≠ μ := fun hcm => hμ (hcm ▸ hc)
-        simp [MvPolynomial.coeff_monomial, hcμ]]
-      rw [MvPolynomial.notMem_support_iff.mp hμ, map_zero, Finsupp.zero_apply]
+        simp [MvPolynomial.coeff_monomial, hcμ.symm]]
+      rw [MvPolynomial.notMem_support_iff.mp hμ, map_zero, zero_apply]
   have hdecomp : ∀ i, F i = ∑ j, MvPolynomial.C (e j) *
       MvPolynomial.map (algebraMap K L) (G (i, j)) := by
     intro i

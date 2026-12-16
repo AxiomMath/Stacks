@@ -659,8 +659,8 @@ private theorem conormalInjective_of_hasProjectiveDimensionLT_diagonal
       exact hx⟩
   let νq : Q →ₐ[A] B := presentationMultiplication A B P
   have hνq : Function.Surjective νq := hμq.comp hfQ
-  let I : Ideal Q := RingHom.ker fQ
-  let J : Ideal Q := RingHom.ker νq
+  let I : Ideal Q := RingHom.ker (fQ : Q →+* Tq)
+  let J : Ideal Q := RingHom.ker (νq : Q →+* B)
   have hIJ : I ≤ J := diagonalIdeal_le_multiplicationIdeal A B P
   let : Algebra Q Tq := fQ.toRingHom.toAlgebra
   let : Algebra Q B := νq.toRingHom.toAlgebra
@@ -725,7 +725,7 @@ private theorem conormalInjective_of_hasProjectiveDimensionLT_diagonal
   have : IsNoetherianRing R := Algebra.EssFiniteType.isNoetherianRing A R
   have : IsNoetherianRing Q := IsLocalization.isNoetherianRing m.primeCompl Q inferInstance
   exact StacksDraft.Rodicio.injective_mapQ_maximalIdeal_of_finite_projectiveDimension
-    I J (RingHom.ker_ne_top fQ.toRingHom) (RingHom.ker_ne_top νq.toRingHom) hIJ hTor
+    I J (RingHom.ker_ne_top (fQ : Q →+* Tq)) (RingHom.ker_ne_top (νq : Q →+* B)) hIJ hTor
 
 /-- **The relation `1 ⊗ k - k ⊗ 1` is already in `𝔪 I`.** This is Rodicio's injectivity
 transported to the element the source's argument tests: the relation lies in `𝔪 J` because `dk`

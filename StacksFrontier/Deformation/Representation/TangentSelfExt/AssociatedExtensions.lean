@@ -73,10 +73,10 @@ theorem dualNumber_baseChange_eq_zero_iff
     g x = 0 ↔ (DualNumber.eps : DualNumber k) • x = 0 := by
   have hc : g x = 0 ↔ ∀ i, (b.repr x i).fst = 0 := by
     rw [← (hg.basis b).repr.map_eq_zero_iff]
-    simp only [Finsupp.ext_iff, Finsupp.zero_apply, hg.basis_repr_comp_apply, hmap]
+    simp only [Finsupp.ext_iff, zero_apply, hg.basis_repr_comp_apply, hmap]
   rw [hc, ← b.repr.map_eq_zero_iff]
-  simp only [map_smul, Finsupp.ext_iff, Finsupp.coe_smul, Pi.smul_apply,
-    Finsupp.zero_apply, smul_eq_mul]
+  simp only [map_smul, Finsupp.ext_iff, FunLike.coe_smul, Pi.smul_apply,
+    zero_apply, smul_eq_mul]
   constructor
   · intro h i
     apply TrivSqZeroExt.ext <;>
@@ -105,11 +105,11 @@ theorem dualNumber_eps_exact
     intro i
     have h := congrArg (fun y ↦ (b.repr y i).snd) hx
     have hi : (b.repr x i).fst = 0 := by
-      simpa only [map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
+      simpa only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
         dualNumber_snd_mul, DualNumber.fst_eps, DualNumber.snd_eps,
-        zero_mul, one_mul, zero_add, map_zero, Finsupp.zero_apply,
+        zero_mul, one_mul, zero_add, map_zero, zero_apply,
         TrivSqZeroExt.snd_zero] using h
-    simp only [map_smul, LinearEquiv.apply_symm_apply, Finsupp.coe_smul,
+    simp only [map_smul, LinearEquiv.apply_symm_apply, FunLike.coe_smul,
       Pi.smul_apply, smul_eq_mul]
     apply TrivSqZeroExt.ext <;>
       simp only [z, TrivSqZeroExt.fst_mul, dualNumber_snd_mul,

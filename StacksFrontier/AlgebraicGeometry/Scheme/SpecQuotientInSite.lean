@@ -53,11 +53,6 @@ noncomputable abbrev specQuotientMk {R : CommRingCat.{u}} (I : Ideal R) :
     Spec (.of (R ⧸ I)) ⟶ Spec R :=
   Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
 
-/-- The morphism `\Spec(R/I) ⟶ \Spec R` induced by the quotient map is a closed immersion. -/
-instance isClosedImmersion_specQuotientMk {R : CommRingCat.{u}} (I : Ideal R) :
-    IsClosedImmersion (specQuotientMk I) :=
-  IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-
 /-- **The spectrum of a quotient of a ring whose spectrum lies in a big fppf site lies in that
 site.** -/
 theorem BigFppfSite.contains_specQuotient (B : BigFppfSite.{u}) {R : CommRingCat.{u}}

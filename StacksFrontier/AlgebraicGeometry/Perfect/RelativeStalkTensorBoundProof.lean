@@ -91,12 +91,6 @@ def canonicalTensorQIsoOfKFlatRight (X P : CochainComplex (ModuleCat.{u} A) ℤ)
     (canonicalDerivedTensorProduct A).comparison X' P hX' hP ≪≫
     @asIso _ _ _ _ (DerivedCategory.Q.map (q ▷ P)) h₂
 
-/-- Restriction of scalars along a ring homomorphism is additive. -/
-local instance (priority := 10000) additive_restrictScalars_stalkTensor
-    {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨fun {_ _} {_ _} => rfl⟩
-
 /-- Restriction of scalars along a ring homomorphism preserves finite limits. -/
 local instance (priority := 10000) preservesFiniteLimits_restrictScalars_stalkTensor
     {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :

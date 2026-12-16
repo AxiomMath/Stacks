@@ -93,8 +93,7 @@ theorem coordTensor_smul {ι : Type*} [Fintype ι] (e : Module.Basis ι A B) (i 
     simp only [coordTensor_tmul, smul_smul, ← Finset.sum_smul]
     congr 1
     conv_lhs => rw [← e.sum_repr b, Finset.mul_sum]
-    simp only [mul_smul_comm, map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
-      Finsupp.smul_apply, smul_eq_mul]
+    simp only [mul_smul_comm, map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   | add s t hs ht =>
     rw [smul_add, map_add, hs, ht, ← Finset.sum_add_distrib]
@@ -194,8 +193,8 @@ theorem IsFormsTrace.degreeOneD_of_isNiceElement {ι : Type*} [Finite ι]
     simp only [map_add, map_smul, Finset.sum_add_distrib]
     congr 1
     change ∑ j, coordTensor A B e i (e j ⊗ₜ (h ^ N • D ℤ A (c j))) = _
-    simp only [coordTensor_tmul, e.repr_self, Finsupp.single_apply, ite_smul, one_smul,
-      zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    simp only [coordTensor_tmul, e.repr_self_apply, ite_smul, one_smul, zero_smul,
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   -- the Leibniz rule for `x eᵢ`
   have keyB : ∀ (x : B) (i : ι), π i (lam (x * e i)) =
       ∑ j, e.repr (x * e j) i • π j (lam (e i)) + π i (e i • lam x) := by

@@ -127,10 +127,10 @@ theorem IsRelativeGlobalCompleteIntersection.isGlobalCompleteIntersectionOver_fi
         (Ideal.quotientKerAlgEquivOfSurjective hsurj)
     have heq : ∀ x : MvPolynomial (Fin n) R,
         MvPolynomial.algebraTensorAlgEquiv R κ
-            (Algebra.TensorProduct.includeRight (R := R) (A := κ) x) =
+            (Algebra.TensorProduct.includeRightRingHom (R := R) (A := κ) x) =
           MvPolynomial.map (algebraMap R κ) x := by
       intro x
-      rw [Algebra.TensorProduct.includeRight_apply,
+      rw [Algebra.TensorProduct.includeRightRingHom_apply,
         ← MvPolynomial.algebraTensorAlgEquiv_symm_map (σ := Fin n) R κ x,
         AlgEquiv.apply_symm_apply]
     have hJ : Ideal.span (Set.range f') =
@@ -138,19 +138,19 @@ theorem IsRelativeGlobalCompleteIntersection.isGlobalCompleteIntersectionOver_fi
           (MvPolynomial.algebraTensorAlgEquiv (σ := Fin n) R κ :
             TensorProduct R κ (MvPolynomial (Fin n) R) →+* MvPolynomial (Fin n) κ)
           (Ideal.map
-            (Algebra.TensorProduct.includeRight (R := R) (A := κ)
+            (Algebra.TensorProduct.includeRightRingHom (R := R) (A := κ)
               (B := MvPolynomial (Fin n) R)) (Ideal.span (Set.range f))) := by
       rw [Ideal.map_span, Ideal.map_span, ← Set.image_comp, ← Set.range_comp]
       exact congrArg Ideal.span (congrArg Set.range (funext fun i ↦ (heq (f i)).symm))
     let e1 : TensorProduct R κ (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range f)) ≃ₐ[κ]
         (TensorProduct R κ (MvPolynomial (Fin n) R)) ⧸
-          Ideal.map (Algebra.TensorProduct.includeRight (R := R) (A := κ)
+          Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := R) (A := κ)
             (B := MvPolynomial (Fin n) R)) (Ideal.span (Set.range f)) :=
       Algebra.TensorProduct.tensorQuotientEquiv κ (MvPolynomial (Fin n) R) κ
         (Ideal.span (Set.range f))
     let e2 : (MvPolynomial (Fin n) κ ⧸ Ideal.span (Set.range f')) ≃ₐ[κ]
         (TensorProduct R κ (MvPolynomial (Fin n) R)) ⧸
-          Ideal.map (Algebra.TensorProduct.includeRight (R := R) (A := κ)
+          Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := R) (A := κ)
             (B := MvPolynomial (Fin n) R)) (Ideal.span (Set.range f)) :=
       (Ideal.quotientEquivAlg _ (Ideal.span (Set.range f'))
         (MvPolynomial.algebraTensorAlgEquiv R κ) hJ).symm

@@ -291,7 +291,7 @@ private lemma isAssociatedPrimeStacks_iff_comap
     rfl
   · rintro ⟨hp, n, hn⟩
     have hp' : p.IsPrime := by
-      have h := Ideal.comap_isPrime e.symm.toRingHom (p.comap e.toRingHom)
+      have h := Ideal.comap_isPrime (p.comap e.toRingHom) e.symm.toRingHom
       have he : (p.comap e.toRingHom).comap e.symm.toRingHom = p := by
         ext r
         change e (e.symm r) ∈ p ↔ r ∈ p

@@ -123,8 +123,8 @@ private theorem exists_isMaximal_ker {k : Type u} {A : Type u} {L : Type u} [Fie
     ∃ M : Ideal A, M.IsMaximal ∧ (∀ x : A, x ∈ M ↔ φ x = 0) ∧
       Module.Finite k (A ⧸ M) ∧ Algebra.IsSeparable k (A ⧸ M) ∧
       Module.finrank k (A ⧸ M) = Module.finrank k L := by
-  have e : (A ⧸ RingHom.ker φ) ≃ₐ[k] L := Ideal.quotientKerAlgEquivOfSurjective hsurj
-  exact ⟨RingHom.ker φ, Ideal.Quotient.maximal_of_isField _
+  have e : (A ⧸ RingHom.ker (φ : A →+* L)) ≃ₐ[k] L := Ideal.quotientKerAlgEquivOfSurjective hsurj
+  exact ⟨RingHom.ker (φ : A →+* L), Ideal.Quotient.maximal_of_isField _
       (MulEquiv.isField (Field.toIsField L) e.toRingEquiv.toMulEquiv),
     fun _ => RingHom.mem_ker, Module.Finite.equiv e.symm.toLinearEquiv,
     AlgEquiv.Algebra.isSeparable e.symm, e.toLinearEquiv.finrank_eq⟩
@@ -139,14 +139,14 @@ private theorem exists_isMaximal_comap {k : Type u} {A B : Type u} [Field k] [Co
       Module.finrank k (B ⧸ M') ≤ d) :
     ∃ M : Ideal A, M.IsMaximal ∧ x ∈ M ∧ y ∉ M ∧ Module.Finite k (A ⧸ M) ∧
       Algebra.IsSeparable k (A ⧸ M) ∧ Module.finrank k (A ⧸ M) ≤ d := by
-  obtain ⟨M', hM', hx', hy', hfin, hsep, hrank⟩ := H (Ideal.comap E.symm.toAlgHom p)
+  obtain ⟨M', hM', hx', hy', hfin, hsep, hrank⟩ := H (Ideal.comap (E.symm : B →+* A) p)
     (Ideal.comap_isPrime _ _) (by simpa using hx) (by simpa using hy)
   have _ := hfin
   have _ := hsep
-  have hsurj : Function.Surjective E.toAlgHom := E.surjective
-  have hq : (A ⧸ Ideal.comap E.toAlgHom M') ≃ₐ[k] B ⧸ M' :=
+  have hsurj : Function.Surjective (E : A →+* B) := E.surjective
+  have hq : (A ⧸ Ideal.comap (E : A →+* B) M') ≃ₐ[k] B ⧸ M' :=
     Ideal.quotientEquivAlg _ M' E (Ideal.map_comap_of_surjective _ hsurj M').symm
-  exact ⟨Ideal.comap E.toAlgHom M', Ideal.comap_isMaximal_of_surjective _ hsurj, hx', hy',
+  exact ⟨Ideal.comap (E : A →+* B) M', Ideal.comap_isMaximal_of_surjective _ hsurj, hx', hy',
     Module.Finite.equiv hq.symm.toLinearEquiv, AlgEquiv.Algebra.isSeparable hq.symm,
     (le_of_eq hq.toLinearEquiv.finrank_eq).trans hrank⟩
 

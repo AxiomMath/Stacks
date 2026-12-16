@@ -38,10 +38,11 @@ element of the kernel of `φ` is nilpotent. -/
 theorem isNilpotent_of_mem_ker_of_isNilpotent_comp {R : Type*} [CommRing R] [Algebra k R]
     (φ : R ⊗[k] k' →ₐ[k] k')
     (hφ : ∀ a : R, φ (algebraMap R (R ⊗[k] k') a) = 0 → IsNilpotent a)
-    {x : R ⊗[k] k'} (hx : x ∈ RingHom.ker φ) : IsNilpotent x := by
+    {x : R ⊗[k] k'} (hx : x ∈ RingHom.ker (φ : R ⊗[k] k' →+* k')) : IsNilpotent x := by
+  rw [RingHom.mem_ker, RingHom.coe_coe] at hx
   obtain ⟨n, hn, a, ha⟩ := IsPurelyInseparable.exists_pow_mem_range_tensorProduct (R := R) x
   have h0 : φ (algebraMap R (R ⊗[k] k') a) = 0 := by
-    rw [ha, map_pow, RingHom.mem_ker.mp hx, zero_pow hn.ne']
+    rw [ha, map_pow, hx, zero_pow hn.ne']
   obtain ⟨m, hm⟩ := (hφ a h0).map (algebraMap R (R ⊗[k] k'))
   exact ⟨n * m, by rw [pow_mul, ← ha]; exact hm⟩
 
@@ -49,7 +50,8 @@ theorem isNilpotent_of_mem_ker_of_isNilpotent_comp {R : Type*} [CommRing R] [Alg
 map `k' ⊗[k] k' → k'` is nilpotent. -/
 @[ega "0 21.1.5" "(iii)"]
 theorem isNilpotent_mem_ker_lmul' :
-    ∀ x ∈ RingHom.ker (Algebra.TensorProduct.lmul' k : k' ⊗[k] k' →ₐ[k] k'), IsNilpotent x := by
+    ∀ x ∈ RingHom.ker ((Algebra.TensorProduct.lmul' k : k' ⊗[k] k' →ₐ[k] k') : k' ⊗[k] k' →+* k'),
+      IsNilpotent x := by
   intro x hx
   refine isNilpotent_of_mem_ker_of_isNilpotent_comp
     (Algebra.TensorProduct.lmul' k : k' ⊗[k] k' →ₐ[k] k') (fun a ha => ?_) hx
@@ -65,7 +67,7 @@ def lmulTriple (k k' : Type*) [Field k] [Field k'] [Algebra k k'] :
 /-- For a purely inseparable extension `k'/k`, every element of the kernel of the threefold
 multiplication map `(k' ⊗[k] k') ⊗[k] k' → k'` is nilpotent. -/
 theorem isNilpotent_mem_ker_lmulTriple :
-    ∀ x ∈ RingHom.ker (lmulTriple k k'), IsNilpotent x := by
+    ∀ x ∈ RingHom.ker (lmulTriple k k' : (k' ⊗[k] k') ⊗[k] k' →+* k'), IsNilpotent x := by
   intro x hx
   refine isNilpotent_of_mem_ker_of_isNilpotent_comp (lmulTriple k k') (fun a ha => ?_) hx
   refine isNilpotent_mem_ker_lmul' a (RingHom.mem_ker.mpr ?_)

@@ -145,7 +145,7 @@ theorem coeff_toPolynomial (x : TruncationRing 𝒜) (i : ℕ) :
     rw [toPolynomial_of, coeff_monomial_apply]
     obtain rfl | h := eq_or_ne d i
     · simp
-    · rw [ite_eq_right h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]
+    · rw [ite_eq_right (Ne.symm h), DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]
       simp
   | add x y hx hy => simp [hx, hy]
 

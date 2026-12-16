@@ -77,7 +77,7 @@ namespace CategoryTheory.Adjunction
 on the target: the unit of the induced adjunction on presheaves, restricted along `F.op` and
 followed by the action of the unit of `F ⊣ G` on `F.op ⋙ P`, is the identity.
 
-This is the second compatibility that
+Componentwise, this is the second compatibility that
 `CategoryTheory.SheafOfModules.pushforwardPushforwardAdj` asks for, stated for a presheaf and
 with the unit written out, so that it can be proved before either side is read as a morphism of
 sheaves of rings. -/
@@ -115,11 +115,11 @@ theorem isLeftAdjoint_restrictAlongContinuous [F.IsCocontinuous J K] [F.IsLeftAd
   let shAdj := adj.sheafPushforwardContinuous (E := RingCat.{u}) J K
   let ψ := shAdj.unit.app R
   refine (SheafOfModules.pushforwardPushforwardAdj adj (𝟙 _) ψ ?_ ?_).isLeftAdjoint
-  · refine Eq.trans ?_ (Category.comp_id ψ.hom).symm
-    simp only [ψ, shAdj, Adjunction.sheafPushforwardContinuous, Adjunction.whiskerLeft]
-    ext U : 2
-    simp
-  · exact Adjunction.whiskerLeft_op_triangle adj R.obj
+  · ext U : 3
+    exact (Category.id_comp _).trans (Category.comp_id _).symm
+  · ext U : 3
+    exact (Category.assoc _ _ _).trans
+      (NatTrans.congr_app (Adjunction.whiskerLeft_op_triangle adj R.obj) U)
 
 /-- Restriction along a continuous functor with a left adjoint preserves global presentations:
 being a left adjoint it preserves the coproducts and the cokernel that make up the

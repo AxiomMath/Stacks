@@ -62,15 +62,11 @@ public theorem minimalPrimeResidueFieldProductHom_apply (a : A) (p : minimalPrim
 /-- Inverting the image of a submonoid `M` in the product of the residue fields of all minimal
 primes of `A` leaves the product over the minimal primes disjoint from `M`. -/
 public theorem isLocalization_disjointResidueFieldProduct (hA : (minimalPrimes A).Finite) :
-    letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-      (minimalPrimeResidueFieldProductHom A).toAlgebra
     letI : Algebra (minimalPrimeResidueFieldProduct A) (disjointResidueFieldProduct A M) :=
       (restrictResidueFieldProduct A M).toAlgebra
     IsLocalization (Algebra.algebraMapSubmonoid (minimalPrimeResidueFieldProduct A) M)
       (disjointResidueFieldProduct A M) := by
   classical
-  let : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
   let : Algebra (minimalPrimeResidueFieldProduct A) (disjointResidueFieldProduct A M) :=
     (restrictResidueFieldProduct A M).toAlgebra
   refine ⟨?_, ?_, ?_⟩

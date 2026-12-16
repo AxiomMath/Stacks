@@ -150,7 +150,7 @@ theorem extReesLaurent_apply_coeff (W : X.Opens)
           (DirectSum.of_eq_of_ne (β := fun k => ((extReesGradedAlgebra I).piece k).val.obj (op W))
             k n x (Ne.symm h)).symm))
   | add t t' ht ht' =>
-    rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ht, ht']
+    rw [map_add, AddMonoidAlgebra.coeff_add, add_apply, ht, ht']
     exact (extReesAmbient_add I n W _ _).symm
 
 /-- **The Laurent embedding is injective.** -/

@@ -61,7 +61,7 @@ theorem map_genPoly {A : Type v} [CommRing A] [Algebra R A] (p : ι → MvPolyno
     refine Finset.sum_eq_zero fun E _ ↦ ?_
     by_cases he : multiIndexExponent N e E = m
     · simp [he, genSpec, hcoeff]
-    · simp [he]
+    · simp [Ne.symm he]
   · have hm : ∑ i : Fin N, m i ≤ e := by
       have h := MvPolynomial.le_totalDegree (MvPolynomial.mem_support_iff.mpr hcoeff)
       simpa [Finsupp.sum_fintype] using h.trans (hd j)
@@ -70,7 +70,7 @@ theorem map_genPoly {A : Type v} [CommRing A] [Algebra R A] (p : ι → MvPolyno
     · intro F _ hFE
       have hFm : multiIndexExponent N e F ≠ m := fun he ↦
         hFE (multiIndexExponent_injective N e (he.trans (by simp)))
-      simp [hFm]
+      simp [Ne.symm hFm]
     · exact fun h ↦ absurd (Finset.mem_univ _) h
 
 end Stacks.TateMap

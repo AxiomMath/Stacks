@@ -156,9 +156,9 @@ theorem awayZpowBasis_repr_mem_of_mem_map (hf : f ∈ 𝒜 1) (Q : Ideal (Away �
   have hz' : z ∈ Q • (⊤ : Submodule (Away 𝒜 f) (Localization.Away f)) := by
     rwa [Ideal.smul_top_eq_map]
   refine Submodule.smul_induction_on hz' (fun a ha y _ => ?_) (fun y y' hy hy' => ?_)
-  · rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  · rw [map_smul, _root_.smul_apply, smul_eq_mul]
     exact Q.mul_mem_right _ ha
-  · rw [map_add, Finsupp.add_apply]
+  · rw [map_add, _root_.add_apply]
     exact Q.add_mem hy hy'
 
 /-- The ring map `S₍f₎[T, T⁻¹] → S_f`, `T ↦ f`. -/

@@ -11,6 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.Modules.SubmoduleKernel
 public import StacksFrontier.AlgebraicGeometry.FormalGeometry.AdicSystemsOnComplement
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeExactness
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeFiniteness
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 public import StacksFrontier.AlgebraicGeometry.Properties.ExtendFiniteType.FiniteModule
 public import StacksFrontier.AlgebraicGeometry.QuasiCoherent.FinitePresentationExtension
 public import StacksFrontier.RingTheory.LocalCohomology.LowDegree
@@ -193,7 +194,6 @@ private theorem isIPowerTorsion_of_restrict_tilde_isZero
   intro p hp hnt
   let V := Stacks.LocalCohomology.complementZeroLocus R I
   let x : V := ⟨p, hp⟩
-  have : (Scheme.Modules.toPresheaf V).PreservesZeroMorphisms := ⟨by intros; rfl⟩
   have hzero := Functor.map_isZero (TopCat.Presheaf.stalkFunctor Ab.{u} x)
     (Functor.map_isZero (Scheme.Modules.toPresheaf V) hM)
   let e := (Scheme.Modules.restrictStalkNatIso V.ι x).app (tilde (R := CommRingCat.of R) M)
@@ -463,9 +463,6 @@ private theorem restrictedTilde_preservesSmallestColimits :
 
 attribute [local instance] restrictedTilde_preservesSmallestColimits
 
-private lemma isZero_iff_of_iso {C : Type*} [Category C] {X Y : C} (e : X ≅ Y) :
-    IsZero X ↔ IsZero Y := ⟨fun h ↦ h.of_iso e.symm, fun h ↦ h.of_iso e⟩
-
 private lemma restrictedTilde_map_isIso_iff (M N : ModuleCat.{u} S.A) (f : M ⟶ N) :
     IsIso ((restrictedTildeFunctor S).map f) ↔
       IsIPowerTorsion S.A f.hom.ker S.a ∧
@@ -477,13 +474,13 @@ private lemma restrictedTilde_map_isIso_iff (M N : ModuleCat.{u} S.A) (f : M ⟶
     exact ⟨isIPowerTorsion_of_restrict_tilde_isZero _ _ (Ideal.fg_of_isNoetherianRing _) _,
       iPowerTorsion_tilde_restrict_isZero _ _ (Ideal.fg_of_isNoetherianRing _) _⟩
   have hk : IsZero (kernel (L.map f)) ↔ IsIPowerTorsion S.A f.hom.ker S.a := by
-    rw [← isZero_iff_of_iso (PreservesKernel.iso L f),
-      isZero_iff_of_iso (L.mapIso (ModuleCat.kernelIsoKer f))]
+    rw [← (PreservesKernel.iso L f).isZero_iff,
+      (L.mapIso (ModuleCat.kernelIsoKer f)).isZero_iff]
     exact hzero _
   have hc : IsZero (cokernel (L.map f)) ↔
       IsIPowerTorsion S.A (N ⧸ f.hom.range) S.a := by
-    rw [← isZero_iff_of_iso (PreservesCokernel.iso L f),
-      isZero_iff_of_iso (L.mapIso (ModuleCat.cokernelIsoRangeQuotient f))]
+    rw [← (PreservesCokernel.iso L f).isZero_iff,
+      (L.mapIso (ModuleCat.cokernelIsoRangeQuotient f)).isZero_iff]
     exact hzero _
   constructor
   · intro _

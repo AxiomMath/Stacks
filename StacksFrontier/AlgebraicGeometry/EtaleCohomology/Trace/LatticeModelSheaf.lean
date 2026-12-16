@@ -47,7 +47,7 @@ universe u v w
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize groupRingSheaf_hasSheafify
+attribute [local instance] ModuleCat.hasLimitsOfSize groupRingSheaf_hasSheafify
 
 section Algebra
 

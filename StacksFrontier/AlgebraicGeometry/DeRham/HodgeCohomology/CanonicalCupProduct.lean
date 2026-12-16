@@ -367,7 +367,7 @@ theorem singleMultiplication_zsmul
   by_cases hn : n = 0
   · subst hn
     rw [singleMultiplication_f_zero, HomologicalComplex.zsmul_f_apply, singleMultiplication_f_zero]
-    erw [← Preadditive.zsmul_comp]
+    rw [← Preadditive.zsmul_comp]
     refine congrArg (· ≫ _) (HomologicalComplex.mapBifunctor.hom_ext fun i₁ i₂ h => ?_)
     rw [singleMultiplicationX, singleMultiplicationX, Preadditive.comp_zsmul,
       HomologicalComplex.ι_mapBifunctorDesc, HomologicalComplex.ι_mapBifunctorDesc,

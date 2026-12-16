@@ -198,16 +198,18 @@ prime of the fibre `κ(𝔭) ⊗_R S` and `q ⊂ S` its contraction.  Then `κ(q
 isomorphism of `κ(𝔭)`-algebras, so the two have the same transcendence degree over `κ(𝔭)`. -/
 theorem trdeg_residueField_comap_includeRight_eq {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] (𝔭 : Ideal R) [𝔭.IsPrime] (Q : Ideal (𝔭.Fiber S)) [Q.IsPrime]
-    [(Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] 𝔭.Fiber S)).LiesOver 𝔭] :
+    [(Q.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] 𝔭.Fiber S) :
+      S →+* 𝔭.Fiber S)).LiesOver 𝔭] :
     letI := Ideal.ResidueField.algebraOfLiesOver 𝔭
-      (Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] 𝔭.Fiber S))
+      (Q.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] 𝔭.Fiber S) : S →+* 𝔭.Fiber S))
     letI : Algebra 𝔭.ResidueField Q.ResidueField :=
       IsLocalRing.ResidueField.algebra (Localization.AtPrime Q)
     Algebra.trdeg 𝔭.ResidueField
-        (Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] 𝔭.Fiber S)).ResidueField =
+        (Q.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] 𝔭.Fiber S) :
+          S →+* 𝔭.Fiber S)).ResidueField =
       Algebra.trdeg 𝔭.ResidueField Q.ResidueField := by
   let iR : S →ₐ[R] 𝔭.Fiber S := Algebra.TensorProduct.includeRight
-  let q := Q.comap iR
+  let q := Q.comap (iR : S →+* 𝔭.Fiber S)
   let := Ideal.ResidueField.algebraOfLiesOver 𝔭 q
   let : Algebra 𝔭.ResidueField Q.ResidueField :=
     IsLocalRing.ResidueField.algebra (Localization.AtPrime Q)
@@ -307,7 +309,8 @@ theorem isMaximalCohenMacaulay_and_le_depth_ker_localRingHom
   let FpP := pBase.Fiber P
   let ePoly : FpP ≃ₐ[K] MvPolynomial (Fin p.variableCount) K :=
     MvPolynomial.algebraTensorAlgEquiv R K
-  set rP := Ideal.comap (Algebra.TensorProduct.includeRight : P →ₐ[R] FpP) Qp with hrPdef
+  set rP := Ideal.comap ((Algebra.TensorProduct.includeRight : P →ₐ[R] FpP) : P →+* FpP) Qp
+    with hrPdef
   let R₀ := Localization.AtPrime pBase
   let S₀ := Localization.AtPrime rP
   let T₀ := Localization.AtPrime q

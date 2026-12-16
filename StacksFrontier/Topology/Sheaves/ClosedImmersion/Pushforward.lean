@@ -47,7 +47,7 @@ namespace ClosedImmersionSheaves
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor
 
 variable {C : Type u} [Category.{v} C] {X Z : TopCat.{v}}
 

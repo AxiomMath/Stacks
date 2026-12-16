@@ -127,8 +127,7 @@ public theorem FMap.id_comp {A C : Object B S hS} (f : FMap A C) :
   refine FMap.ext (Category.id_comp f.1) (congrArg Arrow.mk ?_)
   dsimp [FMap.comp, FMap.id]
   simp [Stacks.Modules.pushforwardId_inv_app, Stacks.Modules.pushforwardComp_hom_app,
-    Stacks.Modules.pushforwardCongr_rfl_inv_app, Stacks.Modules.pushforward_id_obj,
-    Stacks.Modules.pushforward_comp_obj]
+    Stacks.Modules.pushforward_id_obj, Stacks.Modules.pushforward_comp_obj]
 
 /-- The identity `f`-map is a right unit for composition. -/
 public theorem FMap.comp_id {A C : Object B S hS} (f : FMap A C) :
@@ -136,16 +135,16 @@ public theorem FMap.comp_id {A C : Object B S hS} (f : FMap A C) :
   refine FMap.ext (Category.comp_id f.1) (congrArg Arrow.mk ?_)
   dsimp [FMap.comp, FMap.id]
   simp [Stacks.Modules.pushforwardId_inv_app, Stacks.Modules.pushforwardComp_hom_app,
-    Stacks.Modules.pushforwardCongr_rfl_inv_app, Stacks.Modules.pushforward_id_map,
-    Stacks.Modules.pushforward_id_obj, Stacks.Modules.pushforward_comp_obj]
+    Stacks.Modules.pushforward_id_map, Stacks.Modules.pushforward_id_obj,
+    Stacks.Modules.pushforward_comp_obj]
 
 /-- Composition of `f`-maps is associative. -/
 public theorem FMap.assoc {A C D E : Object B S hS} (f : FMap A C) (g : FMap C D)
     (h : FMap D E) : FMap.comp (FMap.comp f g) h = FMap.comp f (FMap.comp g h) := by
   refine FMap.ext (Category.assoc f.1 g.1 h.1) (congrArg Arrow.mk ?_)
   dsimp [FMap.comp]
-  simp [Stacks.Modules.pushforwardComp_hom_app, Stacks.Modules.pushforwardCongr_rfl_inv_app,
-    Stacks.Modules.pushforward_comp_map, Stacks.Modules.pushforward_comp_obj]
+  simp [Stacks.Modules.pushforwardComp_hom_app, Stacks.Modules.pushforward_comp_map,
+    Stacks.Modules.pushforward_comp_obj]
 
 /-- A category of quasi-coherent pairs over the big fppf slice: a category structure on
 `Object`, a projection to the slice, and the identifications of its hom-sets, identities,

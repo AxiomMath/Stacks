@@ -486,8 +486,8 @@ theorem coeff_universalLinearForm (f : σ → A) (j : σ) :
   rw [Finset.sum_eq_single j]
   · simp
   · intro i _ hij
-    have hne : ¬ ((Finsupp.single i 1 : σ →₀ ℕ) = Finsupp.single j 1) :=
-      fun h => hij (Finsupp.single_left_injective one_ne_zero h)
+    have hne : ¬ ((Finsupp.single j 1 : σ →₀ ℕ) = Finsupp.single i 1) :=
+      fun h => hij (Finsupp.single_left_injective one_ne_zero h).symm
     simp [coeff_C_mul, coeff_X, hne]
   · simp
 
@@ -507,7 +507,7 @@ private theorem comap_C_map_C {σ : Type v} (I : Ideal A) :
   refine ⟨fun h => by simpa using h 0, fun h m => ?_⟩
   rcases eq_or_ne m 0 with rfl | hm
   · simp [h]
-  · simp [coeff_C, Ne.symm hm]
+  · simp [coeff_C, hm]
 
 /-- Constants of a multivariate polynomial ring are faithful: the zero ideal contracts to the
 zero ideal. -/

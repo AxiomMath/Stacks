@@ -46,6 +46,10 @@ namespace Stacks.BombieriStepanov
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The local ring of a smooth curve at a place is a discrete valuation ring.** A point of
 coheight one is not the generic point, and the local ring of a smooth curve at any other point is
 a discrete valuation ring. -/
@@ -154,7 +158,8 @@ theorem exists_upper_bound_of_smooth [Fintype k] (pr : ℕ) [Fact pr.Prime] [Cha
   set p' : X' ⟶ Spec (.of K) := pullback.snd p (Spec.map (CommRingCat.ofHom (algebraMap k K)))
   have : IsIntegral X' := GeometricallyIntegral.isIntegral_of_subsingleton p'
   have : IsCurve K p' :=
-    { topologicalKrullDim_eq_one := by
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one := by
         rw [topologicalKrullDim_baseChange k K (pullback.fst _ _) p'
           p (IsPullback.of_hasPullback _ _)]
         exact IsCurve.topologicalKrullDim_eq_one p }

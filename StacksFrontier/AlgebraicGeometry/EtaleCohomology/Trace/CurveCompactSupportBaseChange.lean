@@ -97,7 +97,7 @@ end Square
 
 section DegreeZero
 
-attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
+attribute [local instance] ModuleCat.hasLimitsOfSize HasDerivedCategory.standard
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (j : CompactificationOf (Over.mk f)) (K : Type u) [Field K] [Algebra k K]
@@ -124,7 +124,7 @@ end DegreeZero
 
 section Vanishing
 
-attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
+attribute [local instance] ModuleCat.hasLimitsOfSize HasDerivedCategory.standard
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f]

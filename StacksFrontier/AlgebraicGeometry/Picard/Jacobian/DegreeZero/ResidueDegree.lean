@@ -105,6 +105,7 @@ theorem isIso_c_baseChangeProj_of_curve (U : BigFppfOver B (Spec (.of k)) hk) :
     (inferInstance : CompactSpace (Spec (.of k)))
   have : CompactSpace (B.inclusion.obj (B.obj hX)) :=
     QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map g)
+  have := (‹IsCurve k (B.inclusion.map g)›).toIsVariety.toIsIntegral
   isIso_c_baseChange_of_isCurve_of_section (B.inclusion.map g)
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose_spec
@@ -118,6 +119,7 @@ theorem surjective_toPicardFunctorHom_of_curve (T : BigFppfOver B (Spec (.of k))
     (inferInstance : CompactSpace (Spec (.of k)))
   have : CompactSpace (B.inclusion.obj (B.obj hX)) :=
     QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map g)
+  have := (‹IsCurve k (B.inclusion.map g)›).toIsVariety.toIsIntegral
   surjective_toPicardFunctorHom B hX hk g
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose_spec
@@ -133,7 +135,7 @@ def residuePicardAddEquiv (T : BigFppfOver B (Spec (.of k)) hk)
   haveI : CompactSpace (B.inclusion.obj (B.obj hX)) :=
     QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map g)
   haveI : Nonempty (B.inclusion.obj (B.obj hX)) :=
-    (inferInstance : IsIntegral (B.inclusion.obj (B.obj hX))).nonempty
+    (‹IsCurve k (B.inclusion.map g)›).toIsVariety.toIsIntegral.nonempty
   haveI : Subsingleton (Stacks.Picard.ofScheme
       ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (residueTest B hk T t))) :=
     Stacks.Picard.subsingleton_ofScheme_of_discreteTopology

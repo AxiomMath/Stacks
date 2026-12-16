@@ -180,8 +180,7 @@ private theorem actual_selected_reduced_branch_isDVR
     let S := B ⊗[A] A₁
     let R := S ⧸ nilradical S
     let m := q.comap (algebraMap A₁ B₁)
-    let I : Ideal S := m.map
-      (Algebra.TensorProduct.includeRight (R := A) (A := B))
+    let I : Ideal S := m.map (Algebra.TensorProduct.includeRight : A₁ →ₐ[A] S)
     ∃ g : S →+* B₁, g.IsIntegral ∧ RingHom.ker g ≤ nilradical S ∧
       (∀ b : B,
         g ((Algebra.TensorProduct.includeLeft : B →ₐ[A] S) b) =

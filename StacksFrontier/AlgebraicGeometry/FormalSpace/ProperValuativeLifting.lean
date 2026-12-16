@@ -617,7 +617,7 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
   have hJ : J.val ≤ Ideal.comap e.toRingHom K'.val := by
     refine Ideal.map_le_iff_le_comap.mp (le_trans ?_ hn)
     rw [Ideal.map_pow]
-    exact (pow_le_pow_left' hIe (n + 1)).trans (Ideal.pow_le_pow_right (Nat.le_succ n))
+    exact (pow_le_pow_left hIe (n + 1)).trans (Ideal.pow_le_pow_right (Nat.le_succ n))
   let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let ι := BigAffineFppf.inclusion B S hS
   have hstage : ι.map (e.stageMap J K' hJ) ≫ ι.map (stageToSpec D hRS q J (hq J)) =

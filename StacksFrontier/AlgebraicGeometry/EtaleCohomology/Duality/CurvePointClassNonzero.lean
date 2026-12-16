@@ -177,7 +177,7 @@ private theorem not_isProper_ι_comp_of_notMem {X S : Scheme.{u}} [IrreducibleSp
 
 section Closure
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {W : Scheme.{u}} {f : W ⟶ Spec (.of k)}
   [LocallyOfFiniteType f] [QuasiCompact f] (jc : CompactificationOf (Over.mk f))
@@ -315,7 +315,7 @@ theorem isCurve_of_compactification : IsCurve k f := by
     rw [← CompactificationOf.immersion_toBase jc]
     infer_instance
   have : QuasiCompact f := ⟨fun _ _ _ => TopologicalSpace.NoetherianSpace.isCompact _⟩
-  exact (isCurve_iff k f).2 ⟨IsVariety.mk,
+  exact (isCurve_iff k f).2 ⟨IsVariety.mk inferInstance,
     by exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1⟩
 
 /-- **`H²_c(W) ≠ 0`** for a smooth irreducible curve `W` over an algebraically closed field,

@@ -391,7 +391,7 @@ theorem pderiv_rename
       rw [Finsupp.mem_range_mapDomain_iff (f := e) e.injective] at h ⊢
       intro b hb
       have hne : b ≠ e i := fun he => hb ⟨i, he.symm⟩
-      simpa [Finsupp.add_apply, Finsupp.single_apply, hne] using h b hb
+      simpa [_root_.add_apply, Finsupp.single_apply, hne] using h b hb
     rw [MvPowerSeries.coeff_rename_eq_zero (f := e) g hβ',
       MvPowerSeries.coeff_rename_eq_zero (f := e) _ hβ]
     simp

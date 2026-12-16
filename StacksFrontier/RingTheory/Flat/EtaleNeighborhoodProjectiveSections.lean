@@ -75,7 +75,7 @@ contracts to `𝔪`. -/
 public theorem Algebra.comap_closedFiberIdeal (R B : Type*) [CommRing R] [CommRing B]
     [IsLocalRing R] [Algebra R B] [(Algebra.closedFiberIdeal R B).IsPrime] :
     (Algebra.closedFiberIdeal R B).comap (algebraMap R B) = IsLocalRing.maximalIdeal R :=
-  have := Ideal.comap_isPrime (algebraMap R B) (Algebra.closedFiberIdeal R B)
+  have := Ideal.comap_isPrime (Algebra.closedFiberIdeal R B) (algebraMap R B)
   ((IsLocalRing.maximalIdeal.isMaximal R).eq_of_le
     (Ideal.IsPrime.ne_top ‹_›) Ideal.le_comap_map).symm
 

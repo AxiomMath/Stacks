@@ -71,7 +71,7 @@ theorem span_normalizationUniformizer (m : MaximalSpectrum ↥(integralClosure A
     obtain ⟨c, hc⟩ := hmem
     set τ := algebraMap ↥(integralClosure A F) (Localization.AtPrime m.asIdeal) t with hτ
     have h1 : τ * (τ * c) = τ * 1 := by
-      calc τ * (τ * c) = c * τ ^ 2 := by ring
+      calc τ * (τ * c) = c * τ ^ 2 := by rw [← mul_assoc, ← sq, mul_comm]
         _ = τ := hc
         _ = τ * 1 := (mul_one τ).symm
     exact hirr.not_isUnit (IsUnit.of_mul_eq_one _ (mul_left_cancel₀ hirr.ne_zero h1))

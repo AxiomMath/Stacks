@@ -322,7 +322,7 @@ lemma Scheme.mk_affineOpens_le_of_isBasis {P : Scheme.{u}} {ℬ : Set P.Opens}
       rw [← hpre U₁, ← hpre U₂, hset]
     exact Subtype.ext (by rw [hUsEq U₁, hUsEq U₂, himg])
   · rcases finite_or_infinite ℬ with h | h
-    · exact (lt_aleph0_of_finite _).le.trans hκ0
+    · exact (mk_lt_aleph0 _).le.trans hκ0
     · exact (mk_finset_of_infinite ℬ).trans_le hℬcard
 
 /-- The number of affine opens of a fibre product is at most `max (size X) (size Y)`: the

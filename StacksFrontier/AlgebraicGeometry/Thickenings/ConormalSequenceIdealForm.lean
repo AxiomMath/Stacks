@@ -84,6 +84,8 @@ theorem idealSheafMap_comp (c₀ : i₀ ≫ g₀ = f₀ ≫ i₁) (c₁ : i₁ �
   simp only [Functor.comp_map] at hnat
   rw [reassoc_of% hnat.symm]
   congr 1
+  rw [show modulePullbackComp g₀ g₁ = Stacks.PullbackPseudofunctor.modulePullbackCompIso g₁ g₀ from
+    (Stacks.PullbackPseudofunctor.modulePullbackCompIso_eq_pullbackComp_symm g₁ g₀).symm]
   exact (Stacks.Conormal.modulePullbackUnitToUnit_comp g₁ g₀).symm
 
 /-- The map of ideal sheaves of a commutative square, transported along an equality of the

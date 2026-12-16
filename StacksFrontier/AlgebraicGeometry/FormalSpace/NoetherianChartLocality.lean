@@ -291,7 +291,7 @@ theorem property_of_finite_etale_family (hloc : PropertyIsLocalNoetherian.{u} P)
         refine RingHom.ext fun b ↦ Φ.injective ?_
         have h1 : eR.symm (CompletionOver.canonicalMap (RingHom.id R₀) b) = b := by
           rw [← heR]; exact eR.symm_apply_apply b
-        simp only [RingHom.comp_apply, φ, ψ, RingEquiv.coe_toRingHom, h1,
+        simp only [RingHom.comp_apply, φ, ψ, RingHom.coe_coe, h1,
           RingEquiv.apply_symm_apply]
         rw [CompletionOver.piRingEquiv_canonicalMap]
         rfl }

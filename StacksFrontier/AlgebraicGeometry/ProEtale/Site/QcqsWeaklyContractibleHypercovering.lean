@@ -185,7 +185,7 @@ theorem exists_singleton_hypercovering (U : QcqsProetale B) :
       (fun Y ↦ by
         obtain ⟨V, f, haff, hwc, hf⟩ := exists_affine_weaklyContractible_singleton_cover Y
         exact ⟨PUnit.{u + 2}, fun _ ↦ V, fun _ ↦ f, inferInstance, fun _ ↦ ⟨haff, hwc⟩,
-          (ofArrows_pUnit'.{u + 1} f).symm ▸ hf⟩)
+          (Presieve.ofArrows_pUnit.{u + 1} f).symm ▸ hf⟩)
   exact ⟨K, hK, fun n ↦ by
     obtain ⟨i, hi, hB, hcov⟩ := hterm n
     exact ⟨i, hi, hB.1, hB.2, hcov⟩⟩
@@ -220,9 +220,9 @@ theorem exists_singleton_affine_weaklyContractible_hypercovering (U : B.Scheme)
   intro n
   obtain ⟨i, hi, haff, hwc, hcov⟩ := hterm n
   refine ⟨i, hi, haff, hwc, ?_⟩
-  rw [← ofArrows_pUnit'.{u + 1}] at hcov
+  rw [← Presieve.ofArrows_pUnit.{u + 1}] at hcov
   have h := QcqsProetale.mapsCoveringsToCoverings B _ _ hcov
-  rwa [ofArrows_pUnit'.{u + 1}] at h
+  rwa [Presieve.ofArrows_pUnit.{u + 1}] at h
 
 end AlgebraicGeometry.ProEtale
 

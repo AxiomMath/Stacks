@@ -52,6 +52,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 open CategoryTheory CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 open scoped TensorProduct ChangeOfRings
+open Algebra.TensorProduct (includeLeftRingHom)
 
 universe u
 
@@ -255,7 +256,7 @@ public theorem restrictGermDerivedStalkSectionsIso_smul_comm
     have h := RingTheory.TorIndependence.mapDerivedCategory_restrictScalars_smul
       (ch.stalkCompAIso y).inv.hom ((ch.stalkCompAIso y).hom.hom b)
       ((derivedStalkFunctor (g' (ch.incU' y))).obj K)
-    rw [commRingCatIso_inv_hom_apply (ch.stalkCompAIso y) b] at h
+    rw [CommRingCat.inv_hom_apply (ch.stalkCompAIso y) b] at h
     exact h
   have hnat := (RingTheory.TorIndependence.mapDerivedCategoryCompNatIso
       (ModuleCat.restrictScalars.{u} (ch.stalkCompAIso y).inv.hom)
@@ -490,7 +491,7 @@ public theorem localRingsSourceIso_restrictMap_inv_smul
             ((totalDerivedExtensionScalars.{u, u, u}
               (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
               ((affineDerivedSections ch.incU).obj K))))).hom z)
-      (ModuleCat.iso_inv_hom_apply (asIso
+      (ModuleCat.inv_hom_apply (asIso
         (RingTheory.TorIndependence.baseChangeCohomologyRestrictMap (R := ch.R) (A := ch.A)
           (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
           (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
@@ -600,8 +601,8 @@ public theorem germBaseChangeCohomologyIso_hom_tmul_includeRight_smul
     letI : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
         ((affineDerivedSections ch.incU).obj K) n) :=
-      Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-        (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
+      Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A)
+        (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
     ∀ ζ : (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
         ((affineDerivedSections ch.incU).obj K) n : Type u),
@@ -643,13 +644,13 @@ public theorem germBaseChangeCohomologyIso_hom_tmul_includeRight_smul
   let : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
       (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
       ((affineDerivedSections ch.incU).obj K) n) :=
-    Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-      (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
+    Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A)
+      (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
   intro ζ
   have h1 := ModuleCat.extendScalars_tmul_eq_smul_one_tmul
     (specGermRingHom ch.A (Spec.map ch.c y))
-    ((ModuleCat.restrictScalars.{u} (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-      (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
+    ((ModuleCat.restrictScalars.{u} (includeLeftRingHom (R := ch.R) (A := ch.A)
+      (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
       (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
         ((affineDerivedSections ch.incU).obj K) n)) x
@@ -739,7 +740,7 @@ public theorem exists_localRingsSourceCornerEquiv
     letI : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) ((affineDerivedSections ch.incU).obj
             K) n) :=
-      Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A (ToType
+      Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A) (B := ToType
           (S'.presheaf.stalk (f' (ch.incU' y)))))
     ∃ e₀ : ((RingTheory.TorIndependence.baseChangeCohomologyCatGeneral (R := ch.R)
           (R' := ch.R') ((affineDerivedSections ch.incU).obj K) n : Type u) ⊗[ch.R']
@@ -770,7 +771,7 @@ public theorem exists_localRingsSourceCornerEquiv
   let : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
       (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) ((affineDerivedSections ch.incU).obj K)
           n) :=
-    Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A (ToType
+    Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A) (B := ToType
         (S'.presheaf.stalk (f' (ch.incU' y)))))
   obtain ⟨e₀, hcoe⟩ : ∃ e₀ : ((RingTheory.TorIndependence.baseChangeCohomologyCatGeneral (R := ch.R)
           (R' := ch.R') ((affineDerivedSections ch.incU).obj K) n : Type u) ⊗[ch.R']
@@ -867,8 +868,8 @@ public theorem exists_localRingsSourceComposite
     letI : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) ((affineDerivedSections ch.incU).obj
             K) n) :=
-      Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-        (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
+      Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A)
+        (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
     ∃ Ξ : (ToType (X.presheaf.stalk (g' (ch.incU' y))) ⊗[ch.A]
         (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
           (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) ((affineDerivedSections
@@ -925,8 +926,8 @@ public theorem exists_localRingsSourceComposite
   let : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
       (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) ((affineDerivedSections ch.incU).obj K)
           n) :=
-    Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-      (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
+    Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A)
+      (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
   have : IsIso (RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
       (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
       (ch.restrictGermDerivedStalkSectionsIso y K hK).hom) :=
@@ -952,9 +953,9 @@ public theorem exists_localRingsSourceComposite
               (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
               ((affineDerivedSections ch.incU).obj K) n : Type u))
             (ch.stalkCompAIso y).hom.hom (ch.stalkCompAIso y).inv.hom
-            (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-            (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))
-            (fun a => commRingCatIso_hom_inv_apply (ch.stalkCompAIso y)
+            (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+            (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))
+            (fun a => CommRingCat.hom_inv_apply (ch.stalkCompAIso y)
               (specGermRingHom ch.A (Spec.map ch.c y) a)) z)))), ?_, ?_, ?_⟩
   · intro z z'
     exact (congrArg (fun t => ((DerivedCategory.homologyFunctor
@@ -976,9 +977,9 @@ public theorem exists_localRingsSourceComposite
              (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
              ((affineDerivedSections ch.incU).obj K) n : Type u))
            (ch.stalkCompAIso y).hom.hom (ch.stalkCompAIso y).inv.hom
-           (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-           (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))
-           (fun a => commRingCatIso_hom_inv_apply (ch.stalkCompAIso y)
+           (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+           (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))
+           (fun a => CommRingCat.hom_inv_apply (ch.stalkCompAIso y)
              (specGermRingHom ch.A (Spec.map ch.c y) a))) z z')).trans
       ((congrArg (fun t => ((DerivedCategory.homologyFunctor
              (ModuleCat.{u} (S'.presheaf.stalk (f' (ch.incU' y)))) n).map
@@ -1064,9 +1065,9 @@ public theorem exists_localRingsSourceComposite
                 (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
                 ((affineDerivedSections ch.incU).obj K) n : Type u))
               (ch.stalkCompAIso y).hom.hom (ch.stalkCompAIso y).inv.hom
-              (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-              (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))
-              (fun a => commRingCatIso_hom_inv_apply (ch.stalkCompAIso y)
+              (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+              (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))
+              (fun a => CommRingCat.hom_inv_apply (ch.stalkCompAIso y)
                 (specGermRingHom ch.A (Spec.map ch.c y) a)) b
               ((Algebra.TensorProduct.includeRight r :
                 ch.A ⊗[ch.R] ToType (S'.presheaf.stalk (f' (ch.incU' y)))) • ζ))).trans
@@ -1186,8 +1187,8 @@ public theorem bijective_extendScalarsTranspose_localRingsSourceMap
   let : Module ch.A (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
       (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
       ((affineDerivedSections ch.incU).obj K) n) :=
-    Module.compHom _ (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
-      (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
+    Module.compHom _ (includeLeftRingHom (R := ch.R) (A := ch.A)
+      (B := ToType (S'.presheaf.stalk (f' (ch.incU' y)))))
   let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
   let := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
   have : IsScalarTower ch.R ch.A (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=

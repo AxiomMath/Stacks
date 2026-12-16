@@ -571,7 +571,7 @@ public def openFamilySectionsIsoPushforward [IsAffine (U : Scheme.{u})]
       AdequateFunctor.pushforwardBetween (pieceAlgebraMap A a hA (ν := ν) (U := U)).hom _ _
         (pieceTensor_mem hbc A a hA)
         (affineSectionFunctor C G (Γ((U : Scheme.{u}), ⊤)) (pieceToT A a hA (U := U))) :=
-  (Stacks.PresheafOfModules.pushforwardIsoOfIndexIso.{u} (pieceIso hbc A a hA (U := U))
+  (PresheafOfModules.pushforwardCongr₂.{u} _ (pieceIso hbc A a hA (U := U)).symm
     (pieceRingMap_compat hbc A a hA)).app G.val
 
 include hbc in

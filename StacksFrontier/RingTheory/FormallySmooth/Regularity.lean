@@ -176,8 +176,8 @@ private theorem exists_derivation_extension_of_formallySmoothNAdic'.{u, v}
   let e : E ≃+* U := ULift.ringEquiv.symm
   let i₀ : Ideal E := m.map (TrivSqZeroExt.inlHom B B)
   let j₀ : Ideal E := TrivSqZeroExt.kerIdeal B B
-  let i : Ideal U := i₀.map e
-  let j : Ideal U := j₀.map e
+  let i : Ideal U := i₀.map (e : E →+* U)
+  let j : Ideal U := j₀.map (e : E →+* U)
   let : TopologicalSpace A := ⊥
   let : TopologicalSpace B := m.adicTopology
   let : TopologicalSpace U := i.adicTopology
@@ -205,7 +205,7 @@ private theorem exists_derivation_extension_of_formallySmoothNAdic'.{u, v}
     simpa [F₀, RingHom.comp_apply] using hb
   have hIF : i ≤ m.comap F := by
     intro x hx
-    obtain ⟨y, hy, rfl⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).mp hx
+    obtain ⟨y, hy, rfl⟩ := (Ideal.mem_map_iff_of_surjective (e : E →+* U) e.surjective).mp hx
     exact hI₀ hy
   have hF : Continuous F := by
     apply (RingHom.continuous_adic_iff F i m).mpr
@@ -216,13 +216,13 @@ private theorem exists_derivation_extension_of_formallySmoothNAdic'.{u, v}
     ext x
     constructor
     · intro hx
-      obtain ⟨y, hy, rfl⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).mp hx
+      obtain ⟨y, hy, rfl⟩ := (Ideal.mem_map_iff_of_surjective (e : E →+* U) e.surjective).mp hx
       exact hy
     · intro hx
       have hy : e.symm x ∈ j₀ := hx
       have he : x = e (e.symm x) := (e.apply_symm_apply x).symm
       rw [he]
-      exact Ideal.mem_map_of_mem e hy
+      exact Ideal.mem_map_of_mem (e : E →+* U) hy
   have : T2Space B := (IsAdic.isHausdorff_iff hm).mp inferInstance
   have hjClosed : IsClosed (j : Set U) := by
     rw [hjker]
@@ -235,7 +235,7 @@ private theorem exists_derivation_extension_of_formallySmoothNAdic'.{u, v}
     apply (RingHom.continuous_adic_iff inlU m i).mpr
     refine ⟨1, by omega, ?_⟩
     intro x hx
-    apply Ideal.mem_map_of_mem e
+    apply Ideal.mem_map_of_mem (e : E →+* U)
     apply Ideal.mem_map_of_mem (TrivSqZeroExt.inlHom B B)
     simpa using hx
   have hψ : Continuous ψ := continuous_quot_mk.comp hInlU
@@ -1113,7 +1113,7 @@ private theorem continuous_adic_of_pow_le_comap {S A : Type*} [CommRing S] [Comm
   refine (RingHom.continuous_adic_iff g n ⊥).mpr ⟨k * 2, by omega, fun x hx => ?_⟩
   have hzero : (n ^ (k * 2)).map g ≤ (⊥ : Ideal A) := by
     rw [pow_mul, Ideal.map_pow]
-    exact (pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr h) 2).trans_eq hJ
+    exact (pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr h) 2).trans_eq hJ
   exact hzero (Ideal.mem_map_of_mem g hx)
 
 private theorem isFormallySmooth_adic_of_formallySmoothNAdic.{w}
@@ -1171,7 +1171,7 @@ private theorem formallySmoothNAdic_of_isFormallySmooth_adic.{w}
   have hmk : m ^ k ≤ J.comap f := by
     intro x hx
     have hφx : φ x ∈ n ^ k :=
-      (Ideal.map_pow φ m k ▸ pow_le_pow_left' hmn k) (Ideal.mem_map_of_mem φ hx)
+      (Ideal.map_pow φ m k ▸ pow_le_pow_left hmn k) (Ideal.mem_map_of_mem φ hx)
     have hqx := congrArg (fun q : R →+* A ⧸ J => q x) hcomm
     exact (Ideal.Quotient.eq_zero_iff_mem (I := J)).mp (hqx.symm.trans (hkn hφx))
   have hf := continuous_adic_of_pow_le_comap m f J hJ k hk hmk

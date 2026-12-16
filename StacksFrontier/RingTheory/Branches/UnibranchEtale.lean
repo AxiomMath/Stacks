@@ -130,12 +130,6 @@ private lemma unique_prime_over_bot_of_discrete
     (h ⊥ q Ideal.isPrime_bot hq.1 bot_le
       ((Ideal.comap_bot_of_injective _ hinj).trans hq.2.symm)).symm⟩
 
-private lemma discrete_of_quasiFinite
-    (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.QuasiFinite A B] : NoNontrivialSpecializationsInFibers A B := by
-  intro p q _ _ hpq heq
-  exact Algebra.QuasiFinite.eq_of_le_of_under_eq p q hpq heq
-
 private lemma discrete_of_integral
     (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B]
     [Algebra.IsIntegral A B] : NoNontrivialSpecializationsInFibers A B := by
@@ -179,8 +173,8 @@ theorem comap_ne_bot_of_localization_or_discrete_fibers
         [Algebra.QuasiFinite A T] (M : Submonoid T) [IsLocalization M B] [Module.Flat A B] :
         ∃! q : Ideal B, q.IsPrime ∧ q.comap (algebraMap A B) = ⊥ := by
       have : Algebra.QuasiFinite A B := Algebra.QuasiFinite.of_isLocalization M
-      exact unique_prime_over_bot_of_discrete A B
-        (FaithfulSMul.algebraMap_injective A B) (discrete_of_quasiFinite A B)
+      exact unique_prime_over_bot_of_discrete A B (FaithfulSMul.algebraMap_injective A B)
+        (Algebra.QuasiFinite.eq_of_le_of_under_eq (R := A) (S := B))
     rcases h with h | h | h | h | h | h | h
     · obtain ⟨T, _, _, _, _, _, M, _⟩ := h
       have : Module.Flat T B := IsLocalization.flat B M
@@ -319,7 +313,8 @@ private lemma isLocalization_of_etale_of_exists_fraction
     by_contra h
     exact comap_ne_bot_of_localization_or_discrete_fibers A S
       (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
-        ⟨Ideal.comap_bot_of_injective _ hAS, discrete_of_quasiFinite A S⟩))))))
+        ⟨Ideal.comap_bot_of_injective _ hAS,
+          Algebra.QuasiFinite.eq_of_le_of_under_eq (R := A) (S := S)⟩))))))
       (RingHom.ker F.toRingHom) h hker
   let e : S ≃ₐ[C] B := AlgEquiv.ofBijective
     { F.toRingHom with commutes' := hF } ⟨hinj, hsurj⟩

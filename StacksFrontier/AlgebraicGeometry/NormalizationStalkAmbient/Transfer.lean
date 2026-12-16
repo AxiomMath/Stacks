@@ -69,28 +69,16 @@ public noncomputable def normalizationStalkTransferToMinimalPrimeResidueFields
     (e :
       letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
         normalizationPushforwardStalkAlgebra X hX x
-      letI : Algebra (X.presheaf.stalk x)
-          (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-        (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
       normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
         integralClosure (X.presheaf.stalk x)
           (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x)))) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra (X.presheaf.stalk x)
-        (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-      (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
     normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       integralClosure (X.presheaf.stalk x)
         (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
   letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  letI : Algebra (X.presheaf.stalk x)
-      (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-    (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
-  letI : Algebra (X.presheaf.stalk x)
-      (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-    (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
   e.trans (integralClosureReductionAlgEquivMinimalPrimeResidueFields (X.presheaf.stalk x)
     (Stacks.StalkMinimalPrimes.Basic.finite_minimalPrimes_stalk X hX x))
 
@@ -103,28 +91,16 @@ public noncomputable def normalizationStalkTransferToReductionFractionRing
     (e :
       letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
         normalizationPushforwardStalkAlgebra X hX x
-      letI : Algebra (X.presheaf.stalk x)
-          (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-        (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
       normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
         integralClosure (X.presheaf.stalk x)
           (minimalPrimeResidueFieldProduct (X.presheaf.stalk x))) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra (X.presheaf.stalk x)
-        (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-      (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
     normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       integralClosure (X.presheaf.stalk x)
         (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
   letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  letI : Algebra (X.presheaf.stalk x)
-      (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-    (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
-  letI : Algebra (X.presheaf.stalk x)
-      (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-    (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
   e.trans (integralClosureReductionAlgEquivMinimalPrimeResidueFields (X.presheaf.stalk x)
     (Stacks.StalkMinimalPrimes.Basic.finite_minimalPrimes_stalk X hX x)).symm
 

@@ -214,7 +214,7 @@ private theorem isWeaklyAssociatedPrime_iff_of_isLocalization_atPrime {R S : Typ
       refine (congrArg PrimeSpectrum.asIdeal
         (PrimeSpectrum.localization_comap_injective S p.primeCompl
           (a₁ := ⟨q, hq⟩) (a₂ := ⟨m, hmp⟩) (PrimeSpectrum.ext ?_))).ge
-      exact (hq'p.antisymm (hmin ⟨Ideal.comap_isPrime (algebraMap R S) q,
+      exact (hq'p.antisymm (hmin ⟨Ideal.comap_isPrime q (algebraMap R S),
         (annOfElem_localized_le_iff p.primeCompl g x q hq).mp hAq⟩ hq'p)).trans hcomap_m.symm
   · rintro ⟨t, ht⟩
     obtain ⟨⟨x, s⟩, hsx⟩ := IsLocalizedModule.surj p.primeCompl g t

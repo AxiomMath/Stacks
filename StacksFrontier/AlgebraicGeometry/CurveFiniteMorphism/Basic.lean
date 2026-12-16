@@ -165,6 +165,7 @@ theorem isFinite_morphismOver (hf : IsProper f) (hc : IsCurve k f) (i₀ : Fin (
     IsFinite (morphismOver L s hs f) := by
   have := hf
   have := hc
+  have := hc.toIsVariety.toIsIntegral
   have := isNoetherian_of_isCurve (k := k) f
   have hpre : morphismOver L s hs f ⁻¹ᵁ Stacks.ProjectiveCohomology.chart n (.of k) i₀
       = nonvanishingChart L (s i₀) := morphismOver_preimage_basicOpen L s hs f i₀

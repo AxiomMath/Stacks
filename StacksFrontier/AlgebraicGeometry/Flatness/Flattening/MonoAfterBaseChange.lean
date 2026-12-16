@@ -339,9 +339,8 @@ private theorem injective_extendScalars_map_of_universallyInjective
   have key : Function.Injective (LinearMap.baseChange (A ⊗[R] R') b.hom) :=
     @injective_baseChange_of_universallyInjective R A R' _ _ _ _ _ (M : Type u) (N : Type u)
       _ _ _ _ iM iN hM hN b.hom hb
-  let inst : Algebra A (A ⊗[R] R') := (algebraMap A (A ⊗[R] R')).toAlgebra
-  change Function.Injective (b.hom.baseChange (A ⊗[R] R'))
-  refine injective_baseChange_of_algebra_eq (i := inst) ?_ _ key
+  rw [ModuleCat.extendScalars_map_injective_iff]
+  refine injective_baseChange_of_algebra_eq ?_ _ key
   exact Algebra.algebra_ext _ _ fun _ => rfl
 
 open scoped TensorProduct in

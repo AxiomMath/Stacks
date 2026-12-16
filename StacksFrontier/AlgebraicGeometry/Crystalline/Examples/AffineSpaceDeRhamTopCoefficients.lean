@@ -231,7 +231,7 @@ public theorem exists_pow_dvd_monomialCoeff (t : ℕ) (a : T.D) (k : Fin T.r) :
   have hcoeff : f.coeff (T.diagMonomial N + Finsupp.single k 1) = 0 := by
     by_contra hne
     have h := MvPolynomial.monomial_le_degreeOf k (MvPolynomial.mem_support_iff.mpr hne)
-    simp only [Finsupp.add_apply, diagMonomial_apply, Finsupp.single_eq_same] at h
+    simp only [add_apply, diagMonomial_apply, Finsupp.single_eq_same] at h
     omega
   rw [ha, map_add, map_smul, T.monomialCoeff_algebraMap, hcoeff, zero_add, smul_eq_mul]
   exact dvd_mul_right _ _

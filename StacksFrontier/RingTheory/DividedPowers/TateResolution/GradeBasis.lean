@@ -221,10 +221,10 @@ public def coeffZeroOutside (s : Set ℕ) : Submodule R (EvenVariableAlgebra A) 
   zero_mem' _ _ := rfl
   add_mem' := by
     intro x y hx hy n hn
-    rw [coeff_add, Finsupp.add_apply, hx n hn, hy n hn, add_zero]
+    rw [coeff_add, add_apply, hx n hn, hy n hn, add_zero]
   smul_mem' := by
     intro r x hx n hn
-    rw [coeff_smul, Finsupp.smul_apply, hx n hn, smul_zero]
+    rw [coeff_smul, smul_apply, hx n hn, smul_zero]
 
 /-- The `n`-th divided power of the new variable times anything has all its other coefficients
 zero. -/

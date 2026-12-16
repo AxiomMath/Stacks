@@ -215,7 +215,7 @@ theorem isNagata_of_isLocalization (R : Type u) [CommRing R] (M : Submonoid R) (
   intro q hq
   -- Contract `q` to a prime `p` of `R`.
   set p : Ideal R := q.comap (algebraMap R T) with hp
-  have hpprime : p.IsPrime := Ideal.comap_isPrime (algebraMap R T) q
+  have hpprime : p.IsPrime := Ideal.comap_isPrime q (algebraMap R T)
   -- `R ⧸ p` is N-2 since `R` is Nagata.
   have hN2p : IsN2_032u (R ⧸ p) :=
     fun L _ _ _ _ _ => (hR.isJapaneseRing_quotient p).finite L

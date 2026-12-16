@@ -119,7 +119,7 @@ theorem moduleStalkRestrictScalarsAddEquiv_smul
   change ((ρ r • (PresheafOfModules.ModuleColimit.ιM x : Mc)) : Mc) =
     ((ρ' (φ r) • (PresheafOfModules.ModuleColimit.ιM x : Mc')) : Mc')
   rw [hρ, ← ha, hψapp]
-  erw [PresheafOfModules.ModuleColimit.smul_eq]
+  rw [PresheafOfModules.ModuleColimit.smul_eq]
   exact (PresheafOfModules.ModuleColimit.smul_eq
     (M := (PresheafOfModules.pushforward (F := Functor.Elements.π Φ.fiber) (𝟙 _)).obj
       ((SheafOfModules.forget (commRingSheafToRingSheaf O')).obj M)) _ _ _ _).symm

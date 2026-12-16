@@ -375,7 +375,7 @@ theorem exists_fg_quotientSystem_formalSpectrum_iso_completionSheafULift
         (Nat.mul_ne_zero hm (Nat.succ_ne_zero t))
     have hKle : (I₀ ^ (m * (t + 1)) : Ideal A) ≤ 𝔞 ^ (t + 1) := by
       rw [pow_mul]
-      exact pow_le_pow_left' (hmle.trans hI𝔞) (t + 1)
+      exact pow_le_pow_left (hmle.trans hI𝔞) (t + 1)
     obtain ⟨V, c, hc, hideal⟩ :=
       exists_isClosedImmersionInto_completionSheafULift_stageIdeal_eq B S hS A X P hA T 𝔞 hcuts
         (⟨I₀ ^ (m * (t + 1)), hwid⟩ : WeakIdeals A) (Nat.succ_ne_zero t) hKle

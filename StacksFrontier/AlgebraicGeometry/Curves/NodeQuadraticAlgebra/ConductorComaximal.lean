@@ -152,7 +152,7 @@ public theorem not_le_comap_of_isMaximal_two_mul_sub_mem (k : Type u) (A : Type 
   intro n hn hun hle
   have := hn
   have hP : (Ideal.comap (algebraMap A ↥(integralClosure A (FractionRing A))) n).IsPrime :=
-    Ideal.comap_isPrime _ n
+    Ideal.comap_isPrime n _
   obtain ⟨i, hi, hile⟩ := hP.prod_le.mp hle
   have := hmax i hi
   have heq : 𝔪 i = Ideal.comap (algebraMap A ↥(integralClosure A (FractionRing A))) n :=

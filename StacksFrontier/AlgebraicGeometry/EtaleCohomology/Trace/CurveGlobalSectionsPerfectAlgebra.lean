@@ -708,9 +708,9 @@ lemma projective_cokernel_of_finite_tensor_exact {Λ : Type u} [Ring Λ] [Small.
     rw [← hrC y] at he
     simp +instances only [_root_.map_sum, Finset.sum_apply, D.natural_right, hcA] at he
     have hxi : cA x i = q (bA.coord i) := by
-      simp +instances only [_root_.map_sum, Finset.sum_apply, hcA, Module.Basis.repr_self,
-        Finsupp.single_apply, apply_ite, MulOpposite.op_one, MulOpposite.op_zero, ite_smul,
-        zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, x]
+      simp +instances only [_root_.map_sum, Finset.sum_apply, hcA, Module.Basis.repr_self_apply,
+        apply_ite, MulOpposite.op_one, MulOpposite.op_zero, ite_smul, zero_smul,
+        Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, x]
       exact one_smul Λᵐᵒᵖ _
     rw [hxi] at he
     rw [← he]

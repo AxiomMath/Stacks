@@ -337,7 +337,7 @@ private theorem exists_squareZeroTruncationAlongOfCoords
         ((TrivSqZeroExt.map r) (iB b)) =
       (TrivSqZeroExt.fstHom k k (k × W)) (iB b)
     exact TrivSqZeroExt.fst_map r (iB b)
-  let J : Ideal B := RingHom.ker qW.toRingHom
+  let J : Ideal B := RingHom.ker (qW : B →+* TrivSqZeroExt k U)
   have hJker : J ≤ RingHom.ker e.hom.toRingHom := by
     intro b hb
     have hzero : qW b = 0 := hb
@@ -744,7 +744,7 @@ private theorem exists_squareZero_splitting {V : Type z} [AddCommGroup V] [Modul
     ∃ (W : Submodule k V) (_b : V ≃ₗ[k] k × W), Module.finrank k W = n - 1 := by
   let i : Fin n := ⟨0, by omega⟩
   let β := Module.finBasisOfFinrankEq k V hV
-  let ℓ : V →ₗ[k] k := (Finsupp.lapply i).comp β.repr.toLinearMap
+  let ℓ : V →ₗ[k] k := β.coord i
   let s : k →ₗ[k] V := β.repr.symm.toLinearMap.comp (Finsupp.lsingle i)
   have hℓs : ℓ.comp s = LinearMap.id := by
     ext

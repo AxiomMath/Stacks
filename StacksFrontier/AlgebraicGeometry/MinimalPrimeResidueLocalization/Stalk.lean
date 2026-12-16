@@ -46,9 +46,6 @@ public noncomputable def normalizationStalkAlgEquivOfAffineOpen (X : Scheme.{u})
     {x : X} {U : X.Opens} (hU : IsAffineOpen U) (hxU : x ∈ U) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra (X.presheaf.stalk x)
-        (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-      (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
     normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       integralClosure (X.presheaf.stalk x)
         (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) := by
@@ -90,9 +87,6 @@ public noncomputable def
     (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra (X.presheaf.stalk x)
-        (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
-      (minimalPrimeResidueFieldProductHom (X.presheaf.stalk x)).toAlgebra
     normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       integralClosure (X.presheaf.stalk x)
         (minimalPrimeResidueFieldProduct (X.presheaf.stalk x)) :=
@@ -109,9 +103,6 @@ public noncomputable def
     (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
-    letI : Algebra (X.presheaf.stalk x)
-        (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-      (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
     normalizationPushforwardStalk X hX x ≃ₐ[X.presheaf.stalk x]
       integralClosure (X.presheaf.stalk x)
         (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=

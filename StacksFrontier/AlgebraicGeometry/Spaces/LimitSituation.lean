@@ -297,7 +297,7 @@ theorem hasLimit : HasLimit A.system := ⟨⟨A.cone, A.isLimitCone⟩⟩
 being a thin category, so their cardinality is below any infinite cardinal. -/
 theorem mk_hom_lt_aleph0 (i j : A.Iᵒᵖ) : #(i ⟶ j) < ℵ₀ :=
   have : Finite (i ⟶ j) := Finite.of_subsingleton
-  lt_aleph0_of_finite _
+  mk_lt_aleph0 _
 
 /-- The opposite of the index set of a limit situation has the same cardinality as the index
 set itself. -/

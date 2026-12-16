@@ -97,7 +97,7 @@ theorem Algebra.EssFiniteType.exists_field_essFiniteType_localization {R S : Typ
     ∃ (K : Type u) (_ : Field K) (_ : Algebra K (Localization.AtPrime q)),
       Algebra.EssFiniteType K (Localization.AtPrime q) := by
   let p : Ideal R := q.comap (algebraMap R S)
-  have : p.IsPrime := Ideal.comap_isPrime _ q
+  have : p.IsPrime := Ideal.comap_isPrime q _
   have : q.LiesOver p := ⟨rfl⟩
   obtain ⟨K, _, _, _⟩ := h p
   let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=

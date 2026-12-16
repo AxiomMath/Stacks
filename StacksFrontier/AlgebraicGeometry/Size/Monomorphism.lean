@@ -66,7 +66,7 @@ theorem mk_mvPolynomial_fin_le (B : Type u) [CommRing B] (n : ℕ) :
 /-- `#(Finset α) ≤ max ℵ₀ #α`. -/
 private theorem mk_finset_le (α : Type u) : #(Finset α) ≤ max ℵ₀ #α := by
   rcases finite_or_infinite α with h | h
-  · exact (lt_aleph0_of_finite (Finset α)).le.trans (le_max_left _ _)
+  · exact (mk_lt_aleph0 (Finset α)).le.trans (le_max_left _ _)
   · rw [mk_finset_of_infinite]; exact le_max_right _ _
 
 /-- The pairs `(n, I)` of a natural number `n` and a finitely generated ideal `I` of

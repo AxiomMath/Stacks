@@ -327,7 +327,7 @@ private theorem exists_prime_closedFiber_lift {A B C R : Type*} [CommRing A] [Co
     isScalarTower_tensorBaseChange (A := A) (B := B) (C := C) (R := R)
   have _ : Algebra.IsPushout B B' C C' := isPushout_tensorBaseChange (A := A)
   have hpB : p.comap (algebraMap B B') = maximalIdeal B :=
-    le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime (algebraMap B B') p).ne_top)
+    le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime p (algebraMap B B')).ne_top)
       (Ideal.map_le_iff_le_comap.mp (sup_le_iff.mp hp).2)
   obtain ⟨q, hq, hqp, hqC⟩ :=
     Stacks.Flatness.Stratification.exists_prime_pushout_of_closed_surjective (A := B) (B := B')

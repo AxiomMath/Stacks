@@ -242,14 +242,14 @@ private theorem localRingIso_respectsIso : RingHom.RespectsIso (@LocalRingIso) :
   constructor
   · intro R S T _ _ _ f e hf q hq
     let p := Ideal.comap (e : S →+* T) q
-    have : p.IsPrime := Ideal.comap_isPrime (e : S →+* T) q
+    have : p.IsPrime := Ideal.comap_isPrime q (e : S →+* T)
     have hI : Ideal.comap ((e : S →+* T).comp f) q = p.comap f := by simp [p, Ideal.comap_comap]
     exact localRingHom_bijective_comp _ p q f (e : S →+* T) hI rfl
       (localRingHom_bijective_congr hI (hf p))
       (Localization.localRingEquiv p q (e : S ≃+* T) rfl).bijective
   · intro R S T _ _ _ f e hf q hq
     let p := Ideal.comap f q
-    have : p.IsPrime := Ideal.comap_isPrime f q
+    have : p.IsPrime := Ideal.comap_isPrime q f
     have hI : Ideal.comap (f.comp (e : R →+* S)) q = p.comap (e : R →+* S) := by
       simp [p, Ideal.comap_comap]
     exact localRingHom_bijective_comp _ p q (e : R →+* S) f hI rfl
@@ -318,8 +318,8 @@ private theorem tensor_localRingHom_bijective
     (q : Ideal (A ⊗[R] C)) [q.IsPrime] :
     Function.Bijective (Localization.localRingHom (Ideal.comap (algebraMap A (A ⊗[R] C)) q)
       q (algebraMap A (A ⊗[R] C)) rfl) := by
-  let p := Ideal.comap (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := C)) q
-  have : p.IsPrime := Ideal.comap_isPrime _ q
+  let p := Ideal.comap (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := C)).toRingHom q
+  have : p.IsPrime := Ideal.comap_isPrime q _
   let i := Ideal.comap (algebraMap R C) p
   let eTotal := tensorAtPrimeAlgEquiv (A := A) hf p
   let E := A ⊗[R] C
@@ -386,7 +386,7 @@ theorem localRingHom_bijective_stableUnderComposition :
             (Localization.localRingHom (Ideal.comap f q) q f rfl)) := by
   intro R A B _ _ _ f g hf hg r hr
   let q := Ideal.comap g r
-  have : q.IsPrime := Ideal.comap_isPrime g r
+  have : q.IsPrime := Ideal.comap_isPrime r g
   change Function.Bijective
     (Localization.localRingHom (q.comap f) r (g.comp f) (Ideal.comap_comap f g))
   exact localRingHom_bijective_comp (q.comap f) q r f g rfl rfl (hf q) (hg r)

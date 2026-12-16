@@ -56,7 +56,7 @@ namespace AlgebraicGeometry
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- The inverse of the equivalence of Tag 0DV5 (3), followed by the inclusion into all sheaves,
 preserves finite limits. -/
@@ -154,7 +154,7 @@ theorem preservesFiniteLimits_representationSheaf :
     (((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).inverse ⋙ ObjectProperty.ι _) ⋙
       (sheafCompose (SmallEtale.topology B X.obj X.property) (ModuleCat.uliftFunctor.{r, u + 1} Λ) ⋙
         (@SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ) _
-          (Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ)).functor))
+          (ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ))).functor))
   exact Limits.comp_preservesFiniteLimits _ _
 
 /-- **`ρ ↦ ℱ_ρ` preserves finite colimits.** -/
@@ -166,7 +166,7 @@ theorem preservesFiniteColimits_representationSheaf :
     (((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).inverse ⋙ ObjectProperty.ι _) ⋙
       (sheafCompose (SmallEtale.topology B X.obj X.property) (ModuleCat.uliftFunctor.{r, u + 1} Λ) ⋙
         (@SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ) _
-          (Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ)).functor))
+          (ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ))).functor))
   exact Limits.comp_preservesFiniteColimits _ _
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]

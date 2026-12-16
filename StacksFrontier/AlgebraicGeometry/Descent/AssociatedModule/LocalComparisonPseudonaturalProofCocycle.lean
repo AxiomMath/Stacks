@@ -132,14 +132,22 @@ public theorem conjugateIsoEquiv_pushforwardCongr₂ (adjF : F ⊣ F') (adjG : G
     (φG : S ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj R)
     (ψF : R ⟶ (F'.sheafPushforwardContinuous RingCat.{u} K J).obj S)
     (ψG : R ⟶ (G'.sheafPushforwardContinuous RingCat.{u} K J).obj S)
-    (HF₁ : Functor.whiskerRight (NatTrans.op adjF.counit) R.obj =
-      ψF.hom ≫ F'.op.whiskerLeft φF.hom)
-    (HF₂ : φF.hom ≫ F.op.whiskerLeft ψF.hom ≫
-      Functor.whiskerRight (NatTrans.op adjF.unit) S.obj = 𝟙 S.obj)
-    (HG₁ : Functor.whiskerRight (NatTrans.op adjG.counit) R.obj =
-      ψG.hom ≫ G'.op.whiskerLeft φG.hom)
-    (HG₂ : φG.hom ≫ G.op.whiskerLeft ψG.hom ≫
-      Functor.whiskerRight (NatTrans.op adjG.unit) S.obj = 𝟙 S.obj)
+    (HF₁ : haveI := Functor.isContinuous_comp F' F K J K
+      SheafOfModules.pushforwardIdHom R ≫
+        (Functor.sheafPushforwardContinuousNatTrans adjF.counit _ _ _).app R =
+          SheafOfModules.pushforwardCompHom ψF φF)
+    (HF₂ : haveI := Functor.isContinuous_comp F F' J K J
+      SheafOfModules.pushforwardCompHom φF ψF ≫
+        (Functor.sheafPushforwardContinuousNatTrans adjF.unit _ _ _).app S =
+          SheafOfModules.pushforwardIdHom S)
+    (HG₁ : haveI := Functor.isContinuous_comp G' G K J K
+      SheafOfModules.pushforwardIdHom R ≫
+        (Functor.sheafPushforwardContinuousNatTrans adjG.counit _ _ _).app R =
+          SheafOfModules.pushforwardCompHom ψG φG)
+    (HG₂ : haveI := Functor.isContinuous_comp G G' J K J
+      SheafOfModules.pushforwardCompHom φG ψG ≫
+        (Functor.sheafPushforwardContinuousNatTrans adjG.unit _ _ _).app S =
+          SheafOfModules.pushforwardIdHom S)
     (he : φG ≫ (Functor.sheafPushforwardContinuousNatTrans α.hom RingCat.{u} J K).app R = φF)
     (he' : ψF ≫ (Functor.sheafPushforwardContinuousNatTrans
         (conjugateIsoEquiv adjG adjF α).hom RingCat.{u} K J).app S = ψG) :

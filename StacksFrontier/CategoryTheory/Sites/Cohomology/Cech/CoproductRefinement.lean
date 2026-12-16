@@ -217,12 +217,10 @@ private theorem cechProductMap_coproduct {T : C} (E : PreZeroHypercover.{w} T)
 -- coproduct, starting with `Limits.FormalCoproduct.evalOp`. Without that unfolding at
 -- `implicit` transparency the associativity move below cannot see the two sides as composable.
 attribute [local implicit_reducible] cechFormalCoproduct
-  CategoryTheory.Limits.FormalCoproduct.evalOp
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj
-  CategoryTheory.PreZeroHypercover.singleton in
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
+    CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex AlgebraicTopology.AlternatingCofaceMapComplex.obj
+    CategoryTheory.PreZeroHypercover.singleton in
 /-- On a finitary extensive category, a presheaf preserving finite products has the same Čech
 complex for a finite family of morphisms with fixed target as for the single morphism from the
 coproduct of that family. -/
@@ -357,12 +355,10 @@ private theorem nonempty_isColimit_powerCofan'
 
 attribute [local implicit_reducible] coproductOverCofan
 attribute [local implicit_reducible] cechFormalCoproduct
-  CategoryTheory.Limits.FormalCoproduct.evalOp
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  AlgebraicTopology.alternatingCofaceMapComplex
-  AlgebraicTopology.AlternatingCofaceMapComplex.obj
-  CategoryTheory.PreZeroHypercover.singleton in
+    CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
+    CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
+    AlgebraicTopology.alternatingCofaceMapComplex AlgebraicTopology.AlternatingCofaceMapComplex.obj
+    CategoryTheory.PreZeroHypercover.singleton in
 /-- **The Čech complex of a family agrees with the Čech complex of the morphism from the
 coproduct of its members**, as soon as the coproducts in the slice over the common target are
 universal and the coefficient presheaf turns the coproducts involved into products.

@@ -397,11 +397,11 @@ public theorem lcStructureComm_square (V : (S.obj).Opens) :
 
 /-- The two composite comparisons of structure sheaves round the square agree. -/
 public theorem lcStructureMap_comp_baseChangeOpensIso :
-    SheafOfModules.comparisonComp (structureMap B S.obj S.property) (lcStructureMapRing B f) ≫
+    SheafOfModules.pushforwardCompHom (structureMap B S.obj S.property) (lcStructureMapRing B f) ≫
         (Functor.sheafPushforwardContinuousNatTrans (lcBaseChangeOpensIso B f).hom RingCat.{u}
           (Opens.grothendieckTopology ↥S.obj) (topology B T.obj T.property)).app
           (structureSheaf B T.obj T.property) =
-      SheafOfModules.comparisonComp (lcSchemeHom B f).toRingCatSheafHom
+      SheafOfModules.pushforwardCompHom (lcSchemeHom B f).toRingCatSheafHom
         (structureMap B T.obj T.property) := by
   apply ObjectProperty.hom_ext
   refine NatTrans.ext (funext fun V ↦ ?_)

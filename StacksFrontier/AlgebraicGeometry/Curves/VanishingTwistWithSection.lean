@@ -117,6 +117,7 @@ public theorem exists_invertible_isZero_cohomologyOverField_one_and_zero_lt_finr
       SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₀ ∧
         IsZero (cohomologyOverField k f L₀ 1) ∧
           0 < Module.finrank k (cohomologyOverField k f L₀ 0) := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hN : AlgebraicGeometry.IsNoetherian X :=
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have hS : X.IsSeparated :=

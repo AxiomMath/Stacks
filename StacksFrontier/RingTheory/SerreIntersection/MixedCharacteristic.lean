@@ -207,8 +207,9 @@ def quotientComapAlgEquiv {S : Type u} [CommRing S] [Algebra S A]
     (S ⧸ P.comap (algebraMap S A)) ≃ₐ[S] A ⧸ P :=
   (Ideal.quotientEquivAlgOfEq S (by
       ext x
-      simp only [Ideal.mem_comap, RingHom.mem_ker, AlgHom.coe_comp, Function.comp_apply,
-        Algebra.ofId_apply, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem])).trans
+      simp only [Ideal.mem_comap, RingHom.mem_ker, AlgHom.coe_toRingHom, AlgHom.coe_comp,
+        Function.comp_apply, Algebra.ofId_apply, Ideal.Quotient.mkₐ_eq_mk,
+        Ideal.Quotient.eq_zero_iff_mem])).trans
     (Ideal.quotientKerAlgEquivOfSurjective
       (f := (Ideal.Quotient.mkₐ S P).comp (Algebra.ofId S A))
       (Ideal.Quotient.mk_surjective.comp hT))

@@ -100,7 +100,7 @@ theorem Ideal.exists_comap_eq_of_mem_associatedPrimes {R A : Type*} [CommRing R]
   · intro r hr
     by_contra hrq
     exact Set.disjoint_left.mp hPdisj hr ⟨r, hrq, rfl⟩
-  · rw [ha, ← hI, (Ideal.comap_isPrime _ P).radical_le_iff]
+  · rw [ha, ← hI, (Ideal.comap_isPrime P _).radical_le_iff]
     exact Ideal.comap_mono hIP
 
 namespace AlgHom

@@ -439,6 +439,7 @@ noncomputable def isGradedSheafHom_tensor (hT : IsGradedTensorProduct M N T)
             (hT.tmul i j' (Opposite.op W.left) ((M.piece i).val.map W.hom.op x) y) := fun r =>
       hT.universal_app L n U (hG.sectionsEquiv n U r) i j' k (by omega)
         (Over.mk (W.hom ≫ V.hom)) ((M.piece i).val.map W.hom.op x) y
+    simp only [Equiv.toFun_as_coe]
     rw [e, e, e]
     exact hG.sectionsEquiv_add n U p q (i + j') k (by omega) (Over.mk (W.hom ≫ V.hom)) _
   sectionsEquiv_smul n U r p i j hij V x := by
@@ -451,6 +452,7 @@ noncomputable def isGradedSheafHom_tensor (hT : IsGradedTensorProduct M N T)
         (Over.mk (W.hom ≫ V.hom)) ((M.piece i).val.map W.hom.op x) y
     have hr : R.obj.map (Over.mk (W.hom ≫ V.hom)).hom.op r =
         R.obj.map W.hom.op (R.obj.map V.hom.op r) := ring_map_comp_op W.hom V.hom r
+    simp only [Equiv.toFun_as_coe]
     rw [e, e, hG.sectionsEquiv_smul n U r p (i + j') k (by omega)
       (Over.mk (W.hom ≫ V.hom)), hr]
   sectionsEquiv_naturality n {U U'} q p i j hij V := by

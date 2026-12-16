@@ -64,11 +64,11 @@ theorem basisReduction_eq_zero_iff {M : Type*} [AddCommGroup M] [Module ℤ_[p] 
     · refine (b.repr x).support.finite_toSet.subset fun i hi => ?_
       rw [Finset.mem_coe, Finsupp.mem_support_iff, hc]
       exact mul_ne_zero (pow_ne_zero _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero)) hi
-    · rw [map_smul, LinearEquiv.apply_symm_apply, Finsupp.smul_apply, Finsupp.ofSupportFinite_coe,
+    · rw [map_smul, LinearEquiv.apply_symm_apply, smul_apply, Finsupp.ofSupportFinite_coe,
         hc, smul_eq_mul]
   · rintro ⟨y, rfl⟩
     ext i
-    simp only [basisReduction, AddMonoidHom.coe_mk, ZeroHom.coe_mk, map_smul, Finsupp.smul_apply,
+    simp only [basisReduction, AddMonoidHom.coe_mk, ZeroHom.coe_mk, map_smul, smul_apply,
       smul_eq_mul, map_mul, map_pow, map_natCast, Pi.zero_apply]
     rw [← Nat.cast_pow, ZMod.natCast_self, zero_mul]
 

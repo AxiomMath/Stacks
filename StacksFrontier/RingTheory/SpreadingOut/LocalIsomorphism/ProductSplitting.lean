@@ -202,18 +202,18 @@ theorem exists_localizedRetraction_of_ker_le_sq (R S : Type) [CommRing R] [CommR
             have :=
               eB.toRingEquiv.injective (show eB.toRingEquiv x = eB.toRingEquiv 0 by simpa using hx)
             simpa using this)
-    have hkerσ' :
-      RingHom.ker (eB'.comp (τ.comp eA')) = Ideal.map eA.toRingEquiv.symm (RingHom.ker τ) := by
+    have hkerσ' : RingHom.ker (eB'.comp (τ.comp eA')) =
+        Ideal.map (eA.toRingEquiv.symm : A' →+* A) (RingHom.ker τ) := by
       rw [← RingHom.comap_ker, hkerEB, ← RingHom.ker_eq_comap_bot, ← RingHom.comap_ker, heA'def,
-        Ideal.comap_coe, ← Ideal.map_symm eA.toRingEquiv]
+        ← Ideal.map_symm eA.toRingEquiv]
     rw [hkerσ']
     calc
-      Ideal.map eA.toRingEquiv.symm (RingHom.ker τ) ≤
-          Ideal.map eA.toRingEquiv.symm (RingHom.ker τ * RingHom.ker τ) :=
+      Ideal.map (eA.toRingEquiv.symm : A' →+* A) (RingHom.ker τ) ≤
+          Ideal.map (eA.toRingEquiv.symm : A' →+* A) (RingHom.ker τ * RingHom.ker τ) :=
         Ideal.map_mono hsq'
       _ =
-          Ideal.map eA.toRingEquiv.symm (RingHom.ker τ) *
-            Ideal.map eA.toRingEquiv.symm (RingHom.ker τ) :=
+          Ideal.map (eA.toRingEquiv.symm : A' →+* A) (RingHom.ker τ) *
+            Ideal.map (eA.toRingEquiv.symm : A' →+* A) (RingHom.ker τ) :=
         Ideal.map_mul _ _ _
 
 /-- Let `σ : S_f → R_f` be a retraction of `ν_f` whose kernel is finitely generated and annihilated
@@ -415,7 +415,7 @@ theorem exists_idempotent_quotient_algEquiv_away (R S : Type) [CommRing R] [Comm
   have h1g : (1 : Sf) - (1 - e) = e := by ring
   have hspan : Ideal.span {(1 : Sf) - (1 - e)} = RingHom.ker σ := by rw [h1g, hIe]
   have e2 : (Sf ⧸ RingHom.ker σ) ≃ₐ[Rf] Rf := by
-    have hkeq : RingHom.ker σa = RingHom.ker σ := rfl
+    have hkeq : RingHom.ker (σa : Sf →+* Rf) = RingHom.ker σ := rfl
     exact hkeq ▸ Ideal.quotientKerAlgEquivOfSurjective (f := σa) hsurja
   exact (Ideal.quotientEquivAlgOfEq Rf hspan).trans e2
 

@@ -262,7 +262,7 @@ private lemma map_torsionIdeal_algEquiv
     change (∃ n : ℕ, algebraMap R B a ^ n * e x = 0) ↔ ∃ n : ℕ, algebraMap R A a ^ n * x = 0
     refine exists_congr fun n => ?_
     rw [← e.commutes a, ← map_pow, ← map_mul, map_eq_zero_iff _ e.injective]
-  rw [← hc, Ideal.map_comap_of_surjective e.toRingEquiv e.surjective]
+  rw [← hc, Ideal.map_comap_of_surjective (e.toRingEquiv : A →+* B) e.surjective]
 
 /-- Transport of the affine blowup along an equality of denominators. -/
 private noncomputable def affineBlowup0BIP_algEquiv_of_denominator_eq
@@ -274,7 +274,7 @@ private noncomputable def affineBlowup0BIP_algEquiv_of_denominator_eq
 
 /-- **Stacks 0BJ3.** The base change of the blowup of `B` to `A`, modulo `π`-power torsion, is
 the blowup of `A`. -/
-private theorem nonempty_blowupBaseChangeAlgEquiv (S : NeronSituation) (π : S.R)
+private theorem nonempty_blowupBaseChangeAlgEquiv (S : NeronSituation.{u, v, w}) (π : S.R)
     (B : Type*) [CommRing B] [Algebra S.R B] (f : B →ₐ[S.R] S.A)
     (hf : Function.Surjective f)
     (ha : algebraMap S.R B π ∈ Ideal.comap f.toRingHom S.maximalIdealPreimage) :
@@ -336,7 +336,7 @@ private theorem nonempty_blowupBaseChangeAlgEquiv (S : NeronSituation) (π : S.R
 of `A` at `𝔭`: it is the blowup of `B` at the preimage of `𝔭`, modulo the extended kernel and
 then modulo the `π`-power torsion. -/
 @[stacks 0BJ3 "neron_surjection"]
-lemma blowup_quotient_by_surjection (S : NeronSituation) (π : S.R)
+lemma blowup_quotient_by_surjection (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : Ideal.span ({π} : Set S.R) = IsLocalRing.maximalIdeal S.R)
     (B : Type*) [CommRing B] [Algebra S.R B] [Module.Flat S.R B]
     [Algebra.FiniteType S.R B]

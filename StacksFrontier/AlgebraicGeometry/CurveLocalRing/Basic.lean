@@ -121,6 +121,7 @@ its dimension is its dimension at `x`, which at a closed point is the Krull dime
 ring; and the dimension of a curve is one. -/
 public theorem ringKrullDim_stalk_eq_one_of_isCurve [IsCurve k f] {x : X}
     (hx : IsClosed ({x} : Set X)) : ringKrullDim (X.presheaf.stalk x) = 1 := by
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx,
     ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)]
@@ -134,6 +135,10 @@ public theorem coheight_eq_one_of_isCurve [IsCurve k f] {x : X}
   have h := ringKrullDim_stalk_eq_one_of_isCurve k f hx
   rw [ringKrullDim_stalk_eq_coheight] at h
   exact_mod_cast h
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- **Items (1), (2) and (3) of [Stacks, Tag 0B8Y].** At a closed point `x` of a curve over a
 field the local ring `𝒪_{X,x}` is regular if and only if it is normal if and only if it is a

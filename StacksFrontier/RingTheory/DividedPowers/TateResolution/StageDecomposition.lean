@@ -181,9 +181,8 @@ public theorem stage_insert_even_decomposition
       rfl
     rw [hx0, map_zero] at hCx
     have hval := DFunLike.congr_fun hCx n
-    simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.finsetSum_apply,
-      Finsupp.single_apply] at hval
-    rw [Finset.sum_ite_eq' s n (fun m => (⟨a m, ha m⟩ :
+    simp only [zero_apply, sum_apply, Finsupp.single_apply] at hval
+    rw [Finset.sum_ite_eq s n (fun m => (⟨a m, ha m⟩ :
       finiteVariableStage γ ι hp.generator S))] at hval
     have hzero : (⟨a n, ha n⟩ : finiteVariableStage γ ι hp.generator S) = 0 := by
       simpa [hn] using hval.symm

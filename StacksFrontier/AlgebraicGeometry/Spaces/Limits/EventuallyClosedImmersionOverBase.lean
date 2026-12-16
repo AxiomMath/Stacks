@@ -591,7 +591,7 @@ theorem eventually_isClosedImmersion_app_of_h07SR
         (IsPullback.of_hasPullback f p) hf).1
   have hHom : ∀ a b : Iᵒᵖ, #(a ⟶ b) < B.cutoff.ord.cof := fun a b =>
     have : Finite (a ⟶ b) := Finite.of_subsingleton
-    (lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff_cof
+    (mk_lt_aleph0 _).trans B.aleph0_lt_cutoff_cof
   exact h07SR I E hI hHom hlimRep
 
 /-- **Stacks 0A0T.** Let `Y` be an algebraic space over `S` and let `X = lim X_i` be a directed

@@ -121,11 +121,6 @@ private theorem pow_span_lift
       exact he ▸ K.mul_mem_left _ ih
   exact hp a (hpow.symm ▸ ha)
 
-private theorem cast_heq_eq {α β : Sort u} {a : α} {b : β} (h : HEq a b) :
-    cast (type_eq_of_heq h) a = b := by
-  cases h
-  rfl
-
 private theorem cast_smul_indexed {ι : Type v} {R : Type w} (M : ι → Type u)
     [∀ i, SMul R (M i)] {i j : ι} (h : i = j) (r : R) (x : M i) :
     cast (congrArg M h) (r • x) = r • cast (congrArg M h) x := by
@@ -195,7 +190,7 @@ private theorem reesLift_smul : ∀ (n : ℕ) (r a : X.presheaf.obj (op U.val))
   have honeHEq := situ.algebra.one_mul (n : ℤ) (op U.val) (q.symm ⟨a, ha⟩)
   let hTy := type_eq_of_heq honeHEq
   have honeCast : cast hTy ((situ.algebra.mul 0 (n : ℤ)).app (op U.val) e
-      (q.symm ⟨a, ha⟩)) = q.symm ⟨a, ha⟩ := cast_heq_eq honeHEq
+      (q.symm ⟨a, ha⟩)) = q.symm ⟨a, ha⟩ := (cast_eq_iff_heq (e := hTy)).mpr honeHEq
   have hpTy : hTy = congrArg M hidx := Subsingleton.elim _ _
   have hGMul := (Stacks.RelativeProj.Situation.sectionRingStructure situ).mul_homogeneous
     U.val 0 n (rS • e) (q.symm ⟨a, ha⟩)
@@ -222,7 +217,7 @@ private theorem reesLift_smul : ∀ (n : ℕ) (r a : X.presheaf.obj (op U.val))
         simp
       _ = cast hNatTy (GradedMonoid.GMul.mul (A := situ.sectionPieces U.val)
           (i := 0) (j := n) (rS • e) (q.symm ⟨a, ha⟩)) :=
-        congrArg (cast hNatTy) (cast_heq_eq hGMul.symm)
+        congrArg (cast hNatTy) ((cast_eq_iff_heq (e := hGMulTy)).mpr hGMul.symm)
   have hSigma : GradedMonoid.mk n (rS • q.symm ⟨a, ha⟩) =
       GradedMonoid.mk (0 + n) (GradedMonoid.GMul.mul
         (A := situ.sectionPieces U.val) (i := 0) (j := n)
@@ -261,7 +256,7 @@ private theorem reesLift_mul : ∀ (n m : ℕ) (a b : X.presheaf.obj (op U.val))
       (situ.algebra.mul (n : ℤ) (m : ℤ)).app (op U.val)
         (qn.symm ⟨a, ha⟩) (qm.symm ⟨b, hb⟩) := by
     have hp : type_eq_of_heq hGMul = hTy := Subsingleton.elim _ _
-    simpa [hp] using cast_heq_eq hGMul
+    simpa [hp] using (cast_eq_iff_heq (e := type_eq_of_heq hGMul)).mpr hGMul
   let qnmInt := data.pieceEquiv ((n : ℤ) + (m : ℤ)) (by omega) U
   apply Subtype.ext
   have hqnmCast : (qnmInt (cast hTy (GradedMonoid.GMul.mul

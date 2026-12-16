@@ -57,7 +57,7 @@ theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i, pderiv 
   have hmi : 1 ≤ m i := Nat.one_le_iff_ne_zero.mpr fun h0 => hp (h0 ▸ dvd_zero p)
   have hle : Finsupp.single i 1 ≤ m := Finsupp.single_le_iff.mpr hmi
   have hc := coeff_pderiv (i := i) f (m - Finsupp.single i 1)
-  rw [h i, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, tsub_add_cancel_of_le hle,
+  rw [h i, AddMonoidAlgebra.coeff_zero, zero_apply, tsub_add_cancel_of_le hle,
     Finsupp.tsub_apply, Finsupp.single_eq_same,
     eq_comm, mul_eq_zero] at hc
   rcases hc with hc | hc
@@ -178,7 +178,7 @@ theorem coeff_single_one_shear (a : R) (f : MvPolynomial (Fin 2) R) (d : ℕ) :
     simpa using Ne.symm hid
   · intro hd'
     rw [homogeneousComponent_eq_zero d f (by simpa [Nat.lt_succ_iff] using hd'), map_zero,
-      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+      AddMonoidAlgebra.coeff_zero, zero_apply]
 
 end Shear
 
@@ -215,9 +215,9 @@ theorem irreducible_of_irreducible_map {σ K L : Type*} [Field K] [Field L] (φ 
       ext m
       by_cases hm : m = 0
       · simp [hm]
-      · rw [coeff_C, ite_eq_right (Ne.symm hm)]
+      · rw [coeff_C, ite_eq_right hm]
         have := congrArg (fun q : MvPolynomial _ _ => q.coeff m) hc.2
-        rw [coeff_map, coeff_C, ite_eq_right (Ne.symm hm)] at this
+        rw [coeff_map, coeff_C, ite_eq_right hm] at this
         exact (map_eq_zero φ).mp this
     have h0 := congrArg (fun q : MvPolynomial _ _ => q.coeff 0) hc.2
     rw [coeff_map, coeff_C, ite_eq_left rfl] at h0
@@ -284,7 +284,7 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
     intro h
     have := congrArg (fun q : MvPolynomial _ _ => q.coeff m) h
     rw [coeff_homogeneousComponent, ite_eq_left (show m.degree = d from hmd.symm),
-      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+      AddMonoidAlgebra.coeff_zero, zero_apply] at this
     exact mem_support_iff.mp hm this
   set P : Polynomial F := aeval ![Polynomial.X, 1] H
   have hP0 : P ≠ 0 := fun h => hH0 <| by

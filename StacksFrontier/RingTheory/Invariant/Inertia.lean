@@ -837,7 +837,7 @@ public theorem exists_etale_away_fixedPoints_inertia (q : Ideal R) [q.IsPrime] :
       change Ideal.comap (algebraMap R' S) ⊥ ≤ p'
       rw [← RingHom.ker_eq_comap_bot, hleft_ker]
       exact bot_le)
-  let r0 := qS₀.comap Algebra.TensorProduct.includeRight
+  let r0 := qS₀.comap (Algebra.TensorProduct.includeRight : R →ₐ[RG] S).toRingHom
   have hr_prime : r0.IsPrime := hqS₀_prime.comap _
   have hr_under : r0.under RG = q.under RG := by
     change Ideal.comap (algebraMap RG R) (Ideal.comap
@@ -895,7 +895,7 @@ public theorem exists_etale_away_fixedPoints_inertia (q : Ideal R) [q.IsPrime] :
   obtain ⟨f, hf⟩ := hfqS_exists
   have hqS_inertia : q.inertia G = qS.inertia G := by
     apply MulSemiringAction.inertia_eq_inertia_baseChange (G := G) (R := R) (A := R') q qS
-    change q = qS.comap Algebra.TensorProduct.includeRight
+    change q = qS.comap (Algebra.TensorProduct.includeRight : R →ₐ[RG] S).toRingHom
     exact hqS_under.symm
   have hfixI : ∀ h ∈ q.inertia G, h • f = f := by
     intro h hh

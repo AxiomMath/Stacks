@@ -87,9 +87,6 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-attribute [local instance] Scheme.Modules.toPresheaf_additive
-  Scheme.Modules.toPresheaf_stalkFunctor_additive
-
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The structural homomorphism `f⁻¹𝒪_Y ⟶ 𝒪_X` of sheaves of rings on the small Zariski site of

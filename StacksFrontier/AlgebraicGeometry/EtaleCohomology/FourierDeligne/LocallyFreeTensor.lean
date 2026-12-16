@@ -50,7 +50,7 @@ def etaleModuleConstantTensorIso (X : Scheme.{u}) (E E' : ModuleCat.{u + 1} Λ) 
       (c.obj E) (c.obj E') ≪≫
     (presheafToSheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).mapIso e
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **The tensor product of two étale-locally free sheaves of finite rank is étale-locally free of
 finite rank.** -/
 theorem isLocallyFreeEtaleModule_tensor {X : Scheme.{u}} {A B : EtaleModules.{u, 0} Λ X}

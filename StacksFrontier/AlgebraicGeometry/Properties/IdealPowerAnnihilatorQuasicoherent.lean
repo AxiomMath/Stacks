@@ -315,7 +315,7 @@ theorem map_mem_pow_sections (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submo
     Ideal.map_le_iff_le_comap.mpr fun x hx ↦ I.toSubmodule.map (homOfLE h).op hx
   have hmem := Ideal.mem_map_of_mem (X.presheaf.map (homOfLE h).op).hom hb
   rw [Ideal.map_pow] at hmem
-  exact pow_le_pow_left' hle n hmem
+  exact pow_le_pow_left hle n hmem
 
 /-- The `n`-th power of the ideal of sections of `I` over an open `V` is contained in the sections
 over `V` of the sheaf-theoretic ideal power `I ^ n`. -/
@@ -419,7 +419,7 @@ theorem mem_idealPowerAnnihilator_affine_iff
     have hsm := F.map_smul (homOfLE (X.basicOpen_le a)) y s
     rw [hs y hy] at hsm
     exact hsm.symm.trans (map_zero _)
-  have hpow := pow_le_pow_left' hmap n
+  have hpow := pow_le_pow_left hmap n
   rw [← Ideal.map_pow] at hpow
   exact (Submodule.mem_annihilator_span_singleton _ _).mp
     (hann (hpow (map_mem_pow_sections I n haW hb)))

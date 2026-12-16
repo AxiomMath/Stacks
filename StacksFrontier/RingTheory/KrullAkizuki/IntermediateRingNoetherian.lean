@@ -476,7 +476,7 @@ lemma length_quot_xtop_eq_of_quot_finite
   have hxNlexT : xN ≤ xT := by
     rw [hxN, hxT]; gcongr; exact le_top
   have hrange : xT = LinearMap.range (LinearMap.lsmul R M x) := by
-    rw [hxT]; ext m; simp [Submodule.mem_smul_pointwise_iff_exists, LinearMap.mem_range]
+    rw [hxT]; ext m; simp [Submodule.mem_smul_pointwise_iff_exists]
   have hinj' : Function.Injective (LinearMap.lsmul R M x) := hinj
   set e : M ≃ₗ[R] ↥xT :=
     (LinearEquiv.ofInjective (LinearMap.lsmul R M x) hinj').trans

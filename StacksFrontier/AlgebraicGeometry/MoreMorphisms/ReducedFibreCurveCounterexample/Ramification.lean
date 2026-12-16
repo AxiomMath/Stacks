@@ -126,7 +126,7 @@ theorem germ_notMem_maximalIdeal_pow [FiniteDimensional S.functionField L] (U : 
   have h2 := Ideal.mem_map_of_mem (e : _ →+* Localization.AtPrime q) hτb
   rw [Ideal.map_pow, hmax] at h1
   rw [hmax] at h2
-  rw [RingEquiv.coe_toRingHom, he] at h1 h2
+  rw [RingHom.coe_coe, he] at h1 h2
   exact algebraMap_notMem_maximalIdeal_pow S.functionField L hA hτ0 hτ q h2 h1
 
 end AlgebraicGeometry.ReducedFibreCurveCounterexample

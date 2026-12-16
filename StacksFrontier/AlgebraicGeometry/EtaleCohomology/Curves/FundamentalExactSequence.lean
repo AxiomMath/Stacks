@@ -80,6 +80,10 @@ attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 
 attribute [local instance] Classical.decEq
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsCurve k fX]
   [Smooth fX]
 

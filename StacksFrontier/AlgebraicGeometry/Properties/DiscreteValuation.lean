@@ -200,7 +200,7 @@ private lemma exists_dvr_morphism_of_comap_bot_eq {X : Scheme.{u}} {x x' : X}
       (algebraMap (X.residueField x') K).comp
         ((fromSpecStalk_residueEquiv x x' y hy).symm : _ →+* _) := by
     refine Ideal.ResidueField.ringHom_ext (RingHom.ext fun s => ?_)
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, Ideal.ResidueField.map_algebraMap,
+    simp only [RingHom.comp_apply, RingHom.coe_coe, Ideal.ResidueField.map_algebraMap,
       residueFieldEquivOfEqBot_algebraMap, hjK]
   have hη : (Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x) η = x' := by
     change X.fromSpecStalk x (Spec.map (CommRingCat.ofHom j) η) = x'
@@ -212,7 +212,7 @@ private lemma exists_dvr_morphism_of_comap_bot_eq {X : Scheme.{u}} {x x' : X}
       (CommRingCat.ofHom j) η hgen) a
     refine (congrArg (residueFieldEquivOfEqBot K η.asIdeal hηideal) hb.symm).trans ?_
     have ha := DFunLike.congr_fun hm (fromSpecStalk_residueEquiv x x' y hy a)
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] at ha
+    simp only [RingHom.comp_apply, RingHom.coe_coe, RingEquiv.symm_apply_apply] at ha
     exact ha
 
 /-- **Stacks Project, Tag 054F, part (2).** For a strict specialization and a

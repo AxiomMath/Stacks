@@ -571,21 +571,12 @@ private noncomputable def residueFieldMap_equiv_of_closedImmersion {X Y : Scheme
     rw [IsLocalRing.ResidueField.map_residue, hc]
   exact RingEquiv.ofBijective φ ⟨RingHom.injective φ, hsurj⟩
 
-/-- The fibre of a locally quasi-finite morphism is locally artinian. -/
-private lemma isLocallyArtinian_fiber {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyQuasiFinite f] (y : Y) : IsLocallyArtinian (f.fiber y) := by
-  have : LocallyQuasiFinite (f.fiberToSpecResidueField y) := by
-    dsimp [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
-    infer_instance
-  exact IsLocallyArtinian.of_locallyQuasiFinite (f.fiberToSpecResidueField y)
-
 private noncomputable def fiberResidueFieldEquiv {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsFinite f] (x : X) :
     (f.fiber (f x)).residueField (f.asFiber x) ≃+* X.residueField x := by
   let F := f.fiber (f x)
   let g := f.asFiberHom x
   let c := IsLocalRing.closedPoint (X.residueField x)
-  have : IsLocallyArtinian F := isLocallyArtinian_fiber f (f x)
   have hclosed : IsClosed ({f.asFiber x} : Set F) := isClosed_discrete _
   let : IsClosedImmersion g := by
     apply IsClosedImmersion.of_isPreimmersion g
@@ -947,7 +938,6 @@ private lemma localFiberLength_ne_top {X Y : Scheme.{u}} (f : X ⟶ Y)
     Module.length (X.presheaf.stalk x)
       ((X.presheaf.stalk x) ⧸ Ideal.map (f.stalkMap x).hom
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)))) ≠ ⊤ := by
-  have : IsLocallyArtinian (f.fiber (f x)) := isLocallyArtinian_fiber f (f x)
   have : IsArtinianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
     isArtinianRing_stalk_of_isLocallyArtinian _
   rw [localFiberLength_eq_fiberStalkLength]
@@ -987,7 +977,6 @@ private lemma flatQuasiFiniteWeight_fiberSum_eq_finrank
     dsimp [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
     infer_instance
   let : IsFinite (f.fiberToSpecResidueField y) := hαfinite
-  let : IsLocallyArtinian F := isLocallyArtinian_fiber f y
   let : CompactSpace F := inferInstance
   let : IsArtinianScheme F := { toIsLocallyArtinian := inferInstance }
   let : Finite F := inferInstance

@@ -1822,7 +1822,7 @@ private lemma exists_transcendental_residue_of_nonclosed
       (Y.fromSpecResidueField y).isClosedMap.isClosed_range
   have hex : ∃ a : Y.residueField y, Transcendental (X.residueField (f y)) a := by
     by_contra! h
-    exact hnot ⟨fun a => not_not.mp (h a)⟩
+    exact hnot ⟨h⟩
   obtain ⟨a, ha⟩ := hex
   obtain ⟨u, hu⟩ := Y.residue_surjective y a
   exact ⟨u, hu ▸ ha⟩

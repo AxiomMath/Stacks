@@ -141,54 +141,6 @@ private theorem finitePresentation_pushforward
   exact @_root_.Presentation.IsFinite.map _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (h i.1 (P.X i.2.1) i.2.2) _ _
 
-private noncomputable def bindLocalGeneratorsData {C : Type u} [Category.{u} C]
-    {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
-    [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}]
-    [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [∀ X Y, HasSheafify ((J.over X).over Y) AddCommGrpCat.{u}]
-    [∀ X Y, ((J.over X).over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {M : SheafOfModules.{u} R} {I : Type u} (Xc : I → C)
-    (hX : J.CoversTop Xc)
-    (D : ∀ i, (M.over (Xc i)).LocalGeneratorsData.{u, u, u, u}) :
-    M.LocalGeneratorsData.{u, u, u, u} where
-  I := Σ i, (D i).I
-  X ij := ((D ij.1).X ij.2).left
-  coversTop := hX.over (fun i => (D i).coversTop)
-  generators ij := by
-    letI e := SheafOfModules.pushforwardPushforwardEquivalence
-      (Over.iteratedSliceEquiv ((D ij.1).X ij.2))
-      (S := (R.over (Xc ij.1)).over ((D ij.1).X ij.2))
-      (R := R.over ((D ij.1).X ij.2).left) (𝟙 _) (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _)
-      (by ext : 2; exact R.obj.map_id _)
-    have : e.inverse.IsEquivalence := e.isEquivalence_inverse
-    have : PreservesColimitsOfSize.{u, u} e.inverse := inferInstance
-    let g : (e.inverse.obj ((M.over (Xc ij.1)).over ((D ij.1).X ij.2))).GeneratingSections :=
-      SheafOfModules.GeneratingSections.map
-        (R := (R.over (Xc ij.1)).over ((D ij.1).X ij.2))
-        (S := R.over ((D ij.1).X ij.2).left)
-        ((D ij.1).generators ij.2) e.inverse (Iso.refl _)
-    let a := e.unitIso.app (M.over ((D ij.1).X ij.2).left)
-    exact (SheafOfModules.GeneratingSections.equivOfIso
-      (R := R.over ((D ij.1).X ij.2).left) a.symm) g
-
-private theorem bindLocalGeneratorsData_isFiniteType {C : Type u} [Category.{u} C]
-    {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
-    [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}]
-    [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [∀ X Y, HasSheafify ((J.over X).over Y) AddCommGrpCat.{u}]
-    [∀ X Y, ((J.over X).over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {M : SheafOfModules.{u} R} {I : Type u} (Xc : I → C)
-    (hX : J.CoversTop Xc)
-    (D : ∀ i, (M.over (Xc i)).LocalGeneratorsData.{u, u, u, u})
-    (hD : ∀ i, (D i).IsFiniteType) :
-    (bindLocalGeneratorsData (M := M) Xc hX D).IsFiniteType := by
-  constructor
-  intro ij
-  constructor
-  change Finite ((D ij.1).generators ij.2).I
-  exact ((hD ij.1).isFiniteType ij.2).finite
-
 private theorem finiteType_of_iso {C : Type u} [Category.{u} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
     [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]

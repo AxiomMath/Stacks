@@ -112,7 +112,7 @@ private theorem isMaximal_span_X : (Ideal.span {(X : k[X])}).IsMaximal :=
 theorem isMaximal_span_baseCoord (n : ℕ) : (Ideal.span {baseCoord k n}).IsMaximal := by
   have h : Ideal.span {baseCoord k n} =
       (Ideal.span {(X : k[X])}).map (chartSectionEquiv (baseι k n)) := by
-    rw [Ideal.map_span, Set.image_singleton, chartSectionEquiv_apply, baseCoord]
+    rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, chartSectionEquiv_apply, baseCoord]
   rw [h]
   have := isMaximal_span_X k
   exact Ideal.map_isMaximal_of_equiv _

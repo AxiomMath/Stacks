@@ -222,18 +222,6 @@ private lemma complexComparison_isIso
   dsimp
   infer_instance
 
-/-- A functor preserves coproducts of shape `I` if it preserves those of every `I`-indexed
-family. -/
-private lemma preservesColimitsOfShape_discrete_of_forall {C : Type*} [Category C] {D : Type*}
-    [Category D] {I : Type*} (G : C ⥤ D)
-    (h : ∀ K : I → C, PreservesColimit (Discrete.functor K) G) :
-    PreservesColimitsOfShape (Discrete I) G := by
-  constructor
-  intro K
-  have := h fun i => K.obj ⟨i⟩
-  exact preservesColimit_of_iso_diagram (K₁ := Discrete.functor fun i => K.obj ⟨i⟩) G
-    (Discrete.natIso fun ⟨i⟩ => Iso.refl _)
-
 private theorem derivedCategoryQ_preservesCoproducts
     (A : Type u₁) [Category.{v₁} A] [Abelian A]
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{z} A] (I : Type w) :
@@ -253,7 +241,7 @@ private theorem derivedCategoryQ_preservesCoproducts
       preservesColimit_of_preserves_colimit_cocone (coproductIsCoproduct K)
         ((isColimitMapCoconeCofanMkEquiv (q ⋙ DerivedCategory.Qh) K (Sigma.ι K)).symm hc)
     exact preservesColimit_of_natIso _ (DerivedCategory.quotientCompQhIso A)
-  exact preservesColimitsOfShape_discrete_of_forall _ hK
+  exact preservesColimitsOfShape_of_discrete _
 
 private lemma preservesCoproducts_complexMapped
     (A : Type u₁) [Category.{v₁} A] [Abelian A] [IsGrothendieckAbelian.{w} A]
@@ -413,7 +401,7 @@ public lemma preservesCoproductsOfShape_of_finiteCohomologicalDimension
   have : PreservesColimitsOfShape (Discrete I) (DerivedCategory.Q (C := A)) :=
     derivedCategoryQ_preservesCoproducts A I
   have := hasCoproductsOfShape_derivedCategory A I
-  have := preservesColimitsOfShape_discrete_of_forall (DerivedCategory.Q (C := A) ⋙ RF)
+  have := @preservesColimitsOfShape_of_discrete _ _ _ _ _ (DerivedCategory.Q (C := A) ⋙ RF)
     (preservesColimit_Q_comp_of_finiteCohomologicalDimension A B F n hvanish hcoproducts RF α I)
   exact preservesColimitsOfShape_discrete_of_essSurj_comp
     (DerivedCategory.Q (C := A)) RF I

@@ -113,12 +113,13 @@ theorem isCompleteIntersection_of_isRegularLocalRing (k : Type u) [Field k] (S :
   obtain ⟨m, p, hp, f, hf⟩ := CompleteIntersection.exists_atPrime_surjective k S
   have hAreg : IsRegularLocalRing (Localization.AtPrime p) :=
     IsRegularRing.isRegularLocalRing_of_isLocalization p (Localization.AtPrime p)
-  have hquot : IsRegularLocalRing (Localization.AtPrime p ⧸ RingHom.ker f) :=
+  have hquot : IsRegularLocalRing
+      (Localization.AtPrime p ⧸ RingHom.ker (f : Localization.AtPrime p →+* S)) :=
     IsRegularLocalRing.of_ringEquiv
       (Ideal.quotientKerAlgEquivOfSurjective hf).symm.toRingEquiv
   obtain ⟨xs, hxs, hlen, c, -, hcI, -⟩ :=
     IsRegularLocalRing.exists_ofList_eq_maximalIdeal_length_eq_spanFinrank_and_ofList_take_eq
-      (RingHom.ker f) hquot
+      (RingHom.ker (f : Localization.AtPrime p →+* S)) hquot
   have hreg : IsRegular (Localization.AtPrime p) xs :=
     ((IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       (Localization.AtPrime p)).1 xs hxs hlen).1

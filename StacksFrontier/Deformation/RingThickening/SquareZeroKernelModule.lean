@@ -136,7 +136,7 @@ include hαβ in
 theorem map_mem_ker_of_ringEquiv_comp_eq (x : RingHom.ker ψ) : α x.val ∈ RingHom.ker ψ' := by
   rw [RingHom.mem_ker]
   have h := congrArg (fun f => f x.val) hαβ
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom] at h
   rw [h, (RingHom.mem_ker).1 x.property, map_zero]
 
 include hαβ in
@@ -146,7 +146,7 @@ theorem symm_map_mem_ker_of_comp_eq (hβ : Function.Injective β) (y : RingHom.k
   rw [RingHom.mem_ker]
   refine hβ ?_
   have h := congrArg (fun f => f (α.symm y.val)) hαβ
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom,
     RingEquiv.apply_symm_apply] at h
   rw [← h, (RingHom.mem_ker).1 y.property, map_zero]
 
@@ -163,7 +163,7 @@ def squareZeroKerRestrictScalarsIso (hβ : Function.Injective β) :
     fun b x => by
     obtain ⟨a, rfl⟩ := hψ b
     have h := congrArg (fun f => f a) hαβ
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom] at h
     rw [squareZeroKerModule_smul ψ hψ hsq, ← h, squareZeroKerModule_smul ψ' hψ' hsq', map_mul]
   let L : squareZeroKer ψ hψ hsq ≃ₗ[B]
       (ModuleCat.restrictScalars.{u} β).obj (squareZeroKer ψ' hψ' hsq') :=

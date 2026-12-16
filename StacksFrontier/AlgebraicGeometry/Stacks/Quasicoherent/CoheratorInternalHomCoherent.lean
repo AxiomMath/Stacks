@@ -452,7 +452,7 @@ theorem isFinitelyPresentedByGlobalSections_restrictedModuleRestrictionAlong_of_
         (topology B S hS 𝒳) (associatedTopology B S hS p B.topology)).obj
           (ambientRingStructureSheaf B S hS 𝒳)))).app K ≪≫
       (_root_.SheafOfModules.pushforwardCongr
-        (by rw [CategoryTheory.Functor.map_id]; exact Category.comp_id _)).app K).symm
+        (by ext X : 3; exact Category.comp_id _)).app K).symm
   · intro V x
     obtain ⟨T, hT, haff⟩ := FlatFppf.isCoveringFamily_isAffine B S hS 𝒵 V
     refine ⟨T, hT, fun W g hg ↦ ?_⟩

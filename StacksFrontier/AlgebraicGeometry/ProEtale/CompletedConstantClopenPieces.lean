@@ -77,7 +77,7 @@ theorem Scheme.ProEt.isZero_sheaf_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y] {R : T
     (F : Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{w'} R)) : IsZero F := by
   have h (Z : Y.ProEt) : IsZero (F.obj.obj (op Z)) := by
     have : IsEmpty Z.left := ⟨fun z => (IsEmpty.false : Y → False) (Z.hom z)⟩
-    exact (F.isTerminalOfBotCover Z (Scheme.ProEt.bot_mem_topology_of_isEmpty Z this)).isZero
+    exact (F.isTerminalOfBotCover Z (Scheme.ProEt.bot_mem_topology Z)).isZero
   refine (IsZero.iff_id_eq_zero _).2 ?_
   ext Z : 3
   exact (h Z.unop).eq_of_src _ _

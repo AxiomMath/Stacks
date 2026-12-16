@@ -158,6 +158,7 @@ public theorem exists_isClosed_smoothAt_mem_nonvanishingLocus [PerfectField k] [
   have hVo : IsOpen (Stacks.Ample.nonvanishingLocus L s) := by
     rw [← hbridge]
     exact Stacks.SheafOfModules.isOpen_nonvanishingLocus (X := X.toRingedSpace) L _
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hVne : (Stacks.Ample.nonvanishingLocus L s).Nonempty :=
     hbridge ▸ nonempty_nonvanishingLocus_of_ne_zero L s hs
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
@@ -290,6 +291,7 @@ public theorem exists_pointTwistDown [IsAlgClosed k] [IsProper f] [IsCurve k f] 
   obtain ⟨z, hzx⟩ : x ∈ Set.range C.subschemeι.base := by
     rw [hC, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
     exact Set.mem_singleton x
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   refine ⟨C.subscheme, C.subschemeι, inferInstance,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj L).obj
       (Stacks.Divisors.idealSheafOfModules C),

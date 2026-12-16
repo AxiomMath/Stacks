@@ -33,7 +33,7 @@ the morphism of small étale ringed sites of [Stacks, Tag 070R] (2).
 * `SmallEtale.smallEtaleStructureMapRing_comp_natTrans_baseChangeLocalizationIsoStar`
   (namespace `AlgebraicGeometry`): the structure map of `ε_{p_U}`, reindexed along the comparison
   of the binary product with the fibre product, is `SheafOfModules.pushforwardOver U`.
-* `AlgebraicGeometry.SmallEtale.comparisonComp_baseChangeLocalizationIsoStar`: the same equation
+* `AlgebraicGeometry.SmallEtale.pushforwardCompHom_baseChangeLocalizationIsoStar`: the same equation
   with the structure map written as a composite of two morphisms of ringed sites.
 
 ## References
@@ -113,8 +113,8 @@ public theorem smallEtaleStructureMapRing_comp_natTrans_baseChangeLocalizationIs
 /-- The structure map of `ε_{p_U}`, written as a composite with the identity morphism of ringed
 sites of the reindexed structure sheaf and reindexed along the comparison of the binary product
 with the fibre product, is `SheafOfModules.pushforwardOver U`. -/
-public theorem comparisonComp_baseChangeLocalizationIsoStar :
-    SheafOfModules.comparisonComp (smallEtaleStructureMapRing B U.obj.hom)
+public theorem pushforwardCompHom_baseChangeLocalizationIsoStar :
+    SheafOfModules.pushforwardCompHom (smallEtaleStructureMapRing B U.obj.hom)
         (𝟙 (Stacks.SheafOfModules.reindexRing
           (topology B U.obj.left.obj U.obj.left.property)
           (localizationEquivalence B X hX U) ((structureSheaf B X hX).over U))) ≫
@@ -123,7 +123,7 @@ public theorem comparisonComp_baseChangeLocalizationIsoStar :
         (topology B X hX) ((topology B X hX).over U)).app
           ((structureSheaf B X hX).over U) =
       SheafOfModules.pushforwardOver U :=
-  have hcomp : SheafOfModules.comparisonComp (smallEtaleStructureMapRing B U.obj.hom)
+  have hcomp : SheafOfModules.pushforwardCompHom (smallEtaleStructureMapRing B U.obj.hom)
       (𝟙 (Stacks.SheafOfModules.reindexRing
         (topology B U.obj.left.obj U.obj.left.property)
         (localizationEquivalence B X hX U) ((structureSheaf B X hX).over U))) =
@@ -148,7 +148,7 @@ public def objRestrictFunctorPushforwardIso :
         (localizationEquivalence B X hX U) ((structureSheaf B X hX).over U))) ≪≫
     SheafOfModules.pushforwardCongr₂.{u} _
       (baseChangeLocalizationIsoStar B X hX U).symm
-      (comparisonComp_baseChangeLocalizationIsoStar B X hX U)
+      (pushforwardCompHom_baseChangeLocalizationIsoStar B X hX U)
 
 /-- The direct image `j_{U,*} j_U^{-1}` of the sheaf-level Čech complex is isomorphic to a direct
 image along a morphism of small étale ringed sites: restricting an `𝒪_{X_étale}`-module to the

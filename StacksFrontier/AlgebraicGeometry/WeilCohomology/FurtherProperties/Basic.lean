@@ -177,8 +177,8 @@ private theorem characterWeight_apply {K : Type u} {A : Type w} {Ω : Type x}
     characterWeight ι χ φ = (characterMultiplicity ι χ φ : Ω) := by
   classical
   unfold characterWeight characterMultiplicity
-  rw [Finset.sum_apply']
-  simp only [Finsupp.single_apply, Int.cast_sum, Int.cast_ite, Int.cast_one,
+  rw [sum_apply]
+  simp only [Finsupp.single_apply, eq_comm (a := φ), Int.cast_sum, Int.cast_ite, Int.cast_one,
     Int.cast_zero]
 
 /-- Multiplicities are nonnegative. -/

@@ -416,7 +416,8 @@ private theorem not_eq_sum_erase_of_minimal [DecidableEq P] (i : P →ₗ[R] (P 
     (j : P) (hj : j ∈ (i x).support) (c : P → R) :
     (i x) j ≠ ∑ k ∈ (i x).support.erase j, (i x) k * c k := by
   intro heq
-  set φ : (P →₀ R) →ₗ[R] R := ∑ k ∈ (i x).support.erase j, c k • Finsupp.lapply k with hφ
+  set φ : (P →₀ R) →ₗ[R] R :=
+    ∑ k ∈ (i x).support.erase j, c k • FunLike.evalLinearMap R (P →₀ R) k with hφ
   set f : (P →₀ R) →ₗ[R] (P →₀ R) :=
     (LinearMap.toSpanSingleton R (P →₀ R) (Finsupp.single j (1 : R))) ∘ₗ φ with hf
   have hfapply :
@@ -532,7 +533,7 @@ theorem projective_local_free_summand {R : Type*} [CommRing R] [IsLocalRing R]
         exact Finset.sum_congr rfl fun j _ => map_smul _ _ _
   have hBc : ∀ (c : ↥T → R) (l : ↥T),
       ∑ j : ↥T, c j * B j l = (i (∑ j : ↥T, c j • y j)) (l : P) := fun c l => by
-    simp [hB, map_sum, Finsupp.finsetSum_apply]
+    simp [hB, map_sum, sum_apply]
   have hrel : ∀ k : ↥T, ∑ j : ↥T, ((i x) (j : P)) * B j k = (i x) (k : P) := fun k => by
     rw [hBc (fun j => (i x) (j : P)), ← hxsum]
   have hA :
@@ -569,13 +570,13 @@ theorem projective_local_free_summand {R : Type*} [CommRing R] [IsLocalRing R]
     set ρ : P →ₗ[R] ↥(Submodule.span R (Set.range y)) :=
       bN.equivFun.symm.toLinearMap ∘ₗ
         (Matrix.vecMulLinear B⁻¹) ∘ₗ
-        LinearMap.pi (fun j : ↥T => (Finsupp.lapply (j : P)).comp i) with
+        LinearMap.pi (fun j : ↥T => (FunLike.evalLinearMap R (P →₀ R) (j : P)).comp i) with
       hρdef
     have hρy : ∀ j : ↥T, ρ (y j) = bN j := by
       intro j
       have h1 :
-        (LinearMap.pi (fun k : ↥T => (Finsupp.lapply (k : P)).comp i)) (y j) = fun k : ↥T =>
-          B j k := by
+        (LinearMap.pi (fun k : ↥T => (FunLike.evalLinearMap R (P →₀ R) (k : P)).comp i)) (y j) =
+          fun k : ↥T => B j k := by
         funext k
         simp [hB]
       have h2 :

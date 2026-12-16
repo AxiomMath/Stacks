@@ -81,9 +81,9 @@ theorem powSecAt_naturality {U V : (Opens S)ᵒᵖ} (f : U ⟶ V) (x : (tp L 1).
     PresheafOfModules.sections_property
       (TensorPower.oneSection S.sheaf.obj S.ringCatSheaf.property L) f
   | (d + 1) =>
-    (PresheafOfModules.naturality_apply ((reix L (succ_cast d)).hom.val) f
+    (PresheafOfModules.naturality_apply ((reix L (Int.natCast_add_one d).symm).hom.val) f
         ((lmul L (d : ℤ) 1).app U (powSecAt L U x d) x)).trans
-      (congrArg ((reix L (succ_cast d)).hom.val.app V)
+      (congrArg ((reix L (Int.natCast_add_one d).symm).hom.val.app V)
         (((lmul L (d : ℤ) 1).naturality f (powSecAt L U x d) x).trans
           (congrArg (fun z => (lmul L (d : ℤ) 1).app V z ((tp L 1).val.map f x))
             (powSecAt_naturality f x d))))

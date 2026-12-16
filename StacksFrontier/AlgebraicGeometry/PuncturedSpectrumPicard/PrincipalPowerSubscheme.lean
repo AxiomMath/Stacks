@@ -81,7 +81,7 @@ theorem quotientSpec_ker :
   rw [Scheme.ker_of_isAffine]
   congr 1
   rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso (.of (A ⧸ I))).commRingCatIsoToRingEquiv,
-    RingEquiv.toRingHom_eq_coe, Iso.commRingCatIsoToRingEquiv_toRingHom,
+    Iso.commRingCatIsoToRingEquiv_toRingHom,
     ← CommRingCat.hom_comp, Scheme.ΓSpecIso_naturality, CommRingCat.hom_comp, ← RingHom.comap_ker]
   change (RingHom.ker (Ideal.Quotient.mk I)).comap
     (Scheme.ΓSpecIso (.of A)).hom.hom = _

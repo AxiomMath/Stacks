@@ -93,6 +93,6 @@ theorem exists_constantField_of_finiteEtale (k : Type u) [Field k] {X : Scheme.{
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible r
   have : IsIntegral Y.left := GeometricallyIntegral.isIntegral_of_subsingleton r
   refine ⟨K, inferInstance, inferInstance, inferInstance, r, hr, inferInstance, hsm, hgi,
-    { topologicalKrullDim_eq_one := le_antisymm hle hge }⟩
+    { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := le_antisymm hle hge }⟩
 
 end AlgebraicGeometry

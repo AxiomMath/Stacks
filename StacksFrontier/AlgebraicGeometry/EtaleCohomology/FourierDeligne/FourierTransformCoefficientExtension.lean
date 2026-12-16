@@ -75,7 +75,7 @@ end Kernel
 
 section Isogeny
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})

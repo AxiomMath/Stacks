@@ -238,19 +238,15 @@ theorem conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
     [(_root_.SheafOfModules.pushforward.{v} ψ₁).IsRightAdjoint]
     [(_root_.SheafOfModules.pushforward.{v} φ₂).IsRightAdjoint]
     [(_root_.SheafOfModules.pushforward.{v} ψ₂).IsRightAdjoint]
-    (hL : _root_.SheafOfModules.pullback.{v} (F := F₁ ⋙ G₁)
-        (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁) =
-      _root_.SheafOfModules.pullback.{v} (F := F₂ ⋙ G₂)
-        (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂))
-    (β : _root_.SheafOfModules.pushforward.{v} (F := F₂ ⋙ G₂)
-        (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂) ⟶
-      _root_.SheafOfModules.pushforward.{v} (F := F₁ ⋙ G₁)
-        (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁))
+    (hL : _root_.SheafOfModules.pullback.{v} (_root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁) =
+      _root_.SheafOfModules.pullback.{v} (_root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂))
+    (β : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂) ⟶
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁))
     (hβ : conjugateEquiv
-        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (F := F₂ ⋙ G₂)
-          (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂))
-        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (F := F₁ ⋙ G₁)
-          (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁))
+        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+          (_root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂))
+        (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
+          (_root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁))
         (eqToHom hL) = β) :
     conjugateEquiv
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₂).comp
@@ -263,9 +259,9 @@ theorem conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
         (_root_.SheafOfModules.pushforwardComp.{v} φ₁ ψ₁).inv := by
   rw [Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, eqToIso.hom,
     ← conjugateEquiv_comp _ (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
-      (F := F₁ ⋙ G₁) (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁)),
+      (_root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁)),
     ← conjugateEquiv_comp _ (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
-      (F := F₂ ⋙ G₂) (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂)),
+      (_root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂)),
     _root_.SheafOfModules.conjugateEquiv_pullbackComp_inv, hβ, Category.assoc]
   congr 2
   exact congrArg Iso.hom (conjugateIsoEquiv_pullbackComp φ₁ ψ₁)
@@ -392,12 +388,10 @@ theorem isEqToHomAfter_conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
     [(_root_.SheafOfModules.pushforward.{v} φ₂).IsRightAdjoint]
     [(_root_.SheafOfModules.pushforward.{v} ψ₂).IsRightAdjoint]
     (hF : F₁ ⋙ G₁ = F₂ ⋙ G₂)
-    (hφ : HEq (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁)
-      (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂))
-    (hL : _root_.SheafOfModules.pullback.{v} (F := F₁ ⋙ G₁)
-        (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁) =
-      _root_.SheafOfModules.pullback.{v} (F := F₂ ⋙ G₂)
-        (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂)) :
+    (hφ : HEq (_root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁)
+      (_root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂))
+    (hL : _root_.SheafOfModules.pullback.{v} (_root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁) =
+      _root_.SheafOfModules.pullback.{v} (_root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂)) :
     IsEqToHomAfter (underlying.{v} S)
       (conjugateEquiv
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₂).comp
@@ -408,8 +402,8 @@ theorem isEqToHomAfter_conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
           (_root_.SheafOfModules.pullbackComp.{v} φ₂ ψ₂).symm).hom) := by
   rw [conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm φ₁ ψ₁ φ₂ ψ₂ hL _ rfl]
   have h₁ := isEqToHomAfter_conjugateEquiv_eqToHom_pullback.{v} (F₁ := F₁ ⋙ G₁) (F₂ := F₂ ⋙ G₂)
-    (φ₁ := φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁)
-    (φ₂ := φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂) hF hφ hL
+    (φ₁ := _root_.SheafOfModules.pushforwardCompHom φ₁ ψ₁)
+    (φ₂ := _root_.SheafOfModules.pushforwardCompHom φ₂ ψ₂) hF hφ hL
   exact (isEqToHomAfter_pushforwardComp_hom φ₂ ψ₂).comp
     (h₁.comp
       (isEqToHomAfter_pushforwardComp_inv φ₁ ψ₁))
@@ -439,9 +433,7 @@ theorem isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso (f 
   isEqToHomAfter_conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
     (frobeniusStageStructureMap Y p hY n) (frobeniusColimitStructureSheafHom p f hX hY)
     f.ringSheafOnOpensHom (frobeniusStageStructureMap X p hX n) rfl
-    (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
-    (congrArg (fun φ => _root_.SheafOfModules.pullback.{u} φ)
-      (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
+    (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n)) _
 
 open CategoryTheory.NatTrans Stacks.SheafOfModules in
 /-- **The mate of the cocone compatibility of the stage functors is an identity on underlying

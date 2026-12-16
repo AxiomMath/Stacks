@@ -427,8 +427,7 @@ lemma mulAMonoidHom_single (S : Type*) [CommRing S] (J : Ideal S) (t : ℕ) (a :
     · intro j hj
       have hji : j ≠ i := Finset.ne_of_mem_erase hj
       change (mulA' S J t a ha j) ^ ((Finsupp.single i 1 : Fin t →₀ ℕ) j) = 1
-      have : (Finsupp.single i 1 : Fin t →₀ ℕ) j = 0 := by
-        rw [Finsupp.single_apply, ite_eq_right (Ne.symm hji)]
+      have : (Finsupp.single i 1 : Fin t →₀ ℕ) j = 0 := Finsupp.single_eq_of_ne hji
       rw [this, pow_zero]
   rw [hrest, mul_one]
   change (mulA' S J t a ha i) ^ ((Finsupp.single i 1 : Fin t →₀ ℕ) i) = mulA' S J t a ha i
@@ -495,7 +494,7 @@ lemma star_pow_eq_span_monomials
         = a j * (fun ν : Fin t →₀ ℕ => ∏ i, a i ^ ν i) μ := by
     intro μ j
     simp only
-    simp_rw [Finsupp.add_apply, pow_add, Finset.prod_mul_distrib]
+    simp_rw [add_apply, pow_add, Finset.prod_mul_distrib]
     rw [mul_comm]
     congr 1
     rw [Finset.prod_eq_single j]
@@ -517,15 +516,14 @@ lemma star_pow_eq_span_monomials
       constructor
       · intro h
         ext i
-        simp only [Finsupp.coe_zero, Pi.zero_apply]
+        simp only [zero_apply]
         by_cases hi : i ∈ μ.support
         · exact h i hi
         · simpa using hi
       · intro h i hi
         simp [h] at hi
     rw [hset]
-    simp only [Set.image_singleton, Finsupp.coe_zero, Pi.zero_apply, pow_zero,
-      Finset.prod_const_one]
+    simp only [Set.image_singleton, zero_apply, pow_zero, Finset.prod_const_one]
     rw [Ideal.span_singleton_one]
   | succ n ih =>
     rw [pow_succ', ih, ha, Ideal.span_mul_span]
@@ -547,10 +545,10 @@ lemma star_pow_eq_span_monomials
       set μ := ν - Finsupp.single i 1 with hμdef
       have hνeq : ν = μ + Finsupp.single i 1 := by
         ext j
-        simp only [hμdef, Finsupp.add_apply, Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply]
+        simp only [hμdef, add_apply, Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply]
         by_cases h : i = j
         · subst h; simp; omega
-        · simp [h]
+        · simp [Ne.symm h]
       refine ⟨a i, ⟨i, rfl⟩, (fun ν : Fin t →₀ ℕ => ∏ k, a k ^ ν k) μ, ⟨μ, ?_, rfl⟩, ?_⟩
       · simp only [Set.mem_ofPred_eq]
         have := hsum μ i

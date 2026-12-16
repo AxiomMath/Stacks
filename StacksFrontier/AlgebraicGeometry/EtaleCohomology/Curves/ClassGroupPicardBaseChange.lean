@@ -84,6 +84,7 @@ projection is a dominant morphism of integral schemes (Tag 02OO (2)). -/
 theorem isPullbackDefined_scalarExtensionFst_closedPoint (x : closedPoints X) :
     Stacks.Divisors.IsPullbackDefined (scalarExtensionFst k k' g)
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))) := by
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
   have : AlgebraicGeometry.IsIntegral (scalarExtension k k' g) := isIntegral_scalarExtension k k' g
   have : Surjective (scalarExtensionFst k k' g) := surjective_scalarExtensionFst g k'
   exact Stacks.Divisors.isPullbackDefined_of_isDominant _ _

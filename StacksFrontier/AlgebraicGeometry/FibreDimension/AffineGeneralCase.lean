@@ -263,7 +263,8 @@ public theorem zeroLocus_fiber_eq_sUnion_irreducibleComponents
   obtain ⟨gPoly, hgPoly⟩ := hsurjective g
   obtain ⟨bPoly, hbPoly⟩ := hsurjective b
   obtain ⟨A₀, hadjoin, hfg, hrange, hgenericDescent, hfiberDescent⟩ :=
-    MvPolynomial.exists_fg_subalgebra_map_comap_eq (RingHom.ker presentation)
+    MvPolynomial.exists_fg_subalgebra_map_comap_eq
+      (RingHom.ker (presentation : MvPolynomial (Fin n) A →+* B))
       (⊥ : PrimeSpectrum A).asIdeal.ResidueField p.asIdeal.ResidueField
       {gPoly, bPoly} (Set.toFinite _) (Algebra.adjoin ℤ {a})
       (Subalgebra.fg_def.mpr ⟨{a}, Set.finite_singleton _, rfl⟩)

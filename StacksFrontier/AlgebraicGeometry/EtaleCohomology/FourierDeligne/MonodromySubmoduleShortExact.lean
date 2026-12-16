@@ -256,7 +256,7 @@ end Constructible
 
 section Sheaf
 
-attribute [local instance] moduleCat_hasLimitsOfSize etaleModuleInverseImage_preservesFiniteLimits
+attribute [local instance] ModuleCat.hasLimitsOfSize etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable {Λ : Type} [CommRing Λ] [Finite Λ]

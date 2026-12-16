@@ -3,6 +3,7 @@ module
 public import Mathlib.CategoryTheory.Presentable.Comma
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import StacksFrontier.CategoryTheory.KanExtension.DenseCompactSubcategory
 
 /-!
@@ -127,17 +128,10 @@ theorem prop_cokernel {X Y : C} (f : X ⟶ Y) (hX : P X) (hY : P Y) : P (cokerne
   P.prop_of_isColimit (colimit.isColimit (parallelPair f 0))
     (fun (j : WalkingParallelPair) ↦ by rcases j with (_ | _); exacts [hX, hY])
 
-omit [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C]
-  [P.IsClosedUnderColimitsOfShape (Discrete WalkingPair)]
-  [P.IsClosedUnderColimitsOfShape WalkingParallelPair] in
-/-- The initial object of `C` satisfies `P`. -/
-theorem prop_initial : P (⊥_ C) :=
-  P.prop_of_isColimit (colimit.isColimit (Functor.empty C)) (fun j ↦ PEmpty.elim j.as)
-
 variable (P φ) in
 /-- The category `J P φ` of `P`-arrows over `φ` is filtered. -/
 theorem isFiltered_J : IsFiltered (J P φ) where
-  nonempty := ⟨J.mk (Arrow.mk (𝟙 (⊥_ C))) (prop_initial (P := P)) (prop_initial (P := P))
+  nonempty := ⟨J.mk (Arrow.mk (𝟙 (⊥_ C))) P.prop_initial P.prop_initial
     (Arrow.homMk (initial.to _) (initial.to _) (initial.hom_ext _ _))⟩
   cocone_objs j₁ j₂ := by
     let a : Arrow C := Arrow.mk (coprod.map j₁.left.obj.hom j₂.left.obj.hom)
@@ -230,7 +224,7 @@ theorem final_π₂ : (π₂ P φ).Final := by
   have := isFiltered_costructuredArrow_ι P hP hgen φ.right
   rw [Functor.final_iff_of_isFiltered]
   refine ⟨fun d ↦ ?_, fun {d c} s s' ↦ ?_⟩
-  · exact ⟨J.mk (Arrow.mk (initial.to d.left.obj)) (prop_initial (P := P)) d.left.property
+  · exact ⟨J.mk (Arrow.mk (initial.to d.left.obj)) P.prop_initial d.left.property
       (Arrow.homMk (initial.to φ.left) d.hom (initial.hom_ext _ _)),
       ⟨CostructuredArrow.homMk (𝟙 d.left) (by rw [Functor.map_id, id_comp]; rfl)⟩⟩
   · let a := c.left.obj

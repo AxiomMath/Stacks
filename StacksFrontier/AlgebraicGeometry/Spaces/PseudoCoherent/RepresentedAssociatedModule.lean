@@ -68,8 +68,8 @@ theorem isPseudoCoherentFrom_representedModulePushforward
     (hFc := isContinuous_representedSmallEtaleEquivalence_inverse B S hS U)
     (hIc := isContinuous_representedSmallEtaleEquivalence_functor B S hS U)
     (representedStructureMapInverse B S hS U) (representedStructureMap B S hS U)
-    (representedStructureMap_symm_counit_whiskerRight B S hS U)
-    (representedStructureMap_symm_unit_whiskerRight B S hS U)
+    (representedStructureMap_symm_pushforwardIdHom_comp_counit B S hS U)
+    (representedStructureMap_symm_pushforwardCompHom_comp_unit B S hS U)
     (hψ := isIso_representedStructureMap B S hS U) P m hP
 
 attribute [local instance] SmallEtale.preservesFiniteLimits_associatedModule

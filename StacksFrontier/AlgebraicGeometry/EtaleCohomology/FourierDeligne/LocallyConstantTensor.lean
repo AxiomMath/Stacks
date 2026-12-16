@@ -53,7 +53,7 @@ private def etaleModuleInverseImageIsoConstantOfComp {X Y : Scheme.{u}} (V : Y.E
       (etaleModuleInverseImageIsoConstantOfOverPullback V Λ N E e) ≪≫
     (etaleModuleInverseImageConstantIso.{u, 0} Λ a).app E
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **The inverse image of a locally constant sheaf is locally constant**, with the same local
 values. -/
 theorem isLocallyConstantWith_inverseImage (Q : ModuleCat.{u + 1} Λ → Prop) {X Y : Scheme.{u}}
@@ -89,7 +89,7 @@ theorem isLocallyConstantWith_inverseImage (Q : ModuleCat.{u + 1} Λ → Prop) {
     exact (etaleModuleInverseImageCompIso.{u, 0} Λ (W i).hom a).symm.app N ≪≫
       etaleModuleInverseImageIsoConstantOfComp Λ (Vs i) N E e _ _ hsq
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **The tensor product of two locally constant sheaves is locally constant**, its local values
 being the tensor products of local values of the factors. -/
 theorem isLocallyConstantWith_tensor (Q₁ Q₂ : ModuleCat.{u + 1} Λ → Prop) {X : Scheme.{u}}

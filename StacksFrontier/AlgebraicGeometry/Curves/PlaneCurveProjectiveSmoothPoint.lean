@@ -197,7 +197,7 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
     (Ideal.Quotient.maximal_ideal_iff_isField_quotient Qm).mpr
       (MulEquiv.isField hmfield ΦQm.toMulEquiv)
   set P := Ideal.map (εₐ : (MvPolynomial (Fin 2) k ⧸ Ideal.span {g}) →+* Γ(Z, U)) Qm with hP
-  have hPprime : P.IsPrime := (Ideal.map_isMaximal_of_equiv εₐ : P.IsMaximal).isPrime
+  have hPprime : P.IsPrime := (Ideal.map_isMaximal_of_equiv εₐ.toRingEquiv : P.IsMaximal).isPrime
   -- the point of `Z` it corresponds to
   set y : PrimeSpectrum Γ(Z, U) := ⟨P, hPprime⟩
   set z := hU.fromSpec y

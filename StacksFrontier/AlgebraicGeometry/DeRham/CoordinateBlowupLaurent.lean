@@ -142,23 +142,23 @@ def tupleExp {p : ℕ} (x : Fin (p + 1) → Fin n) : (Fin m ⊕ Fin n) →₀ �
 /-- The exponent of the product of the coordinates selected by a tuple vanishes in each `x`. -/
 theorem tupleExp_inl {p : ℕ} (x : Fin (p + 1) → Fin n) (s : Fin m) :
     tupleExp m n x (Sum.inl s) = 0 := by
-  simp [tupleExp, Finsupp.finsetSum_apply]
+  simp [tupleExp, sum_apply]
 
 /-- The exponent of the product of the coordinates selected by a tuple vanishes in each `y_k` with
 `k` outside the range of the tuple. -/
 theorem tupleExp_inr_of_not_mem {p : ℕ} (x : Fin (p + 1) → Fin n) {k' : Fin n}
     (hk' : k' ∉ Set.range x) : tupleExp m n x (Sum.inr k') = 0 := by
-  rw [tupleExp, Finsupp.finsetSum_apply]
+  rw [tupleExp, sum_apply]
   refine Finset.sum_eq_zero fun k _ => ?_
   rw [Finsupp.single_apply, ite_eq_right]
   intro h
-  exact hk' ⟨k, Sum.inr_injective h⟩
+  exact hk' ⟨k, (Sum.inr_injective h).symm⟩
 
 /-- The exponent of the product of the coordinates selected by a tuple is at least `1` in each
 selected `y_k`. -/
 theorem one_le_tupleExp_of_mem {p : ℕ} (x : Fin (p + 1) → Fin n) (k : Fin (p + 1)) :
     1 ≤ tupleExp m n x (Sum.inr (x k)) := by
-  rw [tupleExp, Finsupp.finsetSum_apply]
+  rw [tupleExp, sum_apply]
   calc (1 : ℤ) = yExp m n (x k) (Sum.inr (x k)) := by simp
     _ ≤ ∑ k', yExp m n (x k') (Sum.inr (x k)) :=
       Finset.single_le_sum (f := fun k' => yExp m n (x k') (Sum.inr (x k)))
@@ -167,7 +167,7 @@ theorem one_le_tupleExp_of_mem {p : ℕ} (x : Fin (p + 1) → Fin n) (k : Fin (p
 /-- The exponent of the product of the coordinates selected by a tuple is nonnegative. -/
 theorem tupleExp_nonneg {p : ℕ} (x : Fin (p + 1) → Fin n) (v : Fin m ⊕ Fin n) :
     0 ≤ tupleExp m n x v := by
-  rw [tupleExp, Finsupp.finsetSum_apply]
+  rw [tupleExp, sum_apply]
   exact Finset.sum_nonneg fun k _ => by rw [Finsupp.single_apply]; split_ifs <;> simp
 
 /-- The product of the coordinates selected by a tuple of length `p + 1` has total degree `p + 1`
@@ -310,13 +310,13 @@ theorem exists_laurent_eq (i : ℕ) {p : ℕ} (x : Fin (p + 1) → Fin n)
   set v : (Fin m ⊕ Fin n) →₀ ℤ := (r * (p + 1)) • yExp m n j
   have hu : ∀ s, u s = (i : ℤ) * yExp m n j s + (N : ℤ) * yExp m n j s +
       (r : ℤ) * tupleExp m n x s := fun s => by
-    simp only [u, Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul]
+    simp only [u, add_apply, smul_apply, nsmul_eq_mul]
   have hv : ∀ s, v s = ((r * (p + 1) : ℕ) : ℤ) * yExp m n j s := fun s => by
-    simp only [v, Finsupp.smul_apply, nsmul_eq_mul]
+    simp only [v, smul_apply, nsmul_eq_mul]
   have hnonneg : ∀ w ∈ g.support, ∀ s, 0 ≤ (w + (u - v)) s := fun w hw s => by
     obtain ⟨⟨hinl, -⟩, hneg⟩ := hg w hw
     rcases s with s | k
-    · rw [Finsupp.add_apply, Finsupp.sub_apply, hu, hv, tupleExp_inl]
+    · rw [add_apply, sub_apply, hu, hv, tupleExp_inl]
       simpa [yExp] using hinl s
     · by_cases hkx : k ∈ Set.range x
       · by_cases hkj : k = j
@@ -325,7 +325,7 @@ theorem exists_laurent_eq (i : ℕ) {p : ℕ} (x : Fin (p + 1) → Fin n)
           have h2 : -(r : ℤ) ≤ w (Sum.inr j) := hr w hw (x 0)
           have h3 : (r : ℤ) ≤ r * tupleExp m n x (Sum.inr j) := by nlinarith
           have hN : (N : ℤ) = r * (p + 1) + r := by simp only [N]; push_cast; ring
-          rw [Finsupp.add_apply, Finsupp.sub_apply, hu, hv]
+          rw [add_apply, sub_apply, hu, hv]
           simp only [yExp, Finsupp.single_eq_same, mul_one]
           push_cast
           nlinarith
@@ -335,7 +335,7 @@ theorem exists_laurent_eq (i : ℕ) {p : ℕ} (x : Fin (p + 1) → Fin n)
           have h3 : (r : ℤ) ≤ r * tupleExp m n x (Sum.inr (x l)) := by nlinarith
           have hz : yExp m n j (Sum.inr (x l)) = 0 := by
             simp [Ne.symm hkj]
-          rw [Finsupp.add_apply, Finsupp.sub_apply, hu, hv, hz]
+          rw [add_apply, sub_apply, hu, hv, hz]
           push_cast
           nlinarith
       · have hw0 : 0 ≤ w (Sum.inr k) := by
@@ -346,7 +346,7 @@ theorem exists_laurent_eq (i : ℕ) {p : ℕ} (x : Fin (p + 1) → Fin n)
           exact hkx ⟨l, by simpa using congrArg ULift.down hl⟩
         have hkj : k ≠ j := fun h => hkx ⟨0, h.symm⟩
         have hz : yExp m n j (Sum.inr k) = 0 := by simp [Ne.symm hkj]
-        rw [Finsupp.add_apply, Finsupp.sub_apply, hu, hv, hz, tupleExp_inr_of_not_mem m n x hkx]
+        rw [add_apply, sub_apply, hu, hv, hz, tupleExp_inr_of_not_mem m n x hkx]
         simpa using hw0
   set β : ((Fin m ⊕ Fin n) →₀ ℤ) → ((Fin m ⊕ Fin n) →₀ ℕ) :=
     fun w => Finsupp.mapRange Int.toNat (by simp) (w + (u - v))
@@ -357,7 +357,7 @@ theorem exists_laurent_eq (i : ℕ) {p : ℕ} (x : Fin (p + 1) → Fin n)
     have hsum : polyLaurent R m n a =
         ∑ w ∈ g.support, AddMonoidAlgebra.single (w + (u - v)) (g w) := by
       simp only [polyLaurent, RingHom.comp_apply, a, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply, a0, map_sum, toLaurent_monomial]
+        RingHom.coe_coe, RingEquiv.symm_apply_apply, a0, map_sum, toLaurent_monomial]
       exact Finset.sum_congr rfl fun w hw => by
         simp only [β]
         rw [natToInt_toNat m n (hnonneg w hw)]

@@ -220,14 +220,6 @@ theorem pushUnit_app (g : Z ⟶ S) (h : Z' ⟶ Z) (g' : Z' ⟶ S) (hg : h ≫ g 
       ((pullbackPushforwardAdjunction h).unit.app A) ≫
       (pushforwardComp h g).hom.app _ ≫ (pushforwardCongr hg).hom.app _ := rfl
 
-/-- The comparison of pushforwards along equal morphisms is the identity when the equality is
-`rfl`. -/
-@[simp]
-theorem pushforwardCongr_rfl_hom (f : Z ⟶ S) (hf : f = f) :
-    (pushforwardCongr hf).hom = 𝟙 _ := by
-  ext : 3
-  simp
-
 /-- The comparison of pullbacks along equal morphisms is the identity when the equality is
 reflexive. -/
 @[simp]
@@ -284,8 +276,8 @@ theorem pushUnit_comp (g : Z ⟶ S) (h : Z' ⟶ Z) (c : Z'' ⟶ Z') (g' : Z' ⟶
   refine Scheme.Modules.hom_ext _ _ fun V ↦ ?_
   simp only [Functor.id_obj, pushforward_obj_obj, Scheme.Hom.comp_base, Opens.map_comp_obj,
     Functor.comp_obj, Hom.comp_app, pushforward_map_app, pushforwardComp_hom_app_app,
-    pushforwardCongr_hom_app_app, Category.id_comp, pushforwardCongr_rfl_hom, NatTrans.id_app,
-    pullbackCongr_rfl_hom]
+    pushforwardCongr_hom_app_app, Category.id_comp, Scheme.Modules.pushforwardCongr_refl,
+    Iso.refl_hom, NatTrans.id_app, pullbackCongr_rfl_hom]
   congr 1
   congr 1
   generalize_proofs e
@@ -297,7 +289,8 @@ theorem pushUnit_comp (g : Z ⟶ S) (h : Z' ⟶ Z) (c : Z'' ⟶ Z') (g' : Z' ⟶
 theorem pushUnit_app_app (g : Z ⟶ S) (h : Z' ⟶ Z) (A : Z.Modules) (V : S.Opens) :
     ((pushUnit g h (h ≫ g) rfl).app A).app V = unitApp h A (g ⁻¹ᵁ V) := by
   simp only [pushUnit_app, unitApp, Scheme.Modules.Hom.comp_app,
-    pushforward_map_app, pushforwardComp_hom_app_app, pushforwardCongr_rfl_hom, NatTrans.id_app]
+    pushforward_map_app, pushforwardComp_hom_app_app, Scheme.Modules.pushforwardCongr_refl,
+    Iso.refl_hom, NatTrans.id_app]
   exact Category.comp_id _
 
 /-- **The comparison is invertible on sections over an open whose preimage lies in the range.**
@@ -710,8 +703,8 @@ theorem unit_eq_pushUnit_comp (g : Z ⟶ S) (h : Z' ⟶ Z) (g' : Z' ⟶ S) (hg :
         (pushUnit g h g' hg).app ((pullback g).obj M) ≫
           (pushforward g').map (pullbackCompHom h g g' hg M) := by
   subst hg
-  rw [pushUnit_app, pullbackCompHom, pullbackCongr_rfl_hom, pushforwardCongr_rfl_hom,
-    unit_pullbackPushforwardAdjunction_comp]
+  rw [pushUnit_app, pullbackCompHom, pullbackCongr_rfl_hom, Scheme.Modules.pushforwardCongr_refl,
+    Iso.refl_hom, unit_pullbackPushforwardAdjunction_comp]
   simp
 
 /-- **The adjunct of a morphism out of a pullback along `g'` is the adjunct along `g` followed

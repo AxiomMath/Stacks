@@ -882,22 +882,22 @@ private lemma reducedCharacterInclusion_mono (A : AddCommGrpCat.{w}) :
 private lemma reducedCharacterFunctor_epi_nsmul (A : AddCommGrpCat.{w})
     (n : ℕ) (hn : 0 < n) : Epi (n • 𝟙 (reducedCharacterFunctor.obj A)) := by
   classical
-  let := AddGroup.divisibleByNatOfDivisibleByInt (AddCircle (1 : ℚ))
   rw [AddCommGrpCat.epi_iff_surjective]
   intro x
   change reducedCharacterGroup A at x
+  choose d hd using fun χ ↦ IsDivisibleBy.exists_div (α := ℕ) (x.val χ) hn.ne'
   let y : reducedCharacterGroup A :=
-    ⟨fun χ => if χ = 0 then 0 else DivisibleBy.div (x.val χ) n, by
+    ⟨fun χ => if χ = 0 then 0 else d χ, by
       change (if (0 : CharacterModule A) = 0 then 0 else _) = 0
       simp only [ite_true]⟩
   refine ⟨y, ?_⟩
   apply Subtype.ext
   funext χ
-  change n • (if χ = 0 then 0 else DivisibleBy.div (x.val χ) n) = x.val χ
+  change n • (if χ = 0 then 0 else d χ) = x.val χ
   split_ifs with hχ
   · subst χ
     simpa only [nsmul_zero] using x.property.symm
-  · exact DivisibleBy.div_cancel _ hn.ne'
+  · exact hd χ
 
 private def divisiblePresheafFunctor :
     (Cᵒᵖ ⥤ AddCommGrpCat.{w}) ⥤ (Cᵒᵖ ⥤ AddCommGrpCat.{w}) :=

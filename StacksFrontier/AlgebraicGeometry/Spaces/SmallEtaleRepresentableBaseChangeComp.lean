@@ -106,10 +106,10 @@ noncomputable def smallBaseChangeChartFactoredCompIso :
 
 /-- **The structure maps of base change of étale scheme charts compose**, at a chosen
 factorisation of the composite: this is
-`AlgebraicGeometry.Space.smallBaseChangeSharp_comparisonComp` transported along the
+`AlgebraicGeometry.Space.smallBaseChangeSharp_pushforwardCompHom` transported along the
 factorisation, in the shape `SheafOfModules.pushforwardCongr₂` consumes. -/
 theorem smallBaseChangeSharp_factoredComparisonComp :
-    SheafOfModules.comparisonComp (smallBaseChangeSharp B S hS g hrepg)
+    SheafOfModules.pushforwardCompHom (smallBaseChangeSharp B S hS g hrepg)
           (smallBaseChangeSharp B S hS h hreph) ≫
         (Functor.sheafPushforwardContinuousNatTrans
             (smallBaseChangeChartFactoredCompIso B S hS h g k hk hreph hrepg hrepk).hom
@@ -117,7 +117,7 @@ theorem smallBaseChangeSharp_factoredComparisonComp :
           (smallEtaleRingSheaf B S hS D.obj D.property) =
       smallBaseChangeSharp B S hS k hrepk := by
   subst hk
-  exact smallBaseChangeSharp_comparisonComp B S hS h g hreph hrepg hrepk
+  exact smallBaseChangeSharp_pushforwardCompHom B S hS h g hreph hrepg hrepk
 
 /-- **The triangle of cartesian projections**, at a chosen factorisation of the composite: the
 comparison of the base-changed chart of `k` with the iterated base-changed chart, followed by the

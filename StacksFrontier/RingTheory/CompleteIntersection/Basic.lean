@@ -304,7 +304,7 @@ theorem lci_transport {A B : Type*} [CommRing A] [CommRing B] [Algebra k A] [Alg
     (e : A ≃ₐ[k] B) (hA : IsLocalCompleteIntersection k A) :
     IsLocalCompleteIntersection k B := by
   obtain ⟨t, ht, hgci⟩ := hA
-  refine ⟨e '' t, by rw [← Ideal.map_span, ht, Ideal.map_top], ?_⟩
+  refine ⟨e '' t, by rw [← RingHom.coe_coe, ← Ideal.map_span, ht, Ideal.map_top], ?_⟩
   rintro _ ⟨a, ha, rfl⟩
   exact gci_transport k (IsLocalization.algEquivOfAlgEquiv (A := k) (R := A) (P := B)
     (S := Localization.Away a) (Q := Localization.Away (e a))

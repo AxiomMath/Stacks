@@ -178,9 +178,9 @@ theorem exists_restrictTensor_eq_zero_finsupp {ι : Type*} {X : C} (x : Φ.fiber
       simp only [e, eΦ, germTensor_tmul, TensorProduct.finsuppScalarRight_apply_tmul_apply]
       exact (germLinear Φ P ε εΦ hεΦ X x).map_smul (p i) o
     | add a b ha hb =>
-      rw [map_add, Finsupp.add_apply, map_add, ha, hb, map_add, map_add, Finsupp.add_apply]
+      rw [map_add, add_apply, map_add, ha, hb, map_add, map_add, add_apply]
   have hzero : ∀ i, Φ.toPresheafFiber X x P (e t i) = 0 := fun i => by
-    rw [hcoord t, ht, map_zero, Finsupp.zero_apply]
+    rw [hcoord t, ht, map_zero, zero_apply]
   let S := (e t).support
   obtain ⟨Y, h, y, hy, hvan⟩ := Φ.exists_map_eq_zero_fin x S.card
     (fun k => e t (S.equivFin.symm k).val) (fun k => hzero _)
@@ -197,8 +197,8 @@ theorem exists_restrictTensor_eq_zero_finsupp {ι : Type*} {X : C} (x : Φ.fiber
       simp only [eY, e, restrictTensor_tmul, TensorProduct.finsuppScalarRight_apply_tmul_apply]
       exact ((restrictLinear P ε hε h).map_smul (p i) o).symm
     | add a b ha hb =>
-      rw [map_add, map_add, Finsupp.add_apply, ha, hb, map_add, Finsupp.add_apply, map_add]
-  rw [hres t, Finsupp.zero_apply]
+      rw [map_add, map_add, add_apply, ha, hb, map_add, add_apply, map_add]
+  rw [hres t, zero_apply]
   by_cases hi : i ∈ S
   · simpa only [Equiv.symm_apply_apply] using hvan (S.equivFin ⟨i, hi⟩)
   · rw [Finsupp.notMem_support_iff.mp hi, map_zero]

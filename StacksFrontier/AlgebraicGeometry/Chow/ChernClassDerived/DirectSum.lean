@@ -304,7 +304,7 @@ private theorem isFiniteLocallyFreeOfRank_pullbackComplex_biprod_X {Y' : Scheme.
       ((pullbackComplex g (P ⊞ Q)).X n) ((ρ + σ) n) := by
   let := hρ n
   let := hσ n
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (pullbackComplexBiprodXIso g P Q n).symm (isFiniteLocallyFreeOfRank_biprod _ _ _ _)
 

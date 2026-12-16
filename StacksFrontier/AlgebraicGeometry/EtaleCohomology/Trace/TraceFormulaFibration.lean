@@ -53,7 +53,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize etaleModules_ab5OfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize etaleModules_ab5OfSize
 
 variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] [Fintype k]
 

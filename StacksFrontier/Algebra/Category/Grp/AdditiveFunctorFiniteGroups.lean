@@ -53,7 +53,7 @@ theorem isZero_obj_of_fg_of_zsmul_eq_zero {C : Type*} [Category.{w} C] [Preaddit
     rintro (j | i)
     · have h := congrArg (fun y ↦ (φ y).1 j) (hM (φ.symm (Finsupp.single j 1, 0)))
       simp only [map_zsmul, AddEquiv.apply_symm_apply, map_zero, Prod.smul_mk,
-        Prod.fst_zero, Finsupp.coe_zero, Pi.zero_apply, Finsupp.smul_single, smul_eq_mul, mul_one,
+        Prod.fst_zero, FunLike.coe_zero, Pi.zero_apply, Finsupp.smul_single, smul_eq_mul, mul_one,
         Finsupp.single_eq_same] at h
       simp [d, h]
     · have h := congrArg (fun y ↦ (φ y).2 i) (hM (φ.symm (0, DirectSum.of _ i 1)))
@@ -64,7 +64,8 @@ theorem isZero_obj_of_fg_of_zsmul_eq_zero {C : Type*} [Category.{w} C] [Preaddit
   -- The projections onto and inclusions of the summands.
   let π : ∀ k, M ⟶ AddCommGrpCat.of (ULift.{v} (ZMod (d k))) := fun k ↦ match k with
     | Sum.inl j => AddCommGrpCat.ofHom (AddEquiv.ulift.symm.toAddMonoidHom.comp
-        ((Finsupp.applyAddHom j).comp ((AddMonoidHom.fst _ _).comp φ.toAddMonoidHom)))
+        ((FunLike.evalAddMonoidHom (Fin m →₀ ℤ) j).comp
+          ((AddMonoidHom.fst _ _).comp φ.toAddMonoidHom)))
     | Sum.inr i => AddCommGrpCat.ofHom (AddEquiv.ulift.symm.toAddMonoidHom.comp
         ((DirectSum.component ℤ ι _ i).toAddMonoidHom.comp
           ((AddMonoidHom.snd _ _).comp φ.toAddMonoidHom)))
@@ -84,7 +85,7 @@ theorem isZero_obj_of_fg_of_zsmul_eq_zero {C : Type*} [Category.{w} C] [Preaddit
     refine Prod.ext ?_ ?_ <;> simp only [Prod.fst_add, Prod.snd_add, Prod.fst_sum, Prod.snd_sum,
       AddEquiv.toAddMonoidHom_eq_coe, hom_comp, ConcreteCategory.hom_ofHom,
       AddMonoidHom.coe_comp, AddMonoidHom.coe_ofClass, AddMonoidHom.coe_fst, Function.comp_apply,
-      Finsupp.applyAddHom_apply, Finsupp.singleAddHom_apply, AddMonoidHom.inl_apply,
+      FunLike.evalAddMonoidHom_apply, Finsupp.singleAddHom_apply, AddMonoidHom.inl_apply,
       AddEquiv.apply_symm_apply, LinearMap.toAddMonoidHom_coe, AddMonoidHom.coe_snd,
       AddMonoidHom.inr_apply, Finset.sum_const_zero, add_zero, zero_add, π, ι']
     · exact Finsupp.univ_sum_single _

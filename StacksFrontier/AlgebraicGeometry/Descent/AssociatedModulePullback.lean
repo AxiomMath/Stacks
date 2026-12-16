@@ -52,10 +52,9 @@ a formula, whereas the pullbacks are left adjoints and have none.
 
 ## Implementation notes
 
-`SheafOfModules.comparisonComp` is the comparison of sheaves of rings of a composite of two
-morphisms of ringed sites, named only so that it carries the type pushforward along the composite
-continuous functor expects; the two spellings of that type agree by unfolding, which no rewrite
-reaches.
+The comparison of sheaves of rings of a composite of two morphisms of ringed sites is Mathlib's
+`SheafOfModules.pushforwardCompHom`, the morphism along which `SheafOfModules.pushforwardComp`
+takes the pushforward along the composite continuous functor.
 
 The adjunct square is `CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app` and nothing more,
 the isomorphism being `CategoryTheory.Adjunction.leftAdjointUniq` of the two composite
@@ -97,26 +96,6 @@ universe v u u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 
 namespace SheafOfModules
 
-section Comparison
-
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D} {L : GrothendieckTopology E}
-  {F : C ⥤ D} {G : D ⥤ E} [F.IsContinuous J K] [G.IsContinuous K L] [(F ⋙ G).IsContinuous J L]
-  {R : Sheaf J RingCat.{u}} {R' : Sheaf K RingCat.{u}} {R'' : Sheaf L RingCat.{u}}
-
-/-- The comparison of sheaves of rings carried by the composite of two morphisms of ringed
-sites, stated at the type that pushforward along the composite continuous functor expects.
-This is the composite that appears in `SheafOfModules.pushforwardComp`, named so that it can be
-composed further: the two spellings of its target agree only up to unfolding
-`CategoryTheory.Functor.sheafPushforwardContinuous`. -/
-public abbrev comparisonComp (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
-    (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
-    R ⟶ ((F ⋙ G).sheafPushforwardContinuous RingCat.{u} J L).obj R'' :=
-  φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ
-
-end Comparison
-
 variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₂} C']
   {D : Type u₃} [Category.{v₃} D] {D' : Type u₄} [Category.{v₄} D']
   {J : GrothendieckTopology C} {J' : GrothendieckTopology C'}
@@ -142,9 +121,9 @@ Unlike the pullbacks, this comparison has a formula on sections: over an object 
 restriction along the component of `e`, which is
 `SheafOfModules.pushforwardSquareIso_hom_app_val_app`. -/
 public noncomputable def pushforwardSquareIso (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) :
+      pushforwardCompHom φa φb) :
     pushforward.{v} φd ⋙ pushforward.{v} φc ≅ pushforward.{v} φb ⋙ pushforward.{v} φa :=
   pushforwardComp.{v} φc φd ≪≫ pushforwardCongr₂.{v} _ e he ≪≫
     (pushforwardComp.{v} φa φb).symm
@@ -156,9 +135,9 @@ composites are the identity on underlying presheaves — pushforward along a con
 restriction, and `SheafOfModules.pushforwardComp` is the identity isomorphism — so the whole
 comparison is the single restriction map that `e` induces. -/
 public theorem pushforwardSquareIso_hom_app_val_app (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) (N : SheafOfModules.{v} RD') (U : Cᵒᵖ)
+      pushforwardCompHom φa φb) (N : SheafOfModules.{v} RD') (U : Cᵒᵖ)
     (x : ((pushforward.{v} φd ⋙ pushforward.{v} φc).obj N).val.obj U) :
     ((pushforwardSquareIso.{v} φa φb φc φd e he).hom.app N).val.app U x =
       N.val.map (e.hom.app U.unop).op x :=
@@ -174,9 +153,9 @@ pushforward, that those two pushforwards are isomorphic by
 `SheafOfModules.pushforwardSquareIso`, and that a left adjoint is determined by its right
 adjoint. -/
 public noncomputable def pullbackSquareIso (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) :
+      pushforwardCompHom φa φb) :
     pullback.{v} φa ⋙ pullback.{v} φb ≅ pullback.{v} φc ⋙ pullback.{v} φd :=
   Adjunction.leftAdjointUniq
     ((pullbackPushforwardAdjunction.{v} φa).comp (pullbackPushforwardAdjunction.{v} φb))
@@ -194,9 +173,9 @@ This is the only description a composite of left adjoints admits, and it is what
 isomorphism a reading on sections: the right-hand side is a composite of two units with a
 restriction map, each of which has a formula over an object. -/
 public theorem unit_comp_pullbackSquareIso_hom_app (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) (M : SheafOfModules.{v} RC) :
+      pushforwardCompHom φa φb) (M : SheafOfModules.{v} RC) :
     ((pullbackPushforwardAdjunction.{v} φa).comp
           (pullbackPushforwardAdjunction.{v} φb)).unit.app M ≫
         (pushforward.{v} φb ⋙ pushforward.{v} φa).map
@@ -244,10 +223,10 @@ public noncomputable def associatedModulePullbackIsoOfSquare
       (Opens.grothendieckTopology ↥Y) (topology B X hX)]
     [(opensToBig B Y hY ⋙ Ff).IsContinuous (Opens.grothendieckTopology ↥Y) (topology B X hX)]
     (e : TopologicalSpace.Opens.map f.base ⋙ opensToBig B X hX ≅ opensToBig B Y hY ⋙ Ff)
-    (he : SheafOfModules.comparisonComp (structureMap B Y hY) ψ ≫
+    (he : SheafOfModules.pushforwardCompHom (structureMap B Y hY) ψ ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u}
           (Opens.grothendieckTopology ↥Y) (topology B X hX)).app (structureSheaf B X hX) =
-      SheafOfModules.comparisonComp f.toRingCatSheafHom (structureMap B X hX)) :
+      SheafOfModules.pushforwardCompHom f.toRingCatSheafHom (structureMap B X hX)) :
     Scheme.Modules.pullback f ⋙ associatedModule B X hX ≅
       associatedModule B Y hY ⋙ SheafOfModules.pullback.{u} ψ :=
   haveI : (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=

@@ -118,6 +118,7 @@ theorem exists_topologicalKrullDim_eq_natCast_of_isVariety (k : Type u) [Field k
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
   have hne : topologicalKrullDim X ≠ ⊤ :=
     topologicalKrullDim_ne_top_of_locallyOfFiniteType k sX
+  have := ‹IsVariety k sX›.toIsIntegral
   have hnn : (0 : WithBot ℕ∞) ≤ topologicalKrullDim X :=
     have : Nonempty (IrreducibleCloseds X) :=
       ⟨⟨closure {Classical.arbitrary X}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
@@ -218,6 +219,8 @@ theorem relativeDimension_of_flat_of_isVariety (k : Type u) [Field k] {X Y : Sch
     rw [hdX, hdY] at hr
     have : dX = dY + r := by exact_mod_cast hr
     omega
+  have := ‹IsVariety k sX›.toIsIntegral
+  have := ‹IsVariety k sY›.toIsIntegral
   have hpoint : ∀ x : X,
       topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) = (r : WithBot ℕ∞) := by
     intro x

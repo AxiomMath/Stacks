@@ -202,7 +202,7 @@ private noncomputable def algHomEquivPrimeSpectrum_of_isAlgClosed
     (K : Type u) (R : Type v) [Field K] [CommRing R] [Algebra K R]
     [Algebra.IsIntegral K R] [IsAlgClosed K] :
     (R →ₐ[K] K) ≃ PrimeSpectrum R where
-  toFun f := ⟨RingHom.ker f, RingHom.ker_isPrime f⟩
+  toFun f := ⟨RingHom.ker (f : R →+* K), RingHom.ker_isPrime (f : R →+* K)⟩
   invFun p :=
     (AlgEquiv.ofBijective (Algebra.ofId K (R ⧸ p.asIdeal))
       (IsAlgClosed.ringHom_bijective_of_isIntegral _
@@ -211,8 +211,8 @@ private noncomputable def algHomEquivPrimeSpectrum_of_isAlgClosed
   left_inv f := by
     ext
     dsimp
-    have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
-    apply (AlgEquiv.ofBijective (Algebra.ofId K (R ⧸ RingHom.ker f))
+    have : (RingHom.ker (f : R →+* K)).IsPrime := RingHom.ker_isPrime (f : R →+* K)
+    apply (AlgEquiv.ofBijective (Algebra.ofId K (R ⧸ RingHom.ker (f : R →+* K)))
       (IsAlgClosed.ringHom_bijective_of_isIntegral _
         (fun x => Algebra.IsIntegral.isIntegral x))).injective
     rw [AlgEquiv.apply_symm_apply, AlgEquiv.coe_ofBijective, Algebra.ofId_apply,
@@ -221,9 +221,8 @@ private noncomputable def algHomEquivPrimeSpectrum_of_isAlgClosed
   right_inv p := by
     ext : 1
     dsimp
-    rw [← AlgHom.comap_ker, ← RingHom.ker_coe_toRingHom, AlgEquiv.toAlgHom_toRingHom,
-      AlgHom.ker_coe_equiv, ← RingHom.ker_eq_comap_bot, ← RingHom.ker_coe_toRingHom,
-      Ideal.Quotient.mkₐ_ker]
+    rw [← AlgHom.comap_ker, AlgEquiv.toAlgHom_toRingHom, AlgHom.ker_coe_equiv,
+      ← RingHom.ker_eq_comap_bot, Ideal.Quotient.mkₐ_ker]
 
 /-- Embeddings of an algebraic field extension in an algebraic closure parametrize
 the points after extension to a separable closure. -/
@@ -256,7 +255,7 @@ private theorem algHomEquivPrimeSpectrum_tensorProduct_sepClosure_asIdeal
     [IsSepClosed L] [IsAlgClosed Omega] [Algebra.IsAlgebraic F Omega] (σ : K →ₐ[F] Omega) :
     (algHomEquivPrimeSpectrum_tensorProduct_sepClosure F K L Omega σ).asIdeal =
       RingHom.ker (Algebra.TensorProduct.lift σ (IsScalarTower.toAlgHom F L Omega)
-        (fun _ _ => .all _ _)) := by
+        (fun _ _ => .all _ _) : K ⊗[F] L →+* Omega) := by
   have key : ((Algebra.TensorProduct.lift (Algebra.ofId Omega Omega) σ (fun _ _ ↦ .all _
     _)).toRingHom.comp
       ((Algebra.TensorProduct.map (Algebra.ofId L Omega) (AlgHom.id F K)).toRingHom.comp
@@ -351,7 +350,7 @@ private theorem fibre_tensorProduct_integral
   have hβsurj : Function.Surjective β := fun y ↦ by
     obtain ⟨b, hb⟩ := residue_surjective (e y)
     exact ⟨b, by simp [β, hb]⟩
-  have hβker : RingHom.ker β = maximalIdeal C := by
+  have hβker : RingHom.ker (β : C →+* ksep) = maximalIdeal C := by
     ext b
     simp [β, RingHom.mem_ker]
   let qa : B →ₐ[A] K := Ideal.Quotient.mkₐ A m'.asIdeal
@@ -363,16 +362,19 @@ private theorem fibre_tensorProduct_integral
   have hgsurj : Function.Surjective g :=
     (Algebra.TensorProduct.equivOfCompatibleSMul F A A K ksep).surjective.comp
       (Algebra.TensorProduct.map_surjective qa β Ideal.Quotient.mk_surjective hβsurj)
-  have hgker : RingHom.ker g = RingHom.ker (Algebra.TensorProduct.map qa β) :=
-    RingHom.ker_comp_of_injective (Algebra.TensorProduct.map qa β).toRingHom
+  have hgker : RingHom.ker (g : B ⊗[A] C →+* K ⊗[F] ksep) =
+      RingHom.ker (Algebra.TensorProduct.map qa β : B ⊗[A] C →+* K ⊗[A] ksep) :=
+    RingHom.ker_comp_of_injective (Algebra.TensorProduct.map qa β : B ⊗[A] C →+* K ⊗[A] ksep)
+      (f := ((Algebra.TensorProduct.equivOfCompatibleSMul F A A K ksep).toAlgHom :
+        K ⊗[A] ksep →+* K ⊗[F] ksep))
       (Algebra.TensorProduct.equivOfCompatibleSMul F A A K ksep).injective
-  have hqaker : RingHom.ker qa = m'.asIdeal := Ideal.Quotient.mkₐ_ker A m'.asIdeal
+  have hqaker : RingHom.ker (qa : B →+* K) = m'.asIdeal := Ideal.Quotient.mkₐ_ker A m'.asIdeal
   rw [Algebra.TensorProduct.map_ker qa β Ideal.Quotient.mk_surjective hβsurj, hβker,
     hqaker] at hgker
   have hker (q : PrimeSpectrum (B ⊗[A] C))
       (hq : PrimeSpectrum.comap
         (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] C) q = m'.toPrimeSpectrum) :
-      RingHom.ker g ≤ q.asIdeal := by
+      RingHom.ker (g : B ⊗[A] C →+* K ⊗[F] ksep) ≤ q.asIdeal := by
     have hq' : q.asIdeal.comap Algebra.TensorProduct.includeLeftRingHom = m'.asIdeal :=
       congrArg PrimeSpectrum.asIdeal hq
     rw [hgker, sup_le_iff, Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap]
@@ -387,7 +389,7 @@ private theorem fibre_tensorProduct_integral
       {q : PrimeSpectrum (B ⊗[A] C) //
         PrimeSpectrum.comap
           (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] C) q = m'.toPrimeSpectrum} :=
-    { toFun := fun q ↦ ⟨PrimeSpectrum.comap g.toRingHom q, by
+    { toFun := fun q ↦ ⟨PrimeSpectrum.comap (g : B ⊗[A] C →+* K ⊗[F] ksep) q, by
         ext a
         change g (a ⊗ₜ[A] (1 : C)) ∈ q.asIdeal ↔ a ∈ m'.asIdeal
         rw [hg_tmul, map_one, map_one]
@@ -399,10 +401,12 @@ private theorem fibre_tensorProduct_integral
             (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[F] ksep) ↔ _
         rw [hbot, Ideal.mem_bot, Ideal.Quotient.eq_zero_iff_mem]⟩
       invFun := fun q ↦
-        ⟨q.val.asIdeal.map g, Ideal.map_isPrime_of_surjective hgsurj (hker q.val q.property)⟩
-      left_inv := fun q ↦ PrimeSpectrum.ext (Ideal.map_comap_of_surjective g hgsurj q.asIdeal)
+        ⟨q.val.asIdeal.map (g : B ⊗[A] C →+* K ⊗[F] ksep),
+          Ideal.map_isPrime_of_surjective hgsurj (hker q.val q.property)⟩
+      left_inv := fun q ↦ PrimeSpectrum.ext
+        (Ideal.map_comap_of_surjective (g : B ⊗[A] C →+* K ⊗[F] ksep) hgsurj q.asIdeal)
       right_inv := fun q ↦ Subtype.ext (PrimeSpectrum.ext
-        (Ideal.comap_map_of_surjective' g hgsurj _ |>.trans
+        (Ideal.comap_map_of_surjective' (g : B ⊗[A] C →+* K ⊗[F] ksep) hgsurj _ |>.trans
           (sup_eq_left.mpr (hker q.val q.property)))) }
   let : Algebra A kbar := ((algebraMap F kbar).comp (residue A)).toAlgebra
   have : IsScalarTower A F kbar := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -425,7 +429,7 @@ private theorem fibre_tensorProduct_integral
     rw [hg_tmul]
     rfl
   refine ⟨φ₀.toRingHom.comp g.toRingHom, hφ₀, ?_, ?_⟩
-  · change (pointEquiv (ringHomEquiv σ)).asIdeal.comap g.toRingHom = _
+  · change (pointEquiv (ringHomEquiv σ)).asIdeal.comap (g : B ⊗[A] C →+* K ⊗[F] ksep) = _
     rw [algHomEquivPrimeSpectrum_tensorProduct_sepClosure_asIdeal]
     rfl
   · intro ψ hψ

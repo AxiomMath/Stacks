@@ -126,7 +126,7 @@ theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
     obtain ⟨g, hg1, hggen⟩ : ∃ g : (ValueGroup A K)ˣ, g < 1 ∧ ∀ y, ∃ n : ℤ, y = g ^ n := by
       rcases lt_or_gt_of_ne ht1 with h | h
       · exact ⟨t, h, htgen⟩
-      · refine ⟨t⁻¹, inv_lt_one'.mpr h, fun y ↦ ?_⟩
+      · refine ⟨t⁻¹, inv_lt_one.mpr h, fun y ↦ ?_⟩
         obtain ⟨n, rfl⟩ := htgen y
         exact ⟨-n, by rw [zpow_neg, inv_zpow, inv_inv]⟩
     -- the elements of value at most `1` are the nonnegative powers of `g`
@@ -137,7 +137,7 @@ theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
       · exact ⟨n, by simp⟩
       · refine absurd hy (not_le.mpr ?_)
         rw [zpow_negSucc]
-        exact one_lt_inv'.mpr (pow_lt_one' hg1 (Nat.succ_ne_zero n))
+        exact one_lt_inv.mpr (pow_lt_one hg1 (Nat.succ_ne_zero n))
     obtain ⟨x₀, hx₀⟩ := Quotient.exists_rep (g : ValueGroup A K)
     have hvx₀ : valuation A K x₀ = g := hx₀
     obtain ⟨p, rfl⟩ := exists_eq_algebraMap_of_valuation_le_one A K

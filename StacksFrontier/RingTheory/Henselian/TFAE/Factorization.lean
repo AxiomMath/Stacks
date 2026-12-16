@@ -57,9 +57,9 @@ The implications proved are the source's, with four economies.
 *7 ⇒ 1 in place of 7 ⇒ 8 and 8 ⇒ 2.* The source proves the "really unimportant" 7 ⇒ 8 only in
 order to place (7) in the equivalence class, and then 8 ⇒ 2. The retraction produced by (7) already
 suffices for that argument, which uses existence and not uniqueness, so 7 ⇒ 1 does both at once;
-and (2) is reached from (1) by an elementary change of variables (see the docstring of
-`item1_imp_item2`), the non-monic case of root lifting being the monic case for the reversal of a
-rescaling.
+and (2) is reached from (1) by Mathlib's Hensel lemma for arbitrary polynomials,
+`HenselianLocalRing.exists_isRoot`, which reduces the non-monic case of root lifting to the monic
+case for the reversal of a rescaling.
 
 *10 ⇒ 9 and 9 ⇒ 1 in place of 9 ⇒ 10 and 10 ⇒ 1.* Here 10 ⇒ 9 is a restriction, and 9 ⇒ 1
 contains the source's argument for 9 ⇒ 10 as its first step: a module-finite `R`-algebra which is a
@@ -142,19 +142,19 @@ private theorem finite_tensor_quot_span {R₀ : Type*} [CommRing R₀] (K : Type
     Module.Finite.of_basis (AdjoinRoot.powerBasis hf).basis
   set e2 : K[X] ≃ₐ[K] K ⊗[R₀] R₀[X] := polyEquivTensor' R₀ K with he2
   have hmap : ((Ideal.span {f} : Ideal R₀[X]).map
-      (Algebra.TensorProduct.includeRight (R := R₀) (A := K) (B := R₀[X]))).map
+      (Algebra.TensorProduct.includeRightRingHom (R := R₀) (A := K) (B := R₀[X]))).map
       (e2.symm : (K ⊗[R₀] R₀[X]) →+* K[X])
       = (Ideal.span {f.map (algebraMap R₀ K)} : Ideal K[X]) := by
     rw [Ideal.map_span, Ideal.map_span, Set.image_singleton, Set.image_singleton]
     congr 1
     simp [he2]
   let e3 : ((K ⊗[R₀] R₀[X]) ⧸ (Ideal.span {f} : Ideal R₀[X]).map
-      (Algebra.TensorProduct.includeRight (R := R₀) (A := K) (B := R₀[X])))
+      (Algebra.TensorProduct.includeRightRingHom (R := R₀) (A := K) (B := R₀[X])))
       ≃ₐ[K] K[X] ⧸ (Ideal.span {f.map (algebraMap R₀ K)} : Ideal K[X]) :=
     Ideal.quotientEquivAlg _ _ e2.symm hmap.symm
   let e1 : K ⊗[R₀] (R₀[X] ⧸ (Ideal.span {f} : Ideal R₀[X]))
       ≃ₐ[K] (K ⊗[R₀] R₀[X]) ⧸ (Ideal.span {f} : Ideal R₀[X]).map
-        (Algebra.TensorProduct.includeRight (R := R₀) (A := K) (B := R₀[X])) :=
+        (Algebra.TensorProduct.includeRightRingHom (R := R₀) (A := K) (B := R₀[X])) :=
     Algebra.TensorProduct.tensorQuotientEquiv K R₀[X] K _
   exact Module.Finite.of_surjective (e1.trans e3).symm.toLinearMap
     (e1.trans e3).symm.surjective

@@ -18,8 +18,6 @@ statement for a general `d` to the case of a natural number `n ≥ 2`.
   multiplication by `1` and by `-1` is étale, unconditionally.
 * `Stacks.Groupoids.etale_zpow_id_neg_iff`: multiplication by `-d` is étale if and only if
   multiplication by `d` is.
-* `Stacks.Groupoids.isClosedImmersion_unit_left`: the unit section of a group scheme over a
-  field is a closed immersion.
 * `Stacks.Groupoids.not_etale_zpow_id_zero`: multiplication by `0` on a positive-dimensional
   abelian variety is not étale.
 * `Stacks.Groupoids.etale_zpow_id_iff_isUnit_intCast_of_natAbs_le_one`: **the statement of
@@ -39,12 +37,12 @@ property can be cancelled without a statement about the target.
 
 Multiplication by `0` is the composite of the structure morphism with the unit section, so its
 set-theoretic image is the image of the unit section.  That image is closed because the unit
-section is a closed immersion — it is a section of a morphism whose target is a one-point space,
-which is `AlgebraicGeometry.isClosedImmersion_of_comp_eq_id`, so no separatedness hypothesis is
-needed — and it is open because an étale morphism is flat and locally of finite presentation,
-hence universally open.  The underlying scheme of an abelian variety is integral, hence
-preconnected, so a nonempty clopen subset is everything; that forces the underlying space to be
-a single point and the topological Krull dimension to be at most `0`.
+section is a closed immersion — an instance in Mathlib, since it is a section of a morphism whose
+target is a one-point space (`AlgebraicGeometry.isClosedImmersion_of_comp_eq_id`), so no
+separatedness hypothesis is needed — and it is open because an étale morphism is flat and locally
+of finite presentation, hence universally open.  The underlying scheme of an abelian variety is
+integral, hence preconnected, so a nonempty clopen subset is everything; that forces the
+underlying space to be a single point and the topological Krull dimension to be at most `0`.
 
 The remaining case `|d| ≥ 2` is the content of the source proof: the derivative of `[d]` at the
 identity is multiplication by `d` on the tangent space (Tag 0BF5), so étaleness at the identity
@@ -107,11 +105,6 @@ theorem etale_zpow_id_neg_iff (d : ℤ) :
 theorem isUnit_intCast_neg_iff (d : ℤ) : IsUnit ((-d : ℤ) : k) ↔ IsUnit ((d : ℤ) : k) := by
   rw [Int.cast_neg, IsUnit.neg_iff]
 
-/-- The unit section of a group scheme over a field is a closed immersion: it is a section of
-the structure morphism, whose target is a one-point space. -/
-theorem isClosedImmersion_unit_left : IsClosedImmersion (η[A]).left :=
-  AlgebraicGeometry.isClosedImmersion_of_comp_eq_id A.hom (η[A]).left (by simp)
-
 /-- Multiplication by `0` on an abelian variety of positive dimension is not étale: its image
 is the image of the unit section, which would then be a nonempty clopen subset of an integral,
 hence preconnected, space, forcing the dimension to be at most `0`. -/
@@ -129,6 +122,7 @@ theorem not_etale_zpow_id_zero [AlgebraicGeometry.IsAbelianVariety k A]
     intro y
     rw [zpow_id_left_zero]
     rfl
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hr : Set.range ⇑((𝟙 A : A ⟶ A) ^ (0 : ℤ)).left = Set.range ⇑(η[A]).left := by
     refine Set.Subset.antisymm ?_ ?_
     · rintro x ⟨y, rfl⟩
@@ -137,7 +131,7 @@ theorem not_etale_zpow_id_zero [AlgebraicGeometry.IsAbelianVariety k A]
       refine ⟨Nonempty.some inferInstance, ?_⟩
       rw [hcomp, Subsingleton.elim (A.hom (Nonempty.some inferInstance)) a]
   have hclopen : IsClopen (Set.range ⇑(η[A]).left) :=
-    ⟨(isClosedImmersion_unit_left A).isClosedEmbedding.isClosed_range,
+    ⟨(η[A]).left.isClosedEmbedding.isClosed_range,
       hr ▸ hopen.isOpen_range⟩
   have huniv : Set.range ⇑(η[A]).left = Set.univ := hclopen.eq_univ (Set.range_nonempty _)
   have : Subsingleton A.left := (Set.range_eq_univ.mp huniv).subsingleton

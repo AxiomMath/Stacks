@@ -106,7 +106,7 @@ theorem hasProjectiveJacobianParametrizations_of (K : Type u) [Field K] [IsAlgCl
   have hdimF : ∀ s : Spec (.of K), topologicalKrullDim ↥(f.fiber s) ≤ 1 := fun s => by
     rw [Stacks.RigidifiedPicard.topologicalKrullDim_fiber_spec f s]; exact hdimX
   have : IsIntegral X := Stacks.RigidifiedPicard.isIntegral_of_smooth_geometricallyIrreducible f
-  have : IsVariety K f := ⟨⟩
+  have : IsVariety K f := ⟨inferInstance⟩
   have : IsCurve K f := ⟨hdim⟩
   have : Subsingleton (Spec (CommRingCat.of K)) := by
     change Subsingleton (PrimeSpectrum K); infer_instance

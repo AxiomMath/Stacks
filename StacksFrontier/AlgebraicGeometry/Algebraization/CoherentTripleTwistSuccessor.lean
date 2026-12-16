@@ -283,18 +283,6 @@ public theorem whiskerRight_whiskerLeft_chain {M : Type*} [Category M] [Monoidal
         rw [← MonoidalCategory.tensorHom_id (c ≫ b) Y₂,
           MonoidalCategory.tensorHom_comp_tensorHom, Category.comp_id]
 
-/-- Right whiskering an isomorphism and then its inverse cancels. -/
-public theorem whiskerRight_inv_hom_comp {M : Type*} [Category M] [MonoidalCategory M]
-    {X Y : M} (e : X ≅ Y) (Z : M) {W : M} (g : Y ⊗ Z ⟶ W) :
-    (e.inv ▷ Z) ≫ (e.hom ▷ Z) ≫ g = g := by
-  simp
-
-/-- Right whiskering an isomorphism's inverse and then the isomorphism cancels. -/
-public theorem whiskerRight_hom_inv_comp {M : Type*} [Category M] [MonoidalCategory M]
-    {X Y : M} (e : X ≅ Y) (Z : M) {W : M} (g : X ⊗ Z ⟶ W) :
-    (e.hom ▷ Z) ≫ (e.inv ▷ Z) ≫ g = g := by
-  simp
-
 /-- One square, one cancelling pair and two factorisations paste to a commuting rectangle. This
 is the rearrangement that reads the inverse-image comparison of a left whiskering through the
 associator; it is stated for an abstract category because in `X.Modules` a rewrite along
@@ -459,7 +447,7 @@ public theorem alphaPow_tensorPowSchemeSuccIso {A : Type u} [CommRing A] [IsLoca
             ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj L.F₀) n).hom) := by
     rw [← hchain]
     simp only [Category.assoc]
-    rw [whiskerRight_inv_hom_comp, hC]
+    rw [MonoidalCategory.inv_hom_whiskerRight_assoc, hC]
   have hB'' : (tensorPowSchemeSuccIso (puncturedClosedFibre A f).toScheme
         ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj L.F₀) n).hom ≫
       (pullbackTensorPowSchemeIso (puncturedClosedFibre A f).ι L.F₀ (n + 1)).inv =
@@ -483,7 +471,7 @@ public theorem alphaPow_tensorPowSchemeSuccIso {A : Type u} [CommRing A] [IsLoca
       (pullbackTensorPowSchemeIso (puncturedClosedFibre A f).ι L.F₀ (n + 1)).inv).trans
     ((congrArg (fun t => ((pullbackTensorPowSchemeIso (puncturedClosedFibre A f).ι L.F₀ n).hom ▷
         (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj L.F₀) ≫ t) hB'').trans
-      (whiskerRight_hom_inv_comp _ _ _))
+      (MonoidalCategory.hom_inv_whiskerRight_assoc _ _ _))
   unfold IsInvertibleTriple.alphaPow
   simp only [Iso.trans_hom, Iso.symm_hom]
   exact comp_eq_of_three_squares _ _ _ _ _ _ _ _ _ _ hA h₂ h₃

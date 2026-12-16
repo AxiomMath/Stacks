@@ -40,7 +40,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- The trace of an endomorphism of a module which is not finite is zero. -/
 public theorem LinearMap.trace_eq_zero_of_not_finite' {R M : Type*} [CommRing R] [AddCommGroup M]

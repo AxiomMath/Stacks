@@ -135,7 +135,7 @@ def smallEtaleComposeIsoEtaleLeftOverFunctor :
 variable (Λ : Type r) [Ring Λ]
   [HasWeakSheafify ((smallEtaleTopology X).over W) (ModuleCat.{max (u + 1) r} Λ)]
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **A trivialization of `F` over `W` on the slice gives `w⁻¹ F ≅ M̲` on `W_étale`**, for the
 structure morphism `w : W ⟶ X` of an étale `X`-scheme. -/
 def etaleModuleInverseImageIsoConstantOfOverPullback

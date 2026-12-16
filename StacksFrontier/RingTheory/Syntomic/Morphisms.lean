@@ -163,10 +163,12 @@ public theorem Algebra.relativeDimensionAt_le_ringKrullDim_fiber {R S : Type*} [
 /-- A prime of the fibre ring `κ(𝔭) ⊗_R S` pulls back to a prime of `S` lying over `𝔭`. -/
 private theorem under_comap_includeRight {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (p : Ideal R) [p.IsPrime] (x : PrimeSpectrum (p.Fiber S)) :
-    (x.asIdeal.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)).under R = p := by
+    (x.asIdeal.comap ((Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S) :
+      S →+* p.Fiber S)).under R = p := by
   refine Eq.trans ?_ (Ideal.over_def x.asIdeal p).symm
   ext r
-  rw [Ideal.under, Ideal.under, Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_comap, AlgHom.commutes]
+  rw [Ideal.under, Ideal.under, Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_comap,
+    AlgHom.coe_toRingHom, AlgHom.commutes]
 
 /-- The dimension of the fibre ring over `𝔭` is the supremum of the relative dimensions at the
 primes over `𝔭`; in particular a bound on the latter bounds the former. -/
@@ -229,7 +231,8 @@ private theorem isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_
   refine ⟨fun p _ hnt => le_antisymm ?_
     (P.baseChange p.ResidueField).natCard_le_ringKrullDim_add_natCard⟩
   obtain ⟨x⟩ : Nonempty (PrimeSpectrum (p.Fiber S)) := inferInstance
-  set q := x.asIdeal.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)
+  set q := x.asIdeal.comap
+    ((Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S) : S →+* p.Fiber S)
   have hcn : Nat.card σ ≤ Nat.card ι := by
     have := (add_le_add_left (Algebra.zero_le_relativeDimensionAt R q)
       (Nat.card σ : WithBot ℕ∞)).trans (h q)
@@ -264,8 +267,10 @@ public theorem Algebra.Presentation.bijective_of_relation_eq {R S S' ι σ : Typ
     rw [Algebra.Generators.algebraMap_apply, Algebra.Generators.algebraMap_apply, hcomp,
       hcomp] at hxy
     have hmem : p - p' ∈ Q.ker := by
-      rw [hker, Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, map_sub, hxy, sub_self]
-    rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, map_sub, sub_eq_zero] at hmem
+      rw [hker, Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, map_sub,
+        hxy, sub_self]
+    rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, map_sub,
+      sub_eq_zero] at hmem
     rw [Algebra.Generators.algebraMap_apply, Algebra.Generators.algebraMap_apply]
     exact hmem
   · obtain ⟨p, rfl⟩ := P.algebraMap_surjective s
@@ -361,7 +366,8 @@ theorem Algebra.Syntomic.of_span_eq_top_of_isRelativeGlobalCompleteIntersection 
     Algebra.FinitePresentation.of_span_eq_top_target s hs fun g hg => (hsyn g hg).finitePresentation
   refine ⟨inferInstance, inferInstance, fun p _ => ?_⟩
   refine ⟨Algebra.TensorProduct.includeRight '' s, ?_, ?_⟩
-  · rw [← Ideal.map_span, hs, Ideal.map_top]
+  · rw [← RingHom.coe_coe (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S),
+      ← Ideal.map_span, hs, Ideal.map_top]
   · rintro _ ⟨g, hg, rfl⟩
     have := h g hg
     obtain ⟨n, c, P, hP⟩ :=
@@ -459,7 +465,8 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_comp {R S S' :
   · obtain ⟨hcn, hle⟩ := ringKrullDim_fiber_le_of_presentation P Q p
     have hdm : d ≤ m := by
       obtain ⟨M, hM⟩ := Ideal.exists_maximal (p.Fiber S')
-      set q' := M.comap (Algebra.TensorProduct.includeRight : S' →ₐ[R] p.Fiber S')
+      set q' := M.comap
+        ((Algebra.TensorProduct.includeRight : S' →ₐ[R] p.Fiber S') : S' →+* p.Fiber S')
       have := nontrivial_fiber_under (R := S) q'
       exact (le_and_ringKrullDim_fiber_eq Q (q'.under S)).1
     simp only [Nat.card_eq_fintype_card, Fintype.card_sum, Fintype.card_fin]
@@ -673,7 +680,7 @@ private theorem exists_forall_of_isRelativeGlobalCompleteIntersection {R₁ R S 
   have hE : ∑ t, A t * MvPolynomial.map (algebraMap R₁ R) (X t) - 1 ∈
       Ideal.span (Set.range P.relation) := by
     rw [P.span_range_relation_eq_ker, Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
-      map_sub, map_one, sub_eq_zero, ← hx, map_sum]
+      RingHom.coe_coe, map_sub, map_one, sub_eq_zero, ← hx, map_sum]
     refine Finset.sum_congr rfl fun t _ => ?_
     rw [map_mul, ← hφ₁, hX, ← Algebra.Generators.algebraMap_apply, hA, smul_eq_mul, ← hx' t]
     rfl
@@ -777,8 +784,8 @@ private theorem ker_eq_map_of_presentation_quotient {R S : Type*} [CommRing R] [
 `A_a / I A_a ≃ₐ[R] S`. -/
 private theorem Localization.Away.nonempty_algEquiv_quotient_of_ker_eq_map {R A S : Type*}
     [CommRing R] [CommRing A] [CommRing S] [Algebra R A] [Algebra R S] {I : Ideal R} (φ : A →ₐ[R] S)
-    (hsurj : Function.Surjective φ) (hker : RingHom.ker φ = I.map (algebraMap R A)) {a : A}
-    (ha : φ a = 1) :
+    (hsurj : Function.Surjective φ) (hker : RingHom.ker (φ : A →+* S) = I.map (algebraMap R A))
+    {a : A} (ha : φ a = 1) :
     Nonempty ((Localization.Away a ⧸ I.map (algebraMap R (Localization.Away a))) ≃ₐ[R] S) := by
   set T := Localization.Away a
   have hu : IsUnit (φ.toRingHom a) := show IsUnit (φ a) from ha ▸ isUnit_one
@@ -787,18 +794,20 @@ private theorem Localization.Away.nonempty_algEquiv_quotient_of_ker_eq_map {R A 
   have hψsurj : Function.Surjective ψ := fun s => by
     obtain ⟨x, rfl⟩ := hsurj s
     exact ⟨_, hψ x⟩
-  have hkerψ : RingHom.ker ψ = I.map (algebraMap R T) := by
+  have hkerψ : RingHom.ker (ψ : T →+* S) = I.map (algebraMap R T) := by
     apply le_antisymm
     · intro x hx
+      rw [RingHom.mem_ker, RingHom.coe_coe] at hx
       obtain ⟨k, y, hy⟩ := IsLocalization.Away.surj a x
       rw [← Ideal.mul_unit_mem_iff_mem _ ((IsLocalization.Away.algebraMap_isUnit a).pow k), hy]
       have hy' : y ∈ I.map (algebraMap R A) := hker ▸ RingHom.mem_ker.mpr (by
-        rw [← hψ, ← hy, map_mul, RingHom.mem_ker.mp hx, zero_mul])
+        rw [RingHom.coe_coe, ← hψ, ← hy, map_mul, hx, zero_mul])
       have := Ideal.mem_map_of_mem (algebraMap A T) hy'
       rwa [Ideal.map_map, ← IsScalarTower.algebraMap_eq] at this
     · rw [Ideal.map_le_iff_le_comap]
       intro r hr
-      rw [Ideal.mem_comap, RingHom.mem_ker, AlgHom.commutes, ← φ.commutes, ← RingHom.mem_ker, hker]
+      rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes, ← φ.commutes,
+        ← RingHom.coe_coe φ, ← RingHom.mem_ker, hker]
       exact Ideal.mem_map_of_mem _ hr
   exact ⟨(Ideal.quotientEquivAlgOfEq R hkerψ.symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective hψsurj)⟩
@@ -833,7 +842,8 @@ private theorem Algebra.ringKrullDim_fiber_add_le_of_isPushout_quotient {R A S :
     exact ⟨hcn, hdim ▸
       (Algebra.relativeDimensionAt_le_ringKrullDim_fiber (q.map (algebraMap A S))).trans hd.le⟩
   obtain ⟨x⟩ : Nonempty (PrimeSpectrum (p.Fiber A)) := inferInstance
-  set q := x.asIdeal.comap (Algebra.TensorProduct.includeRight : A →ₐ[R] p.Fiber A)
+  set q := x.asIdeal.comap
+    ((Algebra.TensorProduct.includeRight : A →ₐ[R] p.Fiber A) : A →+* p.Fiber A)
   have hunder : q.under R = p := under_comap_includeRight p x
   have hcn := (key q (hunder ▸ hIp)).1
   have hle := Algebra.ringKrullDim_fiber_le_of_relativeDimensionAt_le (S := A) p

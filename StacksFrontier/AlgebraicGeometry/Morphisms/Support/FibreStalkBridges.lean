@@ -186,7 +186,7 @@ theorem isAssociatedPrime_comap_iff (hs : Function.Surjective π)
     exact ⟨isPrime_of_isPrime_comap π hs hprime, x,
       Ideal.comap_injective_of_surjective π hs (hx.trans (key x).symm)⟩
   · rintro ⟨hprime, x, rfl⟩
-    exact ⟨Ideal.comap_isPrime π _, x, key x⟩
+    exact ⟨Ideal.comap_isPrime _ π, x, key x⟩
 
 /-- Membership form of `isAssociatedPrime_comap_iff`. -/
 theorem mem_associatedPrimes_comap_iff (hs : Function.Surjective π)

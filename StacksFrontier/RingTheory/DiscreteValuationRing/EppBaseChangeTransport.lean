@@ -63,7 +63,7 @@ private theorem exists_algEquiv_prod_of_surjective
     ∃ (U : Type u) (_ : CommRing U) (_ : Algebra R U),
       ∃ e : S ≃ₐ[R] T × U, ∀ x, (e x).1 = f x := by
   classical
-  let I := RingHom.ker f
+  let I := RingHom.ker (f : S →+* T)
   obtain ⟨J, hJ⟩ := exists_isCompl I
   let g : S →ₐ[R] T × (S ⧸ J) := f.prod (Ideal.Quotient.mkₐ R J)
   have hinj : Function.Injective g := by

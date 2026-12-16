@@ -412,7 +412,7 @@ theorem smul_injective_of_projective {T M : Type*} [Ring T] [AddCommGroup M] [Mo
   obtain ⟨s, hs⟩ := (Module.projective_def (R := T) (P := M)).mp inferInstance
   intro x y hxy
   refine hs.injective (Finsupp.ext fun i => ha ?_)
-  simpa only [map_smul, Finsupp.smul_apply, smul_eq_mul] using
+  simpa only [map_smul, smul_apply, smul_eq_mul] using
     congrArg (fun t : M →₀ T => t i) (congrArg s hxy)
 
 /-- On a projective module over the opposite of the dual numbers, multiplication by `p` for a
@@ -616,7 +616,7 @@ theorem tensor_one_eq_zero_of_projective {R B M : Type*} [CommRing R] [CommRing 
   obtain ⟨s, hs⟩ := (Module.projective_def (R := R) (P := M)).mp inferInstance
   have hcoeff (i : M) : algebraMap R B (s m i) = 0 := by
     have h := congrArg ((TensorProduct.rid R B).toLinearMap.comp
-      (TensorProduct.map LinearMap.id ((Finsupp.lapply i).comp s))) hm
+      (TensorProduct.map LinearMap.id ((FunLike.evalLinearMap R (M →₀ R) i).comp s))) hm
     simpa [Algebra.smul_def] using h
   choose a b hab using fun i : M => hker (s m i) (hcoeff i)
   refine ⟨∑ i ∈ (s m).support, a i • i, ∑ i ∈ (s m).support, b i • i, ?_⟩

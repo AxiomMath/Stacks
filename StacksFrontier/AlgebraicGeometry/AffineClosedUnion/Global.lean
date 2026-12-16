@@ -259,14 +259,6 @@ theorem isPushout_subschemeι (h : I₁ ⊓ I₂ = ⊥) :
       hom_ext_of_inf_eq_bot I₁ I₂ h _ _ (by rwa [subschemeι_globalDesc_left])
         (by rwa [subschemeι_globalDesc_right])⟩
 
-/-- The inclusion of closed subschemes induced by a containment of ideal sheaves is a closed
-immersion. -/
-instance isClosedImmersion_inclusion {I J : X.IdealSheafData} (hIJ : I ≤ J) :
-    IsClosedImmersion (inclusion hIJ) :=
-  have : IsClosedImmersion (inclusion hIJ ≫ I.subschemeι) := by
-    rw [inclusion_subschemeι]; infer_instance
-  IsClosedImmersion.of_comp_isClosedImmersion _ I.subschemeι
-
 /-- **The two-piece case of [Stacks, Tag 09NL] in ideal-sheaf form.** If two quasi-coherent ideal
 sheaves on `X` meet in zero and both closed subschemes they cut out are affine, then `X` is
 affine: it is the pushout of a span of affine schemes along a closed immersion, and such a

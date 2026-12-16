@@ -97,6 +97,10 @@ private theorem separableClosure_eq_bot_of_algEquiv {K L L' : Type*} [Field K] [
     separableClosure K L' = ⊥ := by
   rw [← separableClosure.map_eq_of_algEquiv e, h, IntermediateField.map_bot]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- For a curve over a field, the separable closure of the base field is trivial in the function
 field exactly when it is trivial in the residue field at the generic point: the stalk at the
 generic point is already a field, so the residue map there is an isomorphism of algebras. -/

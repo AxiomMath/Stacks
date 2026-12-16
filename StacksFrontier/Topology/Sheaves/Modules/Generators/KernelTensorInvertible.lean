@@ -116,7 +116,7 @@ noncomputable def ofRingEquiv (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s •
         refine Finsupp.ext fun i => ?_
         rw [hr]
         change e (b.repr (e.symm r • m) i) = r * e (b.repr m i)
-        rw [map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply]))
+        rw [map_smul, smul_apply, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply]))
 
 /-- `Module.Basis.ofRingEquiv` has the same members as the basis it transports. -/
 @[simp] theorem ofRingEquiv_apply (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s • m = s • m)
@@ -126,9 +126,7 @@ noncomputable def ofRingEquiv (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s •
     refine Finsupp.ext fun j => ?_
     change e (b.repr (b i) j) = (Finsupp.single i (1 : R)) j
     rw [b.repr_self, Finsupp.single_apply, Finsupp.single_apply]
-    by_cases hij : i = j
-    · simp [hij]
-    · simp [hij]
+    exact MonoidWithZeroHom.map_ite_one_zero e _
   exact (Module.Basis.ofRingEquiv e he b).repr.injective
     (((Module.Basis.ofRingEquiv e he b).repr_self i).trans h1.symm)
 

@@ -69,12 +69,6 @@ def closedImmersionDerivedPushforwardSingleIso {X' X : Scheme.{u}} (i : X' ⟶ X
           DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules) :=
   Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardSingleIso i.toLRSHom.toShHom
 
-/-- `Scheme.Modules.pushforwardCongr` at a reflexivity proof has identity components. -/
-private theorem pushforwardCongr_rfl_inv_app {X' X : Scheme.{u}} (f : X' ⟶ X) (F : X'.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : f = f)).inv.app F = 𝟙 _ := by
-  ext U
-  simp
-
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **`(k_* F)[0] ≅ Rk_*(F[0])` along a composite `k = j ≫ i` of closed immersions.** For closed
 immersions of schemes `j : X'' ⟶ X'`, `i : X' ⟶ X` and `k` with `j ≫ i = k`,
@@ -116,7 +110,7 @@ theorem closedImmersionDerivedPushforwardSingleIso_comp_hom_app {X'' X' X : Sche
       j.toLRSHom.toShHom i.toLRSHom.toShHom F
   have h1 : (modulePushforwardComp j.toLRSHom.toShHom i.toLRSHom.toShHom).inv.app F =
       (Scheme.Modules.pushforwardComp j i ≪≫ Scheme.Modules.pushforwardCongr rfl).inv.app F := by
-    rw [Iso.trans_inv, NatTrans.comp_app, pushforwardCongr_rfl_inv_app, Category.id_comp]
+    rw [Scheme.Modules.pushforwardCongr_refl, Iso.trans_refl]
     rfl
   have h2 : ∀ Y, (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
         j.toLRSHom.toShHom i.toLRSHom.toShHom).hom.app Y =

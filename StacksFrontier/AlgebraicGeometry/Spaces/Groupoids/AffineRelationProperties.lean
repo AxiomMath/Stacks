@@ -89,7 +89,7 @@ separated scheme. -/
 theorem isSeparated_left_of_isAffine (j : PreRelation R U) [IsAffine U.left] [Mono j] :
     R.left.IsSeparated := by
   have := isSeparated_prod_left_of_isAffine U U
-  have : Mono j.left := mono_left_of_mono_over j
+  have : Mono j.left := Over.mono_left_of_mono j
   exact isSeparated_of_isSeparated_hom j.left
 
 /-- A monic pre-relation on an affine object of the slice over `S` is a separated morphism of

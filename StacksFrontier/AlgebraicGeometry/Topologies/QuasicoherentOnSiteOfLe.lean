@@ -87,9 +87,9 @@ public noncomputable def comparisonPullback :
     SheafOfModules.{m} (ringOfLe h R) ⥤ SheafOfModules.{m} R := by
   letI := isContinuous_id_of_le h
   letI : (PresheafOfModules.pushforward.{m}
-      (F := Functor.id C) (𝟙 R.obj)).IsRightAdjoint := inferInstance
+      (PresheafOfModules.pushforwardIdHom R.obj)).IsRightAdjoint := inferInstance
   exact _root_.SheafOfModules.pullback.{m} (F := Functor.id C)
-    (⟨𝟙 R.obj⟩ : ringOfLe h R ⟶
+    (⟨PresheafOfModules.pushforwardIdHom R.obj⟩ : ringOfLe h R ⟶
       ((Functor.id C).sheafPushforwardContinuous RingCat.{w} K J).obj R)
 
 /-- Sheafification for the finer topology is left adjoint to reading a module sheaf for the
@@ -98,9 +98,9 @@ public noncomputable def comparisonAdjunction :
     comparisonPullback.{u, v, w, m} h R ⊣ comparisonPushforward.{u, v, w, m} h R := by
   letI := isContinuous_id_of_le h
   letI : (PresheafOfModules.pushforward.{m}
-      (F := Functor.id C) (𝟙 R.obj)).IsRightAdjoint := inferInstance
+      (PresheafOfModules.pushforwardIdHom R.obj)).IsRightAdjoint := inferInstance
   exact _root_.SheafOfModules.pullbackPushforwardAdjunction.{m} (F := Functor.id C)
-    (⟨𝟙 R.obj⟩ : ringOfLe h R ⟶
+    (⟨PresheafOfModules.pushforwardIdHom R.obj⟩ : ringOfLe h R ⟶
       ((Functor.id C).sheafPushforwardContinuous RingCat.{w} K J).obj R)
 
 /-- Sheafification for the finer topology preserves colimits, being a left adjoint. -/

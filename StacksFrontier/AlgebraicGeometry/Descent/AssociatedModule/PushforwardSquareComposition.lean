@@ -57,7 +57,7 @@ No `CategoryTheory.SheafOfModules.pushforwardComp` is ever cancelled against
 in the **conjugated** form above.  This is the reason the file is arranged this way: the
 unconjugated identity `β = CategoryTheory.Functor.isoWhiskerLeft _ B` equates two isomorphisms
 whose types are the two spellings of one functor — the direct image along a
-`CategoryTheory.SheafOfModules.comparisonComp`, and the composite of the two direct images — so
+`SheafOfModules.pushforwardCompHom`, and the composite of the two direct images — so
 elaborating it decides that definitional equality, and four of them together exhaust the
 heartbeat budget of one declaration even at the variables of this file.  Conjugated by the two
 `CategoryTheory.SheafOfModules.pushforwardComp`, each side is written in a single spelling and
@@ -182,9 +182,9 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 is unambiguous.**  Reading the last two direct images as one and comparing with the first gives
 the same identification as reading the first two as one and comparing with the last. -/
 theorem pushforwardComp_assoc :
-    _root_.SheafOfModules.pushforwardComp.{v} φ (_root_.SheafOfModules.comparisonComp ψ θ) =
+    _root_.SheafOfModules.pushforwardComp.{v} φ (_root_.SheafOfModules.pushforwardCompHom ψ θ) =
       _root_.SheafOfModules.pushforwardComp.{v}
-        (_root_.SheafOfModules.comparisonComp φ ψ) θ :=
+        (_root_.SheafOfModules.pushforwardCompHom φ ψ) θ :=
   rfl
 
 /-- **Rebracketing the head of a composite that begins with a composition comparison of three
@@ -193,15 +193,15 @@ direct images.**  One direction of
 theorem pushforwardComp_assoc_trans [((F ⋙ G) ⋙ H).IsContinuous J M]
     {Y : _root_.SheafOfModules.{v} W ⥤ _root_.SheafOfModules.{v} R}
     {β : _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp
-          (_root_.SheafOfModules.comparisonComp φ ψ) θ) ≅ Y}
+        (_root_.SheafOfModules.pushforwardCompHom
+          (_root_.SheafOfModules.pushforwardCompHom φ ψ) θ) ≅ Y}
     {X : _root_.SheafOfModules.pushforward.{v} θ ⋙
       _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp φ ψ) ≅ Y}
+        (_root_.SheafOfModules.pushforwardCompHom φ ψ) ≅ Y}
     (h : _root_.SheafOfModules.pushforwardComp.{v}
-      (_root_.SheafOfModules.comparisonComp φ ψ) θ ≪≫ β = X) :
+      (_root_.SheafOfModules.pushforwardCompHom φ ψ) θ ≪≫ β = X) :
     _root_.SheafOfModules.pushforwardComp.{v} φ
-        (_root_.SheafOfModules.comparisonComp ψ θ) ≪≫ β =
+        (_root_.SheafOfModules.pushforwardCompHom ψ θ) ≪≫ β =
       X :=
   (congrArg (fun z => z ≪≫ β) (pushforwardComp_assoc.{v} φ ψ θ)).trans h
 
@@ -209,15 +209,15 @@ theorem pushforwardComp_assoc_trans [((F ⋙ G) ⋙ H).IsContinuous J M]
 theorem pushforwardComp_assoc_trans' [(F ⋙ G ⋙ H).IsContinuous J M]
     {Y : _root_.SheafOfModules.{v} W ⥤ _root_.SheafOfModules.{v} R}
     {β : _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp φ
-          (_root_.SheafOfModules.comparisonComp ψ θ)) ≅ Y}
+        (_root_.SheafOfModules.pushforwardCompHom φ
+          (_root_.SheafOfModules.pushforwardCompHom ψ θ)) ≅ Y}
     {X : _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp ψ θ) ⋙
+        (_root_.SheafOfModules.pushforwardCompHom ψ θ) ⋙
       _root_.SheafOfModules.pushforward.{v} φ ≅ Y}
     (h : _root_.SheafOfModules.pushforwardComp.{v} φ
-      (_root_.SheafOfModules.comparisonComp ψ θ) ≪≫ β = X) :
+      (_root_.SheafOfModules.pushforwardCompHom ψ θ) ≪≫ β = X) :
     _root_.SheafOfModules.pushforwardComp.{v}
-        (_root_.SheafOfModules.comparisonComp φ ψ) θ ≪≫ β =
+        (_root_.SheafOfModules.pushforwardCompHom φ ψ) θ ≪≫ β =
       X :=
   (congrArg (fun z => z ≪≫ β) (pushforwardComp_assoc.{v} φ ψ θ).symm).trans h
 
@@ -231,7 +231,7 @@ theorem isoWhiskerRight_pushforwardComp_symm_trans_isoWhiskerLeft
     {P : _root_.SheafOfModules.{v} W ⥤ _root_.SheafOfModules.{v} R}
     (e : _root_.SheafOfModules.pushforward.{v} θ ⋙
       _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp φ ψ) ≅ P) :
+        (_root_.SheafOfModules.pushforwardCompHom φ ψ) ≅ P) :
     Functor.isoWhiskerRight (_root_.SheafOfModules.pushforwardComp.{v} ψ θ).symm
           (_root_.SheafOfModules.pushforward.{v} φ) ≪≫
         Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} θ)
@@ -247,7 +247,7 @@ changes nothing. -/
 theorem isoWhiskerLeft_pushforwardComp_symm_trans_isoWhiskerRight
     {P : _root_.SheafOfModules.{v} W ⥤ _root_.SheafOfModules.{v} R}
     (e : _root_.SheafOfModules.pushforward.{v}
-      (_root_.SheafOfModules.comparisonComp ψ θ) ⋙
+      (_root_.SheafOfModules.pushforwardCompHom ψ θ) ⋙
         _root_.SheafOfModules.pushforward.{v} φ ≅ P) :
     Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} θ)
           (_root_.SheafOfModules.pushforwardComp.{v} φ ψ).symm ≪≫
@@ -271,7 +271,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 comparisons.**  This is `Stacks.SheafOfModules.isoWhiskerRight_pushforwardCongr₂` with the
 composition comparison of the two direct images composed on either side, so that both sides are
 written as composites of direct images at the ends and as a direct image along a
-`CategoryTheory.SheafOfModules.comparisonComp` in the middle.  That is what lets such identities
+`SheafOfModules.pushforwardCompHom` in the middle.  That is what lets such identities
 be composed with one another; see the implementation notes. -/
 theorem pushforwardComp_trans_isoWhiskerRight_pushforwardCongr₂ {G₀ : C ⥤ D} [G₀.IsContinuous J K]
     {F G : D ⥤ E} [F.IsContinuous K L] [G.IsContinuous K L]
@@ -280,13 +280,13 @@ theorem pushforwardComp_trans_isoWhiskerRight_pushforwardCongr₂ {G₀ : C ⥤ 
     {φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj T}
     {ψ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} K L).obj T}
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} K L).app T = ψ)
-    (he' : _root_.SheafOfModules.comparisonComp θ φ ≫
+    (he' : _root_.SheafOfModules.pushforwardCompHom θ φ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerLeft G₀ e.hom)
           RingCat.{u} J L).app T =
-      _root_.SheafOfModules.comparisonComp θ ψ) :
+      _root_.SheafOfModules.pushforwardCompHom θ ψ) :
     _root_.SheafOfModules.pushforwardComp.{v} θ φ ≪≫
         _root_.SheafOfModules.pushforwardCongr₂.{v}
-          (_root_.SheafOfModules.comparisonComp θ φ) (Functor.isoWhiskerLeft G₀ e) he' =
+          (_root_.SheafOfModules.pushforwardCompHom θ φ) (Functor.isoWhiskerLeft G₀ e) he' =
       Functor.isoWhiskerRight (_root_.SheafOfModules.pushforwardCongr₂.{v} φ e he)
           (_root_.SheafOfModules.pushforward.{v} θ) ≪≫
         _root_.SheafOfModules.pushforwardComp.{v} θ ψ := by
@@ -302,13 +302,13 @@ theorem pushforwardComp_trans_isoWhiskerLeft_pushforwardCongr₂ {F G : C ⥤ D}
     {ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj S}
     (θ : S ⟶ (H₀.sheafPushforwardContinuous RingCat.{u} K L).obj T)
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K).app S = ψ)
-    (he' : _root_.SheafOfModules.comparisonComp φ θ ≫
+    (he' : _root_.SheafOfModules.pushforwardCompHom φ θ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerRight e.hom H₀)
           RingCat.{u} J L).app T =
-      _root_.SheafOfModules.comparisonComp ψ θ) :
+      _root_.SheafOfModules.pushforwardCompHom ψ θ) :
     _root_.SheafOfModules.pushforwardComp.{v} φ θ ≪≫
         _root_.SheafOfModules.pushforwardCongr₂.{v}
-          (_root_.SheafOfModules.comparisonComp φ θ) (Functor.isoWhiskerRight e H₀) he' =
+          (_root_.SheafOfModules.pushforwardCompHom φ θ) (Functor.isoWhiskerRight e H₀) he' =
       Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} θ)
           (_root_.SheafOfModules.pushforwardCongr₂.{v} φ e he) ≪≫
         _root_.SheafOfModules.pushforwardComp.{v} ψ θ := by
@@ -373,34 +373,35 @@ content is bookkeeping — every `CategoryTheory.SheafOfModules.pushforwardComp`
 a threefold composite of direct images. -/
 theorem pushforwardSquareIso_step
     {Ψ₀ : _root_.SheafOfModules.pushforward.{v} s ≅
-      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp s₂ s₁)}
-    {Bg : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp α₂ s₂) ≅
-      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp t₂ α₁)}
-    {Bh : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp α₁ s₁) ≅
-      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp t₁ α₀)}
-    {Θ₀ : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp t₂ t₁) ≅
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom s₂ s₁)}
+    {Bg : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom α₂ s₂) ≅
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom t₂ α₁)}
+    {Bh : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom α₁ s₁) ≅
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom t₁ α₀)}
+    {Θ₀ : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom t₂ t₁) ≅
       _root_.SheafOfModules.pushforward.{v} t}
-    {Bc : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp α₂ s) ≅
-      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp t α₀)}
-    {β₁ : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp α₂ s) ≅
+    {Bc : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom α₂ s) ≅
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom t α₀)}
+    {β₁ : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom α₂ s) ≅
       _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp α₂ (_root_.SheafOfModules.comparisonComp s₂ s₁))}
+        (_root_.SheafOfModules.pushforwardCompHom α₂
+          (_root_.SheafOfModules.pushforwardCompHom s₂ s₁))}
     {β₂ : _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp
-          (_root_.SheafOfModules.comparisonComp α₂ s₂) s₁) ≅
+        (_root_.SheafOfModules.pushforwardCompHom
+          (_root_.SheafOfModules.pushforwardCompHom α₂ s₂) s₁) ≅
       _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp
-          (_root_.SheafOfModules.comparisonComp t₂ α₁) s₁)}
+        (_root_.SheafOfModules.pushforwardCompHom
+          (_root_.SheafOfModules.pushforwardCompHom t₂ α₁) s₁)}
     {β₃ : _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp t₂
-          (_root_.SheafOfModules.comparisonComp α₁ s₁)) ≅
+        (_root_.SheafOfModules.pushforwardCompHom t₂
+          (_root_.SheafOfModules.pushforwardCompHom α₁ s₁)) ≅
       _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp t₂
-          (_root_.SheafOfModules.comparisonComp t₁ α₀))}
+        (_root_.SheafOfModules.pushforwardCompHom t₂
+          (_root_.SheafOfModules.pushforwardCompHom t₁ α₀))}
     {β₄ : _root_.SheafOfModules.pushforward.{v}
-        (_root_.SheafOfModules.comparisonComp
-          (_root_.SheafOfModules.comparisonComp t₂ t₁) α₀) ≅
-      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp t α₀)}
+        (_root_.SheafOfModules.pushforwardCompHom
+          (_root_.SheafOfModules.pushforwardCompHom t₂ t₁) α₀) ≅
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom t α₀)}
     {Φc : _root_.SheafOfModules.pushforward.{v} s ⋙ _root_.SheafOfModules.pushforward.{v} α₂ ≅
       _root_.SheafOfModules.pushforward.{v} α₀ ⋙ _root_.SheafOfModules.pushforward.{v} t}
     {Φg : _root_.SheafOfModules.pushforward.{v} s₂ ⋙ _root_.SheafOfModules.pushforward.{v} α₂ ≅
@@ -423,19 +424,19 @@ theorem pushforwardSquareIso_step
     (hβ₁ : _root_.SheafOfModules.pushforwardComp.{v} α₂ s ≪≫ β₁ =
       Functor.isoWhiskerRight Ψ₀ (_root_.SheafOfModules.pushforward.{v} α₂) ≪≫
         _root_.SheafOfModules.pushforwardComp.{v} α₂
-          (_root_.SheafOfModules.comparisonComp s₂ s₁))
+          (_root_.SheafOfModules.pushforwardCompHom s₂ s₁))
     (hβ₂ : _root_.SheafOfModules.pushforwardComp.{v}
-        (_root_.SheafOfModules.comparisonComp α₂ s₂) s₁ ≪≫ β₂ =
+        (_root_.SheafOfModules.pushforwardCompHom α₂ s₂) s₁ ≪≫ β₂ =
       Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} s₁) Bg ≪≫
         _root_.SheafOfModules.pushforwardComp.{v}
-          (_root_.SheafOfModules.comparisonComp t₂ α₁) s₁)
+          (_root_.SheafOfModules.pushforwardCompHom t₂ α₁) s₁)
     (hβ₃ : _root_.SheafOfModules.pushforwardComp.{v} t₂
-        (_root_.SheafOfModules.comparisonComp α₁ s₁) ≪≫ β₃ =
+        (_root_.SheafOfModules.pushforwardCompHom α₁ s₁) ≪≫ β₃ =
       Functor.isoWhiskerRight Bh (_root_.SheafOfModules.pushforward.{v} t₂) ≪≫
         _root_.SheafOfModules.pushforwardComp.{v} t₂
-          (_root_.SheafOfModules.comparisonComp t₁ α₀))
+          (_root_.SheafOfModules.pushforwardCompHom t₁ α₀))
     (hβ₄ : _root_.SheafOfModules.pushforwardComp.{v}
-        (_root_.SheafOfModules.comparisonComp t₂ t₁) α₀ ≪≫ β₄ =
+        (_root_.SheafOfModules.pushforwardCompHom t₂ t₁) α₀ ≪≫ β₄ =
       Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} α₀) Θ₀ ≪≫
         _root_.SheafOfModules.pushforwardComp.{v} t α₀) :
     Φc = Functor.isoWhiskerRight Ψ (_root_.SheafOfModules.pushforward.{v} α₂) ≪≫
@@ -465,36 +466,36 @@ theorem pushforwardSquareIso_step_of_data
     (σ : b₂ ⋙ b₁ ≅ b) (Ξg : k₂ ⋙ e₁ ≅ e₂ ⋙ b₂) (Ξh : k₁ ⋙ e₀ ≅ e₁ ⋙ b₁)
     (Λ : k₂ ⋙ k₁ ≅ k)
     (hσ : s ≫ (Functor.sheafPushforwardContinuousNatTrans σ.hom RingCat.{u} JC₂ JC₀).app RC₀ =
-      _root_.SheafOfModules.comparisonComp s₂ s₁)
-    (hΞg : _root_.SheafOfModules.comparisonComp α₂ s₂ ≫
+      _root_.SheafOfModules.pushforwardCompHom s₂ s₁)
+    (hΞg : _root_.SheafOfModules.pushforwardCompHom α₂ s₂ ≫
         (Functor.sheafPushforwardContinuousNatTrans Ξg.hom RingCat.{u} JD₂ JC₁).app RC₁ =
-      _root_.SheafOfModules.comparisonComp t₂ α₁)
-    (hΞh : _root_.SheafOfModules.comparisonComp α₁ s₁ ≫
+      _root_.SheafOfModules.pushforwardCompHom t₂ α₁)
+    (hΞh : _root_.SheafOfModules.pushforwardCompHom α₁ s₁ ≫
         (Functor.sheafPushforwardContinuousNatTrans Ξh.hom RingCat.{u} JD₁ JC₀).app RC₀ =
-      _root_.SheafOfModules.comparisonComp t₁ α₀)
-    (hΛ : _root_.SheafOfModules.comparisonComp t₂ t₁ ≫
+      _root_.SheafOfModules.pushforwardCompHom t₁ α₀)
+    (hΛ : _root_.SheafOfModules.pushforwardCompHom t₂ t₁ ≫
         (Functor.sheafPushforwardContinuousNatTrans Λ.inv RingCat.{u} JD₂ JD₀).app RD₀ = t)
-    (h₁ : _root_.SheafOfModules.comparisonComp α₂ s ≫
+    (h₁ : _root_.SheafOfModules.pushforwardCompHom α₂ s ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerLeft e₂ σ.hom)
           RingCat.{u} JD₂ JC₀).app RC₀ =
-      _root_.SheafOfModules.comparisonComp α₂ (_root_.SheafOfModules.comparisonComp s₂ s₁))
-    (h₂ : _root_.SheafOfModules.comparisonComp
-          (_root_.SheafOfModules.comparisonComp α₂ s₂) s₁ ≫
+      _root_.SheafOfModules.pushforwardCompHom α₂ (_root_.SheafOfModules.pushforwardCompHom s₂ s₁))
+    (h₂ : _root_.SheafOfModules.pushforwardCompHom
+          (_root_.SheafOfModules.pushforwardCompHom α₂ s₂) s₁ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerRight Ξg.hom b₁)
           RingCat.{u} JD₂ JC₀).app RC₀ =
-      _root_.SheafOfModules.comparisonComp (_root_.SheafOfModules.comparisonComp t₂ α₁) s₁)
-    (h₃ : _root_.SheafOfModules.comparisonComp t₂
-          (_root_.SheafOfModules.comparisonComp α₁ s₁) ≫
+      _root_.SheafOfModules.pushforwardCompHom (_root_.SheafOfModules.pushforwardCompHom t₂ α₁) s₁)
+    (h₃ : _root_.SheafOfModules.pushforwardCompHom t₂
+          (_root_.SheafOfModules.pushforwardCompHom α₁ s₁) ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerLeft k₂ Ξh.hom)
           RingCat.{u} JD₂ JC₀).app RC₀ =
-      _root_.SheafOfModules.comparisonComp t₂ (_root_.SheafOfModules.comparisonComp t₁ α₀))
-    (h₄ : _root_.SheafOfModules.comparisonComp
-          (_root_.SheafOfModules.comparisonComp t₂ t₁) α₀ ≫
+      _root_.SheafOfModules.pushforwardCompHom t₂ (_root_.SheafOfModules.pushforwardCompHom t₁ α₀))
+    (h₄ : _root_.SheafOfModules.pushforwardCompHom
+          (_root_.SheafOfModules.pushforwardCompHom t₂ t₁) α₀ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerRight Λ.inv e₀)
           RingCat.{u} JD₂ JC₀).app RC₀ =
-      _root_.SheafOfModules.comparisonComp t α₀)
-    {Bc : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp α₂ s) ≅
-      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.comparisonComp t α₀)}
+      _root_.SheafOfModules.pushforwardCompHom t α₀)
+    {Bc : _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom α₂ s) ≅
+      _root_.SheafOfModules.pushforward.{v} (_root_.SheafOfModules.pushforwardCompHom t α₀)}
     {Φc : _root_.SheafOfModules.pushforward.{v} s ⋙ _root_.SheafOfModules.pushforward.{v} α₂ ≅
       _root_.SheafOfModules.pushforward.{v} α₀ ⋙ _root_.SheafOfModules.pushforward.{v} t}
     {Φg : _root_.SheafOfModules.pushforward.{v} s₂ ⋙ _root_.SheafOfModules.pushforward.{v} α₂ ≅
@@ -509,31 +510,31 @@ theorem pushforwardSquareIso_step_of_data
       (_root_.SheafOfModules.pushforwardComp.{v} t α₀).symm)
     (hΦg : Φg = _root_.SheafOfModules.pushforwardComp.{v} α₂ s₂ ≪≫
       _root_.SheafOfModules.pushforwardCongr₂.{v}
-          (_root_.SheafOfModules.comparisonComp α₂ s₂) Ξg hΞg ≪≫
+          (_root_.SheafOfModules.pushforwardCompHom α₂ s₂) Ξg hΞg ≪≫
         (_root_.SheafOfModules.pushforwardComp.{v} t₂ α₁).symm)
     (hΦh : Φh = _root_.SheafOfModules.pushforwardComp.{v} α₁ s₁ ≪≫
       _root_.SheafOfModules.pushforwardCongr₂.{v}
-          (_root_.SheafOfModules.comparisonComp α₁ s₁) Ξh hΞh ≪≫
+          (_root_.SheafOfModules.pushforwardCompHom α₁ s₁) Ξh hΞh ≪≫
         (_root_.SheafOfModules.pushforwardComp.{v} t₁ α₀).symm)
     (hΨ : Ψ = _root_.SheafOfModules.pushforwardCongr₂.{v} s σ hσ ≪≫
       (_root_.SheafOfModules.pushforwardComp.{v} s₂ s₁).symm)
     (hΘ : Θ = _root_.SheafOfModules.pushforwardComp.{v} t₂ t₁ ≪≫
       _root_.SheafOfModules.pushforwardCongr₂.{v}
-        (_root_.SheafOfModules.comparisonComp t₂ t₁) Λ.symm hΛ)
+        (_root_.SheafOfModules.pushforwardCompHom t₂ t₁) Λ.symm hΛ)
     (hBc : Bc =
       _root_.SheafOfModules.pushforwardCongr₂.{v}
-          (_root_.SheafOfModules.comparisonComp α₂ s) (Functor.isoWhiskerLeft e₂ σ) h₁ ≪≫
+          (_root_.SheafOfModules.pushforwardCompHom α₂ s) (Functor.isoWhiskerLeft e₂ σ) h₁ ≪≫
         _root_.SheafOfModules.pushforwardCongr₂.{v}
-            (_root_.SheafOfModules.comparisonComp
-              (_root_.SheafOfModules.comparisonComp α₂ s₂) s₁)
+            (_root_.SheafOfModules.pushforwardCompHom
+              (_root_.SheafOfModules.pushforwardCompHom α₂ s₂) s₁)
             (Functor.isoWhiskerRight Ξg b₁) h₂ ≪≫
           _root_.SheafOfModules.pushforwardCongr₂.{v}
-              (_root_.SheafOfModules.comparisonComp t₂
-                (_root_.SheafOfModules.comparisonComp α₁ s₁))
+              (_root_.SheafOfModules.pushforwardCompHom t₂
+                (_root_.SheafOfModules.pushforwardCompHom α₁ s₁))
               (Functor.isoWhiskerLeft k₂ Ξh) h₃ ≪≫
             _root_.SheafOfModules.pushforwardCongr₂.{v}
-              (_root_.SheafOfModules.comparisonComp
-                (_root_.SheafOfModules.comparisonComp t₂ t₁) α₀)
+              (_root_.SheafOfModules.pushforwardCompHom
+                (_root_.SheafOfModules.pushforwardCompHom t₂ t₁) α₀)
               (Functor.isoWhiskerRight Λ e₀).symm h₄) :
     Φc = Functor.isoWhiskerRight Ψ (_root_.SheafOfModules.pushforward.{v} α₂) ≪≫
       Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} s₁) Φg ≪≫

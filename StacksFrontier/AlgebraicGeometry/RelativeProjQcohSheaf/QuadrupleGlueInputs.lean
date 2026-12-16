@@ -80,10 +80,11 @@ of `Stacks.SheafOfModules.ModulesGlueData.exists_modulesGlueData_of_chartPullbac
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` that
 `Stacks.SheafOfModules.chartPullbackRestrict` is assembled from and the contraction
 `...RelativeProjQcohSheaf.compComparison` that `...Quadruple.witnessOver_pullback` produces are
-the same morphism. They are indeed *not* equal by `rfl`; the step with content is
-`Stacks.PullbackPseudofunctor.modulePullbackCompIso_hom_app`, which identifies the comparison map
-with the components of the composition isomorphism by injectivity of the hom-set bijection of the
-adjunction, after which `...modulePullbackCompIso_eq_pullbackComp_symm` is `rfl`.
+the same morphism. They are *not* equal by `rfl`; what identifies them is that both are
+morphisms out of a pullback carrying the pullback-unit image of a local section to its iterated
+pullback-unit image (`Stacks.PullbackCompMonoidal.comparison_pullbackUnit` and
+`AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit`), and
+`Stacks.PullbackTensorCoherence.pullback_hom_ext` says that two such morphisms agree.
 
 What the glueing of `ψ` additionally needs is for the comparisons of the glued module with the
 local ones to be compatible with the comparisons produced here, which is a statement about the

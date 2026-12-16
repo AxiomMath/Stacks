@@ -189,15 +189,6 @@ public lemma ts_vComp_app {L' : C₃ ⥤ C₇} {R'' : C₄ ⥤ C₈} {B'' : C₇
     (w ≫ᵥ w').app c = R''.map (w.app c) ≫ w'.app (L.obj c) := by
   simp [TwoSquare.vComp]
 
-/-- The component of a 2-square whiskered on the left. -/
-public lemma ts_whiskerLeft_app {L' : C₁ ⥤ C₃} (w : TwoSquare T L R Bo) (α : L ⟶ L') (c : C₁) :
-    (w.whiskerLeft α).app c = w.app c ≫ Bo.map (α.app c) := rfl
-
-/-- The component of a 2-square whiskered on the right. -/
-public lemma ts_whiskerRight_app {R' : C₂ ⥤ C₄} (w : TwoSquare T L R' Bo) (α : R ⟶ R')
-    (c : C₁) :
-    (w.whiskerRight α).app c = α.app (T.obj c) ≫ w.app c := rfl
-
 end TwoSquares
 
 /-! ### Sections of the comparisons of direct images -/
@@ -470,7 +461,7 @@ public theorem baseChangeMate_cube_eq :
       unboundedBaseChangeMate B A f g g' f' P hP₁ hP₂ ≫ᵥ
         mateEquiv adjUg adjBg (restrictionPullbackBaseChange B A g adjUg adjBg) := by
   refine NatTrans.ext (funext fun F => ?_)
-  rw [ts_whiskerLeft_app, ts_whiskerRight_app, ts_vComp_app, ts_vComp_app,
+  rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app, ts_vComp_app, ts_vComp_app,
     mateEquiv_restrictionPullbackBaseChange, mateEquiv_restrictionPullbackBaseChange]
   refine Sheaf.hom_ext (NatTrans.ext (funext fun UU => ?_))
   obtain ⟨U⟩ := UU

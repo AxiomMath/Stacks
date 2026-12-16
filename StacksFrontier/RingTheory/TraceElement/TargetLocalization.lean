@@ -195,7 +195,7 @@ theorem exists_idempotent_prodEquiv_of_isLocalizationAway
       _ = (c * (f s) ^ n) * (f t) ^ n := by rw [hcfspow]
       _ = c * ((f s) * (f t)) ^ n := by ring
       _ = c := by rw [hfsft, one_pow, mul_one]
-  have hker : RingHom.ker f = Ideal.span {1 - qC} := by
+  have hker : RingHom.ker (f : R →+* C) = Ideal.span {1 - qC} := by
     ext x
     rw [RingHom.mem_ker, Ideal.mem_span_singleton']
     refine ⟨fun hr => ?_, ?_⟩
@@ -228,8 +228,9 @@ theorem exists_idempotent_prodEquiv_of_isLocalizationAway
   let eprod : R ≃ₐ[A] (R ⧸ Ideal.span {1 - qC}) × (R ⧸ Ideal.span {qC}) :=
     AlgEquiv.prodQuotientOfIsIdempotentElem A hq (by simpa using hqC) (by simp)
       (by rw [sub_mul, one_mul, hqC.eq, sub_self])
-  let eqv := (Ideal.quotientEquivAlgOfEq A (show Ideal.span {1 - qC} = RingHom.ker f from
-      hker.symm)).trans (Ideal.quotientKerAlgEquivOfSurjective (f := f) hsurj)
+  let eqv := (Ideal.quotientEquivAlgOfEq A
+      (show Ideal.span {1 - qC} = RingHom.ker (f : R →+* C) from hker.symm)).trans
+    (Ideal.quotientKerAlgEquivOfSurjective (f := f) hsurj)
   have hJ : Ideal.span ({qC} : Set R) = Ideal.span ({1 - (1 - qC)} : Set R) := by
     rw [show (1 : R) - (1 - qC) = qC by ring]
   refine ⟨1 - qC, hq, (eprod.trans (AlgEquiv.prodCongr eqv AlgEquiv.refl)).trans

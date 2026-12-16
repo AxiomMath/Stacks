@@ -64,24 +64,21 @@ theorem isWeaklyRegular_quotient_ofFn_X_inl (χ : B ≃+* MvPolynomial (Fin e �
     congr 1
     exact RingHom.ext hψ
   let χ' : B ⧸ J ≃+* MvPolynomial (Fin e ⊕ σ) (A ⧸ I) :=
-    (Ideal.quotientEquiv J (I.map C) χ hJχ.symm).trans
+    (Ideal.quotientEquiv J _ χ hJχ.symm).trans
       (quotientEquivQuotientMvPolynomial I).symm.toRingEquiv
   have hχ' : ∀ j, χ'.symm (X (Sum.inl j)) = Ideal.Quotient.mk J (χ.symm (X (Sum.inl j))) := by
     intro j
     apply χ'.injective
     rw [RingEquiv.apply_symm_apply]
-    have h1 : Ideal.quotientEquiv J (I.map C) χ hJχ.symm
+    have h1 : Ideal.quotientEquiv J _ χ hJχ.symm
         (Ideal.Quotient.mk J (χ.symm (X (Sum.inl j)))) =
           Ideal.Quotient.mk (I.map C) (X (Sum.inl j)) := by
-      rw [Ideal.quotientEquiv_apply]
-      exact Ideal.quotientMap_mk.trans (by rw [RingEquiv.coe_toRingHom,
-        RingEquiv.apply_symm_apply])
+      rw [Ideal.quotientEquiv_mk, RingEquiv.apply_symm_apply]
     have h2 : quotientEquivQuotientMvPolynomial (σ := Fin e ⊕ σ) I (X (Sum.inl j)) =
         Ideal.Quotient.mk (I.map C) (X (Sum.inl j)) := by
       simp [quotientEquivQuotientMvPolynomial]
-    change _ = (quotientEquivQuotientMvPolynomial I).symm
-      (Ideal.quotientEquiv J (I.map C) χ hJχ.symm (Ideal.Quotient.mk J _))
-    rw [h1, ← h2, AlgEquiv.symm_apply_apply]
+    dsimp only [χ']
+    rw [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv, h1, ← h2, AlgEquiv.symm_apply_apply]
   -- weak regularity in `B / J`, as a ring and then over `B`
   have h1 :=
     (Koszul.isWeaklyRegular_ringEquiv χ'.symm _).mp (isWeaklyRegular_ofFn_X_inl (A ⧸ I) e σ)

@@ -124,7 +124,7 @@ theorem height_map_quotientMk_localization {A B : Type*} [CommRing A] [CommRing 
   let fquot := Ideal.quotientMap pB (algebraMap A B) hle
   let : Algebra A₀ B₀ := Ideal.Quotient.algebraQuotientMapQuotient
   let : IsLocalization S₀ B₀ :=
-    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap S B p
+    IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap S B p
   have hq₀ : q₀.IsPrime := by
     dsimp [q₀]
     exact Ideal.isPrime_map_quotientMk_of_isPrime hpq

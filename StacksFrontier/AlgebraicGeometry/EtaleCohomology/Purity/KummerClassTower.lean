@@ -43,7 +43,7 @@ universe w u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow moduleCat_hasLimitsOfSize
+attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow ModuleCat.hasLimitsOfSize
 
 variable {B : BigEtaleSite.{u}} {U : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),

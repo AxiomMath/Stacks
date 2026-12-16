@@ -75,7 +75,7 @@ theorem bifunctor_map_id_comp₄ {C D E : Type*} [Category C] [Category D] [Cate
         B.map ((𝟙 A ×ₘ c : ((A, X₃) : C × D) ⟶ (A, X₄))) ≫
         B.map ((𝟙 A ×ₘ d : ((A, X₄) : C × D) ⟶ (A, X₅))) =
       B.map ((𝟙 A ×ₘ e : ((A, X₁) : C × D) ⟶ (A, X₅))) := by
-  rw [← he, bifunctor_map_id_comp, bifunctor_map_id_comp, bifunctor_map_id_comp]
+  rw [← he, Bifunctor.map_id_comp, Bifunctor.map_id_comp, Bifunctor.map_id_comp]
 
 /-- **Rewriting the first two factors of a three-fold composite.** Stated at variables of an
 abstract category, where the reassociation is free. -/

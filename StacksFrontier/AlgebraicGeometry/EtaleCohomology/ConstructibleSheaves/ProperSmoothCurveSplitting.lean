@@ -37,7 +37,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 section Fibre

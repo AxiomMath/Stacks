@@ -178,15 +178,6 @@ private theorem isFiniteLocallyFree_of_linearEquiv {R M N : Type u} [CommRing R]
   (Module.isFiniteLocallyFree_iff_finite_projective R N).mpr
     ⟨Module.Finite.equiv e, Module.Projective.of_equiv e⟩
 
-/-- A zero object of a category of modules has only one element. -/
-private theorem subsingleton_of_isZero {R : Type u} [Ring R] {N : ModuleCat.{u} R}
-    (h : IsZero N) : Subsingleton N := by
-  have hz := (IsZero.iff_id_eq_zero N).mp h
-  have hall : ∀ c : N, c = 0 := fun c => by
-    have hc := congrArg (fun (φ : N ⟶ N) => φ.hom c) hz
-    simpa using hc
-  exact ⟨fun a b => by rw [hall a, hall b]⟩
-
 /-- A sheaf of modules vanishing on an open has no nonzero section over that open. -/
 theorem subsingleton_sections_of_isZero (F : X.Modules) (U : X.Opens)
     (h : IsZero ((restrictModules X.toRingedSpace U).obj F)) : Subsingleton Γ(F, U) := by
@@ -194,7 +185,7 @@ theorem subsingleton_sections_of_isZero (F : X.Modules) (U : X.Opens)
     IsZero.of_iso h
       ((AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor X U).app F).symm
   have h2 : Subsingleton Γ(Scheme.Modules.restrict F U.ι, (⊤ : U.toScheme.Opens)) :=
-    subsingleton_of_isZero
+    ModuleCat.subsingleton_of_isZero
       (Functor.map_isZero (_root_.AlgebraicGeometry.sectionsOn U.toScheme ⊤) h')
   exact U.ι_image_top ▸ h2
 

@@ -309,11 +309,6 @@ private theorem map_app_zero (c : ℤ) (U : S.Opens) :
     (twistRestrictMap 𝒜 D i c).val.app (op U) (0 : Γ(𝒜.piece c, U)) = 0 :=
   map_zero _
 
-/-- A bilinear map of additive monoids vanishes when its first argument does. -/
-private theorem bilinear_zero_left {M N P : Type*} [AddZeroClass M] [AddZeroClass N]
-    [AddCommMonoid P] (f : M →+ N →+ P) (y : N) : f 0 y = 0 :=
-  (DFunLike.congr_fun (map_zero f) y).trans (AddMonoidHom.zero_apply y)
-
 /-- **The degreewise maps are multiplicative**, in every pair of integer degrees. In a negative
 degree the relevant factor vanishes and both sides are zero. -/
 theorem twistRestrictMap_mul (d e : ℤ) (U : S.Opens) (a : Γ(𝒜.piece d, U))
@@ -322,9 +317,9 @@ theorem twistRestrictMap_mul (d e : ℤ) (U : S.Opens) (a : Γ(𝒜.piece d, U))
       (twistTargetMul 𝒜 D i d e).app U ((twistRestrictMap 𝒜 D i d).val.app (op U) a)
         ((twistRestrictMap 𝒜 D i e).val.app (op U) b) := by
   rcases lt_or_ge d 0 with hd | hd
-  · rw [piece_eq_zero_of_neg 𝒜 hd U a, bilinear_zero_left, map_app_zero 𝒜 D i (d + e) U,
+  · rw [piece_eq_zero_of_neg 𝒜 hd U a, AddMonoidHom.map_one₂, map_app_zero 𝒜 D i (d + e) U,
       map_app_zero 𝒜 D i d U]
-    exact (bilinear_zero_left _ _).symm
+    exact (AddMonoidHom.map_one₂ _ _).symm
   rcases lt_or_ge e 0 with he | he
   · rw [piece_eq_zero_of_neg 𝒜 he U b, map_zero, map_app_zero 𝒜 D i (d + e) U,
       map_app_zero 𝒜 D i e U]

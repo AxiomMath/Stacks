@@ -227,6 +227,10 @@ theorem subsingleton_sheafH_genericPointDirectImage_multiplicativeSheaf_of_isZer
   exact (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{u + 1}
     (Spec X.functionField).smallEtaleTopology _ p).1 (hH p hp)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 03RK.** Let `X` be a curve over an algebraically closed field `k`,
 with structure morphism `g`, let `η = Spec k(X)` be its generic point and `j : η ⟶ X` the
 inclusion of the generic point. Then

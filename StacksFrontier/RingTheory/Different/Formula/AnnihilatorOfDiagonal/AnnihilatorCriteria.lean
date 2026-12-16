@@ -292,9 +292,9 @@ theorem annihilator_equiv_of_tensor_comparison
     (gij : Matrix (Fin (n + 1)) (Fin (n + 1)) (P ⊗[A] B))
     (q : P →ₐ[A] B) (hPB : ∀ p, algebraMap P B p = q p)
     (hq : Function.Surjective q)
-    (hkerq : RingHom.ker q.toRingHom = Ideal.span (Set.range f))
+    (hkerq : RingHom.ker (q : P →+* B) = Ideal.span (Set.range f))
     (hkerg : RingHom.ker
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom =
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) =
         Ideal.span (Set.range g))
     (hcoeff : ∀ i, f i ⊗ₜ[A] (1 : B) = ∑ j, gij i j * g j)
     (hinj : Function.Injective
@@ -303,7 +303,7 @@ theorem annihilator_equiv_of_tensor_comparison
       (LinearMap.lTensor B ((Koszul.d (Koszul.seqDual g) n).restrictScalars P)) y = 0 →
         ∃ x, (LinearMap.lTensor B (coefficientBaseChangeLinearMap (P := P) gij (n + 1))) x = y) :
     ∃ e : B ≃ₗ[B] (RingHom.ker
-      (Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B).toRingHom).annihilator,
+      ((Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B) : B ⊗[A] B →+* B)).annihilator,
       ∀ b, (e b : B ⊗[A] B) =
         b • Algebra.TensorProduct.map q (AlgHom.id A B) (Matrix.det gij) := by
   let φ : (P ⊗[A] B) →+* (B ⊗[A] B) := (Algebra.TensorProduct.map q (AlgHom.id A B)).toRingHom
@@ -317,15 +317,14 @@ theorem annihilator_equiv_of_tensor_comparison
     Algebra.TensorProduct.map_surjective q (AlgHom.id A B) hq (fun b => ⟨b, rfl⟩)
   have hkerφ : RingHom.ker φ =
       Ideal.span (Set.range (fun i => algebraMap P (P ⊗[A] B) (f i))) := by
-    change RingHom.ker (Algebra.TensorProduct.map q (AlgHom.id A B)) = _
+    change RingHom.ker (Algebra.TensorProduct.map q (AlgHom.id A B) : P ⊗[A] B →+* B ⊗[A] B) = _
     rw [Algebra.TensorProduct.rTensor_ker q hq]
-    change Ideal.map Algebra.TensorProduct.includeLeft (RingHom.ker q.toRingHom) = _
     rw [hkerq, Ideal.map_span]
     congr 1
     ext x
     simp [Set.mem_image, Set.mem_range]
   have hcomp : ψ.comp φ =
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom := by
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) := by
     refine RingHom.ext fun x => ?_
     induction x with
     | tmul p b => simp [φ, ψ, Algebra.TensorProduct.productLeftAlgHom,

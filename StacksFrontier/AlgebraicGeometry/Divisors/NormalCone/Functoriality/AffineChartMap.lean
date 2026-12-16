@@ -257,7 +257,7 @@ lemma chartIdealPow_map_le {Z X Z' X' : Scheme.{u}}
     Ideal.map (g.appLE U'.val U.val hGU).hom (Stacks.Conormal.chartIdeal i' U' ^ n) ≤
       Stacks.Conormal.chartIdeal i U ^ n := by
   rw [Ideal.map_pow]
-  exact pow_le_pow_left' (chartIdeal_map_le i i' f g comm U U' hGU hFU) n
+  exact pow_le_pow_left (chartIdeal_map_le i i' f g comm U U' hGU hFU) n
 
 lemma chartIdealPow_map_mem {Z X Z' X' : Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')

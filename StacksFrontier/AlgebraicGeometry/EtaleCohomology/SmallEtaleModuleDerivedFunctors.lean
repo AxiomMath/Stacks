@@ -85,13 +85,7 @@ section Coefficients
 
 variable (Λ : Type r) [Ring Λ]
 
-/-- Modules in a universe in which the ring is small have limits of every size that universe
-accommodates.  This is Mathlib's `ModuleCat.hasLimitsOfSize`, which is not an instance. -/
-theorem moduleCat_hasLimitsOfSize [UnivLE.{u, s}] :
-    HasLimitsOfSize.{t, u} (ModuleCat.{s} Λ) :=
-  ModuleCat.hasLimitsOfSize
-
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Modules over a ring satisfy Grothendieck's axiom AB5 in any universe: filtered colimits are
 computed on underlying abelian groups, where they are exact. -/
@@ -124,7 +118,7 @@ section Category
 
 variable (Λ : Type r) [Ring Λ] (X : Scheme.{u})
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Module-valued presheaves on the small étale site can be sheafified, by transport from a
 small model of the site. -/

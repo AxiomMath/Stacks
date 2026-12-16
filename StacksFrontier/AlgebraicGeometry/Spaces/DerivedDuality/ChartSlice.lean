@@ -317,8 +317,7 @@ def chartModelPullbackIso :
       (chartModelPostcomp_isContinuous B S hS F hF V) (chartModelPostcompRing B S hS F hF V) :=
   haveI := smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS
     (modelChartMap B S hS F hF V) (modelChartMap_isEtale B S hS F hF V)
-  SheafOfModules.pushforwardComp _ _ ≪≫ SheafOfModules.pushforwardCongr
-    ((Category.id_comp _).trans (CategoryTheory.Functor.map_id _ _))
+  SheafOfModules.pushforwardComp _ _ ≪≫ SheafOfModules.pushforwardCongr rfl
 
 /-- The ring map of `sliceChartProj`, read along the chart equivalence. -/
 def chartSliceCongrIso :

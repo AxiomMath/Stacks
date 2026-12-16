@@ -131,7 +131,7 @@ private theorem retraction_mul_localRelation (p : MvPolynomial (Fin 2) B) :
     have e2 :
         (Finsupp.single (0 : Fin 2) 1 + Finsupp.single (1 : Fin 2) 1 : Fin 2 →₀ ℕ) 1 = 1 := by
       simp
-    simp only [Finsupp.add_apply, e1, e2, one_mul, add_zero]
+    simp only [add_apply, e1, e2, one_mul, add_zero]
     rw [show min (m 0 + 1) (m 1 + 1) = min (m 0) (m 1) + 1 by lia, pow_succ,
       show ((m 0 + 1 : ℕ) : ℤ) - ((m 1 + 1 : ℕ) : ℤ) = (m 0 : ℤ) - (m 1 : ℤ) by push_cast; ring,
       mul_comm (f ^ min (m 0) (m 1)) f, sub_self]

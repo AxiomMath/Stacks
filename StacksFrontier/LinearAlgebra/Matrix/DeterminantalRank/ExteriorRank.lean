@@ -234,7 +234,7 @@ theorem exteriorPower_map_ne_zero_iff_exists_minor (A : Matrix (Fin n) (Fin m) R
     intro hmap0
     apply hmono
     rw [← exteriorPower_coord_formula A r s s', hmap0, LinearMap.zero_apply,
-      LinearEquiv.map_zero, Finsupp.zero_apply]
+      LinearEquiv.map_zero, zero_apply]
 
 open Classical in
 /-- For nontrivial `R`, the exterior-power rank equals the largest `r` admitting a

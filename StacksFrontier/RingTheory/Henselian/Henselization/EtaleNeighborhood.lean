@@ -62,7 +62,7 @@ variable {p}
 
 /-- The prime of an étale neighborhood: the kernel of its augmentation to `κ(p)`. -/
 noncomputable def prime (A : EtaleNeighborhood p) : Ideal (A.left.obj : Type u) :=
-  RingHom.ker A.hom.hom
+  RingHom.ker (RingHomClass.toRingHom A.hom.hom)
 
 /-- The prime of an étale neighborhood is a prime ideal. -/
 instance (A : EtaleNeighborhood p) : A.prime.IsPrime := RingHom.ker_isPrime _
@@ -93,7 +93,7 @@ theorem hom_map {A B : EtaleNeighborhood p} (f : A ⟶ B) (x : (A.left.obj : Typ
 theorem prime_eq_comap {A B : EtaleNeighborhood p} (f : A ⟶ B) :
     A.prime = B.prime.comap (map f) := by
   ext x
-  simp only [prime, RingHom.mem_ker, Ideal.mem_comap]
+  simp only [prime, RingHom.mem_ker, Ideal.mem_comap, RingHom.coe_coe]
   rw [hom_map]
 
 variable (p)

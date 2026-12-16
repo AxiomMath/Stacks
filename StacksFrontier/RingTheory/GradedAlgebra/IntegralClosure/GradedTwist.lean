@@ -126,7 +126,6 @@ theorem gradedTwist_coeff_C_mul_T (a : S) (j n : ℤ) :
     (C a * T j : LaurentPolynomial S).coeff n = if n = j then a else 0 := by
   rw [← LaurentPolynomial.single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
     Finsupp.single_apply]
-  split <;> rename_i h <;> simp [h]; tauto
 
 open Classical LaurentPolynomial in
 /-- The `n`-th coefficient of the graded twist of `x` is the sum over the support of `x` of its
@@ -135,7 +134,7 @@ theorem gradedTwistAux_coeff (x : DirectSum ℕ (fun i => 𝒮 i)) (n : ℤ) :
     (gradedTwistAux 𝒮 x).coeff n
       = ∑ i ∈ (DFinsupp.support x), (if n = (i:ℤ) then ((x i : S)) else 0) := by
   conv_lhs => rw [← DirectSum.sum_support_of x]
-  rw [map_sum, AddMonoidAlgebra.coeff_sum, Finset.sum_apply']
+  rw [map_sum, AddMonoidAlgebra.coeff_sum, sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   rw [gradedTwistAux, DirectSum.toSemiring_apply, DirectSum.toAddMonoid_of, gradedTwistDeg_apply,

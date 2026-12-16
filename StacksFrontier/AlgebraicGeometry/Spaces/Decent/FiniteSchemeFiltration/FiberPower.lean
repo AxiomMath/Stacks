@@ -127,21 +127,12 @@ theorem exists_affine_etale_atlas_of_quasiCompact
   (AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover
     B S hS X hX).mp hqc
 
-private theorem compactSpace_of_surjective_continuous
-    {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    [CompactSpace α] (f : α → β) (hf : Function.Surjective f)
-    (hcont : Continuous f) : CompactSpace β := by
-  have himage : IsCompact (Set.range f) := isCompact_range hcont
-  have hrange : Set.range f = Set.univ := Set.range_eq_univ.mpr hf
-  exact ⟨by rw [← hrange]; exact himage⟩
-
 theorem compactSpace_of_finiteFlatQuotient
     {S : Scheme.{u}} {G : Stacks.Groupoids.GroupoidScheme S}
     (Q : Stacks.Groupoids.FiniteFlatQuotient G)
     (hG : CompactSpace G.objects.left) : CompactSpace Q.space.left := by
   let : CompactSpace G.objects.left := hG
-  exact compactSpace_of_surjective_continuous Q.quotientMap.left.base
-    Q.surjective.surj (by fun_prop)
+  exact Q.surjective.surj.compactSpace (by fun_prop)
 
 /-- The quotient of a finite locally free equivalence relation each of whose nonempty closed
 subsets contains a point with affine-contained orbit, chosen from Stacks 07S6. -/
@@ -234,8 +225,7 @@ theorem compact_of_isQuasiCompact_yoneda
       simpa [hpm] using (IsPullback.of_id_fst : IsPullback (𝟙 (yoneda.obj U))
         (yoneda.map m) (yoneda.map m) (𝟙 (yoneda.obj T))))
   let : CompactSpace (q.obj U) := hcompact
-  let : CompactSpace (q.obj T) :=
-    compactSpace_of_surjective_continuous (q.map m).base hm.surj (by fun_prop)
+  let : CompactSpace (q.obj T) := hm.surj.compactSpace (by fun_prop)
   infer_instance
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this

@@ -222,8 +222,8 @@ theorem siteΓ_fiberSection_of_fiberResidue_eq_zero (a : D.testRing d.point.T)
   rw [D.siteΓ_fiberSection iΛ x₀ hx₀ M d hd]
   have : y.fst = 0 := by
     have h := ha
-    simp only [fiberResidue, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] at h
+    simp only [fiberResidue, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+      RingEquiv.symm_apply_apply] at h
     exact h
   rw [this, map_zero]
 

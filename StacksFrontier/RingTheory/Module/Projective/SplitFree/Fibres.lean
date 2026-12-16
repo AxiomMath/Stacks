@@ -233,14 +233,14 @@ private lemma exists_coordinate_functionals {K V : Type*} [Field K]
     ∃ g : Fin r → Module.Dual K V, ∀ i j, g i (v j) = if i = j then 1 else 0 := by
   let P := Submodule.span K (Set.range v)
   have hex (i : Fin r) : ∃ g : Module.Dual K V,
-      g.comp P.subtype = (Finsupp.lapply i).comp hv.repr :=
+      g.comp P.subtype = (FunLike.evalLinearMap K (Fin r →₀ K) i).comp hv.repr :=
     LinearMap.exists_extend _
   choose g hg using hex
   refine ⟨g, fun i j ↦ ?_⟩
   let y : P := ⟨v j, Submodule.subset_span ⟨j, rfl⟩⟩
   calc
     g i (v j) = (g i ∘ₗ P.subtype) y := rfl
-    _ = ((Finsupp.lapply i).comp hv.repr) y := LinearMap.congr_fun (hg i) y
+    _ = ((FunLike.evalLinearMap K (Fin r →₀ K) i).comp hv.repr) y := LinearMap.congr_fun (hg i) y
     _ = (if i = j then 1 else 0) := by
       rw [LinearMap.comp_apply, hv.repr_eq_single j y rfl]
       by_cases h : i = j <;> simp [h]

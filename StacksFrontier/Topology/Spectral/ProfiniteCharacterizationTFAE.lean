@@ -43,7 +43,7 @@ theorem qcOpen_isClosed_of_trivial_specialization [SpectralSpace X]
     ∀ U : Set X, IsOpen U → IsCompact U → IsClosed U := by
   intro U hU hK
   refine isClosed_of_isClosed_constructibleTopology_of_stableUnderSpecialization
-    (TopologicalSpace.isClosed_constructibleTopology_of_isOpen_of_isCompact hU hK) ?_
+    (hK.isClosed_constructibleTopology_of_isOpen hU) ?_
   intro x y hxy hx
   rwa [← h x y hxy]
 

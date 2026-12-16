@@ -80,20 +80,6 @@ theorem ker_kummerδ_one :
   rw [AddMonoidHom.mem_ker, ← mem_range_sheafH_map_powMap_iff X hn0 hX 1 x]
   simp only [AddMonoidHom.mem_range, sheafH_map_powMap, nsmulAddMonoidHom_apply]
 
-/-- An additive equivalence carries the image of multiplication by `n` onto the image of
-multiplication by `n`. -/
-theorem _root_.AddSubgroup.map_range_nsmulAddMonoidHom {A B : Type*} [AddCommGroup A]
-    [AddCommGroup B] (e : A ≃+ B) (n : ℕ) :
-    (nsmulAddMonoidHom n : A →+ A).range.map (e : A →+ B) =
-      (nsmulAddMonoidHom n : B →+ B).range := by
-  ext b
-  simp only [AddSubgroup.mem_map, AddMonoidHom.mem_range, nsmulAddMonoidHom_apply]
-  constructor
-  · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
-    exact ⟨e a, by simp⟩
-  · rintro ⟨b', rfl⟩
-    exact ⟨n • e.symm b', ⟨e.symm b', rfl⟩, by simp⟩
-
 include hn0 hX in
 /-- The image of the kernel of the Kummer coboundary `H¹(X, 𝐆_m) → H²(X, μ_n)` under
 `H¹(X, 𝐆_m) ≃ Pic(X)` is `n Pic(X)`. -/
@@ -103,7 +89,7 @@ theorem map_ker_kummerδ_one :
           Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) 1 →+ Picard.ofScheme X) =
       (nsmulAddMonoidHom n : Picard.ofScheme X →+ Picard.ofScheme X).range :=
   (congrArg (AddSubgroup.map _) (ker_kummerδ_one X hn0 hX)).trans
-    (AddSubgroup.map_range_nsmulAddMonoidHom _ n)
+    (AddEquiv.map_range_nsmulAddMonoidHom _ n)
 
 include hn0 hX in
 /-- **`H²_étale(X, μ_n) ≅ Pic(X)/n Pic(X)`** when `n` is invertible on `X` and

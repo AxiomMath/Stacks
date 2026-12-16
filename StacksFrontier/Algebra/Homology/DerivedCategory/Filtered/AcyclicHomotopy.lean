@@ -387,11 +387,6 @@ private lemma exact_cokernel_π_f {X Y : CochainComplex 𝒜 ℤ} (φ : X ⟶ Y)
   ShortComplex.exact_of_g_is_cokernel _ (isColimitOfHasCokernelOfPreservesColimit
     (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n) φ)
 
-/-- A monomorphism is the kernel of its own cokernel. -/
-private lemma exact_cokernel_π {X Y : 𝒜} (m : X ⟶ Y) :
-    (ShortComplex.mk m (cokernel.π m) (cokernel.condition m)).Exact :=
-  ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel m)
-
 /-! ### Strictness and exactness of a filtered acyclic complex -/
 
 /-- `x : W ⟶ K^n` *refines into* a subcomplex `ι : F^• ⟶ K^•` if, up to an epimorphism `W' ↠ W`,
@@ -551,8 +546,8 @@ private lemma exists_filtered_descent {K I : FilteredObject (CochainComplex 𝒜
     simp only [← Category.assoc]
     rw [hab]
     simp [Preadditive.add_comp, h1, h2]
-  exact ⟨(exact_cokernel_π ((I.filtration.ι.app (op p)).f n)).lift (x ≫ β) hker,
-    (exact_cokernel_π ((I.filtration.ι.app (op p)).f n)).lift_f (x ≫ β) hker⟩
+  exact ⟨(ShortComplex.exact_cokernel ((I.filtration.ι.app (op p)).f n)).lift (x ≫ β) hker,
+    (ShortComplex.exact_cokernel ((I.filtration.ι.app (op p)).f n)).lift_f (x ≫ β) hker⟩
 
 /-- **The inductive step.** Let `K^•` be filtered acyclic with terms of finite filtration and let
 `I^n` be filtered injective with finite filtration. A filtered `β : K^n ⟶ I^n` killed by

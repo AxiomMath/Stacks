@@ -290,7 +290,7 @@ private lemma range_algebraMap_eq_top_of_two_le_depth (R : Type u) [CommRing R]
     nontrivial_of_ne (N.mkQ z₀) 0 (by
       simpa [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] using hz₀)
   have hexact : Function.Exact (Algebra.linearMap R R') N.mkQ := fun b => by
-    simp [hN, Submodule.Quotient.mk_eq_zero, LinearMap.mem_range]
+    simp [hN, Submodule.Quotient.mk_eq_zero]
   have hquot := (Module.min_depth_le_depth_of_exact (maximalIdeal R) hexact hinj
     N.mkQ_surjective).2.1
   have hlow : (1 : ℕ∞) ≤ Module.depth R (maximalIdeal R) (R' ⧸ N) := by

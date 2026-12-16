@@ -218,6 +218,7 @@ theorem isIso_c_baseChange_of_isCurve_of_section {k : Type u} [Field k] {X : Sch
     (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) :
     IsIso (pullback.snd f g).toLRSHom.toHom.c := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hf : IsIso (Scheme.Modules.unitToPushforwardUnit f) :=
     (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
       f).1 (isIso_c_of_section_of_universallyClosed f σ hσ)

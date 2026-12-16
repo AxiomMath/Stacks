@@ -101,9 +101,7 @@ private lemma formalFiber_depth_lower_bound
   let : CommRing (Localization.AtPrime q0.asIdeal) := inferInstance
   let : CommRing (Localization.AtPrime Q.asIdeal) := inferInstance
   let eLoc : Localization.AtPrime q0.asIdeal ≃+* Localization.AtPrime Q.asIdeal :=
-    Localization.localRingEquiv q0.asIdeal Q.asIdeal E.toRingEquiv (by
-      rw [hq0]
-      rfl)
+    Localization.localRingEquiv q0.asIdeal Q.asIdeal E.toRingEquiv (by rw [hq0])
   have hsk := hSk q0.asIdeal
   rw [ringDepth_eq_of_ringEquiv (A := Localization.AtPrime q0.asIdeal)
     (B := Localization.AtPrime Q.asIdeal) eLoc, ringDepth_eq_depth_maximalIdeal,
@@ -124,8 +122,8 @@ private lemma formalFiber_depth_lower_bound
     Ahat →ₐ[A] p.asIdeal.Fiber Ahat)) ≃ₐ[Ahat] Localization.AtPrime p'.asIdeal :=
     Localization.localAlgEquiv _ p'.asIdeal (AlgEquiv.refl : Ahat ≃ₐ[Ahat] Ahat)
       (by rw [hQ]; exact (Ideal.comap_id p'.asIdeal).symm)
-  let q := Q.asIdeal.comap (Algebra.TensorProduct.includeRight :
-      Ahat →ₐ[A] p.asIdeal.Fiber Ahat)
+  let q := Q.asIdeal.comap (RingHomClass.toRingHom
+    (Algebra.TensorProduct.includeRight : Ahat →ₐ[A] p.asIdeal.Fiber Ahat))
   let Lq := Localization.AtPrime q
   have hmapE : Ideal.map e2.toRingHom
         (Ideal.map (algebraMap Ahat Lq)

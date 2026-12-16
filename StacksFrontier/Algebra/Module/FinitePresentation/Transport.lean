@@ -165,7 +165,7 @@ theorem Module.FinitePresentation.fst {S : Type*} [CommRing S] {M M' : Type*}
   · exact LinearMap.inl_injective
   · rw [LinearMap.exact_iff]
     ext x
-    simp [LinearMap.mem_ker, LinearMap.mem_range, Prod.ext_iff, eq_comm]
+    simp [LinearMap.mem_ker, Prod.ext_iff, eq_comm]
 
 /-- A direct summand of a finitely presented module is finitely presented:
 if `M × M'` is finitely presented over `S`, then `M'` is. -/

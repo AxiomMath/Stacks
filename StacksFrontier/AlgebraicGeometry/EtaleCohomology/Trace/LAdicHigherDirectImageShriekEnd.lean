@@ -193,7 +193,7 @@ variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [IsNoetherian X.obj] [Fact ℓ.Prime]
 
-attribute [local instance] moduleCat_hasLimitsOfSize underlyingLevelFunctor_full
+attribute [local instance] ModuleCat.hasLimitsOfSize underlyingLevelFunctor_full
 
 /-- The morphism of towers of levels induced by a morphism of ℓ-adic sheaves. -/
 def LAdicSheaf.padicTowerMap {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G) :
@@ -383,7 +383,7 @@ end StableImage
 
 section HigherDirectImage
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),

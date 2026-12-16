@@ -127,9 +127,9 @@ public def restrictEquivalence :
     ⟨Functor.whiskerRight (NatTrans.op e.counit) R.obj⟩ ?_ ?_
   · change _ = _ ≫ 𝟙 _
     exact (Category.comp_id _).symm
-  · apply NatTrans.ext
+  · refine Sheaf.hom_ext (NatTrans.ext ?_)
     funext U
-    change 𝟙 _ ≫ R.obj.map (e.counit.app (e.functor.obj U.unop)).op ≫
+    change (𝟙 _ ≫ R.obj.map (e.counit.app (e.functor.obj U.unop)).op) ≫
       R.obj.map (e.functor.map (e.unit.app U.unop)).op = 𝟙 _
     rw [Category.id_comp, ← Functor.map_comp, ← op_comp]
     change R.obj.map (e.functor.map (e.unitIso.hom.app U.unop) ≫

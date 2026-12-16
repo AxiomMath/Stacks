@@ -188,7 +188,7 @@ theorem pushforwardComp_inv_app_comp
     (φ : R ⟶ (F₂.sheafPushforwardContinuous RingCat.{u} J J').obj R')
     (ψ : R' ⟶ (G₂.sheafPushforwardContinuous RingCat.{u} J' L).obj R'')
     (M : SheafOfModules.{u} R'') {X : SheafOfModules.{u} R}
-    (f : X ⟶ (pushforward.{u} (comparisonComp φ ψ)).obj M) {Z : SheafOfModules.{u} R}
+    (f : X ⟶ (pushforward.{u} (pushforwardCompHom φ ψ)).obj M) {Z : SheafOfModules.{u} R}
     (h : (pushforward.{u} ψ ⋙ pushforward.{u} φ).obj M ⟶ Z) :
     f ≫ ((pushforwardComp.{u} φ ψ).inv.app M ≫ h) = f ≫ h :=
   congrArg (fun z ↦ f ≫ z) (Category.id_comp h)
@@ -203,7 +203,7 @@ private theorem pushforwardComp_hom_app_comp
     (φ : R ⟶ (F₂.sheafPushforwardContinuous RingCat.{u} J J').obj R')
     (ψ : R' ⟶ (G₂.sheafPushforwardContinuous RingCat.{u} J' L).obj R'')
     (M : SheafOfModules.{u} R'') {Z : SheafOfModules.{u} R}
-    (h : (pushforward.{u} (comparisonComp φ ψ)).obj M ⟶ Z) :
+    (h : (pushforward.{u} (pushforwardCompHom φ ψ)).obj M ⟶ Z) :
     (pushforwardComp.{u} φ ψ).hom.app M ≫ h = h :=
   Category.id_comp h
 
@@ -215,9 +215,9 @@ structure comparison of `a`, followed by `P` of the structure comparison of `b`;
 the structure comparisons of `c` and of `d`, followed by the comparison of the two composite
 direct images that the square provides.  Only `χ` and the square's own data enter. -/
 theorem unitToPushforwardObjUnit_square_comp (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb)
+      pushforwardCompHom φa φb)
     {P : SheafOfModules.{u} RC' ⥤ SheafOfModules.{u} RC} (χ : P ≅ pushforward.{u} φa)
     (t : unit RC ⟶ P.obj (unit RC'))
     (ht : t = unitToPushforwardObjUnit φa ≫ χ.inv.app (unit RC')) :
@@ -228,26 +228,26 @@ theorem unitToPushforwardObjUnit_square_comp (e : a ⋙ b ≅ c ⋙ d)
             (pushforwardComp.{u} φa φb).symm ≪≫
             Functor.isoWhiskerLeft (pushforward.{u} φb) χ.symm).hom.app (unit RD') := by
   have hleft : t ≫ P.map (unitToPushforwardObjUnit φb) =
-      unitToPushforwardObjUnit (comparisonComp φa φb) ≫
+      unitToPushforwardObjUnit (pushforwardCompHom φa φb) ≫
         χ.inv.app ((pushforward.{u} φb).obj (unit RD')) := by
     rw [ht, Category.assoc, ← χ.inv.naturality (unitToPushforwardObjUnit φb),
-      ← Category.assoc, ← unitToPushforwardObjUnit_comparisonComp_eq_comp_map φa φb]
+      ← Category.assoc, ← unitToPushforwardObjUnit_pushforwardCompHom_eq_comp φa φb]
     rfl
   have hright : (unitToPushforwardObjUnit φc ≫
           (pushforward.{u} φc).map (unitToPushforwardObjUnit φd)) ≫
         (pushforwardComp.{u} φc φd ≪≫ pushforwardCongr₂.{u} _ e he ≪≫
             (pushforwardComp.{u} φa φb).symm ≪≫
             Functor.isoWhiskerLeft (pushforward.{u} φb) χ.symm).hom.app (unit RD') =
-      unitToPushforwardObjUnit (comparisonComp φa φb) ≫
+      unitToPushforwardObjUnit (pushforwardCompHom φa φb) ≫
         χ.inv.app ((pushforward.{u} φb).obj (unit RD')) := by
     have h3 : ∀ {Z : SheafOfModules.{u} RC}
-        (X : Z ⟶ (pushforward.{u} (comparisonComp φa φb)).obj (unit RD')),
+        (X : Z ⟶ (pushforward.{u} (pushforwardCompHom φa φb)).obj (unit RD')),
         X ≫ (pushforwardComp.{u} φa φb).inv.app (unit RD') = X := fun X ↦ Category.comp_id X
     have hsplit : (pushforwardComp.{u} φc φd ≪≫ pushforwardCongr₂.{u} _ e he ≪≫
           (pushforwardComp.{u} φa φb).symm ≪≫
           Functor.isoWhiskerLeft (pushforward.{u} φb) χ.symm).hom.app (unit RD') =
         (pushforwardComp.{u} φc φd).hom.app (unit RD') ≫
-          ((pushforwardNatTrans (comparisonComp φc φd) e.hom).app (unit RD') ≫
+          ((pushforwardNatTrans (pushforwardCompHom φc φd) e.hom).app (unit RD') ≫
               (pushforwardCongr he).hom.app (unit RD')) ≫
             (pushforwardComp.{u} φa φb).inv.app (unit RD') ≫
               χ.inv.app ((pushforward.{u} φb).obj (unit RD')) := rfl
@@ -257,24 +257,24 @@ theorem unitToPushforwardObjUnit_square_comp (e : a ⋙ b ≅ c ⋙ d)
         (pushforward.{u} φc).map (unitToPushforwardObjUnit φd)) ≫ z)
       (pushforwardComp_hom_app_comp φc φd (unit RD') _)) ?_
     refine Eq.trans (congrArg (fun z ↦ z ≫
-        ((pushforwardNatTrans (comparisonComp φc φd) e.hom).app (unit RD') ≫
+        ((pushforwardNatTrans (pushforwardCompHom φc φd) e.hom).app (unit RD') ≫
             (pushforwardCongr he).hom.app (unit RD')) ≫
           (pushforwardComp.{u} φa φb).inv.app (unit RD') ≫
             χ.inv.app ((pushforward.{u} φb).obj (unit RD')))
-      (unitToPushforwardObjUnit_comparisonComp_eq_comp_map φc φd).symm) ?_
+      (unitToPushforwardObjUnit_pushforwardCompHom_eq_comp φc φd).symm) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun z ↦ z ≫ ((pushforwardComp.{u} φa φb).inv.app (unit RD') ≫
         χ.inv.app ((pushforward.{u} φb).obj (unit RD'))))
       ((Category.assoc _ _ _).symm.trans
         (congrArg (fun z ↦ z ≫ (pushforwardCongr he).hom.app (unit RD'))
           (unitToPushforwardObjUnit_comp_natTrans e.hom
-            (comparisonComp φc φd)).symm))) ?_
+            (pushforwardCompHom φc φd)).symm))) ?_
     refine Eq.trans (congrArg (fun z ↦ z ≫ ((pushforwardComp.{u} φa φb).inv.app (unit RD') ≫
         χ.inv.app ((pushforward.{u} φb).obj (unit RD'))))
       (unitToPushforwardObjUnit_comp_pushforwardCongr he)) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     exact congrArg (fun z ↦ z ≫ χ.inv.app ((pushforward.{u} φb).obj (unit RD')))
-      (h3 (unitToPushforwardObjUnit (comparisonComp φa φb)))
+      (h3 (unitToPushforwardObjUnit (pushforwardCompHom φa φb)))
   exact hleft.trans hright.symm
 
 end UnitSquare
@@ -351,7 +351,7 @@ This is `SheafOfModules.unitToPushforwardObjUnit_comp_natTrans` followed by
 `SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr` at
 `AlgebraicGeometry.Space.representedStructureMapRing_square`. -/
 theorem unitToPushforwardObjUnit_representedSquareMiddle :
-    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         ((SheafOfModules.pushforwardNatTrans _
               (representedSmallEtaleBaseChangeIso B S hS g hg).hom).app
@@ -359,7 +359,7 @@ theorem unitToPushforwardObjUnit_representedSquareMiddle :
           (SheafOfModules.pushforwardCongr
               (representedStructureMapRing_square B S hS g hg)).hom.app
             (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
         (representedEquivSharp B S hS T')) := by
   refine Eq.trans (Category.assoc _ _ _).symm ?_
@@ -368,7 +368,7 @@ theorem unitToPushforwardObjUnit_representedSquareMiddle :
       (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')))
     (SheafOfModules.unitToPushforwardObjUnit_comp_natTrans
       (representedSmallEtaleBaseChangeIso B S hS g hg).hom
-      (SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+      (SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
         (representedSchemeStructureMapRing B S hS g))).symm) ?_
   exact SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr
     (representedStructureMapRing_square B S hS g hg)
@@ -378,11 +378,11 @@ morphisms, the direct image along a composite being the direct image along the c
 comparison; so at the unit module the comparison is its middle two factors followed by the
 identification of the two direct images of modules. -/
 theorem unitToPushforwardObjUnit_comp_representedModulePushforwardSquareIso_middle :
-    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (representedModulePushforwardSquareIso B S hS g hg).hom.app
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (((SheafOfModules.pushforwardNatTrans _
                   (representedSmallEtaleBaseChangeIso B S hS g hg).hom).app
@@ -398,11 +398,11 @@ theorem unitToPushforwardObjUnit_comp_representedModulePushforwardSquareIso_midd
               ((representedSmallEtaleModuleEquivalence B S hS T').functor.obj
                 (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))))) := by
   refine Eq.trans (congrArg (fun z ↦ SheafOfModules.unitToPushforwardObjUnit
-      (SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+      (SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
         (representedSchemeStructureMapRing B S hS g)) ≫ z)
     (representedModulePushforwardSquareIso_hom_app_unit B S hS g hg)) ?_
   exact congrArg (fun z ↦ SheafOfModules.unitToPushforwardObjUnit
-      (SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+      (SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
         (representedSchemeStructureMapRing B S hS g)) ≫ z)
     (SheafOfModules.pushforwardComp_hom_app_comp (representedEquivSharp B S hS T)
       (representedSchemeStructureMapRing B S hS g)
@@ -412,7 +412,7 @@ theorem unitToPushforwardObjUnit_comp_representedModulePushforwardSquareIso_midd
 of the route through the base change of schemes, by
 `AlgebraicGeometry.Space.unitToPushforwardObjUnit_representedSquareMiddle`. -/
 theorem unitToPushforwardObjUnit_representedSquare_reassoc :
-    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (((SheafOfModules.pushforwardNatTrans _
                   (representedSmallEtaleBaseChangeIso B S hS g hg).hom).app
@@ -427,7 +427,7 @@ theorem unitToPushforwardObjUnit_representedSquare_reassoc :
             (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).inv.app
               ((representedSmallEtaleModuleEquivalence B S hS T').functor.obj
                 (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))))) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
           (representedEquivSharp B S hS T')) ≫
         ((SheafOfModules.pushforwardComp.{u}
@@ -455,11 +455,11 @@ sites of the underlying morphism of schemes; on the right the one of the route t
 change of étale scheme charts, read in the direct image of [Stacks Project, Tag 03LU] through
 `AlgebraicGeometry.Space.modulePushforwardChartIso`. -/
 theorem unitToPushforwardObjUnit_comp_representedModulePushforwardSquareIso :
-    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+    SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (representedModulePushforwardSquareIso B S hS g hg).hom.app
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
           (representedEquivSharp B S hS T')) ≫
         (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).inv.app
@@ -472,7 +472,7 @@ theorem unitToPushforwardObjUnit_comp_representedModulePushforwardSquareIso :
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
       (representedEquivSharp B S hS T')
       (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))
-      (SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      (SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
         (representedEquivSharp B S hS T')))
       ((modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).inv.app
@@ -539,7 +539,7 @@ theorem unitToPushforwardObjUnit_smallBaseChangeSharp_fold :
         (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).inv.app
           ((SheafOfModules.pushforward.{u} (representedEquivSharp B S hS T')).obj
             (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
           (representedEquivSharp B S hS T')) ≫
         (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).inv.app
@@ -549,7 +549,7 @@ theorem unitToPushforwardObjUnit_smallBaseChangeSharp_fold :
       (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).inv.app
         ((SheafOfModules.pushforward.{u} (representedEquivSharp B S hS T')).obj
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))))
-    (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp_map
+    (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
       (representedEquivSharp B S hS T')).symm
 
@@ -576,9 +576,9 @@ theorem homEquiv_unitToPushforwardObjUnit_representedSchemeStructureMapRing :
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')))
         (SheafOfModules.unitToPushforwardObjUnit
           (representedSchemeStructureMapRing B S hS g)) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
         (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) :=
-  (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp_map
+  (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
     (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)).symm
 
 /-- **The two routes round the square of a represented morphism agree at the unit module.**  The
@@ -596,14 +596,15 @@ theorem homEquiv_structureModulePullbackMap_comp_eq :
           (structureModulePullbackMap B S hS (representedSpaceMap B S hS g)) ≫
         (modulePushforward B S hS (representedSpaceMap B S hS g)).map
           (SheafOfModules.unitToPushforwardObjUnit (representedEquivSharp B S hS T')) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (representedModulePushforwardSquareIso B S hS g hg).hom.app
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')) :=
   (((homEquiv_structureModulePullbackMap_comp_unitToPushforwardObjUnit B S hS g hg).trans
           ((unitToPushforwardObjUnit_smallBaseChangeSharp_naturality B S hS g hg).trans
             (unitToPushforwardObjUnit_smallBaseChangeSharp_fold B S hS g hg))).trans
-        (congrArg (fun z ↦ SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+        (congrArg (fun z ↦ SheafOfModules.unitToPushforwardObjUnit
+            (SheafOfModules.pushforwardCompHom
               (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
               (representedEquivSharp B S hS T')) ≫ z)
           (modulePushforwardChartIso_inv_app_pushforward_eq B S hS g hg))).trans
@@ -624,7 +625,7 @@ theorem homEquiv_comp_structureModulePullbackMap_eq :
         (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))
         ((representedSmallEtaleModuleEquivalence B S hS T').inverse.map
           (structureModulePullbackMap B S hS (representedSpaceMap B S hS g))) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (representedModulePushforwardSquareIso B S hS g hg).hom.app
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')) := by
@@ -662,7 +663,7 @@ theorem homEquiv_ofNatIsoRight_pullbackObjUnitToUnit_eq :
           ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩))
         (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T'))
         (SheafOfModules.pullbackObjUnitToUnit (representedSchemeStructureMapRing B S hS g)) =
-      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.comparisonComp
+      SheafOfModules.unitToPushforwardObjUnit (SheafOfModules.pushforwardCompHom
           (representedEquivSharp B S hS T) (representedSchemeStructureMapRing B S hS g)) ≫
         (representedModulePushforwardSquareIso B S hS g hg).hom.app
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')) := by

@@ -179,7 +179,7 @@ public theorem coeff_coeff_eq_zero_of_eq_prod {Λ : Type*} [Field Λ] [IsAlgClos
     Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hBd]; omega)
   have hQ : ∀ j k, (Q j).coeff k = (B j v).coeff k * γ j ^ ((d j - k) * deg v) := by
     intro j k
-    simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
+    simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq,
       Finset.mem_range]
     split_ifs with hk
     · rfl

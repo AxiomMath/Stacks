@@ -126,9 +126,6 @@ private lemma mapOfLen_one_one_of_eq {g : Fin 2 →o Fin 2} (h : g 0 = g 1) :
 private lemma mapOfLen_one_one_of_ne {g : Fin 2 →o Fin 2} (h : g 0 ≠ g 1) :
     D.mapOfLen 1 1 g = 𝟙 D.edge := ite_eq_right h
 
-/-- The only point of `Fin 1`. -/
-private lemma fin_one_cases (i : Fin 1) : i = 0 := Fin.ext (by omega)
-
 /-- The two points of `Fin 2`. -/
 private alias fin_two_cases := Stacks.TruncatedChart.eq_zero_or_eq_one
 
@@ -197,7 +194,7 @@ private lemma mapOfLen_comp_zero_one_one (f : Fin 2 →o Fin 1) (g : Fin 2 →o 
 private lemma mapOfLen_comp_one_zero_zero (f : Fin 1 →o Fin 2) (g : Fin 1 →o Fin 1) :
     D.mapOfLen 1 0 (f.comp g) = D.mapOfLen 1 0 f ≫ D.mapOfLen 0 0 g := by
   change D.restrict (f (g 0)) = D.restrict (f 0) ≫ 𝟙 D.vertex
-  rw [Category.comp_id, fin_one_cases (g 0)]
+  rw [Category.comp_id, Fin.fin_one_eq_zero (g 0)]
 
 /-- Functoriality of `mapOfLen` for a degeneracy following a restriction: the resulting edge is
 degenerate at the chosen vertex. -/
@@ -205,7 +202,7 @@ private lemma mapOfLen_comp_one_zero_one (f : Fin 1 →o Fin 2) (g : Fin 2 →o 
     D.mapOfLen 1 1 (f.comp g) = D.mapOfLen 1 0 f ≫ D.mapOfLen 0 1 g := by
   change (if f (g 0) = f (g 1) then D.restrict (f (g 0)) ≫ D.degeneracy else 𝟙 D.edge) =
     D.restrict (f 0) ≫ D.degeneracy
-  rw [fin_one_cases (g 0), fin_one_cases (g 1), ite_eq_left rfl]
+  rw [Fin.fin_one_eq_zero (g 0), Fin.fin_one_eq_zero (g 1), ite_eq_left rfl]
 
 /-- Functoriality of `mapOfLen` for a restriction of an edge: the second simplicial identity in
 the degenerate case, and a plain restriction in the other case. -/

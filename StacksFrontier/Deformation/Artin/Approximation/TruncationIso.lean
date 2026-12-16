@@ -660,7 +660,7 @@ theorem etale_completion_trunc_bijective
       intro z
       obtain ⟨y, rfl⟩ := eT.surjective z
       simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.trans_apply, RingEquiv.symm_apply_apply]
+        RingHom.coe_coe, RingEquiv.trans_apply, RingEquiv.symm_apply_apply]
         using RingHom.congr_fun heq y
     change Function.Bijective g
     rw [hg]

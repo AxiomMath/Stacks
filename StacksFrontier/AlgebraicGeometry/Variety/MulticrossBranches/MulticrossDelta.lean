@@ -192,15 +192,6 @@ private def multicrossNormalizationEquiv
   let M := multicross k n
   let : IsReduced ↥M :=
     isReduced_of_injective M.subtype Subtype.val_injective
-  let : (p : minimalPrimes ↥M) →
-      Algebra ↥M
-        ↥(integralClosure (↥M ⧸ (p : Ideal ↥M))
-          (FractionRing (↥M ⧸ (p : Ideal ↥M)))) :=
-    fun p =>
-      ((algebraMap (↥M ⧸ (p : Ideal ↥M))
-        ↥(integralClosure (↥M ⧸ (p : Ideal ↥M))
-          (FractionRing (↥M ⧸ (p : Ideal ↥M))))).comp
-        (Ideal.Quotient.mk (p : Ideal ↥M))).toAlgebra
   let eNorm := Classical.choice
     (minimalPrimes.integralClosure_fractionRing_algEquiv_pi_quotient
       (A := ↥M) (minimalPrimes_multicross_finite k n))
@@ -219,17 +210,6 @@ private theorem multicrossNormalizationEquiv_apply_algebraMap
           ↥(integralClosure ↥(multicross k n)
             (FractionRing ↥(multicross k n))) m) = m.val := by
   funext i
-  -- `AlgEquiv.commutes` below synthesizes the algebra structure of the product of the branches
-  -- from this family: the type `≃ₐ` records only the scalar actions.
-  let : (p : minimalPrimes ↥(multicross k n)) →
-      Algebra ↥(multicross k n)
-        ↥(integralClosure (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))
-          (FractionRing (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n))))) :=
-    fun p =>
-      ((algebraMap (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))
-        ↥(integralClosure (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))
-          (FractionRing (↥(multicross k n) ⧸ (p : Ideal ↥(multicross k n)))))).comp
-        (Ideal.Quotient.mk (p : Ideal ↥(multicross k n)))).toAlgebra
   simp only [multicrossNormalizationEquiv, Set.mem_ofPred_eq,
     multicrossMinimalPrimeIntegralClosureEquiv, multicrossMinimalPrimeQuotientEquiv,
     multicrossProjection, multicrossQuotientEquiv, RingEquiv.coe_trans, RingEquiv.coe_mk,
@@ -242,8 +222,6 @@ private theorem multicrossNormalizationEquiv_apply_algebraMap
   let T := ↥(integralClosure Q (FractionRing Q))
   let : IsIntegrallyClosed Q :=
     IsIntegrallyClosed.of_equiv (multicrossMinimalPrimeQuotientEquiv k n p).symm
-  let : Algebra ↥M T :=
-    ((algebraMap Q T).comp (Ideal.Quotient.mk (p : Ideal ↥M))).toAlgebra
   let eQ := multicrossMinimalPrimeQuotientEquiv k n p
   let eC := IsIntegralClosure.equiv Q T (FractionRing Q) Q
   change eQ (eC (algebraMap ↥M T m)) = m.val i

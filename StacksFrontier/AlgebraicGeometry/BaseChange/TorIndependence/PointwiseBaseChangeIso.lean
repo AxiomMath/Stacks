@@ -73,7 +73,8 @@ theorem isIso_derivedBaseChangeComp_of_pointwiseBaseChange (sq : IsPullback g' f
   exact isIso_comp_specMap_of_isQuasicoherent ch.isPushout _ _ _
     (isQuasicoherent_homology_derivedPullback_of_isOpenImmersion ch.incU K hK)
     (isQuasicoherent_homology_derivedPullback_of_isOpenImmersion ch.incU' K' hK')
-    fun y n => isIso_baseChangeCohomologyMap_pullDatum sq (isPullback_specMap ch.isPushout)
+    fun y n => isIso_baseChangeCohomologyMap_pullDatum sq
+      (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout)
       ch.incU ch.incU' ch.incV ch.incV' ch.wU'U.symm ch.wU.symm ch.wU'V'.symm ch.wV'.symm
       K K' φ y n (hp _ n)
 

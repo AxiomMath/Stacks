@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 attribute [local instance high] Stacks.ConstantSheaf.hasSheafify_moduleCat_of_univLE
 
 /-- The order of `ℤ/ℓⁿ⁺¹ℤ` is invertible in a field in which `ℓ` is. -/

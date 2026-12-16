@@ -123,10 +123,9 @@ private theorem bijective_algebraMap_quotient_vertexIdeal (E : WeightedPolynomia
         (MvPolynomial.constantCoeff p)) =
         algebraMap E.k E.R (MvPolynomial.constantCoeff p) := e.commutes _
     rw [← heq, ← map_sub]
-    exact Ideal.mem_map_of_mem e hqV
+    exact Ideal.mem_map_of_mem (e : MvPolynomial (Fin 3) E.k ⧸ I →+* E.R) hqV
   rw [vertexIdeal_eq_mapped_idealOfVars E]
-  simpa [Function.comp_apply, sub_eq_add_neg, add_comm] using
-    (Ideal.map e (Ideal.map (Ideal.Quotient.mk I) V)).neg_mem hrV
+  simpa [Function.comp_apply, sub_eq_add_neg, add_comm] using neg_mem hrV
 
 /-- The canonical map from the ground field to the vertex residue field is bijective. -/
 theorem bijective_algebraMap_vertexIdeal_residueField (E : WeightedPolynomialSituation) :

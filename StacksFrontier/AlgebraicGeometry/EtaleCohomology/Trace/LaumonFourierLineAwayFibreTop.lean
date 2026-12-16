@@ -65,7 +65,7 @@ theorem isZero_of_forall_compactificationOf_of_eq {X Y : Scheme.{u}} {f g : X ‚ü
 section Family
 
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
-  etaleModuleInverseImage_preservesFiniteColimits moduleCat_hasLimitsOfSize
+  etaleModuleInverseImage_preservesFiniteColimits ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 

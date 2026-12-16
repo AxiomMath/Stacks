@@ -200,6 +200,41 @@ public theorem moduleChartBaseChangeHom_comp_eq_of_target_le
         ≫ moduleChartBaseChangeHom g Φ hΦ Ψ hΨ W₁ W' h₁ := by
   rw [moduleSheafPullbackChartIso_eq _ _ hfac₁, moduleSheafPullbackChartIso_eq _ _ hfac₂,
     moduleChartBaseChangeHom_eq, moduleChartBaseChangeHom_eq]
+  -- The generic lemma is stated at `AlgebraicGeometry.Proj.map`, the charts here are
+  -- `baseChangeChart` and `projInclusionMap`. The spellings are exchanged one factor at a time,
+  -- by `rfl` at the factor: compared as whole composites, the kernel evaluates the inverse images
+  -- in them.
+  have hl : relativeProjChart s W₁ =
+      AlgebraicGeometry.Proj.map (gradedSectionRestriction s W₁.val W₂.val h₁₂)
+          (irrelevant_le_map_gradedSectionRestriction s W₁.val W₂.val h₁₂ W₁.property W₂.property)
+        ≫ relativeProjChart s W₂ :=
+    (relativeProjChart_transition s h₁₂).symm.trans (congrArg (· ≫ relativeProjChart s W₂) rfl)
+  have hb₁ : hm = AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W₁.val W'.val h₁)
+      (irrelevant_le_gradedBaseChange g Φ W₁ W' h₁ hΦ) ≫ relativeProjChart s W₁ :=
+    hfac₁.trans (congrArg (· ≫ relativeProjChart s W₁) rfl)
+  have hb₂ : hm = AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W₂.val W'.val h₂)
+      (irrelevant_le_gradedBaseChange g Φ W₂ W' h₂ hΦ) ≫ relativeProjChart s W₂ :=
+    hfac₂.trans (congrArg (· ≫ relativeProjChart s W₂) rfl)
+  have hν := (eq_whisker (show (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
+        (moduleSheafChartIso ℳ W₂)
+        (AlgebraicGeometry.Proj.map (gradedSectionRestriction s W₁.val W₂.val h₁₂)
+          (irrelevant_le_map_gradedSectionRestriction s W₁.val W₂.val h₁₂ W₁.property W₂.property))
+        hl).hom =
+      (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂) (moduleSheafChartIso ℳ W₂)
+        (projInclusionMap s W₁.val W₂.val h₁₂ W₁.property W₂.property)
+        (relativeProjChart_transition s h₁₂).symm).hom from rfl) _).trans
+    (pullbackIsoOfRestrictIso_comp_moduleMap ℳ h₁₂)
+  refine (eq_whisker (show (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
+        (moduleSheafChartIso ℳ W₂) (baseChangeChart g Φ hΦ W₂ W' h₂) hfac₂).hom =
+      (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂) (moduleSheafChartIso ℳ W₂)
+        (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W₂.val W'.val h₂)
+          (irrelevant_le_gradedBaseChange g Φ W₂ W' h₂ hΦ)) hb₂).hom from rfl) _).trans
+    (Eq.trans ?_ (eq_whisker (show (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
+        (moduleSheafChartIso ℳ W₁)
+        (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W₁.val W'.val h₁)
+          (irrelevant_le_gradedBaseChange g Φ W₁ W' h₁ hΦ)) hb₁).hom =
+      (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁) (moduleSheafChartIso ℳ W₁)
+        (baseChangeChart g Φ hΦ W₁ W' h₁) hfac₁).hom from rfl) _))
   exact moduleMap_comp_pullbackChartDesc (gradedSectionRestriction s W₁.val W₂.val h₁₂)
     (irrelevant_le_map_gradedSectionRestriction s W₁.val W₂.val h₁₂ W₁.property W₂.property)
     (sectionModuleRestrictₛₗ ℳ h₁₂) (sectionModuleRestrictₛₗ_mem_grading ℳ h₁₂)
@@ -209,9 +244,7 @@ public theorem moduleChartBaseChangeHom_comp_eq_of_target_le
     (gradedBaseChange g Φ W₂.val W'.val h₂) (irrelevant_le_gradedBaseChange g Φ W₂ W' h₂ hΦ)
     (sectionModuleBaseChangeₛₗ g Φ Ψ hΨ W₂.val W'.val h₂)
     (fun i {_} hz => sectionModuleBaseChange_mem_grading g Ψ W₂.val W'.val h₂ i hz)
-    (relativeProjChart s W₂) (moduleSheafChartIso ℳ W₂)
-    (relativeProjChart_transition s h₁₂).symm (moduleSheafChartIso ℳ W₁)
-    (pullbackIsoOfRestrictIso_comp_moduleMap ℳ h₁₂) hfac₂ hfac₁
+    (relativeProjChart s W₂) (moduleSheafChartIso ℳ W₂) hl (moduleSheafChartIso ℳ W₁) hν hb₂ hb₁
     (gradedBaseChange_comp_gradedRestrict g Φ h₁₂ W'.val h₁ h₂).symm
     (fun m => (sectionModuleBaseChange_sectionModuleRestrict g Ψ h₁₂ W'.val h₁ h₂ m).symm)
 

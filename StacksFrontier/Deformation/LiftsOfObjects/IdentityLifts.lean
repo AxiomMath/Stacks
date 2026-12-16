@@ -460,7 +460,7 @@ public theorem residueCorrectedDualNumberEquiv_comp_inclusion
     (hpair : IsCanonicalDualNumberPair g e) :
     (residueCorrectedDualNumberEquiv hpair).toAlgHom.comp g.hom =
       (TrivSqZeroExt.inlAlgHom Λ k k).comp
-        (ULift.algEquiv (R := Λ) (A := k)).toAlgHom := by
+        (ULift.algEquiv.{u, w, v} (R := Λ) (A := k)).toAlgHom := by
   let i₀ := Classical.choose hpair
   let htail := Classical.choose_spec hpair
   let iε := Classical.choose htail

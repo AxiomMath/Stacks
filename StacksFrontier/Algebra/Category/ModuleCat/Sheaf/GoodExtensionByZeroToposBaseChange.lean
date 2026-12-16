@@ -189,6 +189,7 @@ theorem extensionByZeroRegularHomEquiv_comp {Q Q' : DifferentialGradedModule.{u,
       (closedSectionMap k 0) _)
   change closedOverEquiv Q' (regularModuleHomEquiv (Q'.over U) _) =
     (closedSectionMap k 0).hom.app (op U) (closedOverEquiv Q (regularModuleHomEquiv (Q.over U) _))
+  simp only [Equiv.toFun_as_coe]
   erw [hnat]
   exact Subtype.ext rfl
 

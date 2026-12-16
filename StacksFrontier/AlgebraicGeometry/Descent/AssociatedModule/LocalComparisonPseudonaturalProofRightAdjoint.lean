@@ -20,7 +20,7 @@ The answer is the one Stacks 04IR predicts.  The right adjoint of `overMapStarAd
 product with `Over.mk f` — and `SheafOfModules.pushforwardComp` contracts it to the single
 pushforward along `Over.star (Over.mk f) ⋙ Over.iteratedSliceForward`.  That functor of sites is
 base change along `f`, by `CategoryTheory.starIteratedSliceForwardIsoPullback` of Stacks 04IR, and
-`Stacks.SheafOfModules.comparisonComp_starIteratedSliceForwardIsoPullback` says the two functors
+`Stacks.SheafOfModules.pushforwardCompHom_starIteratedSliceForwardIsoPullback` says the two functors
 carry the same comparison of structure sheaves; so `SheafOfModules.pushforwardCongr₂` carries that
 isomorphism of sites to `SheafOfModules.overPullback`.  The comparison of right adjoints is that
 composite.
@@ -76,8 +76,8 @@ Three further constraints are forced rather than stylistic.
 * That structure morphism is the identity, `overMapReindexBackSharp_eq_id`, but only up to
   `CategoryTheory.Functor.map_id`: its components are the structure sheaf applied to an identity
   of the site, which is not the identity on the nose.  So
-  `Stacks.SheafOfModules.comparisonComp_starIteratedSliceForwardIsoPullback`, which is stated with
-  the identity, is bridged to the form `SheafOfModules.pushforwardComp` produces rather than
+  `Stacks.SheafOfModules.pushforwardCompHom_starIteratedSliceForwardIsoPullback`, which is stated
+  with the identity, is bridged to the form `SheafOfModules.pushforwardComp` produces rather than
   matched against it.
 * `Stacks.SheafOfModules.reindexBackSharp`, `SheafOfModules.pushforward`,
   `SheafOfModules.pushforwardComp` and `SheafOfModules.pushforwardCongr₂` are applied with their
@@ -180,27 +180,26 @@ public theorem overMapReindexBackSharp_eq_id :
 
 /-- **The comparison of structure sheaves of the contracted pushforward**, in the spelling
 `SheafOfModules.pushforwardComp` produces.  This is
-`Stacks.SheafOfModules.comparisonComp_starIteratedSliceForwardIsoPullback` with the identity
+`Stacks.SheafOfModules.pushforwardCompHom_starIteratedSliceForwardIsoPullback` with the identity
 replaced by the structure morphism of the reindexing, which is the same morphism by
 `overMapReindexBackSharp_eq_id`; it is the hypothesis of `SheafOfModules.pushforwardCongr₂` for the
 isomorphism of sites of Stacks 04IR, at the morphism of structure sheaves that the contraction of
 the iterated pushforward actually carries. -/
-public theorem comparisonComp_backSharp_starIteratedSliceForwardIsoPullback :
+public theorem pushforwardCompHom_backSharp_starIteratedSliceForwardIsoPullback :
     Sheaf.toPushforwardOverPullback R f ≫
         (@Functor.sheafPushforwardContinuousNatTrans (Over U) _ (Over V) _ _ _
           (starIteratedSliceForwardIsoPullback f).hom RingCat.{w} _ (J.over U) (J.over V)
           (isContinuous_starIteratedSliceForward f)
           (isContinuous_overPullback f)).app (R.over V) =
-      @SheafOfModules.comparisonComp (Over U) _ (Over (Over.mk f)) _ (Over V) _
-        (J.over U) ((J.over U).over (Over.mk f)) (J.over V)
-        (Over.star (Over.mk f)) ((Over.mk f).iteratedSliceForward)
-        _ (isContinuous_iteratedSliceForward' f) (isContinuous_starIteratedSliceForward f)
-        _ _ (R.over V)
+      @SheafOfModules.pushforwardCompHom (Over U) _ (Over (Over.mk f)) _ (Over V) _
+        (J.over U) ((J.over U).over (Over.mk f)) (Over.star (Over.mk f)) _ _ _
         (SheafOfModules.pushforwardOver (R := R.over U) (Over.mk f))
-        (overMapReindexBackSharp f R) :=
+        (J.over V) ((Over.mk f).iteratedSliceForward) (R.over V)
+        (isContinuous_iteratedSliceForward' f) (overMapReindexBackSharp f R)
+        (isContinuous_starIteratedSliceForward f) :=
   by
   rw [overMapReindexBackSharp_eq_id]
-  exact comparisonComp_starIteratedSliceForwardIsoPullback f R
+  exact pushforwardCompHom_starIteratedSliceForwardIsoPullback f R
 
 /-- **The reindexed pushforward along the product with `Over.mk f` is base change along `f`.**
 The right adjoint of `Stacks.SheafOfModules.overMapStarAdjunction` is an iterated pushforward;
@@ -208,7 +207,7 @@ The right adjoint of `Stacks.SheafOfModules.overMapStarAdjunction` is an iterate
 `Over.star (Over.mk f) ⋙ Over.iteratedSliceForward`, which is base change along `f` by
 `CategoryTheory.starIteratedSliceForwardIsoPullback` of Stacks 04IR, and
 `SheafOfModules.pushforwardCongr₂` carries that isomorphism of sites to sheaves of modules with
-`comparisonComp_backSharp_starIteratedSliceForwardIsoPullback` as its compatibility of structure
+`pushforwardCompHom_backSharp_starIteratedSliceForwardIsoPullback` as its compatibility of structure
 sheaves.
 
 This is the explicit isomorphism that the comparison of the two right adjoints turns out to be,
@@ -220,7 +219,7 @@ public noncomputable abbrev overMapStarPushforwardIsoOverPullback :=
     (@SheafOfModules.pushforwardCongr₂.{w} _ _ _ _ _ _ _ _ _ _
       (isContinuous_starIteratedSliceForward f) (isContinuous_overPullback f)
       (Sheaf.toPushforwardOverPullback R f) _ (starIteratedSliceForwardIsoPullback f)
-      (comparisonComp_backSharp_starIteratedSliceForwardIsoPullback f R)).symm
+      (pushforwardCompHom_backSharp_starIteratedSliceForwardIsoPullback f R)).symm
 
 /-- **The comparison of the two right adjoints of restriction along an arrow of a site is the
 contraction of the iterated pushforward followed by the transport along the isomorphism of sites of
@@ -255,7 +254,6 @@ public theorem rightAdjointUniq_overMapStarAdjunction :
         ((Over.mk f).iteratedSliceEquiv.symm.toAdjunction.unit.app W.unop).op) x
   rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp, ← op_comp,
     unit_comp_starIteratedSliceForwardIsoPullback_inv_app f W.unop, Adjunction.comp_unit_app]
-  rfl
 
 end Stacks.SheafOfModules
 

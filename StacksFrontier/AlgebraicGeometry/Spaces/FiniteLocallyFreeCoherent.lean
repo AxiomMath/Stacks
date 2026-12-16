@@ -433,7 +433,7 @@ theorem exists_generates_of_isFiniteFree_over {M : Modules.{u, m} B S hS F hF}
     refine Eq.trans (Finset.sum_congr rfl (fun i _ => Eq.trans ((ψ W').map_smul _ _)
       (congrArg (fun p => (ψ W' ((M.over A).val.map u₂ t) i) • p) (hcoef i)))) ?_
     refine Finsupp.ext fun j => ?_
-    refine Eq.trans (Finsupp.finsetSum_apply _ _ j) ?_
+    refine Eq.trans (sum_apply _ _ j) ?_
     refine Eq.trans (Finset.sum_eq_single j (fun i _ hij => ?_) (fun h => ?_)) ?_
     · rw [Finsupp.smul_single_one, Finsupp.single_eq_of_ne (Ne.symm hij)]
     · exact absurd (Finset.mem_univ j) h

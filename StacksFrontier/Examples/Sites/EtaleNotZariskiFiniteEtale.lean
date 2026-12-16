@@ -78,6 +78,10 @@ proof: the count of the two points of each fibre over `x` replaces the degree co
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 universe u
 
 namespace AlgebraicGeometry.EtaleNotZariskiFiniteEtale

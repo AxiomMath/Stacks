@@ -86,8 +86,8 @@ def representationSheafIsoEtaleSite :
       (finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).inverse ⋙
         ObjectProperty.ι _ ⋙
         sheafCompose X.obj.smallEtaleTopology (ModuleCat.uliftFunctor.{r, u + 1} Λ) :=
-  letI := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, u + 1} Λ
-  letI := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ
+  letI := ModuleCat.hasLimitsOfSize.{u, u, u + 1, r} (R := Λ)
+  letI := ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ)
   Functor.isoWhiskerLeft ((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).inverse ⋙
       ObjectProperty.ι _)
     (SmallEtale.sheafEquivSheafComposeIso B X.obj X.property
@@ -101,7 +101,7 @@ def representationSheafGlobalSectionsIso :
     representationSheaf B X x Λ ⋙ Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, r} Λ X.obj ≅
       finiteTypeContinuousModuleInvariants Λ (EtaleFundamentalGroup X.obj x) ⋙
         ModuleCat.uliftFunctor.{r, u + 1} Λ :=
-  letI := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ
+  letI := ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ)
   Functor.isoWhiskerLeft (representationSheaf B X x Λ)
       (Sheaf.ΓNatIsoSheafSections X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)
         (SmallEtale.isTerminal_toEtaleSite_final B X.obj X.property)) ≪≫

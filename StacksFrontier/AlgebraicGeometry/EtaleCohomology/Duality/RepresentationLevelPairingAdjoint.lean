@@ -43,7 +43,7 @@ theorem transpose_mul_contragredient {G : Type*} [Group G] {r : ℕ} {R : Type*}
     Aᵀ * (contragredient ρ g).val = (contragredient ρ g).val * Aᵀ := by
   rw [contragredient_val, ← map_inv, ← Matrix.transpose_mul, ← Matrix.transpose_mul, hA]
 
-attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
+attribute [local instance] ModuleCat.hasLimitsOfSize Sheaf.monoidalCategory
   isMonoidal_W_etaleModules
 
 section Levels

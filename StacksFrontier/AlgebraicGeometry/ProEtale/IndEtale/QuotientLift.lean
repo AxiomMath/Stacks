@@ -1199,12 +1199,12 @@ private theorem etaleQuotientLift_counitRaw_injective
   have hf : Function.Surjective f := by
     change Function.Surjective ε.right.hom
     exact etaleQuotientLift_counitRaw_surjective A I V
-  have hflatQuot : Module.Flat S (S ⧸ RingHom.ker f) := by
+  have hflatQuot : Module.Flat S (S ⧸ RingHom.ker (f : S →+* V.obj.right)) := by
     exact Module.Flat.of_linearEquiv
       (Ideal.quotientKerAlgEquivOfSurjective hf).toLinearEquiv
   have hPure : (RingHom.ker ε.right.hom).Pure := by
     rw [Ideal.Pure]
-    change Module.Flat S (S ⧸ RingHom.ker f)
+    change Module.Flat S (S ⧸ RingHom.ker (f : S →+* V.obj.right))
     exact hflatQuot
   let : (RingHom.ker ε.right.hom).Pure := hPure
   intro x y hxy

@@ -451,7 +451,7 @@ public lemma exists_map_of_isRightDerivedValueAt {X Y : C} (f : X ⟶ Y)
     exact hsqk.trans (MorphismProperty.Under.w_assoc a fk).symm
   have e₁ := key s₀ α (MorphismProperty.Under.mk ⊤ t₀ ht₀) f₀ hsq₀
   have e₂ := key s β t f' hsq
-  erw [e₁, e₂, F.map_comp, F.map_comp]
+  rw [e₁, e₂, F.map_comp, F.map_comp]
   exact comp_reassoc hk _ _
 
 /-- **The choice of compatible retractions** in the source's proof of Tag 05SC. Let `RF` be

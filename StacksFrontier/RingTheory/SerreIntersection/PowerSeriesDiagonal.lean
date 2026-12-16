@@ -78,7 +78,8 @@ theorem killFirst_left (r : MvPowerSeries (Fin n) K) : killFirst K n (left K n r
 theorem ker_killFirst_eq_map_span_X :
     RingHom.ker (killFirst K n) = Ideal.map (right K n)
       (Ideal.span (Set.range (X : Fin n → MvPowerSeries (Fin n) K))) := by
-  change RingHom.ker (killCompl (R := K) (Function.Embedding.inr : Fin n ↪ Fin n ⊕ Fin n)) = _
+  change RingHom.ker (killCompl (R := K) (Function.Embedding.inr : Fin n ↪ Fin n ⊕ Fin n) :
+    MvPowerSeries (Fin n ⊕ Fin n) K →+* MvPowerSeries (Fin n) K) = _
   rw [ker_killCompl_inr, Ideal.map_span, ← Set.range_comp]
   congr 1
   ext i

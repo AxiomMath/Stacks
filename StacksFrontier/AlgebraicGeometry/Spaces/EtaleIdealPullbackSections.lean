@@ -105,7 +105,7 @@ theorem pullbackIdealSubsheaf_eq_etaleIdealRestrict
   set adj := smallEtalePostcompBaseChangeAdjunction B S hS φ hφ hrep
   refine le_antisymm (pullbackIdealSubsheaf_le B S hS φ hrep J fun Q a ha => ?_) ?_
   · -- `φ♯(a)` is the restriction of `a` along the counit `φ ∘ (Q ×_X W) ⟶ Q`.
-    have hc := congrArg (fun t => t.app (op Q))
+    have hc := congrArg (fun t => t.hom.app (op Q))
       (smallBaseChangeSharp_counit B S hS φ hφ hrep)
     have hca : chartIdealPullbackHom B S hS φ hrep Q a =
         (smallEtaleRingSheaf B S hS X.obj X.property).obj.map (adj.counit.app Q).op a := by
@@ -121,14 +121,15 @@ theorem pullbackIdealSubsheaf_eq_etaleIdealRestrict
     have hmem := chartIdealPullbackHom_mem_pullbackIdealSubsheaf B S hS φ hrep J
       ((smallEtalePostcomp B S hS φ hφ).obj V) hx
     have hres := (pullbackIdealSubsheaf B S hS φ hrep J).map_mem (adj.unit.app V).op hmem
-    have hu := congrArg (fun t => t.app (op V)) (smallBaseChangeSharp_unit B S hS φ hφ hrep)
+    have hu := congrArg (fun t => t.hom.app (op V)) (smallBaseChangeSharp_unit B S hS φ hφ hrep)
     have hux := congrArg (fun t => t.hom x) hu
     have key : (SheafOfModules.unit (smallEtaleRingSheaf B S hS W.obj W.property)).val.map
         (adj.unit.app V).op (chartIdealPullbackHom B S hS φ hrep
           ((smallEtalePostcomp B S hS φ hφ).obj V) x) = x := by
       have h2 := hux.symm
-      simp only [NatTrans.comp_app, RingCat.hom_comp, RingHom.coe_comp, NatTrans.id_app,
-        RingCat.hom_id] at h2
+      simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardCompHom_hom,
+        SheafOfModules.pushforwardIdHom_hom, PresheafOfModules.pushforwardIdHom_app,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom] at h2
       exact h2.symm.trans (RingHom.id_apply x)
     rw [key] at hres
     exact hres

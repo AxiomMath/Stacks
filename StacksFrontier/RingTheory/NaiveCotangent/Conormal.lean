@@ -447,7 +447,7 @@ theorem range_iota_smul_mem
   -- `f a ∈ J`.
   have hfaJ : f a ∈ J := by
     have := hle a.property
-    rwa [Ideal.mem_comap, Algebra.ofId_apply, ← hf] at this
+    rwa [Ideal.mem_comap, Algebra.toRingHom_ofId, ← hf] at this
   -- the witness: `ι (I.toCotangent (a' • a))`.
   refine ⟨I.toCotangent (a' • a), ?_⟩
   rw [Ideal.mapCotangent_toCotangent, ← LinearMap.CompatibleSMul.map_smul J.toCotangent b,

@@ -250,7 +250,7 @@ theorem quotMap_succ_bijective
     intro s hs
     have : psit s ∈ Ideal.map psit.toRingHom (J^(n+1)) := Ideal.mem_map_of_mem _ hs
     rw [Ideal.map_pow] at this
-    have hle2 : (Ideal.map psit.toRingHom J)^(n+1) ≤ K1^(n+1) := pow_le_pow_left' hmapJ _
+    have hle2 : (Ideal.map psit.toRingHom J)^(n+1) ≤ K1^(n+1) := pow_le_pow_left hmapJ _
     rw [hK1pow] at hle2
     have := hle2 this
     simpa using this

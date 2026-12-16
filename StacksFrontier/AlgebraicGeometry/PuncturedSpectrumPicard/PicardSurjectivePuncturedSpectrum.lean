@@ -69,7 +69,7 @@ theorem isMaximal_map_algebraMap_away {p : Ideal A} [p.IsPrime] (hfp : f ∉ p)
         (Localization.Away f) ‹p.IsPrime› hd]
       exact Ideal.comap_mono hPM
     refine (eq_of_le_of_not_lt hle fun hlt => ?_).symm
-    have hfM := hmax _ (Ideal.comap_isPrime _ M) hlt
+    have hfM := hmax _ (Ideal.comap_isPrime M _) hlt
     exact hM.ne_top (Ideal.eq_top_of_isUnit_mem _ hfM
       (IsLocalization.Away.algebraMap_isUnit f))
   have : M = p.map (algebraMap A (Localization.Away f)) := by

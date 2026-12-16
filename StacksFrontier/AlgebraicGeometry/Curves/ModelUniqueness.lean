@@ -80,6 +80,10 @@ private instance (M : NonsingularProjectiveModel k X sX) : IsNormal M.Y := M.isN
 private instance (M : NonsingularProjectiveModel k X sX) : IsProper M.structureMap :=
   M.isProper_structureMap
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Two nonsingular projective models of one curve over `k` are isomorphic over `k`**, by an
 isomorphism matching the two identifications of the function field: the map of function fields it
 induces is `k(Y₂) ≃ k(X) ≃ k(Y₁)`.

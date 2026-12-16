@@ -180,7 +180,7 @@ theorem pushforward_map_comp_pushforwardRestrictScalarsCongrIso_hom_app (e : G' 
         SheafOfModules.restrictScalars.{u} γ))
     (hsV : ∀ M U x, (sV.hom.app M).val.app U x = x)
     (e' : G' ≅ F ⋙ G)
-    (he' : SheafOfModules.comparisonComp φ σW ≫
+    (he' : SheafOfModules.pushforwardCompHom φ σW ≫
         (Functor.sheafPushforwardContinuousNatTrans e'.hom RingCat.{u} J L).app R = σV)
     (hee : ∀ U, e'.hom.app U = e.hom.app U)
     (r : SheafOfModules.restrictScalars.{u} πV ⟶
@@ -312,7 +312,7 @@ theorem squareZeroPushforwardNaturalityIso_hom_app_coherence
     (squareZeroPushforwardIso (hq := hqW) hiW hW hipW hpbW hβτW) (fun _ _ _ => rfl)
     (squareZeroPushforwardIso (hq := hqV) hiV hV hipV hpbV hβτV) (fun _ _ _ => rfl)
     (smallBaseChangeChartCompIso B S hS iW H hiW.isClosedImmersion.rep hH hiV.isClosedImmersion.rep)
-    (smallBaseChangeSharp_comparisonComp B S hS iW H hiW.isClosedImmersion.rep hH
+    (smallBaseChangeSharp_pushforwardCompHom B S hS iW H hiW.isClosedImmersion.rep hH
       hiV.isClosedImmersion.rep)
     (smallBaseChangeChartCompIso_hom_app_eq_squareZeroChartCompIso hiW hiV hH)
     (restrictScalarsCompIsoOf g hgp).inv

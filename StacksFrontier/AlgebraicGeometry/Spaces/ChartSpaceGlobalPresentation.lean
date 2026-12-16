@@ -127,15 +127,8 @@ theorem hasGlobalPresentation_etaleModulePullback_chartToSpace
   let ψ : RX.over W ⟶ (E.inverse.sheafPushforwardContinuous RingCat.{u}
       ((SmallEtale.topology B S hS X.obj).over W)
       (SmallEtale.topology B S hS (chartSpace B S hS X W).obj)).obj RW := 𝟙 _
-  have H₁ : Functor.whiskerRight (NatTrans.op E.counit) (RX.over W).obj =
-      ψ.hom ≫ E.inverse.op.whiskerLeft φ.hom := by
-    ext : 2
-    exact rfl
-  have H₂ : φ.hom ≫ E.functor.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op E.unit) RW.obj = 𝟙 RW.obj := by
-    ext : 2
-    exact rfl
-  let eHi := SheafOfModules.pushforwardPushforwardEquivalence.{u + 1} E φ ψ H₁ H₂
+  let eHi := SheafOfModules.pushforwardPushforwardEquivalence.{u + 1} E φ ψ
+    (by ext : 3; exact rfl) (by ext : 3; exact rfl)
   let F₀ := SheafOfModules.pushforward.{u} φ
   let F := SheafOfModules.pushforward.{u + 1} φ
   have hFadj : F.IsLeftAdjoint := eHi.isLeftAdjoint_functor

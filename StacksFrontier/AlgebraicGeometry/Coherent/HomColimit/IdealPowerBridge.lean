@@ -166,7 +166,7 @@ theorem idealPower_unitSubmodule (I : X.IdealSheafData) (n : ℕ) :
           ((show Ideal Γ(X, W) from I.unitSubmodule.toSubmodule.obj (op W)) ^ n) :=
       Ideal.mem_map_of_mem _ ha
     rw [Ideal.map_pow] at h1
-    exact pow_le_pow_left' hle n h1
+    exact pow_le_pow_left hle n h1
   · rw [idealPowerMultiple_le_iff]
     intro U
     change _ ≤ (sInf ((fun P : (structureModule X).Submodule => P.toSubmodule) ''

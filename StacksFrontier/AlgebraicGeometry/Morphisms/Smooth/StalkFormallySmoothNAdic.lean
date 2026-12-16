@@ -64,7 +64,7 @@ theorem formallySmoothNAdic_ringEquiv_comp_iff {R : Type v} {A : Type w} {A' : T
     fun h => FormallySmoothNAdic.of_arrowEquiv (RingEquiv.refl R) e rfl h⟩
   · ext a
     exact (e.symm_apply_apply (φ a)).symm
-  · rw [Ideal.map_map, RingEquiv.symm_toRingHom_comp_toRingHom, Ideal.map_id]
+  · exact Ideal.map_of_equiv e
 
 /-- Adic formal smoothness is invariant under an isomorphism `d : R' ≃+* R` of the source: `φ` is
 formally smooth for the `n`-adic topology iff `φ ∘ d` is. -/

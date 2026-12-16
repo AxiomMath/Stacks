@@ -191,6 +191,7 @@ public theorem conormal_ne_bot [FiniteDimensional k V] [Nontrivial V] (n : ℕ)
       ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k
         (projectiveSpaceOfModule k V) (projectiveSpaceOfModuleToSpec k V) (i.base x)]
     exact topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV
+  have := ‹IsVariety k (i ≫ projectiveSpaceOfModuleToSpec k V)›.toIsIntegral
   have hB : ringKrullDim (X.presheaf.stalk x) = topologicalKrullDim X := by
     rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k X
       (i ≫ projectiveSpaceOfModuleToSpec k V) x hxc,
@@ -564,6 +565,7 @@ private theorem exists_isOpen_etaleAt_projection_restrict_of_isClosed (n : ℕ)
         = topologicalKrullDim (projectiveSpaceOfModule k ↥(pointSubmodule k V p)) := by
       rw [topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hWfr, ← hdimeq]
       exact_mod_cast (show dX = m by omega)
+    have := ‹IsVariety k (i ≫ projectiveSpaceOfModuleToSpec k V)›.toIsIntegral
     have hdim' : ringKrullDim (X.presheaf.stalk x) =
         ringKrullDim ((projectiveSpaceOfModule k ↥(pointSubmodule k V p)).presheaf.stalk
           ((j ≫ projection k V (pointSubmodule k V p)).base x)) :=

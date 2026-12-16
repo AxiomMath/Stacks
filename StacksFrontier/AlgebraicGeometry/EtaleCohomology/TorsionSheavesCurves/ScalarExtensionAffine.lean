@@ -173,6 +173,8 @@ theorem bijective_rootsOfUnityRestriction_scalarExtension_of_isAffine [IsAffine 
   let _ : Smooth qY := hsq
   let _ : IsProper qY := isProper_of_isProjectiveMorphism qY hproj
   subst hjq
+  have := (‹IsCurve k (j ≫ qY)›).toIsVariety.toIsIntegral
+  have := hcq.toIsVariety.toIsIntegral
   have := isDominant_of_isOpenImmersion_of_isCurve j
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve (j ≫ qY)

@@ -367,8 +367,9 @@ This section fills that gap. The two cover-lifting (`IsCocontinuous`) facts are 
 a sieve covers in the Grothendieck-topology-over-`U` exactly when its image under the slice
 forgetful functor covers in the ambient space, and that condition matches the pointwise covering
 condition on the open subspace `↥U` because `Subtype.val : ↥U → X` is an injective open embedding.
-From the two cocontinuities, `Equivalence.isDenseSubsite_inverse_of_isCocontinuous` produces the
-dense-subsite hypothesis and `Equivalence.sheafCongr` produces the sheaf equivalence.
+The two cocontinuities give the continuity of both functors, and Mathlib's instance that the
+inverse of `Opens.overEquivalence U` is a dense subsite lets `Equivalence.sheafCongr` produce the
+sheaf equivalence.
 
 It is the foundational (purely topological / topos-theoretic) layer of the slice-to-geometric
 transport; the remaining steps toward `overRestrictIso` (identifying the sliced structure sheaf
@@ -440,13 +441,6 @@ private instance overEquivalence_inverse_isCocontinuous :
       exact hp'V
     convert S.downward_closed hSf0 (Over.homMk (homOfLE hdomle) ?_) using 1
     all_goals apply Subsingleton.elim
-
-/-- The dense-subsite witness for the inverse of `Opens.overEquivalence U`, assembled from the two
-cover-lifting facts above. Glue for `overEquivalence_sheafCongr`. -/
-private instance overEquivalence_inverse_isDenseSubsite :
-    (Opens.overEquivalence U).inverse.IsDenseSubsite
-      (Opens.grothendieckTopology ↥U) ((Opens.grothendieckTopology X).over U) :=
-  Equivalence.isDenseSubsite_inverse_of_isCocontinuous _ _ _
 
 /-- The functor of `Opens.overEquivalence U` is continuous. Derived from the cocontinuity of the
 inverse and the equivalence adjunction `inverse ⊣ functor`. Needed downstream of `overRestrictIso`

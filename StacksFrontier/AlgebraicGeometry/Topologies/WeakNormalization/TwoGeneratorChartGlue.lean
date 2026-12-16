@@ -136,7 +136,7 @@ private theorem away_mk_eq_chartAwayMap (i : Fin 2) {n j : ℕ} {P : MvPolynomia
   rw [Away.val_mk, chartAwayMap_val, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨⟨modificationCoord A f₁ f₂ i ^ j, j, rfl⟩, by
     push_cast
-    simp only [modificationCoord]
+    simp only [modificationCoord, Ideal.Quotient.mk_eq_mk]
     linear_combination h⟩
 
 /-! ### Glueing a pair of chart functions to a constant -/

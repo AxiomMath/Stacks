@@ -380,7 +380,7 @@ theorem lineChartRingEquiv_C (k : Type u) [Field k] (c : k) :
 @[simp] theorem planeCubicChartToCurveFunctionField_C (k : Type u) [Field k] (a : k) (c : k) :
     planeCubicChartToCurveFunctionField k a (Ideal.Quotient.mk _ (MvPolynomial.C c)) =
       algebraMap (RatFunc k) (curveFunctionField k a) (RatFunc.C c) := by
-  rw [planeCubicChartToCurveFunctionField, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+  rw [planeCubicChartToCurveFunctionField, RingHom.comp_apply, RingHom.coe_coe,
     planeCubicChartEquivAdjoinRoot_mk, bivariateEquivSwap_C,
     show (AdjoinRoot.mk (chartCubic k a)) (Polynomial.C (Polynomial.C c)) =
       AdjoinRoot.of (chartCubic k a) (Polynomial.C c) from rfl,
@@ -438,14 +438,14 @@ theorem planeCubicProjectionFunctionFieldMap_eq (k : Type u) [Field k] [ExpChar 
   refine IsLocalization.ringHom_ext (nonZeroDivisors (Polynomial k)) ?_
   refine Polynomial.ringHom_ext (fun c => ?_) ?_
   · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom]
+      RingHom.coe_coe]
     rw [projectiveLineFunctionFieldEquiv_symm_algebraMap k (Polynomial.C c),
       lineChartRingEquiv_C, hgerm, appLE_planeCubicProjection_C k a c hle,
       ← planeCubicChartEquiv_mk k a (MvPolynomial.C c),
       germToFunctionField_planeCubicChartEquiv k a ha,
       planeCubicChartToCurveFunctionField_C, RatFunc.algebraMap_C]
   · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom]
+      RingHom.coe_coe]
     rw [projectiveLineFunctionFieldEquiv_symm_algebraMap k Polynomial.X,
       sectionsChartEquiv_X_zero_eq_awayToSection_line, hgerm,
       appLE_mapHom_planeCubicProjection_ratio k a (coordProjGradedHom_X_zero k)

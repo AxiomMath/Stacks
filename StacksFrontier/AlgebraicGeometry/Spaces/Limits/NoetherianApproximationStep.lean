@@ -261,7 +261,7 @@ theorem hasSmallNoetherianApproximation_self {B : BigFppfSite.{u}} {hZ : B.Conta
     (isAbsolutelyQuasiSeparated := fun _ => hqs)
     (isFiniteTypeOverIntegers := fun _ => hft)
     (π := 𝟙 _) (isLimit := isLimitConstCone PUnit.{u + 1}ᵒᵖ X),
-    (Cardinal.lt_aleph0_of_finite PUnit.{u + 1}).trans B.aleph0_lt_cutoff_cof⟩
+    (Cardinal.mk_lt_aleph0 PUnit.{u + 1}).trans B.aleph0_lt_cutoff_cof⟩
 
 end AlgebraicGeometry.Space
 

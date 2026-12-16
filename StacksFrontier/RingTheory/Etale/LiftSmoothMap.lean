@@ -233,7 +233,7 @@ private theorem exists_localization_bijective_baseQuotient
     refine RingHom.ext fun x => ?_
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     simp only [RingHom.comp_apply, q, qg, Ideal.quotientMap_mk,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+      RingEquiv.toRingHom_eq_coe]
     change e (Ideal.Quotient.mk K (algebraMap C L (algebraMap A C a))) = _
     rw [Ideal.quotEquivOfEq_mk]
     rfl

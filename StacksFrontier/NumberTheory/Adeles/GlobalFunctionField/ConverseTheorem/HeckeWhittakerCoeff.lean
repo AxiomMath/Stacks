@@ -80,7 +80,7 @@ public theorem heckeWhittakerCoeff_rec [NeZero (ringChar k : Λ)]
   have e1 : W₀ - (D - Finsupp.single v 1) = W₀ - D + Finsupp.single v 1 := by abel
   have e3 : W₀ - (D + Finsupp.single v 1) = W₀ - D - Finsupp.single v 1 := by abel
   have e2 : D + Finsupp.single v 1 ≤ W₀ ↔ 1 ≤ (W₀ - D) v := by
-    simp only [Finsupp.le_def, Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply,
+    simp only [Finsupp.le_def, FunLike.coe_add, FunLike.coe_sub, Pi.add_apply,
       Pi.sub_apply, Finsupp.single_apply]
     exact ⟨fun h => by grind, fun h w => by grind [hle w]⟩
   simp only [heckeWhittakerCoeff, ite_eq_left hle, ite_eq_left h1, e1, e3]

@@ -313,7 +313,9 @@ lemma immUnitCondition :
 /-- Restriction along an open immersion is left adjoint to pushforward along it. -/
 noncomputable def immRestrictAdjunction : immRestrict i ⊣ modulePushforward i :=
   SheafOfModules.pushforwardPushforwardAdj (immOpensAdjunction i) (immStructureSheafHom i)
-    (structureSheafHom i) (immCounitCondition i) (immUnitCondition i)
+    (structureSheafHom i)
+    (by ext W : 3; exact (Category.id_comp _).trans (NatTrans.congr_app (immCounitCondition i) W))
+    (by ext W : 3; exact (Category.assoc _ _ _).trans (NatTrans.congr_app (immUnitCondition i) W))
 
 /-- The unit of `immRestrict i ⊣ i_*` over an open `S` of `X` is the restriction map
 `M(S) ⟶ M(i(i⁻¹S))`. -/

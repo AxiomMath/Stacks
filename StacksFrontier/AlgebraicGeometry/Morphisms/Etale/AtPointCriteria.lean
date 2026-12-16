@@ -351,7 +351,7 @@ private theorem etalePresentationLocalization_away_derivative_isStandardEtale
   let : Algebra C B := Ideal.Quotient.algebraQuotientMapQuotient
   have : IsScalarTower R[X] C B :=
     IsScalarTower.of_algebraMap_eq (R := R[X]) (S := C) (A := B) (by intro a; rfl)
-  have hloc := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have hloc := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
       (M := Submonoid.powers q) (S := L) I0
   have : IsLocalization (Algebra.algebraMapSubmonoid C (Submonoid.powers q)) B := hloc
   let q₀ : C := algebraMap R[X] C q
@@ -379,7 +379,7 @@ private theorem etalePresentationLocalization_away_derivative_isStandardEtale
   have : IsScalarTower R[X] C A₂ := by infer_instance
   have : IsScalarTower R C A₂ :=
     IsScalarTower.of_algebraMap_eq (R := R) (S := C) (A := A₂) (by intro r; rfl)
-  have hloc₂ := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have hloc₂ := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
       (M := Submonoid.powers (q * p.derivative)) (S := L₂) I0
   have : IsLocalization (Algebra.algebraMapSubmonoid C
       (Submonoid.powers (q * p.derivative))) A₂ := hloc₂

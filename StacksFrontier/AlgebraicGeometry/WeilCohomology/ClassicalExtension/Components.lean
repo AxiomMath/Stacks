@@ -113,7 +113,7 @@ theorem smoothProjective_comp (c : Components X) :
   have : IrreducibleSpace U.toScheme :=
     irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace (U.ι ≫ X.obj.hom)
   have : IsIntegral U.toScheme := isIntegral_of_irreducibleSpace_of_isReduced _
-  have : IsVariety k (U.ι ≫ X.obj.hom) := by constructor
+  have : IsVariety k (U.ι ≫ X.obj.hom) := { toIsIntegral := inferInstance }
   refine ⟨(isSmoothVariety_iff k (U.ι ≫ X.obj.hom)).2 ⟨‹_›, ‹_›⟩, ?_⟩
   exact (isProjective_iff_isProjectiveMorphism_of_isAffine _).1
     (Stacks.QuasiProjectiveCompactification.isProjective_comp_of_isClosedImmersion _ _

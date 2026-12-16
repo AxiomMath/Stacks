@@ -559,7 +559,7 @@ public theorem pullbackObjFactorIso_pullbackUnitIso {V Y Y' : Scheme.{u}} (j : Y
   congr 1
   subst hj
   rw [Stacks.AlgebraicGeometry.PushforwardCocycle.pushforwardComp_hom_app_eq_id,
-    pushforwardCongr_rfl_hom_app]
+    Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app]
   apply SheafOfModules.hom_ext
   refine PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext (LinearMap.ext fun r => ?_)
   rfl

@@ -127,9 +127,9 @@ theorem sub_monomial_mem_coordinateIdeal {n : ℕ} {p : MvPolynomial σ k} (hp :
     ext i
     by_cases hij : i = j
     · subst hij; simp
-    · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hij)]
+    · rw [Finsupp.single_apply, ite_eq_right hij]
       exact hcon i hij
-  by_cases heq : Finsupp.single j n = m
+  by_cases heq : m = Finsupp.single j n
   · rw [ite_eq_left heq, heq, sub_self] at hm
     exact hm rfl
   · rw [ite_eq_right heq, sub_zero] at hm

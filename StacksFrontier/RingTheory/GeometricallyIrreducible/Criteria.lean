@@ -88,7 +88,7 @@ variable {A B F : Type*} [CommRing A] [CommRing B] [FunLike F A B] [RingHomClass
 nilradical, `√(0) = φ⁻¹(√(0))`: both sides are the radical of an ideal squeezed between `0` and
 `√(0)`. Equivalently, such a map reflects nilpotency. -/
 @[ega "0 1.1.1" "special case"]
-private theorem nilradical_eq_comap (φ : F) (hφ : RingHom.ker φ ≤ nilradical A) :
+private theorem nilradical_eq_comap (φ : A →+* B) (hφ : RingHom.ker φ ≤ nilradical A) :
     nilradical A = (nilradical B).comap φ := by
   rw [nilradical, nilradical, Ideal.comap_radical, Ideal.zero_eq_bot, Ideal.zero_eq_bot,
     ← RingHom.ker_eq_comap_bot]
@@ -97,14 +97,14 @@ private theorem nilradical_eq_comap (φ : F) (hφ : RingHom.ker φ ≤ nilradica
 
 /-- An injective ring map pulls the nilradical back to the nilradical: an element is nilpotent
 exactly when its image is. -/
-theorem nilradical_eq_comap_of_injective (φ : F) (hφ : Function.Injective φ) :
+theorem nilradical_eq_comap_of_injective (φ : A →+* B) (hφ : Function.Injective φ) :
     nilradical A = (nilradical B).comap φ :=
   nilradical_eq_comap φ (by
     rw [RingHom.ker_eq_comap_bot, Ideal.comap_bot_of_injective φ hφ]; exact bot_le)
 
 /-- A ring map whose kernel consists of nilpotents transports a prime nilradical downwards. With
 `φ` the reduction map this is the passage from a ring to its reduced quotient. -/
-private theorem isPrime_nilradical_of_ker_le_nilradical (φ : F)
+private theorem isPrime_nilradical_of_ker_le_nilradical (φ : A →+* B)
     (hφ : RingHom.ker φ ≤ nilradical A) (h : (nilradical B).IsPrime) :
     (nilradical A).IsPrime := by
   rw [nilradical_eq_comap φ hφ]; exact h.comap _
@@ -114,10 +114,10 @@ of the nilradical upstairs, and the contraction of a prime ideal is prime. This 
 the source's descent steps, for which the source invokes flatness and going down. -/
 theorem isPrime_nilradical_of_injective (φ : F) (hφ : Function.Injective φ)
     (h : (nilradical B).IsPrime) : (nilradical A).IsPrime := by
-  rw [nilradical_eq_comap_of_injective φ hφ]; exact h.comap _
+  rw [nilradical_eq_comap_of_injective (φ : A →+* B) hφ]; exact h.comap _
 
 /-- A ring map carries the nilradical into the nilradical, since it preserves nilpotency. -/
-private theorem map_nilradical_le (φ : F) : (nilradical A).map φ ≤ nilradical B := by
+private theorem map_nilradical_le (φ : A →+* B) : (nilradical A).map φ ≤ nilradical B := by
   rw [nilradical, nilradical]
   exact le_trans (Ideal.map_radical_le (f := φ)) (Ideal.radical_mono (by simp))
 
@@ -198,7 +198,7 @@ private theorem isPrime_nilradical_tensorProduct_of_forall_finiteDimensional
     obtain ⟨b, hb⟩ := (AlgHom.mem_range _).1 (range_tensorProduct_map_val_mono (R := R) hE₂ hy)
     have hab : a * b ∈ Ideal.comap (Algebra.TensorProduct.map (AlgHom.id k R) E.val)
         (nilradical (R ⊗[k] K)) := by
-      rw [Ideal.mem_comap, map_mul, ha, hb]; exact hxy
+      rw [Ideal.mem_comap, RingHom.coe_coe, map_mul, ha, hb]; exact hxy
     rcases hprime.mem_or_mem hab with hm | hm
     · exact Or.inl (by rw [← ha]; exact Ideal.mem_comap.1 hm)
     · exact Or.inr (by rw [← hb]; exact Ideal.mem_comap.1 hm)
@@ -226,12 +226,10 @@ private theorem isPrime_nilradical_tensorProduct_of_isSepClosed (K : Type*) [Fie
   have hAd : IsDomain (A ⧸ nilradical A) := Ideal.Quotient.isDomain _
   have hBd : IsDomain (B ⧸ nilradical B) := Ideal.Quotient.isDomain _
   refine isPrime_nilradical_of_ker_le_nilradical
-    (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ K (nilradical A))
-      (Ideal.Quotient.mkₐ K (nilradical B))) ?_ ?_
+    (RingHomClass.toRingHom (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ K (nilradical A))
+      (Ideal.Quotient.mkₐ K (nilradical B)))) ?_ ?_
   · rw [Algebra.TensorProduct.map_ker _ _ (Ideal.Quotient.mkₐ_surjective K _)
-      (Ideal.Quotient.mkₐ_surjective K _), ← RingHom.ker_coe_toRingHom,
-      ← RingHom.ker_coe_toRingHom (Ideal.Quotient.mkₐ K (nilradical B)),
-      Ideal.Quotient.mkₐ_ker, Ideal.Quotient.mkₐ_ker]
+      (Ideal.Quotient.mkₐ_surjective K _), Ideal.Quotient.mkₐ_ker, Ideal.Quotient.mkₐ_ker]
     exact sup_le (map_nilradical_le _) (map_nilradical_le _)
   · have hF : (nilradical ((A ⧸ nilradical A) ⊗[K]
         FractionRing (B ⧸ nilradical B))).IsPrime := by

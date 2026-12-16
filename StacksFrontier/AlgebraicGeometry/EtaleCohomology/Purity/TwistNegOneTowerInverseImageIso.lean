@@ -167,7 +167,7 @@ theorem tower_square_chain {C D E : Type*} [Category* C] [Category* D] [Category
   rw [L.map_comp, Category.assoc, reassoc_of% h₁, reassoc_of% h₂, h₃, reassoc_of% h₄,
     Category.assoc]
 
-attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow moduleCat_hasLimitsOfSize
+attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow ModuleCat.hasLimitsOfSize
 
 /-- `ℓⁿ⁺¹` is invertible on `X`. -/
 theorem LAdicSheaf.isUnit_pow_globalSections {B : BigEtaleSite.{u}} {ℓ : ℕ} {X : B.Scheme}

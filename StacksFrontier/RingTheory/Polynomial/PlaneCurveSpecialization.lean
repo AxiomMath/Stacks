@@ -213,7 +213,7 @@ theorem exists_specialization_planeCurve {n : ℕ} (P : Polynomial (MvPolynomial
   have hgF0 : gF ≠ 0 := by
     intro h
     have := congrArg (fun p : MvPolynomial (Fin 2) _ ↦ p.coeff m0) h
-    simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
+    simp only [AddMonoidAlgebra.coeff_zero, zero_apply] at this
     exact hφSc this
   refine ⟨fF, gF, MvPolynomial.totalDegree_map_le _ _, MvPolynomial.totalDegree_map_le _ _, ?_,
     ?_, ?_⟩

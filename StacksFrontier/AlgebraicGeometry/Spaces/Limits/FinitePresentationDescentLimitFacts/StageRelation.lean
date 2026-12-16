@@ -281,7 +281,7 @@ private theorem exists_model_of_stage_relation_of_limitFacts
       simp only [← Category.assoc]
       rw [hab']
   have hmonoψ : Mono ((Over.pullback (limit.π D nn)).map ψ) := by
-    apply mono_of_mono_left
+    refine Over.mono_of_mono_left _ (hk := ?_)
     have := hμ
     rw [show (F.map ψ).left = inv hRnlim.isoPullback.hom ≫
       (hRnlim.isoPullback.hom ≫ (F.map ψ).left) from by simp]
@@ -544,7 +544,7 @@ private theorem exists_model_of_stage_relation_of_limitFacts
     inferInstanceAs (IsIso ((Over.forget (D.obj oo.left)).map εRO.hom))
   have hνmono : Mono (εRO.hom.left ≫
       ((Over.pullback (D.map oo.hom)).map ψ).left) := by
-    have := mono_left_of_mono _ hmonoO
+    have := Over.mono_left_of_mono ((Over.pullback (D.map oo.hom)).map ψ)
     exact @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _ hεRiso) _ this
   have hνfst : εRO.hom.left ≫ ((Over.pullback (D.map oo.hom)).map ψ).left ≫
       pullback.fst Zₙ.hom (D.map oo.hom) = yoneda.map bR ≫ yoneda.map ψ₀ := by

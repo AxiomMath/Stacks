@@ -1,19 +1,18 @@
 module
 
-public import StacksCore.LinearAlgebra.Matrix.CommSemiring
-public import StacksCore.Tactic.StacksAttribute
+public import Mathlib.Algebra.Category.ModuleCat.Ext.Finite
+public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import Mathlib.Algebra.Category.ModuleCat.Projective
-public import Mathlib.Algebra.Homology.ShortComplex.Linear
 public import Mathlib.Algebra.Homology.LinearYonedaObj
-public import Mathlib.CategoryTheory.Abelian.LeftDerived
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
-public import Mathlib.Algebra.Module.StablyFree.Basic
+public import StacksCore.LinearAlgebra.Matrix.CommSemiring
+public import StacksCore.Tactic.StacksAttribute
 
 /-!
 # `Ext` groups of finite modules over a Noetherian ring are finite
@@ -21,6 +20,15 @@ public import Mathlib.Algebra.Module.StablyFree.Basic
 (Stacks Tag 08YR.) Let $R$ be a Noetherian (commutative, unital) ring. Let $M$ and
 $N$ be finite (i.e. finitely generated) $R$-modules. Then for every integer $i$, the
 $R$-module $\operatorname{Ext}^i_R(M, N)$ is a finite $R$-module.
+
+This is Mathlib's instance `ModuleCat.finite_ext`, which holds for `R : Type u` and modules
+in any universe `v` with `Small.{v} R`; Mathlib proves it by dimension shifting. The tag is
+attached to it below with `add_to_stacks`.
+
+The file also contains the steps of the Stacks proof, which carry EGA and SGA references of
+their own: `degterm_finite`, `homology_finite` and the resolution by finite free modules
+`FFRes.projRes` (`exists_finiteFree_resolution`). It ends with Stacks Tags 00LV
+(`ext_annihilated`) and 0G8T (`projective_of_ext_one_eq_zero`).
 
 ## Definitions
 
@@ -50,17 +58,19 @@ $R$-module $\operatorname{Ext}^i_R(M, N)$ is a finite $R$-module.
 -- - The ring $R$ is commutative throughout.
 -- - The phrase "for all $i$" ranges over all integers. For $i < 0$ the module
 --   $\operatorname{Ext}^i_R(M, N)$ is $0$, hence trivially finite; the content of the
---   statement concerns $i \geq 0$. We therefore quantify over `i : ℕ`, which captures
---   the entire content (the $i < 0$ case is vacuous/trivial). Mathlib's `Ext` is
---   indexed by `ℕ` for exactly this reason.
+--   statement concerns $i \geq 0$. `ModuleCat.finite_ext` therefore quantifies over
+--   `i : ℕ`, which captures the entire content. Mathlib's `Ext` is indexed by `ℕ` for
+--   exactly this reason.
 --
--- ## Proof Sketch (for reference)
+-- ## The Stacks proof (for reference)
 --
 -- Since $R$ is Noetherian and $M$ is finite, $M$ admits a resolution by finite free
--- $R$-modules. Applying $\operatorname{Hom}_R(-, N)$ yields a complex whose degree-$i$
--- term is $\cong N^{\oplus n_i}$, a finite $R$-module. Each $\operatorname{Ext}^i_R(M,N)$
--- is a subquotient of $N^{\oplus n_i}$; over a Noetherian ring, submodules and quotients
--- of finite modules are finite.
+-- $R$-modules (`exists_finiteFree_resolution`). Applying $\operatorname{Hom}_R(-, N)$
+-- yields a complex whose degree-$i$ term is $\cong N^{\oplus n_i}$, a finite $R$-module
+-- (`degterm_finite`). Each $\operatorname{Ext}^i_R(M,N)$ is a subquotient of
+-- $N^{\oplus n_i}$; over a Noetherian ring, submodules and quotients of finite modules
+-- are finite (`homology_finite`). Mathlib's proof of `ModuleCat.finite_ext` does not use
+-- these lemmas: it argues by induction on $i$, by dimension shifting.
 
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
@@ -68,14 +78,17 @@ open CategoryTheory
 /-!
 ## Main results
 
+* `degterm_finite`: if `N` is finite and the degree-`j` term of a chain complex `P` is finite
+  and free, then the degree-`j` term of the cochain complex `Hom(P, N)` is finite.
+* `homology_finite`: over a Noetherian ring, a complex whose degree-`j` term is finite has
+  finite homology in degree `j`.
 * `exists_finiteFree_resolution`: a finite module over a Noetherian ring has a projective
   resolution by finite free modules, namely `FFRes.projRes`.
-* `ext_finite_of_finiteFree_resolution`: given such a resolution of `M`, `Ext^i_R(M, N)` is
-  finite for every finite `N`.
-* `ext_finite_of_noetherian`: the combination of the two.
+* Mathlib's instance `ModuleCat.finite_ext` carries Stacks Tag 08YR: `Ext^i_R(M, N)` is
+  finite for finite modules `M` and `N` over a Noetherian ring.
 -/
 
-/-! ## Finiteness transfer through `extIsoHomologyLinearYonedaObj` -/
+/-! ## Finiteness of the terms of `Hom` complexes and of homology -/
 
 /-- If `N` is finite and the degree-`j` term of a chain complex `P` is finite and free,
 then the degree-`j` term of the `Hom(P, N)` cochain complex is a finite `R`-module. -/
@@ -102,20 +115,6 @@ theorem homology_finite (R : Type) [CommRing R] [IsNoetherianRing R]
       ((ModuleCat.mono_iff_injective _).mp inferInstance)
   exact Module.Finite.of_surjective (ModuleCat.Hom.hom (K.homologyπ j))
     ((ModuleCat.epi_iff_surjective _).mp inferInstance)
-
-/-- Given a projective resolution `P` of `M` whose degree-`i` term is finite and free,
-`Ext^i_R(M, N)` is finite for `N` finite over a Noetherian ring `R`. -/
-theorem ext_finite_of_finiteFree_resolution (R : Type) [CommRing R] [IsNoetherianRing R]
-    {M : ModuleCat.{0} R} (N : ModuleCat.{0} R) [Module.Finite R N]
-    (P : ProjectiveResolution M) (i : ℕ)
-    [Module.Finite R (P.complex.X i)] [Module.Free R (P.complex.X i)] :
-    Module.Finite R
-      (((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).obj N) := by
-  have hX : Module.Finite R ((P.complex.linearYonedaObj R N).X i) :=
-    degterm_finite R N P.complex i
-  have hH : Module.Finite R ((P.complex.linearYonedaObj R N).homology i) :=
-    homology_finite R (P.complex.linearYonedaObj R N) i
-  exact Module.Finite.equiv (P.extIsoHomologyLinearYonedaObj (R := R) N i).symm.toLinearEquiv
 
 /-! ## Existence of a finite free resolution -/
 
@@ -305,17 +304,15 @@ theorem exists_finiteFree_resolution (R : Type) [CommRing R] [IsNoetherianRing R
       (∀ n, Module.Finite R (P.complex.X n)) ∧ (∀ n, Module.Free R (P.complex.X n)) :=
   ⟨FFRes.projRes R M, FFRes.instFinite R M, FFRes.instFree R M⟩
 
-/-! ## Main theorem -/
+/-! ## Main theorem
 
-/-- For a Noetherian ring `R` and finite `R`-modules `M`, `N`, each `Ext^i_R(M, N)` is a
-finite `R`-module. -/
-@[stacks 08YR, ega "III 4.5.1" "special case", sga "6 I 3.7" "Clause b), special case"]
-theorem ext_finite_of_noetherian (R : Type) [CommRing R] [IsNoetherianRing R]
-    (M N : ModuleCat.{0} R) [Module.Finite R M] [Module.Finite R N] (i : ℕ) :
-    Module.Finite R
-      (((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).obj N) := by
-  obtain ⟨P, hfin, hfree⟩ := exists_finiteFree_resolution R M
-  exact ext_finite_of_finiteFree_resolution R N P i
+Stacks Tag 08YR is Mathlib's instance `ModuleCat.finite_ext`: for a Noetherian ring `R` and
+finite `R`-modules `M`, `N`, each `Ext^i_R(M, N)` is a finite `R`-module. -/
+
+add_to_stacks 08YR ModuleCat.finite_ext
+-- EGA III 4.5.1 ("special case") is registered on `ModuleCat.finite_ext` in
+-- `StacksFrontier.EgaSgaIndex.EGAIII`.
+add_to_sga "6 I 3.7" "Clause b), special case" ModuleCat.finite_ext
 
 -- ===== merged from StacksDraft.Ch10.Sec71.Tag00LV =====
 
@@ -355,7 +352,7 @@ stated as `x ∈ Module.annihilator R N`.
 open CategoryTheory
 
 
-universe u u₁ v₁ u₂ v₂
+universe u
 
 /-- The $i$-th Ext group $\operatorname{Ext}^i_R(M, N)$ as an $R$-module, computed via
 the $R$-linear `Ext` functor on the category of $R$-modules. -/
@@ -375,100 +372,12 @@ theorem smul_id_eq_zero {P : ModuleCat.{u} R} {x : R} (hP : x ∈ Module.annihil
     x • 𝟙 P = (0 : P ⟶ P) := by
   ext p; exact Module.mem_annihilator.mp hP p
 
-/-- The `i`-th homology map of `r • 𝟙` on `Hom_R(P_•, N)` is `r • 𝟙`. -/
-theorem homologyMap_smul_id {M : ModuleCat.{u} R} (N : ModuleCat.{u} R) (i : ℕ)
-    (r : R) (P : ProjectiveResolution M) :
-    HomologicalComplex.homologyMap (C := ModuleCat R)
-        (r • 𝟙 (P.complex.linearYonedaObj R N)) i
-      = r • 𝟙 (HomologicalComplex.homology (P.complex.linearYonedaObj R N) i) := by
-  rw [HomologicalComplex.homologyMap]
-  have h : (HomologicalComplex.shortComplexFunctor (ModuleCat R) (ComplexShape.up ℕ) i).map
-      (r • 𝟙 (P.complex.linearYonedaObj R N))
-      = r • 𝟙 ((HomologicalComplex.shortComplexFunctor (ModuleCat R) (ComplexShape.up ℕ) i).obj
-          (P.complex.linearYonedaObj R N)) := by
-    ext <;> simp
-  rw [h, ShortComplex.homologyMap_smul, ShortComplex.homologyMap_id]
-  rfl
-
-/-- For `β : F ⟶ G` between additive functors and a projective resolution `P` of `X`,
-`(NatTrans.leftDerived β n).app X` is the homology map of
-`(β.mapHomologicalComplex _).app P.complex`, conjugated by `P.isoLeftDerivedObj`.
-This is naturality of `isoLeftDerivedObj` in the functor. -/
-theorem leftDerived_isoLeftDerivedObj_app
-    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-    [Abelian C] [HasProjectiveResolutions C] [Abelian D]
-    {F G : C ⥤ D} [F.Additive] [G.Additive] (β : F ⟶ G) (n : ℕ) {X : C}
-    (P : ProjectiveResolution X) :
-    (NatTrans.leftDerived β n).app X
-      = (P.isoLeftDerivedObj F n).hom
-        ≫ HomologicalComplex.homologyMap
-            ((NatTrans.mapHomologicalComplex β (ComplexShape.down ℕ)).app P.complex) n
-        ≫ (P.isoLeftDerivedObj G n).inv :=
-  P.leftDerived_app_eq β n
-
-
-/-- Let `Ψ` be the endomorphism of the complex `F(P_•)`, with `F = Hom_R(-, N)ᵒᵖ`,
-corresponding to an endomorphism `f` of `Hom_R(P_•, N)`. Then the `unop` of the
-`isoLeftDerivedObj`-conjugated homology map of `Ψ` is the homology map of `f` conjugated by
-the comparison of `(F.leftDerived i).obj M` with the homology of `Hom_R(P_•, N)` (through
-`isoLeftDerivedObj` and `HomologicalComplex.homologyUnop`). -/
-theorem isoExt_unop_conj_bridge {M : ModuleCat.{u} R} (N : ModuleCat.{u} R) (i : ℕ)
-    (P : ProjectiveResolution M)
-    (f : P.complex.linearYonedaObj R N ⟶ P.complex.linearYonedaObj R N)
-    (Ψ : (((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
-        (ComplexShape.down ℕ)).obj P.complex ⟶
-      (((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
-        (ComplexShape.down ℕ)).obj P.complex)
-    (hΨ : (HomologicalComplex.opFunctor (ModuleCat R) (ComplexShape.down ℕ).symm).map f.op = Ψ) :
-    ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).hom
-          ≫ HomologicalComplex.homologyMap Ψ i
-          ≫ (P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).inv).unop
-      = ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).unop.symm ≪≫
-            (HomologicalComplex.homologyUnop _ i).symm).hom ≫ HomologicalComplex.homologyMap f i ≫
-          ((P.isoLeftDerivedObj (((linearYoneda R (ModuleCat R)).obj N).rightOp) i).unop.symm ≪≫
-            (HomologicalComplex.homologyUnop _ i).symm).inv := by
-  simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv]
-  rw [unop_comp, unop_comp, Iso.unop_hom, Iso.unop_inv, Category.assoc]
-  let Φ := (((linearYoneda R (ModuleCat R)).obj N).rightOp.mapHomologicalComplex
-      (ComplexShape.down ℕ)).obj P.complex
-  have hcore : (HomologicalComplex.homologyMap Ψ i).unop
-      = (Φ.homologyUnop i).inv ≫ HomologicalComplex.homologyMap f i ≫ (Φ.homologyUnop i).hom := by
-    have nat := HomologicalComplex.homologyOp_hom_naturality f i (K := Φ.unop) (L := Φ.unop)
-    rw [hΨ] at nat
-    have nat2 := congrArg Quiver.Hom.unop nat
-    simp only [unop_comp, Quiver.Hom.unop_op] at nat2
-    have hunop : Φ.homologyUnop i = (Φ.unop.homologyOp i).unop := rfl
-    rw [hunop, Iso.unop_hom, Iso.unop_inv]
-    have hii : (Φ.unop.homologyOp i).inv.unop ≫ (Φ.unop.homologyOp i).hom.unop = 𝟙 _ := by
-      rw [← unop_comp, Iso.hom_inv_id, unop_id]
-    rw [← nat2, ← Category.assoc, hii]
-    exact (Category.id_comp _).symm
-  rw [hcore]
-  simp only [Category.assoc]
-  rfl
-
-/-- Naturality of the comparison isomorphism `extIsoHomologyLinearYonedaObj` with respect to
-multiplication by a scalar `r` on the second argument. -/
-theorem isoExt_smul_id_naturality {M : ModuleCat.{u} R} (N : ModuleCat.{u} R)
-    (i : ℕ) (r : R) (P : ProjectiveResolution M) :
-    ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)).map (r • 𝟙 N)
-      = (P.extIsoHomologyLinearYonedaObj (R := R) N i).hom
-          ≫ HomologicalComplex.homologyMap (r • 𝟙 (P.complex.linearYonedaObj R N)) i
-          ≫ (P.extIsoHomologyLinearYonedaObj (R := R) N i).inv := by
-  rw [homologyMap_smul_id N i r P, Linear.smul_comp, Category.id_comp, Linear.comp_smul,
-    Iso.hom_inv_id]
-  ext ξ
-  exact (Abelian.Ext.smul_eq_comp_mk₀ ξ r).symm
-
 /-- `Ext^i_R(M, -)` is an `R`-linear functor. -/
 instance ext_obj_op_linear (M : ModuleCat.{u} R) (i : ℕ) :
-    Functor.Linear R ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)) := by
-  rw [Functor.linear_iff]
-  intro N r
-  let P := ProjectiveResolution.of M
-  rw [isoExt_smul_id_naturality N i r P, homologyMap_smul_id N i r P,
-    Linear.smul_comp, Category.id_comp, Linear.comp_smul, Iso.hom_inv_id]
-  rfl
+    Functor.Linear R ((Abelian.linearExtFunctor R (ModuleCat R) i).obj (Opposite.op M)) where
+  map_smul f r := by
+    ext ξ
+    simp [Abelian.Ext.mk₀_smul]
 
 /-- The endomorphism of `extModule M N i` induced by `x • 𝟙 M` in the contravariant slot of
 `Ext` is multiplication by `x`. It is stated with `(x • 𝟙 M).op`, since there is no

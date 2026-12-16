@@ -161,7 +161,7 @@ private theorem coefficientQuotientMap_comp_subtype_surjective (n : ℕ)
   refine DFinsupp.ext fun d => ?_
   have hcoeff : (∑ e ∈ x.support, monomial e (rep e)).coeff d =
       if d ∈ x.support then rep d else 0 := by
-    simp [coeff_monomial, Finset.sum_ite_eq' x.support d rep]
+    simp [coeff_monomial]
   simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype,
     coefficientQuotientMap_apply, hcoeff]
   split_ifs with hd
@@ -239,7 +239,7 @@ theorem bijective_algebraMap_quotientGrading_zero (hK : Monotone K) (hK0 : K 0 =
       ext d
       rcases eq_or_ne d 0 with rfl | hd
       · simp
-      · rw [coeff_C, ite_eq_right (Ne.symm hd),
+      · rw [coeff_C, ite_eq_right hd,
           (mem_homogeneousSubmodule 0 p).mp hp |>.coeff_eq_zero
             (fun hdeg => hd ((Finsupp.degree_eq_zero_iff d).mp hdeg))]
     exact congrArg (Ideal.Quotient.mk (coefficientIdeal K)) hpC

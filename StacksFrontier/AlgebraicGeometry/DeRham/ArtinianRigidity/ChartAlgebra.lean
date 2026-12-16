@@ -82,13 +82,15 @@ theorem quasiIso_deRhamComplexMap_of_isPushout [Algebra ℚ A'] (hpush : IsPusho
   let ρR : B →ₐ[R] T := { ρ.hom with commutes' := fun _ => rfl }
   let ψ : R ⊗[A'] R' →ₐ[R] T := ρR.comp e.toAlgHom
   have hψ : Function.Surjective ψ := hρ.comp e.surjective
-  have hkerψ : RingHom.ker ψ = GradedDeRham.graphIdeal π π' ^ N := by
+  have hkerψ : RingHom.ker (ψ : R ⊗[A'] R' →+* T) = GradedDeRham.graphIdeal π π' ^ N := by
     have h1 : GradedDeRham.graphIdeal π π' =
         (RingHom.ker γ.hom).comap (e : R ⊗[A'] R' →+* B) := by
       ext t
-      rw [Ideal.mem_comap, RingHom.mem_ker, GradedDeRham.graphIdeal, RingHom.mem_ker, ← hγe t]
+      rw [Ideal.mem_comap, RingHom.mem_ker, GradedDeRham.graphIdeal, RingHom.mem_ker,
+        AlgHom.coe_toRingHom, ← hγe t]
       rfl
-    have h2 : RingHom.ker ψ = (RingHom.ker ρ.hom).comap (e : R ⊗[A'] R' →+* B) := by
+    have h2 : RingHom.ker (ψ : R ⊗[A'] R' →+* T) =
+        (RingHom.ker ρ.hom).comap (e : R ⊗[A'] R' →+* B) := by
       ext t; rfl
     have key : ∀ I : Ideal B, I.comap (e : R ⊗[A'] R' →+* B) =
         I.map (e.symm.toRingEquiv : B →+* R ⊗[A'] R') := fun I => by

@@ -42,7 +42,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasSheafify_proEt_moduleCat_succ
   isGrothendieckAbelian_proetaleModuleSheaf_succ
-  isGrothendieckAbelian_proetale_ab_succ preservesSheafification_forget₂_proetale_succ
+  preservesSheafification_forget₂_proetale_succ
   enoughInjectives_proetale_ab_succ enoughInjectives_proetaleModuleSheaf_succ
 
 variable (Λ : Type (u + 1)) [CommRing Λ]

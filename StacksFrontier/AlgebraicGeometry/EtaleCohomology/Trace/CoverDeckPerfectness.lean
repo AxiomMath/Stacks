@@ -152,7 +152,7 @@ def pointStalkComplexConstantIso {X : Scheme.{u}} (Λ : Type) [Ring Λ] (s : Geo
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).mapCochainComplexPlus.obj N).obj ≅
       N.obj :=
   have : HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ) :=
-    moduleCat_hasLimitsOfSize.{u, u, 0, u + 1} Λ
+    ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0} (R := Λ)
   let e := CategoryTheory.Sites.constantSheafFiberNatIso
     (D := ModuleCat.{u + 1} Λ) (J := X.smallEtaleTopology) (Scheme.pointSmallEtale s.hom)
   HomologicalComplex.Hom.isoOfComponents (fun n => e.app (N.obj.X n))

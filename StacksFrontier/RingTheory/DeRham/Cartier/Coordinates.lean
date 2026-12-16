@@ -160,8 +160,8 @@ include hb
 /-- `θⱼ(dt_l)` is `t_l` when `l = j` and `0` otherwise. -/
 theorem eulerField_D (j l : Fin n) :
     eulerField A t b j (D A B (t l)) = if l = j then t l else 0 := by
-  rw [← hb, eulerField, LinearMap.smul_apply, Module.Basis.coord_apply, Module.Basis.repr_self,
-    Finsupp.single_apply, smul_eq_mul]
+  rw [← hb, eulerField, LinearMap.smul_apply, Module.Basis.coord_apply,
+    Module.Basis.repr_self_apply, smul_eq_mul]
   split_ifs with h
   · subst h; simp
   · simp
@@ -470,7 +470,7 @@ omit hb in
 /-- `cartierRep` is additive. -/
 theorem cartierRep_add (i : ℕ) (ω ω' : ⋀[B]^i (Ω[B⁄A])) :
     cartierRep p A t b i (ω + ω') = cartierRep p A t b i ω + cartierRep p A t b i ω' := by
-  simp only [cartierRep, map_add, Finsupp.add_apply, add_pow_char, add_smul,
+  simp only [cartierRep, map_add, add_apply, add_pow_char, add_smul,
     Finset.sum_add_distrib]
 
 omit hb [CharP B p] in
@@ -605,7 +605,7 @@ theorem inverseCartier_bijective_of_isFrobeniusCoordinates (hF : IsFrobeniusCoor
           rw [hω', deRhamDifferential_cartierRep]
     refine (b.exteriorPower i).ext_elem fun s ↦ ?_
     have hc := repr_cartierRep p hb i ω s
-    rw [hzero, map_zero, Finsupp.zero_apply] at hc
+    rw [hzero, map_zero, zero_apply] at hc
     have hinj := hF.1 (a₁ := Pi.single (cartierExponent p s) ((b.exteriorPower i).repr ω s))
       (a₂ := 0) (by
         beta_reduce

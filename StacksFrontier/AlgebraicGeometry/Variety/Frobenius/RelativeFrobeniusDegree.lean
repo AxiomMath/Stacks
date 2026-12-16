@@ -125,6 +125,10 @@ theorem residueDegree_genericPoint_eq_degreeOver {Z T : Scheme.{u}} (h : Z ⟶ T
   exact (Algebra.finrank_eq_of_equiv_equiv (genericResidueEquivOfDominant h)
     (genericResidueEquiv Z) (residueFieldMap_comp_genericResidueEquivOfDominant h).symm).symm
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 0CCF.** For a variety `X` of dimension `d` over a field `k` of
 characteristic `p` whose Frobenius twist is reduced, the relative Frobenius of `X` has degree
 `p ^ d` over the twist. -/

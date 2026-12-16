@@ -75,7 +75,7 @@ theorem bijective_lift_of_bijective_of_linearEquiv (p : A →ₗ[Λ] L →ₗ[Λ
 
 end Algebra
 
-attribute [local instance] Sheaf.monoidalCategory moduleCat_hasLimitsOfSize
+attribute [local instance] Sheaf.monoidalCategory ModuleCat.hasLimitsOfSize
   etaleModules_AB5OfSize etaleModules_preservesFilteredColimits_forget
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight

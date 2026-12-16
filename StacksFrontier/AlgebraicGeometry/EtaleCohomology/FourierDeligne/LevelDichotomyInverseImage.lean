@@ -84,7 +84,7 @@ end Module
 
 section Sheaf
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {Λ : Type} [CommRing Λ] [Finite Λ]
 

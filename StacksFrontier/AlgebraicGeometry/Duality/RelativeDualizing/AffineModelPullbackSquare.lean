@@ -34,7 +34,6 @@ namespace Scheme.Modules
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
   AlgebraicGeometry.preservesFiniteColimits_modulesPullback
-  AlgebraicGeometry.pullback_additive
 
 /-- **The affine comparison square at two nested affine opens.** Let `f : X ⟶ Y` be a morphism of
 schemes, let `U` be an affine open of `Y` and `V` an affine open of `X` with `f(V) ⊆ U`. Pulling

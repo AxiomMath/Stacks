@@ -58,14 +58,6 @@ universe u
 
 namespace Stacks.SmoothAtClosedFibre
 
-/-- A ring homomorphism out of a ring which is a field is flat. -/
-theorem flat_of_isField_source {R T : Type u} [CommRing R] [CommRing T] (φ : R →+* T)
-    (hR : IsField R) : φ.Flat := by
-  let : Field R := hR.toField
-  rw [RingHom.Flat]
-  let : Algebra R T := φ.toAlgebra
-  infer_instance
-
 variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-- **The local ring of the fibre is the residue field at a weakly unramified point.** If the
@@ -161,7 +153,7 @@ theorem smoothAt_of_mem_genericPoints_of_formallySmooth_residueFieldMap
   have hSfield := isField_stalk_of_closure_mem_irreducibleComponents S (f x) hfx
   have hXfield := isField_stalk_of_closure_mem_irreducibleComponents X x hx
   refine smoothAt_of_flat_of_formallySmooth_residueFieldMap f x ?_ ?_ hres
-  · exact flat_of_isField_source (f.stalkMap x).hom hSfield
+  · exact RingHom.Flat.of_isField hSfield (f.stalkMap x).hom
   · rw [IsLocalRing.isField_iff_maximalIdeal_eq.mp hSfield,
       IsLocalRing.isField_iff_maximalIdeal_eq.mp hXfield, Ideal.map_bot]
 

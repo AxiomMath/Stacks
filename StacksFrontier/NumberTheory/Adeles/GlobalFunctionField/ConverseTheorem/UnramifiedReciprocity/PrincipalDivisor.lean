@@ -171,7 +171,7 @@ public theorem finsuppProd_sup_zero_principalDivisor {y : K} (hy : Transcendenta
   have hval : ∀ Q : HeightOneSpectrum B, Q.asIdeal ∈ p.primesOver B →
       (principalDivisor k K y ⊔ 0) (Place.ofHeightOneSpectrum Q) = Q.asIdeal.ramificationIdx A := by
     intro Q hQ
-    rw [Finsupp.sup_apply, Finsupp.coe_zero, Pi.zero_apply, principalDivisor_apply,
+    rw [Finsupp.sup_apply, FunLike.coe_zero, Pi.zero_apply, principalDivisor_apply,
       ord_ofHeightOneSpectrum_eq_ramificationIdx k hy Q hQ]
     exact max_eq_left (Int.natCast_nonneg _)
   rw [Finsupp.prod, ← finprod_mem_coe_finset]
@@ -194,7 +194,7 @@ public theorem finsuppProd_sup_zero_principalDivisor {y : K} (hy : Transcendenta
     exact (Ideal.ramificationIdx_pos (S := B) (q := Q.asIdeal) (R := A)).ne'
   · -- Every zero of `y` is the place of a prime above `(y)`.
     intro v hv
-    rw [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.sup_apply, Finsupp.coe_zero,
+    rw [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.sup_apply, FunLike.coe_zero,
       Pi.zero_apply, principalDivisor_apply] at hv
     exact exists_primesOver_of_ord_pos k hy v (by omega)
   · intro Q hQ
@@ -219,8 +219,8 @@ public theorem finsuppProd_principalDivisor {y : K} (hy : Transcendental k y)
   congr 1
   ext v
   rw [principalDivisor_inv k hy.ne_zero]
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.sup_apply, Finsupp.coe_neg, Pi.neg_apply,
-    Finsupp.coe_zero, Pi.zero_apply]
+  simp only [FunLike.coe_add, Pi.add_apply, Finsupp.sup_apply, FunLike.coe_neg, Pi.neg_apply,
+    FunLike.coe_zero, Pi.zero_apply]
   omega
 
 end GlobalFunctionField

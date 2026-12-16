@@ -137,7 +137,7 @@ theorem prop_homology_derivedLowerShriek_singleFunctor_of_shortExact {X Y : Sche
 
 end Triangle
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 

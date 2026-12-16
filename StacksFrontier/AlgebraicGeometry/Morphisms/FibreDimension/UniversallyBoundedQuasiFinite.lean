@@ -85,13 +85,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-! ### An auxiliary fact -/
-
-/-- A compact scheme stays compact after passing to the source of a quasi-compact morphism. -/
-private theorem compactSpace_of_quasiCompact {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
-    [CompactSpace Y] : CompactSpace X :=
-  ⟨by simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
-
 /-! ### The algebraic chart bound -/
 
 /-- A base change of a module spanned by `n` elements is spanned by `n` elements, hence finite of

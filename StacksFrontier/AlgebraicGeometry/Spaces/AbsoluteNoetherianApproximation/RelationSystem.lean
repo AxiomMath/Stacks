@@ -366,7 +366,7 @@ theorem contains_pushout (j : J) : B.Contains (pushout (G.ιs j) (G.δs j)) := b
     · exact ⟨⟨true⟩, y, rfl⟩
     · exact ⟨⟨false⟩, y, rfl⟩
   refine (Scheme.size_le_of_iSup_eq_top U hcov).trans_lt (max_lt ?_ ?_)
-  · exact (Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff
+  · exact (Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff
   · refine (ciSup_le' fun i =>
       ?_).trans_lt (max_lt (G.V.obj j).left.property (G.P.obj j).left.property)
     rcases i with ⟨_ | _⟩

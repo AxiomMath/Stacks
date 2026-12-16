@@ -383,7 +383,7 @@ public theorem isCoherentAdicSystem_transferSystem {X : Scheme.{u}} [IsNoetheria
       calc I.ideal U ^ (transferIndex a n + 1) ≤ I.ideal U ^ transferIndex a n :=
             Ideal.pow_le_pow_right (Nat.le_succ _)
         _ = (I.ideal U ^ a) ^ (n + 1) := by dsimp only [transferIndex]; rw [pow_mul]
-        _ ≤ J.ideal U ^ (n + 1) := pow_le_pow_left' (hpow U) (n + 1)
+        _ ≤ J.ideal U ^ (n + 1) := pow_le_pow_left (hpow U) (n + 1)
     have hqc : (F.obj (op (transferIndex a (n + 1)))).IsQuasicoherent :=
       hF.isQuasicoherent (transferIndex a (n + 1))
     have hiso : IsIso (idealPowerQuotientMap J J (n + 1) (n + 1) le_rfl
@@ -453,7 +453,7 @@ public def transferCompositeIsoData [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ 
     calc J.ideal U ^ (transferIndex b n + 1) ≤ J.ideal U ^ transferIndex b n :=
           Ideal.pow_le_pow_right (Nat.le_succ _)
       _ = (J.ideal U ^ b) ^ (n + 1) := by dsimp only [transferIndex]; rw [pow_mul]
-      _ ≤ I.ideal U ^ (n + 1) := pow_le_pow_left' (hJI U) (n + 1)
+      _ ≤ I.ideal U ^ (n + 1) := pow_le_pow_left (hJI U) (n + 1)
   have hqc : (F.obj (op (transferIndex a (transferIndex b n)))).IsQuasicoherent :=
     hF.isQuasicoherent _
   have hiso : IsIso (idealPowerQuotientMap I I (n + 1) (n + 1) le_rfl

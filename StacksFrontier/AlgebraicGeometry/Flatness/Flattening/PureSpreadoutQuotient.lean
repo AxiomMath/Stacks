@@ -456,9 +456,9 @@ theorem nonempty_pureSpreadout_baseChange_quotient
     Algebra.FinitePresentation.baseChange _
   have _fpC : Algebra.FinitePresentation (A₁ ⧸ I)
       (((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁) :=
-    Algebra.FinitePresentation.of_isLocalization_away (A₁ ⧸ I) ((A₁ ⧸ I) ⊗[X.A] X.B)
+    Algebra.FinitePresentation.of_isLocalizationAway (R := A₁ ⧸ I) (S := (A₁ ⧸ I) ⊗[X.A] X.B)
+      (S' := ((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁)
       (algebraMap X.B ((A₁ ⧸ I) ⊗[X.A] X.B) s')
-      (((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁)
   have _smC : Small.{u₁} (((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁) :=
     Stacks.Flatness.small_of_algebra_finitePresentation (A₁ ⧸ I) _
   have _fpM := Stacks.Flatness.finitePresentation_tensorProduct X.B

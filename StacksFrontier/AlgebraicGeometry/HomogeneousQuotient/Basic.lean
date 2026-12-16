@@ -76,7 +76,7 @@ theorem surjective_gradedAddHom_quotientMk (i : ι) :
   exact ⟨⟨a, ha⟩, Subtype.ext hay⟩
 
 /-- The kernel of the graded quotient map is the ideal one quotiented by. -/
-theorem ker_quotientMk : RingHom.ker (quotientMk 𝒜 I) = I.toIdeal := Ideal.mk_ker
+theorem ker_quotientMk : RingHom.ker (quotientMk 𝒜 I).toRingHom = I.toIdeal := Ideal.mk_ker
 
 /-- Pulling a homogeneous ideal of `A ⧸ I` back along the graded quotient map is, on underlying
 ideals, the ordinary `Ideal.comap`. -/

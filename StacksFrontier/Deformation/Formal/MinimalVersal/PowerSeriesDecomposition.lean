@@ -349,17 +349,17 @@ maximal ideal again has kernel in the square of the maximal ideal. -/
 private theorem ker_adicTruncation_map_le_maximalIdeal_sq
     {S R : CompleteLocalAlgCat.{u, v, w} Λ k} (φ : S ⟶ R)
     (hφ : Function.Surjective φ.hom)
-    (hker : RingHom.ker φ.hom ≤ maximalIdeal S ^ 2)
+    (hker : RingHom.ker (φ.hom : S →+* R) ≤ maximalIdeal S ^ 2)
     (n : ℕ) (hn : 1 ≤ n) :
-    RingHom.ker (artinianToComplete.map (AdicTruncation.map φ n)).hom ≤
+    RingHom.ker (RingHomClass.toRingHom (artinianToComplete.map (AdicTruncation.map φ n)).hom) ≤
       maximalIdeal (artinianToComplete.obj (AdicTruncation.obj S n)) ^ 2 := by
   let π : S ⟶ artinianToComplete.obj (AdicTruncation.obj S n) := quotientProjection S n
   have : IsLocalHom φ.hom.toRingHom := φ.isLocal
   have : IsLocalHom π.hom.toRingHom := π.isLocal
-  have hsq : (maximalIdeal R ^ 2).comap φ.hom = maximalIdeal S ^ 2 := by
+  have hsq : (maximalIdeal R ^ 2).comap (φ.hom : S →+* R) = maximalIdeal S ^ 2 := by
     rw [← map_maximalIdeal_of_surjective φ.hom.toRingHom hφ, ← Ideal.map_pow]
-    change Ideal.comap φ.hom (Ideal.map φ.hom (maximalIdeal S ^ 2)) = _
-    rw [Ideal.comap_map_of_surjective' φ.hom hφ, sup_eq_left.mpr hker]
+    change Ideal.comap (φ.hom : S →+* R) (Ideal.map (φ.hom : S →+* R) (maximalIdeal S ^ 2)) = _
+    rw [Ideal.comap_map_of_surjective' (φ.hom : S →+* R) hφ, sup_eq_left.mpr hker]
   intro b hb
   obtain ⟨s, rfl⟩ := (Ideal.Quotient.mk_surjective : Function.Surjective π.hom) b
   have hs : φ.hom s ∈ maximalIdeal R ^ (n + 1) :=
@@ -378,7 +378,7 @@ is surjective on cotangent spaces, and the truncated maximal ideal is nilpotent.
 private theorem adicTruncation_map_injective_of_lift
     {S R : CompleteLocalAlgCat.{u, v, w} Λ k} (φ : S ⟶ R)
     (hφ : Function.Surjective φ.hom)
-    (hker : RingHom.ker φ.hom ≤ maximalIdeal S ^ 2)
+    (hker : RingHom.ker (φ.hom : S →+* R) ≤ maximalIdeal S ^ 2)
     (n : ℕ) (hn : 1 ≤ n)
     (t : R ⟶ artinianToComplete.obj (AdicTruncation.obj S n))
     (ht : t ≫ artinianToComplete.map (AdicTruncation.map φ n) = quotientProjection R n) :
@@ -458,7 +458,8 @@ private theorem adicTruncation_map_bijective_of_isVersal
     (hp : IsCofiberedInGroupoids p) (ξ : FormalObject p) (hξ : IsVersal hp ξ)
     (d : SmallestDescent ξ) {r : ℕ} (φ : mvPowerSeriesObject d.object.base r ⟶ ξ.base)
     (hsurj : Function.Surjective φ.hom)
-    (hker : RingHom.ker φ.hom ≤ maximalIdeal (mvPowerSeriesObject d.object.base r) ^ 2)
+    (hker : RingHom.ker (φ.hom : mvPowerSeriesObject d.object.base r →+* ξ.base) ≤
+      maximalIdeal (mvPowerSeriesObject d.object.base r) ^ 2)
     (hφ : mvPowerSeriesCoeffMap d.object.base r ≫ φ = d.inclusion.base)
     (n : ℕ) (hn : 1 ≤ n) : Function.Bijective (AdicTruncation.map φ n).hom := by
   obtain ⟨t, ht⟩ := exists_artinian_base_lift hp ξ hξ d.inclusion

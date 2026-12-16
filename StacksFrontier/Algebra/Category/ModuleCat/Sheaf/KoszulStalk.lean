@@ -793,7 +793,7 @@ theorem toStalk_injective (n : ℕ) (x : X) : Function.Injective (toStalk X E b 
   have hgerm : ∀ t, germRing X U hx ((wedgeBasis (X.presheaf.obj (op U)) r n).repr y' t) = 0 := by
     intro t
     have h1 := congrArg (fun z => (wedgeBasis (X.presheaf.obj (op W)) r n).repr z t) hzero
-    simp only [extBase_repr, map_zero, Finsupp.coe_zero, Pi.zero_apply] at h1
+    simp only [extBase_repr, map_zero, FunLike.coe_zero, Pi.zero_apply] at h1
     rw [← X.presheaf.germ_res_apply (homOfLE hle) x hxW
       ((wedgeBasis (X.presheaf.obj (op U)) r n).repr y' t)]
     rw [show X.presheaf.map (homOfLE hle).op

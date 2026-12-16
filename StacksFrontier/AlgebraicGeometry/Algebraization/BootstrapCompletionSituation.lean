@@ -151,7 +151,7 @@ private theorem comap_eq_maximalIdeal_iff {R : Type u} [CommRing R] [IsNoetheria
     (Ideal.map_le_iff_le_comap.mpr h.ge)).symm, ?_⟩
   rintro rfl
   exact ((maximalIdeal.isMaximal R).eq_of_le
-    (Ideal.comap_isPrime f ((maximalIdeal R).map f)).ne_top Ideal.le_comap_map).symm
+    (Ideal.comap_isPrime ((maximalIdeal R).map f) f).ne_top Ideal.le_comap_map).symm
 
 /-- **Stacks Project, Tag 0EFV (G), local case.** The completion of a bootstrap situation over a
 local ring whose locus is the closed point has the closed point of the completed ring as its

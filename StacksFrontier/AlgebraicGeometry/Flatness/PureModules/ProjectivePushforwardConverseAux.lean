@@ -86,12 +86,6 @@ namespace AlgebraicGeometry
 
 /-! ### Sections of a direct image -/
 
-/-- The ring map restricting scalars from an open to its tautological preimage is the one the
-direct image uses. -/
-theorem appLE_preimage_self {Y T : Scheme.{u}} (q : Y ⟶ T) (V : T.Opens) :
-    q.appLE V (q ⁻¹ᵁ V) le_rfl = q.app V := by
-  simp [Scheme.Hom.appLE]
-
 /-- Sections of a direct image over an open are the sections of the module over the preimage of
 that open, with scalars restricted along the morphism. Hence one is projective exactly when the
 other is. -/
@@ -110,7 +104,7 @@ theorem projective_sections_appLE_iff_app {Y T : Scheme.{u}} (q : Y ⟶ T) (G : 
      Module.Projective Γ(T, V) Γ(G, q ⁻¹ᵁ V)) ↔
       (letI : Module Γ(T, V) Γ(G, q ⁻¹ᵁ V) := Module.compHom Γ(G, q ⁻¹ᵁ V) (q.app V).hom
        Module.Projective Γ(T, V) Γ(G, q ⁻¹ᵁ V)) := by
-  rw [appLE_preimage_self]
+  rw [Scheme.Hom.appLE_eq_app]
 
 /-- On an affine base, projectivity of the global sections of a quasi-coherent module over an
 affine morphism makes its direct image locally projective. -/

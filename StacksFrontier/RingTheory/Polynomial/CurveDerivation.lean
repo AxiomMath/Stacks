@@ -48,9 +48,9 @@ theorem coeff_derivX (g : R[X][Y]) (j : ℕ) : (derivX g).coeff j = derivative (
   rw [derivX, finsetSum_coeff]
   simp only [coeff_monomial_apply]
   by_cases hj : j ∈ g.support
-  · rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right hb) (fun h => absurd hj h),
+  · rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right hb.symm) (fun h => absurd hj h),
       ite_eq_left rfl]
-  · rw [Finset.sum_eq_zero fun b hb => ite_eq_right fun h => hj (by rw [← h]; exact hb)]
+  · rw [Finset.sum_eq_zero fun b hb => ite_eq_right fun h => hj (by rw [h]; exact hb)]
     rw [notMem_support_iff.mp hj, derivative_zero]
 
 /-- `∂_X` is additive. -/

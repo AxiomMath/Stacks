@@ -144,7 +144,7 @@ theorem residueToΩ_residue_algebraMap (i : ι) (r : R i) :
     rw [← Ideal.ResidueField.map_algebraMap (maximalIdeal (R i)) (maximalIdeal (Rsh i))
       (algebraMap (R i) (Rsh i)) (maximalIdeal_comap (algebraMap (R i) (Rsh i))).symm r]
     exact RingHom.congr_fun (H i).residueFieldEquiv_comp _
-  simp only [residueToΩ, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+  simp only [residueToΩ, RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
     residueFieldEquivIdeal_residue]
   rw [← h1, RingEquiv.symm_apply_apply]
   rfl
@@ -188,7 +188,7 @@ def residueMap {i j : ι} (hij : i ≤ j) : ResidueField (Rsh i) →+* ResidueFi
 theorem residueToΩ_residueMap {i j : ι} (hij : i ≤ j) (y : ResidueField (Rsh i)) :
     residueToΩ H j (residueMap f hf hω H hij y) = residueToΩ H i y := by
   simp only [residueToΩ, residueMap, RingHom.coe_comp, Function.comp_apply,
-    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply, RingEquiv.symm_apply_apply]
+    RingHom.coe_coe, RingEquiv.apply_symm_apply, RingEquiv.symm_apply_apply]
   rfl
 
 /-- The residue square of Stacks 04GU for `residueMap`. -/

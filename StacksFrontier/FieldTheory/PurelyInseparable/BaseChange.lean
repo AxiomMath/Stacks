@@ -823,7 +823,7 @@ private lemma ker_productMap_eq_nilradical (k K E F : Type*) [Field k] [Field K]
     [Field F] [Algebra k K] [Algebra k E] [Algebra K E] [IsScalarTower k K E] [Algebra k F]
     [Algebra F E] [IsScalarTower k F E] [Module.Finite k F] [IsPurelyInseparable k F] :
     RingHom.ker (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k F E)
-        (IsScalarTower.toAlgHom k K E)) = nilradical (F ⊗[k] K) := by
+        (IsScalarTower.toAlgHom k K E) : F ⊗[k] K →+* E) = nilradical (F ⊗[k] K) := by
   set f := Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k F E)
     (IsScalarTower.toAlgHom k K E) with hf
   obtain ⟨q, _⟩ := ExpChar.exists k
@@ -833,9 +833,10 @@ private lemma ker_productMap_eq_nilradical (k K E F : Type*) [Field k] [Field K]
     expChar_of_injective_algebraMap (.of_comp (hcomp ▸ (algebraMap k E).injective)) q
   refine le_antisymm (fun x hx => ?_) fun x hx =>
     RingHom.mem_ker.2 ((mem_nilradical.mp hx).map f).eq_zero
+  rw [RingHom.mem_ker, RingHom.coe_coe] at hx
   obtain ⟨c, hc⟩ := exists_pow_eq_one_tmul k F K q x
   have h3 : f ((1 : F) ⊗ₜ[k] c) = 0 := by
-    rw [← hc, map_pow, RingHom.mem_ker.mp hx, zero_pow (pow_ne_zero _ (expChar_pos k q).ne')]
+    rw [← hc, map_pow, hx, zero_pow (pow_ne_zero _ (expChar_pos k q).ne')]
   have h4 : c = 0 := (algebraMap K E).injective (by simpa [hf] using h3)
   exact mem_nilradical.2 ⟨_, by rw [hc, h4, TensorProduct.tmul_zero]⟩
 
@@ -931,8 +932,8 @@ public theorem solution (k K Ω : Type*) [Field k] [Field K] [Field Ω] [Algebra
       IntermediateField.adjoin K (k' : Set ↥K') = ⊤ ∧
       Function.Surjective (Algebra.TensorProduct.productMap
         (IsScalarTower.toAlgHom k ↥k' ↥K') (IsScalarTower.toAlgHom k K ↥K')) ∧
-      RingHom.ker (Algebra.TensorProduct.productMap
-        (IsScalarTower.toAlgHom k ↥k' ↥K') (IsScalarTower.toAlgHom k K ↥K')) =
+      RingHom.ker (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k ↥k' ↥K')
+          (IsScalarTower.toAlgHom k K ↥K') : ↥k' ⊗[k] K →+* ↥K') =
         nilradical (↥k' ⊗[k] K) := by
   obtain ⟨K₁, k₁, _, _, _, _, _⟩ :=
     exists_isPurelyInseparable_and_isSeparablyGenerated_of_essFiniteType k K Ω
@@ -988,8 +989,8 @@ public theorem exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFi
       IntermediateField.adjoin K (k' : Set ↥K') = ⊤ ∧
       Function.Surjective (Algebra.TensorProduct.productMap
         (IsScalarTower.toAlgHom k ↥k' ↥K') (IsScalarTower.toAlgHom k K ↥K')) ∧
-      RingHom.ker (Algebra.TensorProduct.productMap
-        (IsScalarTower.toAlgHom k ↥k' ↥K') (IsScalarTower.toAlgHom k K ↥K')) =
+      RingHom.ker (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k ↥k' ↥K')
+          (IsScalarTower.toAlgHom k K ↥K') : ↥k' ⊗[k] K →+* ↥K') =
         nilradical (↥k' ⊗[k] K) := by apply Stacks.FieldTheory.SeparableBaseChange.solution
 
 end

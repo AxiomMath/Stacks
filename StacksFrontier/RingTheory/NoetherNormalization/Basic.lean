@@ -132,7 +132,7 @@ theorem noether_normalization_global
   let renE := MvPolynomial.renameEquiv k (Fintype.equivFin ι)
   let F : MvPolynomial (Fin n) k →ₐ[k] T := f.comp renE.symm.toAlgHom
   have hF : Function.Surjective F := hf.comp renE.symm.surjective
-  let I : Ideal (MvPolynomial (Fin n) k) := RingHom.ker F
+  let I : Ideal (MvPolynomial (Fin n) k) := RingHom.ker (F : MvPolynomial (Fin n) k →+* T)
   let e : (MvPolynomial (Fin n) k ⧸ I) ≃ₐ[k] T := Ideal.quotientKerAlgEquivOfSurjective hF
   have hI : I ≠ ⊤ := by
     intro h
@@ -557,7 +557,7 @@ theorem tilted_degree_pos {n : ℕ} (e : Fin (n + 1) → ℕ) (ν : Fin (n + 1) 
     (he : ∀ i, 1 ≤ e i) (hν : ν ≠ 0) :
     0 < ∑ i, e i * ν i := by
   obtain ⟨j, hj⟩ := Finsupp.ne_iff.mp hν
-  simp only [Finsupp.coe_zero, Pi.zero_apply] at hj
+  simp only [zero_apply] at hj
   calc 0 < 1 := Nat.one_pos
     _ ≤ e j * ν j := Nat.one_le_iff_ne_zero.mpr
         (Nat.mul_ne_zero (Nat.one_le_iff_ne_zero.mp (he j)) hj)
@@ -676,7 +676,7 @@ theorem exists_natDegree_leadingCoeff_subst_of_injOn
       rw [MvPolynomial.coeff_C]
       by_cases hν : ν = 0
       · simp [hν]
-      · rw [ite_eq_right (Ne.symm hν)]
+      · rw [ite_eq_right hν]
         by_contra hc
         exact hν (hcon ν (MvPolynomial.mem_support_iff.mpr hc))
     have hpos : 0 < D ν₀ := tilted_degree_pos e ν₀ he1 hν₀_ne

@@ -165,7 +165,7 @@ theorem mk₀_comp_eq_of_sub_eq_zero {V W K P T : C} (c : V ⟶ W) (g₁ : W ⟶
     (Ext.mk₀ d₁).comp ξ' (zero_add i) = (Ext.mk₀ d₂).comp ζ (zero_add i) := by
   subst hd₁
   subst hd₂
-  rw [mk₀_comp_sub, sub_eq_zero, mk₀_comp_mk₀_comp, mk₀_comp_mk₀_comp] at h
+  rw [mk₀_comp_sub, sub_eq_zero, Ext.mk₀_comp_mk₀_assoc, Ext.mk₀_comp_mk₀_assoc] at h
   exact h
 
 /-- **An equality of pullbacks, pulled further back along `l`, exhibits the left side as coming
@@ -178,7 +178,7 @@ theorem mk₀_comp_eq_mk₀_comp_of_eq {V₀ V K P Q T : C} (l : V₀ ⟶ V) (g�
     (h : (Ext.mk₀ g₁).comp ξ' (zero_add i) = (Ext.mk₀ g₂).comp ζ (zero_add i)) :
     (Ext.mk₀ (l ≫ g₁)).comp ξ' (zero_add i) =
       (Ext.mk₀ f).comp ((Ext.mk₀ r).comp ζ (zero_add i)) (zero_add i) := by
-  rw [← mk₀_comp_mk₀_comp, h, mk₀_comp_mk₀_comp, mk₀_comp_mk₀_comp, hfac]
+  rw [← Ext.mk₀_comp_mk₀_assoc, h, Ext.mk₀_comp_mk₀_assoc, Ext.mk₀_comp_mk₀_assoc, hfac]
 
 end Abstract
 
@@ -209,8 +209,8 @@ theorem mapExactFunctor_sub_eq_zero (R : C ⥤ D) [R.Additive] [PreservesFiniteL
         Ext.mapExactFunctor R ((Ext.mk₀ g₂).comp ζ (zero_add i)) :=
     map_sub (R.mapExtAddHom W T i) _ _
   rw [hsub, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀, hξ', Ext.mapExactFunctor_comp,
-    Ext.mapExactFunctor_mk₀, hζ, mk₀_comp_mk₀_comp (R.map g₁) (R.map k) θ,
-    mk₀_comp_mk₀_comp (R.map g₂) (R.map c) θ, ← R.map_comp, ← R.map_comp, hcomm, sub_self]
+    Ext.mapExactFunctor_mk₀, hζ, Ext.mk₀_comp_mk₀_assoc (R.map g₁) (R.map k) θ,
+    Ext.mk₀_comp_mk₀_assoc (R.map g₂) (R.map c) θ, ← R.map_comp, ← R.map_comp, hcomm, sub_self]
 
 end AbstractRestrict
 

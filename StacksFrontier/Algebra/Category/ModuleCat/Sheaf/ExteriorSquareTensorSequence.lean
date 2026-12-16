@@ -313,7 +313,7 @@ theorem tensorTwoCoord_commBilin_basis (b : Module.Basis κ R M) (i j k l : κ) 
       (if k = i then 1 else 0) * (if l = j then 1 else 0) -
         (if l = i then 1 else 0) * (if k = j then 1 else 0) := by
   rw [tensorTwoCoord_commBilin]
-  simp [Module.Basis.coord_apply, Finsupp.single_apply]
+  simp only [Module.Basis.coord_apply, Module.Basis.repr_self_apply]
 
 /-- The antisymmetriser carries the basis wedge of `⋀²(M)` indexed by a two-element subset `s` to
 the commutator of the two basis vectors indexed by `s`, taken in increasing order. -/

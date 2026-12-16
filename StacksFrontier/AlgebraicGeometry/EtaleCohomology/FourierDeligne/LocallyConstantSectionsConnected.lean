@@ -60,7 +60,7 @@ theorem hasSheafify_over_etaleModules_locallyConstantSections (X : Scheme.{u})
 
 attribute [local instance] hasSheafify_over_etaleModules_locallyConstantSections
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **A section of a locally constant sheaf over a connected étale `X`-scheme vanishing on a
 nonempty étale neighbourhood vanishes.** For `G` locally constant on `X_étale`, `V` an étale
 `X`-scheme with connected underlying space and `g : W ⟶ V` with `W` nonempty, restriction along

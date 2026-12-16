@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import StacksFrontier.AlgebraicGeometry.MoreMorphisms.Weighting.FlatLength
 public import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Fiber
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Etale.FiberMaximalIdeal
@@ -77,14 +78,6 @@ namespace AlgebraicGeometry
 
 variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 
-/-- Every fibre of an étale morphism is étale over the residue field of its image: the fibre
-map is the second projection of a pullback of `j`, and étale morphisms are stable under base
-change. -/
-private theorem etale_fiberToSpecResidueField (s : X) :
-    Etale (j.fiberToSpecResidueField s) := by
-  dsimp only [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
-  infer_instance
-
 /-- **Stacks 0GL4.** The canonical weighting of Stacks 0F3D, for an étale morphism of schemes,
 takes the value `1` at every point of the source.
 
@@ -105,13 +98,13 @@ theorem flatQuasiFiniteWeight_eq_one_of_etale (u : U) :
   have hlen : Module.length (U.presheaf.stalk u)
       ((U.presheaf.stalk u) ⧸ Ideal.map (j.stalkMap u).hom
         (maximalIdeal (X.presheaf.stalk (j u)))) = 1 := by
-    rw [map_maximalIdeal_eq_of_etale_fibers j (etale_fiberToSpecResidueField j) u]
+    rw [map_maximalIdeal_eq_of_etale_fibers j (fun _ => inferInstance) u]
     have : IsSimpleModule (U.presheaf.stalk u)
         ((U.presheaf.stalk u) ⧸ maximalIdeal (U.presheaf.stalk u)) :=
       isSimpleModule_iff_isCoatom.mpr
         (Ideal.isMaximal_def.mp (maximalIdeal.isMaximal (U.presheaf.stalk u)))
     exact Module.length_eq_one _ _
-  have := isSeparable_residueField_of_etale_fibers j (etale_fiberToSpecResidueField j) u
+  have := isSeparable_residueField_of_etale_fibers j (fun _ => inferInstance) u
   change ((Module.length (U.presheaf.stalk u)
       ((U.presheaf.stalk u) ⧸ Ideal.map (j.stalkMap u).hom
         (maximalIdeal (X.presheaf.stalk (j u))))).toNat : ℤ) *

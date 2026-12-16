@@ -83,7 +83,7 @@ theorem coe_eq_monomial {n : ℕ} {f : reesAlgebra I} (hf : f ∈ reesGrading I 
   rw [coeff_monomial_apply]
   split_ifs with h
   · rw [h]
-  · exact hf i fun e => h e.symm
+  · exact hf i h
 
 /-- The `R`-linear map sending `r ∈ Iⁿ` to the degree-`n` element `monomial n r` of the Rees
 algebra. It is an isomorphism onto the degree-`n` part; see `reesGradingEquivPow`. -/

@@ -144,7 +144,6 @@ lemma underlyingAbHomologyIso_hom_naturality {C D : CochainComplex (TopModuleCat
         (underlyingAbHomologyIso.{u, r, w} Λ D n).hom =
       (underlyingAbHomologyIso.{u, r, w} Λ C n).hom ≫
         (underlyingAb.{u, r, max u w} Λ).map (HomologicalComplex.homologyMap φ n) := by
-  have := additive_uliftFunctor.{max (u + 1) r, max u w}
   let F₁ := forget₂ (TopModuleCat.{max u w} Λ) (ModuleCat.{max u w} Λ)
   let F₂ := forget₂ (ModuleCat.{max u w} Λ) AddCommGrpCat.{max u w}
   let F₃ := AddCommGrpCat.uliftFunctor.{max (u + 1) r, max u w}

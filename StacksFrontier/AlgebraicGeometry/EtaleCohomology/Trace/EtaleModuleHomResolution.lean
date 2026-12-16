@@ -33,7 +33,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {A : Type} [CommRing A] {R : Type} [Ring R] [Algebra A R]
 

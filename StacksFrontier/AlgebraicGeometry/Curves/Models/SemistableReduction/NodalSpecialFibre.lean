@@ -288,8 +288,7 @@ theorem isOrdinaryDoublePoint_of_not_smoothAt (K : Type u) [Field K] [IsAlgClose
   refine isOrdinaryDoublePoint_of_isGorenstein K Y y (h y fun hreg => hy ?_)
   let : Algebra K (Y.residueField y) :=
     ((Scheme.ΓSpecIso (.of K)).inv ≫ (Y ↘ Spec (.of K)).appTop ≫ Y.Γevaluation y).hom.toAlgebra
-  exact (smoothAt_iff_isRegularLocalRing_stalk (Y ↘ Spec (.of K)) y
-    (Algebra.isTranscendentalSeparable_of_perfectField K _)).2 hreg
+  exact (smoothAt_iff_isRegularLocalRing_stalk (Y ↘ Spec (.of K)) y inferInstance).2 hreg
 
 end Stacks.Curves
 
@@ -314,7 +313,7 @@ theorem eq_specMap_algebraMap_fraction_or_residue (t : Spec (.of S.R)) :
     change Ideal.comap (algebraMap S.R S.k) (IsLocalRing.maximalIdeal S.k) = _
     rw [IsLocalRing.maximalIdeal_eq_bot, ← RingHom.ker_eq_comap_bot]
     have : algebraMap S.R S.k =
-        S.residueEquiv.toRingEquiv.toRingHom.comp (IsLocalRing.residue S.R) := by
+        (S.residueEquiv.toRingEquiv : _ →+* S.k).comp (IsLocalRing.residue S.R) := by
       ext r
       exact (S.residueEquiv.commutes r).symm
     rw [this, RingHom.ker_equiv_comp, IsLocalRing.ker_residue]

@@ -89,6 +89,7 @@ theorem surjective_zpow_id_left_of_etale [AlgebraicGeometry.IsAbelianVariety k A
     Surjective ((𝟙 A : A ⟶ A) ^ d).left := by
   obtain ⟨hflat, -, hfp⟩ := Etale.iff_flat_and_formallyUnramified.mp h
   have := isProper_zpow_id_left A d
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   exact ⟨Set.range_eq_univ.mp <| IsClopen.eq_univ
     ⟨(Scheme.Hom.isClosedMap _).isClosed_range, (Scheme.Hom.isOpenMap _).isOpen_range⟩
     (Set.range_nonempty _)⟩

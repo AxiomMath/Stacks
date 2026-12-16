@@ -43,7 +43,7 @@ universe u v
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- A closed immersion followed by a morphism locally of finite type is locally of finite type
 (stated for instance search, which times out finding it on the composites below). -/

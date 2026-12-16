@@ -101,12 +101,6 @@ theorem quasicoherentPullbackMap_comp_eq_comp_of_hom_eq {W V V' U : BigFppfOver 
     hom_eq_of_eq_quasicoherentPullbackCompIso τ c c' y e N t σ hσ]
   exact H
 
-/-- The underlying morphism of a morphism of a full subcategory built from a morphism `φ` of the
-ambient category is `φ`. -/
-theorem fullSubcategory_homMk_hom {C : Type*} [Category C] {P : ObjectProperty C}
-    {A B : P.FullSubcategory} (φ : A.obj ⟶ B.obj) : (ObjectProperty.homMk φ).hom = φ :=
-  rfl
-
 /-- **The contraction, the transport and a map out of the pullback along the composite, read in
 two spellings**: `c^*(t^*M) ≅ (c ≫ t)^*M = g^*M ⟶ N` is heterogeneously equal to the same
 composite for heterogeneously equal leaves `t`, `g`, `M`, `θ` over equal schemes `P₁ = P₂`. -/
@@ -254,7 +248,7 @@ theorem chartSchemeTheta_hom_heq (d : ℤ) {T : BigFppfOver s.site s.base s.cont
               f.hom))).algebra.piece d) ≫
         (ofUnitalHom s f L ψ).chartTheta x hx d) := by
   unfold chartSchemeTheta
-  rw [fullSubcategory_homMk_hom]
+  rw [ObjectProperty.homMk_hom]
   refine pullbackComp_hom_app_comp_pullbackCongr_hom_app_comp_heq _ _ _ _ _ ?_ ?_ ?_ ?_ ?_ ?_
   · rfl
   · exact HEq.rfl

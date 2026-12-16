@@ -169,11 +169,6 @@ private lemma liftCls_cls {M : Type*} [AddCommGroup M] (s : Set (FreeAddCommGrou
   change FreeAddCommGroup.lift f (FreeAddCommGroup.of x) = f x
   simp
 
-/-- The value of `FreeAddCommGroup.lift f` on a generator. -/
-private lemma lift_of {M : Type*} [AddCommGroup M] (f : X → M) (x : X) :
-    FreeAddCommGroup.lift f (FreeAddCommGroup.of x) = f x := by
-  simp
-
 end Quot
 
 /-! ### The zeroth `K`-group of an abelian category -/
@@ -632,7 +627,7 @@ private noncomputable def ofK0 :
     Pretriangulated.K0 (DerivedCategory.Bounded A) →+ KZero A :=
   liftCls _ (fun X => eulerChar X.obj) (by
     rintro x ⟨T, hT, rfl⟩
-    simp only [map_sub, lift_of]
+    simp only [map_sub, FreeAddCommGroup.lift_apply_of]
     obtain ⟨a, b, hab, H₁, H₂, H₃⟩ :=
       exists_interval_isZero_Hobj T.obj₁.property T.obj₂.property T.obj₃.property
     rw [eulerChar_eq_sum _ a b H₂, eulerChar_eq_sum _ a b H₁, eulerChar_eq_sum _ a b H₃,
@@ -832,7 +827,7 @@ private noncomputable def ofK0B :
     Pretriangulated.K0 (Db B).FullSubcategory →+ KZero B.FullSubcategory :=
   liftCls _ (fun X => eulerCharB B X) (by
     rintro x ⟨T, hT, rfl⟩
-    simp only [map_sub, lift_of]
+    simp only [map_sub, FreeAddCommGroup.lift_apply_of]
     obtain ⟨a, b, hab, H₁, H₂, H₃⟩ :=
       exists_interval_isZero_Hobj T.obj₁.property.1 T.obj₂.property.1 T.obj₃.property.1
     rw [eulerCharB_eq_sum B _ a b H₂, eulerCharB_eq_sum B _ a b H₁, eulerCharB_eq_sum B _ a b H₃,

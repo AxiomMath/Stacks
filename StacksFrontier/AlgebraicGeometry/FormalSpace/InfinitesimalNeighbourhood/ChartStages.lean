@@ -195,7 +195,8 @@ theorem mem_range_powStage_of_eq_of_isAffine
         let e := (Scheme.ΓSpecIso (.of A')).commRingCatIsoToRingEquiv
         have h1 : Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom (a' ^ (k + 1)) =
             (Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1) := by
-          change Ideal.comap e _ = (Ideal.comap e _) ^ (k + 1)
+          change Ideal.comap (RingHomClass.toRingHom e) _ =
+            (Ideal.comap (RingHomClass.toRingHom e) _) ^ (k + 1)
           rw [← Ideal.map_symm, ← Ideal.map_symm, Ideal.map_pow]
         rw [← h1]
         exact hξ

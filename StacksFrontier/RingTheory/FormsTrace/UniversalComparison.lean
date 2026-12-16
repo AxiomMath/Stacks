@@ -129,8 +129,7 @@ def changeMatrix (e e' : Module.Basis (Fin d) A B) (he : e 0 = 1) (he' : e' 0 = 
   ⟨⟨e.toMatrix e', e'.toMatrix e, e.toMatrix_mul_toMatrix_flip e',
       e'.toMatrix_mul_toMatrix_flip e⟩, fun k => by
     change e.toMatrix e' k 0 = _
-    rw [Module.Basis.toMatrix_apply, he', ← he, e.repr_self, Finsupp.single_apply]
-    exact if_congr eq_comm rfl rfl⟩
+    rw [Module.Basis.toMatrix_apply, he', ← he, e.repr_self, Finsupp.single_apply]⟩
 
 /-- The entries of the change of basis matrix are the coordinates of `e'` in `e`. -/
 theorem changeMatrix_apply (e e' : Module.Basis (Fin d) A B) (he : e 0 = 1) (he' : e' 0 = 1)
@@ -190,9 +189,8 @@ theorem carrierLift_apply (ψ : R →+* A) (m : FiniteFreeAlgebra R d)
   refine Carrier.ext fun j => ?_
   refine (carrierCongr_apply h _ j).trans ((Carrier.mapRingHom_apply ψ m x j).trans ?_)
   change ψ (x j) = b.repr (∑ k, ψ (x k) • b k) j
-  simp only [map_sum, map_smul, b.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  simp only [map_sum, map_smul, b.repr_self, sum_apply, smul_apply, Finsupp.single_apply,
+    smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- `Stacks.FormsTrace.carrierLift` is semilinear along `ψ`. -/
 theorem carrierLift_algebraMap (ψ : R →+* A) (m : FiniteFreeAlgebra R d)

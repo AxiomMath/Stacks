@@ -343,11 +343,6 @@ theorem thetaInt_congr {n m : ℤ} (h : m = n) :
     ((tensorPowModuleCongr_hom (AlgebraicGeometry.Proj.degreeOpen 𝒮 d).toScheme
       (twist 𝒮 d (d : ℤ)) rfl).trans (eqToHom_refl _ _)) (eqToHom_refl _ _)
 
-/-- Re-associating a composite whose first factor splits. -/
-private theorem comp_assoc_left {D : Type*} [Category D] {A E B F : D} (u : A ⟶ E) (v : E ⟶ B)
-    (f : B ⟶ F) : (u ≫ v) ≫ f = u ≫ v ≫ f :=
-  Category.assoc u v f
-
 /-- **Multiplicativity of the integer comparison family in the bidegree `(n, 0)`**, for an
 arbitrary integer `n`: the addition law of the tensor powers at `(n, 0)` followed by the
 comparison in the degree `n + 0` is the comparisons in the degrees `n` and `0` on the two
@@ -366,7 +361,7 @@ theorem thetaInt_mul_zero (n : ℤ) :
   refine Eq.trans (congrArg (fun z ↦ (tensorPowModuleAddIso
       (AlgebraicGeometry.Proj.degreeOpen 𝒮 d).toScheme (twist 𝒮 d (d : ℤ)) n 0).hom ≫ z)
     (thetaInt_congr 𝒮 d (show n + 0 = n from by omega))) ?_
-  refine Eq.trans (comp_assoc_left _ _ _).symm ?_
+  refine Eq.trans (Category.assoc _ _ _).symm ?_
   exact Stacks.AlgebraicGeometry.ThetaMul.tensorHom_unit_square
     (tensorPowModuleZeroIso (AlgebraicGeometry.Proj.degreeOpen 𝒮 d).toScheme
       (twist 𝒮 d (d : ℤ))).hom

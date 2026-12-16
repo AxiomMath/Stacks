@@ -109,7 +109,7 @@ lemma smul_mem_coordinateSubmodule {m j : ℕ} {f : PowerSeries k} (hf : (X : Po
     {x : ℕ →₀ PowerSeries k} (hx : ∀ n ∈ x.support, n * m ≤ j) :
     f • x ∈ coordinateSubmodule k m := by
   intro n
-  rw [Finsupp.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
   by_cases hxn : x n = 0
   · simp [hxn]
   · exact dvd_mul_of_dvd_left ((pow_dvd_pow _ (hx n (by simpa))).trans hf) _
@@ -196,7 +196,7 @@ theorem not_exists_forall_pow_X_smul_mem {m : ℕ} (hm : 1 ≤ m) :
       (X : PowerSeries k) ^ j • x ∈ coordinateSubmodule k m := by
   rintro ⟨j, hj⟩
   have h := hj (Finsupp.single (j + 1) 1) (j + 1)
-  rw [Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
+  rw [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
   exact not_pow_X_dvd_pow_X k (by nlinarith) h
 
 /-- The uniform condition fails for an arbitrary open ideal of `k[[t]]`, not just for the basic

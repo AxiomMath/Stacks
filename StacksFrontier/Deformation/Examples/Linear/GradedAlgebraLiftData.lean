@@ -97,7 +97,8 @@ variable {X : ProjectiveGradedAlgebra.{u, w, w, m} Λ k}
 surjective base morphism. -/
 private theorem surjective_and_hom_map_eq_zero_iff :
     Function.Surjective H.map ∧ ∀ y : X.carrier,
-      H.map y = 0 ↔ y ∈ RingHom.ker H.base.hom • (⊤ : Submodule (↑X.base) X.carrier) := by
+      H.map y = 0 ↔ y ∈ RingHom.ker (RingHomClass.toRingHom H.base.hom) •
+        (⊤ : Submodule (↑X.base) X.carrier) := by
   let : Algebra (↑X.base) (↑(specialFiber (Λ := Λ) P grading).base) := H.base.hom.toAlgebra
   let : Module (↑X.base) (specialFiber (Λ := Λ) P grading).carrier :=
     Module.compHom (specialFiber (Λ := Λ) P grading).carrier H.base.hom.toRingHom
@@ -118,7 +119,8 @@ theorem surjective_hom_map : Function.Surjective H.map :=
 morphism. This is the hypothesis `hπker` of `Ideal.exists_addMonoidHom_tmul_smul` and of the
 lifting results built on it. -/
 theorem hom_map_eq_zero_iff (y : X.carrier) :
-    H.map y = 0 ↔ y ∈ RingHom.ker H.base.hom • (⊤ : Submodule (↑X.base) X.carrier) :=
+    H.map y = 0 ↔ y ∈ RingHom.ker (RingHomClass.toRingHom H.base.hom) •
+      (⊤ : Submodule (↑X.base) X.carrier) :=
   (surjective_and_hom_map_eq_zero_iff grading H).2 y
 
 end ProjectiveGradedAlgebra

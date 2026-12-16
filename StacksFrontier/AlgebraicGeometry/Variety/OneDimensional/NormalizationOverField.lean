@@ -101,6 +101,7 @@ field. -/
 public instance isVariety_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (.of k)) [IsVariety k p] :
     IsVariety k (normalizationOverField k p ≫ p) := by
+  have := ‹IsVariety k p›.toIsIntegral
   let hX := finite_irreducibleComponents_of_locallyOfFiniteType k p
   have hbir : IsBirational (normalizationOverField k p) :=
     Scheme.isBirational_normalization X hX
@@ -124,7 +125,7 @@ public instance isVariety_normalizationOverField (k : Type u) [Field k] {X : Sch
     exact isIrreducible_singleton.closure
   let : IsIntegral (normalizationSchemeOverField k p) :=
     isIntegral_of_irreducibleSpace_of_isReduced _
-  exact {}
+  exact { toIsIntegral := this }
 
 /-- The normalization of a proper scheme over a field is proper over that field.
 

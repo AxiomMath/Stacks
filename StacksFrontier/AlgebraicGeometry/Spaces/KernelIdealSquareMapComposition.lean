@@ -64,7 +64,7 @@ quasi-coherence.
 ## Implementation notes
 
 Every step is term mode and every reassociation is a generic lemma instantiated —
-`CategoryTheory.map_comp_app_comp_of_naturality` and `CategoryTheory.comp_comp_eq_comp_of` of
+Mathlib's `CategoryTheory.NatTrans.naturality_assoc`, `CategoryTheory.comp_comp_eq_comp_of` of
 `StacksFrontier/AlgebraicGeometry/Spaces/KernelIdealSquareMap.lean`,
 `Stacks.CategoryTheory.map_square` and `Stacks.CategoryTheory.eq_comp_of_comp_mono`. That is
 forced: `AlgebraicGeometry.Space.Modules` and `SheafOfModules` of the structure ring sheaf are
@@ -104,8 +104,7 @@ theorem modulePullbackCompIso_inv_app_naturality_comp (g₁ : X₁ ⟶ X₂) (g�
         (modulePullbackCompIso B S hS g₁ g₂).inv.app N ≫ r =
       (modulePullbackCompIso B S hS g₁ g₂).inv.app M ≫
         (modulePullback B S hS g₁).map ((modulePullback B S hS g₂).map c) ≫ r :=
-  CategoryTheory.map_comp_app_comp_of_naturality
-    (modulePullbackCompIso B S hS g₁ g₂).inv c r
+  NatTrans.naturality_assoc (modulePullbackCompIso B S hS g₁ g₂).inv c r
 
 /-- **The lower two factors of the claimed composite, read inside the structure sheaf.**  The
 inverse image along `g₁` of the map of the lower square, followed by the map of the upper square

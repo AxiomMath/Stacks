@@ -107,7 +107,7 @@ public theorem contains_specInt (B : BigFppfSite.{u}) : B.Contains specInt.{u} :
 public theorem contains_specFTwo (B : BigFppfSite.{u}) : B.Contains specFTwo.{u} := by
   rw [BigFppfSite.Contains, specFTwo, Scheme.size_Spec]
   refine max_lt B.aleph0_lt_cutoff (lt_trans ?_ B.aleph0_lt_cutoff)
-  exact Cardinal.lt_aleph0_of_finite _
+  exact Cardinal.mk_lt_aleph0 _
 
 /-- The reduction `ℤ → 𝔽₂`, between the universe-lifted rings. -/
 public def intToFTwo : CommRingCat.of (ULift.{u} ℤ) ⟶ CommRingCat.of (ULift.{u} (ZMod 2)) :=

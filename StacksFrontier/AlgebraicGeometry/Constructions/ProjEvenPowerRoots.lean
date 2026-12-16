@@ -227,8 +227,8 @@ theorem reducedExp_add_single (m : Vars →₀ ℕ) (i : Vars) (e : ℕ) (Δ : V
   have hrest : ∑ x ∈ s.erase i, reducedPiece x ((m + Finsupp.single i e) x) =
       ∑ x ∈ s.erase i, reducedPiece x (m x) := by
     refine Finset.sum_congr rfl fun x hx => ?_
-    rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (Finset.ne_of_mem_erase hx), add_zero]
-  rw [hrest, Finsupp.add_apply, Finsupp.single_eq_same, h]
+    rw [add_apply, Finsupp.single_eq_of_ne (Finset.ne_of_mem_erase hx), add_zero]
+  rw [hrest, add_apply, Finsupp.single_eq_same, h]
   abel
 
 /-- Multiplying a monomial by `U^e` multiplies its reduced monomial by `U^e`. -/
@@ -454,7 +454,7 @@ theorem finite_weight_eq (n : ℕ) :
   have hwi : weight i ≤ n := hd ▸ Finsupp.le_weight_of_ne_zero' weight hi
   have hdi : d i ≤ n := hd ▸ Finsupp.le_weight weight (weight_ne_zero i) d
   have hn : 1 ≤ n := le_trans (Nat.one_le_iff_ne_zero.mpr (weight_ne_zero i)) hwi
-  rw [Finsupp.finsetSum_apply, Finset.sum_eq_single i]
+  rw [sum_apply, Finset.sum_eq_single i]
   · simpa using hdi
   · intro b _ hb
     exact Finsupp.single_eq_of_ne hb.symm

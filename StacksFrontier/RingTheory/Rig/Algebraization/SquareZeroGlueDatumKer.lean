@@ -55,7 +55,7 @@ include hN in
 /-- **The kernel of `T → S` is `N T`.** -/
 theorem ker_prS [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
     (hflat : ∀ i, Module.Flat R (Localization.Away (algebraMap R H (f i)))) :
-    RingHom.ker D.prS.toRingHom =
+    RingHom.ker (D.prS : D.TT →+* S) =
       N.map (algebraMap R D.TT) := by
   have hNS0 : ∀ n ∈ N, algebraMap R S n = 0 := fun n hn ↦ by
     simpa [hNS] using Ideal.mem_map_of_mem (algebraMap R S) hn
@@ -120,8 +120,7 @@ theorem ker_prS [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
     exact mulT0_mem N _ z'
   · rw [Ideal.map_le_iff_le_comap]
     intro n hn
-    simp only [Ideal.mem_comap, RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      AlgHom.commutes]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes]
     exact hNS0 n hn
 
 end Rig.SquareZeroLift.GlueDatum

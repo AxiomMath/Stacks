@@ -471,7 +471,7 @@ private lemma sum_single_apply_support {ι : Type*} {N N' : Type*} [Zero N] [Add
     ∑ j ∈ c.support, (Finsupp.single j (g (c j))) i = g (c i) := by
   classical
   simp only [Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hi
   · rfl
   · simp only [Finsupp.notMem_support_iff.mp hi, hg]
@@ -487,7 +487,7 @@ private lemma pullbackCoefficients_naturality {X Y : Scheme.{u}}
   obtain ⟨c, rfl⟩ := exists_pullbackSection_sum f F b x
   rw [pullbackCoefficients_sum]
   simp only [Finsupp.sum, map_sum, map_smul, pullbackSection_naturality,
-    Finsupp.finsetSum_apply]
+    sum_apply]
   exact (Finset.sum_congr rfl fun j _ ↦ congrArg (fun z : ι →₀ Γ(H, ⊤) ↦ z i)
     (pullbackCoefficients_basis_section f H b j ((appΓ k) (c j)))).trans
       (sum_single_apply_support c (appΓ k) (map_zero _) i)
@@ -505,7 +505,7 @@ private lemma pullbackCoefficients_smul_mem_span {X Y : Scheme.{u}}
   change pullbackCoefficients f F b (r • x) i ∈ Submodule.span Γ(Y, ⊤) (Set.range c)
   rw [hx]
   simp only [Finsupp.sum, Finset.smul_sum, smul_smul, map_sum,
-    Finsupp.finsetSum_apply, pullbackCoefficients_smul_section]
+    sum_apply, pullbackCoefficients_smul_section]
   exact Submodule.sum_mem _ (fun j _ ↦
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
 
@@ -969,18 +969,18 @@ private lemma descent_coefficients_coassoc_mem_span {S : Scheme.{u}}
   have h' := congrArg (fun x ↦ e x j) h
   have hleft : e (c.sum (fun i n ↦ p.appTop (b i) • pullbackSection q _ (ρ n))) j =
       ρ (c j) := by
-    simp only [Finsupp.sum, map_sum, he, Finsupp.finsetSum_apply]
+    simp only [Finsupp.sum, map_sum, he, sum_apply]
     exact sum_single_apply_support c ρ (by simp only [ρ, map_zero]) j
   change e (c.sum (fun i n ↦ p.appTop (b i) • pullbackSection q _ (ρ n))) j = _ at h'
   rw [hleft] at h'
   have hright : ρ (c j) = c.sum (fun i n ↦ b'.repr (G.comp.left.appTop (b i)) j •
       pullbackSection G.source.left M.module n) := by
     rw [h']
-    simp only [Finsupp.sum, map_sum, Finsupp.finsetSum_apply]
+    simp only [Finsupp.sum, map_sum, sum_apply]
     exact Finset.sum_congr rfl fun i _ ↦ pullbackCoefficients_smul_section q _ b' _ _ j
   change d (ρ (c j)) k ∈ Submodule.span Γ(G.objects.left, ⊤) (Set.range c)
   rw [hright]
-  simp only [Finsupp.sum, map_sum, Finsupp.finsetSum_apply, d,
+  simp only [Finsupp.sum, map_sum, sum_apply, d,
     pullbackCoefficients_smul_section]
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
@@ -1180,7 +1180,7 @@ private lemma coefficient_stable_sup {A : Type u} {N : Type v} {ι : Type w}
     ∀ n ∈ P ⊔ Q, ∀ i, c n i ∈ P ⊔ Q := by
   intro n hn i
   obtain ⟨p, hp, q, hq, rfl⟩ := Submodule.mem_sup.mp hn
-  simp only [map_add, Finsupp.add_apply]
+  simp only [map_add, add_apply]
   exact (P ⊔ Q).add_mem (Submodule.mem_sup_left (hP p hp i)) (Submodule.mem_sup_right (hQ q hq i))
 
 private lemma affineSubmodule_stable {S : Scheme.{u}}

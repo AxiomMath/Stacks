@@ -110,6 +110,28 @@ lemma ringPullbackIdOfEq_self (X : Scheme.{u})
   simp only [ringPullbackIdOfEq]
   exact Iso.refl_trans _
 
+/-- The associativity pentagon of `AlgebraicGeometry.Scheme.ringPullbackCompOfEq` at the
+canonical composites, where every comparison is `SheafOfModules.pullbackComp` and the pentagon is
+`CategoryTheory.Adjunction.leftAdjointCompIso_assoc`, the comparisons of pushforwards being
+identities. This is `AlgebraicGeometry.frobeniusColimitPullbackCompOfEq_assoc_rfl` at arbitrary
+sheaves of rings. -/
+private lemma ringPullbackCompOfEq_assoc_rfl (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
+    {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
+    {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
+    {RZ : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u}}
+    {RW : Sheaf (Opens.grothendieckTopology (W : TopCat)) RingCat.{u}}
+    (a : RW ⟶ (h.ringSheafPushforward).obj RZ) (b : RZ ⟶ (g.ringSheafPushforward).obj RY)
+    (c : RY ⟶ (f.ringSheafPushforward).obj RX) :
+    Functor.isoWhiskerLeft (SheafOfModules.pullback.{u} a)
+          (ringPullbackCompOfEq f g b c _ rfl) ≪≫
+        ringPullbackCompOfEq (f ≫ g) h a (b ≫ (g.ringSheafPushforward).map c) _ rfl =
+      (Functor.associator _ _ _).symm ≪≫
+        Functor.isoWhiskerRight (ringPullbackCompOfEq g h a b _ rfl)
+            (SheafOfModules.pullback.{u} c) ≪≫
+          ringPullbackCompOfEq f (g ≫ h) (a ≫ (h.ringSheafPushforward).map b) c _ rfl := by
+  simp only [ringPullbackCompOfEq_self]
+  exact Adjunction.leftAdjointCompIso_assoc _ _ _ _ _ _ _ _ _ _ (by ext; rfl)
+
 /-- The associativity pentagon of `AlgebraicGeometry.Scheme.ringPullbackCompOfEq`. -/
 lemma ringPullbackCompOfEq_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
     {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
@@ -135,8 +157,7 @@ lemma ringPullbackCompOfEq_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
   subst hab
   subst hbc
   subst hd
-  simp only [ringPullbackCompOfEq_self]
-  exact SheafOfModules.pullback_assoc.{u} a b c
+  exact ringPullbackCompOfEq_assoc_rfl f g h a b c
 
 /-- The left unit coherence of `AlgebraicGeometry.Scheme.ringPullbackCompOfEq`. -/
 lemma ringPullbackIdOfEq_comp (f : X ⟶ Y)
@@ -156,7 +177,7 @@ lemma ringPullbackIdOfEq_comp (f : X ⟶ Y)
   rw [ringPullbackIdOfEq_self]
   refine (Iso.trans_refl _).trans ?_
   exact (ringPullbackCompOfEq_self f (𝟙 Y) _ b).trans
-    (SheafOfModules.pullback_id_comp.{u} b)
+    (Adjunction.leftAdjointCompIso_id_comp _ _ _ _ (by ext; rfl))
 
 /-- The right unit coherence of `AlgebraicGeometry.Scheme.ringPullbackCompOfEq`. -/
 lemma ringPullbackCompOfEq_id (f : X ⟶ Y)
@@ -176,7 +197,7 @@ lemma ringPullbackCompOfEq_id (f : X ⟶ Y)
   rw [ringPullbackIdOfEq_self]
   refine (Iso.trans_refl _).trans ?_
   exact (ringPullbackCompOfEq_self (𝟙 X) f a _).trans
-    (SheafOfModules.pullback_comp_id.{u} a)
+    (Adjunction.leftAdjointCompIso_comp_id _ _ _ _ (by ext; rfl))
 
 end Scheme
 

@@ -227,10 +227,12 @@ add_to_stacks 01KC "(1) and (2)" AlgebraicGeometry.universallyClosed_eq_universa
 Where a Mathlib declaration is more general than the tag, the note says how the tag is the
 special case.
 
-Not recorded here: Tag 01KR. Mathlib states that `X ×_T Y ⟶ X ×_S Y` is an immersion
+Tag 01KR is registered in `StacksFrontier/AlgebraicGeometry/Morphisms/MapDescImmersion.lean`, on
+Mathlib's statements that `X ×_T Y ⟶ X ×_S Y` is an immersion
 (`AlgebraicGeometry.IsImmersion.instMapDescScheme`) and a closed immersion when `T ⟶ S` is
-separated (`AlgebraicGeometry.IsSeparated.instIsClosedImmersionMapDescScheme`), but no
-declaration states that it is quasi-compact when `T ⟶ S` is quasi-separated. -/
+separated (`AlgebraicGeometry.IsSeparated.instIsClosedImmersionMapDescScheme`). Mathlib has no
+statement that it is quasi-compact when `T ⟶ S` is quasi-separated; that part is proved in the
+same file. -/
 
 add_to_stacks 01L3 CategoryTheory.Limits.pullback.isIso_diagonal_iff
 add_to_stacks 01L4 AlgebraicGeometry.IsSeparated.isSeparated_of_mono

@@ -181,7 +181,7 @@ theorem exists_sum_fSharpInverseImage_of_mem_definingIdealAt (g : X ⟶ Y)
   obtain ⟨n, c, j, hsum⟩ := Submodule.mem_span_set'.1 hx
   choose y hy hyj using fun i => (j i).property
   refine ⟨n, c, y, fun p => Ideal.mem_map_of_mem _ (hy p), hsum.symm.trans ?_⟩
-  exact Finset.sum_congr rfl fun p _ => by rw [← hyj p, smul_eq_mul]; rfl
+  exact Finset.sum_congr rfl fun p _ => by rw [← hyj p, smul_eq_mul]
 
 open Deformation.ToposThickening.ReductionPresentation in
 /-- Strictness on one étale chart of `X` lying over an étale chart of `Y`, both affine. -/

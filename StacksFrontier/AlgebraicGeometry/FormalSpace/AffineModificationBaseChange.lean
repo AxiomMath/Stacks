@@ -100,7 +100,8 @@ theorem bijective_quotientMap_pow_of_bijective_adicCompletionMap (hI : I.FG)
   · rw [injective_iff_map_eq_zero]
     intro a ha
     obtain ⟨x, rfl⟩ := AdicCompletion.surjective_evalₐ I n a
-    have hx : ψ x ∈ RingHom.ker (AdicCompletion.evalₐ (I.map φ) n).toRingHom :=
+    have hx : ψ x ∈ RingHom.ker (AdicCompletion.evalₐ (I.map φ) n :
+        AdicCompletion (I.map φ) R →+* R ⧸ I.map φ ^ n) :=
       RingHom.mem_ker.mpr ((hev x).trans ha)
     rw [AdicCompletion.ker_evalₐ_eq_map_pow (I.map φ) (hI.map φ) n, ← Ideal.map_pow,
       Ideal.map_map, ← adicCompletionMap_comp_algebraMap φ I (I.map φ) le_rfl,

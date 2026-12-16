@@ -103,7 +103,7 @@ theorem chartPush_selfChart
         (selfChart B S hS V)))
   have hring : chartComparisonRingMap B S hS
         ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ (selfChart B S hS V) =
-      SheafOfModules.comparisonComp
+      SheafOfModules.pushforwardCompHom
         (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
           (chartScheme (selfChart B S hS V))
           (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩

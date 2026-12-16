@@ -84,7 +84,7 @@ theorem geometricGenus_le_genus_of_irreducible
   set Y := pullback (C := Scheme.{u}) g a
   set p := pullback.snd g a
   have hintY : IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
-  have hvar : IsVariety (AlgebraicClosure k) p := {}
+  have hvar : IsVariety (AlgebraicClosure k) p := { toIsIntegral := hintY }
   have hdimXn : topologicalKrullDim (normalizationSchemeOverField (AlgebraicClosure k) p
       : Type u) = 1 :=
     (topologicalKrullDim_normalizationSchemeOverField (AlgebraicClosure k) p).trans hdim

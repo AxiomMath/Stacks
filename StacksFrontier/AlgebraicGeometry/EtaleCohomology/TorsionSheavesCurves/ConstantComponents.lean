@@ -310,7 +310,8 @@ theorem constantZModAb_of_smoothCurve {ℓ : ℕ} (hℓ : ℓ.Prime)
     · have : IsFinite (V.ι ≫ pY) := isFinite_of_finiteType_of_dimension_zero k _ hz
       exact of_isFinite _ _
     · have h1 := topologicalKrullDim_eq_one_of_ne_zero h0 hdimV hz
-      have : IsCurve k (V.ι ≫ pY) := { topologicalKrullDim_eq_one := h1 }
+      have : IsCurve k (V.ι ≫ pY) :=
+        { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := h1 }
       have : Smooth (V.ι ≫ pY) := smooth_of_isRegular_of_perfectField k _
         (isRegular_of_isNormal_of_topologicalKrullDim_le_one _ hdimV)
       exact hsm _ _

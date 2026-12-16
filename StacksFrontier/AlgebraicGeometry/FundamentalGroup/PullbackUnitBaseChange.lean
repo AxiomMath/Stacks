@@ -89,11 +89,6 @@ public def pushforwardUnitTrans (g : Z ⟶ S) (h : Z' ⟶ Z) (a : Z' ⟶ S)
 private theorem pullbackCongr_rfl_inv_app {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules) :
     (Scheme.Modules.pullbackCongr (rfl : f = f)).inv.app M = 𝟙 _ := rfl
 
-private theorem pushforwardCongr_rfl_hom_app {X Y : Scheme.{u}} (f : X ⟶ Y) (M : X.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : f = f)).hom.app M = 𝟙 _ := by
-  ext U
-  simp
-
 private theorem pullbackObjFactorIso_rfl_inv (g : Z ⟶ S) (h : Z' ⟶ Z) (M : S.Modules) :
     (Stacks.Algebraization.pullbackObjFactorIso M h (rfl : h ≫ g = h ≫ g)).inv =
       (Scheme.Modules.pullbackComp h g).inv.app M := by
@@ -156,7 +151,8 @@ private theorem pushforwardUnitTrans_rfl (g : Z ⟶ S) (h : Z' ⟶ Z) :
       (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) ≫ ·)
     ((congrArg ((Scheme.Modules.pushforwardComp h g).hom.app
         (SheafOfModules.unit Z'.ringCatSheaf) ≫ ·)
-      (pushforwardCongr_rfl_hom_app (h ≫ g) (SheafOfModules.unit Z'.ringCatSheaf))).trans
+      (NatTrans.congr_app (congrArg Iso.hom (Scheme.Modules.pushforwardCongr_refl (h ≫ g)))
+        (SheafOfModules.unit Z'.ringCatSheaf))).trans
       (Category.comp_id _))
 
 /-- The adjunct of `h^* φ` followed by the identification `h^* 𝒪_Z ≅ 𝒪_{Z'}` is `φ` followed by

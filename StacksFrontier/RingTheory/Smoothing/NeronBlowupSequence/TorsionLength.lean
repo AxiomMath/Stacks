@@ -712,7 +712,7 @@ private lemma exists_kernel_division_of_mem_pow
     ∃ g' ∈ RingHom.ker φ, j g = π ^ n * g' := by
   have hmap : Ideal.map j (J ^ n) ≤ Ideal.span {π ^ n} := by
     rw [Ideal.map_pow, ← Ideal.span_singleton_pow]
-    exact pow_le_pow_left' hJ n
+    exact pow_le_pow_left hJ n
   obtain ⟨g', he⟩ := Ideal.mem_span_singleton.mp (hmap (Ideal.mem_map_of_mem j hg))
   refine ⟨g', ?_, he⟩
   change φ g' = 0
@@ -777,7 +777,8 @@ private lemma exists_surjective_affineBlowup_map_kernel_division
     exact isRegular_algebraMap_of_isTorsionFree hπ
   have hmapI : Ideal.map (algebraMap P P') (RingHom.ker f.toRingHom) ≤
       Ideal.span {algebraMap R P' π} := by
-    apply le_trans (Ideal.map_mono ?_) (map_ideal_le_span_affineBlowup (pA.comap f) _)
+    apply le_trans (Ideal.map_mono ?_)
+      (map_ideal_le_span_affineBlowup (pA.comap (f : P →+* A)) _)
     intro x hx
     change f x ∈ pA
     rw [show f x = 0 from hx]

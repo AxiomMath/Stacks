@@ -401,7 +401,7 @@ theorem exists_residueHom :
     (RingHom.quotientKerEquivOfSurjective (f.stalkMap_surjective z)).symm.toRingHom,
     fun c => ?_⟩
   simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingHom.quotientKerEquivOfSurjective_symm_apply]
+    RingHom.coe_coe, RingHom.quotientKerEquivOfSurjective_symm_apply]
   exact Ideal.Quotient.factor_mk hJm c
 
 /-- Scalars of `X` act on the cotangent module of the coborder kernel through the coborder. -/

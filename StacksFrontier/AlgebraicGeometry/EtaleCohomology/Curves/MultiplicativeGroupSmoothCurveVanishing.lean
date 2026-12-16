@@ -68,6 +68,10 @@ namespace Stacks.EtaleCohomology
 attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 03RK.** Let `X` be a smooth curve over an algebraically closed field
 `k`, let `η = Spec k(X)` be its generic point and `j : η ⟶ X` the inclusion. Then
 

@@ -552,6 +552,7 @@ private theorem surjective_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
   have := isLocallyNoetherian_left A
   have : IsNoetherian A.left := {}
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   surjective_of_isFinite_of_topologicalKrullDim_le _
     (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
 
@@ -575,6 +576,7 @@ theorem flat_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
   intro x
   have := isRegularLocalRing_stalk_of_smooth_over_field A.hom x
   have := isRegularLocalRing_stalk_of_smooth_over_field A.hom (((𝟙 A : A ⟶ A) ^ d).left x)
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   exact flat_stalkMap_of_quasiFiniteAt _ x (Scheme.Hom.quasiFiniteAt _ x)
     (ringKrullDim_stalk_eq_of_locallyQuasiFinite _ hS x)
 
@@ -592,6 +594,7 @@ underlying scheme is nonempty and of finite dimension, being proper over a field
 theorem topologicalKrullDim_eq_abelianVarietyDimension [AlgebraicGeometry.IsAbelianVariety k A] :
     topologicalKrullDim A.left = (abelianVarietyDimension A : WithBot ℕ∞) := by
   have htop := topologicalKrullDim_ne_top_of_isProper k A.hom
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hbot : topologicalKrullDim A.left ≠ ⊥ := fun h =>
     (not_isEmpty_of_nonempty A.left) ((topologicalKrullDim_eq_bot_iff_isEmpty _).mp h)
   obtain ⟨m, hm⟩ := WithBot.ne_bot_iff_exists.mp hbot
@@ -608,6 +611,10 @@ private theorem selfIntersectionNumber_congr_structure {X : Scheme.{u}} {p p' : 
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] :
     selfIntersectionNumber k p (𝟙 X) d hd M = selfIntersectionNumber k p' (𝟙 X) d hd M := by
   subst h; rfl
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- **The degree of multiplication by a nonzero integer `d` on an abelian variety is
 `|d| ^ (2 dim A)`**, granted the theorem of the cube for `A`. For the symmetric ample module `N`,

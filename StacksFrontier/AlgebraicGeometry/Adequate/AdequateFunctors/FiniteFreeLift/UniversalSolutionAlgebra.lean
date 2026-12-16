@@ -89,12 +89,12 @@ lemma laurentTensorCoefficientsLarge_weightedConstant {A : Type u} {B : Type v}
       rw [laurentTensorCoefficientsLarge_tmul]
       rw [mul_comm (LaurentPolynomial.T k) (LaurentPolynomial.C b)]
       have hc : (LaurentPolynomial.C b * LaurentPolynomial.T k).coeff j =
-          if k = j then b else 0 := by
+          if j = k then b else 0 := by
         rw [← LaurentPolynomial.single_eq_C_mul_T]
         change (Finsupp.single k b) j = _
         simp only [Finsupp.single_apply]
       rw [hc]
-      by_cases hkj : k = j <;> simp [hkj]
+      by_cases hjk : j = k <;> simp [hjk]
   | add y y' hy hy' =>
       simp only [map_add, smul_add, hy, hy', Finsupp.single_add]
 

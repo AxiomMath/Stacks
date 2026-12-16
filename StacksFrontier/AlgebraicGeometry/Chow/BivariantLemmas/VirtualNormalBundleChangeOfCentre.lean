@@ -506,7 +506,7 @@ theorem conormalDegreeOneIncl_mem_normalConeChartZeroSectionIdeal (U : X.affineO
   have hmem :
       z ∈ (HomogeneousIdeal.irrelevant (AssociatedGraded.grading (iY.ker.ideal U))).toIdeal :=
     Stacks.ExternalGrading.of_mem_irrelevant one_ne_zero _
-  have hy := Ideal.mem_map_of_mem (conormalGradedSectionsEquiv iY U) hmem
+  have hy := (Ideal.apply_mem_of_equiv_iff (f := conormalGradedSectionsEquiv iY U)).mpr hmem
   change (conormalEquivInfinityChartFibre (iY.ker.ideal U)).trans
     (exceptionalChartSectionsEquiv iY U) z ∈ _ at hy
   rw [RingEquiv.trans_apply, e1, hz] at hy

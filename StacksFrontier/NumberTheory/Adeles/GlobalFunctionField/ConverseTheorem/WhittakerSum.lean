@@ -510,7 +510,7 @@ public theorem sum_erase_singleAdele_eq_neg_one {v : Place K} {q : ℕ} {π : v.
       rw [singleAdele_apply_self, sub_self]
       exact (w.ball _).zero_mem
     · change b w - singleAdele v (b v) w ∈ _
-      rw [singleAdele_apply_ne hw, sub_zero, Finsupp.coe_sub, Pi.sub_apply,
+      rw [singleAdele_apply_ne hw, sub_zero, FunLike.coe_sub, Pi.sub_apply,
         Finsupp.single_eq_of_ne hw, sub_zero]
       exact hb w
   have hbv : b v * (y : AdeleRing K) v ∈ v.integers := by

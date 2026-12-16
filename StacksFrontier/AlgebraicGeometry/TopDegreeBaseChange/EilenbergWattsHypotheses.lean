@@ -143,15 +143,6 @@ end General
 
 /-! ### The two topological hypotheses of Tag 01FF, for a scheme -/
 
-/-- **A scheme has a basis of quasi-compact opens**, namely its affine opens; that is, it is a
-`PrespectralSpace`. -/
-theorem hasBasisOfCompactOpens_scheme (X : Scheme.{u}) : PrespectralSpace (X : Type u) := by
-  refine PrespectralSpace.of_isTopologicalBasis
-    (B := (fun U : Opens (X : Type u) => (U : Set X)) ''
-      {U : Opens (X : Type u) | IsAffineOpen U}) X.isBasis_affineOpens ?_
-  rintro U ⟨V, hV, rfl⟩
-  exact hV.isCompact
-
 /-- **On a quasi-separated space two quasi-compact opens meet in a quasi-compact open.** This is
 the definition of `QuasiSeparatedSpace`, read as hypothesis (H2) of [Stacks, Tag 0069]. -/
 theorem interCompactOpenIsCompact_scheme (X : Scheme.{u}) [QuasiSeparatedSpace (X : Type u)] :
@@ -167,7 +158,7 @@ theorem preservesColimitsOfShape_discrete_rightDerived_moduleGlobalSections (X :
     PreservesColimitsOfShape (Discrete J) ((moduleGlobalSections X).rightDerived q) := by
   have h1 : PreservesColimitsOfShape (Discrete J) (Hfunctor X.ringCatSheaf ⊤ q) :=
     Stacks.Cohomology.DirectSum.preservesColimitsOfShape_discrete_Hfunctor X.ringCatSheaf
-      (hasBasisOfCompactOpens_scheme X) (interCompactOpenIsCompact_scheme X) ⊤
+      inferInstance (interCompactOpenIsCompact_scheme X) ⊤
       (by simpa using CompactSpace.isCompact_univ) q J
   have h2 : PreservesColimitsOfShape (Discrete J)
       ((moduleGlobalSections X).rightDerived q ⋙

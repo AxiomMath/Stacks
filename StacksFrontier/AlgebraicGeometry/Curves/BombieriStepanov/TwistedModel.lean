@@ -252,6 +252,7 @@ omit [IsLocallyNoetherian M] [IsIntegral M] in
 other possibility in dimension one, is maximal. -/
 private theorem isClosed_singleton_curvePlace [IsCurve F p] (P₀ : CurvePlace M) :
     IsClosed ({P₀.val} : Set M) := by
+  have := (‹IsCurve F p›).toIsVariety.toIsIntegral
   refine Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint M
     (IsCurve.topologicalKrullDim_eq_one p) fun h => ?_
   have hmax : IsMax (genericPoint M) := fun y _ => genericPoint_specializes y

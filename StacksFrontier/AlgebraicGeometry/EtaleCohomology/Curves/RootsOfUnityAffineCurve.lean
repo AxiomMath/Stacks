@@ -542,6 +542,7 @@ theorem etaleCohomology_rootsOfUnity_affineSmoothCurve (hn : IsUnit (n : k))
       Nonempty (Sheaf.H (kummerSmallEtale B X hX n).X₁ 1 ≃+
         (Fin (2 * genus fbar + r - 1) → ZMod n)) ∧
       ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₁ q) := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   refine ⟨baseRootsToEtaleH0_bijective_of_isIntegral B k X hX f n
       (Nat.pos_of_ne_zero (ne_zero_of_isUnit_natCast k n hn)),
     nonempty_etaleH1RootsOfUnityAddEquivZModPow k X f B hX n hn fbar j r hunits htors hrank,

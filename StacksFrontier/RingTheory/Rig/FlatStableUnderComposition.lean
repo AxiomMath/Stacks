@@ -114,7 +114,7 @@ theorem evalₐ_adicCompletionCongrOfEq {R : Type*} [CommRing R]
       Ideal.quotientMap (J ^ n) (RingEquiv.refl R).toRingHom
         (Ideal.map_le_iff_le_comap.mp (by
           rw [Ideal.map_pow]
-          exact pow_le_pow_left' (by simpa using h.le) n))
+          exact pow_le_pow_left (by simpa using h.le) n))
         (AdicCompletion.evalₐ I n x) :=
   adicCompletionMap_evalₐ (RingEquiv.refl R).toRingHom I J (by simpa using h.le) n x
 

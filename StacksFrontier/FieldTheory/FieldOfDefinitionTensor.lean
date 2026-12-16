@@ -70,7 +70,7 @@ theorem basis_repr_rTensor (φ : K →ₗ[k] L) (x : K ⊗[k] K₀) (i) :
   induction x using TensorProduct.inductionOn with
   | tmul c m =>
     simp only [basis, LinearMap.rTensor_tmul, Algebra.TensorProduct.basis_repr_tmul,
-      Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul]
+      smul_apply, Finsupp.mapRange_apply, smul_eq_mul]
     rw [mul_comm c, ← _root_.Algebra.smul_def, map_smul, _root_.Algebra.smul_def, mul_comm]
   | add x y hx hy => simp [hx, hy]
 
@@ -101,7 +101,7 @@ private theorem ne_zero_of_repr_eq_one {v : (K ⊗[k] K₀) × (K ⊗[k] K₀)}
     (hv : ∃ s, (pairBasis k K₀ K).repr v s = 1) : v ≠ 0 := by
   obtain ⟨s, hs⟩ := hv
   rintro rfl
-  rw [map_zero, Finsupp.coe_zero, Pi.zero_apply] at hs
+  rw [map_zero, FunLike.coe_zero, Pi.zero_apply] at hs
   exact zero_ne_one hs
 
 /-- An element of `L ⊗[k] K₀` whose coordinates lie in the image of `a : K → L` lies in the
@@ -208,9 +208,9 @@ theorem exists_isMinimal (f : FractionRing (K ⊗[k] K₀)) : ∃ v, IsMinimal f
       (B.repr w).support.card ≤ (B.repr u).support.card :=
     fun u hu hu0 ↦ hwn ▸ Nat.find_min' hex ⟨u, hu, hu0, rfl⟩
   obtain ⟨s, hs⟩ := Finsupp.ne_iff.mp (B.repr.map_ne_zero_iff.mpr hw0)
-  rw [Finsupp.coe_zero, Pi.zero_apply] at hs
+  rw [FunLike.coe_zero, Pi.zero_apply] at hs
   refine ⟨(B.repr w s)⁻¹ • w, (solutions f).smul_mem _ hw, ⟨s, ?_⟩, fun u hu hu0 ↦ ?_⟩
-  · rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  · rw [map_smul, smul_apply, smul_eq_mul]
     exact inv_mul_cancel₀ hs
   rw [map_smul, Finsupp.support_smul_eq (inv_ne_zero hs)]
   exact hmin u hu hu0
@@ -230,7 +230,7 @@ theorem apply_repr_eq_of_minimal {ι M : Type*} [AddCommGroup M] [Module K M]
     by_contra hw
     have hsub : (B.repr (v - P v)).support ⊆ (B.repr v).support.erase s := by
       intro j hj
-      rw [Finsupp.mem_support_iff, map_sub, Finsupp.sub_apply, hP] at hj
+      rw [Finsupp.mem_support_iff, map_sub, sub_apply, hP] at hj
       rw [Finset.mem_erase, Finsupp.mem_support_iff]
       refine ⟨?_, fun h0 ↦ ?_⟩
       · rintro rfl
@@ -242,7 +242,7 @@ theorem apply_repr_eq_of_minimal {ι M : Type*} [AddCommGroup M] [Module K M]
       (Finset.card_erase_lt_of_mem (Finsupp.mem_support_iff.mpr (hs ▸ one_ne_zero)))
     exact hlt.not_ge (hmin _ (V.sub_mem hv (hPV v hv)) hw)
   have := congrArg (fun x ↦ B.repr x j) hw
-  simp only [map_sub, Finsupp.sub_apply, hP, map_zero, Finsupp.coe_zero, Pi.zero_apply,
+  simp only [map_sub, sub_apply, hP, map_zero, FunLike.coe_zero, Pi.zero_apply,
     sub_eq_zero] at this
   exact this.symm
 

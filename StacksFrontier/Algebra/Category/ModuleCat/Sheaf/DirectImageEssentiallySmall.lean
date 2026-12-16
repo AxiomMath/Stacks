@@ -151,11 +151,10 @@ def smallModelEquivalence (R : Sheaf J RingCat.{r}) :
     ⟨Functor.whiskerRight (NatTrans.op e.counit) R.obj⟩
   exact SheafOfModules.pushforwardPushforwardEquivalence.{u} e φ ψ
     (by
-      change _ = _ ≫ 𝟙 _
-      exact (Category.comp_id _).symm) (by
-      ext U : 2
-      dsimp [φ, ψ, T]
-      refine (Category.id_comp _).trans ?_
+      ext U : 3
+      exact (Category.id_comp _).trans (Category.comp_id _).symm) (by
+      ext U : 3
+      refine (Category.assoc _ _ _).trans ((Category.id_comp _).trans ?_)
       change R.obj.map (e.counit.app (e.functor.obj U.unop)).op ≫
         R.obj.map (e.functor.map (e.unit.app U.unop)).op = 𝟙 _
       rw [← R.obj.map_comp, ← op_comp]
@@ -193,7 +192,7 @@ def inverseImageDirectImageSmallAdjunction :
       (𝟙 _) (⟨eqToHom rfl⟩ : (⟨f.op ⋙ O.obj, hTs⟩ : Sheaf J RingCat.{r}) ⟶
         (f.sheafPushforwardContinuous RingCat.{r} J K).obj O) ≪≫
     SheafOfModules.pushforwardCongr (by
-      ext1
+      ext U : 3
       exact Category.id_comp _)
   exact Adjunction.ofNatIsoLeft ((adj.ofNatIsoLeft e₁.symm).comp E.symm.toAdjunction)
     (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ E.unitIso.symm ≪≫

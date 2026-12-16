@@ -127,12 +127,6 @@ theorem plainTranspose_comp_left {A C : DifferentialGradedAlgebra.{u, u} R} (φ 
     plainTranspose φ (p ≫ g) = (tensorCompFunctor (regular φ)).map p ≫ plainTranspose φ g :=
   (tensorRegularAdjRestrictScalars φ).homEquiv_naturality_left_symm p g
 
-/-- Associativity, stated for an abstract category, to be applied where the two sides present the
-composites at different instance paths. -/
-theorem assoc_aux {C : Type*} [Category C] {W X Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    (f ≫ g) ≫ h = f ≫ g ≫ h :=
-  Category.assoc f g h
-
 /-- **An invertible derived transpose has a quasi-isomorphic plain transpose on a resolution.**
 If the transpose `N ⊗^𝐋_A C ⟶ N₀` of `g` is invertible and `p : P ⟶ N` is a quasi-isomorphism from
 a module orthogonal on the left to the acyclic modules, then the plain transpose of `p ≫ g` is a
@@ -151,7 +145,7 @@ theorem quasiIso_plainTranspose_of_isIso_derivedTranspose {A C : DifferentialGra
   have hdt : derivedTrans φ (p ≫ g) =
       (quasiIsomorphisms' A).Q.map ((toHomotopyCategory A).map p) ≫ derivedTrans φ g := by
     simp only [derivedTrans, Functor.map_comp]
-    exact assoc_aux _ _ _
+    exact Category.assoc _ _ _
   have htr : ((derivedTensorFunctor_adj_derivedRestriction φ).homEquiv _ _).symm
       (derivedTrans φ (p ≫ g)) =
       (derivedTensorFunctor (regular φ)).map

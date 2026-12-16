@@ -62,6 +62,7 @@ public theorem finrank_cotangentSpace_eq_topologicalKrullDim (k : Type u) [Field
   have hrank := (IsRegularLocalRing.iff_finrank_cotangentSpace
     (ToType (X.presheaf.stalk x))).mp hreg
   rw [hrank]
+  have := ‹IsVariety k f›.toIsIntegral
   exact ((topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x).trans
     (topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx)).symm
 

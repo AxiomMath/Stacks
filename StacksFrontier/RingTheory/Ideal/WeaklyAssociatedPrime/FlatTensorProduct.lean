@@ -271,7 +271,7 @@ theorem isWeaklyAssociatedPrime_comap_tensorProduct
   classical
   have hqp : q.IsPrime := hq.isPrime S (N ⊗[R] M)
   set p : Ideal R := q.comap (algebraMap R S) with hp
-  have : p.IsPrime := hp ▸ Ideal.comap_isPrime (algebraMap R S) q
+  have : p.IsPrime := hp ▸ Ideal.comap_isPrime q (algebraMap R S)
   have hloc : IsWeaklyAssociatedPrime (Localization.AtPrime p) (LocalizedModule.AtPrime p M)
       (IsLocalRing.maximalIdeal (Localization.AtPrime p)) :=
     isWeaklyAssociatedPrime_maximalIdeal_of_forall_exists_smul_pow_eq_zero
@@ -309,7 +309,7 @@ theorem isWeaklyAssociatedPrime_comap_tensorProduct_of_fg
   obtain ⟨z, hz⟩ := hq
   have hqp : q.IsPrime := hz.left.left
   set p : Ideal R := q.comap (algebraMap R S) with hp
-  have hpp : p.IsPrime := hp ▸ Ideal.comap_isPrime (algebraMap R S) q
+  have hpp : p.IsPrime := hp ▸ Ideal.comap_isPrime q (algebraMap R S)
   obtain ⟨s, hs⟩ := hfg
   have hmemp : ∀ f ∈ s, algebraMap R S f ∈ q := fun f hf =>
     Ideal.mem_comap.mp (hp ▸ hs ▸ Ideal.subset_span (Finset.mem_coe.mpr hf))

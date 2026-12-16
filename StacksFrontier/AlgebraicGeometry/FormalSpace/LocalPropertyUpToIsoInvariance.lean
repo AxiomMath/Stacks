@@ -89,8 +89,8 @@ noncomputable def identityLocalizationDiagram {A R : Type u}
   continuousCompletedMap := (heRc.comp hψ).comp heAs
   commutes := by
     ext x
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, ← heA,
-      ← heR, RingEquiv.symm_apply_apply]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, ← heA, ← heR,
+      RingEquiv.symm_apply_apply]
 
 /-- **Invariance under isomorphism of sources, from axiom (1) of Situation 0CBA.** If the rings
 of the class `C` are weakly admissible with a countable fundamental system of neighbourhoods of

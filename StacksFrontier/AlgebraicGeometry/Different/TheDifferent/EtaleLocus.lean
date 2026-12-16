@@ -183,7 +183,7 @@ theorem zeroLocus_cokerSpanIdeal_traceElement (F : FiniteOpenFactorization.{u, u
   ext q
   have hqp : q.asIdeal.IsPrime := q.isPrime
   set p : Ideal A := q.asIdeal.comap (algebraMap A B)
-  have hp : p.IsPrime := Ideal.comap_isPrime (algebraMap A B) q.asIdeal
+  have hp : p.IsPrime := Ideal.comap_isPrime q.asIdeal (algebraMap A B)
   have hover : q.asIdeal.LiesOver p := ⟨rfl⟩
   set Q := PrimeSpectrum.primesOverOrderIsoFiber A B p ⟨q.asIdeal, hqp, hover⟩ with hQdef
   have hQq : PrimeSpectrum.comap (algebraMap B (p.Fiber B)) Q = q :=

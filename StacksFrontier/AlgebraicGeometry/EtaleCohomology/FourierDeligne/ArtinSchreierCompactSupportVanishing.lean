@@ -50,7 +50,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- `m` kills every sheaf of `ℤ/m`-modules. -/
 theorem nsmul_id_etaleModules_zmod (m : ℕ) {X : Scheme.{u}} (G : EtaleModules.{u, 0} (ZMod m) X) :
@@ -293,7 +293,7 @@ def affineLineSpecIso : Spec (.of k[X]) ≅ Spec (.of (Ring k (Polynomial.X : k[
 
 section Vanishing
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- The structure morphism of the affine line. -/
 abbrev affineLineStructureMap : Spec (.of k[X]) ⟶ Spec (.of k) :=

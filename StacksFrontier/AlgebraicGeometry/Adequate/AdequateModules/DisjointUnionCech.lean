@@ -82,7 +82,7 @@ public theorem schemeSizeBelow_isClosedUnderFiniteCoproducts_of_aleph0_lt {κ : 
   rw [Scheme.size_congr (HasColimit.isoOfNatIso (Discrete.natIsoFunctor (F := F)))]
   refine (schemeSize_coproduct_le (fun j : J ↦ F.obj ⟨j⟩)
     (ℵ₀ ⊔ Finset.univ.sup fun j : J ↦ (F.obj ⟨j⟩).size) le_sup_left
-    ((Cardinal.lt_aleph0_of_finite J).le.trans le_sup_left)
+    ((Cardinal.mk_lt_aleph0 J).le.trans le_sup_left)
     fun j ↦ (Finset.le_sup (f := fun j : J ↦ (F.obj ⟨j⟩).size) (Finset.mem_univ j)).trans
       le_sup_right).trans_lt ?_
   exact sup_lt_iff.2 ⟨hκ, (Finset.sup_lt_iff (lt_of_le_of_lt bot_le (aleph0_pos.trans hκ))).2

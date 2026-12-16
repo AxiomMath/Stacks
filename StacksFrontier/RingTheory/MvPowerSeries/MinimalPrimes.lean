@@ -111,35 +111,32 @@ namespace Ideal
 
 variable {R R' : Type*} [CommRing R] [IsNoetherianRing R] [CommRing R'] {σ : Type*}
 
-/-- Contracting along a ring isomorphism and then along its inverse gives back the ideal. -/
-theorem comap_comap_ringEquiv_symm {S S' : Type*} [CommRing S] [CommRing S'] (e : S ≃+* S')
-    (Q : Ideal S') : (Q.comap e).comap e.symm = Q := by
-  ext x
-  rw [Ideal.mem_comap, Ideal.mem_comap, RingEquiv.apply_symm_apply]
-
 /-- A ring isomorphism carries minimal primes of the target, by contraction, to minimal primes of
 the source. -/
 theorem comap_mem_minimalPrimes_of_ringEquiv {S S' : Type*} [CommRing S] [CommRing S']
     (e : S ≃+* S') {Q : Ideal S'} (hQ : Q ∈ minimalPrimes S') :
-    Q.comap e ∈ minimalPrimes S := by
+    Q.comap (e : S →+* S') ∈ minimalPrimes S := by
   refine ⟨⟨hQ.1.1.comap _, bot_le⟩, fun P hP hle => ?_⟩
-  have h : P.comap e.symm ≤ Q := by
-    rw [← comap_comap_ringEquiv_symm e Q]
+  have h : P.comap (e.symm : S' →+* S) ≤ Q := by
+    rw [← Ideal.comap_of_equiv (I := Q) e.symm, RingEquiv.symm_symm]
     exact Ideal.comap_mono hle
   have h' := hQ.2 ⟨hP.1.comap _, bot_le⟩ h
-  calc Q.comap e ≤ (P.comap e.symm).comap e := Ideal.comap_mono h'
-    _ = P := by simpa using comap_comap_ringEquiv_symm e.symm P
+  calc Q.comap (e : S →+* S') ≤ (P.comap (e.symm : S' →+* S)).comap (e : S →+* S') :=
+        Ideal.comap_mono h'
+    _ = P := Ideal.comap_of_equiv e
 
 /-- A ring isomorphism carries the minimal primes of the target, by contraction, bijectively onto
 the minimal primes of the source. -/
 theorem bijOn_comap_minimalPrimes_of_ringEquiv {S S' : Type*} [CommRing S] [CommRing S']
     (e : S ≃+* S') :
-    Set.BijOn (fun Q : Ideal S' => Q.comap e) (minimalPrimes S') (minimalPrimes S) := by
+    Set.BijOn (fun Q : Ideal S' => Q.comap (e : S →+* S')) (minimalPrimes S')
+      (minimalPrimes S) := by
   refine ⟨fun Q hQ => comap_mem_minimalPrimes_of_ringEquiv e hQ, fun Q _ Q' _ h => ?_,
-    fun P hP => ⟨P.comap e.symm, comap_mem_minimalPrimes_of_ringEquiv e.symm hP, ?_⟩⟩
-  · rw [← comap_comap_ringEquiv_symm e Q, ← comap_comap_ringEquiv_symm e Q']
+    fun P hP => ⟨P.comap (e.symm : S' →+* S), comap_mem_minimalPrimes_of_ringEquiv e.symm hP, ?_⟩⟩
+  · rw [← Ideal.comap_of_equiv (I := Q) e.symm, ← Ideal.comap_of_equiv (I := Q') e.symm,
+      RingEquiv.symm_symm]
     exact congrArg _ h
-  · simpa using comap_comap_ringEquiv_symm e.symm P
+  · exact Ideal.comap_of_equiv e
 
 /-- **Extension of minimal primes along a formally smooth comparison of complete rings.** Let
 `R` be Noetherian and `φ : R → R'` a ring map for which there is an isomorphism
@@ -152,7 +149,7 @@ theorem bijOn_map_minimalPrimes_of_ringEquiv_mvPowerSeries (φ : R →+* R')
     ext b
     simp [← hE b]
   have hfun : (fun p : Ideal R => p.map φ) =
-      (fun Q : Ideal (MvPowerSeries σ R) => Q.comap E) ∘
+      (fun Q : Ideal (MvPowerSeries σ R) => Q.comap (E : R' →+* MvPowerSeries σ R)) ∘
         (fun p : Ideal R => p.map (MvPowerSeries.C (σ := σ) (R := R))) := by
     funext p
     simp only [Function.comp_apply, hφ, ← Ideal.map_map, Ideal.map_comap_of_equiv]

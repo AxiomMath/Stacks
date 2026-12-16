@@ -118,7 +118,6 @@ theorem isIso_residueFieldMap_of_comp_isOpenImmersion {V Y Z : Scheme.{u}} (j : 
     (hj : IsOpenImmersion j) (f : Y ⟶ Z) (v : V)
     (h : IsIso ((j ≫ f).residueFieldMap v)) : IsIso (f.residueFieldMap (j v)) := by
   rw [Scheme.residueFieldMap_comp] at h
-  have hji : IsIso (j.residueFieldMap v) := isIso_residueFieldMap_of_isOpenImmersion j hj v
   have hcomp : IsIso (f.residueFieldMap (j v) ≫ j.residueFieldMap v) := h
   exact IsIso.of_isIso_comp_right (f.residueFieldMap (j v)) (j.residueFieldMap v)
 

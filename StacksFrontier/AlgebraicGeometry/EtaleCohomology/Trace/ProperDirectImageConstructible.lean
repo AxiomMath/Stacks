@@ -86,7 +86,7 @@ end Torsion
 
 section Represented
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **The cohomology sheaves of a bounded complex of constructible flat sheaves over a finite ring

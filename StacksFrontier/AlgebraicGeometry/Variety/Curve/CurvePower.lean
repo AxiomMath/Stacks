@@ -177,7 +177,7 @@ theorem isVariety_power_and_topologicalKrullDim : (m : ℕ) →
   | 0 => by
     refine ⟨?_, ?_⟩
     · change IsVariety k (𝟙 (Spec (.of k)))
-      constructor
+      exact ⟨inferInstance⟩
     · change topologicalKrullDim (PrimeSpectrum k) = _
       rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_field]
       simp

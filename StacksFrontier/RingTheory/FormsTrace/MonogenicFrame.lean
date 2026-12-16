@@ -207,8 +207,8 @@ theorem classify_monogenicGood_powerBasis (pb : PowerBasis A B) (hd : pb.dim = d
   have hM : (Matrix.of fun k l : Fin d =>
       (powerBasisFin pb hd).repr (powerBasisFin pb hd 1 ^ (k : ℕ)) l) = 1 := by
     ext k l
-    rw [Matrix.of_apply, h1, ← powerBasisFin_apply pb hd k, Module.Basis.repr_self,
-      Finsupp.single_apply, Matrix.one_apply]
+    rw [Matrix.of_apply, h1, ← powerBasisFin_apply pb hd k, Module.Basis.repr_self_apply,
+      Matrix.one_apply]
   rw [hM, Matrix.det_one]
 
 /-- **The monogenic frame** of an algebra with a power basis of dimension `d ≥ 2`: the power

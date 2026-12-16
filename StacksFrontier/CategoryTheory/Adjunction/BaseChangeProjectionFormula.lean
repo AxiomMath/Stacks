@@ -340,7 +340,6 @@ theorem pushforward_map_eq_adjunctionTensorMap
   rw [pushforward_map_eq_mateEquiv adjf adjf' adjg adjg' eg ef ι ι'
       (tensorTwoSquare TA TB α H) hcompat K,
     mateEquiv_tensorTwoSquare_app adjf TA TB α H K]
-  rfl
 
 /-- **Invertibility of the projection-formula map gives invertibility of the pushed-forward base
 change map.** -/

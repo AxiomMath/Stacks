@@ -181,7 +181,7 @@ private theorem exists_algHom_quotient_of_ker_le {R P A : Type*} [CommRing R] [C
     (hc : RingHom.ker (algebraMap P A) ≤ c) :
     ∃ π : A →ₐ[R] P ⧸ c, Function.Surjective π ∧
       ∀ p : P, π (algebraMap P A p) = Ideal.Quotient.mk c p := by
-  have hker : ∀ p ∈ RingHom.ker (IsScalarTower.toAlgHom R P A : P →ₐ[R] A),
+  have hker : ∀ p ∈ RingHom.ker (IsScalarTower.toAlgHom R P A : P →+* A),
       Ideal.Quotient.mkₐ R c p = 0 := fun p hp => Ideal.Quotient.eq_zero_iff_mem.2 (hc hp)
   obtain ⟨π, hπ⟩ : ∃ π : A →ₐ[R] P ⧸ c, ∀ p : P, π (algebraMap P A p) = Ideal.Quotient.mk c p := by
     refine ⟨(Ideal.Quotient.liftₐ _ (Ideal.Quotient.mkₐ R c) hker).comp
@@ -424,7 +424,7 @@ private theorem isSmoothAt_of_lift_smallExtension_residueField
     obtain ⟨s, rfl⟩ := hf₀ s
     refine ⟨IsLocalization.mk' (M := M') _ x ⟨s, hs⟩, ?_⟩
     simp [fP, IsLocalization.lift_mk', Units.mul_inv_eq_iff_eq_mul, IsUnit.liftRight]
-  have hfP : (RingHom.ker fP).FG := by
+  have hfP : (RingHom.ker (fP : P →+* Localization.AtPrime q)).FG := by
     have := Algebra.FinitePresentation.ker_fG_of_surjective _ hf₀
     convert! this.map (algebraMap _ P)
     refine le_antisymm ?_ (Ideal.map_le_iff_le_comap.mpr fun x hx ↦ by simp_all [fP])
@@ -503,7 +503,7 @@ theorem isSmoothAt_tfae {R : Type u} {S : Type v} [CommRing R] [IsNoetherianRing
     intro h B' B _ _ _ _ _ _ f hf hker g hq
     have hunits : ∀ y : q.primeCompl, IsUnit (g (y : S)) :=
       fun y => IsLocalRing.notMem_maximalIdeal.1 fun hy => y.property (le_of_eq hq hy)
-    have hnil : IsNilpotent (RingHom.ker f) := ⟨2, by rwa [RingHom.ker_coe_toRingHom] at hker⟩
+    have hnil : IsNilpotent (RingHom.ker (f : B' →+* B)) := ⟨2, hker⟩
     refine ⟨(Algebra.FormallySmooth.liftOfSurjective
         (IsLocalization.liftAlgHom hunits) f hf hnil).comp
       (IsScalarTower.toAlgHom R S (Localization.AtPrime q)), ?_⟩

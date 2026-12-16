@@ -67,8 +67,8 @@ theorem Flat.of_comp_faithfullyFlat {R S T : Type*} [CommRing R] [CommRing S] [C
   have : Module.Flat R T := hgf
   rw [RingHom.Flat, Module.Flat.iff_lTensor_preserves_injective_linearMap]
   intro N P _ _ _ _ φ hφ
-  change Function.Injective (LinearMap.baseChange S φ)
-  rw [← Module.FaithfullyFlat.lTensor_injective_iff_injective S T]
+  rw [← LinearMap.baseChange_eq_lTensor,
+    ← Module.FaithfullyFlat.lTensor_injective_iff_injective S T]
   let eP := TensorProduct.AlgebraTensorModule.cancelBaseChange R S T T P
   let eN := TensorProduct.AlgebraTensorModule.cancelBaseChange R S T T N
   have e : LinearMap.lTensor T (LinearMap.baseChange S φ) =

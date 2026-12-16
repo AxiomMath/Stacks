@@ -180,7 +180,7 @@ noncomputable def addGenerators : Presentation R S (ρ ⊕ ι) (ρ ⊕ σ) where
     have hmem : ∀ y : MvPolynomial ι R,
         aeval P.val y = 0 ↔ y ∈ Ideal.span (Set.range P.relation) := by
       intro y
-      rw [P.span_range_relation_eq_ker, P.ker_eq_ker_aeval_val, RingHom.mem_ker]
+      rw [P.span_range_relation_eq_ker, P.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe]
     have hker : (Generators.ofSurjective
         (Sum.elim (fun k ↦ aeval P.val (w k)) P.val) (ι := ρ ⊕ ι)
         (by rw [aeval_addGeneratorsVal]

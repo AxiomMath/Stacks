@@ -92,7 +92,7 @@ theorem copowerCoeff_id (V : FGModuleCat.{v} k) (i j : Fin (Module.finrank k V))
     copowerCoeff (𝟙 V) i j = if i = j then 1 else 0 := by
   rw [copowerCoeff]
   change (stdBasis V).repr (stdBasis V i) j = _
-  rw [Module.Basis.repr_self, Finsupp.single_apply]
+  rw [Module.Basis.repr_self_apply]
 
 /-- The matrix of a composite is the product of the matrices. -/
 theorem copowerCoeff_comp {U V W : FGModuleCat.{v} k} (f : U ⟶ V) (g : V ⟶ W)
@@ -102,7 +102,7 @@ theorem copowerCoeff_comp {U V W : FGModuleCat.{v} k} (f : U ⟶ V) (g : V ⟶ W
   change (stdBasis W).repr (g.hom.hom (f.hom.hom (stdBasis U i))) l = _
   conv_lhs => rw [← (stdBasis V).sum_repr (f.hom.hom (stdBasis U i))]
   rw [map_sum]
-  simp only [map_smul, map_sum, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply,
+  simp only [map_smul, map_sum, FunLike.coe_sum, FunLike.coe_smul, Finset.sum_apply,
     Pi.smul_apply, smul_eq_mul]
 
 /-- The matrix of a sum of linear maps is the sum of their matrices. -/
@@ -110,14 +110,14 @@ theorem copowerCoeff_add {V W : FGModuleCat.{v} k} (f g : V ⟶ W) (i j) :
     copowerCoeff (f + g) i j = copowerCoeff f i j + copowerCoeff g i j := by
   simp only [copowerCoeff]
   change (stdBasis W).repr (f.hom.hom (stdBasis V i) + g.hom.hom (stdBasis V i)) j = _
-  rw [map_add, Finsupp.add_apply]
+  rw [map_add, add_apply]
 
 /-- The matrix of a scalar multiple of a linear map is the scalar multiple of its matrix. -/
 theorem copowerCoeff_smul {V W : FGModuleCat.{v} k} (c : k) (f : V ⟶ W) (i j) :
     copowerCoeff (c • f) i j = c * copowerCoeff f i j := by
   simp only [copowerCoeff]
   change (stdBasis W).repr (c • f.hom.hom (stdBasis V i)) j = _
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [map_smul, smul_apply, smul_eq_mul]
 
 /-- The map of copowers attached to a linear map: its matrix acting by scalars. -/
 noncomputable def copowerMap (G : 𝒜) {V W : FGModuleCat.{v} k} (f : V ⟶ W) :

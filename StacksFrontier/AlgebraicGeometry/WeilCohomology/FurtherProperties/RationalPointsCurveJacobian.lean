@@ -274,7 +274,7 @@ theorem isAbelianVariety_grpTrivial (k : Type u) [Field k] :
   have : QuasiCompact T.hom := (inferInstance : QuasiCompact (𝟙 (Spec (CommRingCat.of k))))
   have : IsIntegral T.left := (inferInstance : IsIntegral (Spec (CommRingCat.of k)))
   have : GeometricallyIntegral T.hom := geometricallyIntegral_id k
-  have : AlgebraicGeometry.IsVariety k T.hom := ⟨⟩
+  have : AlgebraicGeometry.IsVariety k T.hom := ⟨inferInstance⟩
   have : AlgebraicGeometry.IsProperVariety k T.hom := ⟨⟩
   exact ⟨⟩
 

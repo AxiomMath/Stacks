@@ -74,7 +74,6 @@ private theorem finiteDual_comap_associatedPrimes
       rw [Submodule.mem_colon_singleton, Submodule.mem_bot]
       rwa [hsmul] at hz''
     · intro ha
-      change (algebraMap A C a) ∈ q
       rw [hf, Submodule.mem_colon_singleton, Submodule.mem_bot]
       refine LinearMap.ext_on_range hs fun i => ?_
       change f ((algebraMap A C a) * s i) = 0
@@ -327,7 +326,7 @@ private theorem associatedPrimes_comap_ringEquiv
   · intro hp
     rw [AssociatedPrimes.mem_iff, isAssociatedPrime_iff] at hp ⊢
     rcases hp with ⟨hp, x, hx⟩
-    refine ⟨hp.comap e, x, ?_⟩
+    refine ⟨hp.comap (e : R →+* S), x, ?_⟩
     rw [hx]
     ext r
     simp only [Ideal.mem_comap]
@@ -360,7 +359,6 @@ private theorem associatedPrimes_comap_ringEquiv
     rw [← hr]
     change r ∈ p.comap e ↔ r ∈ (⊥ : Submodule R M).colon {x}
     rw [← hxR]
-    rfl
 
 /-- Associated primes of a localized module are those whose contraction is associated to the
 module. -/

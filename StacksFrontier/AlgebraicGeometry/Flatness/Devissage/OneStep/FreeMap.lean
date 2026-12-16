@@ -468,9 +468,8 @@ theorem isIso_pullback_map_tilde (R K : Type u) [CommRing R] [Field K] (f : R �
   set f' : R →+* K := (CommRingCat.ofHom f).hom with hf'
   set η := pullbackTildeIso (CommRingCat.of R) (CommRingCat.of K) (CommRingCat.ofHom f') with hη
   have : IsIso ((ModuleCat.extendScalars f').map g) := by
-    rw [ConcreteCategory.isIso_iff_bijective]
-    change Function.Bijective (g.hom.baseChange K)
-    rw [LinearMap.baseChange_eq_lTensor]
+    rw [ConcreteCategory.isIso_iff_bijective, ModuleCat.extendScalars_map_bijective_iff,
+      LinearMap.baseChange_eq_lTensor]
     exact (LinearMap.lTensor_bij_iff_rTensor_bij K g.hom).2 hg
   have hT : IsIso ((ModuleCat.extendScalars (CommRingCat.Hom.hom (CommRingCat.ofHom f')) ⋙
       tilde.functor (CommRingCat.of K)).map g) := by

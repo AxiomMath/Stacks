@@ -74,6 +74,7 @@ private theorem residueFieldTranscendenceDegree_genericPoint_le_one {C X : Schem
   let i := Spec.map (CommRingCat.ofHom (algebraMap R K))
   let a := pullback.fst p i
   have : IsOpenImmersion i := Stacks.Models.genericFiberSpec_isOpenImmersion
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have : IsIntegral (pullback p i) := IsIntegral.of_isIso eX.hom
   obtain ⟨z⟩ := (inferInstance : Nonempty (pullback p i : Scheme.{u}))
   have : IrreducibleSpace (p.fiber (p (genericPoint X))) := p.irreducibleSpace_fiber_genericPoint
@@ -192,6 +193,7 @@ theorem exists_isResolution_and_isModel_comp_of_isModel {C X : Scheme.{u}}
       ∀ (Y : Scheme.{u}) (f : Y ⟶ X), IsResolution f →
         ∃ eY : C ≅ pullback (f ≫ p) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
           Stacks.Models.IsModel c (f ≫ p) eY := by
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have : IsIntegral X := Stacks.Models.isIntegral_of_isModel c p eX hX
   have : IsNoetherian X := Stacks.Models.isNoetherian_of_isModel c p eX hX
   exact ⟨inferInstance, inferInstance, exists_isResolution_of_isModel c p eX hX,

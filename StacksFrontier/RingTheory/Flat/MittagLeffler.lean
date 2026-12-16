@@ -116,7 +116,7 @@ private theorem isUnit_of_sub_id_mem_maximalIdeal_smul_top {R : Type u} [CommRin
   have hmap : (LinearMap.toMatrix b b γ).map (residue R) = 1 := by
     ext i j
     have := (b.mem_maximalIdeal_smul_top_iff _).1 (hγ (b j)) i
-    rw [map_sub, Finsupp.sub_apply, map_sub, sub_eq_zero] at this
+    rw [map_sub, sub_apply, map_sub, sub_eq_zero] at this
     simpa [Matrix.map_apply, LinearMap.toMatrix_apply, Matrix.one_apply, Matrix.diagonal_apply,
       b.repr_self, Finsupp.single_apply, eq_comm] using this
   have hdet : residue R (LinearMap.det γ) = 1 := by
@@ -196,7 +196,7 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
     intro x
     rw [bM.mem_maximalIdeal_smul_top_iff]
     intro i
-    rw [← hq, map_sub, Finsupp.sub_apply, map_sub, sub_eq_zero]
+    rw [← hq, map_sub, sub_apply, map_sub, sub_eq_zero]
     have h1 : bM.repr (γ x) = Matrix.mulVec (A' * B) (bM.repr x) := by
       rw [hγ, Matrix.repr_toLin]
     rw [h1, RingHom.map_mulVec q (A' * B) (bM.repr x) i, hmul]
@@ -313,7 +313,7 @@ public theorem Module.Flat.rTensor_injective_of_projective_of_mem_maximalIdeal_s
     intro d
     funext t
     rw [hπ, LinearMap.pi_apply, he, Fintype.linearCombination_apply, Module.Basis.coord_apply,
-      map_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single t]
+      map_sum, sum_apply, Finset.sum_eq_single t]
     · simp
     · intro t' _ hne
       have hne' : (t' : Module.Free.ChooseBasisIndex R M) ≠ t := fun h ↦ hne (Subtype.ext h)

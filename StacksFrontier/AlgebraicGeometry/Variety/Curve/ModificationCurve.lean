@@ -40,6 +40,10 @@ morphism is closed; the dimension formula for a closed dominant morphism ([Stack
 
 open CategoryTheory
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 universe u
 
 namespace AlgebraicGeometry

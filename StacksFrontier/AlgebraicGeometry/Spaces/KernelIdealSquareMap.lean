@@ -63,7 +63,7 @@ the pullback along `i` of `Stacks.ClosedImmersion.idealSheafMap`, and it is what
 Moving the containment across the comparison is naturality of
 `AlgebraicGeometry.Space.squarePullbackCompIso`, which is an isomorphism of functors; the
 associativity is kept out of the geometric goal by
-`CategoryTheory.map_comp_app_comp_of_naturality`, stated in an arbitrary category.  Reading the
+`CategoryTheory.NatTrans.naturality_assoc`, stated in an arbitrary category.  Reading the
 composite inside the structure sheaf is
 `AlgebraicGeometry.Space.kernelIdealSheafZPowPullbackMap_comp_ι` together with the fact that the
 containment is an inclusion of submodules of the unit module, so that composing it with the
@@ -112,13 +112,6 @@ open CategoryTheory
 universe u
 
 namespace CategoryTheory
-
-/-- **Moving a map of objects across a natural transformation**, with the tail of the composite
-left as a variable so that no associativity is done at the instantiation. -/
-theorem map_comp_app_comp_of_naturality {C : Type*} [Category C] {D : Type*} [Category D]
-    {F G : C ⥤ D} (Φ : F ⟶ G) {M N : C} (c : M ⟶ N) {V : D} (r : G.obj N ⟶ V) :
-    F.map c ≫ Φ.app N ≫ r = Φ.app M ≫ G.map c ≫ r := by
-  rw [← Category.assoc, Φ.naturality, Category.assoc]
 
 /-- **Reassociating a two-step composite against a known value of its second factor.**  Stated
 in an arbitrary category so that a consumer supplies the geometric terms and no associativity is
@@ -258,7 +251,7 @@ theorem conormalAlgebraSquarePieceMap_eq_compHom (i : Z ⟶ X) (i' : Z' ⟶ X') 
   rfl
 
 /-- Naturality of the square comparison, read at one object with the tail of the composite left
-as a variable.  It is `CategoryTheory.map_comp_app_comp_of_naturality` at
+as a variable.  It is `CategoryTheory.NatTrans.naturality_assoc` at
 `AlgebraicGeometry.Space.squarePullbackCompIso`; it is a declaration of its own because
 reconciling the composite functor's action with the iterated one is what costs, and the budget is
 per declaration. -/
@@ -270,7 +263,7 @@ theorem squarePullbackCompIso_hom_app_naturality_comp (i : Z ⟶ X) (i' : Z' ⟶
         (squarePullbackCompIso B S hS i i' f g hsq).hom.app N ≫ r =
       (squarePullbackCompIso B S hS i i' f g hsq).hom.app M ≫
         (modulePullback B S hS i).map ((modulePullback B S hS g).map c) ≫ r :=
-  map_comp_app_comp_of_naturality (squarePullbackCompIso B S hS i i' f g hsq).hom c r
+  NatTrans.naturality_assoc (squarePullbackCompIso B S hS i i' f g hsq).hom c r
 
 /-- The two factors of `AlgebraicGeometry.Space.kernelIdealSquareMap`, taken separately under
 the inverse image along `i`, compose to the inverse image of the map itself.  Its own

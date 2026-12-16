@@ -524,7 +524,7 @@ lemma homogeneousComponent_fin_one (n : ℕ) (f : MvPolynomial (Fin 1) R) :
   rw [C_mul_X_pow_eq_monomial, coeff_homogeneousComponent, coeff_monomial, Finsupp.degree_single]
   obtain rfl | h := eq_or_ne k n
   · simp
-  · simp [h, Ne.symm h]
+  · simp [h]
 
 variable {R}
 

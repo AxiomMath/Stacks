@@ -725,7 +725,7 @@ private noncomputable def qPrefix (n : ℕ) : Q :=
 
 private lemma qPrefix_apply (n i : ℕ) : qPrefix n i = if i < n then 1 else 0 := by
   classical
-  simp [qPrefix, Finsupp.finsetSum_apply, Finsupp.single_apply, Finset.mem_range]
+  simp [qPrefix, sum_apply, Finsupp.single_apply, Finset.mem_range]
 
 private lemma qPrefix_diff_mem_tail {n m : ℕ} (hnm : n ≤ m) :
     qPrefix m - qPrefix n ∈ tail n := by

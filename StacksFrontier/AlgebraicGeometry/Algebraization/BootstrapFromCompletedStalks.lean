@@ -115,7 +115,7 @@ theorem setOf_prime_comap_eq_image {R S : Type*} [CommRing R] [CommRing S] (Ψ :
   ext r
   constructor
   · rintro ⟨hr, hPr, har⟩
-    refine ⟨r.map Ψ, ⟨Ideal.map_isPrime_of_equiv Ψ, ?_, Ideal.map_mono har⟩,
+    refine ⟨r.map (Ψ : R →+* S), ⟨Ideal.map_isPrime_of_equiv Ψ, ?_, Ideal.map_mono har⟩,
       Ideal.comap_map_of_bijective _ Ψ.bijective⟩
     rw [← Ideal.map_comap_of_surjective (Ψ : R →+* S) Ψ.surjective P']
     exact Ideal.map_mono hPr
@@ -262,7 +262,6 @@ theorem map_completedLocalIdeal_completedAffineRingEquiv :
         (algebraMap Γ(X, U) (Localization.AtPrime q.asIdeal)) :=
     RingHom.ext fun a => completedAffineRingEquiv_algebraMap hU q hqI a
   rw [e1]
-  refine (Ideal.map_coe (completedAffineRingEquiv hU q hqI) _).symm.trans ?_
   exact ((Ideal.map_map _ _).trans (congrArg (fun φ => Ideal.map φ (I.ideal ⟨U, hU⟩)) e2)).trans
     ((Ideal.map_map _ _).symm.trans
       (congrArg (Ideal.map _) (map_map_completedPrime_localization I hU q).symm))
@@ -291,8 +290,8 @@ theorem map_completedMaximalIdeal_completedAffineRingEquiv :
           (Localization.AtPrime q.asIdeal))) = maximalIdeal _ :=
     IsLocalRing.eq_maximalIdeal (AdicCompletion.isMaximal_map_of_le _ _ hle'
       (Ideal.fg_of_isNoetherianRing _))
-  exact (congrArg (fun K => K.map (completedAffineRingEquiv hU q hqI)) h1).trans
-    ((IsLocalRing.map_ringEquiv_maximalIdeal (completedAffineRingEquiv hU q hqI)).trans h2.symm)
+  rw [h1]
+  exact (IsLocalRing.map_ringEquiv_maximalIdeal (completedAffineRingEquiv hU q hqI)).trans h2.symm
 
 /-- The maximal ideal of `𝒪_{X,y}^∧` is the contraction of that of `(A_𝔮)^∧`. -/
 private theorem completedMaximalIdeal_eq_comap_completedAffineRingEquiv :

@@ -80,6 +80,7 @@ theorem exists_nonZeroDivisor_stalk_vanishingIdeal_closure_singleton (k : Type u
     rw [Scheme.IdealSheafData.coe_support_vanishingIdeal] at hmem
     simpa [hx.closure_eq] using hmem
   subst hyx
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : IsDiscreteValuationRing (X.presheaf.stalk y) :=
     IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f hx
   obtain ⟨g, hg, hspan⟩ :=

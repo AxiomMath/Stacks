@@ -121,8 +121,8 @@ public theorem continuous_algHom_leftMulMatrixTopology {K : Type*} [NormedRing K
         simp only [Finset.mul_sum, mul_smul_comm], b.sum_repr, mul_one]
     calc b.repr x l = b.repr (∑ l', b.repr 1 l' • (x * b l')) l := by rw [h1]
       _ = ∑ l', b.repr 1 l' * b.repr (x * b l') l := by
-        rw [map_sum, Finsupp.finsetSum_apply]
-        simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
+        rw [map_sum, sum_apply]
+        simp only [map_smul, smul_apply, smul_eq_mul]
   have hj : (j : E → K) = fun x =>
       ∑ l, (∑ l', b.repr 1 l' * Algebra.leftMulMatrix b x l l') • j (b l) := by
     funext x

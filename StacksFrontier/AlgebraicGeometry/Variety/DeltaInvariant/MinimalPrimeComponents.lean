@@ -75,15 +75,6 @@ public theorem deltaInvariant_quotient_minimalPrimes_eq_zero_of_deltaInvariant_e
   have hprime : ∀ s : minimalPrimes A, (s : Ideal A).IsPrime := fun s => s.property.left.left
   have hdomain : ∀ s : minimalPrimes A, IsDomain (A ⧸ (s : Ideal A)) := fun s =>
     Ideal.Quotient.isDomain (s : Ideal A)
-  -- the `A`-algebra structures on the factors, exactly as in the product decomposition
-  let (s : minimalPrimes A) : Algebra A (FractionRing (A ⧸ (s : Ideal A))) :=
-    ((algebraMap (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A)))).comp
-      (Ideal.Quotient.mk (s : Ideal A))).toAlgebra
-  let (s : minimalPrimes A) : Algebra A
-      (integralClosure (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A)))) :=
-    ((algebraMap (A ⧸ (s : Ideal A))
-      (integralClosure (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A))))).comp
-        (Ideal.Quotient.mk (s : Ideal A))).toAlgebra
   obtain ⟨e⟩ := minimalPrimes.integralClosure_fractionRing_algEquiv_pi_quotient (A := A) hA
   -- the two factors of the normalization
   let f : A →ₗ[A] (∀ s : minimalPrimes A, A ⧸ (s : Ideal A)) :=

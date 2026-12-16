@@ -83,7 +83,7 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+  SmallEtale.hasWeakSheafifyOver_moduleCat ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 

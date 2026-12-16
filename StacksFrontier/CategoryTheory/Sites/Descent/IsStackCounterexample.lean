@@ -70,9 +70,6 @@ structure Ob : Type where
 /-- `xor` composes tag differences: this is functoriality of `proj`. -/
 lemma xor_cocycle (a b c : Bool) : xor a c = xor (xor a b) (xor b c) := by revert a b c; decide
 
-/-- Cancellation of `xor`, used to lift a morphism of the base to `Ob`. -/
-lemma xor_cancel (a b : Bool) : xor (xor a b) b = a := by revert a b; decide
-
 /-- One object, `Bool` worth of endomorphisms composing by `xor`. -/
 instance categoryPt : Category.{0} Pt where
   Hom _ _ := Bool
@@ -136,7 +133,7 @@ lemma isStronglyCartesian_of_tag {x y : Ob} {R S : Pt} (f : R ⟶ S) (φ : x ⟶
 the unique morphism with the right difference of tags. -/
 instance projIsFibered : proj.IsFibered :=
   Functor.IsFibered.of_exists_isStronglyCartesian fun a _ f =>
-    ⟨⟨xor f a.tag⟩, ⟨⟩, isStronglyCartesian_of_tag f ⟨⟩ (xor_cancel f a.tag)⟩
+    ⟨⟨xor f a.tag⟩, ⟨⟩, isStronglyCartesian_of_tag f ⟨⟩ (Bool.bne_self_right f a.tag)⟩
 
 /-- An object over the base admits a cartesian morphism to another exactly when the difference of
 the tags is the morphism of the base being lifted; this reads off the tag of a pullback. -/

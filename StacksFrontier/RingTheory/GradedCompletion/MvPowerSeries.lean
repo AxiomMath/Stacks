@@ -166,15 +166,17 @@ omit [GradedAlgebra 𝒜] [IsScalarTower k (MvPolynomial (Fin n) k) Γ] in
 /-- The substitution sends the `N`-th power of the ideal of variables into `T^N Γ⟦T⟧`. -/
 theorem X_pow_dvd_seriesSubst {N : ℕ} {r : MvPowerSeries (Fin n) k} (hr : r ∈ 𝔍 ^ N) :
     PowerSeries.X ^ N ∣ seriesSubst (Γ := Γ) r := by
-  have hmap : Ideal.map (seriesSubst (Γ := Γ)) 𝔍 ≤ Ideal.span {PowerSeries.X} := by
+  have hmap : Ideal.map (seriesSubst (k := k) (n := n) (Γ := Γ) :
+      MvPowerSeries (Fin n) k →+* PowerSeries Γ) 𝔍 ≤ Ideal.span {PowerSeries.X} := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
-    rw [SetLike.mem_coe, seriesSubst_X, Ideal.mem_span_singleton]
+    rw [SetLike.mem_coe, RingHom.coe_coe, seriesSubst_X, Ideal.mem_span_singleton]
     exact dvd_mul_left _ _
   have : seriesSubst (Γ := Γ) r ∈ Ideal.span {(PowerSeries.X : PowerSeries Γ) ^ N} := by
     rw [← Ideal.span_singleton_pow]
-    exact Ideal.pow_right_mono hmap N (Ideal.map_pow (seriesSubst (Γ := Γ)) 𝔍 N ▸
-      Ideal.mem_map_of_mem _ hr)
+    refine Ideal.pow_right_mono hmap N ?_
+    rw [← Ideal.map_pow]
+    exact Ideal.mem_map_of_mem _ hr
   exact Ideal.mem_span_singleton.mp this
 
 /-- The coefficient of `T^d` in the substitution is homogeneous of degree `d`. -/

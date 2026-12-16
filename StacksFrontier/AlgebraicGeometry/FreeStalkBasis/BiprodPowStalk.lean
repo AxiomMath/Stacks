@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.AffineBaseChange.Basic
 public import StacksFrontier.AlgebraicGeometry.EulerCharDirectSum.Basic
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 
 /-!
 # The stalk of `𝒢^{⊞ n}` is an `n`-tuple of stalks, in the shape `isIso_of_isIso_stalk` consumes
@@ -39,9 +40,6 @@ a finite locally free module of rank `n`; the third is `n` applications of
 * `AlgebraicGeometry.Scheme.Modules.biprodPowIncl_proj` and
   `AlgebraicGeometry.Scheme.Modules.biprodPow_total`: the two biproduct identities,
   `incl j ≫ proj j' = δ_{j j'}` and `∑ⱼ proj j ≫ incl j = 𝟙`.
-* `AlgebraicGeometry.Scheme.Modules.toPresheaf_additive`: the forgetful functor to presheaves of
-  abelian groups is additive. Mathlib proves it preserves all limits and reflects isomorphisms
-  but does not record additivity.
 * `AlgebraicGeometry.bijective_sum_map_biprodPowIncl`: **the brick** — for an additive
   `F : X.Modules ⥤ AddCommGrpCat`, `c ↦ ∑ⱼ F(incl j) (c j)` is bijective, with the `n`
   projections as its inverse.
@@ -52,17 +50,13 @@ a finite locally free module of rank `n`; the third is `n` applications of
 
 ## Implementation notes
 
-**Why the additivity of `Scheme.Modules.toPresheaf` is not `inferInstance`.** The composite
-`Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab x` *is* additive by instance
-search once the first factor's additivity is in scope — `CategoryTheory.Functor.additive_comp`
-and Mathlib's instance for the stalk functor
-(`Mathlib/Topology/Sheaves/Abelian.lean`) do the rest. The first factor is not: it is
-`SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _`, both of whose factors carry an
-`Additive` instance in Mathlib, but `AlgebraicGeometry.Scheme.Modules` is a `def` with its *own*
-`Category` instance, so neither the named composite nor its written-out form is found —
-`inferInstanceAs` on the written-out form fails too. What works is
-`CategoryTheory.Functor.additive_of_preserves_binary_products`, from Mathlib's
-`PreservesLimits (toPresheaf X)`.
+**The functor the criterion tests is additive by instance search.** The criterion feeds
+`Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab x` to
+`AlgebraicGeometry.bijective_sum_map_biprodPowIncl`. Its first factor is additive by
+`AlgebraicGeometry.Scheme.Modules.toPresheaf_additive`
+(`StacksFrontier/AlgebraicGeometry/Modules/ToPresheafAdditive.lean`, a stopgap until Mathlib records
+it), its second by Mathlib's instance in `Mathlib/Topology/Sheaves/Abelian.lean`, and the
+composite by Mathlib's instance for a composite of additive functors.
 
 **Why `incl`, `proj` and `desc` are defined by recursion and their recursion equations are not
 stated.** `Scheme.Modules.biprodPow (n + 1)` is *definitionally* `𝒢 ⊞ 𝒢^{⊞ n}` but not
@@ -209,24 +203,6 @@ theorem biprodPow_total (G : X.Modules) (n : ℕ) :
   | succ n ih =>
     exact biprodPow_total_succ_aux G (G.biprodPow n) n (biprodPowProj G n) (biprodPowIncl G n) ih
 
-/-! ### Additivity of the forgetful functor to presheaves of abelian groups -/
-
-/-- **`Scheme.Modules.toPresheaf` is additive.** Mathlib records that it preserves all limits,
-is faithful and reflects isomorphisms, but not that it is additive; additivity follows from
-preservation of binary products in a preadditive category. -/
-theorem toPresheaf_additive (X : Scheme.{u}) : (Scheme.Modules.toPresheaf X).Additive := by
-  have h1 : PreservesLimitsOfShape (Discrete WalkingPair) (Scheme.Modules.toPresheaf X) :=
-    inferInstance
-  exact Functor.additive_of_preserves_binary_products _
-
-/-- **The stalk of the underlying presheaf of abelian groups is an additive functor on
-`X.Modules`**, this being the functor
-`Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk` tests. -/
-theorem toPresheaf_stalkFunctor_additive (X : Scheme.{u}) (x : X) :
-    (Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).Additive := by
-  have := toPresheaf_additive X
-  infer_instance
-
 end Scheme.Modules
 
 /-! ### The brick -/
@@ -301,7 +277,6 @@ theorem isIso_biprodPowDesc_of_bijective_sum_stalkMap (G M : X.Modules) (n : ℕ
           TopCat.Presheaf.stalkFunctor Ab.{u} x).map (ψ j) (c j))) :
     IsIso (Scheme.Modules.biprodPowDesc G M n ψ) := by
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk _ fun x => ?_
-  have hFadd := Scheme.Modules.toPresheaf_stalkFunctor_additive X x
   set F := Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
   have hα := bijective_sum_map_biprodPowIncl F G n
   let e := Equiv.ofBijective _ hα
@@ -336,7 +311,6 @@ theorem isIso_biprodPowDesc_biprodPowIncl (G : X.Modules) (n : ℕ) :
       (Scheme.Modules.biprodPowIncl G n)) := by
   refine isIso_biprodPowDesc_of_bijective_sum_stalkMap G (G.biprodPow n) n
     (Scheme.Modules.biprodPowIncl G n) fun x => ?_
-  have hFadd := Scheme.Modules.toPresheaf_stalkFunctor_additive X x
   exact bijective_sum_map_biprodPowIncl
     (Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x) G n
 

@@ -79,7 +79,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [IsNoetherian X.obj] [Fact ℓ.Prime]
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- The category of `ℤ_ℓ`-modules in universe `u + 1` has limits of size `u + 1`. -/
 local instance strictTower_hasLimitsOfSize_moduleCat :

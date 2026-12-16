@@ -209,7 +209,7 @@ def theta : SymmetricAlgebra Γ(X, V) Γ(𝒞, V) →+* Γ((openT 𝒞).toScheme
 theorem theta_ι (m : Γ(𝒞, V)) :
     theta 𝒞 r hV (SymmetricAlgebra.ι Γ(X, V) Γ(𝒞, V) m) = kappa 𝒞 hV (coordY 𝒞 hV m) := by
   rw [kappa_coordY 𝒞 r hV, theta, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, Stacks.SymAlgSections.symSectionsRingEquiv_ι_eq_ungradedIncl]
+    RingHom.coe_coe, Stacks.SymAlgSections.symSectionsRingEquiv_ι_eq_ungradedIncl]
   exact toVectorBundleRing_ungradedIncl 𝒞 r V m
 
 /-- `theta` sends a scalar `c ∈ R` to `kappa` of the pullback of `c` to `W`. -/
@@ -217,7 +217,7 @@ theorem theta_algebraMap (c : Γ(X, V)) :
     theta 𝒞 r hV (algebraMap Γ(X, V) (SymmetricAlgebra Γ(X, V) Γ(𝒞, V)) c) =
       kappa 𝒞 hV ((space 𝒞).presheaf.map (homOfLE (openW_le 𝒞 hV)).op ((proj 𝒞).app V c)) := by
   rw [kappa_proj_app, theta, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, Stacks.SymAlgSections.symSectionsRingEquiv_algebraMap]
+    RingHom.coe_coe, Stacks.SymAlgSections.symSectionsRingEquiv_algebraMap]
   exact toVectorBundleRing_structure 𝒞 r V c
 
 /-- **`C ⟶ 𝐕(𝒞)` is an isomorphism over `V` on functions**: `theta` is inverse to the

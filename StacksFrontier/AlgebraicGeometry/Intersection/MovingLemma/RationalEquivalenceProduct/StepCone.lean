@@ -237,6 +237,10 @@ theorem mem_closure_or_exists_mem_of_apply_ne_zero {Y : Scheme.{u}} (z : Y)
     exact (hy' (by rw [single_add_sum_smul_single_apply_of_forall_ne z y' S m hex,
       ite_eq_right hy'z])).elim
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 open scoped Classical in
 /-- **The cone of Tag 0B0E, read on an open subvariety `Y` of `X̄`.** -/
 theorem exists_cone_data (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}} (N : ℕ)

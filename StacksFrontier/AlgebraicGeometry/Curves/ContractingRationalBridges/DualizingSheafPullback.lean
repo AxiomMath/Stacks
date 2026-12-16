@@ -102,7 +102,7 @@ theorem nonempty_pullback_dualizingSheafOverField_iso_unit_of_isRationalBridge
     simp
   have : Module.Finite k Γ(C.subscheme, ⊤) := (isField_and_finite_globalSections k fC).2
   have : IsCurve Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ :=
-    { topologicalKrullDim_eq_one := hCdim }
+    { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hCdim }
   have hdeg' : invertibleCurveDegree Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ hCdim.le
       ((Scheme.Modules.pullback C.subschemeι).obj
         (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0 := by

@@ -152,7 +152,7 @@ theorem bot_mem_of_isEmpty [IsAffine S] {Y : AppProetale S} (hY : IsEmpty Y.obj.
     (⊥ : Sieve Y) ∈ (inclusion S).inducedTopology (Scheme.ProEt.topology S) Y := by
   refine mem_inducedTopology_of_functorPushforward_mem ?_
   rw [Sieve.functorPushforward_bot]
-  exact Scheme.ProEt.bot_mem_topology_of_isEmpty Y.obj hY
+  exact Scheme.ProEt.bot_mem_topology Y.obj
 
 /-- **A sheaf of sets on `S_app` takes a finite coproduct to a product.** -/
 theorem bijective_map_cofan_inj_of_isSheaf [IsAffine S] {ι : Type u} [Finite ι]

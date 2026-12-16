@@ -56,6 +56,9 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
   {R : Cᵒᵖ ⥤ CommRingCat.{max u v w}} (a : R ⟶ A.obj)
 
+attribute [local instance] hasSheafifyType wEqualsLocallyBijectiveType
+  wEqualsLocallyBijectiveCommRingCat
+
 /-- **`H^i(L_{B/A})` is the sheafification of `U ↦ H^i(L_{B(U)/R(U)})`**, for a presheaf of base
 rings `R ⟶ A` inverted by sheafification: the sheafification functor of presheaves of modules is
 exact, so it commutes with cohomology, and the sheafification of the complex

@@ -167,10 +167,6 @@ private noncomputable def terminalObjIso (S : Scheme.{u}) (hS : B.Contains S) :
     yoneda.obj (Over.mk (𝟙 (B.obj hS))) ≅ ⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   ((Over.mkIdTerminal (X := B.obj hS)).isTerminalObj yoneda _).uniqueUpToIso terminalIsTerminal
 
-/-- The terminal scheme is affine: it is isomorphic to the spectrum of the integers. -/
-private theorem isAffine_terminalScheme : IsAffine (⊤_ Scheme.{u}) :=
-  IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
-
 /-- The terminal scheme is locally Noetherian: the integers form a Noetherian ring. -/
 private theorem isLocallyNoetherian_terminalScheme : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
   have e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
@@ -186,7 +182,7 @@ private theorem isQuasiCompactSpace_terminalPresheaf :
       (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
   isQuasiCompactSpace_of_iso B _ hZ (terminalObjIso B (⊤_ Scheme.{u}) hZ)
     (isQuasiCompactSpace_yoneda_of_isAffine B _ hZ (Over.mk (𝟙 (B.obj hZ)))
-      isAffine_terminalScheme)
+      (inferInstance : IsAffine (⊤_ Scheme.{u})))
 
 /-- An isomorphism of presheaves on the big fppf site has every relative morphism property
 pulled back from a property of schemes which contains the identities and respects

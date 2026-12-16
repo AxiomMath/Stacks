@@ -645,7 +645,7 @@ private lemma homComplexRHomologyEquivDerivedHom_ofHom {A : Type u} [CommRing A]
   change (Iso.homCongr _ _)
     (DerivedCategory.Qh.map (CochainComplex.HomComplex.CohomologyClass.homAddEquiv
       (homComplexRHomologyAddEquiv P F 0 _))) = _
-  erw [homComplexRHomologyAddEquiv_cyclesMk P F 0
+  rw [homComplexRHomologyAddEquiv_cyclesMk P F 0
     (CochainComplex.HomComplex.Cocycle.ofHom g)]
   change (DerivedCategory.quotientCompQhIso (ModuleCat.{v} A)).inv.app P ≫
     ((HomotopyCategory.quotient (ModuleCat.{v} A) (.up ℤ)) ⋙ DerivedCategory.Qh).map
@@ -686,7 +686,7 @@ private lemma exists_homComplexR_homologyClass_ofHom {A : Type u} [CommRing A]
   obtain ⟨z, hz⟩ := CochainComplex.HomComplex.CohomologyClass.mk_surjective
     (homComplexRHomologyAddEquiv P F 0 x)
   refine ⟨z.homOf, (homComplexRHomologyAddEquiv P F 0).injective ?_⟩
-  erw [homComplexRHomologyAddEquiv_cyclesMk P F 0
+  rw [homComplexRHomologyAddEquiv_cyclesMk P F 0
     (CochainComplex.HomComplex.Cocycle.ofHom z.homOf)]
   rwa [CochainComplex.HomComplex.Cocycle.ofHom_homOf_eq_self]
 

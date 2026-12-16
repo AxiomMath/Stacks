@@ -61,9 +61,6 @@ namespace Stacks.EtaleCohomology
 
 section Ord
 
-/-- The structure morphism of an étale `X`-scheme is étale. -/
-private instance etale_hom_of_etale {X : Scheme.{u}} (U : X.Etale) : Etale U.hom := U.prop
-
 private instance isLocallyNoetherian_obj_id {X : Scheme.{u}} (U : X.Etale)
     [IsLocallyNoetherian U.left] : IsLocallyNoetherian ((𝟭 Scheme).obj U.left) :=
   inferInstanceAs (IsLocallyNoetherian U.left)

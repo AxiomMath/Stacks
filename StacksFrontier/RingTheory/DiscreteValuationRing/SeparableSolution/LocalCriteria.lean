@@ -547,18 +547,18 @@ private theorem formallySmoothNAdic_of_formallySmoothNAdic_max
     RingHom.FormallySmoothNAdic.{w} φ n := by
   intro A _ J hJ f ψ hcomm hk
   let e : ULift.{w'} A ≃+* A := ULift.ringEquiv
-  let J' : Ideal (ULift.{w'} A) := J.map e.symm
+  let J' : Ideal (ULift.{w'} A) := J.map (e.symm : A →+* ULift.{w'} A)
   have hJ' : J' ^ 2 = 0 := by
-    change (J.map e.symm) ^ 2 = 0
+    change (J.map (e.symm : A →+* ULift.{w'} A)) ^ 2 = 0
     rw [← Ideal.map_pow, hJ, Ideal.zero_eq_bot, Ideal.map_bot]
   let q : (ULift.{w'} A ⧸ J') ≃+* (A ⧸ J) := Ideal.quotientEquiv J' J e (by
-    change J = Ideal.map e (J.map e.symm)
+    change J = Ideal.map (e : ULift.{w'} A →+* A) (J.map (e.symm : A →+* ULift.{w'} A))
     exact (Ideal.map_of_equiv (I := J) e.symm).symm)
   obtain ⟨g, hg1, hg2⟩ := h (ULift.{w'} A) J' hJ' (e.symm.toRingHom.comp f)
     (q.symm.toRingHom.comp ψ) (by
       ext r
       apply q.injective
-      simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
         RingEquiv.apply_symm_apply]
       rw [← RingHom.comp_apply ψ, hcomm]
       simp [q, Ideal.quotientEquiv_apply]) (by
@@ -570,7 +570,7 @@ private theorem formallySmoothNAdic_of_formallySmoothNAdic_max
   refine ⟨e.toRingHom.comp g, ?_, ?_⟩
   · ext s
     have := congrArg q (DFunLike.congr_fun hg1 s)
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       RingEquiv.apply_symm_apply] at this
     rw [← this]
     simp [q, Ideal.quotientEquiv_apply]

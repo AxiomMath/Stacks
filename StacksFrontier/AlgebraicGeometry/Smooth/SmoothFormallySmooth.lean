@@ -151,16 +151,6 @@ theorem isFirstOrderThickening_morphismRestrict {T T' : Scheme.{u}} {i : T ⟶ T
     Pi.bot_apply] at h2 ⊢
   rwa [Scheme.ker_morphismRestrict_ideal]
 
-/-- Restricting a morphism to a smaller open of the target is the same as restricting it to the
-larger one and then including: for `e : W ≤ V'`, the square formed by `i ∣_ W`, `i ∣_ V'` and the
-two inclusions commutes. -/
-theorem morphismRestrict_comp_homOfLE {T T' : Scheme.{u}} (i : T ⟶ T') {W V' : T'.Opens}
-    (e : W ≤ V') :
-    (i ∣_ W) ≫ T'.homOfLE e = T.homOfLE (show i ⁻¹ᵁ W ≤ i ⁻¹ᵁ V' from fun _ hx => e hx) ≫
-      (i ∣_ V') := by
-  rw [← cancel_mono V'.ι, Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, Category.assoc,
-    morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
-
 /-- **Lifts along a thickening glue.** Let `i : T ⟶ T'` be a morphism of schemes and let `a`,
 `h` present a lifting problem for `f : X ⟶ S`. Given an open cover `U` of `T'` together with a
 solution `b j` of the restricted lifting problem over each `U j`, such that any two of them agree
@@ -310,7 +300,7 @@ theorem formallySmoothScheme_of_formallyUnramified {X S : Scheme.{u}} (f : X ⟶
   have hres : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
       (i ∣_ (V' j ⊓ V' k)) ≫ T'.homOfLE e ≫ b l = (i ⁻¹ᵁ (V' j ⊓ V' k)).ι ≫ a := by
     intro l e
-    rw [← Category.assoc, morphismRestrict_comp_homOfLE, Category.assoc, hba l, ← Category.assoc,
+    rw [← Category.assoc, morphismRestrict_homOfLE, Category.assoc, hba l, ← Category.assoc,
       Scheme.homOfLE_ι]
   have hresf : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
       (T'.homOfLE e ≫ b l) ≫ f = (V' j ⊓ V' k).ι ≫ h := by

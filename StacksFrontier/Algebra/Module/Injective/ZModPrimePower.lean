@@ -172,7 +172,7 @@ theorem isPowExact_finsupp (X : Type*) : IsPowExact p m (X →₀ ZMod (p ^ m)) 
   refine ⟨Finsupp.mapRange c hc0 x, ?_⟩
   ext i
   have hi : p ^ a • x i = 0 := by simpa using congrArg (fun z => z i) hx
-  simp only [Finsupp.smul_apply, Finsupp.mapRange_apply, c, dite_eq_left hi]
+  simp only [smul_apply, Finsupp.mapRange_apply, c, dite_eq_left hi]
   by_cases h0 : x i = 0
   · simp [h0]
   · rw [ite_eq_right h0]

@@ -801,7 +801,7 @@ theorem sum_support_sub_single_eq_of_subset {ι : Type u} [DecidableEq ι] {X : 
   · intro K hK
     obtain ⟨-, hKi⟩ := Finset.mem_filter.mp hK
     refine Finset.mem_filter.mpr ⟨hKi, ?_⟩
-    simp [Finsupp.add_apply]
+    simp
   · intro K hK
     obtain ⟨-, hKi⟩ := Finset.mem_filter.mp hK
     exact tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hKi))

@@ -174,7 +174,6 @@ theorem kernelIdealSheaf_adicFibreFstHom_obj_of_isAffine (n : ℕ)
     (by ext W s; exact Limits.IsTerminal.hom_ext Over.mkIdTerminal _ _)
   refine h.trans ?_
   rw [definingIdealAt_adicThickeningSubspace_selfChart]
-  rfl
 
 end AlgebraicGeometry.Space
 

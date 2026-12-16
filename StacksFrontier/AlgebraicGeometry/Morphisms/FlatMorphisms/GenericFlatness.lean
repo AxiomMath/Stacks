@@ -394,17 +394,6 @@ private theorem affineGood_preimage_isQuasiSeparated
 
 end
 
-/-- The intersection of a finite family of dense open sets is dense. -/
-@[ega "I 7.1.1" "density clause"]
-private theorem dense_sInter_of_finite
-    {X : Type*} [TopologicalSpace X] {s : Set (Set X)} (hs : s.Finite)
-    (ho : ∀ U ∈ s, IsOpen U) (hd : ∀ U ∈ s, Dense U) : Dense (⋂₀ s) := by
-  induction s, hs using Set.Finite.induction_on with
-  | empty => simp
-  | @insert U s hUs hs ih =>
-    simp only [sInter_insert, forall_mem_insert] at ho hd ⊢
-    exact (hd.1).inter_of_isOpen_left (ih ho.2 hd.2) ho.1
-
 /-- A finite family of finite type algebras and finite modules has a common dense open on which
 all affine generic-flatness conclusions hold. -/
 private theorem exists_dense_open_common_good
@@ -430,7 +419,7 @@ private theorem exists_dense_open_common_good
   have hWopen : IsOpen W := hrange.isOpen_sInter fun V hV => by
     obtain ⟨i, rfl⟩ := hV
     exact (hU i).1
-  have hWdense : Dense W := dense_sInter_of_finite hrange
+  have hWdense : Dense W := hrange.dense_sInter
     (fun V hV => by obtain ⟨i, rfl⟩ := hV; exact (hU i).1)
     (fun V hV => by obtain ⟨i, rfl⟩ := hV; exact (hU i).2.1)
   refine ⟨W, hWopen, hWdense, ?_⟩

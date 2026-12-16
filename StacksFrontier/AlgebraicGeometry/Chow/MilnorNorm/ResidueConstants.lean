@@ -186,7 +186,7 @@ theorem quotientRingEquivResidueField_symm_residue_constants {d : ℕ}
         (constantsToLocalization (Ideal.span {poly ψ}))) =
       algebraMap k (Polynomial k ⧸ Ideal.span {poly ψ}) := by
   refine RingHom.ext fun c ↦ ?_
-  simp only [RingHom.comp_apply, constantsToLocalization, RingEquiv.coe_toRingHom]
+  simp only [RingHom.comp_apply, constantsToLocalization, RingHom.coe_coe]
   rw [residue_algebraMap_eq_quotientRingEquivResidueField, RingEquiv.symm_apply_apply]
   rfl
 

@@ -114,7 +114,7 @@ theorem isIso_baseChangeCohomologyMap_restrictedSheafHomComparison
     (a : ℤ) (hK : K.IsGE a) (hK' : K'.IsGE a) (ch : BaseChangeChart f g f' g')
     (y : Spec ch.A') (n : ℤ) :
     IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d)
-      (Spec.map ch.c) (isPullback_specMap ch.isPushout).w
+      (Spec.map ch.c) (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w
       (((derivedSheafHom (Spec ch.A).sheaf).obj
         (op ((derivedPullback ch.incU.toLRSHom.toShHom).obj E))).obj
           ((derivedPullback ch.incU.toLRSHom.toShHom).obj K))
@@ -133,7 +133,7 @@ theorem isIso_baseChangeCohomologyMap_restrictedSheafHomComparison
   have := ch.isOpenImmersion_incV
   have := ch.isOpenImmersion_incV'
   have := ch.isOpenImmersion_incU' hsq
-  have hpb := isPullback_specMap ch.isPushout
+  have hpb := isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout
   have hj : AlgebraicGeometry.IsFlat ch.incU.toLRSHom.toShHom := fun x => Flat.stalkMap ch.incU x
   have hj' : AlgebraicGeometry.IsFlat ch.incU'.toLRSHom.toShHom :=
     fun x => Flat.stalkMap ch.incU' x
@@ -176,7 +176,7 @@ theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison
     (a : ℤ) (hK : K.IsGE a) (hK' : K'.IsGE a) (ch : BaseChangeChart f g f' g')
     (y : Spec ch.A') (n : ℤ) :
     IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d)
-      (Spec.map ch.c) (isPullback_specMap ch.isPushout).w
+      (Spec.map ch.c) (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w
       ((derivedPullback ch.incU.toLRSHom.toShHom).obj
         (((derivedSheafHom X.sheaf).obj (op E)).obj K))
       ((derivedPullback ch.incU'.toLRSHom.toShHom).obj
@@ -204,7 +204,8 @@ theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison
           ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K')).isIso_hom
   refine (isIso_baseChangeCohomologyMap_iff_of_isIso_target _ _ _ _ _ _ _ _ _ _ hψ y n).1 ?_
   refine (congrArg (fun t => IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b)
-    (Spec.map ch.d) (Spec.map ch.c) (isPullback_specMap ch.isPushout).w _ _ t y n))
+    (Spec.map ch.d) (Spec.map ch.c) (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w
+      _ _ t y n))
     (Stacks.Cohomology.BaseChangeCover.pullDatum_baseChangeSheafHomComparison
       (Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom ch.incU.toLRSHom.toShHom
       g'.toLRSHom.toShHom (comp_toShHom_of_comm ch.wU'U.symm) E K K' φ)).mpr ?_

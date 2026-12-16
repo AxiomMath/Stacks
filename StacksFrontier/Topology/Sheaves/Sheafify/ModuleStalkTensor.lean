@@ -535,7 +535,7 @@ theorem rawB_smul_left (r : O.stalk x)
     rawB O O' α F x (r • mx) sx
       = (stalkHom O O' α x).hom r • rawB O O' α F x mx sx := by
   obtain ⟨W, hxW, m, r0, s, rfl, rfl, rfl⟩ := exists_germ_eq_triple x F.presheaf O O' mx r sx
-  erw [← PresheafOfModules.germ_smul (R := O) F x W hxW r0 m]
+  rw [← PresheafOfModules.germ_smul (R := O) F x W hxW r0 m]
   rw [rawB_germ, rawB_germ, stalkHom_germ O O' α x W hxW r0, germTmul_smul, germTmul_balance]
 
 end RawB

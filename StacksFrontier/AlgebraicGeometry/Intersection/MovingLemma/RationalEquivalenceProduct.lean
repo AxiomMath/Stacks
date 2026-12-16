@@ -67,6 +67,8 @@ theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_isOpenImmersion (r s
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
   have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
+  have := (‹IsVariety k p›).toIsIntegral
+  have := (‹IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))›).toIsIntegral
   have : IsVariety k (p ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
     simpa using ‹IsVariety k p›
   -- `Y` has the dimension of `X̄`

@@ -27,11 +27,11 @@ of `f`.
 
 ## Main definitions
 
-* `Stacks.SheafOfModules.InternalHom.slicePhi`: the structure map localized at `W`, and
-  `Stacks.SheafOfModules.InternalHom.psiOfIsIso` the inverse structure map an invertible structure
-  map determines along an equivalence of sites.
+* `Stacks.SheafOfModules.InternalHom.slicePhi`: the structure map localized at `W`.
 * `Stacks.SheafOfModules.InternalHom.sliceModulesEquiv'`: the induced equivalence of sheaves of
-  modules on `D/u(W)` and on `C/W`.
+  modules on `D/u(W)` and on `C/W`, with the inverse structure map
+  `Stacks.SheafOfModules.InternalHom.inverseStructureMapOfIso` that the invertible localized
+  structure map determines.
 * `Stacks.SheafOfModules.InternalHom.sliceEquivInternalHomIso`: **the transport**, the
   isomorphism `φ_* Hom_{O_D}(A, B) ≅ Hom_{O_C}(φ_* A, φ_* B)`.
 * `Stacks.SheafOfModules.InternalHom.sliceEquivInternalHomSmallIso`: the same isomorphism for the
@@ -109,46 +109,6 @@ variable {C' : Type*} [Category C'] {D' : Type*} [Category D']
 instance isIso_hom_of_isIso' : IsIso ph.hom :=
   inferInstanceAs (IsIso ((sheafToPresheaf J' RingCat.{w}).map ph))
 
-/-- The inverse structure map determined by an invertible structure map along an equivalence of
-sites: transport along the counit, then invert. -/
-def psiOfIsIso : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} K' J').obj S :=
-  ⟨Functor.whiskerRight (NatTrans.op e.counit) R.obj ≫
-    Functor.whiskerLeft e.inverse.op (inv ph.hom)⟩
-
-/-- The counit of `e`, whiskered into `R`, factors as `psiOfIsIso e R S ph` followed by `ph`
-whiskered along `e.inverse`. -/
-theorem psiOfIsIso_counit :
-    Functor.whiskerRight (NatTrans.op e.counit) R.obj =
-      (psiOfIsIso e R S ph).hom ≫ e.inverse.op.whiskerLeft ph.hom := by
-  ext T x
-  exact (ConcreteCategory.congr_hom
-    (NatTrans.congr_app (IsIso.inv_hom_id ph.hom) (e.inverse.op.obj T))
-    ((RingCat.Hom.hom (R.obj.map (e.counit.app T.unop).op)) x)).symm
-
-/-- The composite of `ph`, `psiOfIsIso e R S ph` whiskered along `e.functor` and the unit of `e`
-whiskered into `S` is the identity of `S`. -/
-theorem psiOfIsIso_unit :
-    ph.hom ≫ e.functor.op.whiskerLeft (psiOfIsIso e R S ph).hom ≫
-      Functor.whiskerRight (NatTrans.op e.unit) S.obj = 𝟙 S.obj := by
-  ext T : 2
-  obtain ⟨T⟩ := T
-  have hn := ph.hom.naturality (e.unit.app T).op
-  dsimp only [Functor.id_obj, Functor.op_obj, unop_op, Functor.comp_obj, Functor.op_map] at hn
-  have hi : (inv ph.hom).app (op (e.inverse.obj (e.functor.obj T))) ≫
-      ph.hom.app (op (e.inverse.obj (e.functor.obj T))) = 𝟙 _ :=
-    (asIso ph.hom).inv_hom_id_app _
-  simp only [psiOfIsIso, NatTrans.comp_app, Functor.whiskerLeft_app,
-    Functor.whiskerRight_app, NatTrans.op_app, NatTrans.id_app, Category.assoc]
-  rw [← cancel_mono (ph.hom.app (op T))]
-  dsimp only [Functor.id_obj, Functor.op_obj, unop_op, Functor.comp_obj]
-  simp only [Category.assoc, Category.id_comp]
-  rw [hn, ← Category.assoc ((inv ph.hom).app _) (ph.hom.app _), hi, Category.id_comp]
-  change ph.hom.app (op T) ≫ R.obj.map (e.counit.app (e.functor.obj T)).op ≫
-      R.obj.map (e.functor.map (e.unit.app T)).op = ph.hom.app (op T)
-  rw [← Functor.map_comp, ← op_comp, e.functor_unit_comp T]
-  simp only [Functor.id_obj, Functor.op_obj, op_id, CategoryTheory.Functor.map_id]
-  exact Category.comp_id (ph.hom.app (op T))
-
 end General
 
 /-- Sheaves of modules on `D/u(W)` and on `C/W` agree along the equivalence of slices. -/
@@ -156,8 +116,9 @@ def sliceModulesEquiv' (W : Y.C) :
     _root_.SheafOfModules.{m} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over (F.obj W)) ≌
       _root_.SheafOfModules.{m} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O).over W) :=
   _root_.SheafOfModules.pushforwardPushforwardEquivalence (sliceEquiv F W)
-    (slicePhi F φ W) (psiOfIsIso _ _ _ (slicePhi F φ W))
-    (psiOfIsIso_counit _ _ _ (slicePhi F φ W)) (psiOfIsIso_unit _ _ _ (slicePhi F φ W))
+    (slicePhi F φ W) (inverseStructureMapOfIso (sliceEquiv F W) (slicePhi F φ W))
+    (pushforwardIdHom_comp_counit_eq_inverseStructureMapOfIso (sliceEquiv F W) (slicePhi F φ W))
+    (comp_inverseStructureMapOfIso_unit (sliceEquiv F W) (slicePhi F φ W))
 
 variable (A B : _root_.SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 

@@ -635,7 +635,7 @@ public theorem isRigEtaleArrow_of_finite_etale_family {B A : Type u} [CommRing B
         have h1 : eB.symm (CompletionOver.canonicalMap (RingHom.id B) b) = b := by
           rw [← heB]
           exact eB.symm_apply_apply b
-        simp only [RingHom.comp_apply, φ, RingEquiv.coe_toRingHom, h1, RingEquiv.apply_symm_apply]
+        simp only [RingHom.comp_apply, φ, RingHom.coe_coe, h1, RingEquiv.apply_symm_apply]
         rw [CompletionOver.piRingEquiv_canonicalMap]
         rfl }
   intro _ _ _ _

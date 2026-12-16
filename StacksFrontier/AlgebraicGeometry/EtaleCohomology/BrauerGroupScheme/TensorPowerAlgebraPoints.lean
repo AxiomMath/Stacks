@@ -77,15 +77,6 @@ namespace CategoryTheory.MonoidalCategory
 
 variable {C : Type*} [Category C] [MonoidalCategory C]
 
-/-- **Whiskering with the monoidal unit on the left is conjugation by the left unitor.** Stated
-with every object a variable, so that it applies at a spelling where `rw` cannot build its
-motive; see the implementation notes of
-`StacksFrontier.AlgebraicGeometry.EtaleCohomology.BrauerGroupScheme.TensorPowerAlgebraPoints`. -/
-theorem whiskerLeft_unit_eq_conj {X Y : C} (g : X ⟶ Y) :
-    𝟙_ C ◁ g = (λ_ X).hom ≫ g ≫ (λ_ Y).inv := by
-  rw [← Category.assoc, Iso.eq_comp_inv]
-  exact leftUnitor_naturality g
-
 /-- **A point tensored with the identity of the unit, read through the left unitor, is the
 point.** -/
 theorem leftUnitorInv_id_tensorHom_leftUnitor {Y : C} (g : 𝟙_ C ⟶ Y) :
@@ -227,7 +218,7 @@ theorem natTensorPowPoint_curry' {E : ModuleSheaf S}
   | 0, f => by
     have h1 : 𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ f (Fin.last 0)
         = (λ_ E).hom ≫ f (Fin.last 0) ≫ (λ_ E).inv :=
-      (id_tensorHom _ _).trans (whiskerLeft_unit_eq_conj _)
+      (id_tensorHom _ _).trans (MonoidalCategory.id_whiskerLeft _)
     change (λ_ (𝟙_ (ModuleSheaf S))).inv ≫
         (𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ MonoidalClosed.curry' (f (Fin.last 0))) ≫
         ((λ_ ((MonoidalClosed.internalEnd E).X)).hom ≫

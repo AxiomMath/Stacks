@@ -356,7 +356,8 @@ private theorem exists_primeSpectrum_comap_bijective_of_directed_ranges
     (hmono : Monotone fun i => (f i).range)
     (hcover : ∀ x : C, ∃ i, x ∈ (f i).range) :
     ∃ i, ∀ j, i ≤ j → Function.Bijective (PrimeSpectrum.comap (f j).toRingHom) ∧
-      ∀ q : PrimeSpectrum C, (q.asIdeal.comap (f j)).map (f j) = q.asIdeal := by
+      ∀ q : PrimeSpectrum C,
+        (q.asIdeal.comap (f j : S j →+* C)).map (f j : S j →+* C) = q.asIdeal := by
   let R (i : ι) := (f i).range.toSubring
   have hint (i : ι) : (R i).subtype.IsIntegral := by
     let g : B →+* R i := (algebraMap B C).codRestrict (R i) fun b =>
@@ -366,7 +367,7 @@ private theorem exists_primeSpectrum_comap_bijective_of_directed_ranges
     exact algebraMap_isIntegral_iff.mpr inferInstance
   obtain ⟨i, hi⟩ := exists_primeSpectrum_comap_bijective R hmono hcover hint
   obtain ⟨k, hk⟩ := exists_forall_prime_map_comap_eq_of_directed_ranges S
-    (fun j => (f j).toRingHom) hmono hcover
+    (fun j => (f j : S j →+* C)) hmono hcover
   obtain ⟨m, him, hkm⟩ := exists_ge_ge i k
   refine ⟨m, fun j hmj => ⟨?_, hk j (hkm.trans hmj)⟩⟩
   have hij := him.trans hmj
@@ -433,7 +434,8 @@ theorem exists_primeSpectrum_bijective_integralClosure_reducedTensor_finite_stag
       ∀ G : IntermediateField K E, Module.Finite K G → F ≤ G →
         Function.Bijective (PrimeSpectrum.comap (f G).mapIntegralClosure.toRingHom) ∧
         ∀ q : PrimeSpectrum (integralClosure B ((L ⊗[K] E) ⧸ nilradical (L ⊗[K] E))),
-          (q.asIdeal.comap (f G).mapIntegralClosure).map (f G).mapIntegralClosure =
+          (q.asIdeal.comap (RingHomClass.toRingHom (f G).mapIntegralClosure)).map
+              (RingHomClass.toRingHom (f G).mapIntegralClosure) =
             q.asIdeal := by
   classical
   dsimp only
@@ -470,8 +472,9 @@ theorem exists_primeSpectrum_bijective_integralClosureMap_finite_stage
         Function.Bijective (PrimeSpectrum.comap
           (G.val.restrictScalars A).mapIntegralClosure.toRingHom) ∧
         ∀ q : PrimeSpectrum (integralClosure A E),
-          (q.asIdeal.comap (G.val.restrictScalars A).mapIntegralClosure).map
-            (G.val.restrictScalars A).mapIntegralClosure = q.asIdeal := by
+          (q.asIdeal.comap
+              (RingHomClass.toRingHom (G.val.restrictScalars A).mapIntegralClosure)).map
+            (RingHomClass.toRingHom (G.val.restrictScalars A).mapIntegralClosure) = q.asIdeal := by
   classical
   let C := integralClosure A E
   let g (F : IntermediateField K E) := (F.val.restrictScalars A).mapIntegralClosure

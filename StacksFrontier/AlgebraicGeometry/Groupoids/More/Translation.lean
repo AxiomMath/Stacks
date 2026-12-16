@@ -63,40 +63,6 @@ public noncomputable def leftTranslation {S : Scheme.{u}} (G : GroupoidScheme S)
     G.arrows ⟶ G.arrows :=
   pullback.lift (G.target ≫ a) (𝟙 G.arrows) (by simp [Category.assoc, ha]) ≫ G.comp
 
-/-- Evaluation of the global sections of the spectrum of a field at a point is an
-isomorphism onto the residue field there, because the field has a single prime. -/
-private lemma isIso_Γevaluation {k : Type u} [Field k] (x : Spec (.of k)) :
-    IsIso ((Spec (.of k)).Γevaluation x) := by
-  let p : Ideal k := x.asIdeal
-  have : p.IsPrime := x.isPrime
-  let e₀ : CommRingCat.of k ≅ CommRingCat.of p.ResidueField :=
-    p.algEquivResidueFieldOfField.toRingEquiv.toCommRingCatIso
-  let e := e₀ ≪≫ (Scheme.Spec.residueFieldIso (.of k) x).symm
-  have he₀ : e₀.hom = CommRingCat.ofHom (algebraMap k p.ResidueField) := by
-    ext z
-    simp [e₀, Ideal.algEquivResidueFieldOfField_apply]
-  have heq : (Spec (.of k)).Γevaluation x = (Scheme.ΓSpecIso (.of k)).hom ≫ e.hom := by
-    dsimp [e]
-    rw [he₀]
-    calc
-      (Spec (.of k)).Γevaluation x = (Scheme.ΓSpecIso (.of k)).hom ≫
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation x) := by
-            simp
-      _ = (Scheme.ΓSpecIso (.of k)).hom ≫
-          (CommRingCat.ofHom (algebraMap k x.asIdeal.ResidueField) ≫
-            (Scheme.Spec.residueFieldIso (.of k) x).inv) := by
-              congr 1
-              change (Scheme.ΓSpecIso (.of k)).inv ≫
-                  ((Spec (.of k)).presheaf.germ ⊤ x trivial ≫
-                    (Spec (.of k)).residue x) = _
-              rw [← Scheme.Spec.algebraMap_residueFieldIso_inv]
-      _ = (Scheme.ΓSpecIso (.of k)).hom ≫
-          (CommRingCat.ofHom (algebraMap k p.ResidueField) ≫
-            (Scheme.Spec.residueFieldIso (.of k) x).symm.hom) := by rfl
-      _ = (Scheme.ΓSpecIso (.of k)).hom ≫ e.hom := by rfl
-  rw [heq]
-  infer_instance
-
 /-- The source-normalized family of arrows representing `r`, together with its normalization
 and the fact that it represents `r`. -/
 public noncomputable def sourceNormalizedArrowData {S : Scheme.{u}} (G : GroupoidScheme S)
@@ -189,8 +155,6 @@ field at the unique point is an isomorphism. -/
 private lemma isIsoSpecFieldHom {k : Type u} [Field k]
     (f : Spec (.of k) ⟶ Spec (.of k))
     (hf : IsIso (f.residueFieldMap (default : Spec (.of k)))) : IsIso f := by
-  have := isIso_Γevaluation (f default)
-  have := isIso_Γevaluation (default : Spec (.of k))
   have : IsIso (f.appTop ≫ (Spec (.of k)).Γevaluation default) := by
     rw [← Scheme.Γevaluation_naturality]
     infer_instance

@@ -118,29 +118,6 @@ private theorem directSumRingEquiv_of (e : ∀ i, D i ≃+ E i)
 
 end DirectSumBridge
 
-/-! ### `Proj` of a graded ring only depends on its graded isomorphism class -/
-
-section ProjIso
-
-variable {R S σ τ : Type u} [CommRing R] [CommRing S]
-variable [SetLike σ R] [AddSubgroupClass σ R] [SetLike τ S] [AddSubgroupClass τ S]
-variable {𝒟 : ℕ → σ} {ℰ : ℕ → τ} [GradedRing 𝒟] [GradedRing ℰ]
-
-/-- A graded ring homomorphism with a one-sided inverse satisfies Mathlib's hypothesis for
-`AlgebraicGeometry.Proj.map`. -/
-private theorem irrelevant_le_map_of_comp_eq_id (f : 𝒟 →+*ᵍ ℰ) (g : ℰ →+*ᵍ 𝒟)
-    (hfg : f.comp g = GradedRingHom.id ℰ) :
-    HomogeneousIdeal.irrelevant ℰ ≤ (HomogeneousIdeal.irrelevant 𝒟).map f := by
-  refine (HomogeneousIdeal.irrelevant_le _).2 fun n hn x hx => ?_
-  have hxy : f (g x) = x := by
-    change (f.comp g) x = x
-    rw [hfg]; rfl
-  rw [← hxy]
-  exact Ideal.mem_map_of_mem f
-    (HomogeneousIdeal.mem_irrelevant_of_mem _ hn (g.map_mem hx))
-
-end ProjIso
-
 /-! ### One-variable polynomials -/
 
 section OneVar

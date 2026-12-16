@@ -390,13 +390,12 @@ private theorem finrank_quotient_range_cotangentComplexBaseChange
   let G : ResidueField B ⊗[B] P.CotangentSpace →ₗ[ResidueField B]
       ResidueField B ⊗[B] Ω[B⁄k] := LinearMap.baseChange (ResidueField B) P.toKaehler
   have hGsurj : Function.Surjective G := by
-    change Function.Surjective (LinearMap.baseChange (ResidueField B) P.toKaehler)
+    unfold G
     rw [LinearMap.baseChange_eq_lTensor]
     exact LinearMap.lTensor_surjective _ Algebra.Extension.toKaehler_surjective
   have hexact : Function.Exact
       (LinearMap.baseChange (ResidueField B) P.cotangentComplex) G := by
-    change Function.Exact (LinearMap.baseChange (ResidueField B) P.cotangentComplex)
-      (LinearMap.baseChange (ResidueField B) P.toKaehler)
+    unfold G
     simp only [LinearMap.baseChange_eq_lTensor]
     exact lTensor_exact _ Algebra.Extension.exact_cotangentComplex_toKaehler
       Algebra.Extension.toKaehler_surjective

@@ -119,7 +119,7 @@ theorem exists_finite_separable_torsionBy_of_genus_eq_one [IsCurve k f] [Smooth 
       Nonempty (Submodule.torsionBy ℤ
         (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
         (Fin 2 → ZMod n)) := by
-  have : Nonempty X := inferInstance
+  have : Nonempty X := (‹IsCurve k f›).toIsVariety.toIsIntegral.nonempty
   obtain ⟨x, ⟨-, hfin, hsep⟩⟩ :=
     (dense_closedPoints_with_finite_separable_residueField_of_smooth f).nonempty
   obtain ⟨k', _, _, h1, h2, -, h4, h5⟩ :=

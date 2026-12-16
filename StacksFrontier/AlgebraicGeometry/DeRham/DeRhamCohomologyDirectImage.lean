@@ -113,12 +113,6 @@ local instance preservesFiniteColimits_restrictScalars' {R S : Type u} [Ring R] 
   intro G
   infer_instance
 
-/-- **Restriction of scalars is additive**, at the plain spelling used for a ring map into
-`Γ(U, 𝒪_Z)`. -/
-local instance restrictScalarsAdditive' {R S : Type u} [Ring R] [Ring S] (φ : R →+* S) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨by intros; rfl⟩
-
 /-- **Restriction of scalars along `f^♯` over `V` is additive**, stated with the source category
 spelled as the target of sections over `f⁻¹V`. `Mathlib` spells it as `Γ(V, (opensMap f)_* 𝒪_X)`,
 which instance search does not unfold to this form. -/

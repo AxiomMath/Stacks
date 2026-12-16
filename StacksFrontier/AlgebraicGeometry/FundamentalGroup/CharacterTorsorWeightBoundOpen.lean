@@ -61,7 +61,7 @@ theorem isCurve_comp_of_isOpenImmersion {k K₀ : Type u} [Field k] [Field K₀]
     (r : Ybar ⟶ Spec (.of K₀)) [IsProper r] : IsCurve K₀ (j ≫ r) := by
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
   have : QuasiCompact (j ≫ r) := quasiCompact_of_compactSpace (j ≫ r)
-  have : IsVariety K₀ (j ≫ r) := {}
+  have : IsVariety K₀ (j ≫ r) := { toIsIntegral := (‹IsCurve k g›).toIsVariety.toIsIntegral }
   exact { topologicalKrullDim_eq_one := IsCurve.topologicalKrullDim_eq_one (k := k) (f := g) }
 
 /-- The underlying space of a curve over a field is compact. -/

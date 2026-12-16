@@ -212,7 +212,7 @@ private noncomputable def baseChangeHyperplaneEquiv
   let J : Ideal (MvPolynomial (Option ι) A) := Ideal.span {relA}
   let K : Ideal (MvPolynomial (Option ι) B) := Ideal.span {relB}
   let e := MvPolynomial.scalarRTensorAlgEquiv (R := A) (N := B) (σ := Option ι)
-  have hJ : K = (J.map (Algebra.TensorProduct.includeRight (A := B)
+  have hJ : K = (J.map (Algebra.TensorProduct.includeRightRingHom (A := B)
       (R := A))).map (e : B ⊗[A] MvPolynomial (Option ι) A →+* MvPolynomial (Option ι) B) := by
     have hmap : e (1 ⊗ₜ[A] relA) = relB := by
       calc
@@ -233,14 +233,13 @@ private noncomputable def baseChangeHyperplaneEquiv
   have hquot :
       B ⊗[A] (MvPolynomial (Option ι) A ⧸ J) ≃ₐ[B]
         (B ⊗[A] MvPolynomial (Option ι) A) ⧸
-          J.map (Algebra.TensorProduct.includeRight (A := B)
-            (R := A)) :=
+          J.map (Algebra.TensorProduct.includeRightRingHom (A := B) (R := A)) :=
     Algebra.TensorProduct.tensorQuotientEquiv (R := A) B
       (MvPolynomial (Option ι) A) B J
   have hquot' :
       ((B ⊗[A] MvPolynomial (Option ι) A) ⧸
-          J.map (Algebra.TensorProduct.includeRight (A := B)
-            (R := A))) ≃ₐ[B] MvPolynomial (Option ι) B ⧸ K :=
+          J.map (Algebra.TensorProduct.includeRightRingHom (A := B) (R := A))) ≃ₐ[B]
+        MvPolynomial (Option ι) B ⧸ K :=
     Ideal.quotientEquivAlg _ _ e hJ
   exact hquot.trans (hquot'.trans (hyperplanePolynomialEquiv
     (fun i => algebraMap A B (f i)) a h).symm)

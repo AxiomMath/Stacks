@@ -226,15 +226,13 @@ private lemma sheafEndSectionBasis_apply
 end
 
 section
-/-- An isomorphism of endomorphism sheaves which preserves the identity and composition induces, on
-an open trivializing both sheaves of modules, an algebra isomorphism of the endomorphism
-algebras of the modules of sections. -/
+/-- An isomorphism of endomorphism sheaves which preserves composition induces, on an open
+trivializing both sheaves of modules, an algebra isomorphism of the endomorphism algebras of the
+modules of sections. -/
 private noncomputable def sheafEndSectionAlgEquiv
     {X : TopCat.{u}} {Rc : TopCat.Sheaf CommRingCat.{u} X}
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G) (α : HFF.obj ≅ HGG.obj)
-    (_hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) = 𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
       HGG.sectionsEquiv U (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm f)) ≫
@@ -431,9 +429,6 @@ private lemma sheafEndSectionAlgEquiv_apply_section
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G)
     (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -445,7 +440,7 @@ private lemma sheafEndSectionAlgEquiv_apply_section
     (eF : SheafOfModules.free I ≅ F.over U)
     (eG : SheafOfModules.free K ≅ G.over U)
     (s : HFF.obj.val.obj (op U)) :
-    (sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp U eF eG)
+    (sheafEndSectionAlgEquiv HFF HGG α hα_comp U eF eG)
         (sheafHomSectionLinearMap HFF U s) =
       sheafHomSectionLinearMap HGG U (α.hom.val.app (op U) s) := by
   unfold sheafEndSectionAlgEquiv
@@ -463,9 +458,6 @@ private lemma sheafEndSectionAlgEquiv_restrict_apply
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G)
     (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -480,16 +472,16 @@ private lemma sheafEndSectionAlgEquiv_restrict_apply
     (eFV : SheafOfModules.free J ≅ F.over V)
     (eGV : SheafOfModules.free L ≅ G.over V)
     (s : HFF.obj.val.obj (op U)) (f : G.val.obj (op U)) :
-    (sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp V eFV eGV)
+    (sheafEndSectionAlgEquiv HFF HGG α hα_comp V eFV eGV)
         (sheafHomSectionLinearMap HFF V
           (HFF.obj.val.map (homOfLE hVU).op s))
         (G.val.map (homOfLE hVU).op f) =
       G.val.map (homOfLE hVU).op
-        ((sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp U eFU eGU)
+        ((sheafEndSectionAlgEquiv HFF HGG α hα_comp U eFU eGU)
           (sheafHomSectionLinearMap HFF U s) f) := by
-  have hV := sheafEndSectionAlgEquiv_apply_section HFF HGG α hα_one hα_comp V eFV eGV
+  have hV := sheafEndSectionAlgEquiv_apply_section HFF HGG α hα_comp V eFV eGV
     (HFF.obj.val.map (homOfLE hVU).op s)
-  have hU := sheafEndSectionAlgEquiv_apply_section HFF HGG α hα_one hα_comp U eFU eGU s
+  have hU := sheafEndSectionAlgEquiv_apply_section HFF HGG α hα_comp U eFU eGU s
   rw [hV, hU]
   exact sheafHomSectionLinearMap_alpha_restrict HFF HGG α.hom hVU s f
 
@@ -522,9 +514,6 @@ private lemma sheafEndSectionAlgEquiv_coord_restrict
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G)
     (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -536,16 +525,16 @@ private lemma sheafEndSectionAlgEquiv_coord_restrict
     (eF : SheafOfModules.free I ≅ F.over U) (eG : SheafOfModules.free K ≅ G.over U)
     (s : HFF.obj.val.obj (op U)) (j k : K) :
     (sectionBasisOfIso (Rc.over V) K (op (Over.mk (𝟙 V))) (restrictFreeIso eG hVU)).coord j
-        (sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp V (restrictFreeIso eF hVU)
+        (sheafEndSectionAlgEquiv HFF HGG α hα_comp V (restrictFreeIso eF hVU)
           (restrictFreeIso eG hVU) (sheafHomSectionLinearMap HFF V
             (HFF.obj.val.map (homOfLE hVU).op s))
           (sectionBasisOfIso (Rc.over V) K (op (Over.mk (𝟙 V))) (restrictFreeIso eG hVU) k)) =
       (Rc.obj.map (homOfLE hVU).op).hom
         ((sectionBasisOfIso (Rc.over U) K (op (Over.mk (𝟙 U))) eG).coord j
-          (sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp U eF eG
+          (sheafEndSectionAlgEquiv HFF HGG α hα_comp U eF eG
             (sheafHomSectionLinearMap HFF U s)
             (sectionBasisOfIso (Rc.over U) K (op (Over.mk (𝟙 U))) eG k))) := by
-  have hA := sheafEndSectionAlgEquiv_restrict_apply HFF HGG α hα_one hα_comp hVU eF eG
+  have hA := sheafEndSectionAlgEquiv_restrict_apply HFF HGG α hα_comp hVU eF eG
     (restrictFreeIso eF hVU) (restrictFreeIso eG hVU) s
     (sectionBasisOfIso (Rc.over U) K (op (Over.mk (𝟙 U))) eG k)
   rw [← sectionBasisOfIso_restrictFreeIso_apply hVU eG k] at hA
@@ -560,9 +549,6 @@ private lemma sheafHom_intertwines_basis_of_conjugator
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G)
     (HFG : SheafHom Rc F G) (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -576,7 +562,7 @@ private lemma sheafHom_intertwines_basis_of_conjugator
     (t : HFG.obj.val.obj (op U))
     (T : F.val.obj (op U) ≃ₗ[Rc.obj.obj (op U)] G.val.obj (op U))
     (ht : sheafHomSectionLinearMap HFG U t = T.toLinearMap)
-    (hT : sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp U eF eG =
+    (hT : sheafEndSectionAlgEquiv HFF HGG α hα_comp U eF eG =
       T.conjAlgEquiv (Rc.obj.obj (op U)))
     {V : Opens X} (hVU : V ≤ U) (ij : I × I) :
     (sheafHomSectionLinearMap HGG V (α.hom.val.app (op V)
@@ -600,7 +586,7 @@ private lemma sheafHom_intertwines_basis_of_conjugator
   have hcommU (sU : HFF.obj.val.obj (op U)) (g : F.val.obj (op U)) :
       (sheafHomSectionLinearMap HGG U (α.hom.val.app (op U) sU)) (T g) =
         T ((sheafHomSectionLinearMap HFF U sU) g) := by
-    rw [← sheafEndSectionAlgEquiv_apply_section HFF HGG α hα_one hα_comp U eF eG sU, hT]
+    rw [← sheafEndSectionAlgEquiv_apply_section HFF HGG α hα_comp U eF eG sU, hT]
     simp [LinearEquiv.conjAlgEquiv_apply]
   let sU := sheafEndSectionBasis HFF U eF ij
   let sV := sheafEndSectionBasis HFF V (restrictFreeIso eF hVU) ij
@@ -642,9 +628,6 @@ private lemma sheafHom_intertwines_of_conjugator
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G)
     (HFG : SheafHom Rc F G) (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -658,7 +641,7 @@ private lemma sheafHom_intertwines_of_conjugator
     (t : HFG.obj.val.obj (op U))
     (T : F.val.obj (op U) ≃ₗ[Rc.obj.obj (op U)] G.val.obj (op U))
     (ht : sheafHomSectionLinearMap HFG U t = T.toLinearMap)
-    (hT : sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp U eF eG =
+    (hT : sheafEndSectionAlgEquiv HFF HGG α hα_comp U eF eG =
       T.conjAlgEquiv (Rc.obj.obj (op U))) :
     ∀ (V : Opens X) (hVU : V ≤ U) (s : HFF.obj.val.obj (op V))
       (f : F.val.obj (op V)),
@@ -671,7 +654,7 @@ private lemma sheafHom_intertwines_of_conjugator
   let : Fintype I := Fintype.ofFinite I
   let eFV := restrictFreeIso eF hVU
   let TV := sheafHomSectionLinearMap HFG V (HFG.obj.val.map (homOfLE hVU).op t)
-  have hmat (ij : I × I) := sheafHom_intertwines_basis_of_conjugator HFF HGG HFG α hα_one
+  have hmat (ij : I × I) := sheafHom_intertwines_basis_of_conjugator HFF HGG HFG α
     hα_comp U eF eG t T ht hT hVU ij
   let lhs : HFF.obj.val.obj (op V) →ₗ[Rc.obj.obj (op V)] G.val.obj (op V) :=
     (LinearMap.applyₗ (TV f)).comp

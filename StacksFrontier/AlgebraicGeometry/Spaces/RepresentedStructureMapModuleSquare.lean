@@ -34,7 +34,7 @@ whose component over an object of the site is the component of `φ` with its rin
 forgotten.  Both routes round the square are composites of two legs, so the two general lemmas of
 `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModulePullbackUnit.lean` reduce the
 statement to the ring-level square itself: the composite comparison of a route is read leg by leg
-by `SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp`, and the comparison of
+by `SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp`, and the comparison of
 the two direct images attached to the identification of the two base changes carries one reading
 to the other by
 `SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr₂_hom_app`.
@@ -102,11 +102,11 @@ theorem unitToPushforwardObjUnit_representedStructureMapRing_square :
         (representedSmallEtaleBaseChangeIso B S hS g hg)
         (representedStructureMapRing_square B S hS g hg)).hom.app
         (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T')))
-      (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp
+      (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
         (representedEquivSharp B S hS T)
         (representedSchemeStructureMapRing B S hS g))).symm.trans
     ((SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr₂_hom_app _ _ _).trans
-      (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp _ _))
+      (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp _ _))
 
 end AlgebraicGeometry.Space
 

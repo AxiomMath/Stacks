@@ -175,7 +175,7 @@ private theorem syntomic_of_isPushout_of_isLocalCompleteIntersection
   obtain rfl : p = IsLocalRing.maximalIdeal R :=
     IsLocalRing.eq_maximalIdeal (IsArtinianRing.isMaximal_of_isPrime p)
   let φ : R →ₐ[R] k := IsScalarTower.toAlgHom R R k
-  have hker : IsLocalRing.maximalIdeal R ≤ RingHom.ker φ :=
+  have hker : IsLocalRing.maximalIdeal R ≤ RingHom.ker (φ : R →+* k) :=
     (IsLocalRing.ker_eq_maximalIdeal (algebraMap R k) hk).ge
   have hunit : (IsLocalRing.maximalIdeal R).primeCompl ≤
       (IsUnit.submonoid k).comap φ := fun r hr =>

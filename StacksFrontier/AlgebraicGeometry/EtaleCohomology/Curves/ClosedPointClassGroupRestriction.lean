@@ -155,7 +155,7 @@ theorem mem_closure_of_closedPointDivisorRestriction_eq_zero (d : closedPoints Y
   intro hmem
   obtain ⟨x, rfl⟩ := exists_closedPointsMapOfOpenImmersion_eq p q j y hmem
   exact (Finsupp.mem_support_iff.mp hy)
-    (by rw [← closedPointDivisorRestriction_apply, hd, Finsupp.zero_apply])
+    (by rw [← closedPointDivisorRestriction_apply, hd, zero_apply])
 
 /-- A divisor class restricting to zero is a combination of the points outside `U`. -/
 private theorem ker_closedPointClassGroupRestriction_le :
@@ -199,7 +199,7 @@ private theorem closure_le_ker_closedPointClassGroupRestriction :
   rw [SetLike.mem_coe, AddMonoidHom.mem_ker, closedPointClassGroupRestriction_mk,
     QuotientAddGroup.eq_zero_iff]
   refine ⟨0, Finsupp.ext fun x => ?_⟩
-  rw [map_zero, Finsupp.zero_apply, closedPointDivisorRestriction_apply,
+  rw [map_zero, zero_apply, closedPointDivisorRestriction_apply,
     Finsupp.single_apply, ite_eq_right]
   rintro rfl
   exact hy ⟨x.val, rfl⟩

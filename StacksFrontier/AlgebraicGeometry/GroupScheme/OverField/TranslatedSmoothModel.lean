@@ -78,9 +78,9 @@ theorem exists_lift_of_le_nilradical {R : Type u} {A : Type v} {B : Type w} [Com
   let h : MvPolynomial (Fin n) R →ₐ[R] B := MvPolynomial.aeval b
   have hh : (Ideal.Quotient.mkₐ R I).comp h = g.comp π :=
     MvPolynomial.algHom_ext fun i => by simp [h, hb]
-  let J := RingHom.ker π
+  let J := RingHom.ker (π : MvPolynomial (Fin n) R →+* A)
   replace hJ : J.FG := hJ
-  let J' := J.map h.toRingHom
+  let J' := J.map (h : MvPolynomial (Fin n) R →+* B)
   have hJ'I : J' ≤ I := by
     rw [Ideal.map_le_iff_le_comap]
     intro x hx
@@ -156,7 +156,7 @@ theorem exists_comp_eq_of_isClosedImmersion_of_surjective {S X Z W : Scheme.{u}}
   let iA := appTopAlgHom fW fZ i hi
   let pA := appTopAlgHom fX fZ p hp
   have hiA : Function.Surjective iA := hsurj
-  have hI : RingHom.ker iA ≤ nilradical Γ(W, ⊤) := by
+  have hI : RingHom.ker (iA : Γ(W, ⊤) →+* Γ(Z, ⊤)) ≤ nilradical Γ(W, ⊤) := by
     intro x hx
     rw [mem_nilradical, Scheme.isNilpotent_iff_basicOpen_eq_bot, eq_bot_iff]
     intro w hw

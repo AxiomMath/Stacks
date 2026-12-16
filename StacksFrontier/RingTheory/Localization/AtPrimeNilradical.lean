@@ -83,7 +83,7 @@ theorem exists_residueField_ringEquiv_of_ringEquiv (ψ : R →+* S) (ψ' : R' �
     ext x
     simp only [Ideal.mem_comap, mem_nilradical, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
     exact ⟨fun h => by simpa using h.map θ.toRingHom, fun h => h.map θ.symm.toRingHom⟩
-  have hR' : (nilradical R').IsPrime := hcomap ▸ Ideal.comap_isPrime θ.symm.toRingHom _
+  have hR' : (nilradical R').IsPrime := hcomap ▸ Ideal.comap_isPrime _ θ.symm.toRingHom
   have hl := isLocalization_nilradical_primeCompl ψ hloc hR
   have hl' := isLocalization_nilradical_primeCompl ψ' hloc' hR'
   have hM : (nilradical R).primeCompl.map θ.toMonoidHom = (nilradical R').primeCompl := by

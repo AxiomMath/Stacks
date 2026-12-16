@@ -44,6 +44,10 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace Stacks.Chow
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 0B07.** Let `X` be a nonsingular variety over an algebraically closed
 field, let `a ≠ b` be closed points of `ℙ¹` and let `k` be an integer. Writing `X × a` for the
 image of the section of `X ×_S ℙ¹_S ⟶ X` at `a`:

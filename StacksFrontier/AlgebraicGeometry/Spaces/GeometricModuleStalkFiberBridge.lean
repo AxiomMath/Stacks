@@ -126,7 +126,7 @@ theorem fiberStalkAddEquiv_apply (X : AlgebraicSpaces B S hS) (x : GeometricPoin
       (1 : etaleLocalRing B S hS X.obj x) ⊗ₜ[_, (pointStalkRingEquiv B S hS X x).toRingHom]
         (Stacks.moduleStalkLargeLinearEquiv (etaleSitePoint B S hS X.obj x X.property)
           (smallEtaleRingedTopos B S hS X).O F).symm m :=
-  ModuleCat.extendScalarsRingEquivAddEquiv_apply _ _ _
+  ModuleCat.extendScalarsRingEquivAddEquiv_apply (pointStalkRingEquiv B S hS X x) _ _
 
 /-- **The identification of the fibre with the geometric module stalk is natural.** -/
 theorem fiberStalkAddEquiv_naturality (X : AlgebraicSpaces B S hS)

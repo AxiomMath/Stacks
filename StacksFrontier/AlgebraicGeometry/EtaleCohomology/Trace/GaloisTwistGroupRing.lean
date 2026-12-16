@@ -314,7 +314,8 @@ def sourceHomEquivariantMapsEquiv (W : X.Etale) :
     SourceHom A Λ D (C.equivariantMaps A N ρ' W) ≃ₗ[Λ]
       C.equivariantMaps Λ (SourceHom A Λ D N) (sourceHomAction Λ D ρ') W where
   toFun φ := ⟨⟨fun z => SourceHom.ofLinearMap
-      ((LocallyConstant.evalₗ A z) ∘ₗ (Submodule.subtype _) ∘ₗ φ.toLinearMap),
+      ((FunLike.evalLinearMap A (LocallyConstant (C.fiberProd W) N) z) ∘ₗ
+        (Submodule.subtype _) ∘ₗ φ.toLinearMap),
       ((isLocallyConstant_evalₗ_comp ((Submodule.subtype _) ∘ₗ φ.toLinearMap)).comp
         (SourceHom.ofLinearMap (Λ := Λ)))⟩, fun h z => SourceHom.ext fun d =>
       (φ.toLinearMap d).property h z⟩

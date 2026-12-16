@@ -110,9 +110,9 @@ private lemma laurentTensorCoefficients_sum_tmul (B : Type ur) [CommRing B]
       (y.sum (fun k m ↦ (LaurentPolynomial.T k : LaurentPolynomial B) ⊗ₜ[B] f k m)) j =
       f j (y j) := by
   simp only [Finsupp.sum, map_sum]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   simp_rw [laurentTensorCoefficients_tmul B N]
-  simp only [LaurentPolynomial.T_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
+  simp only [LaurentPolynomial.T_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
     Finsupp.mem_support_iff, ne_eq, ite_eq_left_iff, not_not]
   intro h
   simpa [h] using (hf j).symm
@@ -128,7 +128,7 @@ private lemma laurentCounit_tmul_T (B : Type ur) [CommRing B]
     laurentCounit B M ((LaurentPolynomial.T k : LaurentPolynomial B) ⊗ₜ[B] m) = m := by
   simp only [laurentCounit, LinearMap.coe_comp, Finsupp.coe_lsum, Finsupp.sum, LinearMap.id_coe,
     id_eq, LinearEquiv.coe_toLinearMap, Function.comp_apply, laurentTensorCoefficients_tmul,
-    LaurentPolynomial.T_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
+    LaurentPolynomial.T_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
     Finsupp.mem_support_iff, ↓reduceIte, ne_eq, ite_eq_left_iff, not_not]
   intro hm
   simp [hm]

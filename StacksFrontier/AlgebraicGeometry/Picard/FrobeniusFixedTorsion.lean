@@ -78,6 +78,7 @@ private theorem exists_finiteDimensional_stageOver_section :
     ∃ E : IntermediateField k (AlgebraicClosure k), FiniteDimensional k E ∧
       ∃ pt : Spec (.of E) ⟶ (stageOver Y E).left, pt ≫ (stageOver Y E).hom = 𝟙 _ := by
   have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
+  have := (‹IsCurve k Y.hom›).toIsVariety.toIsIntegral
   obtain ⟨x, -, hx⟩ := (isClosed_univ (X := Y.left)).exists_closed_singleton Set.univ_nonempty
   let : Algebra k (Y.left.residueField x) := (fieldToResidue Y.hom x).hom.toAlgebra
   have : Module.Finite k (Y.left.residueField x) :=
@@ -116,7 +117,8 @@ private theorem finite_setOf_isOfFinAddOrder_stageOver [Finite k]
     inferInstanceAs (GeometricallyIntegral (pullback.snd Y.hom (spectrumMap k E)))
   have : IsIntegral (stageOver Y E).left := GeometricallyIntegral.isIntegral_of_subsingleton pE
   have : IsCurve E pE :=
-    { topologicalKrullDim_eq_one :=
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one :=
         (topologicalKrullDim_baseChange k E (pullback.fst Y.hom (spectrumMap k E)) pE Y.hom
           (IsPullback.of_hasPullback Y.hom (spectrumMap k E))).trans
           (IsCurve.topologicalKrullDim_eq_one Y.hom) }

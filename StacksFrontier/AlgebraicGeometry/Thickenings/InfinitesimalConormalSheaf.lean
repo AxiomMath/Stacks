@@ -278,7 +278,7 @@ private theorem injective_conormalSections_app_of_square (hc : i₁ ≫ g = i)
     fun z => by
       obtain ⟨a, ha⟩ := J.toCotangent_surjective
         ((Stacks.Conormal.affineConormalIsoCotangent i V hV J eW heW).hom.hom z)
-      exact ⟨a, by rw [ha, ← ModuleCat.hom_comp_apply, Iso.hom_inv_id]; rfl⟩
+      exact ⟨a, by rw [ha, ← ModuleCat.comp_apply, Iso.hom_inv_id]; rfl⟩
   obtain ⟨a, hx⟩ := hsurj' x
   obtain ⟨a', hy⟩ := hsurj' y
   have h3 : (Stacks.Conormal.affineConormalIsoCotangent i₁ U hU I eZ heZ).inv.hom

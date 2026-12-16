@@ -31,7 +31,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k]
   {B : BigEtaleSite.{u}} {X : B.Scheme} (f : X.obj ⟶ Spec (.of k))

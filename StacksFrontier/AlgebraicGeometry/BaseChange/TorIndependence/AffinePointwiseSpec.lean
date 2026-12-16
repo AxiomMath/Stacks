@@ -137,7 +137,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
     (N : CochainComplex (ModuleCat.{u} A') ℤ)
     (ψ₀ : ((ModuleCat.extendScalars c.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj M ⟶ N)
     (hp : ∀ (x' : Spec A') (n : ℤ), IsIso (baseChangeCohomologyMap (Spec.map a) (Spec.map b)
-      (Spec.map d) (Spec.map c) (isPullback_specMap h).w
+      (Spec.map d) (Spec.map c) (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
       (DerivedCategory.Q.obj (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
       (DerivedCategory.Q.obj (((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).obj N))
       (pullbackComparisonOnComplex (Spec.map c)
@@ -147,7 +147,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
       x' n)) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w)
+        (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map (specPullbackDatum c M N ψ₀)) := by
@@ -197,7 +197,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
   have hq : QuasiIso κ₀ := by
     refine quasiIso_of_bijective_localizedModule_map hsurj hpush ε hF M N ψ₀
       (fun n q hqp => ?_) P hP π κ₀ hκ
-    have hw := (isPullback_specMap h).w
+    have hw := (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
     let x' : Spec A' := ⟨q, hqp⟩
     let y : Spec A := (Spec.map c) x'
     let s' : Spec R' := (Spec.map d) x'
@@ -293,7 +293,8 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
     exact bijective_localizedModule_map_of_isIso_local hsurj hpush ε hF M N ψ₀ q B R₁ A₁ R'₁
       (s₀ : PrimeSpectrum R).asIdeal.primeCompl (y : PrimeSpectrum A).asIdeal.primeCompl
       (s' : PrimeSpectrum R').asIdeal.primeCompl
-      (AlgebraicGeometry.exists_isLocalization_stalk (isPullback_specMap h) x') eM ζ
+      (AlgebraicGeometry.exists_isLocalization_stalk
+        (isPullback_SpecMap_of_isPushout _ _ _ _ h) x') eM ζ
       (isLocalizedModule_tildeStalkMap N x') α hα α₁ hα₁ n
       ((isIso_baseChangeCohomologyMap_complex_iff (Spec.map a) (Spec.map b) (Spec.map d)
         (Spec.map c) hw (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)

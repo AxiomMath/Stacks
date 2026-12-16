@@ -347,7 +347,7 @@ section Isomorphism
 
 variable (Λ : Type r) [Ring Λ]
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- Along an isomorphism `e : U ⟶ X`, the counit `e_! e⁻¹ ℱ ⟶ ℱ` of extension by zero is an
 isomorphism. -/
 instance isIso_etaleModuleExtensionByZeroAdj_counit_app_of_isIso {U X : Scheme.{u}} (e : U ⟶ X)

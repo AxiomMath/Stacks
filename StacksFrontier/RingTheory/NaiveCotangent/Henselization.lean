@@ -495,11 +495,11 @@ private theorem quasiIso_baseChangeComparison_of_bijective
   have hφ₁ : φ.f 1 = e₁.hom ≫ ModuleCat.ofHom
       ((Extension.Cotangent.map f).liftBaseChange B') ≫ e₁'.inv := by
     dsimp only [φ, naiveCotangentComplexBaseChangeComparison]
-    erw [mkHomFromDouble_f₀]
+    rw [mkHomFromDouble_f₀]
   have hφ₀ : φ.f 0 = e₀.hom ≫ ModuleCat.ofHom
       ((Extension.CotangentSpace.map f).liftBaseChange B') ≫ e₀'.inv := by
     dsimp only [φ, naiveCotangentComplexBaseChangeComparison]
-    erw [mkHomFromDouble_f₁]
+    rw [mkHomFromDouble_f₁]
   change QuasiIso φ
   rw [quasiIso_iff]
   intro n

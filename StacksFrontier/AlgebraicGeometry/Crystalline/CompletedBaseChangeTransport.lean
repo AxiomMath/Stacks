@@ -203,7 +203,7 @@ theorem CompletedConnection.baseChange_baseChangeRingEquivMap
         (CompletedConnection.baseChangeRingEquivMap p u hu M) OmB Om' fB 1).map_smulₛₗ,
       CompletedDeRham.comparisonValues_of_tmul, hfd]
     rw [smul_sub]
-    simp only [RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_coe]
     abel
   · simp only [δ, AddMonoidHom.mk'_apply]
     rw [CompletedConnection.baseChangeRingEquivMap_baseChangeInclusion,

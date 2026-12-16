@@ -214,7 +214,7 @@ public theorem idelDiv_localIdele (v : Place K) {z : v.completion} (hz : z ≠ 0
   by_cases hw : w = v
   · subst hw
     rw [localIdele_apply_self, Finsupp.single_eq_same]
-  · rw [localIdele_apply_ne hw, ordC_one k, Finsupp.single_apply, ite_eq_right (Ne.symm hw)]
+  · rw [localIdele_apply_ne hw, ordC_one k, Finsupp.single_eq_of_ne hw]
 
 /-- A uniformizer `π` of `O_v` has `ord_v(π) = 1`. -/
 public theorem ordC_of_isUniformizer {v : Place K} {π : v.integers}
@@ -623,7 +623,7 @@ public theorem eq_zero_of_hecke_recursion [NeZero (ringChar k : Λ)] {W₀ : Pla
   have hv1 : 1 ≤ E v := lt_of_le_of_ne (hE v) (Ne.symm hv)
   set E₁ := E - Finsupp.single v 1
   have hE₁ : 0 ≤ E₁ := fun w => by
-    simp only [E₁, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply]
+    simp only [E₁, sub_apply, Finsupp.single_apply]
     split_ifs with h
     · subst h; simpa using hv1
     · simpa using hE w
@@ -634,7 +634,7 @@ public theorem eq_zero_of_hecke_recursion [NeZero (ringChar k : Λ)] {W₀ : Pla
     by_cases h₁ : 1 ≤ E₁ v
     · set E₂ := E₁ - Finsupp.single v 1
       have hE₂ : 0 ≤ E₂ := fun w => by
-        simp only [E₂, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply]
+        simp only [E₂, sub_apply, Finsupp.single_apply]
         split_ifs with h
         · subst h; simpa using h₁
         · simpa using hE₁ w
@@ -645,10 +645,9 @@ public theorem eq_zero_of_hecke_recursion [NeZero (ringChar k : Λ)] {W₀ : Pla
     · apply hsupp
       intro hle
       have h' := hle v
-      simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply,
-        Finsupp.single_eq_same] at h'
+      simp only [add_apply, sub_apply, Finsupp.single_eq_same] at h'
       have := hE₁ v
-      simp only [Finsupp.coe_zero, Pi.zero_apply] at this
+      simp only [zero_apply] at this
       omega
   have hr := hrec (W₀ - E₁) (sub_le_self _ hE₁) v
   rw [hc₁, hc₂, mul_zero, mul_zero, add_zero,

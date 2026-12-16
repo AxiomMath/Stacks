@@ -42,8 +42,6 @@ polymorphic, so the construction is transported along `ULift`.
 
 namespace Stacks.Examples
 
-private instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-
 private abbrev charTwoField := ZMod 2
 
 private abbrev rationalGroupAlgebra := AddMonoidAlgebra charTwoField ℚ

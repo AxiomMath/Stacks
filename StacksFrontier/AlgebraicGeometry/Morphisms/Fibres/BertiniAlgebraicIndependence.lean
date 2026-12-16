@@ -118,7 +118,7 @@ private lemma ringKrullDim_le_fiber_add_quotient
     ringKrullDim B ≤
       topologicalKrullDimAt (PrimeSpectrum.comap f.toRingHom ⁻¹'
         {PrimeSpectrum.comap f.toRingHom x}) ⟨x, rfl⟩ +
-      ringKrullDim (A ⧸ RingHom.ker f) := by
+      ringKrullDim (A ⧸ RingHom.ker (f : A →+* B)) := by
   let X := AlgebraicGeometry.Spec (.of B)
   let Y := AlgebraicGeometry.Spec (.of A)
   let φ : X ⟶ Y := Spec.map (CommRingCat.ofHom f.toRingHom)
@@ -136,8 +136,9 @@ private lemma ringKrullDim_le_fiber_add_quotient
     (φ.fiberHomeo (φ x)).apply_symm_apply _
   let I := Scheme.IdealSheafData.vanishingIdeal
     (TopologicalSpace.Closeds.closure (Set.range (fun x : X => φ x)))
-  have hI : topologicalKrullDim I.subscheme = ringKrullDim (A ⧸ RingHom.ker f) := by
-    have hrange : Set.range I.subschemeι = PrimeSpectrum.zeroLocus (RingHom.ker f : Set A) := by
+  have hI : topologicalKrullDim I.subscheme = ringKrullDim (A ⧸ RingHom.ker (f : A →+* B)) := by
+    have hrange : Set.range I.subschemeι =
+        PrimeSpectrum.zeroLocus (RingHom.ker (f : A →+* B) : Set A) := by
       rw [I.range_subschemeι]
       change closure (Set.range (PrimeSpectrum.comap f.toRingHom)) = _
       exact PrimeSpectrum.closure_range_comap _
@@ -302,19 +303,19 @@ private lemma genericLinearMap_injective
     simp [R, ringKrullDim_eq_zero_of_field, Nat.card_eq_fintype_card]
   have hdim := ringKrullDim_le_fiber_add_quotient k R B f x
   rw [hlocal, hB] at hdim
-  apply (RingHom.injective_iff_ker_eq_bot f.toRingHom).mpr
+  apply (RingHom.injective_iff_ker_eq_bot (f : R →+* B)).mpr
   by_contra hker
-  have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f.toRingHom
-  have hh : (1 : ℕ∞) ≤ (RingHom.ker f).height := by
+  have : (RingHom.ker (f : R →+* B)).IsPrime := RingHom.ker_isPrime _
+  have hh : (1 : ℕ∞) ≤ (RingHom.ker (f : R →+* B)).height := by
     rwa [Order.one_le_iff_ne_zero, ne_eq, Ideal.height_eq_zero_iff_eq_bot]
-  have hbound : ringKrullDim (R ⧸ RingHom.ker f) + 1 ≤ ringKrullDim R := by
+  have hbound : ringKrullDim (R ⧸ RingHom.ker (f : R →+* B)) + 1 ≤ ringKrullDim R := by
     rw [Stacks.Spectrum.LocalDimensionFormula.ringKrullDim_eq_height_add_ringKrullDim_quotient
-      k R (RingHom.ker f), add_comm]
+      k R (RingHom.ker (f : R →+* B)), add_comm]
     exact add_le_add_left (WithBot.coe_le_coe.mpr hh) _
   rw [hR] at hbound
   obtain ⟨d, hd⟩ := exists_ringKrullDim_eq_nat k A
   obtain ⟨d₀, hd₀⟩ := exists_ringKrullDim_eq_nat k (A ⧸ p.asIdeal)
-  obtain ⟨d₁, hd₁⟩ := exists_ringKrullDim_eq_nat k (R ⧸ RingHom.ker f)
+  obtain ⟨d₁, hd₁⟩ := exists_ringKrullDim_eq_nat k (R ⧸ RingHom.ker (f : R →+* B))
   rw [hd, hd₀, hd₁] at hdim
   rw [hd₀, hd] at hcodim
   rw [hd₁] at hbound
@@ -357,7 +358,7 @@ public theorem exists_algebraicIndependent_linearCombinations
   let p' := PrimeSpectrum.comap e.toRingHom ⟨p, ‹p.IsPrime›⟩
   have hI : (Ideal.span {g i, g j}).comap e.toRingHom =
       Ideal.span {g' i, g' j} := by
-    change (Ideal.span {g i, g j}).comap e.toRingEquiv = _
+    change (Ideal.span {g i, g j}).comap (e.toRingEquiv : A' →+* A) = _
     rw [← Ideal.map_symm e.toRingEquiv, Ideal.map_span]
     simp only [Set.image_pair]; rfl
   have hp' : p'.asIdeal ∈ (Ideal.span {g' i, g' j}).minimalPrimes :=

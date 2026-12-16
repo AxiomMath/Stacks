@@ -30,7 +30,7 @@ comparison maps `(i_* F)_{i z} ⟶ F_z` given by `TopCat.Presheaf.stalkPushforwa
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor
 
 universe u
 

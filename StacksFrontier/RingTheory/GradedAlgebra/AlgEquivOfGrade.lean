@@ -6,9 +6,10 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 # Isomorphisms of graded algebras from isomorphisms of their pieces
 
 Let `A = ⨁ᵢ 𝒜ᵢ` and `B = ⨁ᵢ ℬᵢ` be graded `R`-algebras. A family of linear isomorphisms
-`eᵢ : 𝒜ᵢ ≃ ℬᵢ` which is multiplicative on homogeneous elements and sends `1` to `1` assembles to
-an isomorphism of algebras `A ≃ B` carrying `𝒜ᵢ` onto `ℬᵢ`
-(`GradedAlgebra.algEquivOfGrade`).
+`eᵢ : 𝒜ᵢ ≃ ℬᵢ` which is multiplicative on homogeneous elements assembles to an isomorphism of
+algebras `A ≃ B` carrying `𝒜ᵢ` onto `ℬᵢ` (`GradedAlgebra.algEquivOfGrade`). It sends `1` to `1`
+without that being assumed: a multiplicative bijection does, and `AlgEquiv.ofLinearEquiv` asks
+only for multiplicativity.
 
 ## Main definitions
 
@@ -45,11 +46,11 @@ theorem linearEquivOfGrade_apply_of_mem (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i) {i :
   exact decompose_symm_of (ℳ := ℬ) (e i ⟨a, ha⟩)
 
 /-- **The isomorphism of graded algebras assembled from isomorphisms of the pieces**, when these
-are multiplicative on homogeneous elements and send `1` to `1`. -/
+are multiplicative on homogeneous elements. -/
 def algEquivOfGrade (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i)
     (hmul : ∀ i j (a : 𝒜 i) (b : 𝒜 j),
-      (e (i + j) ⟨a * b, SetLike.GradedMul.mul_mem a.property b.property⟩ : B) = e i a * e j b)
-    (_hone : (e 0 ⟨1, SetLike.GradedOne.one_mem⟩ : B) = 1) : A ≃ₐ[R] B :=
+      (e (i + j) ⟨a * b, SetLike.GradedMul.mul_mem a.property b.property⟩ : B) = e i a * e j b) :
+    A ≃ₐ[R] B :=
   AlgEquiv.ofLinearEquiv (linearEquivOfGrade e)
     (by
       intro x y
@@ -66,24 +67,23 @@ def algEquivOfGrade (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i)
             linearEquivOfGrade_apply_of_mem e hy.property]
           exact hmul _ _ ⟨_, hx.property⟩ ⟨_, hy.property⟩)
 
-/-- On an element `a ∈ 𝒜ᵢ`, the assembled algebra isomorphism `algEquivOfGrade e hmul hone` is
-`eᵢ`. -/
-theorem algEquivOfGrade_apply_of_mem (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i) (hmul) (hone) {i : ι} {a : A}
-    (ha : a ∈ 𝒜 i) : algEquivOfGrade e hmul hone a = e i ⟨a, ha⟩ :=
+/-- On an element `a ∈ 𝒜ᵢ`, the assembled algebra isomorphism `algEquivOfGrade e hmul` is `eᵢ`. -/
+theorem algEquivOfGrade_apply_of_mem (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i) (hmul) {i : ι} {a : A}
+    (ha : a ∈ 𝒜 i) : algEquivOfGrade e hmul a = e i ⟨a, ha⟩ :=
   linearEquivOfGrade_apply_of_mem e ha
 
 /-- The assembled isomorphism carries `𝒜ᵢ` onto `ℬᵢ`. -/
-theorem map_algEquivOfGrade (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i) (hmul) (hone) (i : ι) :
-    (𝒜 i).map (algEquivOfGrade e hmul hone).toLinearMap = ℬ i := by
+theorem map_algEquivOfGrade (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i) (hmul) (i : ι) :
+    (𝒜 i).map (algEquivOfGrade e hmul).toLinearMap = ℬ i := by
   ext b
   constructor
   · rintro ⟨a, ha, rfl⟩
-    rw [AlgEquiv.toLinearMap_apply, algEquivOfGrade_apply_of_mem e hmul hone ha]
+    rw [AlgEquiv.toLinearMap_apply, algEquivOfGrade_apply_of_mem e hmul ha]
     exact (e i ⟨a, ha⟩).property
   · intro hb
     obtain ⟨a, ha⟩ := (e i).surjective ⟨b, hb⟩
     refine ⟨a, a.property, ?_⟩
-    rw [AlgEquiv.toLinearMap_apply, algEquivOfGrade_apply_of_mem e hmul hone a.property, ha]
+    rw [AlgEquiv.toLinearMap_apply, algEquivOfGrade_apply_of_mem e hmul a.property, ha]
 
 end GradedAlgebra
 

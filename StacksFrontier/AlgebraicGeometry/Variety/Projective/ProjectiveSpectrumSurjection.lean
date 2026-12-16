@@ -69,16 +69,16 @@ theorem preimage_comap_zeroLocus (s : Set A) :
 
 /-- The kernel of `f` vanishes at every point in the range of `comap f`. -/
 theorem ker_le_comap_asHomogeneousIdeal (p : ProjectiveSpectrum ℬ) :
-    RingHom.ker f ≤ (comap f hf p).asHomogeneousIdeal.toIdeal := fun a ha =>
-  (mem_comap_asHomogeneousIdeal f hf p a).mpr (RingHom.mem_ker.mp ha ▸ zero_mem _)
+    RingHom.ker (f : A →+* B) ≤ (comap f hf p).asHomogeneousIdeal.toIdeal := fun a ha =>
+  (mem_comap_asHomogeneousIdeal f hf p a).mpr ((RingHom.mem_ker.mp ha : f a = 0) ▸ zero_mem _)
 
 /-- Pushing a relevant homogeneous prime containing `ker f` forward along a surjective `f` and
 pulling it back again returns it. -/
 theorem comap_map_of_ker_le (hfs : Function.Surjective f) {I : HomogeneousIdeal 𝒜}
-    (hI : RingHom.ker f ≤ I.toIdeal) : (I.map f).comap f = I := by
+    (hI : RingHom.ker (f : A →+* B) ≤ I.toIdeal) : (I.map f).comap f = I := by
   refine HomogeneousIdeal.toIdeal_injective ?_
-  change (I.toIdeal.map f).comap f = I.toIdeal
-  rw [Ideal.comap_map_of_surjective _ hfs, ← RingHom.ker_eq_comap_bot]
+  rw [HomogeneousIdeal.toIdeal_comap, HomogeneousIdeal.toIdeal_map,
+    Ideal.comap_map_of_surjective' (f : A →+* B) hfs]
   exact sup_eq_left.mpr hI
 
 /-- **The range of `comap f` for a surjective `f` is the projective zero locus of `ker f`.** A
@@ -87,14 +87,14 @@ prime of `ℬ` which pulls back to it: primeness is preserved because `f` is sur
 inside the ideal, and relevance because a positive-degree element of `𝒜` whose image lay in the
 pushforward would itself lie in the ideal. -/
 theorem range_comap_of_surjective (hfs : Function.Surjective f) :
-    Set.range (comap f hf) = zeroLocus 𝒜 (RingHom.ker f) := by
+    Set.range (comap f hf) = zeroLocus 𝒜 (RingHom.ker (f : A →+* B)) := by
   ext q
   rw [mem_zeroLocus]
   constructor
   · rintro ⟨p, rfl⟩
     exact ker_le_comap_asHomogeneousIdeal f hf p
   · intro hq
-    replace hq : RingHom.ker f ≤ q.asHomogeneousIdeal.toIdeal := hq
+    replace hq : RingHom.ker (f : A →+* B) ≤ q.asHomogeneousIdeal.toIdeal := hq
     have hcm := comap_map_of_ker_le f hfs hq
     have hprime : (q.asHomogeneousIdeal.map f).toIdeal.IsPrime := by
       rw [HomogeneousIdeal.toIdeal_map]
@@ -133,7 +133,7 @@ theorem isEmbedding_comap_of_surjective (hfs : Function.Surjective f) :
 /-- **`Proj ℬ` is homeomorphic to the zero locus of `ker f` in `Proj 𝒜`** when `f` is
 surjective. -/
 noncomputable def homeomorphZeroLocusKer (hfs : Function.Surjective f) :
-    ProjectiveSpectrum ℬ ≃ₜ zeroLocus 𝒜 (RingHom.ker f) :=
+    ProjectiveSpectrum ℬ ≃ₜ zeroLocus 𝒜 (RingHom.ker (f : A →+* B)) :=
   (isEmbedding_comap_of_surjective f hf hfs).toHomeomorph.trans
     (Homeomorph.setCongr (range_comap_of_surjective f hf hfs))
 
@@ -141,7 +141,7 @@ include hf in
 /-- **The zero locus of `ker f` in `Proj 𝒜` has the Krull dimension of `Proj ℬ`** when `f` is
 surjective. -/
 theorem topologicalKrullDim_zeroLocus_ker (hfs : Function.Surjective f) :
-    topologicalKrullDim (zeroLocus 𝒜 (RingHom.ker f)) =
+    topologicalKrullDim (zeroLocus 𝒜 (RingHom.ker (f : A →+* B))) =
       topologicalKrullDim (ProjectiveSpectrum ℬ) :=
   (IsHomeomorph.topologicalKrullDim_eq _
     (homeomorphZeroLocusKer f hf hfs).isHomeomorph).symm

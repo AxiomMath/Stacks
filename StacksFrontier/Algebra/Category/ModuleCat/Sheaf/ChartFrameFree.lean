@@ -224,7 +224,7 @@ theorem exists_isFrame_of_finsuppEquiv
     · subst hai
       simp only [Finsupp.single_eq_same]
       exact (map_one _).symm
-    · simp only [Finsupp.single_apply, ite_eq_right hai]
+    · simp only [Finsupp.single_eq_of_ne' hai]
       exact (map_zero _).symm
   refine ⟨e, ⟨fun {T} g => ?_, fun {T} g => ?_⟩⟩
   · rw [Fintype.linearIndependent_iff]

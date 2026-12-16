@@ -74,8 +74,8 @@ variable {C : Type u} [Category.{v} C] {X : C} (E : PreZeroHypercover.{w} X)
 -- types; the two agree degreewise by unfolding the realization of a formal coproduct, so
 -- both definitions must be reducible at implicit transparency for the rewriting steps
 -- there to typecheck.
-attribute [local implicit_reducible] FormalCoproduct.eval cechFormalCoproduct
-  integralCechRealization integralCechSimplicialObject
+attribute [local implicit_reducible] cechFormalCoproduct integralCechRealization
+    integralCechSimplicialObject
 
 private theorem homology_isZero_of_extraDegeneracy
     {A : Type*} [Category* A] [Abelian A]

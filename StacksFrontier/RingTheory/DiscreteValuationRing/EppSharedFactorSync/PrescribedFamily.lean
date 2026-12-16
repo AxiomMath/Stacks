@@ -621,7 +621,7 @@ theorem primeDegreeSolvable_of_wildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime]
               (IsDiscreteValuationRing.ramificationIndex A C) ∧
             Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A)
               (IsLocalRing.ResidueField C) := by
-        refine Or.inr ⟨?_, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
+        refine Or.inr ⟨?_, inferInstance⟩
         rw [ringChar.eq (IsLocalRing.ResidueField A) p]
         have hd : IsDiscreteValuationRing.ramificationIndex B C ∣ Module.finrank L M := by
           rw [IsFractionRing.finrank_eq B L C M, ramificationIndex_eq_ramificationIdx B C]

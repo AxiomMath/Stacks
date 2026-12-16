@@ -59,7 +59,7 @@ theorem formallySmoothTop_of_formallySmoothNAdic.{u, v, w}
     exact (Ideal.Quotient.eq_zero_iff_mem (I := J)).mp (hq'.trans (hkle hx))
   have hzero : (n ^ (k * 2)).map g ≤ (⊥ : Ideal A) := by
     rw [pow_mul, Ideal.map_pow]
-    exact (pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr hJg) 2).trans hJ.le
+    exact (pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr hJg) 2).trans hJ.le
   exact ⟨g, (continuous_iff_pow_le_ker_of_isAdic n hn g).mpr ⟨k * 2, by omega,
     Ideal.map_le_iff_le_comap.mp hzero⟩, hgf, hqg⟩
 

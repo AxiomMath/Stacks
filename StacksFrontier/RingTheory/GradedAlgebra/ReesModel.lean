@@ -1251,18 +1251,19 @@ theorem reesBfin_gradedSMul (gens : Finset R') :
 
 /-- The `n`-th `Finsupp` component map on `reesN`, `y ↦ single n (y n)`, as an `AddMonoidHom`. -/
 noncomputable def reesComp (n : ℕ) : reesN R' M →+ reesN R' M :=
-  (Finsupp.singleAddHom (M := M) n).comp (Finsupp.applyAddHom n)
+  (Finsupp.singleAddHom (M := M) n).comp (FunLike.evalAddMonoidHom (ℕ →₀ M) n)
 
 omit [Module.Finite R' M] in
 /-- The `n`-th component map fixes `single n u` and kills `single m u` for `m ≠ n`. -/
 theorem reesComp_single (n m : ℕ) (u : M) :
     reesComp R' M n (Finsupp.single m u : reesN R' M)
       = if m = n then (Finsupp.single m u : reesN R' M) else 0 := by
-  change Finsupp.single n ((Finsupp.applyAddHom n) (Finsupp.single m u : reesN R' M)) = _
-  rw [Finsupp.applyAddHom_apply]
+  change Finsupp.single n
+    ((FunLike.evalAddMonoidHom (ℕ →₀ M) n) (Finsupp.single m u : reesN R' M)) = _
+  rw [FunLike.evalAddMonoidHom_apply]
   by_cases h : m = n
   · subst h; simp
-  · rw [ite_eq_right h, Finsupp.single_apply, ite_eq_right h, Finsupp.single_zero]
+  · rw [ite_eq_right h, Finsupp.single_apply, ite_eq_right (Ne.symm h), Finsupp.single_zero]
 
 /-- The `S`-action as an `AddMonoidHom` on `reesN`, used to push sums/components through `•`. -/
 noncomputable def reesSmulHom (gens : Finset R') (s : reesS R R' gens) :
@@ -1403,7 +1404,7 @@ omit [Module.Finite R' M] in
 /-- The `n`-th component of any element of `reesN R' M` is homogeneous of degree `n`. -/
 theorem reesComp_mem_reesB (n : ℕ) (x : reesN R' M) :
     reesComp R' M n x ∈ reesB R' M (n : ℤ) := by
-  change Finsupp.single n ((Finsupp.applyAddHom n) x) ∈ reesB R' M (n : ℤ)
+  change Finsupp.single n ((FunLike.evalAddMonoidHom (ℕ →₀ M) n) x) ∈ reesB R' M (n : ℤ)
   exact mem_reesB_of_single R' M n _
 
 /-- The inclusion `reesBfin k → reesB k` (an element of `N` lying in `reesBfin k` lies, as an

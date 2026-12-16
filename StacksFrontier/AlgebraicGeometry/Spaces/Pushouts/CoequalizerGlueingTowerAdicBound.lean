@@ -324,10 +324,11 @@ theorem exists_mem_map_algebraMap_of_crossToModification_eq_zero (U : SmallEtale
   have hle : Ideal.map ((directImageSectionsToGlobalFunctions T.B T.S T.hS T.modificationHom U).comp
       ((pushforwardAlgebra T.B T.S T.hS T.modificationOver).algebraMap (op U)))
         (chartSectionIdeal T.B T.S T.hS T.X T.hX T.closedIdeal U ^ (k + 1 - c)) ≤
-      Ideal.map e (Ideal.map ((pushforwardAlgebra T.B T.S T.hS T.modificationOver).algebraMap
-        (op U)) (chartSectionIdeal T.B T.S T.hS T.X T.hX T.closedIdeal U ^ (k + 1 - c))) :=
+      Ideal.map (RingHomClass.toRingHom e)
+        (Ideal.map ((pushforwardAlgebra T.B T.S T.hS T.modificationOver).algebraMap (op U))
+          (chartSectionIdeal T.B T.S T.hS T.X T.hX T.closedIdeal U ^ (k + 1 - c))) :=
     Ideal.map_le_iff_le_comap.2 fun r hr =>
-      Ideal.mem_map_of_mem e (Ideal.mem_map_of_mem _ hr)
+      Ideal.mem_map_of_mem (RingHomClass.toRingHom e) (Ideal.mem_map_of_mem _ hr)
   obtain ⟨a', ha', hea⟩ := (Ideal.mem_map_of_equiv e _).1 (hle hx)
   rwa [e.injective hea] at ha'
 

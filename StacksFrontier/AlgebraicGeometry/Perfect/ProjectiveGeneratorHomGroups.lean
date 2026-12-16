@@ -462,7 +462,7 @@ public theorem X_pow_dvd_of_forall_coeff {k : Fin (n + 1)} {M : ℕ}
   classical
   rw [X_pow_eq_monomial, monomial_one_dvd_iff_modMonomial_eq_zero]
   ext m
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   by_cases hle : Finsupp.single k M ≤ m
   · exact coeff_modMonomial_of_le _ hle
   · rw [coeff_modMonomial_of_not_le _ hle]
@@ -506,7 +506,7 @@ public theorem weight_eq_of_X_pow_mul_mem {k : Fin (n + 1)} {M : ℕ} {c : ℤ}
   have hnn : 0 ≤ (M : ℤ) + c := by
     by_contra hneg
     rw [integerGrading_neg _ _ (not_le.mp hneg), Submodule.mem_bot] at hp
-    exact hc0 (by rw [hp, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
+    exact hc0 (by rw [hp, AddMonoidAlgebra.coeff_zero, zero_apply])
   rw [show (M : ℤ) + c = (((M : ℤ) + c).toNat : ℕ) by omega, mem_integerGrading_natCast_iff] at hp
   have hw := hp _ hc0
   rw [map_add, Finsupp.weight_single, Pi.one_apply, smul_eq_mul, mul_one] at hw

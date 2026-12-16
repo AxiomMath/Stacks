@@ -97,35 +97,42 @@ private theorem map_functor_map_unitInv {C C' : Type*} [Category C] [Category C'
 /-- The ring map of the model induced by the counit of `modelEqv` is the composite of
 `modelSharpInv` with `modelSharp` whiskered by the inverse functor. -/
 theorem modelSharp_compat₁ :
-    Functor.whiskerRight (NatTrans.op (modelEqv B S hS F hF).counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O).obj =
-      (modelSharpInv B S hS F hF).hom ≫
-        (modelEqv B S hS F hF).inverse.op.whiskerLeft (modelSharp B S hS F hF).hom := by
-  ext Z : 2
-  change (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map
+    haveI := Functor.isContinuous_comp (modelEqv B S hS F hF).inverse (modelEqv B S hS F hF).functor
+      (smallEtaleModelRingedSite B S hS F hF).J (smallEtaleRingedSite B S hS F hF).J
+      (smallEtaleModelRingedSite B S hS F hF).J
+    SheafOfModules.pushforwardIdHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (modelEqv B S hS F hF).counit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) =
+      SheafOfModules.pushforwardCompHom (modelSharpInv B S hS F hF) (modelSharp B S hS F hF) := by
+  ext Z : 3
+  change 𝟙 _ ≫ (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map
       ((smallEtaleModelEquivalence B S hS F).functor.map
         ((smallEtaleModelEquivalence B S hS F).unitInv.app Z.unop)).op =
     𝟙 _ ≫ (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map
       ((smallEtaleModelEquivalence B S hS F).counit.app
         ((smallEtaleModelEquivalence B S hS F).functor.obj Z.unop)).op
-  rw [Category.id_comp]
+  rw [Category.id_comp, Category.id_comp]
   exact map_functor_map_unitInv (smallEtaleModelEquivalence B S hS F)
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj Z.unop
 
 /-- The composite of `modelSharp`, `modelSharpInv` whiskered by the functor, and the ring map
 induced by the unit of `modelEqv` is the identity of `𝒪_X`. -/
 theorem modelSharp_compat₂ :
-    (modelSharp B S hS F hF).hom ≫
-        (modelEqv B S hS F hF).functor.op.whiskerLeft (modelSharpInv B S hS F hF).hom ≫
-        Functor.whiskerRight (NatTrans.op (modelEqv B S hS F hF).unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj := by
-  ext V : 2
-  change (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map
-      ((smallEtaleModelEquivalence B S hS F).counit.app V.unop).op ≫ 𝟙 _ ≫
+    haveI := Functor.isContinuous_comp (modelEqv B S hS F hF).functor (modelEqv B S hS F hF).inverse
+      (smallEtaleRingedSite B S hS F hF).J (smallEtaleModelRingedSite B S hS F hF).J
+      (smallEtaleRingedSite B S hS F hF).J
+    SheafOfModules.pushforwardCompHom (modelSharp B S hS F hF) (modelSharpInv B S hS F hF) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (modelEqv B S hS F hF).unit _ _ _).app
+          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) =
+      SheafOfModules.pushforwardIdHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) := by
+  ext V : 3
+  change ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map
+      ((smallEtaleModelEquivalence B S hS F).counit.app V.unop).op ≫ 𝟙 _) ≫
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map
       ((smallEtaleModelEquivalence B S hS F).counitInv.app V.unop).op = 𝟙 _
-  rw [Category.id_comp]
+  rw [Category.comp_id]
   exact map_counit_comp_map_counitInv (smallEtaleModelEquivalence B S hS F)
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj V.unop
 

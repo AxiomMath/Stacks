@@ -184,7 +184,7 @@ theorem subsingleton_sheafSections_terminal_of_isEmpty [IsEmpty X] {R : Type (ma
     Subsingleton (((sheafSections (Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} R)).obj (op (⊤_ X.ProEt))).obj F) := by
   have hZ : (⊥ : Sieve (⊤_ X.ProEt)) ∈ Scheme.ProEt.topology X (⊤_ X.ProEt) :=
-    Scheme.ProEt.bot_mem_topology_of_isEmpty _
+    @Scheme.ProEt.bot_mem_topology _ _
       ⟨fun z => isEmptyElim (show X from (⊤_ X.ProEt).hom.base z)⟩
   exact ModuleCat.isZero_iff_subsingleton.1 (Sheaf.isTerminalOfBotCover _ _ hZ).isZero
 

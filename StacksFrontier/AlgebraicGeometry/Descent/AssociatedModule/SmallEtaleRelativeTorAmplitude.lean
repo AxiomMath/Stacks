@@ -196,11 +196,11 @@ theorem toZariskiRelativeRingedSiteHom_fSharpInverseImage :
       (toposHom B X hX)).ofNatIsoRight (pushCommRingIso B X hX))
     (inverseImageCommRingAdjunction B X hX) (Scheme.Hom.inverseImageCommRingSheaf f)
     (relativeStructureSheaf B X hX f) (toZariskiRelativeRingedToposHom B X hX f).fSharp
-  have h2 := homEquiv_symm_ofNatIsoRight
+  have h2 := Adjunction.homEquiv_ofNatIsoRight_symm_apply
     (Stacks.Sheaves.ToposPushforward.commRingImageAdjunction.{u, u, u, u + 1, u, u}
       (toposHom B X hX))
-    (pushCommRingIso B X hX) (Scheme.Hom.inverseImageCommRingSheaf f)
-    (relativeStructureSheaf B X hX f) (toZariskiRelativeRingedToposHom B X hX f).fSharp
+    (pushCommRingIso B X hX) (X := Scheme.Hom.inverseImageCommRingSheaf f)
+    (Y := relativeStructureSheaf B X hX f) (toZariskiRelativeRingedToposHom B X hX f).fSharp
   rw [homEquiv_symm_toZariskiRelativeRingedToposHom_fSharp, Category.comp_id] at h
   exact h2.symm.trans h
 

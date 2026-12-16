@@ -55,6 +55,10 @@ namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The ring of rational functions of a variety over `k` is its function field, as a `k`-algebra.
 The `k`-algebra structure on the rational functions is induced by the global sections of the
 structure morphism, and the one on the function field is

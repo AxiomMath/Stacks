@@ -142,7 +142,7 @@ morphism locally of finite presentation is a closed immersion, then so is `g`. -
 theorem isClosedImmersion_descendsAlong_fppf :
     MorphismProperty.DescendsAlong (@IsClosedImmersion : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-  AlgebraicGeometry.descendsAlong_fppf_of _
+  AlgebraicGeometry.Space.descendsAlong_fppf _
 
 /-- Immersions of schemes satisfy fppf descent: if the base change of `g : Y ⟶ Z` along a
 surjective flat morphism `c : X ⟶ Z` locally of finite presentation is an immersion, then so is

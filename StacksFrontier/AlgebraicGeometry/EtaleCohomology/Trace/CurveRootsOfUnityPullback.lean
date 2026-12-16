@@ -79,6 +79,10 @@ theorem exists_h1_addEquiv_rootsOfUnityPullbackMap {ℓ m : ℕ} (hn : IsUnit ((
   exact h1RootsOfUnityAddEquivPicardTorsion_naturality.{u + 1, u + 1, u} φ (ℓ ^ m) hn0 hX hX
     hsurj hsurj x
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **`φ^*` on `H²(C, μ_n) ≅ ℤ/n` is multiplication by the degree of `φ`** (Tag 0AMB). -/
 theorem exists_h2_addEquiv_rootsOfUnityPullbackMap {n : ℕ} (hn : IsUnit (n : k)) :
     ∃ e : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, u + 1} C n) 2 ≃+ ZMod n,

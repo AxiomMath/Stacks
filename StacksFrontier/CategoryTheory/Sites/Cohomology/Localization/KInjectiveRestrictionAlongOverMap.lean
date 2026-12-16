@@ -85,7 +85,7 @@ def iteratedSliceModulesEquivalence :
     SheafOfModules.{u} (O.over V) ≌ SheafOfModules.{u} ((O.over U).over (Over.mk f)) :=
   SheafOfModules.pushforwardPushforwardEquivalence.{u} (Over.iteratedSliceEquiv (Over.mk f))
     (S := (O.over U).over (Over.mk f)) (R := O.over V) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact O.obj.map_id _) (by ext : 2; exact O.obj.map_id _)
+    (by ext : 3; exact O.obj.map_id _) (by ext : 3; exact O.obj.map_id _)
 
 /-- The inverse of `iteratedSliceModulesEquivalence` is transport from the iterated slice. -/
 theorem iteratedSliceModulesEquivalence_inverse :

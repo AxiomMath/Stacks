@@ -276,7 +276,7 @@ private lemma cotangentComplex_cMulXSubOneCotangent :
   rw [cMulXSubOneCotangent, Extension.cotangentComplex_mk, map_smul, Module.Basis.repr_self]
   refine Finsupp.ext fun j ↦ ?_
   obtain ⟨⟩ := j
-  rw [cotangentSpaceBasis_repr_one_tmul, Finsupp.smul_apply, Finsupp.single_eq_same,
+  rw [cotangentSpaceBasis_repr_one_tmul, smul_apply, Finsupp.single_eq_same,
     smul_eq_mul, mul_one]
   exact aeval_pderiv_C_mul_X_sub_one g _
 

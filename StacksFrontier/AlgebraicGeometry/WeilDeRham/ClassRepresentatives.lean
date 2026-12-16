@@ -325,7 +325,7 @@ theorem hgroupModuleShiftIso_sectionClass_unitSection (n : ℕ) :
       (DerivedCategory.Q.map (singleNatShiftIso (unitModule X) n).inv))).hom
     ((shiftCohomologyIsoR (S := X) ((singleNat (unitModule X) 0).extend
       ComplexShape.embeddingUpNat) (-(n : ℤ)) n 0 (by simp)).inv.hom x)) hM.symm).trans ?_
-  erw [Iso.hom_inv_id_apply]
+  rw [Iso.hom_inv_id_apply]
   exact ConcreteCategory.congr_hom ((DerivedCategory.homologyFunctor _ (n : ℤ)).mapIso
     ((Stacks.Cohomology.GlobalKunneth.baseSections X).mapIso
       (DerivedCategory.Q.mapIso (singleNatShiftIso (unitModule X) n)))).hom_inv_id _

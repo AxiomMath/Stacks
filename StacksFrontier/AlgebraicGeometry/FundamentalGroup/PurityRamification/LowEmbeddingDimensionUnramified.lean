@@ -52,9 +52,9 @@ theorem height_comap_maximalIdeal_le_add_two {R B : Type u} [CommRing R] [IsNoet
     [Algebra R B] (hinj : Function.Injective (algebraMap R B)) (hdim : ringKrullDim B = 2)
     {n : ℕ} (ψ₀ : MvPolynomial (Fin n) R →ₐ[R] B)
     (hsurj : ∀ b : B, ∃ a s, IsUnit (ψ₀ s) ∧ b * ψ₀ s = ψ₀ a) :
-    (Ideal.comap ψ₀ (maximalIdeal B)).height ≤ n + 2 := by
+    (Ideal.comap (ψ₀ : MvPolynomial (Fin n) R →+* B) (maximalIdeal B)).height ≤ n + 2 := by
   let P₀ := MvPolynomial (Fin n) R
-  let Q₀ : Ideal P₀ := RingHom.ker ψ₀
+  let Q₀ : Ideal P₀ := RingHom.ker (ψ₀ : MvPolynomial (Fin n) R →+* B)
   have : Q₀.IsPrime := RingHom.ker_isPrime _
   let C := P₀ ⧸ Q₀
   let ψ' : C →ₐ[R] B := Ideal.Quotient.liftₐ Q₀ ψ₀ fun a ha => ha
@@ -66,7 +66,7 @@ theorem height_comap_maximalIdeal_le_add_two {R B : Type u} [CommRing R] [IsNoet
     rw [hψ', hψ'] at hcd
     exact Ideal.Quotient.eq.mpr (by simp [Q₀, RingHom.mem_ker, hcd])
   let _ : Algebra C B := ψ'.toAlgebra
-  let Q' : Ideal C := Ideal.comap ψ' (maximalIdeal B)
+  let Q' : Ideal C := Ideal.comap (ψ' : C →+* B) (maximalIdeal B)
   have : Q'.IsPrime := Ideal.comap_isPrime _ _
   have hloc : IsLocalization.AtPrime B Q' :=
     { map_units := fun y => IsLocalRing.notMem_maximalIdeal.mp y.property
@@ -85,7 +85,7 @@ theorem height_comap_maximalIdeal_le_add_two {R B : Type u} [CommRing R] [IsNoet
     rwa [this]
   let p : Ideal R := Q'.under R
   let Q : Ideal P₀ := Ideal.comap (Ideal.Quotient.mk Q₀) Q'
-  have hQ : Ideal.comap ψ₀ (maximalIdeal B) = Q := rfl
+  have hQ : Ideal.comap (ψ₀ : MvPolynomial (Fin n) R →+* B) (maximalIdeal B) = Q := rfl
   rw [hQ]
   have hcomp : (Ideal.Quotient.mk Q₀).comp (algebraMap R P₀) = algebraMap R C := rfl
   have : Q.LiesOver p := ⟨by
@@ -135,7 +135,7 @@ theorem formallyUnramified_of_spanFinrank_maximalIdeal_le_three {R B : Type u} [
       Algebra.FormallyUnramified R (Localization.AtPrime q)) :
     Algebra.FormallyUnramified R B := by
   let P₀ := MvPolynomial (Fin n) R
-  let Q : Ideal P₀ := Ideal.comap ψ₀ (maximalIdeal B)
+  let Q : Ideal P₀ := Ideal.comap (ψ₀ : MvPolynomial (Fin n) R →+* B) (maximalIdeal B)
   have : Q.IsPrime := Ideal.comap_isPrime _ _
   let P := Localization.AtPrime Q
   have hunit : ∀ s : Q.primeCompl, IsUnit (ψ₀ s) := fun s =>

@@ -281,8 +281,7 @@ public theorem formalNeighborhoodResidue_apply (a : formalNeighborhoodRing D) :
       sectionsSubschemeRingEquivOfIso (D ^ 1) k
         (e ≪≫ (eqToIso (congrArg (fun J : X.IdealSheafData => J.subscheme)
           (pow_one D))).symm) (formalNeighborhoodProjection D 0 a) := by
-  rw [formalNeighborhoodResidue, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom]
+  rw [formalNeighborhoodResidue, RingHom.comp_apply, RingHom.coe_coe]
 
 /-- **The residue of a compatible function is its restriction to the curve, read through `e`.**
 The scalar by which `AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodResidue` multiplies

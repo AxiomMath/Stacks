@@ -571,7 +571,8 @@ theorem range_faceZero_sub_faceOne :
     exact sub_eq_zero.mpr (AlgHom.congr_fun (augmentation_comp_faces p) q)
   have hker : RingHom.ker (augmentationZero p) =
       Ideal.span (Set.range p.presentation.relation) := by
-    change RingHom.ker (MvPolynomial.aeval p.presentation.val) = _
+    change RingHom.ker
+      (RingHomClass.toRingHom (MvPolynomial.aeval (R := p.A) p.presentation.val)) = _
     exact p.presentation.ker_eq_ker_aeval_val.symm.trans
       p.presentation.span_range_relation_eq_ker.symm
   have hz' : z ∈ Ideal.span (Set.range p.presentation.relation) := by

@@ -73,7 +73,7 @@ theorem surjective_algebraMap_univGrading_zero :
       apply hd
       have h1 := ha' h
       have h2 : d.degree = 0 := by rw [Finsupp.degree_eq_weight_one]; exact h1
-      exact ((Finsupp.degree_eq_zero_iff d).mp h2).symm
+      exact (Finsupp.degree_eq_zero_iff d).mp h2
   refine ⟨a.coeff 0, Subtype.ext ?_⟩
   change Ideal.Quotient.mk _ (algebraMap _ _ (a.coeff 0)) = Ideal.Quotient.mk _ a
   conv_rhs => rw [hC]

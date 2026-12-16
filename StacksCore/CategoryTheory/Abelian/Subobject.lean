@@ -364,10 +364,10 @@ For an epimorphism `q : Y ⟶ E` and subobjects `X' ≤ Y'` of `E`, the composit
 `q⁻¹(Y') ⟶ Y' ⟶ Y'/X'` is a cokernel of `q⁻¹(X') ⊆ q⁻¹(Y')`
 (`isColimitPullbackπCokernelCofork`), so `q⁻¹(Y')/q⁻¹(X') ≅ Y'/X'`
 (`cokernelOfLEPullbackIso`, induced by the restriction of `q`, itself an epimorphism:
-`epi_pullbackπ`); for a monomorphism `n : Y ⟶ A` and `X₁ ≤ X₂` in `Y`, `n(X₂)/n(X₁) ≅ X₂/X₁`
-(`cokernelOfLEMapIso`); `q⁻¹(⊥) = Ker q` is `Subobject.pullback_bot` (needs no abelianness,
-so it lives in `StacksCore.CategoryTheory.Subobject.Limits`). These are the two transports
-of the recursion step `E_{r+1} = Z_{r+1}/B_{r+1}` of Stacks 011N
+`CategoryTheory.Abelian.instEpiPullbackπ`); for a monomorphism `n : Y ⟶ A` and `X₁ ≤ X₂` in `Y`,
+`n(X₂)/n(X₁) ≅ X₂/X₁` (`cokernelOfLEMapIso`); `q⁻¹(⊥) = Ker q` is `Subobject.pullback_bot` (needs no
+abelianness, so it lives in `StacksCore.CategoryTheory.Subobject.Limits`). These are the two
+transports of the recursion step `E_{r+1} = Z_{r+1}/B_{r+1}` of Stacks 011N
 (`StacksCore.Algebra.Homology.SpectralSequence.Tower`). -/
 
 section Pullback
@@ -375,10 +375,6 @@ section Pullback
 variable {Y E : C} (q : Y ⟶ E)
 
 variable [Epi q]
-
-/-- The restriction `q⁻¹(Y') ⟶ Y'` of an epimorphism `q` is an epimorphism. -/
-instance epi_pullbackπ (Y' : Subobject E) : Epi (pullbackπ q Y') :=
-  Abelian.epi_fst_of_isLimit _ _ (isPullback q Y').isLimit
 
 /-- For an epimorphism `q : Y ⟶ E` and subobjects `X' ≤ Y'` of `E`, the composite
 `q⁻¹(Y') ⟶ Y' ⟶ Y'/X'` is a cokernel of `q⁻¹(X') ⟶ q⁻¹(Y')`. -/

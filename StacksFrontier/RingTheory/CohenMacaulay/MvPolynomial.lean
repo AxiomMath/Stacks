@@ -326,7 +326,7 @@ private lemma isSMulRegular_polynomialModule_of_natDegree_le {A : Type*} [CommRi
       · exact absurd (Prod.ext_iff.mpr ⟨hik, by omega⟩) hne2
       · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hdeg hik), zero_smul]
     rw [hw] at hcoeff
-    simp only [PolynomialModule.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hcoeff
+    simp only [PolynomialModule.coeff_zero, zero_apply] at hcoeff
     exact hdmem (hreg (by simpa using hcoeff.symm))
   exact isSMulRegular_iff_right_eq_zero_of_smul.mpr key
 
@@ -335,8 +335,7 @@ private lemma smul_eq_zero_of_forall_coeff_mem {A : Type*} [CommRing A] {P : Typ
     [AddCommGroup P] [Module A P] {J : Ideal A} (hJ : ∀ a ∈ J, ∀ p : P, a • p = 0)
     {f : Polynomial A} (hf : ∀ i, f.coeff i ∈ J) (w : PolynomialModule A P) : f • w = 0 := by
   ext n
-  simp only [PolynomialModule.smul_apply, PolynomialModule.coeff_zero, Finsupp.coe_zero,
-    Pi.zero_apply]
+  simp only [PolynomialModule.smul_apply, PolynomialModule.coeff_zero, zero_apply]
   exact Finset.sum_eq_zero fun x _ => hJ _ (hf x.1) _
 
 /-- If every coefficient of `v` lies in `J`, every coefficient of `v ^ m` lies in `J ^ m`. -/
@@ -364,7 +363,7 @@ private lemma isSMulRegular_polynomialModule_of_forall_gt_coeff_mem {A : Type*} 
     intro n
     rw [hh, Polynomial.finsetSum_coeff]
     simp only [Polynomial.coeff_monomial_apply]
-    rw [Finset.sum_ite_eq' (Finset.range (k + 1)) n fun i => g.coeff i]
+    rw [Finset.sum_ite_eq (Finset.range (k + 1)) n fun i => g.coeff i]
     simp
   have hdeg : h.natDegree ≤ k :=
     Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun n hn => by simp [hcoeff n, Nat.not_le.mpr hn]

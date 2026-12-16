@@ -438,7 +438,7 @@ public theorem isNilpotent_principal_inf_of_pow_mul_eq_zero {A : Type u} [CommRi
     simp [mul_assoc, hn y hy]
   have hpow : (Ideal.span {f} ⊓ J) ^ (n + 1) ≤ (Ideal.span {f}) ^ n * J := by
     rw [pow_succ]
-    exact Ideal.mul_mono (pow_le_pow_left' inf_le_left n) inf_le_right
+    exact Ideal.mul_mono (pow_le_pow_left inf_le_left n) inf_le_right
   exact ⟨n + 1, le_antisymm (hpow.trans hprod) bot_le⟩
 
 /-- A bijective ring map carries the intersection of two ideals to the intersection of their

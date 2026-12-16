@@ -402,9 +402,9 @@ theorem exists_fg_ideal_fibre_free (A₁ : Type u₁) [CommRing A₁] [Algebra X
     exact habs u hu n hn
   have _fpC : Algebra.FinitePresentation A₁
       (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s')) :=
-    Algebra.FinitePresentation.of_isLocalization_away A₁ (A₁ ⊗[X.A] X.B)
+    Algebra.FinitePresentation.of_isLocalizationAway (R := A₁) (S := A₁ ⊗[X.A] X.B)
+      (S' := Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s'))
       (algebraMap X.B (A₁ ⊗[X.A] X.B) s')
-      (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s'))
   have _fpM := Stacks.Flatness.finitePresentation_tensorProduct X.B
     (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s')) N₀
   obtain ⟨I, hIfg, hIle, hfree⟩ :=

@@ -213,7 +213,7 @@ noncomputable def residueFieldToQuotient
     p.ResidueField →ₐ[R] Localization.AtPrime r ⧸ J :=
   Ideal.ResidueField.liftₐ p (Algebra.ofId R _)
     (fun a ha ↦ by
-      rw [RingHom.mem_ker, Algebra.ofId_apply,
+      rw [RingHom.mem_ker, RingHom.coe_coe, Algebra.ofId_apply,
         IsScalarTower.algebraMap_apply R (Localization.AtPrime r) (Localization.AtPrime r ⧸ J),
         Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem, hJ]
       exact Ideal.mem_map_of_mem _ ha)

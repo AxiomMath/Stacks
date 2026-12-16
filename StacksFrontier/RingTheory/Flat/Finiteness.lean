@@ -1151,7 +1151,7 @@ private theorem reesNfin_finitePresentation [Module.Flat A M] :
     rw [C_smul_reesN]
     apply Finsupp.ext
     intro n
-    simp only [reesN, Finsupp.smul_apply, algebraMap_smul]
+    simp only [reesN, smul_apply, algebraMap_smul]
   exact (finitePresentation_of_flat_of_finiteType_of_finite_degreeZero
     (M := reesNfin A B M gens)
     (reesGrading A B gens) ℳ (HasFiniteDetectingPrimes.of_isDomain A)).2

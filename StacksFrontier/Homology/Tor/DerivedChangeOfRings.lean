@@ -24,7 +24,6 @@ public import StacksCore.Tactic.StacksAttribute
 
 @[expose] public noncomputable section
 
-set_option maxRecDepth 4096
 
 /-!
 # Derived tensor product and change of rings

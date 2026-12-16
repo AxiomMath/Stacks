@@ -521,7 +521,7 @@ theorem lsSurj_negTwo (y : (lichtenbaumSchlessingerComplex P).complex.X (-2))
   have hrI : ∀ t, (r : T →₀ P.Ring) t ∈ P.ker := fun i => by
     have := congrArg (fun z => TensorProduct.finsuppScalarRight P.Ring B B T z i) hR
     simp only [TensorProduct.finsuppScalarRight_apply_tmul_apply, Algebra.smul_def, mul_one,
-      map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+      map_zero, FunLike.coe_zero, Pi.zero_apply] at this
     exact this
   obtain ⟨g, hg, hgz, hgl⟩ := P.exists_cycle_of_relation r (LinearMap.mem_ker.1 r.property) hrI
   refine ⟨uliftUp.{u, v, w} (A := A) (B := B) (-2)

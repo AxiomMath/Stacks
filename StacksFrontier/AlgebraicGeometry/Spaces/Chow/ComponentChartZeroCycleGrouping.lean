@@ -71,9 +71,8 @@ theorem length_quotient_sup_eq_length_quotient_map_mk {R : Type*} [CommRing R] (
     Module.length R (R ⧸ (I ⊔ J)) =
       Module.length (R ⧸ I) ((R ⧸ I) ⧸ J.map (Ideal.Quotient.mk I)) := by
   have hsurj : Function.Surjective (algebraMap R (R ⧸ I)) := Ideal.Quotient.mk_surjective
-  have hmap : J.map (Ideal.Quotient.mk I) = J.map (Ideal.Quotient.mkₐ R I) := rfl
-  rw [hmap, ← Module.length_eq_of_surjective (S := R) (R := R ⧸ I)
-    (M := (R ⧸ I) ⧸ J.map (Ideal.Quotient.mkₐ R I)) hsurj]
+  rw [← Module.length_eq_of_surjective (S := R) (R := R ⧸ I)
+    (M := (R ⧸ I) ⧸ J.map (Ideal.Quotient.mk I)) hsurj]
   exact ((DoubleQuot.quotQuotEquivQuotSupₐ R I J).toLinearEquiv.length_eq).symm
 
 /-- The localization of a reduced ring at a minimal prime has length one over itself. -/

@@ -143,6 +143,7 @@ theorem picardDegree_divisorSchemePicardClass_pointOfClosedPoint_eq_one [IsPrope
     picardDegree k f hdim (divisorSchemePicardClass (pointOfClosedPoint f x hx).ker) = 1 :=
   have := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f hx
   have := isIso_ΓSpecIso_inv_comp_appTop_subschemeι_ker_pointOfClosedPoint k f hx
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   picardDegree_divisorSchemePicardClass_eq_one k f hdim _
 
 end Curve
@@ -160,6 +161,7 @@ theorem surjective_picardDegree_of_isAlgClosed (k : Type u) [Field k] [IsAlgClos
     (hdim : topologicalKrullDim X ≤ 1) :
     Function.Surjective (picardDegree k f hdim) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨x, hx⟩ := closedPoints_nonempty X
   have := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f
     (mem_closedPoints_iff.mp hx)

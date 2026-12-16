@@ -79,37 +79,37 @@ private lemma kernel_rTensor_injective [Algebra B B'] {P : Type u} [CommRing P]
       (((Tor' (ModuleCat.{u} B) 1).obj (ModuleCat.of B B')).obj
         (ModuleCat.of B (B ⧸ I)))) :
     Function.Injective (LinearMap.rTensor (B ⧸ I)
-      ((RingHom.ker φ.toRingHom).restrictScalars B).subtype) := by
-  have hQ : Tor1Vanishes B (P ⧸ (RingHom.ker φ.toRingHom).restrictScalars B)
+      ((RingHom.ker (φ : P →+* B')).restrictScalars B).subtype) := by
+  have hQ : Tor1Vanishes B (P ⧸ (RingHom.ker (φ : P →+* B')).restrictScalars B)
       (B ⧸ I) := by
-    let K := RingHom.ker φ.toRingHom
+    let K := RingHom.ker (φ : P →+* B')
     let e₁ := Submodule.Quotient.restrictScalarsEquiv B K
     let L := Ideal.Quotient.liftₐ K φ (by
       intro x hx
-      change x ∈ RingHom.ker φ.toRingHom at hx
+      change x ∈ RingHom.ker (φ : P →+* B') at hx
       exact RingHom.mem_ker.mp hx)
     have hLmk (x : P) : L (Ideal.Quotient.mk K x) = φ x :=
-      Ideal.Quotient.lift_mk K φ.toRingHom _
+      Ideal.Quotient.lift_mk K (φ : P →+* B') _
     have hLbij : Function.Bijective L := by
       constructor
       · intro x y hxy
         obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
         obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
         apply Ideal.Quotient.eq.mpr
-        change x - y ∈ RingHom.ker φ.toRingHom
-        change φ.toRingHom x = φ.toRingHom y at hxy
+        change x - y ∈ RingHom.ker (φ : P →+* B')
+        change (φ : P →+* B') x = (φ : P →+* B') y at hxy
         apply RingHom.mem_ker.mpr
         rw [map_sub, hxy, sub_self]
       · intro y
         obtain ⟨x, rfl⟩ := hφ y
         exact ⟨Ideal.Quotient.mk K x, hLmk x⟩
     let q := AlgEquiv.ofBijective L hLbij
-    let e : (P ⧸ (RingHom.ker φ.toRingHom).restrictScalars B) ≃ₗ[B] B' :=
+    let e : (P ⧸ (RingHom.ker (φ : P →+* B')).restrictScalars B) ≃ₗ[B] B' :=
       e₁.trans q.toLinearEquiv
     exact IsZero.of_iso (tor1_base_quotient_vanishes I hTor).2
       (((Tor (ModuleCat.{u} B) 1).mapIso e.toModuleIso).app (ModuleCat.of B (B ⧸ I)))
   exact rTensor_subtype_injective_of_tor1_vanishes
-    (R := B) (M := B ⧸ I) (Fr := P) ((RingHom.ker φ.toRingHom).restrictScalars B) hQ
+    (R := B) (M := B ⧸ I) (Fr := P) ((RingHom.ker (φ : P →+* B')).restrictScalars B) hQ
 
 /-- The Tor₁ hypothesis identifies the intersection of the polynomial kernel with the extended
 base ideal, in the quotient-module form used by the divided-power descent. -/
@@ -118,11 +118,11 @@ private lemma kernel_intersection_smul [Algebra B B'] {P : Type u} [CommRing P]
     (φ : P →ₐ[B] B') (hφ : Function.Surjective φ)
     (hTor : IsZero (((Tor' (ModuleCat.{u} B) 1).obj (ModuleCat.of B B')).obj
       (ModuleCat.of B (B ⧸ I))))
-    {x : P} (hxK : x ∈ RingHom.ker φ.toRingHom)
+    {x : P} (hxK : x ∈ RingHom.ker (φ : P →+* B'))
     (hxI : x ∈ I.map (algebraMap B P)) :
-    (⟨x, hxK⟩ : (RingHom.ker φ.toRingHom).restrictScalars B) ∈
-      I • (⊤ : Submodule B ((RingHom.ker φ.toRingHom).restrictScalars B)) := by
-  let K : Submodule B P := (RingHom.ker φ.toRingHom).restrictScalars B
+    (⟨x, hxK⟩ : (RingHom.ker (φ : P →+* B')).restrictScalars B) ∈
+      I • (⊤ : Submodule B ((RingHom.ker (φ : P →+* B')).restrictScalars B)) := by
+  let K : Submodule B P := (RingHom.ker (φ : P →+* B')).restrictScalars B
   let eK := TensorProduct.tensorQuotEquivQuotSMul K I
   let eP := TensorProduct.tensorQuotEquivQuotSMul P I
   have hmem : x ∈ I • (⊤ : Submodule B P) := by
@@ -145,19 +145,19 @@ private lemma kernel_intersection_smul [Algebra B B'] {P : Type u} [CommRing P]
     apply eK.symm.injective
     simpa only [map_zero] using hclass
   exact (Submodule.Quotient.mk_eq_zero
-    (I • (⊤ : Submodule B ((RingHom.ker φ.toRingHom).restrictScalars B)))).mp hmk
+    (I • (⊤ : Submodule B ((RingHom.ker (φ : P →+* B')).restrictScalars B)))).mp hmk
 
 section LargeUniverseTensorKernel
 
 variable {P : Type u} [CommRing P] [Algebra B P] [Algebra B B']
 variable (I : Ideal B) (φ : P →ₐ[B] B')
 
-private abbrev kernelSmul : Submodule B ((RingHom.ker φ.toRingHom).restrictScalars B) :=
+private abbrev kernelSmul : Submodule B ((RingHom.ker (φ : P →+* B')).restrictScalars B) :=
   I • ⊤
 private abbrev presentationSmul : Submodule B P := I • ⊤
 private abbrev targetSmul : Submodule B B' := I • ⊤
-private def presentationKernelIncl : ((RingHom.ker φ.toRingHom).restrictScalars B) →ₗ[B] P :=
-  ((RingHom.ker φ.toRingHom).restrictScalars B).subtype
+private def presentationKernelIncl : ((RingHom.ker (φ : P →+* B')).restrictScalars B) →ₗ[B] P :=
+  ((RingHom.ker (φ : P →+* B')).restrictScalars B).subtype
 /-- A linear map sends `I • ⊤` into `I • ⊤`. -/
 private lemma smul_top_le_comap_smul_top {M M' : Type*} [AddCommGroup M] [Module B M]
     [AddCommGroup M'] [Module B M'] (g : M →ₗ[B] M') :
@@ -169,7 +169,7 @@ private lemma kernelSmul_le_comap :
       (presentationSmul (P := P) I).comap (presentationKernelIncl φ) :=
   smul_top_le_comap_smul_top I _
 private def kernelQuotientIncl :
-    (((RingHom.ker φ.toRingHom).restrictScalars B) ⧸ kernelSmul (P := P) I φ) →ₗ[B ⧸ I]
+    (((RingHom.ker (φ : P →+* B')).restrictScalars B) ⧸ kernelSmul (P := P) I φ) →ₗ[B ⧸ I]
       (P ⧸ presentationSmul (P := P) I) :=
   LinearMap.extendScalarsOfSurjective (R := B) (S := B ⧸ I)
     Ideal.Quotient.mk_surjective
@@ -186,7 +186,7 @@ private def presentationQuotientMap : (P ⧸ presentationSmul (P := P) I) →ₗ
     ((presentationSmul (P := P) I).mapQ (targetSmul (B' := B') I)
       φ.toLinearMap (presentationSmul_le_comap I φ))
 private lemma kernelQuotientIncl_injective
-    (hInter : ∀ (x : (RingHom.ker φ.toRingHom).restrictScalars B),
+    (hInter : ∀ (x : (RingHom.ker (φ : P →+* B')).restrictScalars B),
       (x : P) ∈ presentationSmul (P := P) I → x ∈ kernelSmul (P := P) I φ) :
     Function.Injective (kernelQuotientIncl I φ) := by
   intro x y hxy
@@ -227,7 +227,7 @@ private lemma kernelQuotient_exact (hφ : Function.Surjective φ) :
       rw [Submodule.map_top, hrange]
     rw [← hmapPI] at hφp
     obtain ⟨pI, hpI, heq⟩ := hφp
-    let k : (RingHom.ker φ.toRingHom).restrictScalars B := ⟨p - pI, by
+    let k : (RingHom.ker (φ : P →+* B')).restrictScalars B := ⟨p - pI, by
       change φ (p - pI) = 0
       change φ pI = φ p at heq
       rw [map_sub, heq, sub_self]⟩
@@ -248,7 +248,7 @@ private lemma kernelQuotient_exact (hφ : Function.Surjective φ) :
 private lemma kernelQuotient_lTensor_injective
     (hflat : Module.Flat (B ⧸ I) (B' ⧸ targetSmul (B' := B') I))
     (hφ : Function.Surjective φ)
-    (hInter : ∀ (x : (RingHom.ker φ.toRingHom).restrictScalars B),
+    (hInter : ∀ (x : (RingHom.ker (φ : P →+* B')).restrictScalars B),
       (x : P) ∈ presentationSmul (P := P) I → x ∈ kernelSmul (P := P) I φ)
     (N : Type w) [AddCommGroup N] [Module (B ⧸ I) N] :
     Function.Injective (LinearMap.lTensor N (kernelQuotientIncl I φ)) := by
@@ -276,7 +276,7 @@ private lemma tensorQuotEquiv_tmul (M : Type u) [AddCommGroup M] [Module B M]
 private lemma presentationKernel_tensor_injective
     (hflat : Module.Flat (B ⧸ I) (B' ⧸ targetSmul (B' := B') I))
     (hφ : Function.Surjective φ)
-    (hInter : ∀ (x : (RingHom.ker φ.toRingHom).restrictScalars B),
+    (hInter : ∀ (x : (RingHom.ker (φ : P →+* B')).restrictScalars B),
       (x : P) ∈ presentationSmul (P := P) I → x ∈ kernelSmul (P := P) I φ)
     (N : Type w) [AddCommGroup N] [Module B N]
     (hkill : I • (⊤ : Submodule B N) = ⊥) :
@@ -295,7 +295,7 @@ private lemma presentationKernel_tensor_injective
       ← smul_assoc]
     rfl
   let : IsScalarTower B (B ⧸ I) N := hST
-  have hnat : ∀ t : N ⊗[B] ((RingHom.ker φ.toRingHom).restrictScalars B),
+  have hnat : ∀ t : N ⊗[B] ((RingHom.ker (φ : P →+* B')).restrictScalars B),
       tensorQuotEquiv I P N
           ((LinearMap.lTensor N (presentationKernelIncl φ)) t) =
         (LinearMap.lTensor N (kernelQuotientIncl I φ)) (tensorQuotEquiv I _ N t) := by
@@ -408,14 +408,14 @@ private lemma envelope_tensor_range_intersection_le [Algebra B B']
     (hφ : Function.Surjective φ) :
     letI : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra;
     let N := D.object.ideal.restrictScalars B;
-    let K := (RingHom.ker φ.toRingHom).restrictScalars B;
+    let K := (RingHom.ker (φ : P →+* B')).restrictScalars B;
     (LinearMap.rTensor P N.subtype).range ⊓
         (LinearMap.lTensor D.object K.subtype).range ≤
       ((LinearMap.lTensor D.object K.subtype).comp
         (LinearMap.rTensor K N.subtype)).range := by
   let : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
   let N := D.object.ideal.restrictScalars B
-  let K := (RingHom.ker φ.toRingHom).restrictScalars B
+  let K := (RingHom.ker (φ : P →+* B')).restrictScalars B
   let I := A.ideal.map f
   have hflat' : Module.Flat (B ⧸ I)
       (B' ⧸ (I • (⊤ : Submodule B B'))) :=
@@ -442,7 +442,8 @@ private lemma tensor_ideal_range_le_prod {R Y : Type u} {X : Type max u v} [Comm
     ((LinearMap.lTensor X (K.restrictScalars R).subtype).comp
       (LinearMap.rTensor (K.restrictScalars R) (I.restrictScalars R).subtype)).range ≤
       ((I.map (Algebra.TensorProduct.includeLeftRingHom : X →+* X ⊗[R] Y)) •
-        (K.map (Algebra.TensorProduct.includeRight : Y →ₐ[R] X ⊗[R] Y))).restrictScalars R := by
+        (K.map (Algebra.TensorProduct.includeRightRingHom : Y →+* X ⊗[R] Y))).restrictScalars
+          R := by
   intro z hz
   obtain ⟨t, rfl⟩ := hz
   induction t using TensorProduct.inductionOn with
@@ -453,16 +454,16 @@ private lemma tensor_ideal_range_le_prod {R Y : Type u} {X : Type max u v} [Comm
     have hx : Algebra.TensorProduct.includeLeftRingHom (x : X) ∈
         I.map (Algebra.TensorProduct.includeLeftRingHom : X →+* X ⊗[R] Y) :=
       Ideal.mem_map_of_mem _ x.property
-    have hy : Algebra.TensorProduct.includeRight (y : Y) ∈
-        K.map (Algebra.TensorProduct.includeRight : Y →ₐ[R] X ⊗[R] Y) :=
+    have hy : Algebra.TensorProduct.includeRightRingHom (y : Y) ∈
+        K.map (Algebra.TensorProduct.includeRightRingHom : Y →+* X ⊗[R] Y) :=
       Ideal.mem_map_of_mem _ y.property
     have hprod := Ideal.mul_mem_mul hx hy
     change (x : X) ⊗ₜ[R] (y : Y) ∈
       (I.map (Algebra.TensorProduct.includeLeftRingHom : X →+* X ⊗[R] Y)) •
-        (K.map (Algebra.TensorProduct.includeRight : Y →ₐ[R] X ⊗[R] Y))
+        (K.map (Algebra.TensorProduct.includeRightRingHom : Y →+* X ⊗[R] Y))
     rw [Ideal.smul_eq_mul]
     simpa only [Algebra.TensorProduct.includeLeftRingHom_apply,
-      Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul,
+      Algebra.TensorProduct.includeRightRingHom_apply, Algebra.TensorProduct.tmul_mul_tmul,
       mul_one, one_mul] using hprod
 
 /-- The kernel of the tensor presentation meets the extended divided power ideal only in
@@ -479,31 +480,33 @@ private lemma envelope_tensor_kernel_intersection_le_prod [Algebra B B']
     [IsScalarTower B P B'] (φ : P →ₐ[B] B')
     (hφ : Function.Surjective φ) :
     letI : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra;
-    (RingHom.ker (Algebra.TensorProduct.lTensor (S := B) D.object φ).toRingHom ⊓
+    (RingHom.ker (Algebra.TensorProduct.lTensor (S := B) D.object φ :
+        D.object ⊗[B] P →+* D.object ⊗[B] B') ⊓
       D.object.ideal.map
         (Algebra.TensorProduct.includeLeftRingHom : D.object →+* D.object ⊗[B] P)) ≤
       (D.object.ideal.map
         (Algebra.TensorProduct.includeLeftRingHom : D.object →+* D.object ⊗[B] P)) •
-        ((RingHom.ker φ).map
-          (Algebra.TensorProduct.includeRight : P →ₐ[B] D.object ⊗[B] P)) := by
+        ((RingHom.ker (φ : P →+* B')).map
+          (Algebra.TensorProduct.includeRightRingHom : P →+* D.object ⊗[B] P)) := by
   let : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
   let N := D.object.ideal.restrictScalars B
-  let K := (RingHom.ker φ).restrictScalars B
+  let K := (RingHom.ker (φ : P →+* B')).restrictScalars B
   intro x hx
   have hxN : x ∈ (LinearMap.rTensor P N.subtype).range := by
     rw [← Ideal.map_includeLeft_eq D.object.ideal]
     exact hx.2
   have hxK : x ∈ (LinearMap.lTensor D.object K.subtype).range := by
-    have hker : x ∈ (RingHom.ker φ).map
-        (Algebra.TensorProduct.includeRight : P →ₐ[B] D.object ⊗[B] P) := by
+    have hker : x ∈ (RingHom.ker (φ : P →+* B')).map
+        (Algebra.TensorProduct.includeRightRingHom : P →+* D.object ⊗[B] P) := by
       rw [← Algebra.TensorProduct.lTensor_ker φ hφ]
       exact hx.1
-    change x ∈ ((RingHom.ker φ).map
-      (Algebra.TensorProduct.includeRight : P →ₐ[B] D.object ⊗[B] P)).restrictScalars B at hker
+    change x ∈ ((RingHom.ker (φ : P →+* B')).map
+      (Algebra.TensorProduct.includeRightRingHom : P →+* D.object ⊗[B] P)).restrictScalars B
+      at hker
     simpa only [Ideal.map_includeRight_eq] using hker
   have hx' := envelope_tensor_range_intersection_le f J hJ D hflat hTor φ hφ
     ⟨hxN, hxK⟩
-  exact tensor_ideal_range_le_prod D.object.ideal (RingHom.ker φ) hx'
+  exact tensor_ideal_range_le_prod D.object.ideal (RingHom.ker (φ : P →+* B')) hx'
 
 /-- The divided powers at the polynomial stage preserve the part of the presentation
 kernel lying in the extended divided power ideal. -/
@@ -524,7 +527,8 @@ private lemma envelope_tensor_kernel_isSubDPIdeal [Algebra B B']
         (Algebra.TensorProduct.includeLeftRingHom :
           D.object →+* D.object ⊗[B] P)),
     δ.IsSubDPIdeal
-      (RingHom.ker (Algebra.TensorProduct.lTensor (S := B) D.object φ).toRingHom ⊓
+      (RingHom.ker (Algebra.TensorProduct.lTensor (S := B) D.object φ :
+          D.object ⊗[B] P →+* D.object ⊗[B] B') ⊓
         D.object.ideal.map
           (Algebra.TensorProduct.includeLeftRingHom :
             D.object →+* D.object ⊗[B] P)) := by
@@ -532,17 +536,20 @@ private lemma envelope_tensor_kernel_isSubDPIdeal [Algebra B B']
   intro δ
   let Istage := D.object.ideal.map
     (Algebra.TensorProduct.includeLeftRingHom : D.object →+* D.object ⊗[B] P)
-  let Kstage := (RingHom.ker φ).map
-    (Algebra.TensorProduct.includeRight : P →ₐ[B] D.object ⊗[B] P)
+  let Kstage := (RingHom.ker (φ : P →+* B')).map
+    (Algebra.TensorProduct.includeRightRingHom : P →+* D.object ⊗[B] P)
   have hle : RingHom.ker
-      (Algebra.TensorProduct.lTensor (S := B) D.object φ).toRingHom ⊓ Istage ≤
+      (Algebra.TensorProduct.lTensor (S := B) D.object φ :
+        D.object ⊗[B] P →+* D.object ⊗[B] B') ⊓ Istage ≤
       Istage • Kstage :=
     envelope_tensor_kernel_intersection_le_prod f J hJ D hflat hTor φ hφ
   have hK : Kstage = RingHom.ker
-      (Algebra.TensorProduct.lTensor (S := B) D.object φ).toRingHom :=
+      (Algebra.TensorProduct.lTensor (S := B) D.object φ :
+        D.object ⊗[B] P →+* D.object ⊗[B] B') :=
     (Algebra.TensorProduct.lTensor_ker φ hφ).symm
   have heq : RingHom.ker
-      (Algebra.TensorProduct.lTensor (S := B) D.object φ).toRingHom ⊓ Istage =
+      (Algebra.TensorProduct.lTensor (S := B) D.object φ :
+        D.object ⊗[B] P →+* D.object ⊗[B] B') ⊓ Istage =
       Istage • Kstage := by
     apply le_antisymm hle
     rw [Ideal.smul_eq_mul, hK]
@@ -567,25 +574,26 @@ private lemma envelope_tensor_extends_of_free_presentation [Algebra B B']
       (algebraMap D.object (D.object ⊗[B] B')) := by
   let : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
   obtain ⟨δP, hδP⟩ := polynomialStageExtends f J hJ D P
-  let ψ := Algebra.TensorProduct.lTensor (S := B) D.object φ
+  let ψ : D.object ⊗[B] P →+* D.object ⊗[B] B' :=
+    Algebra.TensorProduct.lTensor (S := B) D.object φ
   have hψ : Function.Surjective ψ :=
     Algebra.TensorProduct.map_surjective (AlgHom.id B D.object) φ
       (fun x => ⟨x, rfl⟩) hφ
-  have hcomm : ψ.toRingHom.comp
+  have hcomm : ψ.comp
       (algebraMap D.object (D.object ⊗[B] P)) =
       algebraMap D.object (D.object ⊗[B] B') := by
     ext x
     simp [ψ, Algebra.TensorProduct.lTensor]
   have hIJ : D.object.ideal.map (algebraMap D.object (D.object ⊗[B] B')) =
       (D.object.ideal.map (algebraMap D.object (D.object ⊗[B] P))).map
-        ψ.toRingHom := by
+        ψ := by
     rw [Ideal.map_map, hcomm]
   have hSub : δP.IsSubDPIdeal
-      (RingHom.ker ψ.toRingHom ⊓
+      (RingHom.ker ψ ⊓
         D.object.ideal.map (algebraMap D.object (D.object ⊗[B] P))) :=
     envelope_tensor_kernel_isSubDPIdeal f J hJ D hflat hTor φ hφ δP
   let δ' := DividedPowers.Quotient.OfSurjective.dividedPowers δP hψ hIJ hSub
-  have hδ' : δP.IsDPMorphism δ' ψ.toRingHom :=
+  have hδ' : δP.IsDPMorphism δ' ψ :=
     DividedPowers.Quotient.OfSurjective.isDPMorphism δP hψ hIJ hSub
   refine ⟨δ', ?_⟩
   have hcomp := hδ'.comp δ' hδP

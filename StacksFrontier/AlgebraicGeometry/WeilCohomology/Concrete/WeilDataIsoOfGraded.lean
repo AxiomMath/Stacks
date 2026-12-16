@@ -183,18 +183,18 @@ theorem coe_e_of_coe_eq_mul (X : (SmoothProjectiveScheme k).FullSubcategory) {i 
 
 /-- The isomorphism of cohomology algebras `H^*(X) ≅ H'^*(X)` assembled from `Θ`. -/
 def algEquiv (X : (SmoothProjectiveScheme k).FullSubcategory) : W.H X ≃ₐ[F] W'.H X :=
-  GradedAlgebra.algEquivOfGrade (Θ.e X) (Θ.e_mul X) (Θ.e_one X)
+  GradedAlgebra.algEquivOfGrade (Θ.e X) (Θ.e_mul X)
 
 /-- On a homogeneous element of degree `n`, `Θ.algEquiv X` is the isomorphism `Θ.e X n`. -/
 theorem algEquiv_apply_of_mem (X : (SmoothProjectiveScheme k).FullSubcategory) {n : ℤ} {a : W.H X}
     (ha : a ∈ W.grade X n) : Θ.algEquiv X a = Θ.e X n ⟨a, ha⟩ :=
-  GradedAlgebra.algEquivOfGrade_apply_of_mem _ _ _ ha
+  GradedAlgebra.algEquivOfGrade_apply_of_mem _ _ ha
 
 /-- The isomorphism of data (D0)–(D3) given by `Θ` and an isomorphism `t` of the Tate lines. -/
 def toIso (t : W.tate ≃ₗ[F] W'.tate) : Iso W W' where
   tateEquiv := t
   equiv := Θ.algEquiv
-  map_grade X n := GradedAlgebra.map_algEquivOfGrade _ _ _ n
+  map_grade X n := GradedAlgebra.map_algEquivOfGrade _ _ n
   equiv_pull {X Y} f a := by
     induction a using DirectSum.Decomposition.inductionOn (W.grade Y) with
     | zero => simp

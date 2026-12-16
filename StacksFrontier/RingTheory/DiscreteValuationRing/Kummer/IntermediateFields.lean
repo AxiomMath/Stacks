@@ -99,7 +99,7 @@ theorem mk_eq_zero_of_associated_algebraMap [IsDomain (A' π n)] (hn : 2 ≤ n)
     fun _ ha ↦ exists_addVal_algebraMap_eq π n hn hπ ha
   rcases eq_or_ne c 0 with rfl | hc
   · rw [map_zero] at hassoc
-    exact (associated_zero_iff_eq_zero _).mp hassoc
+    exact associated_zero_iff.mp hassoc
   by_contra hmk0
   have hval_eq : v (AdjoinRoot.mk (kummerPolyA π n) g) = v (algebraMap A (A' π n) c) := by
     obtain ⟨u, hu⟩ := hassoc

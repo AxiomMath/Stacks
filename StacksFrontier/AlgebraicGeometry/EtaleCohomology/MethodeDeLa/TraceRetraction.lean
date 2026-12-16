@@ -57,7 +57,7 @@ universe u v
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **The method of the trace: `𝒢` is a direct summand of `f_*f^{-1}𝒢`** (Stacks, Section
 03SH). Let `f : V ⟶ U` be finite étale of constant degree `d` and let `𝒢` be a sheaf of
@@ -130,7 +130,7 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology.TorsionModules
 
-attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.moduleSheaf_hasSheafify
+attribute [local instance] ModuleCat.hasLimitsOfSize AlgebraicGeometry.moduleSheaf_hasSheafify
 
 /-- Sheaves of `Λ`-modules on the small étale site of Tag 021B form a Grothendieck abelian
 category: the site is essentially small at the coefficient universe. -/

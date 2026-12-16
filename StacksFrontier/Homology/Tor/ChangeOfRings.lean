@@ -371,7 +371,7 @@ private theorem xAxisOrigin_y_smul (k : Type u) [CommRing k] (n : XAxisModule k)
   rw [map_mul]
   have h : xAxisOrigin k (Ideal.Quotient.mk (xAxisIdeal k) (yClass k)) = 0 := by
     dsimp only [xAxisOrigin, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom]
+      RingHom.coe_coe]
     rw [xAxisQuotientEquiv_mk]
     simp
   rw [h, zero_mul]

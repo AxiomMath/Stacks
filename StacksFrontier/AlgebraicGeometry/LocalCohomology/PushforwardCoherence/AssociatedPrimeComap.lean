@@ -37,7 +37,7 @@ public theorem associatedPrimeStacks_comap_ringEquiv {R S : Type*}
     IsAssociatedPrimeStacks R R (Ideal.comap (e : R →+* S) p) := by
   rcases hp with ⟨hprime, a, ha⟩
   have ha' : (⊥ : Ideal S).colon ({a} : Set S) = p := by simpa using ha
-  refine ⟨Ideal.comap_isPrime e.toRingHom p, e.symm a, ?_⟩
+  refine ⟨Ideal.comap_isPrime p (e : R →+* S), e.symm a, ?_⟩
   have hEq : (⊥ : Ideal R).colon ({e.symm a} : Set R) =
       Ideal.comap (e : R →+* S) p := by
     ext x

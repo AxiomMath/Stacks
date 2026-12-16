@@ -66,7 +66,7 @@ private theorem sum_repr_mul_repr_eq_ite {ι κ : Type*} [Fintype κ] [Decidable
     (W : Module.Basis ι D.k D.V) (B : Module.Basis κ D.k D.V) (i i' : ι) :
     ∑ j, B.repr (W i) j * W.repr (B j) i' = if i = i' then 1 else 0 := by
   simp_rw [mul_comm (B.repr (W i) _)]
-  rw [W.sum_repr_mul_repr B (W i) i', Module.Basis.repr_self, Finsupp.single_apply]
+  rw [W.sum_repr_mul_repr B (W i) i', Module.Basis.repr_self_apply]
 
 /-- `Stacks.Bertini.FamilyDivisors.substMatrixInv` is a right inverse of
 `Stacks.Bertini.FamilyDivisors.substMatrix`. -/

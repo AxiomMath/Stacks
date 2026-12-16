@@ -75,7 +75,7 @@ theorem IsAssociatedPrimeStacks.of_free {R N : Type*} [CommRing R] [AddCommGroup
     ext i
     by_cases hi : i ∈ c.support
     · simpa using h i hi
-    · rw [Finsupp.smul_apply, Finsupp.notMem_support_iff.mp hi, smul_zero, Finsupp.zero_apply]
+    · rw [smul_apply, Finsupp.notMem_support_iff.mp hi, smul_zero, zero_apply]
   let J : _ → Ideal R := fun i => (⊥ : Submodule R R).colon (Submodule.span R {c i})
   have hJ : ∀ i (r : R), r ∈ J i ↔ r * c i = 0 := fun i r => by
     simp [J]

@@ -37,7 +37,7 @@ section Differential
 
 open CochainComplex.HomComplex Stacks.AbelianInternalHom
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {X : Scheme.{u}} (W : X.Etale) {Λ : Type} [Ring Λ] {n : ℕ} (ψ : ZMod n →+* Λ)
   (L : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) u} Λ)) ℤ)
@@ -185,7 +185,7 @@ section StageQuasiIso
 
 open CochainComplex.HomComplex Stacks.AbelianInternalHom
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {X : Scheme.{u}} (W : X.Etale) {Λ : Type} [Ring Λ] {n : ℕ} (ψ : ZMod n →+* Λ)
 

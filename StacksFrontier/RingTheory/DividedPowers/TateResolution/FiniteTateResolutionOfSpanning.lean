@@ -77,7 +77,7 @@ coefficient ring replaced by the single consequence of it that the construction 
 public noncomputable def finiteTateResolutionOfSpanning (φ : MvPolynomial σ R →ₐ[R] S)
     (hφ : Function.Surjective φ) (s₀ : Finset (resolutionCoefficientRing R S σ))
     (hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S σ)) =
-      RingHom.ker (resolutionPresentation φ))
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S σ →+* S))
     (hspan : ∀ n : ℕ, HasFiniteSpanningCycles
       (finiteTateStage (finiteResolutionBase s₀) (n + 1)).datum (n + 1)) :
     Resolution R S σ φ where
@@ -135,7 +135,7 @@ public theorem finite_finiteTateResolutionOfSpanning_polynomialIndices
     (φ : MvPolynomial σ R →ₐ[R] S) (hφ : Function.Surjective φ)
     (s₀ : Finset (resolutionCoefficientRing R S σ))
     (hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S σ)) =
-      RingHom.ker (resolutionPresentation φ))
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S σ →+* S))
     (hspan : ∀ n : ℕ, HasFiniteSpanningCycles
       (finiteTateStage (finiteResolutionBase s₀) (n + 1)).datum (n + 1)) (i : ℕ) :
     Finite ((finiteTateResolutionOfSpanning φ hφ s₀ hs₀ hspan).polynomialIndices i) :=
@@ -147,7 +147,7 @@ resolution.** No finiteness hypothesis on the coefficient ring is used. -/
 public theorem exists_finite_tateResolution_of_spanning (φ : MvPolynomial σ R →ₐ[R] S)
     (hφ : Function.Surjective φ) (s₀ : Finset (resolutionCoefficientRing R S σ))
     (hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S σ)) =
-      RingHom.ker (resolutionPresentation φ))
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S σ →+* S))
     (hspan : ∀ n : ℕ, HasFiniteSpanningCycles
       (finiteTateStage (finiteResolutionBase s₀) (n + 1)).datum (n + 1)) :
     ∃ A : Resolution R S σ φ, ∀ i : ℕ, Finite (A.polynomialIndices i) :=

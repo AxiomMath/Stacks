@@ -286,8 +286,7 @@ private lemma coeff_seriesTruncation (T : CountableVarLocalization)
   classical
   by_cases hd : Finsupp.degree I < n <;>
     by_cases hc : MvPowerSeries.coeff I f = 0 <;>
-    simp [seriesTruncation, seriesSupportBelow, hd, hc,
-      MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
+    simp [seriesTruncation, seriesSupportBelow, hd, hc, MvPolynomial.coeff_monomial]
 
 private lemma seriesTruncation_sub_mem_pow (T : CountableVarLocalization)
     (f : MvPowerSeries ℕ T.k) (hf : ∀ d : ℕ,
@@ -412,7 +411,7 @@ private lemma completionConstantTerm_apply_of (T : CountableVarLocalization) (p 
       (AdicCompletion.of T.n T.A (algebraMap T.P T.A p)) =
         MvPolynomial.constantCoeff p := by
   simp only [completionConstantTerm, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+    RingHom.coe_coe, AlgHom.toRingHom_eq_coe]
   rw [T.completionEquiv.property, AdicCompletion.evalₐ_of,
     Ideal.quotEquivOfEq_mk, polynomialResidueEquiv_apply_mk]
 
@@ -592,7 +591,6 @@ theorem series_one (T : CountableVarLocalization) : T.series (1 : T.S) = 1 := by
   rw [coeff_series_eq_coeff_of_mk_eq T 1 1 I
       (by simp only [map_one, AdicCompletion.val_one]),
     MvPolynomial.coeff_one, MvPowerSeries.coeff_one]
-  exact if_congr eq_comm rfl rfl
 
 /-- The series of `0` is `0`. -/
 theorem series_zero (T : CountableVarLocalization) : T.series (0 : T.S) = 0 := by

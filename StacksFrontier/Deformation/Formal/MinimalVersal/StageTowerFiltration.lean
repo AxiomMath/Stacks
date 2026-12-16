@@ -68,7 +68,7 @@ noncomputable def stageBaseTowerIdealFiltration
     (fun n => stageBaseTowerTransition_surjective hp hS1 ξ n)
     (Classical.choose (stageBaseTower_cotangent_bounded hp hS1 ξ hbound))
   refine
-    { ideal := fun n => RingHom.ker (inverseLimitProj A f n)
+    { ideal := fun n => RingHom.ker (inverseLimitProj A f n : S →+* A n)
       antitone := ?_
       isProper := ?_
       pow_le := ?_
@@ -127,8 +127,8 @@ noncomputable def stageBaseTowerQuotientEquiv
         (CotangentSpace (stageBaseTower hp hS1 ξ n)) ≤ d)
     (n : ℕ) :
     (stageBaseTowerCompleteLocal hp hS1 ξ hbound ⧸
-      RingHom.ker (inverseLimitProj (stageBaseTower hp hS1 ξ)
-        (stageBaseTowerTransition hp hS1 ξ) n)) ≃ₐ[Λ]
+      RingHom.ker (RingHomClass.toRingHom (inverseLimitProj (stageBaseTower hp hS1 ξ)
+        (stageBaseTowerTransition hp hS1 ξ) n))) ≃ₐ[Λ]
       stageBaseTower hp hS1 ξ n := by
   let A := stageBaseTower hp hS1 ξ
   let f := stageBaseTowerTransition hp hS1 ξ
@@ -136,7 +136,7 @@ noncomputable def stageBaseTowerQuotientEquiv
   let S := inverseLimit A f
   letI : IsLocalRing S := R.completeLocal.isLocal
   let π := inverseLimitProj A f n
-  let K := RingHom.ker π
+  let K := RingHom.ker (π : S →+* A n)
   let q : (S ⧸ K) →ₐ[Λ] A n := Ideal.Quotient.liftₐ K π
     (by intro x hx; exact RingHom.mem_ker.mpr hx)
   apply AlgEquiv.ofBijective q
@@ -167,7 +167,7 @@ noncomputable def stageBaseTowerQuotientIso
   letI : IsLocalRing (inverseLimit A f) := S.completeLocal.isLocal
   let π := inverseLimitProj A f n
   let e := stageBaseTowerQuotientEquiv hp hS1 ξ hbound n
-  let K := RingHom.ker π
+  let K := RingHom.ker (π : inverseLimit A f →+* A n)
   letI : Nontrivial (S ⧸ K) := Ideal.Quotient.nontrivial_iff.mpr (I.isProper n).ne
   letI : IsLocalRing (S ⧸ K) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk K) Ideal.Quotient.mk_surjective

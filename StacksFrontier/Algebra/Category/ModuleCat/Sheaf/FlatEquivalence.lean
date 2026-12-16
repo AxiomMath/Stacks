@@ -163,10 +163,10 @@ declaration rather than as a `have`, because `maxHeartbeats` is a per-declaratio
 crossings are individually affordable but not collectively.
 
 `tupleCoeff`, `tupleProj` and their `relCoeff`, `relProj` counterparts are defined by
-`show ... from` on `Finsupp.lapply` and `Finsupp.lsingle` rather than by `LinearMap.mk`, because
-the module structure that `ModuleCat.of` carries on `ι →₀ R` and the one `Finsupp` carries are
-definitionally equal but not syntactically so; going through `show` fixes a single spelling for
-the rest of the file.
+`show ... from` on `FunLike.evalLinearMap` and `Finsupp.lsingle` rather than by `LinearMap.mk`,
+because the module structure that `ModuleCat.of` carries on `ι →₀ R` and the one `Finsupp`
+carries are definitionally equal but not syntactically so; going through `show` fixes a single
+spelling for the rest of the file.
 
 `Stacks.SheafOfModules.freeTuples_map_tupleGen` is a term-mode `Eq.trans` rather than a `rw`, for
 the same reason the file's other chains are: the two spellings `Fin n → O(X)` and
@@ -411,14 +411,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 noncomputable def relCoeff {U : C} (X : Cᵒᵖ) (f : X.unop ⟶ U) :
     (freeOn O U).obj X →ₗ[(ringPresheaf O.obj).obj X] (ringPresheaf O.obj).obj X :=
   show ((uliftYoneda.{w} U).obj X →₀ (ringPresheaf O.obj).obj X) →ₗ[_] _ from
-    Finsupp.lapply (ULift.up f)
+    FunLike.evalLinearMap ((ringPresheaf O.obj).obj X)
+      ((uliftYoneda.{w} U).obj X →₀ (ringPresheaf O.obj).obj X) (ULift.up f)
 
 /-- Projection of `freeOn O U` onto the component indexed by a fixed `f : X ⟶ U`. -/
 noncomputable def relProj {U : C} (X : Cᵒᵖ) (f : X.unop ⟶ U) :
     (freeOn O U).obj X →ₗ[(ringPresheaf O.obj).obj X] (freeOn O U).obj X :=
   show ((uliftYoneda.{w} U).obj X →₀ (ringPresheaf O.obj).obj X) →ₗ[_]
       ((uliftYoneda.{w} U).obj X →₀ (ringPresheaf O.obj).obj X) from
-    (Finsupp.lsingle (ULift.up f)).comp (Finsupp.lapply (ULift.up f))
+    (Finsupp.lsingle (ULift.up f)).comp
+      (FunLike.evalLinearMap ((ringPresheaf O.obj).obj X)
+        ((uliftYoneda.{w} U).obj X →₀ (ringPresheaf O.obj).obj X) (ULift.up f))
 
 /-- The `f`-coefficient of `relGen a X f i` is the restriction of `a i` along `f`. -/
 lemma relCoeff_relGen_self {U : C} {n : ℕ} (a : Fin n → (ringPresheaf O.obj).obj (op U))
@@ -661,7 +664,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 noncomputable def tupleCoeff {n : ℕ} (X : Cᵒᵖ) (b : Fin n → (ringPresheaf O.obj).obj X) :
     (freeTuples O n).obj X →ₗ[(ringPresheaf O.obj).obj X] (ringPresheaf O.obj).obj X :=
   show ((coeffTuples O n).obj X →₀ (ringPresheaf O.obj).obj X) →ₗ[_] _ from
-    Finsupp.lapply (b : (coeffTuples O n).obj X)
+    FunLike.evalLinearMap ((ringPresheaf O.obj).obj X)
+      ((coeffTuples O n).obj X →₀ (ringPresheaf O.obj).obj X) (b : (coeffTuples O n).obj X)
 
 /-- Projection of `freeTuples O n` onto the component indexed by the tuple `b`. -/
 noncomputable def tupleProj {n : ℕ} (X : Cᵒᵖ) (b : Fin n → (ringPresheaf O.obj).obj X) :
@@ -669,7 +673,8 @@ noncomputable def tupleProj {n : ℕ} (X : Cᵒᵖ) (b : Fin n → (ringPresheaf
   show ((coeffTuples O n).obj X →₀ (ringPresheaf O.obj).obj X) →ₗ[_]
       ((coeffTuples O n).obj X →₀ (ringPresheaf O.obj).obj X) from
     (Finsupp.lsingle (b : (coeffTuples O n).obj X)).comp
-      (Finsupp.lapply (b : (coeffTuples O n).obj X))
+      (FunLike.evalLinearMap ((ringPresheaf O.obj).obj X)
+        ((coeffTuples O n).obj X →₀ (ringPresheaf O.obj).obj X) (b : (coeffTuples O n).obj X))
 
 /-- The `b`-coefficient of `tupleGen X b i` is `b i`. -/
 lemma tupleCoeff_tupleGen_self {n : ℕ} (X : Cᵒᵖ) (b : Fin n → (ringPresheaf O.obj).obj X)

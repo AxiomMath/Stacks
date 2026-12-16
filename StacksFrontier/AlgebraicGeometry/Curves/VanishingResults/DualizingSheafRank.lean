@@ -193,7 +193,7 @@ variable (S : CohenMacaulayCurveSituation.{u})
 
 /-- A proper integral one-dimensional scheme over `k` is a curve. -/
 theorem isCurve [IsIntegral S.X] : IsCurve S.k S.f :=
-  { topologicalKrullDim_eq_one := S.dimension_one }
+  { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := S.dimension_one }
 
 /-- A scheme proper over a field is locally Noetherian. -/
 instance isLocallyNoetherian_X : IsLocallyNoetherian S.X :=

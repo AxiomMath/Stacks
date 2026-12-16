@@ -45,7 +45,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-! ### Stalks of an inverse image of sheaves of modules -/
 
@@ -245,7 +245,7 @@ section Diagonal
 
 open Stacks.Frobenius
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k)))
   [Etale Y.hom] (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]

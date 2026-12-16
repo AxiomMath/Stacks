@@ -126,14 +126,6 @@ instance hasLimitsOfShape_simplicialOpen_op (A : Type*) [Category A]
     [HasLimitsOfShape SimplexCategory A] : HasLimitsOfShape (SimplicialOpen X)ᵒᵖ A :=
   Functor.Initial.hasLimitsOfShape_of_initial (wholeSpaceFunctor X).rightOp
 
-/-- The vertex `1` of the one-simplex is the coface `δ 0 : [0] → [1]`. -/
-lemma δ_zero_eq_const : SimplexCategory.δ (0 : Fin 2) = SimplexCategory.const ⦋0⦌ ⦋1⦌ 1 := by
-  ext i; fin_cases i; rfl
-
-/-- The vertex `0` of the one-simplex is the coface `δ 1 : [0] → [1]`. -/
-lemma δ_one_eq_const : SimplexCategory.δ (1 : Fin 2) = SimplexCategory.const ⦋0⦌ ⦋1⦌ 0 := by
-  ext i; fin_cases i; rfl
-
 /-- The first differential of the complex of sections over the whole spaces is the alternating
 coface differential of the cosimplicial group `[n] ↦ P(X_n)`. -/
 lemma wholeSpaceSectionsComplex_d_zero_one (P : (SimplicialOpen X)ᵒᵖ ⥤ Ab.{w}) :
@@ -151,8 +143,8 @@ lemma comp_objD_zero_eq_zero_iff (D : CosimplicialObject Ab.{w}) {W : Ab.{w}}
         k ≫ D.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) := by
   have h : AlternatingCofaceMapComplex.objD D 0 = D.δ 0 - D.δ 1 := by
     simp [AlternatingCofaceMapComplex.objD, Fin.sum_univ_succ, sub_eq_add_neg]
-  rw [h, CosimplicialObject.δ, CosimplicialObject.δ, δ_zero_eq_const, δ_one_eq_const,
-    Preadditive.comp_sub, sub_eq_zero, eq_comm]
+  rw [h, CosimplicialObject.δ, CosimplicialObject.δ, SimplexCategory.δ_zero_eq_const,
+    SimplexCategory.δ_one_eq_const, Preadditive.comp_sub, sub_eq_zero, eq_comm]
 
 /-- The differentials of the complex of sections over the whole spaces are the alternating
 coface differentials of the cosimplicial group `[n] ↦ P(X_n)`. -/

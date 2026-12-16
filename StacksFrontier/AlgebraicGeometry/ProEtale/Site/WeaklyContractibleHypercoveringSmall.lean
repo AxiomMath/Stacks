@@ -128,7 +128,7 @@ theorem exists_weaklyContractible_hypercovering (U : SmallProetale B S hS) :
     (fun Y ↦ ?_)
   obtain ⟨V, p, hcov, hwc⟩ := exists_weaklyContractible_singleton_covering_small B S hS Y
   refine ⟨PUnit.{w + 1}, fun _ ↦ V, fun _ ↦ p, inferInstance, fun _ ↦ hwc, ?_⟩
-  rw [ofArrows_pUnit'.{w} p, GrothendieckTopology.mem_toPretopology]
+  rw [Presieve.ofArrows_pUnit.{w} p, GrothendieckTopology.mem_toPretopology]
   exact Precoverage.generate_mem_toGrothendieck
     ⟨PreZeroHypercover.singleton p, by simp [PreZeroHypercover.presieve₀], hcov⟩
 
@@ -225,7 +225,7 @@ theorem exists_affine_weaklyContractible_hypercovering (U : SmallProetale B S hS
         Functor.mem_inducedTopology_iff_of_isCoverDense, ← Sieve.ofArrows,
         Sieve.functorPushforward_ofArrows]
       change Sieve.generate (Presieve.ofArrows (fun _ : PUnit.{w + 1} ↦ V) (fun _ ↦ p)) ∈ _
-      rw [ofArrows_pUnit'.{w}]
+      rw [Presieve.ofArrows_pUnit.{w}]
       exact Precoverage.generate_mem_toGrothendieck
         ⟨PreZeroHypercover.singleton p, by simp [PreZeroHypercover.presieve₀], hcov⟩)
     (coverOfAdjoin_toPretopology.{w} (qcqsTopology B S hS) {V | V.obj ∈ P}) U'

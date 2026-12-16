@@ -66,9 +66,9 @@ def comparisonPullbackIso :
         PresheafOfModules.sheafification.{m} (𝟙 R.obj) := by
   letI := isContinuous_id_of_le h
   letI : (PresheafOfModules.pushforward.{m}
-      (F := Functor.id C) (𝟙 R.obj)).IsRightAdjoint := inferInstance
+      (PresheafOfModules.pushforwardIdHom R.obj)).IsRightAdjoint := inferInstance
   exact _root_.SheafOfModules.pullbackIso.{m} (F := Functor.id C)
-      (⟨𝟙 R.obj⟩ : ringOfLe h R ⟶
+      (⟨PresheafOfModules.pushforwardIdHom R.obj⟩ : ringOfLe h R ⟶
         ((Functor.id C).sheafPushforwardContinuous RingCat.{w} K J).obj R) ≪≫
     Functor.isoWhiskerLeft _
       (Functor.isoWhiskerRight (PresheafOfModules.pullbackId.{m} R.obj) _ ≪≫

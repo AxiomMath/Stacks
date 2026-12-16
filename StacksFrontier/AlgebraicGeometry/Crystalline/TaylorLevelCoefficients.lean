@@ -105,7 +105,7 @@ theorem eq_zero_or_eq_single_of_add_eq_single {K L : ι →₀ ℕ} {i : ι}
       by_cases hj : j = i
       · simpa [hj] using h0
       · have := congrArg (· j) h
-        simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne' (Ne.symm hj)] at this
+        simp only [add_apply, Finsupp.single_eq_of_ne' (Ne.symm hj)] at this
         simpa using (by omega : K j = 0)
     exact ⟨hK, by simpa [hK] using h⟩
   have hi : K i + L i = 1 := by simpa using congrArg (· i) h
@@ -194,7 +194,7 @@ noncomputable def coeffs : M₀ →+ ((ι →₀ ℕ) →₀ M₀) :=
 
 /-- **The operator `θ_K` of [Stacks, Tag 07JG]**: the `K`-th Taylor coefficient. -/
 noncomputable def theta (K : ι →₀ ℕ) : M₀ →+ M₀ :=
-  (Finsupp.applyAddHom K).comp T.coeffs
+  (FunLike.evalAddMonoidHom ((ι →₀ ℕ) →₀ M₀) K).comp T.coeffs
 
 /-- The value `θ_K(m)` is the `K`-th entry of `T.coeffs m`. -/
 theorem theta_apply (K : ι →₀ ℕ) (m : M₀) : T.theta K m = T.coeffs m K := rfl
@@ -268,21 +268,21 @@ theorem sum_sum_single_pair_apply {X : Type*} (g : X →₀ M) (c : M →+ (X �
     exact Finset.sum_eq_zero fun L _ ↦
       Finsupp.single_eq_of_ne' (fun h ↦ hK (congrArg Prod.fst h))
   · intro _
-    rw [map_zero, Finsupp.sum_zero_index, Finsupp.zero_apply]
+    rw [map_zero, Finsupp.sum_zero_index, zero_apply]
 
 /-- The family `(x, y) ↦ g_{x + y}` of the expansion of `(u + v)^{[N]}`. -/
 theorem sum_antidiagonal_single_apply [DecidableEq ι] (g : (ι →₀ ℕ) →₀ M)
     (a b : ι →₀ ℕ) :
     (g.sum fun N y ↦ ∑ x ∈ Finset.antidiagonal N, Finsupp.single x y) (a, b) = g (a + b) := by
   rw [Finsupp.sum_apply, Finsupp.sum_eq_single (a + b)]
-  · rw [Finsupp.finsetSum_apply, Finset.sum_eq_single (a, b)]
+  · rw [sum_apply, Finset.sum_eq_single (a, b)]
     · exact Finsupp.single_eq_same
     · intro x _ hx
       exact Finsupp.single_eq_of_ne' hx
     · intro h
       simp at h
   · intro N _ hN
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     refine Finset.sum_eq_zero fun x hx ↦ Finsupp.single_eq_of_ne' fun h ↦ hN ?_
     have hx' := Finset.mem_antidiagonal.mp hx
     rw [h] at hx'
@@ -379,7 +379,7 @@ theorem theta_single_smul (p₀ p₁ : R₀ →+* R)
     simp only [Finsupp.sum, Finset.sum_smul, Finset.smul_sum]
     exact Finset.sum_comm
   rw [theta_apply, T.coeffs_eq_of_taylorSum hG]
-  simp only [G, Finsupp.sum_apply, Finsupp.single_apply]
+  simp only [G, Finsupp.sum_apply, Finsupp.single_apply, eq_comm (a := Finsupp.single i 1)]
   rw [sum_sum_ite_add_eq_single δ g (fun K L a y ↦ (dpMulCoeff K L : ℕ) • (a • y))
     (fun _ _ _ ↦ by rw [zero_smul, smul_zero]) (fun _ _ _ ↦ by rw [smul_zero, smul_zero]) i]
   simp only [dpMulCoeff_zero_left, dpMulCoeff_zero_right, one_smul, theta_apply, hg]

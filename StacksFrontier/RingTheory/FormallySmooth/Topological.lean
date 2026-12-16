@@ -160,6 +160,6 @@ theorem FormallySmoothNAdic.mono {R : Type v} {S : Type w} [CommRing R] [CommRin
     FormallySmoothNAdic.{u, v, w} φ n' := by
   intro A _ J hJ f ψ hcomm hk
   obtain ⟨k, hk1, hkle⟩ := hk
-  exact h A J hJ f ψ hcomm ⟨k, hk1, (pow_le_pow_left' hnn' k).trans hkle⟩
+  exact h A J hJ f ψ hcomm ⟨k, hk1, (pow_le_pow_left hnn' k).trans hkle⟩
 
 end RingHom

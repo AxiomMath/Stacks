@@ -216,8 +216,7 @@ private lemma fiberHom_comp
   refine FMap.ext (Category.id_comp n.1) (congrArg Arrow.mk ?_)
   dsimp [FMap.comp, fiberHom, pushforwardIdIso]
   simp [Stacks.Modules.pushforwardId_inv_app, Stacks.Modules.pushforwardComp_hom_app,
-    Stacks.Modules.pushforwardCongr_rfl_inv_app, Stacks.Modules.pushforward_id_obj,
-    Stacks.Modules.pushforward_comp_obj]
+    Stacks.Modules.pushforward_id_obj, Stacks.Modules.pushforward_comp_obj]
 
 /-- Different module maps give different `f`-maps over the identity of the base. -/
 private lemma fiberHom_injective

@@ -243,7 +243,7 @@ noncomputable def reesSingle (n : ℕ) : X →ₗ[k] ReesAmb X b :=
 
 /-- The coefficient of `T^n`. -/
 noncomputable def reesCoeff (n : ℕ) : ReesAmb X b →ₗ[k] X :=
-  (Finsupp.lapply n).comp (PolynomialModule.coeffLinearEquiv B k).toLinearMap
+  (FunLike.evalLinearMap k (ℕ →₀ X) n).comp (PolynomialModule.coeffLinearEquiv B k).toLinearMap
 
 omit [Algebra k B] [IsScalarTower k B X] in
 theorem reesSingle_apply (n : ℕ) (x : X) :
@@ -263,8 +263,8 @@ theorem mvPolynomial_smul_reesAmb (p : MvPolynomial (Fin d) k) (z : ReesAmb X b)
 omit [Algebra k B] [IsScalarTower k B X] in
 theorem reesCoeff_reesSingle (n m : ℕ) (x : X) :
     reesCoeff k b n (reesSingle k b m x) = if m = n then x else 0 := by
-  rw [reesCoeff_apply, reesSingle_apply, PolynomialModule.coeff_single]
-  exact Finsupp.single_apply
+  rw [reesCoeff_apply, reesSingle_apply, PolynomialModule.coeff_single, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 omit [IsScalarTower k B X] in
 /-- `X_j` acts as `b_j T`. -/

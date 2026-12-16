@@ -404,22 +404,12 @@ private theorem eqToHom_hom_eqToHom_hom {R₁ R₂ : CommRingCat.{v}} (h : R₁ 
   subst h
   simp
 
-/-- An isomorphism of commutative rings cancels its inverse on elements. -/
-private theorem iso_hom_hom_inv_hom {R₁ R₂ : CommRingCat.{v}} (e : R₁ ≅ R₂) (t : R₂) :
-    e.hom.hom (e.inv.hom t) = t := by
-  simp
-
 /-- Three successive transports of an element of a commutative ring along equalities of objects
 of `CommRingCat` are the transport along their composite. -/
 private theorem eqToHom_hom_trans₃ {R₁ R₂ R₃ R₄ : CommRingCat.{v}} (h₁ : R₁ = R₂) (h₂ : R₂ = R₃)
     (h₃ : R₃ = R₄) (h : R₁ = R₄) (s : R₁) :
     (eqToHom h₃).hom ((eqToHom h₂).hom ((eqToHom h₁).hom s)) = (eqToHom h).hom s := by
   subst h₁ h₂ h₃
-  simp
-
-/-- The inverse of an isomorphism of commutative rings cancels it on elements. -/
-private theorem iso_inv_hom_hom_hom {R₁ R₂ : CommRingCat.{v}} (e : R₁ ≅ R₂) (t : R₁) :
-    e.inv.hom (e.hom.hom t) = t := by
   simp
 
 /-! ### Stacks 08IQ, condition (3) implies condition (1) -/
@@ -613,7 +603,7 @@ public theorem torIndependent_of_isEtale_surjective_diagram
       simp only [RingHom.comp_apply, RingHom.id_apply, Iso.trans_hom, CommRingCat.hom_comp,
         eqToIso.hom]
       rw [eqToHom_hom_eqToHom_hom]
-      exact iso_inv_hom_hom_hom
+      exact CommRingCat.inv_hom_apply
         (etaleLocalRingIsoOfIsEtale B S hS c hcEtale (geometricPointMap uw.hom ubar)) t
     have ht := DFunLike.congr_fun keyU
       ((etaleLocalRingIsoOfIsEtale B S hS c hcEtale (geometricPointMap uw.hom ubar) ≪≫
@@ -622,7 +612,7 @@ public theorem torIndependent_of_isEtale_surjective_diagram
     simp only [RingHom.comp_apply, RingHom.id_apply] at ht hc0
     rw [hc0, ← hmUW, ← hmA] at ht
     rw [ht]
-    exact iso_hom_hom_inv_hom (etaleLocalRingIsoOfIsEtale B S hS a haEtale ubar) _
+    exact CommRingCat.hom_inv_apply (etaleLocalRingIsoOfIsEtale B S hS a haEtale ubar) _
   · intro r
     have hcongr := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom
       (etaleLocalRingIsoOfIsEtale_congr B S hS c hcEtale hvw.symm)) r
@@ -634,9 +624,9 @@ public theorem torIndependent_of_isEtale_surjective_diagram
       CommRingCat.hom_ofHom] at ht hcongr ⊢
     rw [eqToHom_hom_trans₃ _ _ _ (congrArg (etaleLocalRing B S hS Bs.obj)
       (congrArg (geometricPointMap c.hom) hvw.symm)), ← hmCV, ← hcongr,
-      iso_inv_hom_hom_hom, ← hmVW, ← hmB] at ht
+      CommRingCat.inv_hom_apply, ← hmVW, ← hmB] at ht
     rw [ht]
-    exact iso_hom_hom_inv_hom (etaleLocalRingIsoOfIsEtale B S hS b hbEtale vbar) _
+    exact CommRingCat.hom_inv_apply (etaleLocalRingIsoOfIsEtale B S hS b hbEtale vbar) _
 
 /-! ### Stacks 08IQ, condition (1) implies condition (3) -/
 

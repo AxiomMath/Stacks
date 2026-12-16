@@ -392,8 +392,6 @@ theorem isIso_of_isPullback (hSB : SmoothLimitBaseChange.{u})
   have : UniversalHomeomorphism φK := universalHomeomorphism_specMap_algebraMap K K'
   have : UniversalHomeomorphism ψL := universalHomeomorphism_specMap_algebraMap L L'
   have : PerfectField K' := perfectClosure.perfectField K Ω
-  have : Algebra.IsTranscendentalSeparable K' L' :=
-    Algebra.isTranscendentalSeparable_of_perfectField K' L'
   -- the schemes over `K'` and `L'`
   have hSK := IsPullback.of_hasPullback φK sS
   have hTK := IsPullback.of_hasPullback φK sT

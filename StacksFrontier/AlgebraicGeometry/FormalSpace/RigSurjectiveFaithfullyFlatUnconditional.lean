@@ -138,7 +138,7 @@ theorem exists_isPrime_comap_eq_of_isRigSurjective_of_isAdic (I : Ideal A)
     have hh := congrArg ContinuousHom.toRingHom hhom
     rwa [hfg, hpe, hf, he, hp] at hh
   refine ⟨(IsLocalRing.maximalIdeal R').comap g.toRingHom,
-    Ideal.comap_isPrime g.toRingHom _, ?_⟩
+    Ideal.comap_isPrime _ g.toRingHom, ?_⟩
   rw [Ideal.comap_comap, hring, ← Ideal.comap_comap, IsLocalRing.maximalIdeal_comap]
 
 /-- The geometric step of Stacks 0AQY: if `Spf C → Spf A` is rig-surjective then every maximal

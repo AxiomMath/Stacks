@@ -66,14 +66,15 @@ theorem coord_mem_coordIdeal (t : C ⊗[k] A) (i : ι k C) : coord C A t i ∈ c
 
 /-- **A `k`-algebra map kills `t` exactly when it kills its coordinate ideal.** -/
 theorem map_eq_zero_iff_coordIdeal_le_ker (g : A →ₐ[k] A') (t : C ⊗[k] A) :
-    Algebra.TensorProduct.map (AlgHom.id k C) g t = 0 ↔ coordIdeal C t ≤ RingHom.ker g := by
+    Algebra.TensorProduct.map (AlgHom.id k C) g t = 0 ↔
+      coordIdeal C t ≤ RingHom.ker (g : A →+* A') := by
   classical
   refine ⟨fun h ↦ Ideal.span_le.mpr fun a ha ↦ ?_, fun h ↦ (coord C A').injective ?_⟩
   · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp ha)
-    simpa only [coord_map, map_zero, Finsupp.coe_zero, Pi.zero_apply, SetLike.mem_coe,
-      RingHom.mem_ker] using congrArg (fun s ↦ coord C A' s i) h
+    simpa only [coord_map, map_zero, zero_apply, SetLike.mem_coe, RingHom.mem_ker,
+      RingHom.coe_coe] using congrArg (fun s ↦ coord C A' s i) h
   · ext i
-    rw [coord_map, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    rw [coord_map, map_zero, zero_apply]
     exact h (coord_mem_coordIdeal t i)
 
 variable (C) in

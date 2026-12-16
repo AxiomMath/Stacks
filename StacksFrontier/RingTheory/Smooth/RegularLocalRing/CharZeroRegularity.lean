@@ -83,8 +83,9 @@ private lemmas here, each stated for an arbitrary index rather than for the ring
   `Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one`, that `f` together with lifts of a
   minimal system of generators of `J/(f)` generates `J`; with the Krull dimension dropping by one,
   these give `isRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton`.
-* `Algebra.isTranscendentalSeparable_of_perfectField`, that every extension of a perfect field is
-  separable in the sense of Definition 030O (2).
+
+That every extension of a perfect field is separable in the sense of Definition 030O (2) is
+Mathlib's instance `instIsTranscendentalSeparableOfPerfectField`.
 
 ## References
 
@@ -240,7 +241,7 @@ private lemma exists_apply_eq_one_of_tmul_ne_zero
   refine Finset.sum_eq_zero fun i _ => ?_
   have hcoord : algebraMap R κ (b.repr x i) = 0 :=
     RingHom.mem_ker.mp (hker.ge ((mem_maximalIdeal _).mpr
-      (by simpa using hnu ((Finsupp.lapply i).comp b.repr.toLinearMap))))
+      (by simpa using hnu (b.coord i))))
   rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, mul_one, hcoord,
     TensorProduct.zero_tmul]
 
@@ -421,8 +422,6 @@ private lemma isRegularLocalRing_of_free_kaehlerDifferential
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro R _ _ _ _ _ _ _ _ hsurj hn
-  have : Algebra.IsTranscendentalSeparable k κ :=
-    Algebra.isTranscendentalSeparable_of_perfectField k κ
   by_cases hm : maximalIdeal R = ⊥
   · have hfield : IsField R := IsLocalRing.isField_iff_maximalIdeal_eq.mpr hm
     let _ := hfield.toField
@@ -478,8 +477,6 @@ public theorem solution
   have : Algebra.EssFiniteType k Sq := Algebra.EssFiniteType.comp k S Sq
   have : Algebra.EssFiniteType k (ResidueField Sq) :=
     Algebra.EssFiniteType.comp k Sq (ResidueField Sq)
-  have : Algebra.IsTranscendentalSeparable k q.ResidueField :=
-    Algebra.isTranscendentalSeparable_of_perfectField k q.ResidueField
   tfae_have 1 → 2 := fun h => by
     have : Algebra.FormallySmooth k Sq := Algebra.FormallySmooth.of_equiv
       ((IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q) Sq).restrictScalars k)

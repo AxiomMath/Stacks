@@ -25,10 +25,6 @@ restriction of scalars.
 
 ## Main results
 
-* `ModuleCat.restrictScalars_map_hom_apply`: restriction of scalars does not change the
-  underlying map of a morphism.
-* `ModuleCat.extendRestrictScalarsAdj_homEquiv_hom_apply`: the transpose of a map out of an
-  extension of scalars is precomposition with `x ↦ 1 ⊗ x`.
 * `AlgebraicGeometry.Space.BaseChangeDiagram.naturalCohomologyPushforwardIso_eq`: the two
   spellings of the Leray collapse `H^i(X', 𝓕') ≅ H^i(X, g'_*𝓕')` agree.
 * `AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyPullbackOverBase_hom_apply`: the
@@ -61,22 +57,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.globalSectionsCommRing
 
 noncomputable section
 
-universe u v
-
-/-- The underlying map of `ModuleCat.restrictScalars ρ` applied to a morphism is that morphism's
-own underlying map. -/
-theorem ModuleCat.restrictScalars_map_hom_apply {R S : Type*} [Ring R] [Ring S] (ρ : R →+* S)
-    {M N : ModuleCat.{v} S} (v : M ⟶ N) (x : (ModuleCat.restrictScalars ρ).obj M) :
-    ((ModuleCat.restrictScalars ρ).map v).hom x = v.hom x := rfl
-
-/-- For `ρ : R ⟶ S` and a map `g : S ⊗_R M ⟶ N` of `S`-modules, the transpose of `g` across
-`ModuleCat.extendRestrictScalarsAdj ρ` sends `x` to `g (1 ⊗ x)`. -/
-theorem ModuleCat.extendRestrictScalarsAdj_homEquiv_hom_apply {R S : Type u} [CommRing R]
-    [CommRing S] (ρ : R →+* S) (M : ModuleCat.{u} R) (N : ModuleCat.{u} S)
-    (g : (ModuleCat.extendScalars ρ).obj M ⟶ N) (x : M) :
-    (((ModuleCat.extendRestrictScalarsAdj ρ).homEquiv M N) g).hom x =
-      g.hom (TensorProduct.tmul R (1 : S) x) :=
-  rfl
+universe u
 
 namespace AlgebraicGeometry.Space
 

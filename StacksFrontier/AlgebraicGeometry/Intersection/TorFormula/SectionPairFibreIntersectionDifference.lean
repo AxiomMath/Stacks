@@ -104,6 +104,10 @@ variable (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (Kf : Type u) [Fie
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The shape at the pair `(t, t')` of `IsPointFibreIntersectionDifference` is the shape at the
 pair of sections `(pointSection p t, pointSection p t')`. -/
 theorem isSectionPairFibreIntersectionDifference_of_isPointFibreIntersectionDifference

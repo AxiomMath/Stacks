@@ -246,7 +246,6 @@ theorem equiv₀_etaleCohomologyMapTo_multiplicativeInverseImageComparison
   change (h.left ≫ pullback.fst (Scheme.Etale.mk (𝟙 Y)).hom π).appTop.hom (a : Γ(Y, ⊤)) =
     π.appTop.hom (a : Γ(Y, ⊤))
   rw [hh]
-  rfl
 
 end DegreeZero
 
@@ -539,6 +538,7 @@ theorem trace_etaleConstantCohomologyPullback_one (ℓ m : ℕ) [NeZero ℓ]
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
   have hn0 := ne_zero_of_isUnit_natCast hn
   have hX := isUnit_natCast_globalSections C (ℓ ^ m) f hn
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hsurj := surjective_sheafH_map_powMap_zero.{u + 1, u, 0} C (n := ℓ ^ m)
     (exists_pow_eq_globalUnit C (ℓ ^ m) f (Nat.pos_of_ne_zero hn0))
   let E := (sheafHRootsOfUnityConstantAddEquiv f hζ hn0 1).trans
@@ -593,6 +593,7 @@ theorem sum_trace_etaleConstantCohomologyPullback (ℓ m : ℕ) [NeZero ℓ] (h�
       1 - picardTorsionTrace C (Stacks.Picard.schemePullbackClassHom φ) ℓ m +
         (AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ZMod (ℓ ^ m)) := by
   have hn := isUnit_natCast_pow ℓ m hℓ
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one,
     trace_etaleConstantCohomologyPullback_zero f φ hn,
     trace_etaleConstantCohomologyPullback_one f φ w ℓ m hℓ,
@@ -629,6 +630,7 @@ theorem module_free_finite_sheafH_etaleConstantSheaf (ℓ m : ℕ) [Fact ℓ.Pri
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
   have hn0 := ne_zero_of_isUnit_natCast hn
   have hdim : topologicalKrullDim C ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   match i with
   | 0 =>
     exact module_free_finite_of_addEquiv (AddEquiv.ofBijective (etaleConstantClass C _)

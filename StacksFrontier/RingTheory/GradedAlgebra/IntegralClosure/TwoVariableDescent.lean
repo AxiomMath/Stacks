@@ -204,15 +204,6 @@ theorem Phi1_T (k : ℤ) :
   rw [AddMonoidAlgebra.coeff_mapRingHom]
   simp only [LaurentPolynomial.T_apply]; split <;> simp
 
-/-- Integrality along a composite `g ∘ h` implies integrality along `g`. -/
-theorem isIntegralElem_precomp {A C B : Type*} [CommRing A] [CommRing C] [CommRing B]
-    (g : C →+* B) (h : A →+* C) (y : B) (hy : (g.comp h).IsIntegralElem y) :
-    g.IsIntegralElem y := by
-  obtain ⟨p, hp, he⟩ := hy
-  refine ⟨p.map h, hp.map h, ?_⟩
-  rw [Polynomial.eval₂_map] at *
-  convert he using 2
-
 /-- If a unit `ub` satisfies the Selmer relation `ub ^ D = ub + 1` with `D = max d 2` and
 `1 ≤ d`, then `ub ^ d - 1` is a unit. -/
 theorem selmer_pow_sub_one_isUnit {B : Type*} [CommRing B] (ub : B) (d D : ℕ)
@@ -307,10 +298,10 @@ theorem bundle_transport
     π₀.comp eqB.symm.toAddMonoidHom, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · ext x
     have : f'₀ (e₀ x) = ι₀ (Ψ x) := by rw [← RingHom.comp_apply, h1]; rfl
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       RingEquiv.symm_apply_apply, this]
   · intro a b hab
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at hab
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe] at hab
     exact h2 (eqB.injective hab)
   · intro b
     change π₀ (eqB.symm.toAddMonoidHom ((eqB.toRingHom.comp ι₀) b)) = b
@@ -360,13 +351,8 @@ theorem mapAddHom_AMsingle {B M : Type*} [CommRing B] [CommRing M] (φ : B →+ 
 
 /-- The Laurent-polynomial constant `C x` is the monomial `single 0 x`. -/
 theorem LP_C_eq_single {K : Type*} [CommRing K] (x : K) :
-    (LaurentPolynomial.C x : LaurentPolynomial K) = AddMonoidAlgebra.single 0 x := by
-  ext k
-  rw [LaurentPolynomial.C_apply]
-  simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
-  by_cases hk : k = 0
-  · subst hk; simp
-  · rw [ite_eq_right hk, ite_eq_right (Ne.symm hk)]
+    (LaurentPolynomial.C x : LaurentPolynomial K) = AddMonoidAlgebra.single 0 x :=
+  (LaurentPolynomial.single_eq_C x).symm
 
 /-- The tail `-X - 1` of the Selmer polynomial has degree less than `D ≥ 2`. -/
 private theorem selmer_tail_degree_lt {K : Type*} [CommRing K] {D : ℕ} (hD : 2 ≤ D) :
@@ -521,7 +507,7 @@ theorem mqod_inner
     simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
     by_cases hk : k = j
     · subst hk; simp
-    · rw [ite_eq_right (Ne.symm hk), ite_eq_right (Ne.symm hk), map_zero]
+    · rw [ite_eq_right hk, ite_eq_right hk, map_zero]
   -- ι₀, f'₀ single
   have hι₀single : ∀ (j : ℤ) (c : LaurentPolynomial S),
       ι₀ (AddMonoidAlgebra.single j c) = AddMonoidAlgebra.single j (AdjoinRoot.of gS c) := by
@@ -669,7 +655,7 @@ theorem mqod_inner
     rw [hqmult, htgt, hιtgt, hU0val, hUmulBval]
   rw [hqmt, hsq] at hmap6
   have hf'int : f'₀.IsIntegralElem ((U0 : AddMonoidAlgebra Btil ℤ) * ι₀ target) :=
-    isIntegralElem_precomp f'₀ e' _ hmap6
+    RingHom.isIntegralElem.of_comp e' f'₀ hmap6
   -- range memberships
   have hf'single :
       ∀ a : Atil, f'₀ (AddMonoidAlgebra.single 0 a) = AddMonoidAlgebra.single 0 (ftil a) := by

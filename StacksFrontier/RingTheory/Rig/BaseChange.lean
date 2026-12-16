@@ -180,27 +180,23 @@ private theorem algebraMap_mem_pow_of_mem_pow {I₂ : Ideal A₂} {c m : ℕ}
 public theorem ker_baseChangeTransition (hc : 0 < c)
     (hmap : (I₁ ^ c).map (Algebra.algebraMap A₁ A₂) ≤ I₂)
     (X : AdicAlgebraSystem.{u₁, v} A₁ I₁) (n : ℕ) :
-    RingHom.ker (X.baseChangeTransition I₂ c n).toRingHom =
-      (I₂ ^ (n + 1)).map ((Algebra.TensorProduct.includeRight.toRingHom :
+    RingHom.ker (X.baseChangeTransition I₂ c n :
+        X.baseChangeTerm I₂ c (n + 1) →+* X.baseChangeTerm I₂ c n) =
+      (I₂ ^ (n + 1)).map ((Algebra.TensorProduct.includeRightRingHom :
         A₂ ⧸ I₂ ^ (n + 1 + 1) →+* X.baseChangeTerm I₂ c (n + 1)).comp
           (Ideal.Quotient.mk (I₂ ^ (n + 1 + 1)))) := by
-  have hT : RingHom.ker (X.transitionOfLEₐ (baseChangeIndex_le c n)) =
+  have hT : RingHom.ker (X.transitionOfLEₐ (baseChangeIndex_le c n) :
+      X.B (c * (n + 1 + 1) - 1) →+* X.B (c * (n + 1) - 1)) =
       (I₁ ^ (c * (n + 1) - 1 + 1)).map (X.baseMap (c * (n + 1 + 1) - 1)) :=
     X.ker_transitionOfLE _
   have hq : RingHom.ker (Ideal.Quotient.factorₐ A₁
-      (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)) : I₂ ^ (n + 1 + 1) ≤ I₂ ^ (n + 1))) =
+      (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)) : I₂ ^ (n + 1 + 1) ≤ I₂ ^ (n + 1)) :
+        A₂ ⧸ I₂ ^ (n + 1 + 1) →+* A₂ ⧸ I₂ ^ (n + 1)) =
       (I₂ ^ (n + 1)).map (Ideal.Quotient.mk (I₂ ^ (n + 1 + 1))) :=
     Ideal.Quotient.factor_ker (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)))
-  change RingHom.ker (Algebra.TensorProduct.map _ _) = _
-  rw [Algebra.TensorProduct.map_ker _ _ (X.transitionOfLE_surjective _)
-    (Ideal.Quotient.factor_surjective (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)))), hT, hq]
-  have hR : Ideal.map (Algebra.TensorProduct.includeRight : A₂ ⧸ I₂ ^ (n + 1 + 1) →ₐ[A₁]
-      X.baseChangeTerm I₂ c (n + 1)) ((I₂ ^ (n + 1)).map (Ideal.Quotient.mk (I₂ ^ (n + 1 + 1)))) =
-      (I₂ ^ (n + 1)).map ((Algebra.TensorProduct.includeRight.toRingHom :
-        A₂ ⧸ I₂ ^ (n + 1 + 1) →+* X.baseChangeTerm I₂ c (n + 1)).comp
-          (Ideal.Quotient.mk (I₂ ^ (n + 1 + 1)))) := by
-    rw [← Ideal.map_map]; rfl
-  rw [hR]
+  rw [baseChangeTransition, Algebra.TensorProduct.map_ker _ _ (X.transitionOfLE_surjective _)
+      (Ideal.Quotient.factor_surjective (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)))), hT, hq,
+    Ideal.map_map (Ideal.Quotient.mk (I₂ ^ (n + 1 + 1)))]
   refine sup_eq_right.mpr (Ideal.map_le_iff_le_comap.mpr
     (Ideal.map_le_iff_le_comap.mpr fun a ha => ?_))
   have hk : c * (n + 1) - 1 + 1 = c * (n + 1) := Nat.sub_add_cancel (Nat.mul_pos hc n.succ_pos)
@@ -415,15 +411,19 @@ public noncomputable def baseChangedAlgebraReduction (B : AdicFiniteTypeAlgebra.
 public theorem ker_baseChangedAlgebraReduction (hc : 0 < c)
     (hmap : (I₁ ^ c).map (Algebra.algebraMap A₁ A₂) ≤ I₂)
     (B : AdicFiniteTypeAlgebra.{u₁, v} A₁ I₁) (n : ℕ) :
-    RingHom.ker (baseChangedAlgebraReduction I₂ c B n) =
+    RingHom.ker (baseChangedAlgebraReduction I₂ c B n : baseChangedAlgebra (A₂ := A₂) B →+*
+        ((adicQuotientFunctor A₁ I₁).obj B).baseChangeTerm I₂ c n) =
       baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B ^ (n + 1) := by
   have hJ : baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B ^ (n + 1) =
-      Ideal.map (Algebra.TensorProduct.includeRight : A₂ →ₐ[A₁] baseChangedAlgebra (A₂ := A₂) B)
+      Ideal.map (Algebra.TensorProduct.includeRightRingHom : A₂ →+* baseChangedAlgebra (A₂ := A₂) B)
         (I₂ ^ (n + 1)) := by
     rw [baseChangedIdeal, ← Ideal.map_pow]
-  have hq : RingHom.ker (adicQuotientMkₐ B (c * (n + 1) - 1)) =
+    rfl
+  have hq : RingHom.ker (adicQuotientMkₐ B (c * (n + 1) - 1) :
+      B.carrier →+* ((adicQuotientFunctor A₁ I₁).obj B).B (c * (n + 1) - 1)) =
       B.adicIdeal ^ (c * (n + 1) - 1 + 1) := Ideal.mk_ker
-  have hq' : RingHom.ker (Ideal.Quotient.mkₐ A₁ (I₂ ^ (n + 1))) = I₂ ^ (n + 1) :=
+  have hq' : RingHom.ker (Ideal.Quotient.mkₐ A₁ (I₂ ^ (n + 1)) : A₂ →+* A₂ ⧸ I₂ ^ (n + 1)) =
+      I₂ ^ (n + 1) :=
     Ideal.Quotient.mkₐ_ker A₁ _
   rw [baseChangedAlgebraReduction, Algebra.TensorProduct.map_ker _ _
     Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective, hq, hq', hJ]
@@ -450,8 +450,9 @@ public theorem completedBaseChange_adicIdeal_pow_eq_ker (hI₂ : I₂.FG)
     (B : AdicFiniteTypeAlgebra.{u₁, v} A₁ I₁)
     (n : ℕ) :
     (I₂.map (algebraMap A₂ (completedBaseChangedAlgebra (A₂ := A₂) (I₂ := I₂) B))) ^ (n + 1) =
-      RingHom.ker (AdicCompletion.evalₐ (baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B)
-        (n + 1)).toRingHom := by
+      RingHom.ker (AdicCompletion.evalₐ (baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B) (n + 1) :
+        completedBaseChangedAlgebra (A₂ := A₂) (I₂ := I₂) B →+* baseChangedAlgebra (A₂ := A₂) B ⧸
+          baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B ^ (n + 1)) := by
   rw [AdicCompletion.ker_evalₐ _ (baseChangedIdeal_fg B hI₂), ← baseChangedIdeal_completionMap_eq]
 
 /-- The `n`-th quotient of the completed base change `(B ⊗[A₁] A₂)^` is the term
@@ -475,7 +476,7 @@ public theorem completedBaseChangeQuotientEquiv_mk_of (hc : 0 < c)
     completedBaseChangeQuotientEquiv hc hmap hI₂ B n
         (Ideal.Quotient.mk _ (AdicCompletion.of (baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B) _ x)) =
       baseChangedAlgebraReduction I₂ c B n x := by
-  simp only [completedBaseChangeQuotientEquiv, RingEquiv.trans_apply, AlgHom.toRingHom_eq_coe]
+  simp only [completedBaseChangeQuotientEquiv, RingEquiv.trans_apply]
   rfl
 
 /-- Two ring maps out of a quotient of the completed base change `(B ⊗[A₁] A₂)^` agree as soon as

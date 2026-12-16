@@ -303,7 +303,7 @@ theorem idealPow_mono_left {I I' : IdealSubsheaf O} (h : I ≤ I') (n : ℕ) :
     idealPow I n ≤ idealPow I' n := by
   refine Stacks.SheafOfModules.sheafifySubmodule_mono fun X => ?_
   have hX : sectionIdeal I X ≤ sectionIdeal I' X := _root_.SheafOfModules.Submodule.le_iff.1 h X
-  have hpow : sectionIdeal I X ^ n ≤ sectionIdeal I' X ^ n := pow_le_pow_left' hX n
+  have hpow : sectionIdeal I X ^ n ≤ sectionIdeal I' X ^ n := pow_le_pow_left hX n
   exact hpow
 
 /-- The product is monotone in the sheaf of ideals. -/

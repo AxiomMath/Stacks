@@ -179,13 +179,11 @@ are independent of one another.
    so it applies to `part R M n` with no transport; and
    `ProjectiveDeterminant.annihilatorPart_baseChange_map`, the base change of that submodule,
    which is the module-level input to `annₙ(F|_U) ≅ ℱ_{partₙ(det M)}`. The base-change
-   comparison of exterior algebras all of this runs through is **not** missing from the
-   repository: it is `ExteriorAlgebra.exists_algEquiv_baseChange`
-   (`StacksFrontier/RingTheory/TensorAlgebra/Localization.lean`), tagged 0C6F (3), and
-  `StacksFrontier/Algebra/Module/Projective/Determinant/Basic.lean` already imports and uses it.
-  The three degreewise statements are
-   kept in the module-level tree rather than beside `part`, which is where they are consumed,
-   because their content involves no sheaf.
+   comparison of exterior algebras all of this runs through is **not** missing: it is
+   Mathlib's `ExteriorAlgebra.baseChangeEquiv`, registered for 0C6F (3) in
+   `StacksFrontier/RingTheory/TensorAlgebra/Localization.lean`, and the determinant files use it
+   directly. The three degreewise statements are kept in the module-level tree rather than
+   beside `part`, which is where they are consumed, because their content involves no sheaf.
 
 3. *The assembly.* `det(F)` is `∐ₙ (A.exteriorAnnihilator n)`, so the local description has to
    be built degreewise and summed: `annₙ(F|_U) ≅ ℱ_{part ₙ(det M)}` for each `n`, with

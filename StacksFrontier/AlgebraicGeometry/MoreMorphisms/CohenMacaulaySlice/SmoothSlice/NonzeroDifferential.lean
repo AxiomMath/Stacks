@@ -369,9 +369,8 @@ private theorem exists_unit_derivation_of_fiber_differential_ne_zero
       apply RingHom.mem_ker.mp
       rw [hker]
       apply (IsLocalRing.mem_maximalIdeal _).mpr
-      have hu : ¬ IsUnit ((Finsupp.lapply i).comp b.repr.toLinearMap
-          (KaehlerDifferential.D k A a)) :=
-        hnonunit ((Finsupp.lapply i).comp b.repr.toLinearMap)
+      have hu : ¬ IsUnit (b.coord i (KaehlerDifferential.D k A a)) :=
+        hnonunit (b.coord i)
       simpa using hu
     rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def,
       mul_one, hcoord, TensorProduct.zero_tmul]
@@ -627,7 +626,7 @@ private theorem formallySmooth_quotient_of_localization_differential
 private theorem formallySmooth_of_surjective_of_ker_eq_span
     {R A C : Type*} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
     (f : A →ₐ[R] C) (hf : Function.Surjective f) (a : A)
-    (hker : RingHom.ker f = Ideal.span {a})
+    (hker : RingHom.ker (f : A →+* C) = Ideal.span {a})
     [Algebra.FormallySmooth R (A ⧸ Ideal.span {a})] : Algebra.FormallySmooth R C :=
   Algebra.FormallySmooth.of_equiv
     ((Ideal.quotientEquivAlgOfEq R hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hf))
@@ -638,7 +637,7 @@ private theorem formallySmooth_of_surjective_of_principal_ker
     [Algebra A κ] [Algebra R κ] [IsScalarTower R A κ]
     [Algebra.FormallySmooth R A] [Algebra.EssFiniteType R A]
     (f : A →ₐ[R] C) (hf : Function.Surjective f) (a : A)
-    (hker : RingHom.ker f = Ideal.span {a})
+    (hker : RingHom.ker (f : A →+* C) = Ideal.span {a})
     (hκ : Function.Surjective (algebraMap A κ))
     (hda : (1 : κ) ⊗ₜ[A] KaehlerDifferential.D R A a ≠ 0) :
     Algebra.FormallySmooth R C := by
@@ -653,10 +652,10 @@ private theorem isSmoothAt_of_surjective_of_principal_ker
     [CommRing A] [IsLocalRing A] [Field κ]
     [Algebra R B] [Algebra R C] [Algebra.EssFiniteType R B]
     (f : B →ₐ[R] C) (hf : Function.Surjective f) (a : B)
-    (hker : RingHom.ker f = Ideal.span {a}) (q : Ideal C) [q.IsPrime]
-    [Algebra.IsSmoothAt R (q.comap f)]
+    (hker : RingHom.ker (f : B →+* C) = Ideal.span {a}) (q : Ideal C) [q.IsPrime]
+    [Algebra.IsSmoothAt R (q.comap (f : B →+* C))]
     [Algebra B A] [Algebra R A] [IsScalarTower R B A]
-    [IsLocalization.AtPrime A (q.comap f)]
+    [IsLocalization.AtPrime A (q.comap (f : B →+* C))]
     [Algebra B κ] [Algebra A κ] [IsScalarTower B A κ]
     (hκ : Function.Surjective (algebraMap A κ))
     (hda : (1 : κ) ⊗ₜ[B] KaehlerDifferential.D R B a ≠ 0) :
@@ -685,7 +684,7 @@ private theorem isSmoothAt_of_surjective_of_principal_ker
   have hF : Function.Surjective F := by
     have : IsLocalization (p.primeCompl.map f.toRingHom) E := hT.symm ▸ inferInstance
     exact IsLocalization.map_surjective_of_surjective p.primeCompl A E hf
-  have hKF : RingHom.ker F = Ideal.span {algebraMap B A a} := by
+  have hKF : RingHom.ker (F : A →+* E) = Ideal.span {algebraMap B A a} := by
     change RingHom.ker (IsLocalization.map E f.toRingHom
       (M := p.primeCompl) (T := q.primeCompl) hle) = _
     rw [IsLocalization.ker_map E f.toRingHom hT]
@@ -740,9 +739,9 @@ theorem formallySmooth_stalkMap_of_principal_ker
     have : Algebra.Smooth R B := f.smooth_appLE V.property U.property hUV
     infer_instance
   have : IsLocalization.AtPrime A p := U.property.isLocalization_stalk ⟨i z, hz⟩
-  have : Algebra.IsSmoothAt R (q.comap φ) := by
+  have : Algebra.IsSmoothAt R (q.comap (φ : B →+* C)) := by
     simpa only [hpq] using (inferInstance : Algebra.IsSmoothAt R p)
-  have : IsLocalization.AtPrime A (q.comap φ) := by
+  have : IsLocalization.AtPrime A (q.comap (φ : B →+* C)) := by
     simpa only [hpq] using (inferInstance : IsLocalization.AtPrime A p)
   have hnonzero := affineDifferential_ne_zero f U V hUV (i z) hz a hda rfl
   have hsm : Algebra.IsSmoothAt R q :=

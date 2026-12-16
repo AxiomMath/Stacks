@@ -50,21 +50,10 @@ which makes Mathlib's statements literal special cases, since `ProjectiveResolut
 already an instance. No boundedness hypothesis is needed: the complexes are indexed by `ℕ`, which
 is exactly the bounded-below condition that the inductive argument consumes.
 
-Two places need care, both instances of the same phenomenon: `((ChainComplex.single₀ C).obj Z).X 0`
-is equal to `Z` only by default-transparency unfolding of the `if` in
-`HomologicalComplex.single`. Mathlib covered for this with
-`set_option backward.isDefEq.respectTransparency false` on `liftFZero` and `liftFOne` until
-mathlib4#46367 removed it as no longer needed; here the spelling is changed instead, which removes
-the need for it.
-
-* `liftFZero'` factors `(R.π ≫ (ChainComplex.single₀ C).map f).f 0` rather than the equal
-  `R.π.f 0 ≫ f`, so that the codomain of the morphism being factored is spelled
-  `((ChainComplex.single₀ C).obj Z).X 0`, which is how `Epi (ε.f 0)` is stated. Instance search
-  runs below default transparency, so with the other spelling the `Epi` hypothesis of
-  `Projective.factorThru` cannot be synthesized at all.
-* For the same reason `simp` cannot apply `ProjectiveResolution.complex_d_comp_π_f_zero_assoc` to
-  `R.complex.d 1 0 ≫ R.π.f 0 ≫ f`, so the side condition of `liftFOne'` is discharged by an
-  explicit rewrite chain that stays at the `((ChainComplex.single₀ C).map f).f 0` spelling.
+`liftFZero'`, `liftFOne'` and `lift'_commutes` follow Mathlib's
+`CategoryTheory.ProjectiveResolution.liftFZero`, `liftFOne` and `lift_commutes`, with `ε` in
+place of `Q.π`: in particular `liftFZero'` factors `R.π.f 0 ≫ f` through the epimorphism
+`ε.f 0`.
 -/
 
 @[expose] public noncomputable section
@@ -168,23 +157,20 @@ variable {Y : C} {Q : ChainComplex C ℕ} (f : Y ⟶ Z) (R : ProjectiveResolutio
   (ε : Q ⟶ (ChainComplex.single₀ C).obj Z) [QuasiIso ε]
 
 /-- An auxiliary construction for `CategoryTheory.ProjectiveResolution.lift'`: the degree-zero
-component, obtained by factoring the augmented morphism through the epimorphism `ε.f 0`. -/
+component, obtained by factoring `R.π.f 0 ≫ f` through the epimorphism `ε.f 0`. -/
 def liftFZero' : R.complex.X 0 ⟶ Q.X 0 :=
-  Projective.factorThru ((R.π ≫ (ChainComplex.single₀ C).map f).f 0) (ε.f 0)
+  Projective.factorThru (R.π.f 0 ≫ f) (ε.f 0)
 
 /-- The defining property of `CategoryTheory.ProjectiveResolution.liftFZero'`. -/
 @[reassoc (attr := simp)]
-lemma liftFZero'_comp :
-    liftFZero' f R ε ≫ ε.f 0 = (R.π ≫ (ChainComplex.single₀ C).map f).f 0 :=
+lemma liftFZero'_comp : liftFZero' f R ε ≫ ε.f 0 = R.π.f 0 ≫ f :=
   Projective.factorThru_comp _ _
 
 /-- An auxiliary construction for `CategoryTheory.ProjectiveResolution.lift'`: the degree-one
 component. -/
 def liftFOne' : R.complex.X 1 ⟶ Q.X 1 :=
   (ChainComplex.exact₀_of_quasiIso ε).liftFromProjective
-    (R.complex.d 1 0 ≫ liftFZero' f R ε)
-    (by rw [assoc, liftFZero'_comp, HomologicalComplex.comp_f, ← assoc,
-      R.complex_d_comp_π_f_zero, zero_comp])
+    (R.complex.d 1 0 ≫ liftFZero' f R ε) (by simp)
 
 /-- The degree-zero and degree-one components of
 `CategoryTheory.ProjectiveResolution.lift'` form a commuting square. -/
@@ -216,7 +202,7 @@ projective. -/
 @[reassoc (attr := simp)]
 theorem lift'_commutes : lift' f R ε ≫ ε = R.π ≫ (ChainComplex.single₀ C).map f := by
   ext
-  exact liftFZero'_comp f R ε
+  simp [lift']
 
 /-- The degree-zero component of `CategoryTheory.ProjectiveResolution.lift'_commutes`. -/
 @[reassoc (attr := simp)]

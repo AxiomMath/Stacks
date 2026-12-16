@@ -859,8 +859,7 @@ private lemma specMap_ker_squareZero
   have hkernel : RingHom.ker g.appTop.hom =
       (RingHom.ker f).comap (Scheme.ΓSpecIso A).hom.hom := by
     rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv,
-      RingEquiv.toRingHom_eq_coe, Iso.commRingCatIsoToRingEquiv_toRingHom,
-      hnat, ← RingHom.comap_ker]
+      Iso.commRingCatIsoToRingEquiv_toRingHom, hnat, ← RingHom.comap_ker]
     rfl
   change (RingHom.ker g.appTop.hom) ^ 2 = ⊥
   rw [hkernel]

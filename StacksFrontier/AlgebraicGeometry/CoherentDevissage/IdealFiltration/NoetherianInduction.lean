@@ -442,7 +442,7 @@ private theorem definingIdeal_pow_kills_of_idealPowerMultiple_eq_bot {X : Scheme
     Ideal.map_le_iff_le_comap.mpr (fun a ha => J.map k.op ha)
   have hrV : X.presheaf.map k.op r ∈ I.ideal ⟨V, hV⟩ ^ n := by
     rw [← hJV]
-    apply pow_le_pow_left' hm n
+    apply pow_le_pow_left hm n
     rw [← Ideal.map_pow]
     exact Ideal.mem_map_of_mem _ hr
   have hp := (Stacks.Algebraization.idealPowerMultiple_le_iff I n F ⊥).mp (le_of_eq h) ⟨V, hV⟩

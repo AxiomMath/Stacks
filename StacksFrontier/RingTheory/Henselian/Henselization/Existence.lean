@@ -455,15 +455,16 @@ private theorem Pairs.exists_mem_map_maximalIdeal (A : Pairs R) (y : (A.left.obj
     (hy : A.hom.hom y = 0) :
     ∃ (C : Pairs R) (u : A ⟶ C),
       Pairs.map R u y ∈ (maximalIdeal R).map (algebraMap R (C.left.obj : Type u)) := by
-  have hq : (RingHom.ker A.hom.hom : Ideal (A.left.obj : Type u)).IsPrime :=
+  have hq :
+      (RingHom.ker (RingHomClass.toRingHom A.hom.hom) : Ideal (A.left.obj : Type u)).IsPrime :=
     RingHom.ker_isPrime _
   have hover : maximalIdeal R =
-      (RingHom.ker A.hom.hom : Ideal (A.left.obj : Type u)).comap
+      (RingHom.ker (RingHomClass.toRingHom A.hom.hom) : Ideal (A.left.obj : Type u)).comap
         (algebraMap R (A.left.obj : Type u)) := by
     ext r
     have h : A.hom.hom (algebraMap R (A.left.obj : Type u) r) = residue R r :=
       A.hom.hom.commutes r
-    rw [Ideal.mem_comap, RingHom.mem_ker, h, residue_eq_zero_iff]
+    rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, h, residue_eq_zero_iff]
   obtain ⟨g, hg, hgy⟩ :=
     exists_mul_mem_map_maximalIdeal R hover (y := y) (RingHom.mem_ker.2 hy)
   obtain ⟨C, u, hu⟩ := Pairs.exists_away R A g fun h => hg (RingHom.mem_ker.2 h)

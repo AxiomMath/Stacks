@@ -281,7 +281,7 @@ private lemma basicOpen_t_subset_range_toSpec (s : Grading) :
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers t) AwayT qIdeal
       qPrime.isPrime hdisj
   let pAwayPrime : PrimeSpectrum (HomogeneousLocalization.Away s.grading (x 0)) :=
-    ⟨Ideal.comap (degreeZeroEval s) qAway, Ideal.comap_isPrime (degreeZeroEval s) qAway⟩
+    ⟨Ideal.comap (degreeZeroEval s) qAway, Ideal.comap_isPrime qAway (degreeZeroEval s)⟩
   let pAway : Spec (.of <| HomogeneousLocalization.Away s.grading (x 0)) :=
     cast (Spec_carrier (.of <| HomogeneousLocalization.Away s.grading (x 0))).symm pAwayPrime
   have hcompPrime : PrimeSpectrum.comap g pAwayPrime = qPrime := by

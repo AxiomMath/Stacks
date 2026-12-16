@@ -175,7 +175,7 @@ theorem functionFieldMap_bijective_of_residueDegree_eq_one {X Y : Scheme.{u}} (f
   let _ : Algebra (Y.residueField (f (genericPoint X))) (X.residueField (genericPoint X)) :=
     (f.residueFieldMap (genericPoint X)).hom.toAlgebra
   refine ((genericResidueEquiv X).bijective.of_comp_iff' _).mp ?_
-  rw [← RingEquiv.coe_toRingHom, ← RingHom.coe_comp, ← RingEquiv.toRingHom_eq_coe,
+  rw [← RingEquiv.coe_toRingHom, ← RingHom.coe_comp,
     ← residueFieldMap_comp_genericResidueEquivOfDominant f]
   exact (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp hdegree).comp
     (genericResidueEquivOfDominant f).bijective

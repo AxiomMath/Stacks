@@ -140,13 +140,7 @@ private theorem ker_comp_isIso_right {R S T : CommRingCat.{u}} (a : R ⟶ S) (b 
 private theorem isH1Regular_comap_ringEquiv {R S : Type u} [CommRing R] [CommRing S]
     (δ : R ≃+* S) (K : Ideal S) (hK : Ideal.IsH1Regular K) :
     Ideal.IsH1Regular (Ideal.comap (δ : R →+* S) K) := by
-  have h : Ideal.comap (δ : R →+* S) K = Ideal.map (δ.symm : S →+* R) K := by
-    refine le_antisymm (fun x hx => ?_) (Ideal.map_le_iff_le_comap.mpr fun x hx => ?_)
-    · simpa using Ideal.mem_map_of_mem (δ.symm : S →+* R) (show δ x ∈ K from hx)
-    · refine Ideal.mem_comap.mpr (Ideal.mem_comap.mpr ?_)
-      simp only [RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
-      exact hx
-  rw [h]
+  rw [← Ideal.map_symm δ]
   exact (Koszul.regularIdeals_map_flat (δ.symm : S →+* R)
     (RingHom.Flat.of_bijective δ.symm.bijective) K).2.1 hK
 
@@ -442,7 +436,7 @@ theorem mono_conormalLeftMap (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImme
       (ClosedImmersion.conormalSheaf j.liftCoborder.toLRSHom.toShHom).val.map
         (homOfLE hpre).op s := by
     rw [hk]
-    exact iso_inv_hom_apply C.isoY _
+    exact ModuleCat.inv_hom_apply C.isoY _
   have hnat := (val_app_naturality
       ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
         (ClosedImmersion.conormalSheaf j.liftCoborder.toLRSHom.toShHom)) (homOfLE hpre) s).trans

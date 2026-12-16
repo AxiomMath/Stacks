@@ -77,7 +77,7 @@ lemma idealPowerMultiple_mul_le {I J : X.IdealSheafData} {c : ℕ} (h : I ^ c �
   refine (Submodule.smul_mono_left ?_).trans
     ((Stacks.Algebraization.idealPowerMultiple_le_iff J n M _).1 le_rfl U)
   rw [pow_mul]
-  exact pow_le_pow_left' (by simpa using Scheme.IdealSheafData.le_def.mp h U) n
+  exact pow_le_pow_left (by simpa using Scheme.IdealSheafData.le_def.mp h U) n
 
 /-- The restriction of a morphism `M ⟶ N` to a map `𝓘^n M ⟶ 𝓙^m N` of ideal-power subsheaves, which
 exists once `𝓘^n N ⊆ 𝓙^m N`. -/

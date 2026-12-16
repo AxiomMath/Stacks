@@ -210,7 +210,7 @@ theorem weaklyAssociated_iff_localization (p : Ideal R) [p.IsPrime] :
     · exact (annOfElem_localized_le_iff p.primeCompl g x m hmp).mpr (hxp.trans hcomap_m.ge)
     · have hq'p : Ideal.comap f q ≤ p := (Ideal.comap_mono hqm).trans hcomap_m.le
       refine (comap_localization_injective p q m hq hmp ?_).ge
-      exact (hq'p.antisymm (hmin ⟨Ideal.comap_isPrime f q,
+      exact (hq'p.antisymm (hmin ⟨q.comap_isPrime f,
         (annOfElem_localized_le_iff p.primeCompl g x q hq).mp hAq⟩ hq'p)).trans hcomap_m.symm
   · rintro ⟨t, ht⟩
     obtain ⟨⟨x, s⟩, hsx⟩ := IsLocalizedModule.surj p.primeCompl g t

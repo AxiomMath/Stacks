@@ -431,6 +431,10 @@ theorem properPushforward_eq_infinityFiberCycle_of_coe_eq
 
 end Component
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-! ### Part (2) for a general cycle -/
 
 section PartTwo

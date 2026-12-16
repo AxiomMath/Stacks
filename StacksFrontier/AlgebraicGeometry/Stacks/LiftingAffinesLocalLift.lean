@@ -156,8 +156,7 @@ theorem exists_smooth_chart_of_liftedPresentation {B' A₀ D C : Type u} [CommRi
       apply Ideal.Quotient.ringHom_ext
       ext b
       simp only [Algebra.tensorQuotientViaT, RingHom.comp_apply, Ideal.Quotient.lift_mk,
-        RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-        RingHom.quotientKerEquivOfSurjective_apply_mk]
+        RingEquiv.toRingHom_eq_coe]
       exact (RingHom.congr_fun hψeq b).symm
     rw [hcomp]
     exact (RingHom.FormallySmooth.of_bijective

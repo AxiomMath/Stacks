@@ -300,11 +300,11 @@ square of ringed sites: over an open `V` of `S` both composites are the map of g
 of `AlgebraicGeometry.SmallZariski.appTop_baseChangeOpens`, with the commutativity of the
 sections forgotten. -/
 public theorem structureMap_comp_baseChangeOpensIso :
-    SheafOfModules.comparisonComp (structureMap B S.obj S.property) (structureMapRing B f) ≫
+    SheafOfModules.pushforwardCompHom (structureMap B S.obj S.property) (structureMapRing B f) ≫
         (Functor.sheafPushforwardContinuousNatTrans (baseChangeOpensIso B f).hom RingCat.{u}
           (Opens.grothendieckTopology ↥S.obj) (topology B T.obj T.property)).app
           (structureSheaf B T.obj T.property) =
-      SheafOfModules.comparisonComp (schemeHom B f).toRingCatSheafHom
+      SheafOfModules.pushforwardCompHom (schemeHom B f).toRingCatSheafHom
         (structureMap B T.obj T.property) := by
   apply ObjectProperty.hom_ext
   refine NatTrans.ext (funext fun V => ?_)
@@ -340,7 +340,7 @@ public noncomputable def restrictModulePushforwardSquareIso :
   SheafOfModules.pushforwardComp.{u} (structureMap B S.obj S.property)
       (structureMapRing B f) ≪≫
     SheafOfModules.pushforwardCongr₂.{u}
-      (SheafOfModules.comparisonComp (structureMap B S.obj S.property) (structureMapRing B f))
+      (SheafOfModules.pushforwardCompHom (structureMap B S.obj S.property) (structureMapRing B f))
       (baseChangeOpensIso B f) (structureMap_comp_baseChangeOpensIso B f) ≪≫
     (SheafOfModules.pushforwardComp.{u} (schemeHom B f).toRingCatSheafHom
       (structureMap B T.obj T.property)).symm

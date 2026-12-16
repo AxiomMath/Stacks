@@ -110,13 +110,6 @@ noncomputable def toPushRing :
 noncomputable def jPush : SheafOfModules.{u} (resRing U O) ⥤ SheafOfModules.{u} O :=
   SheafOfModules.pushforward (toPushRing U O)
 
-/-- First compatibility of `toPushRing` with the poset adjunction `imF ⊣ j⁻¹`. -/
-lemma toPushRing_left :
-    Functor.whiskerRight (NatTrans.op U.isOpenEmbedding.isOpenMap.adjunction.counit) O.obj =
-      (toPushRing U O).hom ≫ (Opens.map U.inclusion').op.whiskerLeft
-        (𝟙 (resRing U O) : resRing U O ⟶ resRing U O).hom :=
-  rfl
-
 /-- The triangle identity of the poset adjunction `imF ⊣ j⁻¹`, transported into `𝒪`: over an
 open `W` of `U`, restricting from `j(W)` to `j(j⁻¹(j(W)))` and back is the identity. -/
 lemma map_counit_comp_map_unit (W : (Opens (Usp U))ᵒᵖ) :
@@ -132,19 +125,11 @@ lemma map_counit_comp_map_unit (W : (Opens (Usp U))ᵒᵖ) :
       Subsingleton.elim _ _, op_id]
   simp
 
-/-- Second compatibility of `toPushRing` with the poset adjunction `imF ⊣ j⁻¹`. -/
-lemma toPushRing_right :
-    (𝟙 (resRing U O) : resRing U O ⟶ resRing U O).hom ≫
-        (TopCat.Presheaf.imF U).op.whiskerLeft (toPushRing U O).hom ≫
-        Functor.whiskerRight (NatTrans.op U.isOpenEmbedding.isOpenMap.adjunction.unit)
-          (resRing U O).obj = 𝟙 (resRing U O).obj := by
-  ext W : 2
-  exact map_counit_comp_map_unit U O W
-
 /-- **`j^* ⊣ j_*`**: restriction to an open subspace is left adjoint to pushforward. -/
 noncomputable def jStarAdjunction : jStar U O ⊣ jPush U O :=
   SheafOfModules.pushforwardPushforwardAdj U.isOpenEmbedding.isOpenMap.adjunction _ _
-    (toPushRing_left U O) (toPushRing_right U O)
+    (by ext W : 3; exact (Category.id_comp _).trans (Category.comp_id _).symm)
+    (by ext W : 3; exact (Category.assoc _ _ _).trans (map_counit_comp_map_unit U O W))
 
 /-- The composite `Opens U ⥤ Opens X ⥤ Opens U` of the image functor and the preimage functor is
 continuous. -/

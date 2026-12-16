@@ -63,7 +63,7 @@ section of the `d`-th tensor power over that open. -/
 def powSecAt (U : (Opens S)ᵒᵖ) (x : (tp L 1).val.obj U) :
     ∀ d : ℕ, (tp L (d : ℤ)).val.obj U
   | 0 => (TensorPower.oneSection S.sheaf.obj S.ringCatSheaf.property L).eval U
-  | (d + 1) => (reix L (succ_cast d)).hom.val.app U
+  | (d + 1) => (reix L (Int.natCast_add_one d).symm).hom.val.app U
       ((lmul L (d : ℤ) 1).app U (powSecAt U x d) x)
 
 /-- The zeroth power of a local section is the unit section. -/
@@ -73,7 +73,7 @@ theorem powSecAt_zero (U : (Opens S)ᵒᵖ) (x : (tp L 1).val.obj U) :
 
 /-- The `(d + 1)`-st power of a local section is its `d`-th power multiplied by the section. -/
 theorem powSecAt_succ (U : (Opens S)ᵒᵖ) (x : (tp L 1).val.obj U) (d : ℕ) :
-    powSecAt L U x (d + 1) = (reix L (succ_cast d)).hom.val.app U
+    powSecAt L U x (d + 1) = (reix L (Int.natCast_add_one d).symm).hom.val.app U
       ((lmul L (d : ℤ) 1).app U (powSecAt L U x d) x) := rfl
 
 /-- The powers of a local section multiply. -/
@@ -89,15 +89,15 @@ theorem heq_powSecAt_mul (U : (Opens S)ᵒᵖ) (x : (tp L 1).val.obj U) :
       have hstep : HEq (powSecAt L U x (j + 1))
           ((lmul L (j : ℤ) 1).app U (powSecAt L U x j) x) := by
         rw [powSecAt_succ]
-        exact heq_reix L (succ_cast j) U _
-      refine HEq.trans (heq_lmul L U (rfl : (i : ℤ) = (i : ℤ)) (succ_cast j).symm
+        exact heq_reix L (Int.natCast_add_one j).symm U _
+      refine HEq.trans (heq_lmul L U (rfl : (i : ℤ) = (i : ℤ)) (Int.natCast_add_one j)
         (HEq.refl (powSecAt L U x i)) hstep) ?_
       refine HEq.trans (TensorPower.mulBilinear_assoc S.sheaf.obj S.ringCatSheaf.property L
         (i : ℤ) (j : ℤ) 1 U (powSecAt L U x i) (powSecAt L U x j) x).symm ?_
       refine HEq.trans (heq_lmul L U (by push_cast; ring : (i : ℤ) + (j : ℤ) = ((i + j : ℕ) : ℤ))
         (rfl : (1 : ℤ) = 1) ih (HEq.refl x)) ?_
       exact (((heq_of_eq (powSecAt_succ L U x (i + j))).trans
-        (heq_reix L (succ_cast (i + j)) U _))).symm
+        (heq_reix L (Int.natCast_add_one (i + j)).symm U _))).symm
 
 variable (𝒜 : SheafGradedAlgebra S)
 
@@ -221,7 +221,7 @@ theorem powSecAt_eval (ℓ : (tp L 1).sections) (U : (Opens S)ᵒᵖ) :
   | (d + 1) => by
       refine Eq.trans (powSecAt_succ L U (ℓ.eval U) d) ?_
       refine Eq.trans ?_ (powSec_succ_eval L ℓ d U).symm
-      exact congrArg (fun z => (reix L (succ_cast d)).hom.val.app U
+      exact congrArg (fun z => (reix L (Int.natCast_add_one d).symm).hom.val.app U
         ((lmul L (d : ℤ) 1).app U z (ℓ.eval U))) (powSecAt_eval ℓ U d)
 
 /-- The comparison attached to the value over `V` of a global section `ℓ` is the map on degree-`d`

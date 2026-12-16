@@ -145,19 +145,6 @@ theorem IsRigSurjective.of_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
   exact ⟨R', hring, hdom, hdvr, halg, hext, htop, htopring, hlin, hadic', hcomplete',
     D', e, x ≫ f, he, by rw [Category.assoc]; exact hx⟩
 
-/-- A positive power of the defining ideal of an adic topology defines the same topology: the
-powers of `I ^ e` are cofinal among the powers of `I`, both being contained in each other at
-a shift. -/
-private theorem isAdic_pow {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-    {I : Ideal A} (hI : IsAdic I) {e : ℕ} (he : 1 ≤ e) : IsAdic (I ^ e) := by
-  rw [isAdic_iff]
-  refine ⟨fun n => by simpa [pow_mul] using (isAdic_iff.mp hI).1 (e * n), fun s hs => ?_⟩
-  obtain ⟨n, -, hn⟩ := hI.hasBasis_nhds_zero.mem_iff.mp hs
-  refine ⟨n, fun x hx => hn ?_⟩
-  have hle : (I ^ e) ^ n ≤ I ^ n := by
-    simpa [pow_mul] using Ideal.pow_le_pow_right (I := I) (Nat.le_mul_of_pos_left n he)
-  exact hle hx
-
 /-- **Stacks 0AQR**, carrying two hypotheses. A composite of rig-surjective morphisms of formal
 algebraic spaces over `S` which are locally of finite type is locally of finite type and
 rig-surjective: an adic point of the final target lifts through the second factor over an
@@ -201,7 +188,7 @@ theorem IsRigSurjective.comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
       ⟨IsLocalRing.maximalIdeal R, hRadic, ?_⟩
     obtain ⟨hpos, hpow, -, -⟩ := IsDiscreteValuationRing.ramificationIndex_characterization R R'
     rw [he, hpow]
-    exact isAdic_pow hR'adic hpos
+    exact is_ideal_adic_pow hR'adic (Nat.lt_of_lt_of_le Nat.zero_lt_one hpos)
   have hcomp := Space.isRepresentableByAlgebraicSpacesULift_comp B S hS
     (formalSpectrumMap hRweak e).hom p.hom
     (hformalSpectrumMap R R' hRweak D D' e hetaut) hp

@@ -249,7 +249,7 @@ theorem contains_relationScheme : B.Contains (relationScheme w hw ι) := by
     exact le_antisymm (iSup_le fun c => le_iSup O c.down)
       (iSup_le fun b => le_iSup O' (ULift.up b))
   refine (Scheme.size_le_of_iSup_eq_top O' hO').trans_lt (max_lt ?_ ?_)
-  · exact (Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff
+  · exact (Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff
   · refine (ciSup_le' fun b => ?_).trans_lt
       (max_lt V.left.property (kernelObj w hw).left.property)
     rcases b with ⟨_ | _⟩

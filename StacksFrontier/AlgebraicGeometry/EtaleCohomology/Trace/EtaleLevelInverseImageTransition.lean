@@ -82,7 +82,7 @@ end AlgebraicGeometry.SmallEtale
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 section RestrictScalars
 

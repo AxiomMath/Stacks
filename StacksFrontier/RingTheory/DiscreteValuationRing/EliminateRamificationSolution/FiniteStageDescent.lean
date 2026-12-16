@@ -63,8 +63,10 @@ private theorem bijective_liftEquiv_reduction_of_nilradical_map_eq
       (ReducedTensorTower.Reduction (S ⊗[R] T))
       (ReducedTensorTower.reductionMap
         (Algebra.TensorProduct.includeRight : T →ₐ[R] S ⊗[R] T))) := by
+  have hn' : (nilradical T).map (Algebra.TensorProduct.includeRightRingHom (A := S) (R := R)) =
+      nilradical (S ⊗[R] T) := hn
   let e := (Algebra.TensorProduct.tensorQuotientEquiv (R := R) S T S (nilradical T)).trans
-    (Ideal.quotientEquivAlgOfEq S hn)
+    (Ideal.quotientEquivAlgOfEq S hn')
   have he : (AlgHom.liftEquiv R S (ReducedTensorTower.Reduction T)
       (ReducedTensorTower.Reduction (S ⊗[R] T))
       (ReducedTensorTower.reductionMap
@@ -77,7 +79,7 @@ private theorem bijective_liftEquiv_reduction_of_nilradical_map_eq
           (1 ⊗ₜ[R] Ideal.Quotient.mk _ x) = e (1 ⊗ₜ[R] Ideal.Quotient.mk _ x)
     rw [AlgHom.liftEquiv_tmul, one_smul, ReducedTensorTower.reductionMap_mk]
     change Ideal.Quotient.mk _ (1 ⊗ₜ[R] x) =
-      Ideal.quotientEquivAlgOfEq S hn
+      Ideal.quotientEquivAlgOfEq S hn'
         (Algebra.TensorProduct.tensorQuotientEquiv (R := R) S T S (nilradical T)
           (1 ⊗ₜ[R] Ideal.Quotient.mk _ x))
     rw [Algebra.TensorProduct.tensorQuotientEquiv_apply_tmul,
@@ -335,7 +337,7 @@ private theorem bijective_liftEquiv_of_bijective_of_ker_eq_map
     (hp : Function.Surjective p) (hq : Function.Surjective q)
     (hfg : g.comp p = (q.restrictScalars R).comp f)
     (hf : Function.Bijective (AlgHom.liftEquiv R S A B f))
-    (hker : RingHom.ker q = (RingHom.ker p).map f) :
+    (hker : RingHom.ker (q : B →+* B') = (RingHom.ker (p : A →+* A')).map (f : A →+* B)) :
     Function.Bijective (AlgHom.liftEquiv R S A' B' g) := by
   let F := AlgHom.liftEquiv R S A B f
   let G := AlgHom.liftEquiv R S A' B' g
@@ -345,32 +347,29 @@ private theorem bijective_liftEquiv_of_bijective_of_ker_eq_map
   have hcomp : G.comp P = q.comp F := by
     ext a
     simpa [F, G, P] using DFunLike.congr_fun hfg a
-  have hinc : F.toRingHom.comp
-      (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A).toRingHom = f.toRingHom := by
+  have hinc : (F : S ⊗[R] A →+* B).comp Algebra.TensorProduct.includeRightRingHom =
+      (f : A →+* B) := by
     ext a
-    simp [F, Algebra.TensorProduct.includeRight]
-  have hkerP : RingHom.ker P = (RingHom.ker q).comap F := by
-    have hkp : RingHom.ker P = (RingHom.ker p).map
-        (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A) := by
-      change RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R S) p) = _
+    simp [F]
+  have hkerP : RingHom.ker (P : S ⊗[R] A →+* S ⊗[R] A') =
+      (RingHom.ker (q : B →+* B')).comap (F : S ⊗[R] A →+* B) := by
+    have hkp : RingHom.ker (P : S ⊗[R] A →+* S ⊗[R] A') =
+        (RingHom.ker (p : A →+* A')).map Algebra.TensorProduct.includeRightRingHom := by
+      change RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R S) p : S ⊗[R] A →+* S ⊗[R] A') = _
       exact Algebra.TensorProduct.lTensor_ker p hp
     rw [hkp, hker]
-    have he : (RingHom.ker p).map f =
-        ((RingHom.ker p).map
-          (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A)).map F := by
-      change (RingHom.ker p).map f.toRingHom =
-        ((RingHom.ker p).map
-          (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A).toRingHom).map F.toRingHom
-      rw [Ideal.map_map]
-      exact congrArg (fun j : A →+* B => (RingHom.ker p).map j) hinc.symm
+    have he : (RingHom.ker (p : A →+* A')).map (f : A →+* B) =
+        ((RingHom.ker (p : A →+* A')).map Algebra.TensorProduct.includeRightRingHom).map
+          (F : S ⊗[R] A →+* B) := by
+      rw [Ideal.map_map, hinc]
     rw [he]
-    exact (Ideal.comap_map_of_bijective F.toRingHom hf).symm
+    exact (Ideal.comap_map_of_bijective (F : S ⊗[R] A →+* B) hf).symm
   constructor
-  · apply (RingHom.injective_iff_ker_eq_bot _).mpr
+  · apply (RingHom.injective_iff_ker_eq_bot (G : S ⊗[R] A' →+* B')).mpr
     apply le_antisymm _ bot_le
     intro y hy
     obtain ⟨x, rfl⟩ := hP y
-    have hx : x ∈ RingHom.ker P := by
+    have hx : x ∈ RingHom.ker (P : S ⊗[R] A →+* S ⊗[R] A') := by
       rw [hkerP]
       change q (F x) = 0
       exact (DFunLike.congr_fun hcomp x).symm.trans hy
@@ -488,7 +487,8 @@ private theorem isTranscendentalSeparable_residueField_of_bijective_tensorProduc
     change Ideal.ResidueField.map q q' b hqq' (algebraMap S q.ResidueField x) =
       algebraMap S' q'.ResidueField (b x)
     exact Ideal.ResidueField.map_algebraMap q q' b hqq' x
-  have hker : RingHom.ker π' = (RingHom.ker π).map b := by
+  have hker : RingHom.ker (π' : S' →+* q'.ResidueField) =
+      (RingHom.ker (π : S →+* q.ResidueField)).map (b : S →+* S') := by
     change RingHom.ker (algebraMap S' q'.ResidueField) =
       (RingHom.ker (algebraMap S q.ResidueField)).map b.toRingHom
     rw [Ideal.ker_algebraMap_residueField, Ideal.ker_algebraMap_residueField, hquot]
@@ -693,8 +693,6 @@ private theorem formallySmoothNAdic_of_weaklyUnramified_and_isTranscendentalSepa
   let B' := ULift.{v} B
   let eA : A' ≃+* A := ULift.ringEquiv
   let eB : B' ≃+* B := ULift.ringEquiv
-  have : IsDomain A' := eA.injective.isDomain eA
-  have : IsDomain B' := eB.injective.isDomain eB
   have : IsDiscreteValuationRing A' :=
     IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing eA.symm
   have : IsDiscreteValuationRing B' :=

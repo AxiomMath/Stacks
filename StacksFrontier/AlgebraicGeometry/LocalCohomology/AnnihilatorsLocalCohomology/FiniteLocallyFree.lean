@@ -325,7 +325,7 @@ private lemma exists_pow_le_of_local_annihilation {R : Type u} [CommRing R] (I J
   refine ⟨m + n, ?_⟩
   rw [pow_add]
   exact Ideal.mul_le.mpr fun a ha b hb =>
-    Submodule.mem_colon.mp (hm (pow_le_pow_left' hJI m ha)) b hb
+    Submodule.mem_colon.mp (hm (pow_le_pow_left hJI m ha)) b hb
 
 /-- The abstract heart of the argument: an additive functor on modules which is linear on
 scalar endomorphisms, annihilated on the free module of rank one by `J ^ n`, is annihilated on

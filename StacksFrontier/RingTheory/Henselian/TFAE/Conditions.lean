@@ -143,9 +143,10 @@ private abbrev Item13 : Prop :=
 
 /-! ### The easy implications -/
 
-/-- 2 ⇒ 1: in (2) all polynomials are considered and in (1) only the monic ones. -/
-private theorem item2_imp_item1 : Item2 R → Item1 R := fun H =>
-  ((HenselianLocalRing.TFAE R).out 2 1).mp fun f _ a₀ h₁ h₂ => H f a₀ h₁ h₂
+/-- 2 ⇒ 1. Root lifting for an arbitrary `f ∈ R[T]` is item (4) of Mathlib's
+`HenselianLocalRing.TFAE`, which is equivalent to `R` being henselian. -/
+private theorem item2_imp_item1 : Item2 R → Item1 R :=
+  ((HenselianLocalRing.TFAE R).out 4 1).mp
 
 /-- 8 ⇒ 7: forget the uniqueness and the pinning of the retraction. -/
 private theorem item8_imp_item7 : Item8 R → Item7 R := by
@@ -312,7 +313,7 @@ private lemma nonempty_algEquiv_quotient_prod {S : Type*} [CommRing S] [Algebra 
         Ideal.Quotient.eq_zero_iff_mem.mpr h1eJ
       rw [map_sub, map_one, sub_eq_zero] at h2
       exact h2.symm
-    apply Prod.ext <;> simp [Φ, Ideal.Quotient.mkₐ_eq_mk, h1, h2', sub_mul]
+    apply Prod.ext <;> simp [Φ, h1, h2', sub_mul]
   exact ⟨AlgEquiv.ofBijective Φ ⟨hinj, hsurj⟩⟩
 
 omit [IsLocalRing R] in

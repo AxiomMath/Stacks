@@ -42,7 +42,7 @@ variable (Λ : Type) [Ring Λ]
 
 attribute [local instance] hasSheafify_over_etaleModules_locallyConstantSections
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **`Γ(Y, j_! G) = 0`** for an open immersion `j : X ⟶ Y` with connected source and non-closed
 image and a locally constant sheaf `G` of `Λ`-modules on `X_étale`. -/
 @[sga "4½ Sommes_trig 1.18" "Clause b)"]

@@ -170,7 +170,7 @@ private theorem exists_derivation_detecting_nonsquare {k : Type*} [Field k] [Cha
   obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hrepr
   refine ⟨(B.coord i).compDer (KaehlerDifferential.D (ZMod 2) k), ?_⟩
   change B.coord i (KaehlerDifferential.D (ZMod 2) k z) ≠ 0
-  simpa only [B.coord_apply, Finsupp.zero_apply] using hi
+  simpa only [B.coord_apply, zero_apply] using hi
 
 /-- Transport a derivation along an algebra equivalence of its source and target. -/
 private noncomputable def transportDerivation {R S A B : Type*}

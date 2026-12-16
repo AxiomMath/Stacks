@@ -170,25 +170,41 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 small étale sites: both comparisons are identities and the counit of the equivalence does not
 move the underlying scheme of an object. -/
 theorem representedStructureMap_counit_coherence (C : BigFppfOver B S hS) :
-    Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS C).counit)
+    haveI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS C).inverse
+      (representedSmallEtaleEquivalence B S hS C).functor
+      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        ((BigFppfOver.toScheme B S hS).obj C) C.left.property)
+      (SmallEtale.topology B S hS (yoneda.obj C))
+      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        ((BigFppfOver.toScheme B S hS).obj C) C.left.property)
+    SheafOfModules.pushforwardIdHom
         (AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj =
-      (representedStructureMapInverse B S hS C).hom ≫
-        (representedSmallEtaleEquivalence B S hS C).inverse.op.whiskerLeft
-          (representedStructureMap B S hS C).hom := by
-  ext : 2
+          ((BigFppfOver.toScheme B S hS).obj C) C.left.property) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+        (representedSmallEtaleEquivalence B S hS C).counit _ _ _).app
+        (AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+          ((BigFppfOver.toScheme B S hS).obj C) C.left.property) =
+      SheafOfModules.pushforwardCompHom (representedStructureMapInverse B S hS C)
+        (representedStructureMap B S hS C) := by
+  ext : 3
   exact rfl
 
 /-- The second coherence identity of the two structure-sheaf comparisons of the equivalence of
 small étale sites. -/
 theorem representedStructureMap_unit_coherence (C : BigFppfOver B S hS) :
-    (representedStructureMap B S hS C).hom ≫
-        (representedSmallEtaleEquivalence B S hS C).functor.op.whiskerLeft
-          (representedStructureMapInverse B S hS C).hom ≫
-        Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS C).unit)
-          (ringStructureSheaf B S hS (yoneda.obj C)).obj =
-      𝟙 (ringStructureSheaf B S hS (yoneda.obj C)).obj := by
-  ext : 2
+    haveI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS C).functor
+      (representedSmallEtaleEquivalence B S hS C).inverse
+      (SmallEtale.topology B S hS (yoneda.obj C))
+      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        ((BigFppfOver.toScheme B S hS).obj C) C.left.property)
+      (SmallEtale.topology B S hS (yoneda.obj C))
+    SheafOfModules.pushforwardCompHom (representedStructureMap B S hS C)
+        (representedStructureMapInverse B S hS C) ≫
+      (Functor.sheafPushforwardContinuousNatTrans
+        (representedSmallEtaleEquivalence B S hS C).unit _ _ _).app
+        (ringStructureSheaf B S hS (yoneda.obj C)) =
+      SheafOfModules.pushforwardIdHom (ringStructureSheaf B S hS (yoneda.obj C)) := by
+  ext : 3
   exact rfl
 
 /-- **The modules on the small étale site of a represented algebraic space are the modules on

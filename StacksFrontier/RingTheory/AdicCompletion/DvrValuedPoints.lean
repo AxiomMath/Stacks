@@ -148,10 +148,11 @@ noncomputable def quotPowMapEquiv {R P : Type*} [CommRing R] [CommRing P] [Algeb
       (AdicCompletion.evalₐ J n (AdicCompletion.of J P p)) = _
     rw [AdicCompletion.evalₐ_of]
     rfl
-  have hker : RingHom.ker φ.toRingHom = (I ^ n).map (algebraMap R Q) := by
+  have hker : RingHom.ker (φ : Q →+* P ⧸ (I ^ n).map (algebraMap R P)) =
+      (I ^ n).map (algebraMap R Q) := by
     change RingHom.ker (((Ideal.quotientEquivAlgOfEq P
       (Ideal.map_pow (algebraMap R P) I n).symm).toRingHom).comp
-      (AdicCompletion.evalₐ J n).toRingHom) = _
+      (AdicCompletion.evalₐ J n : AdicCompletion J P →+* P ⧸ J ^ n)) = _
     rw [RingHom.ker_comp_of_injective _ (AlgEquiv.injective _),
       ker_evalₐ_eq_map_pow J (hI.map _) n]
     simp only [J, ← Ideal.map_pow, Ideal.map_map]

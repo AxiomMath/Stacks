@@ -510,17 +510,17 @@ public theorem isFilteredColimitOfEtale_localization_fixedPoints_inertia
     (q : Ideal (integralClosure A L)) (hq : q.IsPrime) :
     let C := FixedPoints.subalgebra A (integralClosure A L)
       (q.inertia Gal(L/K))
-    let p := q.comap C.val
+    let p := q.comap (C.val : C →+* integralClosure A L)
     IsFilteredColimitOfEtaleHom (A := Localization.AtPrime p)
       ((algebraMap C (Localization.AtPrime p)).comp (algebraMap A C)) := by
   classical
   let C := FixedPoints.subalgebra A (integralClosure A L)
     (q.inertia Gal(L/K))
-  let p := q.comap C.val
+  let p := q.comap (C.val : C →+* integralClosure A L)
   let B := Localization.AtPrime p
   let fAB : A →+* B := (algebraMap C B).comp (algebraMap A C)
   let : q.IsPrime := hq
-  let : p.IsPrime := Ideal.comap_isPrime C.val q
+  let : p.IsPrime := Ideal.comap_isPrime q (C.val : C →+* integralClosure A L)
   change IsFilteredColimitOfEtaleHom (A := B) fAB
   rw [show fAB = algebraMap A B from (IsScalarTower.algebraMap_eq A C B).symm]
   unfold IsFilteredColimitOfEtaleHom

@@ -124,6 +124,10 @@ instance NonsingularProjectiveModel.instGeometricallyIrreducibleStructureMap {F 
     (M : NonsingularProjectiveModel F Z sZ) : GeometricallyIrreducible M.structureMap :=
   M.geometricallyIrreducible_structureMap F
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The `F`-algebra structure on the function field of a curve over `F`, read in the residue field
 at the generic point: it is evaluation of the pulled back global function. -/
 theorem genericResidueEquiv_algebraMap {F : Type u} [Field F] {T : Scheme.{u}}

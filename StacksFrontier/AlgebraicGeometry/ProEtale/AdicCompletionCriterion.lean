@@ -446,7 +446,7 @@ private def idealPowerActionPresheaf
       exact I.toSubmodule.map f
     have hn : Ideal.map φ (JU ^ n) ≤ JV ^ n := by
       rw [Ideal.map_pow]
-      exact pow_le_pow_left' hI n
+      exact pow_le_pow_left hI n
     intro x hx
     change x ∈ JU ^ n • (⊤ : Submodule _ _) at hx
     change F.val.restrictₛₗ f x ∈ JV ^ n •

@@ -946,9 +946,8 @@ private theorem exists_flat_of_residueFieldHom' (A : Type u) [CommRing A] [IsLoc
   · refine RingHom.ext fun x => ?_
     have h := DFunLike.congr_fun hσ (ResidueField.map (e.symm : A →+* ULift.{v} A) x)
     have hc := DFunLike.congr_fun (residueField_map_comp_map_symm e) x
-    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply,
-      RingEquiv.coe_toRingHom] at h hc
-    simp only [RingEquiv.coe_trans, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply, RingHom.coe_coe] at h hc
+    simp only [RingEquiv.coe_trans, RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
       ResidueField.map_comp, h, RingEquiv.apply_symm_apply, hc]
 
 /-- **A residue field extension is realized by a flat local ring map** (Stacks 03C3). Let

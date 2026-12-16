@@ -99,7 +99,7 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
   have hχ : ∀ a ∈ J, χ (formalNeighborhoodChart D V N a) = 0 := by
     intro a ha
     simp only [χ, formalNeighborhoodChart, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+      RingHom.coe_coe, RingEquiv.apply_symm_apply]
     rw [thickeningChartRestrict, ← CommRingCat.comp_apply, Scheme.Hom.naturality,
       CommRingCat.comp_apply]
     change (T.presheaf.map _).hom (f.appTop (formalNeighborhoodProjection D N a)) = 0
@@ -113,7 +113,7 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
     simpa only [Ideal.mem_bot] using hle h3
   rw [RingHom.mem_ker]
   have h4 : ((f ≫ (D ^ (N + 1)).subschemeι).app V.val).hom b = χ (Ideal.Quotient.mk _ b) := by
-    simp only [χ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simp only [χ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       thickeningChartEquiv_mk]
     rfl
   exact h4.trans h2

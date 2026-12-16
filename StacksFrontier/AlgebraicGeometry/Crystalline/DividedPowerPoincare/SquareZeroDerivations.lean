@@ -160,7 +160,7 @@ private theorem indexedDividedPowerPolynomialFinsuppCentral :
   intro c m
   classical
   ext i
-  simpa only [Finsupp.smul_apply] using op_smul_eq_smul c (m i)
+  simpa only [smul_apply] using op_smul_eq_smul c (m i)
 ⟩
 
 attribute [local instance low] indexedDividedPowerPolynomialFinsuppCentral

@@ -132,7 +132,7 @@ theorem smooth_dimOne_tfae_geometricallyConnected_isCurve_algebraicClosure :
     have := hi
     have : IsIntegral (pullback f g) :=
       GeometricallyIntegral.isIntegral_of_subsingleton (pullback.snd f g)
-    have : IsVariety (AlgebraicClosure k) (pullback.snd f g) := IsVariety.mk
+    have : IsVariety (AlgebraicClosure k) (pullback.snd f g) := IsVariety.mk inferInstance
     exact ⟨(isCurve_iff _ _).mpr ⟨inferInstance, hdim.trans hd⟩, inferInstance⟩
   tfae_have 4 → 2 := by
     rintro ⟨hc, hs⟩

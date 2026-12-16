@@ -100,7 +100,7 @@ theorem eq_zero_of_map_eq_zero_of_mono_unit (Q : ModuleCat.{u + 1} Λ → Prop)
     ((etaleModuleInverseImageAdj.{u, 0} Λ i).unit.app G) g t ht
     (eq_zero_of_map_eq_zero_of_isLocallyConstantWith Λ Q M hG (B.map g))
 
-attribute [local instance] moduleCat_hasLimitsOfSize in
+attribute [local instance] ModuleCat.hasLimitsOfSize in
 /-- **`Γ(Y, j_! G) = 0`** for an open immersion `j : X ⟶ Y` with non-closed image and a sheaf `G`
 of `Λ`-modules on `X_étale` whose sections over (an étale `X`-scheme isomorphic to) `X` vanish as
 soon as they vanish on a nonempty étale `X`-scheme. -/

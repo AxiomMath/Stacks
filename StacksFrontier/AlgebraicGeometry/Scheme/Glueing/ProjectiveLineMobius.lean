@@ -349,8 +349,8 @@ theorem exists_eq_smul_one_of_projectiveLineMobius_eq_id (h : projectiveLineMobi
   have c0 := congr($(e).coeff 0)
   have c1 := congr($(e).coeff 1)
   have c2 := congr($(e).coeff 2)
-  simp only [Fin.isValue, mul_coeff_zero, coeff_X, one_ne_zero, ↓reduceIte, coeff_add, coeff_C,
-    mul_zero, zero_add, zero_mul, coeff_X_mul, coeff_mul_X, add_zero] at c0 c1 c2
+  simp only [Fin.isValue, mul_coeff_zero, coeff_X, one_ne_zero, zero_ne_one, ↓reduceIte, coeff_add,
+    coeff_C, mul_zero, zero_add, zero_mul, coeff_X_mul, coeff_mul_X, add_zero] at c0 c1 c2
   have hM' : M = M 0 0 • 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [← c0, c2, c1]

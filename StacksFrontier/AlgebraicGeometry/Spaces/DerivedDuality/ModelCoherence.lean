@@ -50,17 +50,6 @@ variable {C : Type*} [Category C] {C' : Type*} [Category C']
   (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
   (R : Sheaf J RingCat.{u})
 
-/-- The second triangle identity of the structure maps of `reindexEquivalence`. -/
-theorem reindexBackSharp_triangle :
-    ((𝟙 (reindexRing J' e R) : reindexRing J' e R ⟶ reindexRing J' e R)).hom ≫
-      e.functor.op.whiskerLeft (reindexBackSharp (J' := J') e R).hom ≫
-      Functor.whiskerRight (NatTrans.op e.unit) (reindexRing J' e R).obj = 𝟙 _ := by
-  ext A : 2
-  change 𝟙 _ ≫ R.obj.map _ ≫ R.obj.map _ = 𝟙 _
-  rw [Category.id_comp, ← R.obj.map_comp, ← R.obj.map_id]
-  congr 1
-  simp [← op_comp]
-
 /-- **Finite presentation is invariant under `reindexEquivalence`.** -/
 theorem isFinitePresentation_reindexEquivalence_functor_obj_iff
     [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{u}]

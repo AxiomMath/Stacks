@@ -70,7 +70,7 @@ theorem mem_closure_iff_forall_mem_sup (N : Submodule R M) (x : M) :
       (show ((I ^ n • ⊤ : Submodule R M) : Set M) ∈ B from ⟨n, rfl⟩)
     have hx : x = (x + u) - u := by abel
     rw [hx]
-    exact sub_mem (mem_sup_left hN) (mem_sup_right hu)
+    exact sub_mem (Submodule.mem_sup_left hN) (Submodule.mem_sup_right hu)
   · intro h U hU
     obtain ⟨n, rfl⟩ : ∃ n, U = ((I ^ n • (⊤ : Submodule R M) : Submodule R M) : Set M) := hU
     obtain ⟨y, hy, z, hz, hyz⟩ := mem_sup.mp (h n)
@@ -116,7 +116,7 @@ noncomputable def retraction [IsAdicComplete I M] (N : Submodule R M)
       have hmx : m = (m - (x : M)) + (x : M) := by abel
       change m ∈ N ⊔ (I ^ n • ⊤ : Submodule R M)
       rw [hmx]
-      exact add_mem (mem_sup_right hsub) (mem_sup_left x.property)
+      exact add_mem (Submodule.mem_sup_right hsub) (Submodule.mem_sup_left x.property)
 
 theorem retraction_of [IsAdicComplete I M] (N : Submodule R M)
     (hN : N = ⨅ n : ℕ, (N ⊔ (I ^ n • ⊤ : Submodule R M))) (x : N) :

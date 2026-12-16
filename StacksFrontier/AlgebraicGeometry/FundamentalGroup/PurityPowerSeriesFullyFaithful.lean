@@ -359,7 +359,8 @@ private theorem ker_specMap_pow {R S T : CommRingCat.{u}} (φ : R ⟶ S) (ψ : R
     (Spec.map ψ).ker = (Spec.map φ).ker ^ n := by
   rw [ker_specMap, ker_specMap, h]
   let e := (Scheme.ΓSpecIso R).symm.commRingCatIsoToRingEquiv
-  change Scheme.IdealSheafData.ofIdealTop ((RingHom.ker φ.hom ^ n).comap e.symm) = _
+  change Scheme.IdealSheafData.ofIdealTop
+    ((RingHom.ker φ.hom ^ n).comap (e.symm : Γ(Spec R, ⊤) →+* R)) = _
   simp only [← Ideal.map_comap_of_equiv, Ideal.map_pow]
   apply Scheme.IdealSheafData.ext_of_isAffine
   simp only [Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl, op_id,

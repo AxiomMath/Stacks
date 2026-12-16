@@ -128,14 +128,13 @@ def minimalPrimesEquivOfRingEquiv : minimalPrimes A ≃ minimalPrimes B where
     ext1
     change (P.val.map (ofRingEquivC e)).comap (ofRingEquivC e) = P.val
     rw [comap_ofRingEquivC, map_ofRingEquivC]
-    exact (congrArg (Ideal.comap C) (Ideal.comap_comap_ringEquiv_symm e _)).trans
-      (comap_C_map_C _)
+    exact (congrArg (Ideal.comap C) (Ideal.comap_of_equiv e.symm)).trans (comap_C_map_C _)
   right_inv Q := by
     ext1
     change (Q.val.comap (ofRingEquivC e)).map (ofRingEquivC e) = Q.val
     rw [map_ofRingEquivC, comap_ofRingEquivC,
       (map_C_comap_C_of_mem_minimalPrimes (comap_symm_mem_minimalPrimes e Q.property)).2]
-    exact Ideal.comap_comap_ringEquiv_symm e.symm Q.val
+    exact Ideal.comap_of_equiv e
 
 theorem coe_minimalPrimesEquivOfRingEquiv (P : minimalPrimes A) :
     (minimalPrimesEquivOfRingEquiv e P : Ideal B) = P.val.map (ofRingEquivC e) :=

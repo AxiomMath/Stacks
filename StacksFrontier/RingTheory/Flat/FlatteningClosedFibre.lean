@@ -167,7 +167,7 @@ theorem closedFiberIdeal_tensorProduct_isPrime {A B : Type u} [CommRing A] [Comm
     isDomain_tensorProduct_of_geometricallyIntegral _
   let e := Algebra.TensorProduct.tensorQuotientEquiv (R := A) A R B (maximalIdeal R)
   have : IsDomain ((B ⊗[A] R) ⧸
-      (maximalIdeal R).map (Algebra.TensorProduct.includeRight (A := B) (R := A))) :=
+      (maximalIdeal R).map (Algebra.TensorProduct.includeRightRingHom (A := B) (R := A))) :=
     MulEquiv.isDomain _ e.symm.toMulEquiv
   exact (Ideal.Quotient.isDomain_iff_prime _).mp this
 

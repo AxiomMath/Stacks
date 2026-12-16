@@ -523,7 +523,7 @@ theorem isEquivalence_etaleModuleDirectImage_of_universalHomeomorphism {X X' : S
     (etaleModuleDirectImage.{u, r} Λ i).IsEquivalence :=
   have := isDenseSubsite_of_universalHomeomorphism i
   have : HasLimitsOfSize.{u, u + 1} (ModuleCat.{max (u + 1) r} Λ) :=
-    moduleCat_hasLimitsOfSize.{u, u + 1, r, max (u + 1) r} Λ
+    ModuleCat.hasLimitsOfSize.{u, u + 1, max (u + 1) r, r} (R := Λ)
   inferInstance
 
 /-- Along a universal homeomorphism `i : X ⟶ X'` the unit `F ⟶ i_* i⁻¹ F` of the adjunction

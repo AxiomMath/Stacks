@@ -401,7 +401,7 @@ instance finiteEtaleTripleToCategoricalPullback_faithful
 section Comparison
 
 attribute [local implicit_reducible] finiteEtaleBaseChange
-attribute [local implicit_reducible] MorphismProperty.Over.pullback MorphismProperty.Over.mk
+attribute [local implicit_reducible] MorphismProperty.Over.pullback
 
 /-- Transposing a commuting square of isomorphisms: if `u` followed by `β` agrees with `α`
 followed by `v`, then `α⁻¹` followed by `u` agrees with `v` followed by `β⁻¹`. -/

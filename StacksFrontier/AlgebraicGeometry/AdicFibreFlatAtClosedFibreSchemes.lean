@@ -212,7 +212,7 @@ theorem exists_isOpenImmersion_etale_of_forall_etale_pullbackMap_of_isAffine {X 
       exact zero_mem _
     rw [hgp] at hK
     change I ^ (n + 1) ≤ q.comap (algebraMap A C) at hK
-    exact Ideal.map_le_iff_le_comap.mpr ((Ideal.comap_isPrime _ q).le_of_pow_le hK)
+    exact Ideal.map_le_iff_le_comap.mpr ((Ideal.comap_isPrime q _).le_of_pow_le hK)
   obtain ⟨s, hs, hsE⟩ := exists_notMem_etale_away_of_forall_etale_pullbackMap_spec I D C h' q hq
   refine ⟨Spec (.of (Localization.Away s)),
     Spec.map (CommRingCat.ofHom (algebraMap C (Localization.Away s))) ≫ X.isoSpec.inv,
@@ -460,7 +460,7 @@ theorem exists_isOpenImmersion_flat_of_forall_flat_pullbackMap_of_isAffine {X Y 
       exact zero_mem _
     rw [hgp] at hK
     change I ^ (n + 1) ≤ q.comap (algebraMap A C) at hK
-    exact Ideal.map_le_iff_le_comap.mpr ((Ideal.comap_isPrime _ q).le_of_pow_le hK)
+    exact Ideal.map_le_iff_le_comap.mpr ((Ideal.comap_isPrime q _).le_of_pow_le hK)
   obtain ⟨s, hs, hsF⟩ := exists_notMem_flat_away_of_forall_flat_pullbackMap_spec I D C h' q hq
   refine ⟨Spec (.of (Localization.Away s)),
     Spec.map (CommRingCat.ofHom (algebraMap C (Localization.Away s))) ≫ X.isoSpec.inv,

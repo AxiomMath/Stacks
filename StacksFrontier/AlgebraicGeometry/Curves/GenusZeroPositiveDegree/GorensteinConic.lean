@@ -53,6 +53,7 @@ theorem exists_planeCurveData_deg_two_of_isGorenstein [IsCurve k f] [IsProper f]
   rw [hgenus] at hωdeg
   let := tensorPower_isInvertible X.presheaf X.ringCatSheaf.property
     (Stacks.Duality.dualizingSheafOverField f) (-1)
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   refine exists_planeCurveData_deg_two_of_invertibleCurveDegree_eq_two f hdim hgenus
     (tensorPower X.presheaf X.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField f) (-1)) ?_

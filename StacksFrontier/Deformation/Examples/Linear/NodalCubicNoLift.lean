@@ -158,7 +158,7 @@ theorem not_flat_lift_of_reduction {M' : Type u} [AddCommGroup M'] [Module PBase
     obtain ⟨n, hn⟩ := isNilpotent_ker_redA
     refine ⟨n, le_antisymm ?_ bot_le⟩
     calc (LinearMap.ker ψ : Ideal ABase) ^ n ≤ (RingHom.ker redA) ^ n :=
-          pow_le_pow_left' hJle n
+          pow_le_pow_left hJle n
       _ = ⊥ := hn
   have hflatq : Module.Flat ABase (ABase ⧸ (LinearMap.ker ψ : Ideal ABase)) :=
     Module.Flat.of_linearEquiv (ψ.quotKerEquivOfSurjective hψsurj)

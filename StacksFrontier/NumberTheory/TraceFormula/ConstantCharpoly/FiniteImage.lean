@@ -203,7 +203,7 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
       f i j k (ρ (g * h)).val = f i j k (ρ g).val + f i j k (ρ h).val := by
     intro g hg h hh i j hij k
     apply IsFractionRing.injective (PowerSeries (ZMod ℓ)) F
-    rw [map_add, hfL', hfL', hfL', hadd g hg h hh i j hij, map_add, Finsupp.add_apply, mul_add]
+    rw [map_add, hfL', hfL', hfL', hadd g hg h hh i j hij, map_add, add_apply, mul_add]
   have hχ : ∀ i j, d j - d i = s → ∀ k (m : ℕ),
       ∃ χ : {χ : H →* Multiplicative (ZMod ℓ) // Continuous χ}, ∀ g : H,
         Multiplicative.toAdd (χ.val g) = PowerSeries.coeff m (f i j k (ρ g).val) := by

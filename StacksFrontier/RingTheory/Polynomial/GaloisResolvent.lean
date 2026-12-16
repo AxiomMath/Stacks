@@ -537,9 +537,9 @@ theorem exists_resolventDisc_ne_zero {A : Type*} [CommRing A] [IsDomain A] (f : 
     refine ⟨fun h0 => ?_, ?_⟩
     · have := congrArg (fun p : MvPolynomial (Fin m) L => p.coeff (Finsupp.single i 1)) h0
       simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X,
-        AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Finsupp.single_left_inj one_ne_zero,
+        AddMonoidAlgebra.coeff_zero, zero_apply, Finsupp.single_left_inj one_ne_zero,
         mul_ite, mul_one, mul_zero,
-        Finset.sum_ite_eq', Finset.mem_univ, ite_true] at this
+        Finset.sum_ite_eq, Finset.mem_univ, ite_true] at this
       exact hi (hbinj (sub_eq_zero.mp this))
     · refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun j _ => ?_)
       refine (MvPolynomial.totalDegree_mul _ _).trans ?_

@@ -12,7 +12,7 @@ with its ring structure forgotten.  This file records how that reading interacts
 ways a comparison is built out of others:
 
 * composing two comparisons along a composite functor of sites
-  (`SheafOfModules.comparisonComp`);
+  (`SheafOfModules.pushforwardCompHom`);
 * transporting a comparison along a natural isomorphism of the functor of sites
   (`SheafOfModules.pushforwardCongr₂`).
 
@@ -22,7 +22,7 @@ on the structure sheaves.
 
 ## Main results
 
-* `SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp`: the unit morphism of a
+* `SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp`: the unit morphism of a
   composite comparison is the unit morphism of the first factor followed by the direct image of
   the unit morphism of the second.
 * `SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr₂_hom_app`: the
@@ -36,8 +36,8 @@ is a hypothesis of `SheafOfModules.pushforwardCongr₂` rather than an equation
 between terms already in the goal.  The reason is that each of the three constructions involved
 acts on the sections over an object of the site by a map which is already determined by the
 component of the comparison there: `unitToPushforwardObjUnit` by the component itself,
-`comparisonComp` because the direct image of a morphism of sheaves of rings along a continuous
-functor is restriction of its components,
+`SheafOfModules.pushforwardCompHom` because its component at an object is the component of the
+first comparison followed by that of the second at the image of the object,
 `SheafOfModules.pushforwardComp` because it is `CategoryTheory.Iso.refl`, and the
 two factors of `pushforwardCongr₂` because both are induced by congruence of restriction of
 scalars.  No extensionality is therefore needed, and none is used: the statements are recorded
@@ -64,12 +64,12 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- **The unit morphism of a composite comparison factors as the composite of the two unit
 morphisms.**  For comparisons `φ : R ⟶ F_*R'` and `ψ : R' ⟶ G_*R''` of sheaves of rings along
 two continuous functors of sites, the morphism `𝒪 ⟶ (F ⋙ G)_*𝒪''` of modules attached to
-`SheafOfModules.comparisonComp φ ψ` is the morphism attached to `φ` followed by
+`SheafOfModules.pushforwardCompHom φ ψ` is the morphism attached to `φ` followed by
 the direct image along `φ` of the morphism attached to `ψ`. -/
-theorem unitToPushforwardObjUnit_comparisonComp_eq_comp
+theorem unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
-    unitToPushforwardObjUnit (comparisonComp φ ψ) =
+    unitToPushforwardObjUnit (pushforwardCompHom φ ψ) =
       unitToPushforwardObjUnit φ ≫ (pushforward.{u} φ).map (unitToPushforwardObjUnit ψ) :=
   rfl
 

@@ -49,6 +49,7 @@ def endDegree (f : A ⟶ A) : ℕ := by
   exact if h : IsDominant f.left then
     haveI := h
     haveI := isProper_left_of_isAbelianVariety A f
+    haveI := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
     degreeOver f.left
   else 0
 
@@ -64,6 +65,7 @@ theorem endDegree_mul_selfIntersectionNumber (f : A ⟶ A) (N : A.left.Modules)
   classical
   have hdim := topologicalKrullDim_eq_abelianVarietyDimension A
   have := isProper_left_of_isAbelianVariety A f
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   by_cases h : IsDominant f.left
   · rw [endDegree, dite_eq_left h]
     exact (selfIntersectionNumber_pullback_of_isDominant k A.hom A.hom f.left (Over.w f) _ hdim
@@ -154,6 +156,7 @@ theorem endDegree_zpow_id (n : ℤ) (hn : n ≠ 0) :
   classical
   have hcube := hasTheoremOfTheCube k A
   have := isFinite_zpow_id_left A hcube n hn
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have : Surjective ((𝟙 A : A ⟶ A) ^ n).left :=
     have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
     have := isLocallyNoetherian_left A

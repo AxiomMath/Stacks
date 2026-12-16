@@ -3,7 +3,6 @@ module
 public import StacksFrontier.AlgebraicGeometry.Stacks.Quasicoherent.SmallEtaleAssociatedModuleBaseChange
 public import StacksFrontier.AlgebraicGeometry.Descent.AssociatedModule.SmallEtaleMorphismBaseChangeComposition
 public import StacksFrontier.AlgebraicGeometry.Stacks.Quasicoherent.SmallEtaleModuleComparisonComposition
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
 public import StacksFrontier.CategoryTheory.Adjunction.UniqueComp
 
 /-!
@@ -36,7 +35,7 @@ composition laws of the pushforwards.
 * `SheafOfModules.conjugateEquiv_pullbackSquareIso_inv`: the conjugate of
   `SheafOfModules.pullbackSquareIso` is the comparison of the two composite pushforwards of the
   square.
-* `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp`: the composition law
+* `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_pushforwardCompHom`: the composition law
   for the structure maps of the morphisms of ringed small étale sites, as an equality of
   morphisms of sheaves of rings.
 * `AlgebraicGeometry.SmallEtale.conjugateEquiv_smallEtalePullbackCompIso_inv` and
@@ -123,9 +122,9 @@ pullbacks is conjugate to the comparison of the two composite pushforwards that 
 supplies: pushforward of a composite, reindexed along the isomorphism `e` of the two composite
 continuous functors, and pushforward of the other composite backwards. -/
 public theorem conjugateEquiv_pullbackSquareIso_inv (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+    (he : pushforwardCompHom φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) :
+      pushforwardCompHom φa φb) :
     conjugateEquiv
         ((pullbackPushforwardAdjunction.{v} φa).comp (pullbackPushforwardAdjunction.{v} φb))
         ((pullbackPushforwardAdjunction.{v} φc).comp (pullbackPushforwardAdjunction.{v} φd))
@@ -157,13 +156,13 @@ morphism of sheaves of rings: pulling global functions back along the base-chang
 `b` and then along that of `a` is pulling them back along the projection of `b ∘ a`, read
 through the identification of the two successive base changes with the base change along the
 composite. -/
-public theorem smallEtaleStructureMapRing_comparisonComp :
+public theorem smallEtaleStructureMapRing_pushforwardCompHom :
     smallEtaleStructureMapRing B (a ≫ b) ≫
         (Functor.sheafPushforwardContinuousNatTrans
             (smallEtaleBaseChange_factoredCompIso B X Y Z a b (a ≫ b) rfl).hom RingCat.{u}
             (topology B Z.obj Z.property) (topology B X.obj X.property)).app
           (structureSheaf B X.obj X.property) =
-      SheafOfModules.comparisonComp (smallEtaleStructureMapRing B b)
+      SheafOfModules.pushforwardCompHom (smallEtaleStructureMapRing B b)
         (smallEtaleStructureMapRing B a) := by
   apply ObjectProperty.hom_ext
   exact NatTrans.ext (funext fun W ↦ ConcreteCategory.hom_ext _ _ fun r ↦
@@ -176,7 +175,8 @@ public noncomputable abbrev smallEtaleStructureMapRingComp :
       ((smallEtaleBaseChange B b ⋙ smallEtaleBaseChange B a).sheafPushforwardContinuous
         RingCat.{u} (topology B Z.obj Z.property) (topology B X.obj X.property)).obj
           (structureSheaf B X.obj X.property) :=
-  SheafOfModules.comparisonComp (smallEtaleStructureMapRing B b) (smallEtaleStructureMapRing B a)
+  SheafOfModules.pushforwardCompHom (smallEtaleStructureMapRing B b)
+    (smallEtaleStructureMapRing B a)
 
 /-- The pushforwards of sheaves of modules along the morphisms of ringed small étale sites
 compose: the pushforward along `ε_{b ∘ a}` is the pushforward along the composite structure map,
@@ -187,7 +187,7 @@ public noncomputable abbrev smallEtalePushforwardCompIso :
       SheafOfModules.pushforward.{u} (smallEtaleStructureMapRingComp B a b) :=
   SheafOfModules.pushforwardCongr₂.{u} _
     (smallEtaleBaseChange_factoredCompIso B X Y Z a b (a ≫ b) rfl)
-    (smallEtaleStructureMapRing_comparisonComp B a b)
+    (smallEtaleStructureMapRing_pushforwardCompHom B a b)
 
 /-- The pullbacks of sheaves of modules along the morphisms of ringed small étale sites compose:
 for `a : X ⟶ Y` and `b : Y ⟶ Z` of a big étale site, pulling a sheaf of modules on the small
@@ -250,10 +250,8 @@ public noncomputable abbrev smallEtaleStructureComparisonComp :
       (smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p ψ) ⋙
           smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).op ⋙
         (SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x)).obj :=
-  smallEtaleStructureComparison B E h S hS p hp ψ τ hτ ≫
-    Functor.whiskerLeft
-      (smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p ψ)).op
-      (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
+  PresheafOfModules.pushforwardCompHom (smallEtaleStructureComparison B E h S hS p hp ψ τ hτ)
+    (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
 
 /-- The pushforward of presheaves of modules along the map `a_{small}^♯` has a left adjoint. -/
 public instance presheafPushforward_smallEtaleStructureComparison_isRightAdjoint :
@@ -268,8 +266,7 @@ changes with the base change along the composite, is the map below `ψ` followed
 `φ`. -/
 public theorem smallEtaleStructureComparison_whiskerRight_comp :
     smallEtaleStructureComparison B E h S hS p hp (φ ≫ ψ) τ hτ ≫
-        Functor.whiskerRight
-          (NatIso.op (smallEtaleBaseChangeCompIso B E h S hS p φ ψ).symm).inv
+        Functor.whiskerRight (NatTrans.op (smallEtaleBaseChangeCompIso B E h S hS p φ ψ).hom)
           (SmallEtale.structureSheaf E (p.obj x).left.obj
             (contains_base B E h S hS p x)).obj =
       smallEtaleStructureComparisonComp B E h S hS p hp τ hτ φ ψ :=
@@ -285,8 +282,7 @@ public noncomputable def smallEtalePushforwardComparisonCompIso :
         (smallEtaleStructureComparison B E h S hS p hp (φ ≫ ψ) τ hτ) ≅
       PresheafOfModules.pushforward.{u}
         (smallEtaleStructureComparisonComp B E h S hS p hp τ hτ φ ψ) :=
-  Stacks.PresheafOfModules.pushforwardIsoOfIndexIso.{u}
-    (smallEtaleBaseChangeCompIso B E h S hS p φ ψ).symm
+  PresheafOfModules.pushforwardCongr₂.{u} _ (smallEtaleBaseChangeCompIso B E h S hS p φ ψ)
     (smallEtaleStructureComparison_whiskerRight_comp B E h S hS p hp τ hτ φ ψ)
 
 /-- The pullbacks of presheaves of modules along the maps `a_{small}^♯` compose: for arrows

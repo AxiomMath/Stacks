@@ -230,7 +230,7 @@ private theorem exists_pointsOver_comp_eq_twisted {E E₁ Ω : Type*} [Field E] 
       congrArg (fun F : E →+* Ω => F c) φ.property) inferInstance
   refine ⟨φ₁, hφ₁, fun z => ?_⟩
   let ψa : PointsOver B₁ ι₁ := ⟨φ₁.val.comp (σ₁B : B₁ →+* B₁), RingHom.ext fun c => by
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hσ₁BE]
+    simp only [RingHom.comp_apply, RingHom.coe_coe, hσ₁BE]
     exact congrArg (fun F : E₁ →+* Ω => F c) φ₁.property⟩
   let ψb : PointsOver B₁ ι₁ := ⟨(iterateFrobenius Ω pr (m + m)).comp φ₁.val,
     RingHom.ext fun c => by
@@ -239,17 +239,17 @@ private theorem exists_pointsOver_comp_eq_twisted {E E₁ Ω : Type*} [Field E] 
       rw [h1, iterateFrobenius_def, ← map_pow, pow_add, ← hQ, hQE₁]⟩
   have hab : ψa = ψb := huniq ψa ψb (by
       ext b
-      simp only [ψa, ψb, RingHom.comp_apply, RingEquiv.coe_toRingHom, hσ₁BB,
+      simp only [ψa, ψb, RingHom.comp_apply, RingHom.coe_coe, hσ₁BB,
         iterateFrobenius_def]
       rw [← RingHom.comp_apply, hφ₁, ← RingHom.comp_apply, hφ₁, pow_add, ← hQ]
       exact hφ b) (by
       refine hRQ.subset ?_
       rintro _ ⟨b, rfl⟩
-      simp only [ψa, RingHom.comp_apply, RingEquiv.coe_toRingHom, hσ₁BB]
+      simp only [ψa, RingHom.comp_apply, RingHom.coe_coe, hσ₁BB]
       rw [← RingHom.comp_apply, hφ₁]
       exact hvals _)
   have := congrArg (fun ψ : PointsOver B₁ ι₁ => ψ.val z) hab
-  simp only [ψa, ψb, RingHom.comp_apply, RingEquiv.coe_toRingHom, iterateFrobenius_def,
+  simp only [ψa, ψb, RingHom.comp_apply, RingHom.coe_coe, iterateFrobenius_def,
     pow_add, ← hQ] at this
   exact this
 

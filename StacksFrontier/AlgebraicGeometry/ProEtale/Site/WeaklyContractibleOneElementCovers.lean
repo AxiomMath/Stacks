@@ -362,7 +362,7 @@ theorem exists_affine_weaklyContractible_weaklyEtale_singleton_covering (U : B.S
     exact ⟨⟨W, j⟩, y, hy⟩
   obtain ⟨W, p, e, hcov, hWwc, hpwe⟩ :=
     exists_singleton_cover_of_family B U (fun i : I ↦ V (a i)) (fun i ↦ f (a i))
-      (Cardinal.mk_lt_aleph0.le.trans
+      ((Cardinal.mk_lt_aleph0 _).le.trans
         (U.obj.aleph0_le_size.trans (self_le_proetaleBound _)))
       (fun i ↦ hsize (a i)) (fun i ↦ hwe (a i)) hsurj
       hE₀qc (fun i ↦ hwc (a i))

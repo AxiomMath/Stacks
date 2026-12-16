@@ -510,14 +510,6 @@ theorem coordinateSubspaceEmbedding_isClosedImmersion (S : Scheme.{u}) (m n : �
     infer_instance
   exact IsClosedImmersion.of_comp _ p
 
-/-- Transporting a stalk map along an equality of points. -/
-private lemma stalkMap_stalkCongr {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {x x' : X} (h : x = x') :
-    f.stalkMap x ≫ (X.presheaf.stalkCongr (.of_eq h)).hom =
-      (Y.presheaf.stalkCongr (.of_eq (congrArg f h))).hom ≫ f.stalkMap x' := by
-  subst x'
-  simp
-
 /-- **The kernel of a stalk map is contained in the kernel of any local-ring-valued point that
 factors through the morphism.** If `i : X ⟶ Y` is injective on points and the local-ring-valued
 point `φ : 𝒪_{Y, i x} ⟶ R` has its associated morphism `Spec R ⟶ Y` factoring through `i`, then
@@ -552,7 +544,7 @@ private lemma ker_stalkMap_le_ker_of_specTo
       i.stalkMap (q (IsLocalRing.closedPoint R)) =
       i.stalkMap x ≫ (X.presheaf.stalkCongr (.of_eq hx)).hom := by
     simpa only [TopCat.Presheaf.stalkCongr_inv, TopCat.Presheaf.stalkCongr_hom] using
-      (stalkMap_stalkCongr i hx).symm
+      (Scheme.Hom.stalkMap_congr_point i x _ hx).symm
   have hc2 : φ = i.stalkMap x ≫ ((X.presheaf.stalkCongr (.of_eq hx)).hom ≫
       Scheme.stalkClosedPointTo q) :=
     hc.trans (((Category.assoc _ _ _).symm.trans
@@ -643,14 +635,6 @@ private lemma coordinateSubspaceEmbedding_ker_stalkMap (S : Scheme.{u}) (m n : �
 
 /-! ### Flatness of the chart -/
 
-/-- A stalk map transported along an equality of morphisms. -/
-private lemma stalkMap_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y}
-    (h : f = g) (x : X) :
-    f.stalkMap x = (Y.presheaf.stalkCongr (.of_eq (congrArg (fun k => k x) h))).hom ≫
-      g.stalkMap x := by
-  subst g
-  simp
-
 /-- A commutative square of schemes induces a commutative square of local rings. -/
 private lemma stalkMap_square
     {V U B A : Scheme.{u}} {i : V ⟶ U} {q : V ⟶ B} {π : U ⟶ A} {j : B ⟶ A}
@@ -659,7 +643,7 @@ private lemma stalkMap_square
       j.stalkMap (q v) ≫ q.stalkMap v := by
   have ht : (q ≫ j).stalkMap v =
       (A.presheaf.stalkCongr (.of_eq he)).hom ≫ (i ≫ π).stalkMap v :=
-    stalkMap_congr_hom h.symm v
+    Scheme.Hom.stalkMap_congr_hom _ _ h.symm v
   rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at ht
   exact ht.symm
 

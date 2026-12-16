@@ -135,7 +135,7 @@ theorem finitePresentation_of_finitePresentation_localization_away
   have hfp' : f'.FinitePresentation := by
     apply RingHom.finitePresentation_ofLocalizationSpanTarget f'
         (eSr.symm '' (Set.range g))
-    · rw [← Ideal.map_span, hg, Ideal.map_top]
+    · rw [← RingHom.coe_coe eSr.symm, ← Ideal.map_span, hg, Ideal.map_top]
     · rintro r
       obtain ⟨x, ⟨i, rfl⟩, hx⟩ := r.property
       set rr : ULift.{max u_1 u_2} S := (r : ULift.{max u_1 u_2} S)
@@ -151,7 +151,7 @@ theorem finitePresentation_of_finitePresentation_localization_away
       convert hT using 1
       ext y
       simp only [RingHom.coe_comp, Function.comp_apply, hf', RingEquiv.symm_symm,
-        RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+        RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       rw [IsScalarTower.algebraMap_apply R S (Localization.Away (g i)),
         IsLocalization.ringEquivOfRingEquiv_eq hmap]
   have hT := fp_transfer f' eRr eSr hfp'

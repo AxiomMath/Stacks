@@ -251,9 +251,12 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [Functor.IsContinuous F J K] [Functor.IsContinuous G K J] (adj : F ⊣ G)
   (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
   (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj S)
-  (H₁ : Functor.whiskerRight (NatTrans.op adj.counit) R.obj = ψ.hom ≫ G.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ F.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op adj.unit) S.obj = 𝟙 S.obj)
+  (H₁ : haveI := Functor.isContinuous_comp G F K J K
+    pushforwardIdHom R ≫ (Functor.sheafPushforwardContinuousNatTrans adj.counit _ _ _).app R =
+      pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp F G J K J
+    pushforwardCompHom φ ψ ≫ (Functor.sheafPushforwardContinuousNatTrans adj.unit _ _ _).app S =
+      pushforwardIdHom S)
 
 /-- **The counit of the adjoint pushforwards is an isomorphism when the unit of the adjunction of
 sites is.** -/
@@ -278,10 +281,14 @@ variable {D : Type u₂} [Category.{v₂} D] {K : GrothendieckTopology D} {R : S
   (adj : ∀ k, F k ⊣ G k)
   (φ : ∀ k, S k ⟶ ((F k).sheafPushforwardContinuous RingCat.{u} (J k) K).obj R)
   (ψ : ∀ k, R ⟶ ((G k).sheafPushforwardContinuous RingCat.{u} K (J k)).obj (S k))
-  (H₁ : ∀ k, Functor.whiskerRight (NatTrans.op (adj k).counit) R.obj =
-    (ψ k).hom ≫ (G k).op.whiskerLeft (φ k).hom)
-  (H₂ : ∀ k, (φ k).hom ≫ (F k).op.whiskerLeft (ψ k).hom ≫
-    Functor.whiskerRight (NatTrans.op (adj k).unit) (S k).obj = 𝟙 (S k).obj)
+  (H₁ : ∀ k, haveI := Functor.isContinuous_comp (G k) (F k) K (J k) K
+    pushforwardIdHom R ≫
+        (Functor.sheafPushforwardContinuousNatTrans (adj k).counit _ _ _).app R =
+      pushforwardCompHom (ψ k) (φ k))
+  (H₂ : ∀ k, haveI := Functor.isContinuous_comp (F k) (G k) (J k) K (J k)
+    pushforwardCompHom (φ k) (ψ k) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (adj k).unit _ _ _).app (S k) =
+      pushforwardIdHom (S k))
 
 /-- **A sheaf of modules is the product of its restrictions to the pieces of a disjoint
 decomposition.** Let `F k ⊣ G k` be adjunctions of sites such that, for every `U`, the counits
@@ -402,7 +409,8 @@ theorem isEquivalence_pi'_etaleModulePullback [∀ k, Mono (j k).hom]
       (fun k => etaleRestrictionSharp B S hS (j k) (hj k))
       (fun k => smallBaseChangeSharp B S hS (j k) (hrep k))
       (fun k => smallBaseChangeSharp_counit B S hS (j k) (hj k) (hrep k))
-      (fun k => smallBaseChangeSharp_unit B S hS (j k) (hj k) (hrep k)) M hcov
+      (fun k => smallBaseChangeSharp_unit B S hS (j k) (hj k) (hrep k))
+      M hcov
       (fun U k => mono_smallEtalePostcompBaseChangeAdjunction_counit_app B S hS _ _ _ U)
       (fun U i k hik Z gi gk _ => SmallEtale.bot_mem_topology B S hS V.obj Z
         (hdisj i k hik Z.obj.left (yoneda.map gi.hom.left ≫

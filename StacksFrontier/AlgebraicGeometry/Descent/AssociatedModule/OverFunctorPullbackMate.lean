@@ -96,7 +96,7 @@ public theorem overPushforwardOverAdj_unit_pushforward
     (pushforward.{v} φ).map ((overPushforwardOverAdj.{v} (F.obj X)).unit.app Z) ≫
         (pushforwardComp.{v} φ (pushforwardOver (F.obj X)) ≪≫
           pushforwardCongr₂.{v} _ e
-            (comparisonComp_overComparison φ X e hleft) ≪≫
+            (pushforwardCompHom_overComparison φ X e hleft) ≪≫
           (pushforwardComp.{v} (pushforwardOver X) (overComparison φ X)).symm).hom.app
           ((overFunctor.{v} R' (F.obj X)).obj Z) =
       (overPushforwardOverAdj.{v} X).unit.app ((pushforward.{v} φ).obj Z) := by
@@ -104,7 +104,7 @@ public theorem overPushforwardOverAdj_unit_pushforward
   have hL : (((pushforward.{v} φ).map ((overPushforwardOverAdj.{v} (F.obj X)).unit.app Z) ≫
       (pushforwardComp.{v} φ (pushforwardOver (F.obj X)) ≪≫
         pushforwardCongr₂.{v} _ e
-          (comparisonComp_overComparison φ X e hleft) ≪≫
+          (pushforwardCompHom_overComparison φ X e hleft) ≪≫
         (pushforwardComp.{v} (pushforwardOver X) (overComparison φ X)).symm).hom.app
         ((overFunctor.{v} R' (F.obj X)).obj Z)).val.app V) z =
       Z.val.map ((e.hom.app V.unop).left).op
@@ -140,11 +140,11 @@ public theorem homEquiv_overFunctorPullbackIso_hom_app
           ((pullbackPushforwardOverIso.{v} (R := R) X).inv.app M) ≫
         (pullbackSquareIso.{v} (pushforwardOver X) (overComparison φ X) φ
             (pushforwardOver (F.obj X)) e
-            (comparisonComp_overComparison φ X e hleft)).hom.app M ≫
+            (pushforwardCompHom_overComparison φ X e hleft)).hom.app M ≫
           (pullbackPushforwardOverIso.{v} (R := R') (F.obj X)).hom.app
             ((pullback.{v} φ).obj M) := rfl
   set α := pushforwardComp.{v} φ (pushforwardOver (F.obj X)) ≪≫
-    pushforwardCongr₂.{v} _ e (comparisonComp_overComparison φ X e hleft) ≪≫
+    pushforwardCongr₂.{v} _ e (pushforwardCompHom_overComparison φ X e hleft) ≪≫
     (pushforwardComp.{v} (pushforwardOver X) (overComparison φ X)).symm
   set A := ((pullbackPushforwardAdjunction.{v} φ).comp
     (pullbackPushforwardAdjunction.{v} (pushforwardOver (F.obj X)))).ofNatIsoRight α
@@ -161,7 +161,7 @@ public theorem homEquiv_overFunctorPullbackIso_hom_app
       (pullbackPushforwardAdjunction.{v} (pushforwardOver X)) M
   rw [h1]
   have hpsi : (pullbackSquareIso.{v} (pushforwardOver X) (overComparison φ X) φ
-        (pushforwardOver (F.obj X)) e (comparisonComp_overComparison φ X e hleft)).hom.app M =
+        (pushforwardOver (F.obj X)) e (pushforwardCompHom_overComparison φ X e hleft)).hom.app M =
       (Adjunction.leftAdjointUniq B A).hom.app M := rfl
   have hkey : ((pullbackPushforwardAdjunction.{v} (pushforwardOver X)).homEquiv _ _)
         (((pullbackPushforwardAdjunction.{v} (overComparison φ X)).homEquiv _ _)

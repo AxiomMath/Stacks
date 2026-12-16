@@ -171,9 +171,7 @@ theorem h0RootsOfUnityAddEquiv_rootsOfUnityPullbackMap
   have key := rootsOfUnityι_comparison_unit.{u, v} π n (Sheaf.H.equiv₀ _ (isTerminalEtaleMkId Y) x)
   refine ofUnit_injective.{u, v} (X := X) (U := Scheme.Etale.mk (𝟙 X))
     ((rootsOfUnityι_app_eq_ofUnit.{u, v} X n _ _).symm.trans ((congrArg _ ?_).trans key))
-  rw [rootsOfUnityPullbackMap_apply]
-  erw [← Sheaf.H.equiv₀_naturality]
-  rw [hres]
+  rw [AddEquiv.toFun_eq_coe, rootsOfUnityPullbackMap_apply, ← Sheaf.H.equiv₀_naturality, hres]
 
 end Pullback
 

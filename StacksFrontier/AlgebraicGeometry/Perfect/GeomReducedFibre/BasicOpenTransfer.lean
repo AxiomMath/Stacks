@@ -71,8 +71,8 @@ theorem of_algebraMap_localizationAway_tensor (hP : RingHom.RespectsIso @P) {R A
     apply IsLocalization.ringHom_ext (Submonoid.powers h)
     rw [hχ]
     ext r
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, e,
-      RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv, T]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, e, RingEquiv.trans_apply,
+      AlgEquiv.coe_toRingEquiv, T]
     rw [AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply R (Localization.Away h),
       IsScalarTower.algebraMap_apply R A (Localization M), IsLocalization.ringEquivOfRingEquiv_eq]
     rfl

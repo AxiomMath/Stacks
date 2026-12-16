@@ -150,7 +150,7 @@ instance pinchedPlaneToBase_quasiCompact : QuasiCompact (pinchedPlaneToBase k) :
   quasiCompact_of_compactSpace _
 
 /-- **The pinched plane is a variety.** -/
-theorem pinchedPlane_isVariety : IsVariety k (pinchedPlaneToBase k) := IsVariety.mk
+theorem pinchedPlane_isVariety : IsVariety k (pinchedPlaneToBase k) := IsVariety.mk inferInstance
 
 /-- The pinched plane is Noetherian, being quasi-compact and of
 finite type over a field. -/
@@ -368,8 +368,8 @@ theorem T_one_sub_one_ne_zero :
     (LaurentPolynomial.T 1 : LaurentPolynomial k) - 1 ≠ 0 := by
   intro h
   have hc := congrArg (fun z : LaurentPolynomial k => z.coeff 1) h
-  simp only [AddMonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply,
-    LaurentPolynomial.T_apply, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  simp only [AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply,
+    LaurentPolynomial.T_apply, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
     Pi.zero_apply] at hc
   rw [← LaurentPolynomial.T_zero, LaurentPolynomial.T_apply] at hc
   norm_num at hc

@@ -59,7 +59,7 @@ theorem isIso_derivedBaseChangeComp_of_chartwise (sq : IsPullback g' f' f g)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj K').IsQuasicoherent)
     (hp : ∀ (ch : BaseChangeChart f g f' g') (y : Spec ch.A') (n : ℤ),
       IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d)
-        (Spec.map ch.c) (isPullback_specMap ch.isPushout).w
+        (Spec.map ch.c) (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w
         ((derivedPullback ch.incU.toLRSHom.toShHom).obj K)
         ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K')
         (Stacks.Cohomology.BaseChangeCover.pullDatum (Spec.map ch.c).toLRSHom.toShHom

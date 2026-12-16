@@ -124,13 +124,13 @@ theorem laumonDegenerationFamilyInput_of_noPunctualSections
     rcases eq_or_ne n₀ 1 with rfl | h1
     · rwa [pow_one]
     · intro h0
-      simpa [Polynomial.coeff_X, Polynomial.coeff_C_mul, Ne.symm h1] using
+      simpa [Polynomial.coeff_X, Polynomial.coeff_C_mul, h1] using
         congrArg (fun q : Polynomial k' => q.coeff n₀) h0
   obtain ⟨n', -, hn'⟩ := FiniteField.card k' p
   have hcard' : Fintype.card k' = p ^ (n' : ℕ) := hn'
   -- the plane, the line and a geometric point of the plane over `x̄`
   have hk'lt : Cardinal.mk k' < B.cutoff :=
-    (Cardinal.lt_aleph0_of_finite k').trans B.aleph0_lt_cutoff
+    (Cardinal.mk_lt_aleph0 k').trans B.aleph0_lt_cutoff
   have hsize (R : Type u) [CommRing R] (h : Cardinal.mk R < B.cutoff) :
       schemeSizeBelow B.cutoff (Spec (.of (Polynomial R))) :=
     (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2

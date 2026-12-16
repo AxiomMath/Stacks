@@ -133,7 +133,8 @@ omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 theorem map_algebraMap_self_kerIdeal {T : BigFppfOver B S hS}
     [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T') :
     (kerIdeal i).map (algebraMap (ringOf B S hS T') (ringOf B S hS T')) =
-      RingHom.ker (Algebra.ofId (ringOf B S hS T') (sectionsAlg T i).obj) := by
+      RingHom.ker (Algebra.ofId (ringOf B S hS T') (sectionsAlg T i).obj :
+        ringOf B S hS T' →+* (sectionsAlg T i).obj) := by
   rw [Algebra.algebraMap_self, Ideal.map_id]
   rfl
 

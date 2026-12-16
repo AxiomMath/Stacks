@@ -57,7 +57,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- **Characteristic polynomials are invariant under an equivariant isomorphism.** -/
 theorem charpoly_eq_of_comm_iso {ℓ : ℕ} [Fact ℓ.Prime] {M N : ModuleCat.{u + 1} ℚ_[ℓ]}

@@ -56,6 +56,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec
 /-- The divisor sequence of Stacks 03RI on a smooth curve, as a short complex of abelian sheaves
 on the small étale site at the coefficient universe `u + 1`. -/
 abbrev divisorSequence : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+  haveI := (‹IsCurve k g›).toIsVariety.toIsIntegral
   ShortComplex.mk
     (multiplicativeDirectImageComparison.{u, u + 1} (genericPointInclusion X))
     (divisorSequenceSecondMapOfCurve.{u, u + 1} g)

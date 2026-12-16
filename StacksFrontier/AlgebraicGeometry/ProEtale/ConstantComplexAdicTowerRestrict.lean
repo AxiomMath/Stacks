@@ -194,11 +194,11 @@ theorem bijective_adicQuotientRestrictScalarsHom_algebraMap (hI : I.FG) (j : ℕ
         Ideal.Quotient.mk (I ^ j) r = AdicCompletion.evalₐ I j a := by
     intro r a
     have hker := AdicCompletion.ker_evalₐ I hI j
-    have hmem := RingHom.mem_ker (f := (AdicCompletion.evalₐ I j).toRingHom)
+    have hmem := RingHom.mem_ker
+      (f := (AdicCompletion.evalₐ I j : AdicCompletion I Λ →+* Λ ⧸ I ^ j))
       (r := algebraMap Λ (AdicCompletion I Λ) r - a)
     rw [hker] at hmem
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, AlgHom.commutes,
-      sub_eq_zero] at hmem
+    simp only [RingHom.coe_coe, map_sub, AlgHom.commutes, sub_eq_zero] at hmem
     simpa using hmem
   constructor
   · rw [injective_iff_map_eq_zero]

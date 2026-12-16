@@ -40,10 +40,11 @@ theorem bijective_eval₂_of_coeff (π : ℤ → Q →+ R)
     intro p n
     induction p using LaurentPolynomial.induction_on' with
     | add p q hp hq =>
-      rw [map_add, map_add, hp, hq, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      rw [map_add, map_add, hp, hq, AddMonoidAlgebra.coeff_add, add_apply]
     | C_mul_T m a =>
       rw [eval₂_C_mul_T, hπ, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
         Finsupp.single_apply]
+      exact if_congr eq_comm rfl rfl
   refine ⟨fun p q hpq => LaurentPolynomial.ext fun n => ?_, fun q => ?_⟩
   · rw [← hcoeff p n, ← hcoeff q n, hpq]
   · induction hgen q using AddSubmonoid.closure_induction with

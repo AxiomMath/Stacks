@@ -34,7 +34,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
@@ -61,7 +61,7 @@ end CategoryTheory.Abelian.Ext
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 

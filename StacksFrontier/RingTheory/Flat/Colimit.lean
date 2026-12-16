@@ -179,14 +179,14 @@ theorem exists_saturated_step (hB : Module.Flat A B) (C : Subalgebra A B)
           rw [Cardinal.mk_arrow]; simp
         rw [e]
         calc (Cardinal.mk A) ^ (l : ℕ) ≤ (kappa A) ^ (l : ℕ) :=
-              pow_le_pow_left' card_le_kappa l
+              pow_le_pow_left card_le_kappa l
           _ ≤ kappa A := Cardinal.power_nat_le aleph0_le_kappa
       have hC' : Cardinal.mk (Fin l → C) ≤ kappa A := by
         have e : Cardinal.mk (Fin l → C) = (Cardinal.mk C) ^ (l : ℕ) := by
           rw [Cardinal.mk_arrow]; simp
         rw [e]
         calc (Cardinal.mk C) ^ (l : ℕ) ≤ (kappa A) ^ (l : ℕ) :=
-              pow_le_pow_left' hC l
+              pow_le_pow_left hC l
           _ ≤ kappa A := Cardinal.power_nat_le aleph0_le_kappa
       calc Cardinal.lift.{u, u} (Cardinal.mk (Fin l → A)) *
               Cardinal.lift.{u, u} (Cardinal.mk (Fin l → C))

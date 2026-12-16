@@ -220,7 +220,7 @@ private theorem etale_diagonal_complement_bounds
         rw [← Set.mem_compl_iff, ← hU]
         exact (Limits.pullback.snd z q x).property
       exact hcompl (heq ▸ Set.mem_range_self _)
-    have : Finite F := Cardinal.lt_aleph0_iff_finite.mp (hFp.trans_lt Cardinal.natCast_lt_aleph0)
+    have : Finite F := Cardinal.mk_lt_aleph0_iff.mp (hFp.trans_lt Cardinal.natCast_lt_aleph0)
     let : Fintype F := Fintype.ofFinite F
     have hcard : Fintype.card F ≤ n := by
       simpa using hFp

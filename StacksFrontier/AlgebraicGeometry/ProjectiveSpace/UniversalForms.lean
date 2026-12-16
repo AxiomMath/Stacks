@@ -208,12 +208,12 @@ def baseChangeAlgHom : UnivQuot.{u} n M m →ₐ[CoeffRing.{u} n M m] BaseQuot n
     ((Ideal.Quotient.mkₐ (CoeffRing.{u} n M m) (baseIdeal n M m K).toIdeal).comp
       (MvPolynomial.mapAlgHom (Algebra.ofId (CoeffRing.{u} n M m) K))) (by
     intro a ha
-    have hle : (ideal.{u} n M m).toIdeal ≤ RingHom.ker
-        ((Ideal.Quotient.mkₐ (CoeffRing.{u} n M m) (baseIdeal n M m K).toIdeal).comp
+    have hle : (ideal.{u} n M m).toIdeal ≤ RingHom.ker (RingHomClass.toRingHom <|
+        (Ideal.Quotient.mkₐ (CoeffRing.{u} n M m) (baseIdeal n M m K).toIdeal).comp
           (MvPolynomial.mapAlgHom (Algebra.ofId (CoeffRing.{u} n M m) K))) := by
       refine Ideal.span_le.mpr ?_
       rintro _ ⟨j, rfl⟩
-      simp only [SetLike.mem_coe, RingHom.mem_ker]
+      simp only [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe]
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨j, rfl⟩)
     exact hle ha)
 
@@ -246,11 +246,12 @@ def tensorInvAlgHom : BaseQuot n M m K →ₐ[K] K ⊗[CoeffRing.{u} n M m] Univ
     (MvPolynomial.aeval fun i => (1 : K) ⊗ₜ[CoeffRing.{u} n M m]
       univMk.{u} n M m (MvPolynomial.X i)) (by
     intro a ha
-    have hle : (baseIdeal n M m K).toIdeal ≤ RingHom.ker (MvPolynomial.aeval fun i =>
-        (1 : K) ⊗ₜ[CoeffRing.{u} n M m] univMk.{u} n M m (MvPolynomial.X i)) := by
+    have hle : (baseIdeal n M m K).toIdeal ≤ RingHom.ker (RingHomClass.toRingHom <|
+        MvPolynomial.aeval fun i =>
+          (1 : K) ⊗ₜ[CoeffRing.{u} n M m] univMk.{u} n M m (MvPolynomial.X i)) := by
       refine Ideal.span_le.mpr ?_
       rintro _ ⟨j, rfl⟩
-      simp only [SetLike.mem_coe, RingHom.mem_ker]
+      simp only [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe]
       change MvPolynomial.aeval _ (MvPolynomial.map _ (form n M m j)) = 0
       rw [aeval_map_algebraMap, show univMk.{u} n M m (form n M m j) = 0 from
         Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨j, rfl⟩), TensorProduct.tmul_zero]

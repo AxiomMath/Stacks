@@ -73,7 +73,7 @@ theorem exists_flat_quotient_localization
     [IsScalarTower A B C] (hlift : HasFlatAlgebraLift A' A C) :
     ∃ 𝔍 : Ideal Q', Module.Flat A' (Q' ⧸ 𝔍) ∧
       𝔍 ⊔ (RingHom.ker (algebraMap A' A)).map (algebraMap A' Q') =
-        (RingHom.ker π).map (algebraMap P' Q') := by
+        (RingHom.ker (π : P' →+* B)).map (algebraMap P' Q') := by
   classical
   set I := RingHom.ker (algebraMap A' A) with hI
   set T := S.comap π.toRingHom with hT
@@ -99,7 +99,7 @@ theorem exists_flat_quotient_localization
   set ρ : C' →ₐ[A'] C := (eC.restrictScalars A').toAlgHom.comp
     Algebra.TensorProduct.includeRight with hρdef
   have hρψ : ∀ x, ρ (ψ x) = gh x := fun x => hψ x
-  have hρker : RingHom.ker ρ = I.map (algebraMap A' C') :=
+  have hρker : RingHom.ker (ρ : C' →+* C) = I.map (algebraMap A' C') :=
     ker_comp_includeRight C C' hsurjA (eC.restrictScalars A')
   -- `gh` is onto with kernel `(ker π) Q'`
   have hghsurj : Function.Surjective gh := by
@@ -114,7 +114,7 @@ theorem exists_flat_quotient_localization
     rw [IsLocalization.map_mk']
     congr 1
     exact Subtype.ext ht
-  set 𝔧 := RingHom.ker π with h𝔧
+  set 𝔧 := RingHom.ker (π : P' →+* B) with h𝔧
   have hkergh : RingHom.ker gh ≤ 𝔧.map (algebraMap P' Q') := by
     intro x hx
     obtain ⟨⟨p, t⟩, rfl⟩ := IsLocalization.mk'_surjective T x
@@ -143,7 +143,7 @@ theorem exists_flat_quotient_localization
       refine eq_top_iff.mpr fun y _ => ?_
       obtain ⟨x, hx⟩ := hghsurj (ρ y)
       have hmem : y - ψ x ∈ I.map (algebraMap A' C') := by
-        rw [← hρker, RingHom.mem_ker, map_sub, hρψ, hx, sub_self]
+        rw [← hρker, RingHom.mem_ker, RingHom.coe_coe, map_sub, hρψ, hx, sub_self]
       have : y = ψ x + (y - ψ x) := by ring
       rw [this]
       refine Submodule.add_mem _ (Submodule.mem_sup_left ⟨x, rfl⟩) (Submodule.mem_sup_right ?_)
@@ -156,7 +156,7 @@ theorem exists_flat_quotient_localization
   have hmap : I.map (algebraMap A' C') = (I.map (algebraMap A' Q')).map ψ.toRingHom := by
     rw [Ideal.map_map, show ψ.toRingHom.comp (algebraMap A' Q') = algebraMap A' C' from
       RingHom.ext fun a => ψ.commutes a]
-  refine ⟨RingHom.ker ψ, ?_, ?_⟩
+  refine ⟨RingHom.ker (ψ : Q' →+* C'), ?_, ?_⟩
   · exact Module.Flat.of_linearEquiv
       (Ideal.quotientKerAlgEquivOfSurjective (f := ψ) hψsurj).toLinearEquiv
   · apply le_antisymm
@@ -169,7 +169,7 @@ theorem exists_flat_quotient_localization
         exact this
     · intro x hx
       have hψx : ψ x ∈ I.map (algebraMap A' C') := by
-        rw [← hρker, RingHom.mem_ker, hρψ]; exact hkergh' hx
+        rw [← hρker, RingHom.mem_ker, RingHom.coe_coe, hρψ]; exact hkergh' hx
       rw [hmap] at hψx
       obtain ⟨y, hy, hxy⟩ := (Ideal.mem_map_iff_of_surjective ψ.toRingHom hψsurj).mp hψx
       have : x = (x - y) + y := by ring
@@ -210,14 +210,14 @@ theorem hasFlatAlgebraLift_of_hasFlatAlgebraLift_localization_of_syntomic
   set P' := MvPolynomial (Fin n) A'
   set I := RingHom.ker (algebraMap A' A) with hI
   set 𝔭 := b.comap π.toRingHom with h𝔭
-  set 𝔧 := RingHom.ker π with h𝔧
+  set 𝔧 := RingHom.ker (π : P' →+* B) with h𝔧
   set T := S.comap π.toRingHom with hT
   let Q' : Type u := Localization T
   have hI𝔧 : I.map (algebraMap A' P') ≤ 𝔧 := by
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
-    rw [Ideal.mem_comap, h𝔧, RingHom.mem_ker, π.commutes, IsScalarTower.algebraMap_apply A' A B,
-      show algebraMap A' A a = 0 from ha, map_zero]
+    rw [Ideal.mem_comap, h𝔧, RingHom.mem_ker, RingHom.coe_coe, π.commutes,
+      IsScalarTower.algebraMap_apply A' A B, show algebraMap A' A a = 0 from ha, map_zero]
   obtain ⟨n₀, hn₀⟩ := hnilA
   have hn : I ^ (max n₀ 1) = ⊥ :=
     le_bot_iff.mp ((Ideal.pow_le_pow_right (le_max_left _ _)).trans (le_of_eq hn₀))

@@ -48,8 +48,7 @@ theorem MvPolynomial.ker_map_quotientMk_le_nilradical {A : Type*} [CommRing A] {
   rw [mem_nilradical, MvPolynomial.isNilpotent_iff]
   intro i
   refine mem_nilradical.mp (hI (Ideal.Quotient.eq_zero_iff_mem.mp ?_))
-  rw [← MvPolynomial.coeff_map, RingHom.mem_ker.mp hp, AddMonoidAlgebra.coeff_zero,
-    Finsupp.zero_apply]
+  rw [← MvPolynomial.coeff_map, RingHom.mem_ker.mp hp, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 /-- **Reducing the coefficients of a quotient of a polynomial ring.** -/
 def MvPolynomial.quotientMapQuotientMk {A : Type*} [CommRing A] {σ : Type*} (I : Ideal A)
@@ -108,7 +107,8 @@ the ring `Stacks.Bertini.FamilyDivisors.chartDivisorRing` of `H_univ` over a cha
 `Stacks.Bertini.FamilyDivisors.reducedChartDivisorRing` over the reduced chart ring. -/
 def reducedChartDivisorReduction (c : D.Chart) :
     chartDivisorRing c →+* reducedChartDivisorRing c :=
-  (Ideal.quotEquivOfEq (map_span_universalLinearForm_chartEquationIndex c)).toRingHom.comp
+  (RingHomClass.toRingHom
+      (Ideal.quotEquivOfEq (map_span_universalLinearForm_chartEquationIndex c))).comp
     (MvPolynomial.quotientMapQuotientMk _ _)
 
 /-- `reducedChartDivisorReduction` reduces the coefficients of a representative. -/

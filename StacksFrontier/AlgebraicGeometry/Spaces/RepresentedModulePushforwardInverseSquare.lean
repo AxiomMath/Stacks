@@ -107,7 +107,7 @@ Three further heartbeat measurements, each of which cost real time:
   `AlgebraicGeometry.Space.representedSchemeStructureMapRing` has its target spelled through
   `k.left` rather than through `BigFppfOver.toScheme`, so composing *that component* with a
   restriction map of the scheme's structure sheaf is not elaborable at all.  Composing with the
-  whole `SheafOfModules.comparisonComp` instead is, because its type is written in the
+  whole `SheafOfModules.pushforwardCompHom` instead is, because its type is written in the
   `represented…` spelling throughout.
 * In the same proof the last rewrite is a `simp only`, not a `congrArg`: building a `congrArg`
   motive re-elaborates the composition it abstracts over, and that is what costs the budget.
@@ -200,7 +200,7 @@ public theorem pushforwardComp_hom_app_val_app (M : SheafOfModules.{m} R') (A : 
 sections.** -/
 public theorem pushforwardComp_inv_app_val_app (M : SheafOfModules.{m} R') (A : Cᵒᵖ)
     (x : ((SheafOfModules.pushforward.{m}
-        (SheafOfModules.comparisonComp φ ψ)).obj M).val.obj A) :
+        (SheafOfModules.pushforwardCompHom φ ψ)).obj M).val.obj A) :
     ((SheafOfModules.pushforwardComp.{m} φ ψ).inv.app M).val.app A x = x := rfl
 
 end PushforwardComp
@@ -220,9 +220,9 @@ variable {A : Type u₁} [Category.{v₁} A] {B₁ : Type u₂} [Category.{v₂}
   (φ₂ : R ⟶ (F₂.sheafPushforwardContinuous RingCat.{w} J K₂).obj R₂)
   (ψ₂ : R₂ ⟶ (G₂.sheafPushforwardContinuous RingCat.{w} K₂ L).obj R')
   (e : F₁ ⋙ G₁ ≅ F₂ ⋙ G₂)
-  (h : SheafOfModules.comparisonComp φ₂ ψ₂ ≫
+  (h : SheafOfModules.pushforwardCompHom φ₂ ψ₂ ≫
     (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{w} J L).app R' =
-      SheafOfModules.comparisonComp φ₁ ψ₁)
+      SheafOfModules.pushforwardCompHom φ₁ ψ₁)
 
 /-- **The comparison of the two iterated direct images of modules round a square of ringed sites
 is, on sections, the restriction map along the comparison of the two composite index functors.**
@@ -242,7 +242,7 @@ public theorem pushforwardSquare_hom_app_val_app (M : SheafOfModules.{m} R') (X 
       SheafOfModules.pushforward.{m} φ₁).obj M).val.obj X) :
     (((SheafOfModules.pushforwardComp.{m} φ₁ ψ₁ ≪≫
         (SheafOfModules.pushforwardCongr₂.{m}
-          (SheafOfModules.comparisonComp φ₂ ψ₂) e h).symm ≪≫
+          (SheafOfModules.pushforwardCompHom φ₂ ψ₂) e h).symm ≪≫
         (SheafOfModules.pushforwardComp.{m} φ₂ ψ₂).symm).hom.app M).val.app X) x =
       M.val.map (e.inv.app X.unop).op x := rfl
 
@@ -415,28 +415,28 @@ images of modules round the square.
 
 It is `AlgebraicGeometry.Space.representedStructureMapRing_square` read at the object
 `inverse_U.obj T`.  The comparison of structure sheaves across the identification of the sites is
-an identity in both directions, so the two `SheafOfModules.comparisonComp`s differ from the
+an identity in both directions, so the two `SheafOfModules.pushforwardCompHom`s differ from the
 forward square's only in which of the two identifications is written; the inverse-direction
 comparison of the index functors is carried by the functor of the identification to the forward
 one (`AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_hom`) up to the
 counit, which
 `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_app_comp_counit` absorbs. -/
 theorem representedStructureMapRing_inverse_square :
-    SheafOfModules.comparisonComp (representedSchemeStructureMapRing B S hS k)
+    SheafOfModules.pushforwardCompHom (representedSchemeStructureMapRing B S hS k)
           (representedStructureMapInverse B S hS U') ≫
         (Functor.sheafPushforwardContinuousNatTrans
           (representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom RingCat.{u}
           (representedSchemeSmallEtaleTopology B S hS U)
           (SmallEtale.topology B S hS (yoneda.obj U'))).app
           (representedStructureRingSheaf B S hS U') =
-      SheafOfModules.comparisonComp (representedStructureMapInverse B S hS U)
+      SheafOfModules.pushforwardCompHom (representedStructureMapInverse B S hS U)
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) := by
   ext : 2
   funext T
   have hJ' := Eq.trans
     (functor_map_representedSmallEtaleBaseChangeInverseIso_hom B S hS k hk T.unop)
     (representedSmallEtaleBaseChangeIso_hom_app_comp_counit B S hS k hk T.unop)
-  refine Eq.trans (congrArg (fun m ↦ (SheafOfModules.comparisonComp
+  refine Eq.trans (congrArg (fun m ↦ (SheafOfModules.pushforwardCompHom
         (representedSchemeStructureMapRing B S hS k)
         (representedStructureMapInverse B S hS U')).hom.app T ≫ m)
     (representedStructureRingSheaf_map_op B S hS U'
@@ -468,7 +468,7 @@ def representedModulePushforwardInverseSquareIso :
         SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS k) :=
   SheafOfModules.pushforwardComp.{u} (representedStructureMapInverse B S hS U)
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ≪≫
-    (SheafOfModules.pushforwardCongr₂.{u} (SheafOfModules.comparisonComp
+    (SheafOfModules.pushforwardCongr₂.{u} (SheafOfModules.pushforwardCompHom
         (representedSchemeStructureMapRing B S hS k) (representedStructureMapInverse B S hS U'))
         (representedSmallEtaleBaseChangeInverseIso B S hS k hk)
         (representedStructureMapRing_inverse_square B S hS k hk)).symm ≪≫

@@ -61,20 +61,9 @@ section Completion
 
 variable (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
 
-/-- The completion of a Noetherian local ring at its maximal ideal is local. -/
-instance isLocalRing_adicCompletion_maximalIdeal :
-    IsLocalRing (AdicCompletion (maximalIdeal R) R) :=
-  Stacks.AdicCompletionDimension.isLocalRing_adicCompletion_of_le_maximalIdeal (maximalIdeal R)
-    le_rfl
-
-/-- The maximal ideal of the completion of a Noetherian local ring is the extension of the
-maximal ideal. -/
-@[sga "7 VIII 7.3.5.3" "Completion clause"]
-theorem maximalIdeal_adicCompletion :
-    maximalIdeal (AdicCompletion (maximalIdeal R) R) =
-      (maximalIdeal R).map (algebraMap R (AdicCompletion (maximalIdeal R) R)) :=
-  (IsLocalRing.eq_maximalIdeal (AdicCompletion.isMaximal_map_of_le (maximalIdeal R)
-    (maximalIdeal R) le_rfl (Ideal.fg_of_isNoetherianRing _))).symm
+-- The maximal ideal of the completion of a Noetherian local ring is the extension of the
+-- maximal ideal: Mathlib's `AdicCompletion.maximalIdeal_eq_map`.
+add_to_sga "7 VIII 7.3.5.3" "Completion clause" AdicCompletion.maximalIdeal_eq_map
 
 /-- **The preimage of the closed point in the spectrum of the completion is the closed point.** -/
 theorem preimage_zeroLocus_maximalIdeal_adicCompletion :
@@ -83,7 +72,7 @@ theorem preimage_zeroLocus_maximalIdeal_adicCompletion :
       PrimeSpectrum.zeroLocus
         (maximalIdeal (AdicCompletion (maximalIdeal R) R) :
           Set (AdicCompletion (maximalIdeal R) R)) := by
-  rw [PrimeSpectrum.preimage_comap_zeroLocus, maximalIdeal_adicCompletion, Ideal.map,
+  rw [PrimeSpectrum.preimage_comap_zeroLocus, AdicCompletion.maximalIdeal_eq_map, Ideal.map,
     PrimeSpectrum.zeroLocus_span]
 
 /-- **Local cohomology at the maximal ideal descends from the completion.** For a Noetherian

@@ -52,8 +52,7 @@ private theorem repr_of_basis_lift (φ : A' →+* A)
         refine Finset.sum_congr rfl fun l _ => ?_
         rw [Algebra.smul_def, Algebra.smul_def, map_mul, hcompat, hb]
   rw [hz]
-  simp only [map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum,
-    Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, Finsupp.single_apply, smul_eq_mul,
+  simp only [map_sum, map_smul, sum_apply, smul_apply, Module.Basis.repr_self_apply, smul_eq_mul,
     mul_ite, mul_one, mul_zero]
   rw [Finset.sum_eq_single k (fun i _ hi => by simp [hi]) (fun h => absurd (Finset.mem_univ k) h)]
   simp [Algebra.algebraMap_eq_smul_one]

@@ -44,9 +44,6 @@ abbrev extUnit (V : Opens T) : SheafOfModules.{u} O :=
 /-- The open `V`, as the image of the whole of the open subspace `V`. -/
 abbrev imTop (V : Opens T) : Opens T := (TopCat.Presheaf.imF V).obj ⊤
 
-/-- The image of the whole of the open subspace `V` is `V`. -/
-theorem imTop_eq (V : Opens T) : imTop V = V := by simp
-
 /-- The generator of `j_{V!} O_V` over `V`: the image of `1` under the unit of `j_! ⊣ j^*`. -/
 def extGen (V : Opens T) : (extUnit O V).val.obj (op (imTop V)) :=
   ((jShriekAdjunction V O).unit.app (SheafOfModules.unit (resRing V O))).val.app (op ⊤)

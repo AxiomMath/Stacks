@@ -319,7 +319,7 @@ public theorem limit_finiteType (hI : I.FG) :
       e.symm.toRingHom.comp ((X.algebraMap 0).comp q.symm.toRingHom) := by
     refine Ideal.Quotient.ringHom_ext (RingHom.ext fun a => e.injective ?_)
     rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+      RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.apply_symm_apply]
     exact X.limitReductionEquiv_mk hI _
   exact RingHom.finiteType_algebraMap.mp (heq ▸ hcomp)
 
@@ -386,12 +386,12 @@ public def isoOfRingEquiv {X Y : AdicAlgebraSystem.{u, v} A I} (e : ∀ n, X.B n
   inv :=
     { app := fun n => (e n).symm.toRingHom
       commutes_algebraMap := fun n => RingHom.ext fun y => (e n).injective (by
-        rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+        rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
           RingEquiv.apply_symm_apply]
         exact (DFunLike.congr_fun (he n) y).symm)
       naturality := fun n => RingHom.ext fun y => (e n).injective (by
         have h := DFunLike.congr_fun (hn n) ((e (n + 1)).symm y)
-        simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+        simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
           RingEquiv.apply_symm_apply] at h ⊢
         rw [h]) }
   hom_inv_id := hom_ext fun n => RingHom.ext fun y => by

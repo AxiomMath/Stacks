@@ -189,13 +189,12 @@ def residuePairing (R : Type u) [CommRing R] (n : ℕ) :
     ((Fin (n + 1) → ℤ) →₀ R) →ₗ[R] ((Fin (n + 1) → ℤ) →₀ R) →ₗ[R] R :=
   Finsupp.lsum R fun e =>
     LinearMap.toSpanSingleton R (((Fin (n + 1) → ℤ) →₀ R) →ₗ[R] R)
-      (Finsupp.lapply (fun i => -e i - 1))
+      (FunLike.evalLinearMap R ((Fin (n + 1) → ℤ) →₀ R) (fun i => -e i - 1))
 
 /-- The residue pairing, on coefficients. -/
 theorem residuePairing_apply (g f : (Fin (n + 1) → ℤ) →₀ R) :
     residuePairing R n g f = g.sum fun e c => c * f (fun i => -e i - 1) := by
-  simp [residuePairing, Finsupp.lsum_apply, LinearMap.toSpanSingleton, Finsupp.lapply,
-    smul_eq_mul]
+  simp [residuePairing, Finsupp.lsum_apply, LinearMap.toSpanSingleton, smul_eq_mul]
 
 /-- A Laurent monomial `T^e` pairs with a Laurent polynomial by reading off its coefficient at
 the complementary exponent vector `-e - 1`. -/

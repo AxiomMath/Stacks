@@ -73,7 +73,6 @@ theorem isRepresentableCFG_overMap {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X 
   all_goals
     ext V
     simp [Over.eqToHom_left, eqToHom_app, Over.iteratedSliceEquiv]
-    rfl
 
 end Stacks.RepresentableMorphism
 

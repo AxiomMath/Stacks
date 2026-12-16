@@ -58,7 +58,7 @@ theorem comp_comp_eq_mul_nsmul_of_isogeny {C : Type*} [Category* C] [Preadditive
 
 section Level
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
   (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
@@ -239,7 +239,7 @@ end Level
 
 section Extension
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
   (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
@@ -367,7 +367,7 @@ end Extension
 section Assembly
 
 attribute [local instance] padicIntAlgebraOfRat HasDerivedCategory.standard
-  moduleCat_hasLimitsOfSize
+  ModuleCat.hasLimitsOfSize
 
 /-- **The level isogeny over the integers of a finite extension of `E` from the core case over the
 integers of `E`** (step R3 of the comparison in Laumon's proof of

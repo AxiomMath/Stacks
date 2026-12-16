@@ -47,6 +47,7 @@ theorem exists_picardDegree_eq_one [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsP
       picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le z = 1 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨y, -, hy⟩ := IsClosed.exists_closed_singleton (X := X) isClosed_univ Set.univ_nonempty
   have hreg : IsRegularLocalRing (X.presheaf.stalk y) :=
     isRegularLocalRing_stalk_of_smooth_over_field f y

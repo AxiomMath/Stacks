@@ -104,10 +104,10 @@ private theorem truncDirectSum_component
     DirectSum.component R ℕ (fun _ : ℕ => R) i (truncDirectSum R k) =
       if i < k then 1 else 0 := by
   classical
-  change Finsupp.lapply (R := R) (M := R) i
+  change FunLike.evalLinearMap R (ℕ →₀ R) i
     (∑ j ∈ Finset.range k, Finsupp.single j (1 : R)) = _
   rw [map_sum]
-  simp [Finsupp.lapply_apply, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [Finsupp.single_apply]
 
 /-- If `R` is a Noetherian ring without zero divisors which is complete for a principal ideal
 `I = (π)` whose generator is neither zero nor a unit, and `E : Type v` is an `R`-module with a
@@ -332,9 +332,7 @@ theorem exists_not_abelian_iAdicallyCompleteModuleCat :
   let π : R := eRP (2 : P)
   have hIspan : I = Ideal.span {π} := by
     simp [I, I₀, π, Ideal.map_span]
-  have hR : IsAdicComplete I R := by
-    change IsAdicComplete (I₀.map eRP) R
-    exact (IsAdicComplete.congr_ringEquiv I₀ eRP).mpr hP
+  have hR : IsAdicComplete I R := (IsAdicComplete.congr_ringEquiv I₀ eRP).mpr hP
   have : IsNoetherianRing R :=
     isNoetherianRing_of_surjective P R eRP.toRingHom eRP.surjective
   let _ : IsDomain R := eRP.toMulEquiv.isDomain_iff.mp (inferInstance : IsDomain P)

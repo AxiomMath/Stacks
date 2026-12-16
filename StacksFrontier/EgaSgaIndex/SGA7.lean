@@ -61,7 +61,6 @@ import Mathlib.Analysis.Complex.UnitDisc.Basic
 import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.CategoryTheory.Abelian.Ext
 import Mathlib.CategoryTheory.Abelian.Projective.Extend
 import Mathlib.CategoryTheory.Bicategory.Grothendieck
 import Mathlib.CategoryTheory.Category.Pointed
@@ -293,11 +292,8 @@ add_to_sga "7 IX 4.7.4" "special case" mul_comm_of_exponent_two
 add_to_sga "7 IX 6.2.2" "more general" WeierstrassCurve.ofJNe0Or1728_j
 add_to_sga "7 IX 9.4" Module.Dual
 add_to_sga "7 IX 9.7" Ideal.ramificationIdx
-add_to_sga "7 IX 9.7" Ideal.ramificationIdx'
 add_to_sga "7 IX 10.3" "special case"
-  Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx'_mul
-add_to_sga "7 IX 10.3" "special case"
-  Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx_mul
+  Ideal.IsDedekindDomain.multiplicity_map_eq_ramificationIdx_mul
 add_to_sga "7 IX 11.0" "partial" AddCommGroup.primaryComponent
 add_to_sga "7 IX 11.0" "partial" CommGroup.primaryComponent
 add_to_sga "7 IX 11.1" ModN
@@ -412,7 +408,7 @@ add_to_sga "7 VII 3.3.6" "Exactness at Extⁿ(L•,A″)"
 add_to_sga "7 VII 3.4" "special case" CategoryTheory.Abelian.Ext.precomp
 add_to_sga "7 VII 3.4" "special case" CategoryTheory.Abelian.Ext.precompOfLinear
 add_to_sga "7 VII 3.4" "special case" CategoryTheory.ShortComplex.ShortExact.extClass_naturality
-add_to_sga "7 VII 3.4" "special case" Ext
+add_to_sga "7 VII 3.4" "special case" CategoryTheory.Abelian.Ext
 add_to_sga "7 VII 3.4.9" "partial" CategoryTheory.Abelian.Ext.contravariantSequence
 add_to_sga "7 VII 3.4.9" "partial" CategoryTheory.Abelian.Ext.contravariantSequence_exact
 add_to_sga "7 VII 3.4.9" "partial" CategoryTheory.Abelian.Ext.contravariant_sequence_exact₁'
@@ -461,8 +457,8 @@ add_to_sga "7 VIII 1.6" "special case" Module.Dual.eval_apply
 add_to_sga "7 VIII 2.1" AddSubgroup.torsionBy
 add_to_sga "7 VIII 2.1" "Notation P_n = P/nP" ModN
 add_to_sga "7 VIII 2.1" "partial" ModN.mkQ
-add_to_sga "7 VIII 2.2.7" "special case" AddCommGroup.divisibleByIntOfSMulTopEqTop
-add_to_sga "7 VIII 2.2.7" "special case" AddCommGroup.smul_top_eq_top_of_divisibleBy_int
+add_to_sga "7 VIII 2.2.7" "special case" AddCommGroup.isDivisibleBy_of_zsmul_top_eq
+add_to_sga "7 VIII 2.2.7" "special case" AddCommGroup.smul_top_eq_top_of_isDivisibleBy
 add_to_sga "7 VIII 2.3" ModN
 add_to_sga "7 VIII 2.3.19" "more general" DerivedCategory.triangleOfSESδ
 add_to_sga "7 VIII 4.1" "more general" AlgebraicGeometry.smooth_of_grpObj
@@ -470,15 +466,10 @@ add_to_sga "7 VIII 7.0" AlgebraicGeometry.Scheme.Hom.fiberOverSpecResidueField
 add_to_sga "7 VIII 7.0" AlgebraicGeometry.Scheme.residueField
 add_to_sga "7 VIII 7.0" "more general" AlgebraicGeometry.Spec
 add_to_sga "7 VIII 7.3.5" Ideal.ramificationIdx
-add_to_sga "7 VIII 7.3.5" Ideal.ramificationIdx'
-add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.IsDedekindDomain.ramificationIdx'_eq_one_iff
-add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.IsDedekindDomain.ramificationIdx_eq_one_iff
 add_to_sga "7 VIII 7.3.5.3" "Étale case" Ideal.ramificationIdx_eq_one
-add_to_sga "7 VIII 7.3.5.3" "special case" Ideal.ramificationIdx'_eq_one_iff
-add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.ramificationIdx'_eq_one_of_map_localization
 add_to_sga "7 VIII 7.3.5.3" "special case" Ideal.ramificationIdx_eq_one_iff
+add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.ramificationIdx_eq_one_iff_of_isSeparable
 add_to_sga "7 VIII 7.3.5.3" "Étale case" Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
-add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.ramificationIdx_eq_one_of_map_localization
 add_to_sga "7 X 2.26" AdicCompletion
 add_to_sga "7 XI 1.1" "special case" AlgebraicGeometry.AffineSpace.isoOfIsAffine
 add_to_sga "7 XI 1.3" "partial" Algebra.Extension.exact_cotangentComplex_toKaehler

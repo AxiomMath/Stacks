@@ -390,7 +390,7 @@ private theorem strictHenselization_tensorProduct.{u}
     change ResidueField.map (es.symm : Sq →+* S)
       (ResidueField.map (algebraMap Rp Sq) (residue Rp r)) =
       ResidueField.map (algebraMap R S) (ResidueField.map (er.symm : Rp →+* R) (residue Rp r))
-    simp only [ResidueField.map_residue, RingEquiv.coe_toRingHom]
+    simp only [ResidueField.map_residue]
     exact congrArg (residue S) (hloc r)
   have hbij : Function.Bijective (ResidueField.map (algebraMap Rp Sq)) := by
     have heq : ResidueField.map (algebraMap Rp Sq) =
@@ -466,7 +466,7 @@ private theorem quotient_tensor_completion_equiv
   let l : C →ₐ[A] T := Algebra.TensorProduct.includeLeft
   let r : B →ₐ[A] T := Algebra.TensorProduct.includeRight
   let IC := I.map (algebraMap A C)
-  let JT := J.map r
+  let JT := J.map (r : B →+* T)
   have hmap : IC.map e.toAlgHom = I.map (algebraMap A (AdicCompletion I A)) := by
     change (I.map (algebraMap A C)).map e.toRingHom = _
     rw [Ideal.map_map]
@@ -486,9 +486,10 @@ private theorem quotient_tensor_completion_equiv
     rw [e.commutes]
     simp [AdicCompletion.algebraMap_apply, AdicCompletion.evalₐ_of]
   have hker : RingHom.ker γ.toRingHom = IC ^ n := by
-    change (RingHom.ker (AdicCompletion.evalₐ I n).toRingHom).comap e.toAlgHom = _
+    change (RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I A →+* A ⧸ I ^ n)).comap
+      (e.toAlgHom : C →+* AdicCompletion I A) = _
     rw [AdicCompletion.ker_evalₐ I hI, ← hmap, ← Ideal.map_pow,
-      Ideal.comap_map_of_bijective e.toAlgHom e.bijective]
+      Ideal.comap_map_of_bijective (e.toAlgHom : C →+* AdicCompletion I A) e.bijective]
   let g : C →ₐ[A] B ⧸ J ^ n :=
     (Ideal.quotientMapₐ (J ^ n) (Algebra.ofId A B)
       (Ideal.map_le_iff_le_comap.mp (by
@@ -507,7 +508,7 @@ private theorem quotient_tensor_completion_equiv
     have heq : π (l c) = π (l (algebraMap A C a)) := by
       rw [← sub_eq_zero, ← map_sub, ← map_sub]
       apply Ideal.Quotient.eq_zero_iff_mem.mpr
-      have hd' := Ideal.mem_map_of_mem l hd
+      have hd' := Ideal.mem_map_of_mem (l : C →+* T) hd
       rwa [Ideal.map_pow, hCJ] at hd'
     rw [heq, l.commutes]
     have hg : g c = Ideal.Quotient.mk _ (algebraMap A B a) := by
@@ -523,7 +524,7 @@ private theorem quotient_tensor_completion_equiv
     rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
     rfl
   have hFker : JT ^ n ≤ RingHom.ker F.toRingHom := by
-    change (J.map r) ^ n ≤ _
+    change (J.map (r : B →+* T)) ^ n ≤ _
     rw [← Ideal.map_pow, Ideal.map_le_iff_le_comap]
     intro b hb
     change F (r b) = 0

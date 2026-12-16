@@ -98,7 +98,7 @@ private theorem nontrivial_quotient_of_le_jacobson_bot
 private theorem map_le_ker_of_algHom
     {A : Type u} {B : Type v} {D : Type w} [CommRing A] [CommRing B] [CommRing D]
     [Algebra A B] [Algebra A D] (I : Ideal A) (g : B →ₐ[A] D) (h : ∀ a ∈ I, algebraMap A D a = 0) :
-    I.map (algebraMap A B) ≤ RingHom.ker g := by
+    I.map (algebraMap A B) ≤ RingHom.ker (g : B →+* D) := by
   rw [Ideal.map_le_iff_le_comap]
   intro a ha
   change g (algebraMap A B a) = 0
@@ -211,14 +211,14 @@ private theorem etale_section_lifting_of_gabber_root_condition
       obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
       have hab : algebraMap A B (a - b) ∈ J := by
         simpa [F, map_sub] using Ideal.Quotient.eq.mp hxy
-      rw [show J = RingHom.ker q from hker.symm] at hab
+      rw [show J = RingHom.ker (q : B →+* A ⧸ I) from hker.symm] at hab
       have hh : q (algebraMap A B (a - b)) = 0 := hab
       simpa [map_sub, sub_eq_zero] using hh
     · intro x
       obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
       obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (q b)
       refine ⟨Ideal.Quotient.mk I a, Ideal.Quotient.eq.mpr ?_⟩
-      rw [show J = RingHom.ker q from hker.symm]
+      rw [show J = RingHom.ker (q : B →+* A ⧸ I) from hker.symm]
       change q (algebraMap A B a - b) = 0
       simp [ha]
   have hbij := bijective_algebraMap_of_bijective_quotientMap I hI hF
@@ -436,7 +436,7 @@ private theorem gabber_root_of_finite_idempotents
     simp only [map_pow] at h
     change ε e.val = ε (AdjoinRoot.root f) ^ n at h
     simpa only [hεroot, one_pow] using h
-  have hεJ : J ≤ RingHom.ker ε := by
+  have hεJ : J ≤ RingHom.ker (ε : B →+* A ⧸ I) := by
     rw [Ideal.span_le, Set.singleton_subset_iff]
     change ε (1 - e.val) = 0
     simp [hεe]

@@ -172,7 +172,6 @@ public theorem sliceCechComplexMapOfSliceFunctorDegree_comp_π (P : (Over V)ᵒ�
         P.map (cechProductMapOfSliceFunctor E v n i).op :=
   Pi.lift_comp_π _ _
 
-attribute [local implicit_reducible] CategoryTheory.Limits.FormalCoproduct.evalOp in
 /-- The degreewise comparison maps commute with each signed coface map of the cosimplicial
 objects whose alternating-coface complexes are the two slice Čech complexes. -/
 public theorem sliceCechComplexMapOfSliceFunctorDegree_zsmul_δ_comm (P : (Over V)ᵒᵖ ⥤ A)
@@ -244,7 +243,6 @@ public theorem sliceCechComplexMapOfSliceFunctorDegree_comm (P : (Over V)ᵒᵖ 
     (fun m l ↦ sliceCechComplexMapOfSliceFunctorDegree_zsmul_δ_comm E v P m l) n
 
 omit [Preadditive A] in
-attribute [local implicit_reducible] CategoryTheory.Limits.FormalCoproduct.evalOp in
 /-- If every comparison map of iterated fibre products in degree `n` is invertible, so is the
 degree-`n` comparison map of slice Čech complexes. -/
 public theorem isIso_sliceCechComplexMapOfSliceFunctorDegree (P : (Over V)ᵒᵖ ⥤ A) (n : ℕ)

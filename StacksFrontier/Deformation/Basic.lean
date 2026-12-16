@@ -1153,7 +1153,7 @@ public def relativeCotangentSpaceMap
         exact f.hom.commutes a
       rw [hfcomp]
     · rw [Ideal.map_pow]
-      exact pow_le_pow_left' (map_maximalIdeal_le f.hom.toRingHom) 2
+      exact pow_le_pow_left (map_maximalIdeal_le f.hom.toRingHom) 2
   exact h hx
 
 private lemma residue_surjective {A B : ArtinianLocalAlgCat.{u, v, w} Λ k}

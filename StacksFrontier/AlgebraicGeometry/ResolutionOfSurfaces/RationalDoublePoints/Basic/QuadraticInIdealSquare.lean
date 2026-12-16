@@ -146,9 +146,9 @@ private theorem char_two_translated_impossible {k : Type*} [Field k] [CharP k 2]
     have hz (i : Fin 2) : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single i 1 :=
       (Finsupp.single_ne_zero.2 one_ne_zero).symm
     have hredx : red.coeff (Finsupp.single (0 : Fin 2) 1) = b := by
-      simp [red, coeff_C_mul, hcross _ (by simp : Finsupp.single (0 : Fin 2) 1 ∈ _), hz]
+      simp [red, coeff_C_mul, hcross _ (by simp : Finsupp.single (0 : Fin 2) 1 ∈ _)]
     have hredy : red.coeff (Finsupp.single (1 : Fin 2) 1) = c := by
-      simp [red, coeff_C_mul, hcross _ (by simp : Finsupp.single (1 : Fin 2) 1 ∈ _), hz]
+      simp [red, coeff_C_mul, hcross _ (by simp : Finsupp.single (1 : Fin 2) 1 ∈ _)]
     have ha₀ : a₀ = 0 := by
       rw [← (hq_eq 0 hlow.1).trans hred0]
       exact hconst q hq

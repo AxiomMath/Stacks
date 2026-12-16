@@ -203,12 +203,12 @@ their underlying abelian sheaves do**: the equivalence of sheaves of `R`-modules
 (`Stacks.ModuleCatLift.moduleLift`) of the equivalence of abelian sheaves, both being left
 adjoint to restriction along the dense subsite inclusion. -/
 def sheafEquivFunctorIsoModuleLift (R : Type) [Ring R] :
-    letI := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, 0, u + 1} R
+    letI := ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0} (R := R)
     (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor ≅
       Stacks.ModuleCatLift.moduleLift.{u + 1} R (SmallEtale.topology B X.obj X.property)
         X.obj.smallEtaleTopology
         (SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).functor :=
-  letI := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, 0, u + 1} R
+  letI := ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0} (R := R)
   Stacks.ModuleCatLift.leftAdjointIsoModuleLift.{u + 1} R (SmallEtale.toEtaleSite B X.obj
       X.property) _ _
     (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).toAdjunction

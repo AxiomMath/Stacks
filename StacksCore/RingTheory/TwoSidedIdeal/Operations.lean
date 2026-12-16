@@ -73,16 +73,17 @@ lemma comap_toTwoSided (f : F) (I : Ideal S) [RingHomClass F R S] [I.IsTwoSided]
   ext; simp [mem_comap]
 
 lemma map_eq_bot_iff_le_ker {f : F} [RingHomClass F R S] (I : TwoSidedIdeal R) :
-    I.map f = ⊥ ↔ I ≤ (RingHom.ker f).toTwoSided := by
+    I.map f = ⊥ ↔ I ≤ (RingHom.ker (f : R →+* S)).toTwoSided := by
   unfold RingHom.ker
   rw [comap_toTwoSided, bot_toTwoSided, ← map_le_iff_le_comap, le_bot_iff]
 
 lemma mem_map_iff_of_surjective [RingHomClass F R S] {f : F} (hf : Function.Surjective f)
-    {I : TwoSidedIdeal R} (hker : RingHom.ker f ≤ I.asIdeal) {x : R} :
+    {I : TwoSidedIdeal R} (hker : RingHom.ker (f : R →+* S) ≤ I.asIdeal) {x : R} :
     f x ∈ I.map f ↔ x ∈ I := by
   refine ⟨fun h ↦ ?_, fun h ↦ TwoSidedIdeal.mem_map_of_mem h⟩
   obtain ⟨z, hz, hzx⟩ := I.mem_image_of_mem_map_of_surjective hf h
-  have hxz : x - z ∈ RingHom.ker f := by rw [RingHom.mem_ker, map_sub, hzx, sub_self]
+  have hxz : x - z ∈ RingHom.ker (f : R →+* S) := by
+    rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, hzx, sub_self]
   simpa using I.add_mem (mem_asIdeal.1 (hker hxz)) hz
 
 lemma map_comap_of_surjective [RingHomClass F R S] {f : F} (hf : Function.Surjective f)
@@ -119,8 +120,8 @@ lemma span_le_twoSided (s : Set R) :
   simp only [Ideal.mem_span, mem_asIdeal, mem_span_iff] at hx ⊢
   exact fun I hI ↦ by simpa using hx I.asIdeal (by simpa using hI)
 
-lemma map_le_twoSided {f : F} (I : TwoSidedIdeal R) :
-    I.asIdeal.map f ≤ (I.map f).asIdeal := span_le_twoSided _
+lemma map_le_twoSided {f : F} [RingHomClass F R S] (I : TwoSidedIdeal R) :
+    I.asIdeal.map (f : R →+* S) ≤ (I.map f).asIdeal := span_le_twoSided _
 
 @[simp]
 lemma asIdeal_comap {f : F} [RingHomClass F R S] (I : TwoSidedIdeal S) :

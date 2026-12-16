@@ -291,7 +291,6 @@ lemma sectionEquiv_symm_postcomp (X Y : FormalCoproduct.{w} C) (U : C)
   congr 1
   change _ = ((Sigma.ι _ _ ≫ FormalCoproduct.uliftYoneda.map f).app (op U)) _
   simp [FormalCoproduct.uliftYoneda, FormalCoproduct.eval, Function.comp_def]
-  rfl
 
 omit [HasEqualizers C] [HasPullbacks C] in
 /-- `sectionEquiv` is natural in the object: precomposition with the image of `f : V ⟶ U`

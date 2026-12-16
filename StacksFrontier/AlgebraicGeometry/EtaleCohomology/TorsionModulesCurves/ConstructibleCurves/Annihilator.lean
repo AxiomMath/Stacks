@@ -216,7 +216,7 @@ section Constructible
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+  SmallEtale.hasWeakSheafifyOver_moduleCat ModuleCat.hasLimitsOfSize
 
 /-- The pieces of a constructible stratification of an affine open are quasi-compact. -/
 theorem compactSpace_piece {X : B.Scheme} (U : X.obj.affineOpens)
@@ -315,7 +315,7 @@ section EtaleModules
 variable (Λ : Type r) [CommRing Λ]
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+  SmallEtale.hasWeakSheafifyOver_moduleCat ModuleCat.hasLimitsOfSize
   AlgebraicGeometry.preservesFilteredColimitsOfSize_forget_moduleCatMax
 
 /-- **Torsion prime to `p` on the small étale site of Tag 021B.** The restriction of a sheaf of

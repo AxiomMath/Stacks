@@ -334,21 +334,6 @@ private theorem isScalarTower_of_away {A Af C D : Type*} [CommRing A] [CommRing 
   rw [← IsScalarTower.algebraMap_eq A Af D, RingHom.comp_assoc,
     ← IsScalarTower.algebraMap_eq A Af C, ← IsScalarTower.algebraMap_eq A C D]
 
-/-- **Transitivity of finite presentation along a tower.** This packages the composition
-step that Stacks 00FG leaves "to the reader": finite presentation composes
-(`Algebra.FinitePresentation.trans`). Combined with the fact that the structural localization
-maps `R_f → R_{ff'}` are themselves of finite presentation
-(`IsLocalization.Away.finitePresentation`),
-this is what lets the two inductive reductions `A_f → A'_{fg}` and `A'_{fgf'} → B_{fgf'g'}` be
-glued into a single `A_F → B_{F·G}` of finite presentation. -/
-@[ega "IV 1.4.1"]
-private theorem generic_fp_trans {A C E : Type*}
-    [CommRing A] [CommRing C] [CommRing E]
-    [Algebra A C] [Algebra C E] [Algebra A E] [IsScalarTower A C E]
-    (hAC : Algebra.FinitePresentation A C) (hCE : Algebra.FinitePresentation C E) :
-    Algebra.FinitePresentation A E :=
-  Algebra.FinitePresentation.trans A C E
-
 /-- **Source localization preserves finite presentation.** If `R → T` is of finite
 presentation and `S` is a localization of `R` at a multiplicative set `M`, then the induced
 `S → T` is of finite presentation (here `T` is already an `S`-algebra, e.g. `M` invertible in
@@ -378,8 +363,8 @@ Then `A → B` admits a generic finite-presentation localization: there exist no
 
 An iterated `Localization.Away` is a single `Localization.Away` at a product
 (`IsLocalization.Away.mul`), so the two finite-presentation legs `A_F → C` and `C → B_{FG}`
-compose by `generic_fp_trans` once the intermediate ring `C` is identified as the
-appropriate common localization. -/
+compose by `Algebra.FinitePresentation.trans` once the intermediate ring `C` is identified
+as the appropriate common localization. -/
 theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
     [CommRing A] [CommRing A'] [CommRing B]
     [NoZeroDivisors B]
@@ -523,7 +508,7 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
   have towerAfCBD' : IsScalarTower (Localization.Away f₀) C BD' :=
     isScalarTower_of_away f₀
   have legAll : Algebra.FinitePresentation (Localization.Away f₀) BD' :=
-    generic_fp_trans (A := Localization.Away f₀) (C := C) (E := BD') leg1 leg2
+    Algebra.FinitePresentation.trans (Localization.Away f₀) C BD'
   -- identify the target denominator: `algebraMap A B f₀ * G = algebraMap A' B c₀ * c₁`
   have hDident : algebraMap A B f₀ * G = algebraMap A' B c₀ * c₁ := by
     rw [hG, hc₀, hc₁, map_mul, IsScalarTower.algebraMap_apply A A' B f₀]

@@ -70,13 +70,6 @@ lemma Presheaf.isLocallyInjective_bot_iff_mono {C : Type*} [Category* C] {F G : 
     {f : F ⟶ G} : IsLocallyInjective ⊥ f ↔ Mono f := by
   simp only [isLocallyInjective_bot, NatTrans.mono_iff_mono_app, mono_iff_injective]
 
-lemma Presheaf.IsLocallySurjective.mono {C : Type*} [Category* C] {A : Type*} [Category* A]
-    {FA : A → A → Type*} {CA : A → Type*} [(X Y : A) → FunLike (FA X Y) (CA X) (CA Y)]
-    [ConcreteCategory A FA] {F G : Cᵒᵖ ⥤ A} {f : F ⟶ G}
-    {J J' : GrothendieckTopology C} (h : J ≤ J')
-    (hf : IsLocallySurjective J f) : IsLocallySurjective J' f where
-  imageSieve_mem _ := h _ <| hf.imageSieve_mem _
-
 /-- Every surjective morphism of presheaves is an epimorphism. -/
 lemma Presheaf.epi_of_isLocallySurjective_bot {C : Type*} [Category* C] {A : Type*} [Category* A]
     {FA : A → A → Type*} {CA : A → Type*} [(X Y : A) → FunLike (FA X Y) (CA X) (CA Y)]

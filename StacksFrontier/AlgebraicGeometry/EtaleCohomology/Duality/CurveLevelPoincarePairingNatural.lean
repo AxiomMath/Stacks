@@ -60,7 +60,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   Sheaf.monoidalCategory
   etaleModuleInverseImageSheafPullbackMonoidal etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
@@ -308,11 +308,6 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   (j : CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
-/-- The base change of a proper morphism along any morphism is proper. -/
-private theorem isProper_pullback_snd_of_isProper {A C D : Scheme.{u}} (g : A ⟶ D) (h : C ⟶ D)
-    (hg : IsProper g) : IsProper (pullback.snd g h) :=
-  MorphismProperty.of_isPullback (P := @IsProper) (IsPullback.of_hasPullback g h) hg
-
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
@@ -336,8 +331,8 @@ theorem exists_injective_curveLevelTrace [IsAlgClosed kbar]
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) 2 →+ ZMod (ℓ ^ (n + 1)),
       ∀ n, Function.Injective (t n) := by
-  have : IsProper (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) :=
-    isProper_pullback_snd_of_isProper _ _ (inferInstanceAs (IsProper j.toBase))
+  have : IsProper (Over.mk j.toBase).hom := inferInstanceAs (IsProper j.toBase)
+  have : IsProper (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) := inferInstance
   choose t₀ ht₀ using fun n => exists_injective_trace_zmodPow_of_curve
     (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) hℓ (ℓ := ℓ) (n + 1)
   exact ⟨t₀, ht₀⟩
@@ -547,8 +542,8 @@ theorem LAdicSheaf.curveLevelPairing_bounds [IsAlgClosed kbar]
             ((padicCoefficientComplex B X ℓ).obj (LAdicSheaf.padicLevel B X ℓ F' n)) 1).hom y) =
         ((p ^ q : ℕ) : ZMod (ℓ ^ (n + 1))) *
           LAdicSheaf.curveLevelPairing B X ℓ f j kbar t F F' μ hflat n x y := by
-  have : IsProper (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) :=
-    isProper_pullback_snd_of_isProper _ _ (inferInstanceAs (IsProper j.toBase))
+  have : IsProper (Over.mk j.toBase).hom := inferInstanceAs (IsProper j.toBase)
+  have : IsProper (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) := inferInstance
   have : Nonempty (fieldBaseChange (Over.mk f) kbar) := by
     obtain ⟨x⟩ := ‹Nonempty X.obj›
     obtain ⟨y, -, -⟩ := Scheme.Pullback.exists_preimage_pullback x (default : Spec (.of kbar))

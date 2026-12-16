@@ -756,7 +756,7 @@ private lemma map_idealTwo_pow_eq_bot {J : Ideal R} {n : ℕ}
     (hJ : Ideal.map (algebraMap R R') J ^ 2 ^ (n + 1) = ⊥) :
     Ideal.map (algebraMap R R') (idealTwo J R') ^ 2 ^ n = ⊥ :=
   le_bot_iff.mp <| calc Ideal.map (algebraMap R R') (idealTwo J R') ^ 2 ^ n
-      ≤ (Ideal.map (algebraMap R R') J ^ 2) ^ 2 ^ n := pow_le_pow_left' (map_idealTwo_le_sq J) _
+      ≤ (Ideal.map (algebraMap R R') J ^ 2) ^ 2 ^ n := pow_le_pow_left (map_idealTwo_le_sq J) _
     _ = ⊥ := by rwa [← pow_mul, ← pow_succ']
 
 /-- The induction behind Stacks 051J, with the number of remaining squarings as the variable: if

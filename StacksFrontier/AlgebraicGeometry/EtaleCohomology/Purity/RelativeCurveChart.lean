@@ -72,8 +72,6 @@ theorem exists_etale_affineLine_chart {U W Z : Scheme.{u}} (g : U ⟶ W)
     exists_etale_coordinateSubspaceEmbedding_isPullback g i z
   have hover' : π ≫ (𝔸(ULift.{u} (Fin (m + n)); W) ↘ W) = V.ι ≫ g := hover
   have hq : Etale q := MorphismProperty.of_isPullback (P := @Etale) hpb hπ
-  have := Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver W (m + n)
-  have := Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver W m
   have hZ : (i ⁻¹ᵁ V).ι ≫ i ≫ g = q ≫ (𝔸(ULift.{u} (Fin m); W) ↘ W) := by
     rw [← coordinateSubspaceEmbedding_over W m n, ← Category.assoc q, ← hpb.w,
       Category.assoc, hover', ← Category.assoc, ← Category.assoc]

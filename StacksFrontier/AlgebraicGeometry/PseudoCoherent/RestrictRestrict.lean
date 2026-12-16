@@ -355,11 +355,15 @@ public theorem map_presheaf_comp_three_id {A B C : Opens X.carrier}
 two comparisons of structure sheaves of rings. Both sides are induced by morphisms of opens of
 `X` with the same source and target. -/
 public theorem structureSheafCompare_counit :
-    Functor.whiskerRight (NatTrans.op (D.sitesEquiv).counit)
-        (structureSheafOfRings (D.subspace)).obj =
-      (D.structureSheafCompare').hom ≫
-        (D.sitesEquiv).inverse.op.whiskerLeft (D.structureSheafCompare).hom := by
-  ext Z : 2
+    haveI := Functor.isContinuous_comp (D.sitesEquiv).inverse (D.sitesEquiv).functor
+      (Opens.grothendieckTopology (D.subspace).carrier)
+      (Opens.grothendieckTopology (D.basespace).carrier)
+      (Opens.grothendieckTopology (D.subspace).carrier)
+    SheafOfModules.pushforwardIdHom (structureSheafOfRings (D.subspace)) ≫
+        (Functor.sheafPushforwardContinuousNatTrans (D.sitesEquiv).counit _ _ _).app
+          (structureSheafOfRings (D.subspace)) =
+      SheafOfModules.pushforwardCompHom (D.structureSheafCompare') (D.structureSheafCompare) := by
+  ext Z : 3
   change (forget₂ CommRingCat.{u} RingCat.{u}).map (X.presheaf.map _) =
     (forget₂ CommRingCat.{u} RingCat.{u}).map (X.presheaf.map _) ≫
       (forget₂ CommRingCat.{u} RingCat.{u}).map (X.presheaf.map _)
@@ -368,12 +372,15 @@ public theorem structureSheafCompare_counit :
 /-- The second coherence condition of `SheafOfModules.pushforwardPushforwardEquivalence` for the
 two comparisons of structure sheaves of rings. -/
 public theorem structureSheafCompare_unit :
-    (D.structureSheafCompare).hom ≫
-        (D.sitesEquiv).functor.op.whiskerLeft (D.structureSheafCompare').hom ≫
-          Functor.whiskerRight (NatTrans.op (D.sitesEquiv).unit)
-            (structureSheafOfRings (D.basespace)).obj =
-      𝟙 (structureSheafOfRings (D.basespace)).obj := by
-  ext Z : 2
+    haveI := Functor.isContinuous_comp (D.sitesEquiv).functor (D.sitesEquiv).inverse
+      (Opens.grothendieckTopology (D.basespace).carrier)
+      (Opens.grothendieckTopology (D.subspace).carrier)
+      (Opens.grothendieckTopology (D.basespace).carrier)
+    SheafOfModules.pushforwardCompHom (D.structureSheafCompare) (D.structureSheafCompare') ≫
+        (Functor.sheafPushforwardContinuousNatTrans (D.sitesEquiv).unit _ _ _).app
+          (structureSheafOfRings (D.basespace)) =
+      SheafOfModules.pushforwardIdHom (structureSheafOfRings (D.basespace)) := by
+  ext Z : 3
   change (forget₂ CommRingCat.{u} RingCat.{u}).map (X.presheaf.map _) ≫
       ((forget₂ CommRingCat.{u} RingCat.{u}).map (X.presheaf.map _) ≫
         (forget₂ CommRingCat.{u} RingCat.{u}).map (X.presheaf.map _)) = 𝟙 _

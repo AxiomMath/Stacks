@@ -183,7 +183,7 @@ theorem exists_rank_le_of_cardinalMk_baseChange_le (K : Type u) [Field K]
       (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p) := inferInstance
   have hle : Cardinal.mk Z ≤ n := le_trans (Cardinal.mk_le_of_surjective hsnd.surj) hpts
   have : Finite Z :=
-    Cardinal.lt_aleph0_iff_finite.mp (lt_of_le_of_lt hle Cardinal.natCast_lt_aleph0)
+    Cardinal.mk_lt_aleph0_iff.mp (lt_of_le_of_lt hle Cardinal.natCast_lt_aleph0)
   let : Algebra K Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   have hrank : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p (Module.finrank K Γ(Z, ⊤)) :=
     isFiniteLocallyFreeOfRank_of_etale_of_finite K p

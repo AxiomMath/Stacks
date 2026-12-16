@@ -79,7 +79,7 @@ namespace Cardinal
 private lemma mk_finset_le_max_aleph0 (α : Type*) : #(Finset α) ≤ max ℵ₀ #α := by
   rcases finite_or_infinite α with hfin | hinf
   · have : Finite α := hfin
-    exact le_max_of_le_left (lt_aleph0_of_finite (Finset α)).le
+    exact le_max_of_le_left (mk_lt_aleph0 (Finset α)).le
   · exact (mk_finset_of_infinite α).le.trans (le_max_right _ _)
 
 /-- A product of finitely many cardinals, each at most an infinite cardinal `κ`, is at
@@ -333,7 +333,7 @@ private lemma Cardinal.mk_sigma_fin_le {α : Type u} (n : α → ℕ) {κ : Card
     (hκ : ℵ₀ ≤ κ) (hα : #α ≤ κ) :
     #(Σ a : α, Fin (n a)) ≤ κ := by
   rw [Cardinal.mk_sigma]
-  refine (sum_le_sum _ (fun _ => (ℵ₀ : Cardinal.{0})) fun _ => mk_lt_aleph0.le).trans ?_
+  refine (sum_le_sum _ (fun _ => (ℵ₀ : Cardinal.{0})) fun _ => (mk_lt_aleph0 _).le).trans ?_
   rw [sum_const, lift_uzero, lift_aleph0]
   exact (mul_le_mul' hα hκ).trans_eq (Cardinal.mul_eq_self hκ)
 

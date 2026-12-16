@@ -107,6 +107,10 @@ namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-! ### The function field and the residue field at the generic point, as `k`-algebras -/
 
 /-- **The function field of a variety is its residue field at the generic point as a

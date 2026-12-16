@@ -756,7 +756,7 @@ private noncomputable def finsetMultiIndex {I : Type*} (s : Finset I) : I →₀
 private theorem finsetMultiIndex_apply {I : Type*} [DecidableEq I] (s : Finset I) (i : I) :
     finsetMultiIndex s i = if i ∈ s then 1 else 0 := by
   classical
-  simp [finsetMultiIndex, Finset.sum_apply, Finsupp.single_apply]
+  simp [finsetMultiIndex, Finsupp.single_apply]
 
 private theorem finsetMultiIndex_le_iff {I : Type*} (s : Finset I) (K : I →₀ ℕ) :
     finsetMultiIndex s ≤ K ↔ s ⊆ K.support := by

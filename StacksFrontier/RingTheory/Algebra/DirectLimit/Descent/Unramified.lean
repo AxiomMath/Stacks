@@ -267,6 +267,7 @@ lemma colimit_baseChange_descent
       Subsingleton (((G i) ⊗[G O] C₀) ⊗[C₀] M) := by
   classical
   let J := {i : ι // O ≤ i}
+  have : Nonempty J := ⟨⟨O, le_rfl⟩⟩
   let hd : IsDirected J (· ≤ ·) := ⟨fun a b => by
     obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.val b.val
     exact ⟨⟨c, le_trans a.property hac⟩, hac, hbc⟩⟩

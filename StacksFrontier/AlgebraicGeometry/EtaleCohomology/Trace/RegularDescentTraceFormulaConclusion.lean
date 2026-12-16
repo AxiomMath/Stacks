@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 section Finite
 
@@ -95,7 +95,7 @@ theorem contains_pullback_specAlgebraMap (B : BigEtaleSite.{u}) {k : Type u} [Fi
     [Finite k'] [Algebra k k'] : B.Contains (pullback fZ (specAlgebraMap k k')) := by
   have hk' : (Spec (.of k')).size < B.cutoff := by
     rw [Scheme.size_Spec]
-    exact max_lt B.aleph0_lt_cutoff ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff)
+    exact max_lt B.aleph0_lt_cutoff ((Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff)
   exact Scheme.size_pullback_lt _ _ hZ hk'
 
 end Finite

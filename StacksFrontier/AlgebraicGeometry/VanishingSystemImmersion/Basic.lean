@@ -736,7 +736,7 @@ theorem isImmersion_toProjectiveSpaceOfVanishingSections
     have hrepr : ∀ l, b'.repr (prodVanishing k f I hc t vv α') l =
         if (0 : Fin (N + 1)) = l then 1 else 0 := by
       intro l
-      rw [← hb'0, Module.Basis.repr_self, Finsupp.single_apply]
+      rw [← hb'0, Module.Basis.repr_self_apply]
     rw [Ideal.eq_top_iff_one]
     refine Ideal.subset_span ⟨α', ?_⟩
     change chartLinearForm N k 0 (fun l => b'.repr (prodVanishing k f I hc t vv α') l) = 1

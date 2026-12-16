@@ -688,7 +688,8 @@ public theorem exists_pow_smul_cotangent_eq_bot_of_jacobianChart
   let Θ : completedPolynomialAlgebra I (t + r) →ₐ[A] B.carrier := φ.comp PT.toAlgHom
   have hΘs : Function.Surjective Θ := hφ.comp PT.toAlgHom_surjective
   let P' : CompletedPolynomialPresentation I B :=
-    ⟨t + r, RingHom.ker Θ.toRingHom, Ideal.quotientKerAlgEquivOfSurjective hΘs⟩
+    ⟨t + r, RingHom.ker (Θ : completedPolynomialAlgebra I (t + r) →+* B.carrier),
+      Ideal.quotientKerAlgEquivOfSurjective hΘs⟩
   let K' := completedNaiveCotangentComplex B P'
   let K := completedNaiveCotangentComplex B P
   -- the ring map `ρ : A[z, x] → C → C^∧ → B`
@@ -914,15 +915,17 @@ public theorem exists_finiteType_algEquiv_adicCompletion_of_algEquiv {A : Type u
   obtain ⟨n, g, hg⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     (inferInstance : Algebra.FiniteType A D)
   let eQ := Ideal.quotientKerAlgEquivOfSurjective hg
-  have hft : Algebra.FiniteType A (MvPolynomial (Fin n) A ⧸ RingHom.ker g) :=
+  have hft : Algebra.FiniteType A
+      (MvPolynomial (Fin n) A ⧸ RingHom.ker (g : MvPolynomial (Fin n) A →+* D)) :=
     Algebra.FiniteType.equiv (inferInstance : Algebra.FiniteType A D) eQ.symm
   have hIJ : I.map (algebraMap A D) =
-      (I.map (algebraMap A (MvPolynomial (Fin n) A ⧸ RingHom.ker g))).map
-        ((eQ : (MvPolynomial (Fin n) A ⧸ RingHom.ker g) →ₐ[A] D) :
-          (MvPolynomial (Fin n) A ⧸ RingHom.ker g) →+* D) := by
+      (I.map (algebraMap A
+          (MvPolynomial (Fin n) A ⧸ RingHom.ker (g : MvPolynomial (Fin n) A →+* D)))).map
+        ((eQ : (MvPolynomial (Fin n) A ⧸ RingHom.ker (g : MvPolynomial (Fin n) A →+* D)) →ₐ[A] D) :
+          (MvPolynomial (Fin n) A ⧸ RingHom.ker (g : MvPolynomial (Fin n) A →+* D)) →+* D) := by
     rw [Ideal.map_map]
     congr 1
-    exact ((eQ : (MvPolynomial (Fin n) A ⧸ RingHom.ker g) →ₐ[A] D).comp_algebraMap).symm
+    exact (AlgHom.comp_algebraMap _).symm
   exact ⟨_, inferInstance, inferInstance, hft,
     ⟨e.trans (AdicCompletion.congrAlgEquiv eQ hIJ).symm⟩⟩
 

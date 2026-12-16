@@ -95,6 +95,10 @@ def quotientIdealEquivSections (D : Z.IdealSheafData) (U : Z.affineOpens)
 
 variable [IsProper f] [IsCurve E f]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Finitely many closed subschemes of bounded size.** Let `Z` be a proper curve over a finite
 field, regular at its closed points. For every `M`, only finitely many closed subschemes `D` are
 affine with `Γ(D, 𝒪_D)` finite of at most `M` elements. -/

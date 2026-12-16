@@ -84,7 +84,7 @@ open Polynomial in
 theorem Polynomial.ker_aeval_eq_span_of_monic_of_forall_natDegree_le {D E : Type*} [CommRing D]
     [Nontrivial D] [Ring E] [Algebra D E] {b : E} {p : D[X]} (hp : p.Monic)
     (hpb : aeval b p = 0) (hmin : ∀ q : D[X], q ≠ 0 → aeval b q = 0 → p.natDegree ≤ q.natDegree) :
-    RingHom.ker (aeval b : D[X] →ₐ[D] E) = Ideal.span {p} := by
+    RingHom.ker ((aeval b : D[X] →ₐ[D] E) : D[X] →+* E) = Ideal.span {p} := by
   refine le_antisymm (fun q hq => ?_)
     ((Ideal.span_singleton_le_iff_mem _).2 (RingHom.mem_ker.2 hpb))
   rw [Ideal.mem_span_singleton, ← modByMonic_eq_zero_iff_dvd hp]
@@ -253,7 +253,7 @@ private lemma exists_finitePresentation_away_leadingCoeff_of_minimal {A B : Type
   -- kernel = span {pt}
   have hkerspan : RingHom.ker (Polynomial.aeval b : Au[X] →ₐ[Au] Bu).toRingHom
       = Ideal.span {pt} := by
-    rw [AlgHom.toRingHom_eq_coe, RingHom.ker_coe_toRingHom]
+    rw [AlgHom.toRingHom_eq_coe]
     exact Polynomial.ker_aeval_eq_span_of_monic_of_forall_natDegree_le hptM haevalbpt hminAu
   -- A_u → B_u finite presentation
   have hAuBuFP : Algebra.FinitePresentation Au Bu := by

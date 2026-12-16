@@ -288,7 +288,7 @@ def representationSheafTrivialIsoConstant :
         representationSheaf B X x Λ ≅
       ObjectProperty.ι _ ⋙ ModuleCat.uliftFunctor.{r, u + 1} Λ ⋙
         constantSheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ) := by
-  letI := Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ
+  letI := ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r} (R := Λ)
   haveI : ∀ Z : (X.obj.Etale)ᵒᵖ, HasLimitsOfShape
       (StructuredArrow Z
           (SmallEtale.toEtaleSite B X.obj X.property).op) (ModuleCat.{max (u + 1) r} Λ) :=

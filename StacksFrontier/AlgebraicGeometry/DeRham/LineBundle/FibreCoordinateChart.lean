@@ -521,7 +521,7 @@ theorem Situation.ker_zeroSectionChartMap :
         RingHom.ext fun x => hker x,
     ← RingHom.comap_ker, ker_constantCoeff_fin_one]
   refine (Ideal.map_symm (D.chartEquiv V b)).symm.trans ?_
-  rw [Ideal.map_span, Set.image_singleton]
+  rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe]
 
 end ZeroSection
 

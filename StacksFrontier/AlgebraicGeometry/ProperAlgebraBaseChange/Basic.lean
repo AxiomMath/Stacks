@@ -188,13 +188,6 @@ instance isAffineHom_proj : IsAffineHom (proj A B f) :=
   MorphismProperty.of_isPullback (P := @IsAffineHom) (isPullback_baseChange A B f)
     inferInstance
 
-/-- **`B` is Noetherian** when `A` is and `B` is of finite type over `A`: the Hilbert basis
-theorem, which is the Noetherianness [Stacks, Tag 0897]'s proof uses on the base `Spec B`. -/
-@[sga "5 V 5.1.4" "special case"]
-theorem isNoetherianRing_of_finiteType [IsNoetherianRing A] [Algebra.FiniteType A B] :
-    IsNoetherianRing B :=
-  Algebra.FiniteType.isNoetherianRing A B
-
 /-- **`X' = X ×_{Spec A} Spec B` is locally Noetherian** when `A` is Noetherian, `B` is of finite
 type over `A` and `f` is proper.
 
@@ -210,7 +203,7 @@ step is applied to is `f'`, not the projection `π`: `π` is affine but not of f
 @[ega "I 6.3.8" "special case"]
 instance isLocallyNoetherian_scheme [IsNoetherianRing A] [Algebra.FiniteType A B] [IsProper f] :
     IsLocallyNoetherian (scheme A B f) :=
-  have : IsNoetherianRing B := isNoetherianRing_of_finiteType A B
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
   LocallyOfFiniteType.isLocallyNoetherian (toSpec A B f)
 
 /-! ### The base change is the relative spectrum of `f^* B̃` -/

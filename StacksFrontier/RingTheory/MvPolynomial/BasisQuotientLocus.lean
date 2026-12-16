@@ -78,10 +78,11 @@ def quotientBaseChange :
       B ⊗[A] (MvPolynomial ι A ⧸ J) :=
   Ideal.Quotient.liftₐ _ (aeval fun i ↦ (1 : B) ⊗ₜ[A] Ideal.Quotient.mk J (X i)) (by
     have hle : J.map (MvPolynomial.map (algebraMap A B)) ≤
-        RingHom.ker (aeval (R := B) fun i ↦ (1 : B) ⊗ₜ[A] Ideal.Quotient.mk J (X i)) := by
+        RingHom.ker (aeval (R := B) (fun i ↦ (1 : B) ⊗ₜ[A] Ideal.Quotient.mk J (X i)) :
+          MvPolynomial ι B →+* B ⊗[A] (MvPolynomial ι A ⧸ J)) := by
       rw [Ideal.map_le_iff_le_comap]
       intro p hp
-      rw [Ideal.mem_comap, RingHom.mem_ker, aeval_tmul_map,
+      rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, aeval_tmul_map,
         (Ideal.Quotient.eq_zero_iff_mem).mpr hp, tmul_zero]
     exact fun a ha ↦ hle ha)
 

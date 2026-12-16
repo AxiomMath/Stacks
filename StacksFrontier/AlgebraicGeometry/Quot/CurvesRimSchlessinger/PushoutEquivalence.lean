@@ -443,11 +443,6 @@ private theorem curveFiberToProper_map_total
     congrArg Over.Hom.left (curveFiberAsProperOver_iso_naturality B hZ U a)
   exact ha.symm
 
-private theorem overIso_hom_inv_id_assoc
-    {C : Type*} [Category C] {S : C} {X Y : Over S} (e : X ≅ Y)
-    {Z : C} (f : X.left ⟶ Z) : e.hom.left ≫ e.inv.left ≫ f = f := by
-  rw [← Category.assoc, ← Over.comp_left, e.hom_inv_id, Over.id_left, Category.id_comp]
-
 private theorem curveOverlap_canonical
     {T T' S S' : B.Schemes} {i : T ⟶ T'} {f : T ⟶ S}
     {g : T' ⟶ S'} {h : S ⟶ S'}

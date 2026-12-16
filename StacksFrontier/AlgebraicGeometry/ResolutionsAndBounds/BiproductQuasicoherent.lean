@@ -161,7 +161,17 @@ private noncomputable def presentationRestrict
   have PU : ((M.over W).over U).Presentation := P.quasicoherentData.presentation U
   letI e := SheafOfModules.pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv U)
       (S := (𝒪.over W).over U) (R := 𝒪.over U.left) (𝟙 _) (𝟙 _)
-      (by ext : 2; exact 𝒪.obj.map_id _) (by ext : 2; exact 𝒪.obj.map_id _)
+      (by
+        ext : 3
+        simp only [ObjectProperty.FullSubcategory.comp_hom, pushforwardIdHom_hom,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+        exact 𝒪.obj.map_id _)
+      (by
+        ext : 3
+        simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom, pushforwardIdHom_hom,
+          PresheafOfModules.pushforwardIdHom_app]
+        exact 𝒪.obj.map_id _)
   exact (PU.map e.inverse (.refl _)).ofIsIso
     (e.fullyFaithfulFunctor.preimageIso
       (by exact e.counitIso.app ((M.over W).over U))).hom

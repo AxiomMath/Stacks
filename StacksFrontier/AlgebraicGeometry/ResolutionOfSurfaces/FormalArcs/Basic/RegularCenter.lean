@@ -694,7 +694,7 @@ private theorem exists_regular_center_of_balanced_relations
       let φ := E.toRingHom.comp (algebraMap Γ(s.scheme i, U.val) B)
       have hFφ : F.comp φ = f := by
         ext b
-        simpa only [F, φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+        simpa only [F, φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
           RingEquiv.symm_apply_apply] using
           congrArg (fun h : Γ(s.scheme i, U.val) →+* R => h b) hcomp
       have hFs : Function.Surjective F := hgs.comp E.symm.surjective

@@ -148,8 +148,7 @@ theorem systemAlgebraMap_comp_mk (T : AlgebraizationTowerData I a B) (n : ℕ) :
     (T.systemAlgebraMap n).comp (Ideal.Quotient.mk (Ideal.span {a} ^ (n + 1))) =
       algebraMap A (T.C n) := by
   refine RingHom.ext fun x ↦ ?_
-  simp only [systemAlgebraMap, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, Ideal.quotEquivOfEq_mk]
+  simp only [systemAlgebraMap, RingHom.comp_apply, RingEquiv.coe_toRingHom, Ideal.quotEquivOfEq_mk]
   exact (IsScalarTower.algebraMap_apply A (A ⧸ Ideal.span {a ^ (n + 1)}) (T.C n) x).symm
 
 /-- The system as an inverse system of finite type `A ⧸ (a)ⁿ⁺¹`-algebras. -/
@@ -431,7 +430,7 @@ theorem isRigEtale_limit (ha : a ∈ I) (B : AdicFiniteTypeAlgebra.{u, u} A I) (
   obtain ⟨h1, h0⟩ := hd (k + 1) (T.C k) (T.etale k) (T.equiv k) x
     (Ideal.pow_right_mono ((Ideal.span_singleton_le_iff_mem _).mpr ha) d hx)
   have hker : (Ideal.span {a} ^ (k + 1)).map (algebraMap A T.limit.carrier) =
-      RingHom.ker (T.proj k) := by
+      RingHom.ker (T.proj k : T.limit.carrier →+* T.C k) := by
     rw [Ideal.span_singleton_pow]
     exact (T.ker_proj k).symm
   let e : (T.limit.carrier ⧸ (Ideal.span {a} ^ (k + 1)).map (algebraMap A T.limit.carrier))

@@ -32,17 +32,6 @@ open CategoryTheory
 
 universe u
 
-namespace CategoryTheory.Adjunction
-
-/-- The transpose of the unit of an adjunction is the identity. -/
-theorem homEquiv_symm_unit_app {C : Type*} [Category* C] {D : Type*} [Category* D]
-    {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) (X : C) :
-    (adj.homEquiv X (L.obj X)).symm (adj.unit.app X) = 𝟙 (L.obj X) := by
-  rw [Equiv.symm_apply_eq, Adjunction.homEquiv_unit, Functor.map_id]
-  exact (Category.comp_id _).symm
-
-end CategoryTheory.Adjunction
-
 namespace AlgebraicGeometry.RingedSpace
 
 /-- The morphism `W ⟶ (Z, i⁻¹𝒪_S)` given by a map of spaces `g : W ⟶ Z` and a map of sheaves of
@@ -94,7 +83,7 @@ theorem inverseImageLift_eq_id :
       𝟙 (inverseImage S i) :=
   InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl (heq_of_eq
     (congrArg (fun t => t.hom)
-      (Adjunction.homEquiv_symm_unit_app
+      (Adjunction.homEquiv_symm_unit
         (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} i) S.sheaf))))
 
 

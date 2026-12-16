@@ -77,7 +77,8 @@ private theorem eq_of_presents {r r' : Rh} {c : Code R (ResidueField Rh)}
   let Φ (w : Fin c.1.down → Rh) (hw : ∀ g ∈ c.2.1, MvPolynomial.aeval w g = 0) :
       (MvPolynomial (Fin c.1.down) R ⧸ I) →ₐ[R] Rh :=
     Ideal.Quotient.liftₐ I (MvPolynomial.aeval w) fun a ha =>
-      Ideal.span_le (I := RingHom.ker (MvPolynomial.aeval w : _ →ₐ[R] Rh)).mpr hw ha
+      Ideal.span_le (I := RingHom.ker
+        (RingHomClass.toRingHom (MvPolynomial.aeval w : _ →ₐ[R] Rh))).mpr hw ha
   have hres : (Ideal.Quotient.mkₐ R (maximalIdeal Rh)).comp (Φ v hvG) =
       (Ideal.Quotient.mkₐ R (maximalIdeal Rh)).comp (Φ v' hv'G) := by
     refine Ideal.Quotient.algHom_ext R (MvPolynomial.algHom_ext fun i => ?_)
@@ -104,7 +105,7 @@ private theorem cardinalMk_code_le (K : Type u) :
     refine (MvPolynomial.cardinalMk_le_max_lift).trans (max_le (max_le ?_ ?_) hκ)
     · rw [lift_uzero]
       exact (le_max_left _ _).trans (le_max_left _ _)
-    · exact (lift_le_aleph0.mpr (lt_aleph0_of_finite (Fin n)).le).trans hκ
+    · exact (lift_le_aleph0.mpr (mk_lt_aleph0 (Fin n)).le).trans hκ
   have hfin : ∀ n : ℕ, #(Finset (MvPolynomial (Fin n) R)) ≤ κ := fun n =>
     (mk_le_of_surjective (f := fun l : List (MvPolynomial (Fin n) R) => l.toFinset)
       fun s => ⟨s.toList, s.toList_toFinset⟩).trans

@@ -123,10 +123,6 @@ private theorem eqCompInvOfCompEq {D : Type w₂} [Category.{w₄} D] {X Y Z₁ 
   rw [← hg]
   simp
 
-/-- Replace the head of a composite. -/
-private theorem compCongrHead {D : Type w₂} [Category.{w₄} D] {P Q V : D} {x x' : P ⟶ Q}
-    (hx : x = x') (y : Q ⟶ V) : x ≫ y = x' ≫ y := congrArg (· ≫ y) hx
-
 end Chase
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
@@ -217,7 +213,7 @@ public theorem isTensorBaseChangeIso_transport
       ((extendScalarsLiftNatIso.{uR, uA, v} f).hom.app (K.X p) ⊗ₘ
         (extendScalarsLiftNatIso.{uR, uA, v} f).hom.app (L.X q)) :=
     (MonoidalCategory.tensorHom_def _ _).symm
-  exact (hL.trans (compCongrHead hbridge _)).trans (hM.symm.trans hR.symm)
+  exact (hL.trans (eq_whisker hbridge _)).trans (hM.symm.trans hR.symm)
 
 /-- **The transport with the monoidality isomorphism inverted.**
 

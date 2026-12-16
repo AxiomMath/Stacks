@@ -201,9 +201,9 @@ cannot be carried out:
   structure maps**: the component of `representedSchemeStructureMapRing` has its target spelled
   through `k.left` rather than through `BigFppfOver.toScheme`, so composing that component with a
   restriction map of the scheme's structure sheaf does not elaborate at all.  The proof composes
-  with the whole `SheafOfModules.comparisonComp` instead, whose type is written in the
+  with the whole `SheafOfModules.pushforwardCompHom` instead, whose type is written in the
   `represented…` spelling throughout.  In particular the step
-  "`representedStructureMapInverse` is the identity, so the two `comparisonComp`s are
+  "`representedStructureMapInverse` is the identity, so the two `pushforwardCompHom`s are
   `(inverse_U)_*` applied to …" is unaffordable.
 * The counit is absorbed by `CategoryTheory.Functor.map_id` with **both** arguments given
   explicitly (`AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_app_comp_counit`).

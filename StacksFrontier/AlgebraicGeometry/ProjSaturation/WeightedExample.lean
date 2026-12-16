@@ -196,7 +196,7 @@ theorem X_zero_pow_mul_X_one_notMem_squareIdeal (n : ℕ) :
       MvPolynomial.coeff_monomial, ite_eq_left rfl]
     exact one_ne_zero
   have hle := h _ hd
-  rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (by decide), Finsupp.single_eq_same] at hle
+  rw [add_apply, Finsupp.single_eq_of_ne (by decide), Finsupp.single_eq_same] at hle
   omega
 
 /-- **`y` is not in the saturation `(I : A₊^∞)` of `I = (y²)`.** The element `xⁿ` lies in the

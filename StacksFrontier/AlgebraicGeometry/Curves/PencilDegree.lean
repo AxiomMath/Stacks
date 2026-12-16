@@ -390,6 +390,10 @@ theorem not_nonempty_linearEquiv_of_one_lt_rank {k M : Type u} [Field k] [AddCom
 
 /-! ### Stacks Tag 0CCR -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Both alternatives of [Stacks, Tag 0CCR], for a given pair `(p, α)`.** Let `k` be a field,
 `X` a proper curve over `k`, and `(ℒ, V)` a `𝔤¹_d` on `X`. Let `p : X ⟶ 𝐏¹_k` be a morphism over
 `k` and `α : p ^* 𝒪(1) ⟶ ℒ` a map carrying the pulled-back coordinates to the sections underlying

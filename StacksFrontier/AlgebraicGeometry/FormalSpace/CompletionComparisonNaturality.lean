@@ -187,7 +187,7 @@ theorem continuous_adicCompletionMap (hII' : I.map φ ≤ I') :
         (Ideal.map (algebraMap A (AdicCompletion I A)) (I ^ n)) ≤
           Ideal.map (algebraMap C (AdicCompletion I' C)) (I' ^ n) := by
       rw [Ideal.map_map, adicCompletionMap_comp_algebraMap, ← Ideal.map_map]
-      exact Ideal.map_mono (by rw [Ideal.map_pow]; exact pow_le_pow_left' hII' n)
+      exact Ideal.map_mono (by rw [Ideal.map_pow]; exact pow_le_pow_left hII' n)
     exact hle (Ideal.mem_map_of_mem (adicCompletionMap φ I I' hII') hx)
   have := isTopologicalAddGroup_adicModuleTopology I (AdicCompletion I A)
   have := isTopologicalAddGroup_adicModuleTopology I' (AdicCompletion I' C)

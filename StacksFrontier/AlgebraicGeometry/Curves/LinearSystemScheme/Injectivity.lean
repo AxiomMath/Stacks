@@ -37,6 +37,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 theorem isIso_appTop_pullback_snd {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) :
     IsIso (pullback.snd f g).appTop := by
   have : CompactSpace X := compactSpace_of_curve k f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : Nonempty X := inferInstance
   obtain ⟨σ, hσ⟩ := Stacks.PicardFunctor.exists_section_of_isAlgClosed k f
   have := isIso_c_baseChange_of_isCurve_of_section f σ hσ g

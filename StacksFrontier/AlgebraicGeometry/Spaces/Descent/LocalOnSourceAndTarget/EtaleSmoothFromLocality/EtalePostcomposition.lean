@@ -190,7 +190,7 @@ private theorem etale_diagonal_complement_bounds
     let p₀ : F → Prop := fun x => x = x₀
     have hne : ∀ x : F', j.base x ≠ x₀ := pullback_diagonal_compl_fiber_ne g U hU K z
     have : Finite F :=
-      Cardinal.lt_aleph0_iff_finite.mp (hFp.trans_lt Cardinal.natCast_lt_aleph0)
+      Cardinal.mk_lt_aleph0_iff.mp (hFp.trans_lt Cardinal.natCast_lt_aleph0)
     let : Fintype F := Fintype.ofFinite F
     have hcard : Fintype.card F ≤ n := by
       simpa using hFp

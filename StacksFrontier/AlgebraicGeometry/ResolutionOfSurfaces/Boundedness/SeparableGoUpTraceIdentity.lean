@@ -127,7 +127,7 @@ theorem traceIdentity_transfer (A B K₀ L₀ K L : Type*) [CommRing A] [IsDomai
   have hsq : (algebraMap K L).comp (e₁ : K₀ →+* K) = (e₂ : L₀ →+* L).comp (algebraMap K₀ L₀) := by
     refine IsLocalization.ringHom_ext (nonZeroDivisors A) ?_
     ext a
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, he₁]
+    simp only [RingHom.comp_apply, RingHom.coe_coe, he₁]
     rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
       IsScalarTower.algebraMap_apply A B L, IsScalarTower.algebraMap_apply A B L₀, he₂]
   have htr : ∀ x : L₀, e₁ (Algebra.trace K₀ L₀ x) = Algebra.trace K L (e₂ x) := fun x => by

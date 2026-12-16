@@ -83,18 +83,6 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] pointTopology
 
-/-! ### Closed maps and continuous surjections -/
-
-/-- A map whose composite after a continuous surjection is closed is itself closed: the image
-of a closed set under it is the image of the preimage of that set under the composite. -/
-private theorem isClosedMap_of_comp_of_surjective {α β γ : Type*} [TopologicalSpace α]
-    [TopologicalSpace β] [TopologicalSpace γ] {v : α → β} {h : β → γ} (hv : Continuous v)
-    (hvs : Function.Surjective v) (hc : IsClosedMap (h ∘ v)) : IsClosedMap h := by
-  intro C hC
-  rw [show h '' C = (h ∘ v) '' (v ⁻¹' C) by
-    rw [Set.image_comp, Set.image_preimage_eq _ hvs]]
-  exact hc _ (hC.preimage hv)
-
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -135,8 +123,8 @@ theorem universallyClosed_of_comp_of_isSurjective (hW : IsAlgebraicSpace B S hS 
     isClosedMap_pointsMap_of_comp_isIso B S hS (pullbackLeftPullbackSndIso g f c).hom
       (pullbackLeftPullbackSndIso_hom_fst g f c) (hcf Z hZ g)
   rw [pointsMap_comp] at hcl
-  exact isClosedMap_of_comp_of_surjective
-    (continuous_pointsMap B S hS (pullback.fst (pullback.snd g f) c)) hq hcl
+  exact IsClosedMap.of_comp_surjective hq
+    (continuous_pointsMap B S hS (pullback.fst (pullback.snd g f) c)) hcl
 
 end Descent
 

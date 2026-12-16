@@ -55,6 +55,8 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace Stacks.Descent
 
+attribute [local instance] instFactPrimeNatPrimes
+
 /-! ### Uniqueness of ring maps out of `∏ₚ ℤₚ` in characteristic `p` -/
 
 /-- **There is at most one ring homomorphism `∏ₚ ℤₚ →+* R` when `p` vanishes in `R`.** Such a

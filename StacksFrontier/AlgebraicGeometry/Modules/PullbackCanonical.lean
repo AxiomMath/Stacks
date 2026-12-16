@@ -167,22 +167,16 @@ lemma isCanonical_whiskerLeft {W : Scheme.{u}} {k₁ k₂ : Z ⟶ Y} {α : pullb
     pushforwardComp_inv_app_app, pushforwardComp_hom_app_app, pushforward_map_app]
   exact hi
 
-/-- A transformation which is an `eqToHom` between pullbacks along equal morphisms is
-canonical. -/
-lemma isCanonical_eqToHom {k₁ k₂ : Z ⟶ Y} (e : k₂ = k₁) (h : pullback k₂ = pullback k₁) :
-    IsCanonical (eqToHom h) := by
-  have : eqToHom h = (pullbackCongr e).hom := rfl
-  rw [this]
-  exact isCanonical_pullbackCongr e
-
-/-- **The associativity comparison of the pullback pseudofunctor is canonical** (it is an
-`eqToHom` by `AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity`). -/
+/-- **The associativity comparison of the pullback pseudofunctor is canonical**: by Mathlib's
+`AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity`, the componentwise form of
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc`, it is the comparison `pullbackCongr` along
+`Category.assoc`. -/
 lemma isCanonical_assoc {X W T : Scheme.{u}} (f : X ⟶ W) (g : W ⟶ Z) (h : Z ⟶ T) :
     IsCanonical ((pullbackComp f (g ≫ h)).inv ≫
       Functor.whiskerRight (pullbackComp g h).inv _ ≫ (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft _ (pullbackComp f g).hom ≫ (pullbackComp (f ≫ g) h).hom) := by
   rw [pseudofunctor_associativity]
-  exact isCanonical_eqToHom (Category.assoc f g h).symm _
+  exact isCanonical_pullbackCongr (Category.assoc f g h).symm
 
 /-- A canonical transformation between pullbacks along equal morphisms is the comparison
 `pullbackCongr`. -/

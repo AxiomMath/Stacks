@@ -138,7 +138,7 @@ theorem isNagataRing_of_ringEquiv {R : Type u} {S : Type v} [CommRing R] [CommRi
     (e : R ≃+* S) (hR : IsNagataRing R) : IsNagataRing S := by
   have : IsNoetherianRing R := hR.isNoetherianRing
   refine ⟨isNoetherianRing_of_ringEquiv R e, fun q hq => ?_⟩
-  have : (q.comap (e : R →+* S)).IsPrime := Ideal.comap_isPrime (e : R →+* S) q
+  have : (q.comap (e : R →+* S)).IsPrime := Ideal.comap_isPrime q (e : R →+* S)
   exact IsJapaneseRing.of_ringEquiv
     (Ideal.quotientEquiv _ q e
       (Ideal.map_comap_of_surjective (e : R →+* S) e.surjective q).symm)
@@ -149,7 +149,7 @@ theorem isNagataRing_quotient {R : Type u} [CommRing R] (hR : IsNagataRing R) (I
     IsNagataRing (R ⧸ I) := by
   have : IsNoetherianRing R := hR.isNoetherianRing
   refine ⟨inferInstance, fun q hq => ?_⟩
-  have : (q.comap (Ideal.Quotient.mk I)).IsPrime := Ideal.comap_isPrime _ q
+  have : (q.comap (Ideal.Quotient.mk I)).IsPrime := Ideal.comap_isPrime q _
   have hsurj : Function.Surjective (Ideal.quotientMap q (Ideal.Quotient.mk I) le_rfl) := by
     intro y
     obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -752,7 +752,8 @@ theorem isN1_atPrime_of_mem {A C K : Type u} [CommRing A] [IsDomain A] [IsIntegr
     (IsLocalization.AtPrime.to_map_mem_maximal_iff R 𝔮 y).2 hy𝔮
   -- Step 2: the `A`-linear isomorphism `A ⧸ J ≃ R ⧸ xR`.
   have hsurj' : Function.Surjective (Algebra.ofId A (R ⧸ Ideal.span {x})) := hsurj
-  have hker' : RingHom.ker (Algebra.ofId A (R ⧸ Ideal.span {x})) = J := hker
+  have hker' :
+      RingHom.ker (Algebra.ofId A (R ⧸ Ideal.span {x}) : A →+* R ⧸ Ideal.span {x}) = J := hker
   have eAlg : (A ⧸ J) ≃ₐ[A] (R ⧸ Ideal.span {x}) :=
     (Ideal.quotientEquivAlgOfEq A hker'.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective hsurj')
@@ -853,7 +854,7 @@ theorem isN1_atPrime_reduce {A C K : Type u} [CommRing A] [IsDomain A] [IsIntegr
     IsN1 (Localization.AtPrime 𝔮) := by
   -- The prime of `A` lying under `𝔮`.
   let 𝔫 : Ideal A := 𝔮.comap (algebraMap A C)
-  have h𝔫 : 𝔫.IsPrime := Ideal.comap_isPrime (algebraMap A C) 𝔮
+  have h𝔫 : 𝔫.IsPrime := Ideal.comap_isPrime 𝔮 (algebraMap A C)
   -- (a) The localized base `A₁ = A_𝔫`, with `K` as its fraction field.
   have hunitsAK : ∀ t : 𝔫.primeCompl, IsUnit (algebraMap A K (t : A)) := by
     intro t

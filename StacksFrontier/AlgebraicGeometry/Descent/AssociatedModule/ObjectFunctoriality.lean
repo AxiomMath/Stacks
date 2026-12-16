@@ -352,7 +352,7 @@ two big fppf sites.
 It is also the comparison carried by the fibre-product route round the square of ringed sites of
 Stacks 04IR, so
 `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/BigSiteStarPullback.lean` states
-`AlgebraicGeometry.BigFppfOver.comparisonComp_objStarPullbackIso` against this declaration
+`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_objStarPullbackIso` against this declaration
 rather than against a second copy of it. -/
 public noncomputable def objBaseChangeSharp :
     structureSheaf B S hS ⟶

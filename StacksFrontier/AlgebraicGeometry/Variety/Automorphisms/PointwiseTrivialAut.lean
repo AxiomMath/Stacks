@@ -92,7 +92,7 @@ theorem eq_id_of_isIso_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}} [
     f = 𝟙 X := by
   refine eq_id_of_affine_curve_restrictions p f hf hpoints hdim ?_
   intro C _ _ q _ g _ hg hgpoints hdimC
-  let _ : IsVariety k q := { }
+  let _ : IsVariety k q := { toIsIntegral := inferInstance }
   let _ : IsCurve k q := { topologicalKrullDim_eq_one := hdimC }
   exact eq_id_of_eq_on_points_of_isCurve q g hg hgpoints
 

@@ -406,23 +406,6 @@ theorem objRestrictPhi_counit :
     ← (Stacks.SheafOfModules.Tensor.ringSheaf (objRingedSite B S hS U).O).obj.map_id]
   congr 1
 
-/-- **The second compatibility of the two structure maps of the crossover.**  It is
-`Stacks.SheafOfModules.InternalHom.unit_of_counit`: the first compatibility together with
-invertibility of `φ` already determines it. -/
-theorem objRestrictPhi_unit :
-    (objRestrictPhi B S hS U).hom ≫
-        (localizationEquivalence B S hS U).symm.functor.op.whiskerLeft
-          (objRestrictPsi B S hS U).hom ≫
-        Functor.whiskerRight (NatTrans.op (localizationEquivalence B S hS U).symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (sliceRingedSite B S hS U).O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (sliceRingedSite B S hS U).O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u + 1, u, u}
-    (objRingedSite B S hS U) (sliceRingedSite B S hS U) (localizationEquivalence B S hS U).symm
-    (isContinuous_localizationEquivalence_symm_functor' B S hS U)
-    (isContinuous_localizationEquivalence_symm_inverse' B S hS U)
-    (objRestrictPhi B S hS U) (isIso_objRestrictPhi B S hS U)
-    (objRestrictPsi B S hS U) (objRestrictPhi_counit B S hS U)
-
 /-- **The images of the objects over `U` cover the final object of `(objScheme U)_étale`.**  Every
 object of the small étale site of the scheme of `U` is isomorphic to one of them — indeed equal to
 one, the unit of the localization equivalence being the identity — so the sieve of arrows
@@ -486,7 +469,17 @@ theorem isPseudoCoherentFrom_objRestrictFunctor_overFunctor
     (isContinuous_localizationEquivalence_symm_functor' B S hS U)
     (isContinuous_localizationEquivalence_symm_inverse' B S hS U)
     (objRestrictPhi B S hS U) (objRestrictPsi B S hS U)
-    (objRestrictPhi_counit B S hS U) (objRestrictPhi_unit B S hS U)
+    (by
+      ext A : 3
+      exact (Category.id_comp _).trans (NatTrans.congr_app (objRestrictPhi_counit B S hS U) A))
+    (@Stacks.SheafOfModules.InternalHom.unit_of_counit.{u + 1, u, u}
+      (objRingedSite B S hS U) (sliceRingedSite B S hS U) (localizationEquivalence B S hS U).symm
+      (isContinuous_localizationEquivalence_symm_functor' B S hS U)
+      (isContinuous_localizationEquivalence_symm_inverse' B S hS U)
+      (objRestrictPhi B S hS U) (isIso_objRestrictPhi B S hS U) (objRestrictPsi B S hS U)
+      (by
+        ext A : 3
+        exact (Category.id_comp _).trans (NatTrans.congr_app (objRestrictPhi_counit B S hS U) A)))
     (isIso_objRestrictPhi B S hS U)
     inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance

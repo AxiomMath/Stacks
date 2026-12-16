@@ -44,7 +44,7 @@ theorem isIso_derivedBaseChangeComp_specMap_tilde (T : CochainComplex (ModuleCat
     (hT : CochainComplex.KFlat.{u, u} (((ModuleCat.restrictScalars a.hom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj T)) :
     IsIso (derivedBaseChangeComp (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c)
-      (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w
+      (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
       (DerivedCategory.Q.obj (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj T))
       _ ((derivedPullbackNatTrans (Spec.map c).toLRSHom.toShHom).app
         (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj T))) :=
@@ -57,7 +57,7 @@ theorem isIso_derivedBaseChangeComp_specMap_tilde_tensor (M N : CochainComplex (
     (hM : M.KFlat)
     (hN : ((CochainComplex.restrictScalars a.hom).obj N).KFlat) :
     IsIso (derivedBaseChangeComp (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c)
-      (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w
+      (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
       (DerivedCategory.Q.obj
         (((Stacks.SheafOfModules.Tensor.tensorComplex (specCommRingSheaf A)).obj
           (tildeComplexMod M)).obj (tildeComplexMod N)))
@@ -81,7 +81,7 @@ theorem isIso_derivedBaseChangeComp_specMap_tilde_tensor_of_isQuasicoherent
     (G : CochainComplex (Spec A).Modules ℤ) (hG : ∀ n, (G.X n).IsQuasicoherent)
     (hN : ((CochainComplex.restrictScalars a.hom).obj (sectionsComplex G)).KFlat) :
     IsIso (derivedBaseChangeComp (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c)
-      (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w
+      (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
       (DerivedCategory.Q.obj
         (((Stacks.SheafOfModules.Tensor.tensorComplex (specCommRingSheaf A)).obj
           (tildeComplexMod M)).obj (show CochainComplex (SpecModules A) ℤ from G)))
@@ -107,7 +107,7 @@ theorem isIso_derivedBaseChangeComp_specMap_tensor
     (hN : ((CochainComplex.restrictScalars a.hom).obj
       (sectionsComplex (show CochainComplex (Spec A).Modules ℤ from G))).KFlat) :
     IsIso (derivedBaseChangeComp (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c)
-      (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w
+      (isPullback_SpecMap_of_isPushout _ _ _ _ h).w
       (DerivedCategory.Q.obj (HomologicalComplex.mapBifunctor P G
         (Stacks.SheafOfModules.Tensor.sheafTensor (Spec A).toRingedSpace.sheaf)
         (ComplexShape.up ℤ)))
@@ -126,12 +126,12 @@ theorem isIso_derivedBaseChangeComp_specMap_tensor
         from tildeComplexMod M) :=
     Stacks.TildeStalk.kFlatComplex_tilde A M hM
   refine (isIso_derivedBaseChangeComp_tensor_iff_of_kFlat _ _ _ _
-    (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w P G hP).1 ?_
+    (isPullback_SpecMap_of_isPushout _ _ _ _ h).w P G hP).1 ?_
   refine (isIso_derivedBaseChangeComp_tensor_iff_of_iso _ _ _ _
-    (comp_toShHom_of_comm (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w)
+    (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ h).w)
       e _ _ _).1 ?_
   exact (isIso_derivedBaseChangeComp_tensor_iff_of_kFlat _ _ _ _
-    (Stacks.Cohomology.DerivedBaseChange.isPullback_specMap h).w _ G hMt).2
+    (isPullback_SpecMap_of_isPushout _ _ _ _ h).w _ G hMt).2
     (isIso_derivedBaseChangeComp_specMap_tilde_tensor_of_isQuasicoherent h M hM _ hG hN)
 
 end AlgebraicGeometry

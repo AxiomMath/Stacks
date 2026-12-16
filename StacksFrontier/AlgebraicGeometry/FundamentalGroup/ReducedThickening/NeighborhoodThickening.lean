@@ -71,10 +71,6 @@ theorem exists_lift_of_support_le {Z : Scheme.{u}} (J : Z.IdealSheafData) (W : Z
     rwa [Scheme.Opens.range_ι, J.range_subschemeι]
   exact ⟨IsOpenImmersion.lift W.ι J.subschemeι hr, IsOpenImmersion.lift_fac _ _ _⟩
 
-/-- **Taking inverse images of opens is monotone.** -/
-theorem opens_preimage_mono {Z W : Scheme.{u}} (f : Z ⟶ W) {U V : W.Opens} (h : U ≤ V) :
-    f ⁻¹ᵁ U ≤ f ⁻¹ᵁ V := fun _ hx => h hx
-
 /-! ### The two closed subschemes of a thickening have the same support -/
 
 variable {X X' : Scheme.{u}} {i : X' ⟶ X} (hi : IsThickening i)
@@ -163,7 +159,7 @@ theorem Neighborhood.image_preimage (V : Neighborhood X Y) :
 theorem Neighborhood.preimage_le_preimage {V W : Neighborhood X Y} (h : V ≤ W) :
     Neighborhood.preimage hi Y Y' jY hjY hjYt V ≤ Neighborhood.preimage hi Y Y' jY hjY hjYt W :=
   show i ⁻¹ᵁ Neighborhood.open X Y W ≤ i ⁻¹ᵁ Neighborhood.open X Y V from
-    opens_preimage_mono i h
+    i.preimage_mono h
 
 /-- Taking images preserves the order on neighbourhoods. -/
 theorem Neighborhood.image_le_image {V' W' : Neighborhood X' Y'} (h : V' ≤ W') :
@@ -177,7 +173,7 @@ omit hi hjY hjYt in
 /-- **The restriction of a thickening to an open commutes with shrinking the open.** -/
 theorem morphismRestrict_comp_homOfLE {W W₂ : X.Opens} (h : W₂ ≤ W) :
     (i ∣_ W₂) ≫ X.homOfLE h =
-      X'.homOfLE (opens_preimage_mono i h) ≫ (i ∣_ W) := by
+      X'.homOfLE (i.preimage_mono h) ≫ (i ∣_ W) := by
   apply (cancel_mono W.ι).1
   rw [Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, Category.assoc, morphismRestrict_ι,
     ← Category.assoc, Scheme.homOfLE_ι]

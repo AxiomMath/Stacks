@@ -235,7 +235,6 @@ theorem flatModuleLiftBaseChangeInstance_of_hasFlatAlgebraLift_imp
     exact isNilpotent_ideal_map hnilA _
   -- the comparison of the two base changes of `Q'`
   obtain ⟨eQQ, heQQ⟩ := exists_algEquiv_tensorBaseChange A' A P' P Q' hsurjA hsurjP hkerP
-    (fun a => IsScalarTower.algebraMap_apply A P (P ⊗[P'] Q') a)
   have : IsScalarTower A' Q' (P ⊗[P'] Q') := IsScalarTower.to₁₃₄ A' P' Q' (P ⊗[P'] Q')
   -- the presentation of `C` over `Q = P ⊗_{P'} Q'`
   let : Algebra (P ⊗[P'] Q') C :=

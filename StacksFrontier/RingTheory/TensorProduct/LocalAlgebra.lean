@@ -89,7 +89,7 @@ means `M = K`, so `R ≅ L` is itself a field.
 private lemma uniquePrime_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S)
     (h : ∃! P : Ideal S, P.IsPrime) : ∃! P : Ideal R, P.IsPrime := by
   obtain ⟨P, hP, huniq⟩ := h
-  refine ⟨Ideal.comap e P, Ideal.comap_isPrime e P, fun Q hQ => ?_⟩
+  refine ⟨Ideal.comap (e : R →+* S) P, Ideal.comap_isPrime P _, fun Q hQ => ?_⟩
   have heq : Ideal.comap (e.symm : S →+* R) Q = P := huniq _ (Ideal.comap_isPrime _ _)
   have hback : Ideal.comap (e : R →+* S) (Ideal.comap (e.symm : S →+* R) Q) = Q := by
     rw [Ideal.comap_comap, e.symm_comp, Ideal.comap_id]
@@ -269,12 +269,13 @@ private lemma fibre_unique_prime_core
   have hkerg : RingHom.ker (g.toRingHom : (Cb ⊗[RA] RB) →+* _) ≤ nilradical (Cb ⊗[RA] RB) := by
     have hke := Algebra.TensorProduct.map_ker ψ (AlgHom.id RA RB) hψsurj Function.surjective_id
     have hkereq : RingHom.ker (g.toRingHom : (Cb ⊗[RA] RB) →+* _)
-        = Ideal.map Algebra.TensorProduct.includeLeft (RingHom.ker ψ) ⊔
-          Ideal.map Algebra.TensorProduct.includeRight (RingHom.ker (AlgHom.id RA RB)) := hke
+        = (RingHom.ker (ψ : Cb →+* F)).map Algebra.TensorProduct.includeLeftRingHom ⊔
+          (RingHom.ker (AlgHom.id RA RB : RB →+* RB)).map
+            Algebra.TensorProduct.includeRightRingHom := hke
     rw [hkereq]
-    have hkid : Ideal.map (Algebra.TensorProduct.includeRight (R := RA) (A := Cb) (B := RB))
-        (RingHom.ker (AlgHom.id RA RB)) = ⊥ := by
-      have : RingHom.ker (AlgHom.id RA RB) = ⊥ := by
+    have hkid : (RingHom.ker (AlgHom.id RA RB : RB →+* RB)).map
+        (Algebra.TensorProduct.includeRightRingHom (R := RA) (A := Cb) (B := RB)) = ⊥ := by
+      have : RingHom.ker (AlgHom.id RA RB : RB →+* RB) = ⊥ := by
         rw [RingHom.ker_eq_bot_iff_eq_zero]; intro x hx; simpa using hx
       rw [this, Ideal.map_bot]
     rw [hkid, sup_bot_eq]
@@ -471,7 +472,7 @@ private lemma mc_pow_mem {A C : Type*} [CommRing A] [CommRing C] [IsLocalRing A]
     have hmle : maximalIdeal A ≤ Ideal.comap (algebraMap A (C ⧸ N)) P := fun a ha => by
       rw [Ideal.mem_comap, hmAN a ha]
       exact P.zero_mem
-    rw [le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime _ P).ne_top) hmle]
+    rw [le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.comap_isPrime P _).ne_top) hmle]
     exact maximalIdeal.isMaximal A
   have hxmem : (Ideal.Quotient.mk N) x ∈ maximalIdeal (C ⧸ N) := by
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]

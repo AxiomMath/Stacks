@@ -20,12 +20,13 @@ surjective, while `π` is integral.
   factorization itself, with the normalization of `S` in `X` as its intermediate scheme.  A
   proper morphism is quasi-compact and quasi-separated, so this is also the factorization of
   [Stacks Project, Tag 03H2].
-* `Stacks.SteinFactorization.quasiCompact_toNormalization`,
-  `Stacks.SteinFactorization.quasiSeparated_toNormalization`,
+* Mathlib's instances `AlgebraicGeometry.Scheme.Hom.instQuasiCompactToNormalization` and
+  `AlgebraicGeometry.Scheme.Hom.instQuasiSeparatedToNormalization`, tagged here, and
   `Stacks.SteinFactorization.universallyClosed_toNormalization`,
   `Stacks.SteinFactorization.surjective_toNormalization`: the four properties of the first
   factor.
-* `Stacks.SteinFactorization.isIntegralHom_fromNormalization`: the second factor is integral.
+* Mathlib's instance `AlgebraicGeometry.Scheme.Hom.instIsIntegralHomFromNormalization`, tagged
+  here: the second factor is integral.
 
 ## Implementation notes
 
@@ -50,34 +51,24 @@ namespace Stacks.SteinFactorization
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
-section QuasiCompact
-
-variable [QuasiCompact f] [QuasiSeparated f]
-
 add_to_stacks 03GY "relative_normalization"
   AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization
 add_to_stacks 03H2 "normalization" AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization
 
-/-- **Stacks Project, Tag 03GY.**  The first map of the factorization is quasi-compact. -/
-@[stacks 03GY "first_quasi_compact"]
-public theorem quasiCompact_toNormalization : QuasiCompact f.toNormalization :=
-  inferInstance
+/- **Stacks Project, Tag 03GY.**  For `f` quasi-compact and quasi-separated, the first map of the
+factorization is quasi-compact and quasi-separated, and the second map, the structure morphism of
+the normalization of `S` in `X`, is integral. These are Mathlib's instances.
 
-/-- **Stacks Project, Tag 03GY.**  The first map of the factorization is quasi-separated. -/
-@[stacks 03GY "first_quasi_separated"]
-public theorem quasiSeparated_toNormalization : QuasiSeparated f.toNormalization :=
-  inferInstance
-
-/-- **Stacks Project, Tag 03GY.**  The second map of the factorization, the structure morphism
-of the normalization of `S` in `X`, is integral.
-
-A proper morphism is quasi-compact and quasi-separated, so this also supplies the integrality of
-the second factor in [Stacks Project, Tag 03H2]. -/
-@[stacks 03GY "integral_second_map", stacks 03H2 "integral_second_map"]
-public theorem isIntegralHom_fromNormalization : IsIntegralHom f.fromNormalization :=
-  inferInstance
-
-end QuasiCompact
+A proper morphism is quasi-compact and quasi-separated, so the last one also supplies the
+integrality of the second factor in [Stacks Project, Tag 03H2]. -/
+add_to_stacks 03GY "first_quasi_compact"
+  AlgebraicGeometry.Scheme.Hom.instQuasiCompactToNormalization
+add_to_stacks 03GY "first_quasi_separated"
+  AlgebraicGeometry.Scheme.Hom.instQuasiSeparatedToNormalization
+add_to_stacks 03GY "integral_second_map"
+  AlgebraicGeometry.Scheme.Hom.instIsIntegralHomFromNormalization
+add_to_stacks 03H2 "integral_second_map"
+  AlgebraicGeometry.Scheme.Hom.instIsIntegralHomFromNormalization
 
 section UniversallyClosed
 

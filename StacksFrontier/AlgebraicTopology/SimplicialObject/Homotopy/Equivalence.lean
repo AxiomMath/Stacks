@@ -318,52 +318,47 @@ private lemma max_const_one : ∀ x : Fin 2, max x 1 = 1 := by decide
 
 /-! #### The simplicial identities in `Δ[1]`, elementwise -/
 
-/-- An equality of maps of sets, evaluated at a point. -/
-private lemma elt {A B : Type w} {f g : A ⟶ B} (h : f = g) (x : A) :
-    (ConcreteCategory.hom f) x = (ConcreteCategory.hom g) x :=
-  congrArg (fun k => (ConcreteCategory.hom k) x) h
-
 private lemma delta_zero_sigma_zero {n : ℕ} (β : (Δ[1] : SSet.{w}) _⦋n⦌) :
     (Δ[1] : SSet.{w}).δ 0 ((Δ[1] : SSet.{w}).σ 0 β) = β :=
-  elt ((Δ[1] : SSet.{w}).δ_comp_σ_self' (i := (0 : Fin (n + 1))) (by simp)) β
+  types_congr_hom ((Δ[1] : SSet.{w}).δ_comp_σ_self' (i := (0 : Fin (n + 1))) (by simp)) β
 
 private lemma delta_last_sigma_last {n : ℕ} (β : (Δ[1] : SSet.{w}) _⦋n⦌) :
     (Δ[1] : SSet.{w}).δ (Fin.last (n + 1)) ((Δ[1] : SSet.{w}).σ (Fin.last n) β) = β :=
-  elt ((Δ[1] : SSet.{w}).δ_comp_σ_succ' (i := Fin.last n) (Fin.succ_last n).symm) β
+  types_congr_hom ((Δ[1] : SSet.{w}).δ_comp_σ_succ' (i := Fin.last n) (Fin.succ_last n).symm) β
 
 private lemma delta_castSucc_sigma_succ {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1))
     (hij : i ≤ j.castSucc) (β : (Δ[1] : SSet.{w}) _⦋n + 1⦌) :
     (Δ[1] : SSet.{w}).δ i.castSucc ((Δ[1] : SSet.{w}).σ j.succ β)
       = (Δ[1] : SSet.{w}).σ j ((Δ[1] : SSet.{w}).δ i β) :=
-  elt ((Δ[1] : SSet.{w}).δ_comp_σ_of_le hij) β
+  types_congr_hom ((Δ[1] : SSet.{w}).δ_comp_σ_of_le hij) β
 
 private lemma delta_succ_sigma_castSucc {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1))
     (hji : j.castSucc < i) (β : (Δ[1] : SSet.{w}) _⦋n + 1⦌) :
     (Δ[1] : SSet.{w}).δ i.succ ((Δ[1] : SSet.{w}).σ j.castSucc β)
       = (Δ[1] : SSet.{w}).σ j ((Δ[1] : SSet.{w}).δ i β) :=
-  elt ((Δ[1] : SSet.{w}).δ_comp_σ_of_gt hji) β
+  types_congr_hom ((Δ[1] : SSet.{w}).δ_comp_σ_of_gt hji) β
 
 private lemma delta_succ_castSucc_sigma_succ {n : ℕ} (j : Fin (n + 1))
     (β : (Δ[1] : SSet.{w}) _⦋n + 1⦌) :
     (Δ[1] : SSet.{w}).δ j.castSucc.succ ((Δ[1] : SSet.{w}).σ j.succ β) = β :=
-  elt ((Δ[1] : SSet.{w}).δ_comp_σ_self' (i := j.succ) (Fin.succ_castSucc j)) β
+  types_congr_hom ((Δ[1] : SSet.{w}).δ_comp_σ_self' (i := j.succ) (Fin.succ_castSucc j)) β
 
 private lemma delta_succ_castSucc_sigma_castSucc {n : ℕ} (j : Fin (n + 1))
     (β : (Δ[1] : SSet.{w}) _⦋n + 1⦌) :
     (Δ[1] : SSet.{w}).δ j.castSucc.succ ((Δ[1] : SSet.{w}).σ j.castSucc β) = β :=
-  elt ((Δ[1] : SSet.{w}).δ_comp_σ_succ (i := j.castSucc)) β
+  types_congr_hom ((Δ[1] : SSet.{w}).δ_comp_σ_succ (i := j.castSucc)) β
 
 private lemma sigma_castSucc_sigma {n : ℕ} (i j : Fin (n + 1)) (hij : i ≤ j)
     (β : (Δ[1] : SSet.{w}) _⦋n⦌) :
     (Δ[1] : SSet.{w}).σ i.castSucc ((Δ[1] : SSet.{w}).σ j β)
       = (Δ[1] : SSet.{w}).σ j.succ ((Δ[1] : SSet.{w}).σ i β) :=
-  elt ((Δ[1] : SSet.{w}).σ_comp_σ hij) β
+  types_congr_hom ((Δ[1] : SSet.{w}).σ_comp_σ hij) β
 
 private lemma sigma_succ_sigma {n : ℕ} (i j : Fin (n + 1)) (hji : j ≤ i)
     (β : (Δ[1] : SSet.{w}) _⦋n⦌) :
     (Δ[1] : SSet.{w}).σ i.succ ((Δ[1] : SSet.{w}).σ j β)
       = (Δ[1] : SSet.{w}).σ j.castSucc ((Δ[1] : SSet.{w}).σ i β) :=
-  (elt ((Δ[1] : SSet.{w}).σ_comp_σ hji) β).symm
+  (types_congr_hom ((Δ[1] : SSet.{w}).σ_comp_σ hji) β).symm
 
 /-! #### The homotopy attached to a pointwise operation -/
 

@@ -112,7 +112,7 @@ private theorem map_universalPolynomial_eq {R : Type*} [CommRing R] (n d : ℕ)
     refine Finset.sum_eq_zero fun E _ ↦ ?_
     by_cases he : multiIndexExponent n d E = m
     · simp [he, universalCoefficientSpecialization, universalCoefficient, hcoeff]
-    · simp [he]
+    · simp [Ne.symm he]
   · have hm : ∑ j : Fin n, m j ≤ d := by
       simpa [Finsupp.sum_fintype] using
         (MvPolynomial.le_totalDegree (MvPolynomial.mem_support_iff.mpr hcoeff)).trans (hd i)
@@ -121,7 +121,7 @@ private theorem map_universalPolynomial_eq {R : Type*} [CommRing R] (n d : ℕ)
     · intro F _ hFE
       have hFm : multiIndexExponent n d F ≠ m := fun he ↦
         hFE (multiIndexExponent_injective n d (he.trans (by simp)))
-      simp [hFm]
+      simp [hFm.symm]
     · exact fun h ↦ absurd (Finset.mem_univ _) h
 
 /-- Every finite family of polynomials in `n` variables is the specialization of the universal

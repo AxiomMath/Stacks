@@ -324,11 +324,9 @@ theorem Hom.isDegreewiseSurjective_baseChange {d : K₁ →ₗ[R] K₀} {d' : L�
     (a : Hom d d') (ha : a.IsDegreewiseSurjective) :
     (a.baseChange S).IsDegreewiseSurjective := by
   refine ⟨?_, ?_⟩
-  · change Function.Surjective (a.neg.baseChange S)
-    rw [LinearMap.baseChange_eq_lTensor]
+  · rw [LinearMap.baseChange_eq_lTensor]
     exact LinearMap.lTensor_surjective S ha.1
-  · change Function.Surjective (a.zero.baseChange S)
-    rw [LinearMap.baseChange_eq_lTensor]
+  · rw [LinearMap.baseChange_eq_lTensor]
     exact LinearMap.lTensor_surjective S ha.2
 
 variable {d : K₁ →ₗ[R] K₀} {d' : L₁ →ₗ[R] L₀}

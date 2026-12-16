@@ -1007,7 +1007,7 @@ theorem exists_cover_of_openSubspace_cover (hY : IsAlgebraicSpace B S hS Y)
       exact hw
   have hY'rep : Y'.IsRepresentable := by
     refine isRepresentable_of_isOpenImmersion_cover B S hS hY'.isSheaf
-      (ι := ULift.{u} Bool) ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff)
+      (ι := ULift.{u} Bool) ((Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff)
       (μ := max ((BigFppfOver.toScheme B S hS).obj (ZV ⨿ O'.toFunctor.reprX)).size
         ((BigFppfOver.toScheme B S hS).obj (pullback ν j).reprX).size)
       (max_lt (ZV ⨿ O'.toFunctor.reprX).left.property (pullback ν j).reprX.left.property)

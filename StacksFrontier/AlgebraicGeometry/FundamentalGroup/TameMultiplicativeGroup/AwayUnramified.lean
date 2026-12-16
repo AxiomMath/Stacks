@@ -203,7 +203,7 @@ theorem isUnramifiedAt_of_cover_of_not_mem {F A C Ω : Type*} [Field F] [CommRin
         (IntermediateField.adjoin K'' (Set.range ψ))))) := by
     rw [Set.disjoint_left]
     rintro _ ⟨n, rfl⟩ hmem
-    exact hsP ((Ideal.comap_isPrime _ P).mem_of_pow_mem n hmem)
+    exact hsP ((Ideal.comap_isPrime P _).mem_of_pow_mem n hmem)
   exact isUnramifiedAt_of_disjoint_of_point (K'' := K'') (Rf := localAway hs) _ hM ψN hψ P hdisj
 
 end AlgebraicGeometry.TameMultiplicativeGroup

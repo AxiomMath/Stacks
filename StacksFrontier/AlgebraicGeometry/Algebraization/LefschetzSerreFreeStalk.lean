@@ -81,7 +81,7 @@ theorem free_of_ringEquiv_of_addEquiv {R S : Type*} [CommRing R] [CommRing S] (e
   ext j
   simp only [g, AddEquiv.trans_apply, hf, LinearEquiv.coe_toAddEquiv,
     Finsupp.mapRange.addEquiv_symm, Finsupp.mapRange.addEquiv_apply, Finsupp.mapRange_apply,
-    Finsupp.smul_apply, smul_eq_mul, RingEquiv.toAddEquiv_eq_coe]
+    smul_apply, smul_eq_mul, RingEquiv.toAddEquiv_eq_coe]
   simp
 
 /-! ### The stalk of a direct image along a closed immersion -/

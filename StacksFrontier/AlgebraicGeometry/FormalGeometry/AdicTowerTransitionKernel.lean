@@ -176,7 +176,7 @@ lemma pow_ker_appTop_thickeningIncl (n : ℕ) :
     rw [Ideal.map_pow]
     refine le_bot_iff.mp ?_
     rw [← hdown]
-    exact pow_le_pow_left' (ker_appTop_map_ΓSpecIso_le φ) (n + 2)
+    exact pow_le_pow_left (ker_appTop_map_ΓSpecIso_le φ) (n + 2)
   rw [Ideal.map_eq_bot_iff_le_ker] at hmap
   refine le_bot_iff.mp fun x hx => ?_
   have hinj : Function.Injective

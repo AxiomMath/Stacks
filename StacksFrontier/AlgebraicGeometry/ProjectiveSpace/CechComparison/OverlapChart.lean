@@ -90,12 +90,6 @@ theorem lineOverlapExponents_zero (d a : ℤ) : lineOverlapExponents d a 0 = d -
 theorem lineOverlapExponents_one (d a : ℤ) : lineOverlapExponents d a 1 = a := by
   simp [lineOverlapExponents]
 
-/-- The projective line has two coordinates, so an index other than `0` is `1`. -/
-theorem eq_one_of_ne_zero_fin_two {j : Fin 2} (h : j ≠ 0) : j = 1 := by
-  fin_cases j
-  · exact absurd rfl h
-  · rfl
-
 /-- `T₀^{d-a} T₁^{a}` is a degree-`d` Laurent monomial of the projective line. -/
 theorem lineOverlapExponents_mem (d a : ℤ) :
     lineOverlapExponents d a ∈ laurentMonomials 1 d (Set.univ : Set (Fin 2)) := by
@@ -121,7 +115,7 @@ def laurentMonomialsUnivFinTwoEquiv (d : ℤ) :
     change lineOverlapExponents d (e.val 1) j = e.val j
     rcases eq_or_ne j 0 with rfl | hj
     · rw [lineOverlapExponents_zero]; omega
-    · rw [eq_one_of_ne_zero_fin_two hj, lineOverlapExponents_one])
+    · rw [Fin.eq_one_of_ne_zero _ hj, lineOverlapExponents_one])
   right_inv a := lineOverlapExponents_one d a
 
 /-- **The overlap chart of the projective line is the Laurent ring.** The degree-`d` part of

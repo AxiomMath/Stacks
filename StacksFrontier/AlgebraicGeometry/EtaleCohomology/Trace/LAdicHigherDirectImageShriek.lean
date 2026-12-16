@@ -54,7 +54,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- The levels of a tower obtained from a strict tower by an additive functor are killed by the
 powers of `ℓ`. -/

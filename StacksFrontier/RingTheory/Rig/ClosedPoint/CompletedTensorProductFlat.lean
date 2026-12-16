@@ -56,7 +56,7 @@ public theorem isMaximalAmongPrimesAvoiding_comap_of_isIntegral
     (hp : Ideal.IsMaximalAmongPrimesAvoiding I (q.comap (ψ.comp φ)))
     (hint : (Ideal.quotientMap (I := q.comap (ψ.comp φ)) q (ψ.comp φ) le_rfl).IsIntegral) :
     Ideal.IsMaximalAmongPrimesAvoiding (I.map φ) (q.comap ψ) := by
-  have : (q.comap ψ).IsPrime := Ideal.comap_isPrime ψ q
+  have : (q.comap ψ).IsPrime := Ideal.comap_isPrime q ψ
   have hsφ : (q.comap ψ).comap φ = q.comap (ψ.comp φ) := Ideal.comap_comap φ ψ
   let πS : A ⧸ q.comap (ψ.comp φ) →+* S ⧸ q.comap ψ :=
     Ideal.quotientMap (q.comap ψ) φ (le_of_eq hsφ.symm)
@@ -69,9 +69,9 @@ public theorem isMaximalAmongPrimesAvoiding_comap_of_isIntegral
   intro t ht hst htavoid
   have : t.IsPrime := ht
   have hcomapeq : t.comap φ = q.comap (ψ.comp φ) :=
-    hp.2 _ (Ideal.comap_isPrime φ t) (hsφ ▸ Ideal.comap_mono hst)
+    hp.2 _ (Ideal.comap_isPrime t φ) (hsφ ▸ Ideal.comap_mono hst)
       fun h ↦ htavoid (Ideal.map_le_iff_le_comap.mpr h)
-  have : (q.comap (ψ.comp φ)).IsPrime := Ideal.comap_isPrime (ψ.comp φ) q
+  have : (q.comap (ψ.comp φ)).IsPrime := Ideal.comap_isPrime q (ψ.comp φ)
   let : Algebra (A ⧸ q.comap (ψ.comp φ)) (S ⧸ q.comap ψ) := πS.toAlgebra
   have : Algebra.IsIntegral (A ⧸ q.comap (ψ.comp φ)) (S ⧸ q.comap ψ) := ⟨hintS⟩
   have hkers : Ideal.comap (Ideal.Quotient.mk (q.comap ψ)) (⊥ : Ideal (S ⧸ q.comap ψ)) =
@@ -117,11 +117,11 @@ public theorem isClosedPointAwayFrom_comap_of_isClosedPointAwayFrom
     (q : Ideal T) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom (I.map Φ) q)
     (hpA : Ideal.IsClosedPointAwayFrom I (q.comap Φ)) :
-    letI : (q.comap ψ).IsPrime := Ideal.comap_isPrime ψ q
+    letI : (q.comap ψ).IsPrime := Ideal.comap_isPrime q ψ
     Ideal.IsClosedPointAwayFrom (I.map φ) (q.comap ψ) := by
   subst hΦ
   let : IsAdicComplete (I.map (ψ.comp φ)) T := hcomplete
-  have : (q.comap ψ).IsPrime := Ideal.comap_isPrime ψ q
+  have : (q.comap ψ).IsPrime := Ideal.comap_isPrime q ψ
   have hrel := rigPoint_relative_tfae
     (isWeaklyAdmissible_of_isAdicComplete I hI (isIdealOfDefinition_of_isAdic hI))
     (isWeaklyAdmissible_of_isAdicComplete (I.map (ψ.comp φ)) hmap

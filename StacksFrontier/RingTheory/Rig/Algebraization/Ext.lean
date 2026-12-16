@@ -95,9 +95,7 @@ public noncomputable def coordinatePresentation
   X₁ := (presentation f).toExtension.Cotangent
   X₀ := Fin n → PresentationQuotient f
   d := LinearMap.pi fun i ↦
-    (Finsupp.lapply i) ∘ₗ
-      (presentation f).cotangentSpaceBasis.repr.toLinearMap ∘ₗ
-      (presentation f).toExtension.cotangentComplex
+    (presentation f).cotangentSpaceBasis.coord i ∘ₗ (presentation f).toExtension.cotangentComplex
 
 /-- The basis isomorphism from the coordinate presentation to the presentation complex
 whose degree-zero term is the cotangent space. -/
@@ -192,8 +190,7 @@ public noncomputable def truncatedDifferential (hm : m ≤ n)
     (presentation f).toExtension.Cotangent →ₗ[PresentationQuotient f]
       (Fin m → PresentationQuotient f) :=
   LinearMap.pi fun i ↦
-    (Finsupp.lapply (Fin.castLE hm i)) ∘ₗ
-      (presentation f).cotangentSpaceBasis.repr.toLinearMap ∘ₗ
+    (presentation f).cotangentSpaceBasis.coord (Fin.castLE hm i) ∘ₗ
       (presentation f).toExtension.cotangentComplex
 
 /-- The presentation complex truncated in degree zero to the first `m` differentials.

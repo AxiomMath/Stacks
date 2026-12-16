@@ -340,7 +340,7 @@ theorem exists_uniform_constantComplex_representation_of_connectedSpace [Connect
   refine ⟨ι, fun j => j.1, fun j => j.2.val, ?_, fun j => j.2.property⟩
   refine J.transitive hS _ fun W g hg => ?_
   rcases isEmpty_or_nonempty W.left with hW | hW
-  · exact J.superset_covering bot_le (bot_mem_topology_of_isEmpty W hW)
+  · exact J.superset_covering bot_le (bot_mem_topology W)
   · obtain ⟨w⟩ := hW
     obtain ⟨s, hs⟩ := hSm hg
     obtain ⟨es⟩ := hs₀ W w hs

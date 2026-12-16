@@ -179,7 +179,7 @@ theorem isFiniteLocallyFreeOfRank_subschemeι_iff
         simp only [g, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] }
   have hsurj : Function.Surjective ψ :=
     (I.subschemeι_app_surjective ⟨⊤, isAffineOpen_top _⟩).comp (polyHom_bijective n s).2
-  have hker : RingHom.ker ψ.toRingHom = probeIdeal n s I := by
+  have hker : RingHom.ker (ψ : MvPolynomial n A →+* Γ(I.subscheme, ⊤)) = probeIdeal n s I := by
     change RingHom.ker (I.subschemeι.appTop.hom.comp (polyHom n s)) = _
     rw [← RingHom.comap_ker]
     exact congrArg (Ideal.comap (polyHom n s)) (I.ker_subschemeι_app ⟨⊤, isAffineOpen_top _⟩)

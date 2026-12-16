@@ -249,7 +249,7 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
 
 /-- **For divisible `B` the discrete `G`-module of locally constant functions `G → B` is an
 injective object.** -/
-instance injective_locallyConstantGModule [DivisibleBy B ℤ] :
+instance injective_locallyConstantGModule [IsDivisibleBy B ℕ] :
     Injective (locallyConstantGModule G B) := by
   constructor
   intro X Y gm fm hfm
@@ -271,7 +271,7 @@ instance injective_locallyConstantGModule [DivisibleBy B ℤ] :
   have hfleq : ∀ (g : G) (x : X.obj.obj.V),
       fl ((X.obj.obj.ρ g).asHom.hom x) = (Y.obj.obj.ρ g).asHom.hom (fl x) :=
     fun g x ↦ ConcreteCategory.congr_hom (fm.hom.hom.comm g) x
-  obtain ⟨ψ', hψ'⟩ := (Module.Baer.of_divisible B).extension_property_addMonoidHom fl hflinj ψ
+  obtain ⟨ψ', hψ'⟩ := (Module.Baer.of_isDivisibleBy B).extension_property_addMonoidHom fl hflinj ψ
   refine ⟨orbitMap Y ψ', (gModuleHomEquiv G X (locallyConstantGModule G B)).injective
     (Subtype.ext (AddMonoidHom.ext fun x ↦ ?_))⟩
   change orbitHom Y ψ' (fl x) = G₀ x
@@ -346,17 +346,13 @@ lemma mem_torsionHull {x : charDual M} : x ∈ torsionHull M ↔ IsOfFinAddOrder
 
 /-- **The torsion hull is divisible**: the division of a torsion element of
 `Stacks.GroupCohomology.charDual M` is again torsion. -/
-instance divisibleBy_torsionHull : DivisibleBy ↥(torsionHull M) ℤ where
-  div x n := ⟨DivisibleBy.div (x : charDual M) n, by
-    rcases eq_or_ne n 0 with rfl | hn
-    · rw [DivisibleBy.div_zero]
-      exact (mem_torsionHull M).2 IsOfFinAddOrder.zero
-    · obtain ⟨m, hm, hmx⟩ := isOfFinAddOrder_iff_zsmul_eq_zero.1 ((mem_torsionHull M).1 x.property)
-      refine (mem_torsionHull M).2 (isOfFinAddOrder_iff_zsmul_eq_zero.2
-        ⟨m * n, mul_ne_zero hm hn, ?_⟩)
-      rw [mul_smul, DivisibleBy.div_cancel _ hn, hmx]⟩
-  div_zero x := Subtype.ext (DivisibleBy.div_zero _)
-  div_cancel x hn := Subtype.ext (by simpa using DivisibleBy.div_cancel (x : charDual M) hn)
+instance isDivisibleBy_torsionHull : IsDivisibleBy ↥(torsionHull M) ℕ where
+  exists_div x n hn := by
+    obtain ⟨y, hy⟩ := IsDivisibleBy.exists_div (x : charDual M) hn
+    obtain ⟨m, hm, hmx⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.1 ((mem_torsionHull M).1 x.property)
+    refine ⟨⟨y, (mem_torsionHull M).2 (isOfFinAddOrder_iff_nsmul_eq_zero.2
+      ⟨m * n, Nat.mul_pos hm (Nat.pos_of_ne_zero hn), ?_⟩)⟩, Subtype.ext (by simpa using hy)⟩
+    rw [mul_nsmul', hy, hmx]
 
 /-- **The torsion hull is torsion.** -/
 theorem isAddTorsion_torsionHull : IsAddTorsion ↥(torsionHull M) := by

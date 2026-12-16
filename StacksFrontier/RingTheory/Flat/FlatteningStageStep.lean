@@ -340,7 +340,7 @@ theorem flat_cokernel_and_injective_of_flat (R : Type max u y) [CommRing R] [IsL
     Module.Projective.of_equiv (tensorCommRight A B R).symm
   have hprime := closedFiberIdeal_tensorProduct_isPrime (A := A) (B := B) R
   have hq : 𝔮.comap (algebraMap R (B ⊗[A] R)) = maximalIdeal R :=
-    ((maximalIdeal.isMaximal R).eq_of_le (Ideal.comap_isPrime _ 𝔮).ne_top
+    ((maximalIdeal.isMaximal R).eq_of_le (Ideal.comap_isPrime 𝔮 _).ne_top
       (Ideal.map_le_iff_le_comap.mp hle)).symm
   let e := TensorProduct.finsuppScalarRight B (B ⊗[A] R) (B ⊗[A] R) (Fin r)
   let α' : (Fin r →₀ B ⊗[A] R) →ₗ[B ⊗[A] R] (B ⊗[A] R) ⊗[B] M :=
@@ -432,7 +432,7 @@ theorem exists_ideal_isFlatAtPrimesAbove_iff_of_cokernel {Q : Ideal B} [Q.IsPrim
     have h4 := congrArg (fun t ↦ TensorProduct.finsuppScalarRight A A R (Fin r →₀ B)
       (s.lTensor R t) e) h3
     simp only [LinearMap.lTensor_tmul, TensorProduct.finsuppScalarRight_apply_tmul_apply,
-      map_zero, Finsupp.coe_zero, Pi.zero_apply] at h4
+      map_zero, FunLike.coe_zero, Pi.zero_apply] at h4
     rwa [SetLike.mem_coe, RingHom.mem_ker, Algebra.algebraMap_eq_smul_one]
   · -- the vanishing of `I` forces the condition
     have hI : I ≠ ⊤ := by

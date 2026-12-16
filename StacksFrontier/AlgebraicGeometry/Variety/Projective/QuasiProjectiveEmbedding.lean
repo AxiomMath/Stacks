@@ -64,6 +64,7 @@ public theorem exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjecti
     rw [hg, Category.assoc, basisProjectiveSpaceIso_hom_comp_toSpec, ← hip]
     rfl
   have : IsVariety k p := inferInstance
+  have := ‹IsVariety k p›.toIsIntegral
   have : IsIntegral g.image := Stacks.Chow.isIntegral_image g
   have : IsProper (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) :=
     ProjectiveSpaceOfModule.isProper_projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)
@@ -74,7 +75,8 @@ public theorem exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjecti
   have : CompactSpace g.image := QuasiCompact.compactSpace_of_compactSpace
     (g.imageι ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
   have : IsNoetherian g.image := ⟨⟩
-  refine ⟨N, g.image, g.imageι, g.toImage, inferInstance, IsVariety.mk, inferInstance, hcomp,
+  refine ⟨N, g.image, g.imageι, g.toImage, inferInstance, IsVariety.mk inferInstance,
+    inferInstance, hcomp,
     le_antisymm ?_ g.toImage.isOpenEmbedding.isInducing.topologicalKrullDim_le,
     Module.finrank_fin_fun k⟩
   exact Stacks.CurveProjectiveCompletion.topologicalKrullDim_le_of_dense_isOpenImmersion k

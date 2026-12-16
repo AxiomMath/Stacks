@@ -159,7 +159,7 @@ private theorem card_op_lt_cutoff_cof_iff {I : Type u} [Preorder I] :
 private theorem card_hom_op_lt_cutoff_cof {I : Type u} [Preorder I] (i j : Iᵒᵖ) :
     #(i ⟶ j) < B.cutoff.ord.cof :=
   have : Finite (i ⟶ j) := Finite.of_subsingleton
-  (lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff_cof
+  (mk_lt_aleph0 _).trans B.aleph0_lt_cutoff_cof
 
 namespace DescentSituation
 

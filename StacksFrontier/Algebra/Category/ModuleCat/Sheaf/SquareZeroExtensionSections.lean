@@ -199,7 +199,7 @@ private def derivationRingHom (D : SheafDerivation α I) (U : (Opens X)ᵒᵖ) :
     map_mul' := by
       intro a b
       change s.hom.hom.app U (a * b) + hI.ι U (D.d (a * b)) = _
-      erw [D.d_mul, ι_smul_add_smul]
+      rw [D.d_mul, ι_smul_add_smul]
       simp only [map_mul]
       calc
         _ = _ + hI.ι U (D.d a) * hI.ι U (D.d b) := by

@@ -318,7 +318,7 @@ public theorem hypersurface_isVariety :
     (Ideal.span_singleton_prime hf.ne_zero).2
       (UniqueFactorizationMonoid.irreducible_iff_prime.mp hf)
   let : IsDomain (hypersurfaceRing p) := inferInstance
-  have : IsIntegral (Spec (.of (hypersurfaceRing p))) := inferInstance
+  have hX : IsIntegral (Spec (.of (hypersurfaceRing p))) := inferInstance
   have : IsSeparated (hypersurfaceToSpec p) := inferInstance
   have : Algebra.FiniteType k (hypersurfaceRing p) := by
     dsimp [hypersurfaceRing]
@@ -328,7 +328,7 @@ public theorem hypersurface_isVariety :
     infer_instance
   have : IsAffineHom (hypersurfaceToSpec p) := inferInstance
   have : QuasiCompact (hypersurfaceToSpec p) := inferInstance
-  exact IsVariety.mk
+  exact IsVariety.mk hX
 
 private noncomputable def baseChangeCoordinateRingEquiv (p : ℕ) [Fact p.Prime]
     (K : Type*) [Field K] [Algebra (rationalFunctionField p) K] :

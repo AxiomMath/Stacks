@@ -68,7 +68,7 @@ private theorem ring_baseChange_ker_pow
   rw [← heq]
   let J := RingHom.ker f.toRingHom
   let K := RingHom.ker (g.toRingHom.comp e.symm.toRingHom)
-  apply (Ideal.map_eq_bot_iff_of_injective e.symm.injective).mp
+  apply (Ideal.map_eq_bot_iff_of_injective (f := e.symm.toRingHom) e.symm.injective).mp
   change Ideal.map e.symm.toRingHom (K ^ n) = ⊥
   rw [Ideal.map_pow, show Ideal.map e.symm.toRingHom K =
     Ideal.map Algebra.TensorProduct.includeRight.toRingHom J from by

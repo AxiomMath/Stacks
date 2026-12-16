@@ -294,14 +294,13 @@ theorem quotientRingSheaf_stalkMap_surjective (x : X.carrier) :
 stalks. -/
 noncomputable abbrev idealSheafStalk (x : X.carrier) :
     Ideal (TopCat.Presheaf.stalk (C := RingCat) (structureSheafRing X).obj x) :=
-  RingHom.ker (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor RingCat x).map
-    (quotientRingSheaf X I).quotientMap.hom))
+  RingHom.ker ((TopCat.Presheaf.stalkFunctor RingCat x).map
+    (quotientRingSheaf X I).quotientMap.hom).hom
 
 /-- The stalk of an ideal subsheaf is a two-sided ideal, being the kernel of a ring map. -/
 instance idealSheafStalk_isTwoSided (x : X.carrier) : (idealSheafStalk X I x).IsTwoSided :=
-  inferInstanceAs (RingHom.ker (ConcreteCategory.hom
-    ((TopCat.Presheaf.stalkFunctor RingCat x).map
-      (quotientRingSheaf X I).quotientMap.hom))).IsTwoSided
+  inferInstanceAs (RingHom.ker ((TopCat.Presheaf.stalkFunctor RingCat x).map
+    (quotientRingSheaf X I).quotientMap.hom).hom).IsTwoSided
 
 /-- The kernel of the quotient map on stalks consists exactly of the germs of local sections of
 the ideal subsheaf. -/

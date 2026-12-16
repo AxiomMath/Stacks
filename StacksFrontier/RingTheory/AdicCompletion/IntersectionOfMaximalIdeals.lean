@@ -120,7 +120,7 @@ public theorem bijective_adicCompletion_iInf_to_pi
     adicCompletionMap (RingHom.id R) J (I i) (by simpa [J] using iInf_le I i)
   have he (n : ℕ) (x : R ⧸ J ^ n) (i : ι) :
       e n x i = Ideal.quotientMap (I i ^ n) (RingHom.id R)
-        (by simpa using pow_le_pow_left' (iInf_le I i) n) x := by
+        (by simpa using pow_le_pow_left (iInf_le I i) n) x := by
     induction x using Quotient.inductionOn with
     | _ x => rfl
   have henat {m n : ℕ} (hmn : m ≤ n) (x : R ⧸ J ^ n) (i : ι) :
@@ -169,7 +169,7 @@ public theorem adicCompletionMap_evalₐ_apply
     AdicCompletion.evalₐ J n (adicCompletionMap f I J hf x) =
       Ideal.quotientMap (J ^ n) f
         (by rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
-            exact pow_le_pow_left' hf n) (AdicCompletion.evalₐ I n x) := by
+            exact pow_le_pow_left hf n) (AdicCompletion.evalₐ I n x) := by
   unfold adicCompletionMap
   rw [AdicCompletion.evalₐ_liftRingHom]
   rfl

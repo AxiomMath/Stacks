@@ -100,7 +100,7 @@ theorem coeff_frobeniusCoordinateMap (c : (Fin n → Fin p) → MvPolynomial (Fi
       apply hδ
       ext j
       have := congrArg (· j) h
-      simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul,
+      simp only [add_apply, smul_apply, smul_eq_mul,
         Finsupp.coe_equivFunOnFinite_symm] at this
       have h1 := (α j).isLt
       have h2 : p * δ j = p * γ j := by omega
@@ -115,7 +115,7 @@ theorem coeff_frobeniusCoordinateMap (c : (Fin n → Fin p) → MvPolynomial (Fi
     apply hα'
     funext j
     have := congrArg (· j) h
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul,
+    simp only [add_apply, smul_apply, smul_eq_mul,
       Finsupp.coe_equivFunOnFinite_symm] at this
     have h1 := (α j).isLt
     have h2 := (α' j).isLt
@@ -137,10 +137,10 @@ theorem isFrobeniusCoordinates_mvPolynomial :
     funext α
     ext γ
     have h := coeff_frobeniusCoordinateMap p A c α γ
-    rw [hc, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h
+    rw [hc, AddMonoidAlgebra.coeff_zero, zero_apply] at h
     apply (PerfectRing.bijective_frobenius (R := A) (p := p)).1
     beta_reduce
-    rw [Pi.zero_apply, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ← h,
+    rw [Pi.zero_apply, AddMonoidAlgebra.coeff_zero, zero_apply, ← h,
       zero_pow hp.out.ne_zero]
   · intro f
     change f ∈ (frobeniusCoordinateMap p A (n := n)).range

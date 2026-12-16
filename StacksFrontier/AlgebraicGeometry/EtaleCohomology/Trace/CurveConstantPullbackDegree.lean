@@ -60,6 +60,10 @@ variable {K : Type u} [Field K] [IsAlgClosed K] {A B : Scheme.{u}} (qA : A ⟶ S
   [IsProper qB] (π : B ⟶ A) (w : π ≫ qA = qB) (hnc : ¬ ∃ a : A, ∀ b : B, π.base b = a)
   {n : ℕ} (hn : IsUnit (n : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 include w in
 /-- **`π^*[A] = deg(B/A) · [B]`** for a nonconstant morphism `π : B ⟶ A` of smooth proper curves
 over an algebraically closed field. -/

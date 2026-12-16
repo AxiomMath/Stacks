@@ -109,6 +109,8 @@ namespace Stacks.Descent
 
 open _root_.AlgebraicGeometry
 
+attribute [local instance] instFactPrimeNatPrimes
+
 /-! ### The base change of the counterexample is a regular immersion -/
 
 /-- The reduction `ℤₚ ⟶ 𝔽ₚ` is surjective, so `Spec 𝔽ₚ ⟶ Spec ℤₚ` is a closed immersion. -/

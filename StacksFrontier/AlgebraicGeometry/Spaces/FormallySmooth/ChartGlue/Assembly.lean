@@ -176,25 +176,25 @@ variable {A : Type u} [CommRing A] {C D C' D' : Type u} [CommRing C] [CommRing D
   [Algebra A D'] (π : C →ₐ[A'] D) (π' : C' →ₐ[A'] D') (hπ : Function.Surjective π)
   {N N' : Type u} [AddCommGroup N] [AddCommGroup N'] [Module D N] [Module D' N'] [Module A N]
   [Module A N'] [IsScalarTower A D N] [IsScalarTower A D' N']
-  (t : RingHom.ker π →ₛₗ[(π : C →+* D)] N) (ht : Function.Bijective t)
-  (t' : RingHom.ker π' →ₛₗ[(π' : C' →+* D')] N')
+  (t : RingHom.ker (π : C →+* D) →ₛₗ[(π : C →+* D)] N) (ht : Function.Bijective t)
+  (t' : RingHom.ker (π' : C' →+* D') →ₛₗ[(π' : C' →+* D')] N')
   (q : C →ₐ[A'] C') (e : D →ₐ[A'] D') (hqe : π'.comp q = e.comp π)
   (he : ∀ a : A, e (algebraMap A D a) = algebraMap A D' a)
 
 /-- The kernel element `q j`. -/
-def kerElt (j : RingHom.ker π) : RingHom.ker π' :=
+def kerElt (j : RingHom.ker (π : C →+* D)) : RingHom.ker (π' : C' →+* D') :=
   ⟨q j, by
-    rw [RingHom.mem_ker, ← AlgHom.comp_apply, hqe, AlgHom.comp_apply,
+    rw [RingHom.mem_ker, RingHom.coe_coe, ← AlgHom.comp_apply, hqe, AlgHom.comp_apply,
       show π (j : C) = 0 from j.property, map_zero]⟩
 
 /-- The underlying element of `kerElt j` is `q j`. -/
-@[simp] lemma coe_kerElt (j : RingHom.ker π) : (kerElt π π' q e hqe j : C') = q j := rfl
+@[simp] lemma coe_kerElt (j : RingHom.ker (π : C →+* D)) : (kerElt π π' q e hqe j : C') = q j := rfl
 
 /-- The map of reduced kernel modules induced by a commuting square. -/
 def kerFun (n : N) : N' := t' (kerElt π π' q e hqe ((Equiv.ofBijective t ht).symm n))
 
 /-- On `t j`, the map `kerFun` is `t'` applied to the kernel element `q j`. -/
-lemma kerFun_t (j : RingHom.ker π) :
+lemma kerFun_t (j : RingHom.ker (π : C →+* D)) :
     kerFun π π' t ht t' q e hqe (t j) = t' (kerElt π π' q e hqe j) := by
   rw [kerFun, show (Equiv.ofBijective t ht).symm (t j) = j from
     (Equiv.ofBijective t ht).symm_apply_apply j]
@@ -232,7 +232,7 @@ lemma kerLin_apply (n : N) : kerLin π π' hπ t ht t' q e hqe he n = kerFun π 
   rfl
 
 /-- On `t j`, the map `kerLin` is `t'` applied to the kernel element `q j`. -/
-private lemma kerLin_t (j : RingHom.ker π) :
+private lemma kerLin_t (j : RingHom.ker (π : C →+* D)) :
     kerLin π π' hπ t ht t' q e hqe he (t j) = t' (kerElt π π' q e hqe j) :=
   kerFun_t π π' t ht t' q e hqe j
 
@@ -254,21 +254,21 @@ variable {X : P.FullSubcategory ⥤ Type v} {R : Type u} [CommRing R] [Algebra A
   (B' : Type u) [CommRing B'] [Algebra A' B'] (hA' : #A' ≤ κ) (hB' : #B' ≤ κ)
 
 /-- The kernel `J₁ ⊆ B'`, as a module over the reduction `B`. -/
-def J₁b : Type u := RingHom.ker (π₁ A' A B')
+def J₁b : Type u := RingHom.ker (RingHomClass.toRingHom (π₁ A' A B'))
 /-- The kernel `J₂ ⊆ B' ⊗ B'`, as a module over `B ⊗ B`. -/
-def J₂b : Type u := RingHom.ker (π₂ A' A B')
+def J₂b : Type u := RingHom.ker (RingHomClass.toRingHom (π₂ A' A B'))
 /-- The kernel `J₃ ⊆ B' ⊗ (B' ⊗ B')`, as a module over `B ⊗ (B ⊗ B)`. -/
-def J₃b : Type u := RingHom.ker (π₃ A' A B')
+def J₃b : Type u := RingHom.ker (RingHomClass.toRingHom (π₃ A' A B'))
 
 /-- The additive group structure of the kernel `J₁b`. -/
 instance : AddCommGroup (J₁b (A' := A') A B') :=
-  inferInstanceAs (AddCommGroup (RingHom.ker (π₁ A' A B')))
+  inferInstanceAs (AddCommGroup (RingHom.ker (RingHomClass.toRingHom (π₁ A' A B'))))
 /-- The additive group structure of the kernel `J₂b`. -/
 instance : AddCommGroup (J₂b (A' := A') A B') :=
-  inferInstanceAs (AddCommGroup (RingHom.ker (π₂ A' A B')))
+  inferInstanceAs (AddCommGroup (RingHom.ker (RingHomClass.toRingHom (π₂ A' A B'))))
 /-- The additive group structure of the kernel `J₃b`. -/
 instance : AddCommGroup (J₃b (A' := A') A B') :=
-  inferInstanceAs (AddCommGroup (RingHom.ker (π₃ A' A B')))
+  inferInstanceAs (AddCommGroup (RingHom.ker (RingHomClass.toRingHom (π₃ A' A B'))))
 
 /-- The square-zero kernel `J₁b` as a module over the reduction `B`. -/
 instance : Module (Bb A' A B') (J₁b (A' := A') A B') :=
@@ -300,7 +300,8 @@ instance : IsScalarTower A (Bb A' A B' ⊗[A] (Bb A' A B' ⊗[A] Bb A' A B')) (J
   ⟨fun a c j ↦ by rw [Algebra.smul_def, mul_smul]; rfl⟩
 
 /-- The identity `J₁ → J₁b`, semilinear along `B' → B`. -/
-def t₁ : RingHom.ker (π₁ A' A B') →ₛₗ[((π₁ A' A B' : B' →ₐ[A'] Bb A' A B') : B' →+* Bb A' A B')]
+def t₁ : RingHom.ker (RingHomClass.toRingHom (π₁ A' A B')) →ₛₗ[((π₁ A' A B' :
+      B' →ₐ[A'] Bb A' A B') : B' →+* Bb A' A B')]
     J₁b (A' := A') A B' where
   toFun j := j
   map_add' _ _ := rfl
@@ -308,7 +309,7 @@ def t₁ : RingHom.ker (π₁ A' A B') →ₛₗ[((π₁ A' A B' : B' →ₐ[A']
     (ker_bc_sq A' A hAf.out hIf.out B') c j).symm
 
 /-- The identity `J₂ → J₂b`, semilinear along `B' ⊗ B' → B ⊗ B`. -/
-def t₂ : RingHom.ker (π₂ A' A B') →ₛₗ[((π₂ A' A B' :
+def t₂ : RingHom.ker (RingHomClass.toRingHom (π₂ A' A B')) →ₛₗ[((π₂ A' A B' :
       B' ⊗[A'] B' →ₐ[A'] Bb A' A B' ⊗[A] Bb A' A B') :
       B' ⊗[A'] B' →+* Bb A' A B' ⊗[A] Bb A' A B')]
     J₂b (A' := A') A B' where
@@ -318,7 +319,8 @@ def t₂ : RingHom.ker (π₂ A' A B') →ₛₗ[((π₂ A' A B' :
     (ker_π₂_sq A' A hAf.out hIf.out B') c j).symm
 
 /-- The identity `J₃ → J₃b`, semilinear along the reduction. -/
-def t₃ : RingHom.ker (π₃ A' A B') →ₛₗ[((π₃ A' A B' : B' ⊗[A'] (B' ⊗[A'] B') →ₐ[A']
+def t₃ : RingHom.ker (RingHomClass.toRingHom (π₃ A' A B')) →ₛₗ[((π₃ A' A B' :
+      B' ⊗[A'] (B' ⊗[A'] B') →ₐ[A']
       Bb A' A B' ⊗[A] (Bb A' A B' ⊗[A] Bb A' A B')) :
       B' ⊗[A'] (B' ⊗[A'] B') →+* Bb A' A B' ⊗[A] (Bb A' A B' ⊗[A] Bb A' A B'))]
     J₃b (A' := A') A B' where
@@ -335,10 +337,11 @@ lemma t₂_bij : Function.Bijective (t₂ (A' := A') A B') := Function.bijective
 lemma t₃_bij : Function.Bijective (t₃ (A' := A') A B') := Function.bijective_id
 
 /-- The underlying element of `B' ⊗ B'` of an element of `J₂b`. -/
-def v₂ (j : J₂b (A' := A') A B') : B' ⊗[A'] B' := (show RingHom.ker (π₂ A' A B') from j).val
+def v₂ (j : J₂b (A' := A') A B') : B' ⊗[A'] B' :=
+  (show RingHom.ker (RingHomClass.toRingHom (π₂ A' A B')) from j).val
 /-- The underlying element of `B' ⊗ (B' ⊗ B')` of an element of `J₃b`. -/
 def v₃ (j : J₃b (A' := A') A B') : B' ⊗[A'] (B' ⊗[A'] B') :=
-  (show RingHom.ker (π₃ A' A B') from j).val
+  (show RingHom.ker (RingHomClass.toRingHom (π₃ A' A B')) from j).val
 
 omit hAf hIf in
 /-- The map `v₂` is additive. -/
@@ -359,7 +362,7 @@ lemma v₃_injective : Function.Injective (v₃ (A' := A') A B') := fun _ _ h �
 
 
 /-- An element of `J₁b`, read in the kernel `J₁ ⊆ B'`. -/
-def raw₁ (x : J₁b (A' := A') A B') : RingHom.ker (π₁ A' A B') := x
+def raw₁ (x : J₁b (A' := A') A B') : RingHom.ker (RingHomClass.toRingHom (π₁ A' A B')) := x
 
 /-- For `c : B'`, `c • raw₁ x = raw₁ (π₁ c • x)`. -/
 lemma raw₁_smul (c : B') (x : J₁b (A' := A') A B') :
@@ -375,7 +378,8 @@ underlying element `q j`. -/
 lemma v₃_kerLin (q : B' ⊗[A'] B' →ₐ[A'] B' ⊗[A'] (B' ⊗[A'] B'))
     (e : Bb A' A B' ⊗[A] Bb A' A B' →ₐ[A'] Bb A' A B' ⊗[A] (Bb A' A B' ⊗[A] Bb A' A B'))
     (hqe : (π₃ A' A B').comp q = e.comp (π₂ A' A B'))
-    (he : ∀ a : A, e (algebraMap A _ a) = algebraMap A _ a) (j : RingHom.ker (π₂ A' A B')) :
+    (he : ∀ a : A, e (algebraMap A _ a) = algebraMap A _ a)
+    (j : RingHom.ker (RingHomClass.toRingHom (π₂ A' A B'))) :
     v₃ (A' := A') A B' (kerLin (π₂ A' A B') (π₃ A' A B') (π₂_surjective A' A hAf.out B')
       (t₂ (A' := A') A B') (t₂_bij A B') (t₃ (A' := A') A B') q e hqe he
       (t₂ (A' := A') A B' j)) = q j := by
@@ -385,7 +389,8 @@ lemma v₃_kerLin (q : B' ⊗[A'] B' →ₐ[A'] B' ⊗[A'] (B' ⊗[A'] B'))
 underlying element `q j`. -/
 lemma v₂_kerLin (q : B' →ₐ[A'] B' ⊗[A'] B') (e : Bb A' A B' →ₐ[A'] Bb A' A B' ⊗[A] Bb A' A B')
     (hqe : (π₂ A' A B').comp q = e.comp (π₁ A' A B'))
-    (he : ∀ a : A, e (algebraMap A _ a) = algebraMap A _ a) (j : RingHom.ker (π₁ A' A B')) :
+    (he : ∀ a : A, e (algebraMap A _ a) = algebraMap A _ a)
+    (j : RingHom.ker (RingHomClass.toRingHom (π₁ A' A B'))) :
     v₂ (A' := A') A B' (kerLin (π₁ A' A B') (π₂ A' A B') (bc_surjective A' A hAf.out B')
       (t₁ (A' := A') A B') (t₁_bij A B') (t₂ (A' := A') A B') q e hqe he
       (t₁ (A' := A') A B' j)) = q j := by
@@ -539,7 +544,8 @@ theorem exists_lift (x : X.obj (Kc hκ hP A B' hA' hB').O')
   have hT : ∀ (h : Φ.pt (Kc hκ hP A B' hA' hB').B₃ ((q₂₃ A' B').comp ((p₁ A' B').comp u')) =
       Φ.pt (Kc hκ hP A B' hA' hB').B₃ ((q₂₃ A' B').comp (CechCover.lift₂ (Φ := Φ)
         (K := Kc hκ hP A B' hA' hB') hū u' hu')))
-      (δ : DerAlong ((q₂₃ A' B').comp ((p₁ A' B').comp u')) (RingHom.ker (π₃ A' A B')))
+      (δ : DerAlong ((q₂₃ A' B').comp ((p₁ A' B').comp u'))
+        (RingHom.ker (RingHomClass.toRingHom (π₃ A' A B'))))
       (_ : ∀ r, t₃ (A' := A') A B' (δ r) = Dm.psi a3 (k12.comp φD) r) (r : R),
       t₃ (A' := A') A B' (Φ.transportFun (Kc hκ hP A B' hA' hB').hJ₃ h δ r) =
         Dm.psi b3 (k12.comp φD) r := by
@@ -569,7 +575,8 @@ theorem exists_lift (x : X.obj (Kc hκ hP A B' hA' hB').O')
     intro m
     have hc := congrArg (fun φ : Dm.M →ₗ[A] J₃b (A' := A') A B' ↦ v₃ (A' := A') A B' (φ m)) hcoc
     simp only [LinearMap.comp_apply, LinearMap.add_apply, v₃_add] at hc
-    obtain ⟨c, hc0⟩ : ∃ c : RingHom.ker (π₂ A' A B'), t₂ (A' := A') A B' c = φD m :=
+    obtain ⟨c, hc0⟩ :
+        ∃ c : RingHom.ker (RingHomClass.toRingHom (π₂ A' A B')), t₂ (A' := A') A B' c = φD m :=
       (t₂_bij A B').2 _
     rw [← hc0] at hc
     simp only [k13, k23, k12] at hc

@@ -311,18 +311,6 @@ private lemma oneTensor_stalk_bijective
   oneTensor_bijective_of_surjective_and_annihilated (i.hom.stalkMap z).hom rfl
     (structureMap_stalk_surjective i hi hs z) (kernel_stalk_annihilates i hi Mp hMp z)
 
-/-- A terminal object of `CommRingCat` is a subsingleton: two elements are separated by
-evaluating polynomials, and the two evaluation maps out of a polynomial ring agree. -/
-private lemma subsingleton_of_isTerminal_commRingCat {R : CommRingCat.{u}}
-    (hR : IsTerminal R) : Subsingleton R := by
-  refine ⟨fun a b => ?_⟩
-  let P := Polynomial (↑R)
-  let f : CommRingCat.of P ⟶ R := CommRingCat.ofHom (Polynomial.evalRingHom a)
-  let g : CommRingCat.of P ⟶ R := CommRingCat.ofHom (Polynomial.evalRingHom b)
-  have hX := congrArg (fun k => k.hom Polynomial.X) (hR.hom_ext f g)
-  change Polynomial.X.eval a = Polynomial.X.eval b at hX
-  simpa using hX
-
 /-- A terminal object of `AddCommGrpCat` is a subsingleton: the forgetful functor is
 corepresented by `ULift ℤ`. -/
 private lemma subsingleton_of_isTerminal_addCommGrpCat {G : AddCommGrpCat.{u}}
@@ -405,7 +393,7 @@ private lemma modulePullback_unit_stalk_bijective_off_range
       ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map i.hom.c)) 1 = 0
     rw [map_one]
     change (1 : q.stalk x) = 0
-    exact (subsingleton_of_isTerminal_commRingCat
+    exact (CommRingCat.subsingleton_of_isTerminal
       (ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange
         i.hom.base Z.sheaf.property hi x hx)).elim _ _
   have hsourceZero := stalk_eq_zero_of_one_structureMap_eq_zero i G.val hG x hzeroStructure

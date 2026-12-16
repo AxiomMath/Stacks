@@ -152,7 +152,7 @@ is proper, and quasi-compact because projective space is quasi-compact. -/
 @[stacks 0B2P "projective_space_variety"]
 public instance isVariety (k : Type u) [Field k] (n : ℕ) :
     IsVariety k (projectiveSpaceOverRing n (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) :=
-  IsVariety.mk
+  IsVariety.mk inferInstance
 
 end projectiveSpaceOverRing
 

@@ -147,11 +147,12 @@ lemma map_comap_includeRight (I : TwoSidedIdeal (A ⊗[K] B)) :
   set g : A ⊗[K] B →ₐ[K] A ⊗[K] (B ⧸ J) := lTensor A (Ideal.Quotient.mkₐ K J) with hg
   have hsurj : Function.Surjective g :=
     TensorProduct.map_surjective Function.surjective_id Ideal.Quotient.mk_surjective
-  have hker : RingHom.ker g = J.map (includeRight : B →ₐ[K] A ⊗[K] B) := by
-    rw [hg, Algebra.TensorProduct.lTensor_ker _ Ideal.Quotient.mk_surjective, AlgHom.ker_coe,
+  have hker : RingHom.ker (g : A ⊗[K] B →+* A ⊗[K] (B ⧸ J)) = J.map includeRightRingHom := by
+    rw [hg, Algebra.TensorProduct.lTensor_ker _ Ideal.Quotient.mk_surjective,
       Ideal.Quotient.mkₐ_ker]
-  have hle : RingHom.ker g ≤ I.asIdeal := by
+  have hle : RingHom.ker (g : A ⊗[K] B →+* A ⊗[K] (B ⧸ J)) ≤ I.asIdeal := by
     rw [hker, Ideal.map_le_iff_le_comap, hJ, asIdeal_comap]
+    exact le_rfl
   have hcomap : (I.map g).comap (includeRight : B ⧸ J →ₐ[K] A ⊗[K] (B ⧸ J)) = ⊥ := by
     refine _root_.eq_bot_iff.2 fun x hx ↦ ?_
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -163,7 +164,7 @@ lemma map_comap_includeRight (I : TwoSidedIdeal (A ⊗[K] B)) :
     eq_bot_of_comap_includeRight_eq_bot (I.map g) hcomap
   refine hbot.trans (Ideal.toTwoSided_le_iff.2 ?_)
   rw [hker, hJ]
-  exact map_le_twoSided _
+  exact map_le_twoSided (f := (includeRight : B →ₐ[K] A ⊗[K] B)) _
 
 omit [IsSimpleRing A] hA in
 /-- Let `A` be a nontrivial `K`-algebra. Mapping a two-sided ideal of `B` into `A ⊗[K] B` and

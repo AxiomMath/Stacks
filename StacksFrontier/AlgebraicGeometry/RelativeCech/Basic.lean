@@ -61,10 +61,10 @@ a congruence instead of inside the enclosing functor's `map`.  The same discipli
 differently *spelled* objects is isolated in a lemma all of whose data are variables, where
 the conversion is cheap, and never performed inside the large goal.  Mathlib's coherence lemmas
 used are
-`AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity`,
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc`,
 `AlgebraicGeometry.Scheme.Modules.pseudofunctor_right_unitality`,
-`CategoryTheory.conjugateEquiv_pullbackComp_inv` and
-`CategoryTheory.conjugateEquiv_pullbackId_hom`.
+`AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv` and
+`AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackId_hom`.
 
 ## References
 
@@ -120,30 +120,13 @@ public theorem map_comp_eqToHom {Y' : Scheme.{u}} (F : Y'.Modules ⥤ X.Modules)
 
 /-! ### The coherence identities used for the two functor axioms -/
 
-/-- The cocycle identity for `pullbackComp`, read off from Mathlib's pseudofunctor
-associativity. -/
-public theorem pullbackComp_assoc (u : W ⟶ Y) (v : Y ⟶ Z) (c : Z ⟶ X)
-    (e : (pullback (u ≫ v ≫ c) : X.Modules ⥤ W.Modules) = pullback ((u ≫ v) ≫ c)) :
-    Functor.whiskerRight (pullbackComp v c).hom (pullback u) ≫
-        ((pullbackComp u (v ≫ c)).hom ≫ eqToHom e)
-      = (Functor.associator _ _ _).hom ≫
-        Functor.whiskerLeft (pullback c) (pullbackComp u v).hom ≫
-        (pullbackComp (u ≫ v) c).hom := by
-  have h := (Iso.inv_comp_eq _).mp
-    (pseudofunctor_associativity (f := u) (g := v) (h := c))
-  rw [← h, ← Category.assoc, ← Functor.whiskerRight_comp, Iso.hom_inv_id,
-    Functor.whiskerRight_id', Category.id_comp]
-
-/-- The componentwise form of `pullbackComp_assoc`. -/
-public theorem pullbackComp_assoc_app (u : W ⟶ Y) (v : Y ⟶ Z) (c : Z ⟶ X) (M : X.Modules)
-    (e : (pullback ((u ≫ v) ≫ c)).obj M = (pullback (u ≫ v ≫ c)).obj M) :
+/-- The cocycle identity for `pullbackComp`, componentwise: Mathlib's
+`AlgebraicGeometry.Scheme.Modules.pullback_assoc` at one module. -/
+public theorem pullbackComp_assoc_app (u : W ⟶ Y) (v : Y ⟶ Z) (c : Z ⟶ X) (M : X.Modules) :
     (pullback u).map ((pullbackComp v c).hom.app M) ≫ (pullbackComp u (v ≫ c)).hom.app M
       = (pullbackComp u v).hom.app ((pullback c).obj M) ≫
-        ((pullbackComp (u ≫ v) c).hom.app M ≫ eqToHom e) := by
-  have h := NatTrans.congr_app (pullbackComp_assoc u v c rfl) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.associator_hom_app, Category.id_comp] at h
-  exact h
+        (pullbackComp (u ≫ v) c).hom.app M ≫ (pullbackCongr (Category.assoc u v c)).hom.app M := by
+  simpa using (NatTrans.congr_app (congrArg Iso.hom (pullback_assoc u v c)) M).symm
 
 /-- The unit of `(u ≫ v)^* ⊣ (u ≫ v)_*` compared with the unit of the composite adjunction. -/
 public theorem unit_comp_app (u : Y ⟶ Z) (v : Z ⟶ X) (N : X.Modules) :
@@ -251,7 +234,7 @@ public theorem relativeUnit_key (u : W ⟶ Y) (v : Y ⟶ Z) (c : Z ⟶ X) (M : X
           ((pullbackComp u (v ≫ c)).hom.app M))
       = (pullbackPushforwardAdjunction (u ≫ v)).homEquiv _ _
           ((pullbackComp (u ≫ v) c).hom.app M) ≫ eqToHom e := by
-  rw [← Adjunction.homEquiv_naturality_left, pullbackComp_assoc_app u v c M rfl,
+  rw [← Adjunction.homEquiv_naturality_left, pullbackComp_assoc_app u v c M,
     ← comp_homEquiv_apply]
   exact homEquiv_pullbackComp u v ((pullback c).obj M) _ (fun _ => rfl)
 
@@ -353,12 +336,6 @@ Tag 01XL names the restriction map of the coefficient presheaf explicitly, as th
 `u^* ⊣ u_*` followed by the four canonical comparison isomorphisms of a composite.  This
 section writes that composite out and identifies it with `relativeUnit`. -/
 
-/-- Mathlib's `pushforwardCongr` at a reflexivity proof is the identity. -/
-public theorem pushforwardCongr_refl (u : Y ⟶ X) (M : Y.Modules) :
-    (pushforwardCongr (rfl : u = u)).hom.app M = 𝟙 _ := by
-  ext U
-  simp
-
 /-- Mathlib's `pullbackCongr` at a reflexivity proof is the identity. -/
 public theorem pullbackCongr_refl (u : Y ⟶ X) (M : X.Modules) :
     (pullbackCongr (rfl : u = u)).hom.app M = 𝟙 _ := by
@@ -371,7 +348,7 @@ public theorem pushforwardCongr_hom_app_eqToHom {u v : Y ⟶ X} (huv : u = v) (M
     (e : (pushforward u).obj M = (pushforward v).obj M) :
     (pushforwardCongr huv).hom.app M = eqToHom e := by
   subst huv
-  rw [pushforwardCongr_refl, eqToHom_refl]
+  rw [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app, eqToHom_refl]
 
 /-- `pullbackCongr` is a transport:  componentwise it is the `eqToHom` of the induced equality
 of objects. -/

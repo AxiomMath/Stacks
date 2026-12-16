@@ -85,18 +85,17 @@ private theorem mem_map_ker_of_tmul_one_mem_ker [Module.Flat A B] {N : Type*} [A
 /-- **Ideals descend along a flat algebra.** For `B` flat over `A`, an ideal `𝔟` of `B` whose two
 extensions to `B ⊗[A] B` agree is the extension of its contraction to `A`. -/
 theorem eq_map_comap_of_map_includeLeft_eq [Module.Flat A B] (𝔟 : Ideal B)
-    (h : 𝔟.map (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] B) =
-      𝔟.map (Algebra.TensorProduct.includeRight : B →ₐ[A] B ⊗[A] B)) :
+    (h : 𝔟.map (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] B) =
+      𝔟.map (Algebra.TensorProduct.includeRightRingHom : B →+* B ⊗[A] B)) :
     𝔟 = (𝔟.comap (algebraMap A B)).map (algebraMap A B) := by
   refine le_antisymm (fun b hb => ?_) Ideal.map_comap_le
   let f : A →ₗ[A] B ⧸ 𝔟 := (Ideal.Quotient.mkₐ A 𝔟).toLinearMap ∘ₗ Algebra.linearMap A B
   have hmem : b ⊗ₜ[A] (1 : A) ∈ LinearMap.ker (AlgebraTensorModule.lTensor B B f) := by
-    have h1 : (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] B) b ∈
-        RingHom.ker (Algebra.TensorProduct.map (AlgHom.id A B) (Ideal.Quotient.mkₐ A 𝔟)) := by
-      have hk : RingHom.ker (Ideal.Quotient.mkₐ A 𝔟) = 𝔟 := by
-        ext x
-        simp [Ideal.Quotient.eq_zero_iff_mem]
-      rw [Algebra.TensorProduct.lTensor_ker _ (Ideal.Quotient.mkₐ_surjective A 𝔟), hk, ← h]
+    have h1 : (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] B) b ∈
+        RingHom.ker (Algebra.TensorProduct.map (AlgHom.id A B) (Ideal.Quotient.mkₐ A 𝔟) :
+          B ⊗[A] B →+* B ⊗[A] (B ⧸ 𝔟)) := by
+      rw [Algebra.TensorProduct.lTensor_ker _ (Ideal.Quotient.mkₐ_surjective A 𝔟),
+        Ideal.Quotient.mkₐ_ker, ← h]
       exact Ideal.mem_map_of_mem _ hb
     rw [RingHom.mem_ker] at h1
     rw [LinearMap.mem_ker, AlgebraTensorModule.lTensor_tmul]

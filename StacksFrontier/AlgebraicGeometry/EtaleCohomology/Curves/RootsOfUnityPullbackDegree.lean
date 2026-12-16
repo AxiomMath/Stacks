@@ -206,6 +206,10 @@ structure RootsOfUnityH2Degree (c : LineBundleClass.{u, v, w}) (k : Type u) [Fie
     ∃ (L : X.Modules) (_ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1),
       x = (c.classOf X L).comp (kummerCoboundary.{u, v, w} X n hX) rfl
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Pullback on `H²_ét(-, μ_n)` is multiplication by the degree, relative to
 `RootsOfUnityH2Degree`.**  Let `k` be an algebraically closed field, let `π : X ⟶ Y` be a
 nonconstant morphism of smooth proper curves over `k`, and let `n ≥ 1` be invertible in `k`.  In

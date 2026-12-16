@@ -86,7 +86,7 @@ public lemma idealPowerMultiple_mono {I J : X.IdealSheafData} (h : I ≤ J) (n :
     (M : X.Modules) : idealPowerMultiple I n M ≤ idealPowerMultiple J n M := by
   rw [idealPowerMultiple_le_iff]
   intro U
-  refine (Submodule.smul_mono_left (pow_le_pow_left' ?_ n)).trans
+  refine (Submodule.smul_mono_left (pow_le_pow_left ?_ n)).trans
     (le_idealPowerMultiple_obj J n M U)
   exact Scheme.IdealSheafData.le_def.mp h U
 

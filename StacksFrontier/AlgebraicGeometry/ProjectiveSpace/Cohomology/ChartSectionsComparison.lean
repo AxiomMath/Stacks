@@ -325,7 +325,7 @@ theorem numExp_add_shiftExp_sdiff {s t : Finset (Fin (n + 1))} (hst : s ⊆ t)
     numExp s e N + shiftExp n (t \ s) N = numExp t e N := by
   classical
   refine Finsupp.ext fun i => ?_
-  rw [Finsupp.add_apply, numExp_apply, numExp_apply, shiftExp_apply]
+  rw [add_apply, numExp_apply, numExp_apply, shiftExp_apply]
   by_cases his : i ∈ s
   · simp [his, hst his]
   · have := hout i his

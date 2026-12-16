@@ -118,14 +118,14 @@ theorem coeff_chart_zero (a : R) :
     (X 0 ^ 2 + X 1 ^ 2 - C a : MvPolynomial (Fin 2) R).coeff (Finsupp.single 0 2) = 1 := by
   have h : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 0 2 :=
     (Finsupp.single_ne_zero.mpr two_ne_zero).symm
-  simp [coeff_X_pow, coeff_C, Finsupp.single_eq_single_iff, h]
+  simp [coeff_X_pow, coeff_C, Finsupp.single_eq_single_iff]
 
 /-- The coefficient of `Y₁²` in `1 + Y₁² - aY₀²` is `1`. -/
 theorem coeff_chart_one (a : R) :
     (1 + X 1 ^ 2 - C a * X 0 ^ 2 : MvPolynomial (Fin 2) R).coeff (Finsupp.single 1 2) = 1 := by
   have h : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 1 2 :=
     (Finsupp.single_ne_zero.mpr two_ne_zero).symm
-  simp [coeff_X_pow, coeff_C_mul, coeff_one, Finsupp.single_eq_single_iff, h]
+  simp [coeff_X_pow, coeff_C_mul, coeff_one, Finsupp.single_eq_single_iff]
 
 /-! ### Regularity of the chart rings -/
 
@@ -242,7 +242,7 @@ private theorem mem_span_singleton_of_C_pow_mul_mem (hπ : Irreducible π)
   have hf : MvPolynomial.map q f ≠ 0 := by
     intro h
     have hc := congrArg (fun p => p.coeff m) h
-    simp only [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hc
+    simp only [coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply] at hc
     exact (hm.map q).ne_zero hc
   have hCπ : (C π : MvPolynomial (Fin 2) R) ≠ 0 := fun h => hπ.ne_zero (C_eq_zero.mp h)
   -- `π` is a nonzerodivisor modulo `f`.

@@ -130,8 +130,7 @@ theorem exteriorProductIdeal_eq_productIdealAt (f : X ⟶ Spec (CommRingCat.of k
 /-- The reduced closure of a point of a variety is itself a variety over the base field. -/
 instance isVariety_subschemeι_integralComponentAt (f : X ⟶ Spec (CommRingCat.of k))
     [IsVariety k f] (a : X) : IsVariety k ((integralComponentAt a).subschemeι ≫ f) :=
-  letI : IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
-  ⟨⟩
+  ⟨isIntegral_integralComponentAt a⟩
 
 /-- The fibre product of the reduced closures of two points of a variety over an algebraically
 closed field is a variety (Tag 05P3). -/
@@ -145,6 +144,7 @@ instance isVariety_pullback_integralComponentAt [IsAlgClosed k]
 integral** (Tag 05P3): it is the fibre product of the two, which is again a variety. -/
 instance isIntegral_productIdealAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
     [IsVariety k f] (a b : X) : IsIntegral (productIdealAt f a b).subscheme :=
+  have := (isVariety_pullback_integralComponentAt f a b).toIsIntegral
   IsIntegral.of_isIso
     (Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
       (integralComponentAt b)).symm.hom
@@ -184,8 +184,8 @@ theorem genericPoint_map_of_flat {A B : Scheme.{u}} [IsIntegral A] [IsIntegral B
 /-- The generic point of the product of the reduced closures of `a` and `b` projects to `a`. -/
 theorem fst_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
     (a b : X) : (pullback.fst f f).base (productPointAt f a b) = a := by
-  have : IsIntegral (pullback ((integralComponentAt a).subschemeι ≫ f)
-      ((integralComponentAt b).subschemeι ≫ f) : Scheme.{u}) := inferInstance
+  have := (isVariety_pullback_integralComponentAt f a b).toIsIntegral
+  have := isIntegral_integralComponentAt a
   have h := congrArg (fun q : (productIdealAt f a b).subscheme ⟶ X =>
       q.base (genericPoint (productIdealAt f a b).subscheme))
     (Scheme.IdealSheafData.productSubschemeIso_hom_fst_subschemeι f f (integralComponentAt a)
@@ -204,8 +204,8 @@ theorem fst_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [
 /-- The generic point of the product of the reduced closures of `a` and `b` projects to `b`. -/
 theorem snd_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
     (a b : X) : (pullback.snd f f).base (productPointAt f a b) = b := by
-  have : IsIntegral (pullback ((integralComponentAt a).subschemeι ≫ f)
-      ((integralComponentAt b).subschemeι ≫ f) : Scheme.{u}) := inferInstance
+  have := (isVariety_pullback_integralComponentAt f a b).toIsIntegral
+  have := isIntegral_integralComponentAt b
   have h := congrArg (fun q : (productIdealAt f a b).subscheme ⟶ X =>
       q.base (genericPoint (productIdealAt f a b).subscheme))
     (Scheme.IdealSheafData.productSubschemeIso_hom_snd_subschemeι f f (integralComponentAt a)

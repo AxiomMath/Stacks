@@ -66,10 +66,6 @@ variable {k : Type u} [Field k] {X : Scheme.{u}}
 public noncomputable abbrev fieldPointImage (g : Spec (.of k) ⟶ X) : X :=
   ((Scheme.SpecToEquivOfField k X) g).1
 
-/-- The image of a field-valued point is the image of the closed point. -/
-public theorem fieldPointImage_eq (g : Spec (.of k) ⟶ X) :
-    fieldPointImage g = g (IsLocalRing.closedPoint k) := rfl
-
 /-- The canonical embedding of the residue field of the image of a field-valued point into
 that field. -/
 public noncomputable abbrev fieldPointResidueEmbedding (g : Spec (.of k) ⟶ X) :

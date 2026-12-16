@@ -174,18 +174,13 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 open ClosedSubschemeDescent
 
-/-- Precomposing can only enlarge the kernel ideal sheaf: `ker g ≤ ker (f ≫ g)`. -/
-theorem ker_le_ker_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) : g.ker ≤ (f ≫ g).ker := by
-  rw [← map_ker, ← map_bot]
-  exact map_mono g bot_le
-
 /-- A morphism factors through the closed subscheme cut out by `J` exactly when `J` is contained in
 its kernel. -/
 theorem nonempty_overHom_iff {Y : Scheme.{u}} (J : Y.IdealSheafData) (T : Over Y) :
     Nonempty (T ⟶ Over.mk J.subschemeι) ↔ J ≤ T.hom.ker := by
   refine ⟨fun ⟨b⟩ ↦ ?_, fun h ↦ ?_⟩
   · calc J = J.subschemeι.ker := (ker_subschemeι J).symm
-      _ ≤ (b.left ≫ J.subschemeι).ker := ker_le_ker_comp _ _
+      _ ≤ (b.left ≫ J.subschemeι).ker := Scheme.Hom.le_ker_comp _ _
       _ = T.hom.ker := congrArg Scheme.Hom.ker (Over.w b)
   · exact ⟨Over.homMk (IsClosedImmersion.lift J.subschemeι T.hom (by rwa [ker_subschemeι]))
       (IsClosedImmersion.lift_fac _ _ _)⟩
@@ -210,7 +205,7 @@ theorem liesInFamily_isStableUnderPullback :
     simp only [pullback.map, Category.comp_id]
     exact (pullback.lift_snd _ _ _).symm
   rw [this]
-  exact (hB j).trans (ker_le_ker_comp _ _)
+  exact (hB j).trans (Scheme.Hom.le_ker_comp _ _)
 
 /-- Under the compatibility of the `J i` on the pairwise fibre products, a scheme over `U i` lies
 in the family exactly when it lies in the closed subscheme cut out by `J i`. -/
@@ -224,7 +219,7 @@ theorem liesInFamily_map_iff
     have : T.hom = pullback.lift (𝟙 _) T.hom (by simp) ≫ pullback.snd (T.hom ≫ q i) (q i) :=
       (pullback.lift_snd _ _ _).symm
     rw [this]
-    exact h'.trans (ker_le_ker_comp _ _)
+    exact h'.trans (Scheme.Hom.le_ker_comp _ _)
   · change J j ≤ (pullback.snd (T.hom ≫ q i) (q j)).ker
     let m : pullback (T.hom ≫ q i) (q j) ⟶ pullback (q i) (q j) :=
       pullback.map _ _ _ _ T.hom (𝟙 _) (𝟙 _) (by simp) (by simp)
@@ -235,7 +230,7 @@ theorem liesInFamily_map_iff
       simp only [m, pullback.map, Category.comp_id]
       exact pullback.lift_fst _ _ _
     rw [hm, ← map_ker, le_map_iff_comap_le, ← hJ, ← le_map_iff_comap_le, map_ker, hm']
-    exact h.trans (ker_le_ker_comp _ _)
+    exact h.trans (Scheme.Hom.le_ker_comp _ _)
 
 /-- **Ideal sheaves glue along an fpqc covering.** Let `{q i : U i ⟶ P}` be an fpqc covering and
 let `J i` be ideal sheaves on the `U i` whose pullbacks to the pairwise fibre products

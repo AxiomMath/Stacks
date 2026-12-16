@@ -58,6 +58,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 namespace InseparableFrobeniusIteration
 
 /-- The composite of the first `n` edges of a chain of morphisms `g i : C i ⟶ C (i + 1)`. -/
@@ -447,7 +451,7 @@ theorem isCurve_nFoldFrobeniusTwist
   have : QuasiCompact (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).hom := by
     change QuasiCompact (pullback.snd X.hom (absoluteFrobeniusPow (Spec (.of k)) p hS n))
     infer_instance
-  refine { topologicalKrullDim_eq_one := ?_ }
+  refine { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := ?_ }
   exact (hh.topologicalKrullDim_eq _).symm.trans (IsCurve.topologicalKrullDim_eq_one X.hom)
 
 /-- The `n`-fold relative Frobenius of a smooth curve has residue degree `p ^ n` at the

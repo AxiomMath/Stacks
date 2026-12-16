@@ -50,6 +50,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- The `k`-algebra structure on the function field of a curve over `k` induced by its structure
 morphism. -/
 @[instance_reducible]

@@ -51,8 +51,6 @@ universe a w' w v u
 
 namespace AlgebraicGeometry
 
-private lemma heq_of_eq_same {α : Sort u} {x y : α} (h : x = y) : HEq x y := by cases h; rfl
-
 private lemma exists_common_cone_of_finite_arrows
     {J : Type v} [Category.{a} J] [IsCofiltered J]
     {α : Type w} [Finite α] (i : J) (j : α → J) (f : ∀ k, j k ⟶ i) :

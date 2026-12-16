@@ -90,10 +90,10 @@ theorem cotangentComplex_mk_eq_zero_iff {R S : Type*} [CommRing R] [CommRing S] 
       (Extension.cotangentComplex_mk (P := (Generators.self R S).toExtension) q)).trans
       ((Generators.self R S).cotangentSpaceBasis_repr_one_tmul q.val i)
   refine ⟨fun h i ↦ ?_, fun h ↦ ?_⟩
-  · rw [← key, h, map_zero, Finsupp.zero_apply]
+  · rw [← key, h, map_zero, zero_apply]
   · apply (Generators.self R S).cotangentSpaceBasis.repr.injective
     ext i
-    rw [key, h, map_zero, Finsupp.zero_apply]
+    rw [key, h, map_zero, zero_apply]
 
 /-! ### Restriction of `H₁` of the sections -/
 

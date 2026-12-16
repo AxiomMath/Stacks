@@ -590,10 +590,10 @@ theorem mem_boundaryDivisors_iff (d : closedPoints Db →₀ ℤ) :
   constructor
   · intro hd y hy
     obtain ⟨x, rfl⟩ := exists_closedPointsMapOfOpenImmersion_eq q qb jD y hy
-    rw [← closedPointDivisorRestriction_apply, hd, Finsupp.zero_apply]
+    rw [← closedPointDivisorRestriction_apply, hd, zero_apply]
   · intro hd
     refine Finsupp.ext fun x => ?_
-    rw [closedPointDivisorRestriction_apply, Finsupp.zero_apply]
+    rw [closedPointDivisorRestriction_apply, zero_apply]
     exact hd _ ⟨x.val, rfl⟩
 
 /-- The closed points of `Db` outside `D`. -/
@@ -649,7 +649,7 @@ theorem boundaryReduction_eq_zero_iff (n : ℕ) (x : boundaryDivisors q qb jD) :
       intro y hy
       simp [e, (mem_boundaryDivisors_iff q qb jD _).1 x.property y hy]
     refine ⟨⟨e, he⟩, Subtype.ext (Finsupp.ext fun y => ?_)⟩
-    simp only [AddSubgroup.coe_nsmul, Finsupp.coe_smul, Pi.smul_apply, e,
+    simp only [AddSubgroup.coe_nsmul, FunLike.coe_smul, Pi.smul_apply, e,
       Finsupp.mapRange_apply, nsmul_eq_mul]
     exact (Int.mul_ediv_cancel' (hdvd y)).symm
   · rintro ⟨y, rfl⟩
@@ -661,8 +661,8 @@ theorem eq_zero_of_nsmul_eq_zero_boundaryDivisors {n : ℕ} (hn : n ≠ 0)
     (x : boundaryDivisors q qb jD) (hx : n • x = 0) : x = 0 := by
   refine Subtype.ext (Finsupp.ext fun y => ?_)
   have h := congrArg (fun d : boundaryDivisors q qb jD => (d : closedPoints Db →₀ ℤ) y) hx
-  simp only [AddSubgroup.coe_nsmul, Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul,
-    ZeroMemClass.coe_zero, Finsupp.coe_zero, Pi.zero_apply, mul_eq_zero, Nat.cast_eq_zero] at h
+  simp only [AddSubgroup.coe_nsmul, FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul,
+    ZeroMemClass.coe_zero, FunLike.coe_zero, Pi.zero_apply, mul_eq_zero, Nat.cast_eq_zero] at h
   simpa [hn] using h
 
 /-- With no points at infinity there are no nonzero boundary divisors. -/
@@ -712,7 +712,7 @@ theorem closedPointDivisorOfUnit_germ_eq_zero (a : (Γ(D, ⊤))ˣ) :
     closedPointDivisorOfUnit D (Additive.ofMul
       (Units.map (D.presheaf.germ ⊤ (genericPoint D) trivial).hom.toMonoidHom a)) = 0 := by
   refine Finsupp.ext fun x => ?_
-  rw [closedPointDivisorOfUnit_apply, Finsupp.zero_apply]
+  rw [closedPointDivisorOfUnit_apply, zero_apply]
   have h := Scheme.ord_algebraMap_eq_zero_of_isUnit
     (a := D.presheaf.germ ⊤ x.val trivial (a : Γ(D, ⊤))) ((Units.isUnit a).map _)
   have hg : algebraMap (D.presheaf.stalk x.val) D.functionField
@@ -832,6 +832,8 @@ omit [IsAlgClosed K] [Smooth q] in
 theorem finite_compl_range_of_isCurve : ((Set.range jD.base)ᶜ).Finite := by
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve qb
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
+  have := (‹IsCurve K qb›).toIsVariety.toIsIntegral
   refine Stacks.Topology.Dimension.finite_of_isClosed_of_ne_univ
     (IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)).le
     jD.isOpenEmbedding.isOpen_range.isClosed_compl fun h => ?_
@@ -896,6 +898,8 @@ theorem pow_le_natCard_sheafH_one_etaleConstantSheaf_zmod_of_isOpenImmersion {n 
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve q
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve qb
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
+  have := (‹IsCurve K qb›).toIsVariety.toIsIntegral
   have : IsDominant jD := isDominant_of_isOpenImmersion_of_isCurve jD
   have := finite_boundaryPoints q qb jD
   set ψ := boundaryClassMap q qb jD
@@ -1094,6 +1098,8 @@ theorem not_isProper_comp_of_nonempty_boundaryPoints [Nonempty (BoundaryPoints j
   have := hp
   have : IsProper jD := IsProper.of_comp jD qb
   have hcl : IsClosed (Set.range jD.base) := jD.isClosedMap.isClosed_range
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
+  have := (‹IsCurve K qb›).toIsVariety.toIsIntegral
   have : PreconnectedSpace Db :=
     ⟨IsPreirreducible.isPreconnected (IrreducibleSpace.isIrreducible_univ Db).2⟩
   have huniv : Set.range jD.base = Set.univ :=
@@ -1112,6 +1118,7 @@ theorem subsingleton_rightDerivedPlus_zero_extensionByZero [Nonempty (BoundaryPo
   have := small_pair.{u} D Db
   let B := BigEtaleSite.ofSet {D, Db}
   have hD : B.Contains D := BigEtaleSite.contains_ofSet _ (by simp)
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
   have : ConnectedSpace D :=
     { toPreconnectedSpace :=
         ⟨IsPreirreducible.isPreconnected (IrreducibleSpace.isIrreducible_univ D).2⟩
@@ -1171,6 +1178,8 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
   have hmem : ∀ z, (openImmersionReducedComplementι jD).base z ∈ (Set.range jD.base)ᶜ := fun z => by
     rw [← range_openImmersionReducedComplementι]
     exact Set.mem_range_self z
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
+  have := (‹IsCurve K qb›).toIsVariety.toIsIntegral
   have hgen : genericPoint Db ∈ Set.range jD.base := by
     obtain ⟨x⟩ : Nonempty D := inferInstance
     exact ((genericPoint_spec Db).mem_open_set_iff jD.isOpenEmbedding.isOpen_range).2

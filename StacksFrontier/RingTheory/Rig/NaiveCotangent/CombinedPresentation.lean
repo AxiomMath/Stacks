@@ -320,7 +320,7 @@ public def combinedPresentation {C : AdicFiniteTypeAlgebra.{u, v} A I}
     (hψ : Function.Surjective ψ) :
     CompletedPolynomialPresentation I C where
   variableCount := P.variableCount + s
-  ideal := RingHom.ker (ψ.comp (P.combinedProjection s)).toRingHom
+  ideal := RingHom.ker (RingHomClass.toRingHom (ψ.comp (P.combinedProjection s)))
   quotientEquiv :=
     Ideal.quotientKerAlgEquivOfSurjective (hψ.comp (P.combinedProjection_surjective s))
 
@@ -645,7 +645,7 @@ public theorem map_pow_rename_castAdd_le :
       I.map (MvPolynomial.C : A →+* MvPolynomial (Fin (P.variableCount + s)) A) := by
   rw [pow_one, Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap]
   intro a ha
-  simp only [Ideal.mem_comap, MvPolynomial.rename_C]
+  simp only [Ideal.mem_comap, RingHom.coe_coe, MvPolynomial.rename_C]
   exact Ideal.mem_map_of_mem _ ha
 
 omit [IsNoetherianRing A] in
@@ -657,7 +657,7 @@ public theorem map_pow_outerPolynomialMap_le :
       B.adicIdeal.map (MvPolynomial.C : B.carrier →+* MvPolynomial (Fin s) B.carrier) := by
   rw [pow_one, Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap]
   intro a ha
-  simp only [Ideal.mem_comap]
+  simp only [Ideal.mem_comap, RingHom.coe_coe]
   rw [show ((P.outerPolynomialMap s) ((MvPolynomial.C : A →+* _) a)) =
       MvPolynomial.C (algebraMap A B.carrier a) from P.outerPolynomialMap_C s a]
   exact Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ ha)

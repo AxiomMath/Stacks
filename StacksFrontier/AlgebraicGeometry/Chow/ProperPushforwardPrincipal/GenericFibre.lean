@@ -299,7 +299,7 @@ theorem genericFibreDegreeVanishes : GenericFibreDegreeVanishes.{u} := by
   have hdown : (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) = c := rfl
   have _ : IsVariety (T.residueField η)
       (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) := by
-    rw [hdown]; exact { }
+    rw [hdown]; exact { toIsIntegral := inferInstance }
   have _ : IsCurve (T.residueField η)
       (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) :=
     { toIsVariety := inferInstance, topologicalKrullDim_eq_one := hdimW }

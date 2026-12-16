@@ -194,6 +194,7 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCurve (k : Type u) 
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) (n * m) hEV =
       (m : ℤ) * curveDegree k f hdim E n + (n : ℤ) * curveDegree k f hdim V m :=
     curveDegree_tensorSheaf_eq_add k f hdim E V n m
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have h1' : @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (((((Stacks.SheafOfModules.Tensor.sheafTensor

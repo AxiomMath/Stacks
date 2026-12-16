@@ -52,9 +52,11 @@ noncomputable def lciLift (φ : MvPolynomial (Fin n) S →ₐ[S] T) (hu : IsUnit
     (hz : ∀ i, φ (f i) = 0) : localizedCompleteIntersection S n h f →ₐ[S] T :=
   Ideal.Quotient.liftₐ _ (IsLocalization.Away.liftAlgHom h (f := φ) hu) (by
     intro a ha
-    refine (Ideal.span_le (I := RingHom.ker _)).mpr ?_ ha
+    refine (Ideal.span_le (I := RingHom.ker
+      (IsLocalization.Away.liftAlgHom (S := Localization.Away h) h (f := φ) hu :
+        Localization.Away h →+* T))).mpr ?_ ha
     rintro _ ⟨i, rfl⟩
-    rw [SetLike.mem_coe, RingHom.mem_ker, localizedRelations,
+    rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, localizedRelations,
       IsLocalization.Away.liftAlgHom_apply, IsLocalization.Away.lift_eq]
     exact hz i)
 
@@ -329,7 +331,8 @@ variable {n : ℕ} (h p : MvPolynomial (Fin n) S) (f : Fin n → MvPolynomial (F
 `S[x, 1/h]/(f)`. -/
 theorem lciMk_eq_zero_of_mem {q : MvPolynomial (Fin n) S} (hq : q ∈ Ideal.span (Set.range f)) :
     lciMk h f q = 0 :=
-  (Ideal.span_le (I := RingHom.ker (lciMk h f))).mpr
+  (Ideal.span_le (I := RingHom.ker
+    (lciMk h f : MvPolynomial (Fin n) S →+* localizedCompleteIntersection S n h f))).mpr
     (by rintro _ ⟨i, rfl⟩; exact lciMk_relation h f i) hq
 
 /-- A polynomial vanishing in `S[x, 1/h]/(f)` lies in `(f_1, …, f_n)` after multiplication by a

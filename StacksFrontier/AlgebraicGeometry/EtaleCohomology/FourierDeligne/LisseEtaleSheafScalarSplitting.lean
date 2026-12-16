@@ -36,7 +36,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- Sheafification of sheaves of `Λ`-modules on the small étale site of Stacks 021B, pinned at
 the universe of `Stacks.EtaleCohomology.lisseSheaf` (the universe-polymorphic instance otherwise

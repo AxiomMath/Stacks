@@ -84,7 +84,7 @@ def etaleModuleDualEvaluation (N : EtaleModules.{u, 0} Λ Y) :
 
 /-! ### The evaluation on fibres -/
 
-attribute [local instance] moduleCat_hasLimitsOfSize etaleModules_AB5OfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize etaleModules_AB5OfSize
   etaleModules_preservesFilteredColimits_forget
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight

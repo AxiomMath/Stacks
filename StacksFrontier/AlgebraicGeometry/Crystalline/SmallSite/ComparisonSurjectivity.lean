@@ -107,13 +107,6 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {P : PresheafOfModules.{v} S} {Q : PresheafOfModules.{v} R}
   (ψ : P ⟶ (pushforward.{v} φ).obj Q)
 
-/-- The restriction map of a presheaf of modules along an identity morphism is the identity. -/
-private theorem map_id_apply (N : PresheafOfModules.{v} R) {Y : Dᵒᵖ} (x : N.obj Y) :
-    N.map (𝟙 Y) x = x := by
-  rw [N.map_id]
-  simp only [ModuleCat.restrictScalarsId'_inv_app, ModuleCat.restrictScalarsId'App_inv_apply]
-  rfl
-
 
 /-- The restriction map of a presheaf of modules along an identity morphism is the identity, as a
 statement about the bundled semilinear restriction maps. -/

@@ -25,7 +25,6 @@ last step of the stage lemma in the proof of the second sentence of [Stacks, Tag
 
 ## Main results
 
-* `AlgebraicGeometry.DualizingDivisor.exists_of_isPullback`: points of a cartesian square.
 * `AlgebraicGeometry.DualizingDivisor.nonempty_iso_unit_of_pullback_iso_of_blowUp`.
 -/
 
@@ -36,16 +35,6 @@ open CategoryTheory Limits
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
-
-/-- **Points of a cartesian square of schemes**: two points with the same image have a common
-preimage. -/
-theorem exists_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
-    {g : Y ⟶ Z} (H : IsPullback fst snd f g) (x : X) (y : Y) (h : f x = g y) :
-    ∃ p, fst p = x ∧ snd p = y := by
-  obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback x y h
-  refine ⟨H.isoPullback.inv z, ?_, ?_⟩
-  · rwa [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst]
-  · rwa [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd]
 
 open BlowUpDualizing
 
@@ -75,7 +64,7 @@ theorem mem_range_or_mem_range_of_isPullback (x : blowUp I) :
   · left
     rwa [Scheme.Opens.range_ι]
   · right
-    obtain ⟨p, -, hp⟩ := exists_of_isPullback sq _ x
+    obtain ⟨p, -, hp⟩ := Scheme.exists_preimage_of_isPullback sq _ x
       ((specToOfRingEquivStalk_closedPoint A w e).trans (eq_of_notMem_compl_support hI hx).symm)
     exact ⟨p, hp⟩
 

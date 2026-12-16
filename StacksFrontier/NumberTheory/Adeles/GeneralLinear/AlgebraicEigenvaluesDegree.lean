@@ -65,7 +65,7 @@ public theorem idelDiv_eq_zero_of_integral (c : (AdeleRing K)ˣ)
     (h₁ : (c : AdeleRing K) ∈ integralAdeles K) (h₂ : ((c⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) ∈
       integralAdeles K) : idelDiv k K c = 0 := by
   ext v
-  rw [idelDiv_apply, Finsupp.coe_zero, Pi.zero_apply]
+  rw [idelDiv_apply, zero_apply]
   have hv := isDiscrete k v
   have a₁ := ordC_nonneg_of_mem hv (h₁ v) (idele_apply_ne_zero c v)
   have a₂ := ordC_nonneg_of_mem hv (h₂ v) (idele_apply_ne_zero c⁻¹ v)
@@ -174,7 +174,7 @@ public theorem idelDiv_det_mul_latticeRep {v : Place K} {i : ℕ} (x : GL (Fin n
     · rw [htr, ← hstd w]
       exact translate_mono _ hle
     · rw [htr, ← hstd w, relIndex_translate, hidx]
-  · rw [ite_eq_right (Ne.symm hw)]
+  · rw [ite_eq_right hw]
     have heq : translate (glAt K n w (x * latticeRep L')) (stdLattice w n) = stdLattice w n := by
       rw [htr, hout w hw, hstd w]
     refine ordC_det_eq_of_relIndex k _ heq.le ?_

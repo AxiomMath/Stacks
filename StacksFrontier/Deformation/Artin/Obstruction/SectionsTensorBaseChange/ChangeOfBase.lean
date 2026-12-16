@@ -363,14 +363,6 @@ theorem tensorBaseChangeIsoGen_comp_inv [IsClosedImmersion i]
       (projectionFormulaIsoOfIsPullback_hom (φ₀ ≫ φ) h' F _ _)).trans
       (adjunctionTensorMap_comp_eq p i F _))
 
-/-- The comparison of the direct images along two equal morphisms, at a reflexivity proof, is the
-identity. -/
-theorem pushforwardCongr_rfl_inv_app {Y Y' : Scheme.{u}} {f : Y ⟶ Y'} (K : Y.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : f = f)).inv.app K = 𝟙 _ :=
-  Scheme.Modules.hom_ext _ _ fun U => by
-    rw [Scheme.Modules.pushforwardCongr_inv_app_app, Scheme.Modules.Hom.id_app]
-    exact presheaf_map_eq_id K.presheaf _
-
 /-- **Thickening coherence at a cartesian square.** For `Λ → A' → A`, a cartesian square over
 `Spec A' → Spec Λ`, one over `Spec A → Spec A'` with `i` a closed immersion, and the pasted one,
 computing `𝓕_A ⊗_A M` on `W` directly, or first on `X'` through the identification
@@ -395,7 +387,7 @@ theorem tensorBaseChangeIsoGen_thickening [IsClosedImmersion i] {φ' : Λ ⟶ A}
       ((Scheme.Modules.pullback (i ≫ p)).obj F) (baseChangeSheafIsoGen p (i ≫ p) F i rfl) M))
     ((Scheme.Modules.pushforwardComp i p).app
       ((tensorSheafFunctor π ((Scheme.Modules.pullback (i ≫ p)).obj F)).obj M)) _
-    (pushforwardCongr_rfl_inv_app _)
+    (NatTrans.congr_app (congrArg Iso.inv (Scheme.Modules.pushforwardCongr_refl _)) _)
     (tensorBaseChangeIsoGen_comp_inv φ₀ φ h hsq F h' M)
 
 /-- Reading a global section of `G` as a global section of `i_* G` does not change it. -/
@@ -424,7 +416,7 @@ theorem pushforwardCongr_trans_pushforwardComp_app_top (K : X.Modules) (z : Γ(K
         (Scheme.Modules.pushforwardComp i p).symm).hom.app K =
       (Scheme.Modules.pushforwardCongr (rfl : i ≫ p = i ≫ p)).inv.app K ≫
         (Scheme.Modules.pushforwardComp i p).inv.app K := rfl
-  rw [e₁, pushforwardCongr_rfl_inv_app, Category.id_comp]
+  rw [e₁, Scheme.Modules.pushforwardCongr_refl, Iso.refl_inv, NatTrans.id_app, Category.id_comp]
   exact (congrArg (fun φ : (Scheme.Modules.presheaf K).obj (op (i ⁻¹ᵁ (p ⁻¹ᵁ ⊤))) ⟶ _ => φ z)
     (Scheme.Modules.pushforwardComp_inv_app_app i p (M := K) ⊤)).trans
     (pushforwardSection_apply i K z).symm

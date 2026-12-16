@@ -70,12 +70,13 @@ a curve over an algebraically closed field `k` and `k'/k` is a field extension, 
 `X_{k'} = X ×_k k'` is a curve over `k'`. -/
 theorem isCurve_scalarExtension {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] :
     IsCurve k' (scalarExtensionSnd k k' g) := by
+  have := ‹IsCurve k g›.toIsVariety.toIsIntegral
   have : IsIntegral (scalarExtension k k' g) := isIntegral_scalarExtension k k' g
   have hdim : topologicalKrullDim (scalarExtension k k' g) = topologicalKrullDim X :=
     topologicalKrullDim_baseChange k k' (scalarExtensionFst k k' g) (scalarExtensionSnd k k' g)
       g (IsPullback.of_hasPullback _ _)
   exact
-    { toIsVariety := { }
+    { toIsVariety := { toIsIntegral := inferInstance }
       topologicalKrullDim_eq_one := hdim.trans (IsCurve.topologicalKrullDim_eq_one (f := g)) }
 
 omit [IsAlgClosed k] in

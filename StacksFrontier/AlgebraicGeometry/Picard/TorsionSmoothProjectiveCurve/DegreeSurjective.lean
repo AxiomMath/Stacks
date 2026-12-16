@@ -43,6 +43,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec
 /-- **A Picard class of degree one**: the class of `𝒪_X(x)` for a closed point `x`. -/
 theorem exists_ofSchemeDegree_eq_one : ∃ c : ofScheme X, ofSchemeDegree k f hdim c = 1 := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have : Nonempty X := (inferInstance : IsIntegral X).nonempty
   obtain ⟨x, -, hxc⟩ := (isClosed_univ (X := X)).exists_closed_singleton Set.univ_nonempty
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor

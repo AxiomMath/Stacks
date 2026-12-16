@@ -1020,7 +1020,7 @@ private theorem isIso_stalkMap_identityToΓSpec_subset {X : Scheme.{u}} [IsIndQu
   let rho : (colimit d : CommRingCat) →+* LocallyRingedSpace.Γ.obj (op Z) := eΓ.hom.hom
   let fC := gamma.comp rho
   let pC : Ideal ((colimit d : CommRingCat) : Type u) := Ideal.comap rho p.asIdeal
-  let : pC.IsPrime := Ideal.comap_isPrime rho p.asIdeal
+  let : pC.IsPrime := Ideal.comap_isPrime p.asIdeal rho
   have hLocC : let : Algebra (colimit d : CommRingCat) (Z.presheaf.stalk x) := fC.toAlgebra
       IsLocalization pC.primeCompl (Z.presheaf.stalk x) := by
     refine isLocalization_of_filtered_colimit (F := d) (fun i j ↦ ?_) pC fC fun j ↦ ?_
@@ -1029,7 +1029,7 @@ private theorem isIso_stalkMap_identityToΓSpec_subset {X : Scheme.{u}} [IsIndQu
     · have hmapj : rho.comp (colimit.ι d j).hom = (X.stageToSubset W E hEW j).hom :=
         congrArg CommRingCat.Hom.hom (heR j)
       refine isLocalization_stalk_of_stage W hW E hEW j x _ (congrArg gamma.comp hmapj)
-        (pC.comap (colimit.ι d j).hom) (Ideal.comap_isPrime _ pC) ?_
+        (pC.comap (colimit.ι d j).hom) (Ideal.comap_isPrime pC _) ?_
       ext r
       have hr : rho ((colimit.ι d j).hom r) = (X.stageToSubset W E hEW j).hom r :=
         RingHom.congr_fun hmapj r

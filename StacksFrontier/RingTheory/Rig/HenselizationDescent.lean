@@ -438,7 +438,7 @@ private noncomputable def adicCompletionAlgHom
 /-- The kernel of the `n`-th evaluation `R^∧ → R/Iⁿ` is `Iⁿ R^∧`. -/
 private theorem ker_eval_adicCompletion
     {R : Type u} [CommRing R] (I : Ideal R) (hI : I.FG) (n : ℕ) :
-    RingHom.ker (AdicCompletion.evalₐ I n).toRingHom =
+    RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I R →+* R ⧸ I ^ n) =
       (I ^ n).map (algebraMap R (AdicCompletion I R)) := by
   ext x
   change AdicCompletion.evalₐ I n x = 0 ↔ _

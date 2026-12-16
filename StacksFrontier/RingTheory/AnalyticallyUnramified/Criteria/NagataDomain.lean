@@ -18,12 +18,6 @@ completion `R^ = lim_n R ⧸ 𝔪ⁿ` is reduced. A Nagata ring is Noetherian by
 The proof is the source's induction on `dim R`. In dimension zero the maximal ideal is `⊥`, the
 completion is then `R` itself (`IsAdicComplete.bot`), and `R`, being a domain, is reduced. For the
 inductive step one first replaces `R` by the integral closure `S` of `R` in `Frac R`: it is a
-/-- Reducedness passes to a subring: an injective ring map into a reduced ring. -/
-private theorem isReduced_of_injective {A B : Type*} [CommRing A] [CommRing B] [IsReduced B]
-    (f : A →+* B) (hf : Function.Injective f) : IsReduced A :=
-  ⟨fun a ha => hf (by rw [map_zero]; exact IsReduced.eq_zero _ (ha.map f))⟩
-
-
 finite `R`-module because `R` is N-2, it is again Nagata (Tag 032T), it is normal, and
 `dim S = dim R` (Tag 00OK). Completion of `R` base changes to `S`: the ring `S ⊗[R] R^` is the
 product of the completions of the local rings `S_𝔮` at the primes `𝔮` of `S` lying over `𝔪`

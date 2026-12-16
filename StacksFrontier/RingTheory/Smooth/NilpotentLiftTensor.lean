@@ -103,18 +103,18 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
   have hs₃ : Function.Surjective Θ₃ :=
     Algebra.TensorProduct.map_surjective _ _ Ideal.Quotient.mk_surjective hsurjC
   let f : Fin r → M ⊗[B'] C := fun i => f' i ⊗ₜ (1 : C)
-  let inclL := (Algebra.TensorProduct.includeLeft (R := B') (S := B') (A := M) (B := C))
+  let inclL := (Algebra.TensorProduct.includeLeftRingHom (R := B') (A := M) (B := C))
   have hspanf : F'.map inclL = Ideal.span (Set.range f) := by
     rw [Ideal.map_span, ← Set.range_comp]; rfl
-  have hker₁ : RingHom.ker Θ₁ = Ideal.span (Set.range f) := by
+  have hker₁ : RingHom.ker (RingHomClass.toRingHom Θ₁) = Ideal.span (Set.range f) := by
     simp only [Θ₁]
     rw [Algebra.TensorProduct.rTensor_ker _ (Ideal.Quotient.mkₐ_surjective B' F'),
-      show RingHom.ker (Ideal.Quotient.mkₐ B' F') = F' from Ideal.Quotient.mkₐ_ker B' F', hspanf]
+      Ideal.Quotient.mkₐ_ker B' F', hspanf]
   -- the ideal `J (M ⊗ C)`, read through either structure
   let JT : Ideal (M ⊗[B'] C) := J.map (algebraMap B' (M ⊗[B'] C))
   let tT : B' →+* M ⊗[B'] C := (Algebra.TensorProduct.includeRight.toRingHom).comp t
   have hJl : JM.map inclL = JT := by
-    change Ideal.map inclL.toRingHom (Ideal.map (algebraMap B' M) J) =
+    change Ideal.map inclL (Ideal.map (algebraMap B' M) J) =
       Ideal.map (algebraMap B' (M ⊗[B'] C)) J
     rw [Ideal.map_map]
     congr 1
@@ -125,11 +125,11 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     congr 1
     ext b
     simp [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_one_eq_one_tmul]
-  have hker₃ : RingHom.ker Θ₃ = J.map tT := by
+  have hker₃ : RingHom.ker (RingHomClass.toRingHom Θ₃) = J.map tT := by
     simp only [Θ₃]
     rw [Algebra.TensorProduct.rTensor_ker _ (Ideal.Quotient.mkₐ_surjective B' JM),
-      show RingHom.ker (Ideal.Quotient.mkₐ B' JM) = JM from Ideal.Quotient.mkₐ_ker B' JM, hJl, hJt]
-  have hkerX : RingHom.ker mkX = JM ⊔ F' := by
+      Ideal.Quotient.mkₐ_ker B' JM, hJl, hJt]
+  have hkerX : RingHom.ker (RingHomClass.toRingHom mkX) = JM ⊔ F' := by
     have hJS : JS = JM.map mk₁ := by
       change Ideal.map (algebraMap B' (M ⧸ F')) J =
         Ideal.map mk₁.toRingHom (Ideal.map (algebraMap B' M) J)
@@ -140,7 +140,7 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     change Ideal.comap (Ideal.Quotient.mk F') (JM.map (Ideal.Quotient.mk F')) = _
     rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
       Ideal.mk_ker]
-  have hker₂ : RingHom.ker Θ₂ = J.map tT ⊔ Ideal.span (Set.range f) := by
+  have hker₂ : RingHom.ker (RingHomClass.toRingHom Θ₂) = J.map tT ⊔ Ideal.span (Set.range f) := by
     simp only [Θ₂]
     rw [Algebra.TensorProduct.rTensor_ker _ hmkX, hkerX, Ideal.map_sup, hJl, hspanf, hJt]
   -- the reductions, as ring isomorphisms

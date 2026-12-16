@@ -115,14 +115,7 @@ public theorem numberOfGeometricBranches_eq_encard_maximalSpectrum_integralClosu
   have hnil : nilradical A = ⊥ := nilradical_eq_bot_iff.mpr inferInstance
   let eBase₁ : (A ⧸ nilradical A) ≃ₐ[A] A ⧸ (⊥ : Ideal A) :=
     Ideal.quotientEquivAlgOfEq A hnil
-  have hker : RingHom.ker (AlgHom.id A A) = (⊥ : Ideal A) := by
-    ext x
-    simp
-  let eBase₂ : (A ⧸ (⊥ : Ideal A)) ≃ₐ[A] A :=
-    (Ideal.quotientEquivAlgOfEq A hker.symm).trans
-      (Ideal.quotientKerAlgEquivOfSurjective (f := AlgHom.id A A)
-        (fun x => ⟨x, by simp⟩))
-  let eBase := eBase₁.trans eBase₂
+  let eBase := eBase₁.trans (AlgEquiv.quotientBot A A)
   let eFrac : FractionRing Ared ≃ₐ[A] FractionRing A :=
     IsFractionRing.algEquivOfAlgEquiv eBase
   let eClosure : A' ≃ₐ[A] integralClosure A (FractionRing A) :=

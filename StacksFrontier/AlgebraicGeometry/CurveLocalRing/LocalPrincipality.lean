@@ -102,6 +102,10 @@ namespace IsCurve
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
   [IsLocallyNoetherian X]
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **A local parameter at a closed point of a smooth curve:** there is a nonzero rational function
 on a curve smooth over a field whose order of vanishing at a given closed point is `1`. -/
 theorem exists_ord_eq_one {x : X} (hx : IsClosed ({x} : Set X)) (hxg : x ≠ genericPoint X) :

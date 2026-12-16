@@ -284,13 +284,6 @@ private abbrev quasiCompactProp : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ �
     (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B S hS))
 
-/-- Quasi-compact morphisms of schemes are stable under composition. -/
-@[ega "IV 1.1.2"]
-private instance isStableUnderComposition_quasiCompact :
-    MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
-  MorphismProperty.IsMultiplicative.toIsStableUnderComposition
-
 /-- Isomorphisms of schemes are quasi-compact. -/
 private instance containsIdentities_quasiCompact :
     MorphismProperty.ContainsIdentities

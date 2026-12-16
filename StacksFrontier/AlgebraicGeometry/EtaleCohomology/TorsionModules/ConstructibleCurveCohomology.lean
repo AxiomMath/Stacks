@@ -141,7 +141,7 @@ end Sections
 
 section Generators
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
@@ -269,7 +269,7 @@ end Exponent
 
 section Presentation
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   smallEtaleHasColimitsOfSizeModuleMax
 
@@ -397,7 +397,7 @@ end Exponents
 
 section Main
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [local instance] HasDerivedCategory.standard
@@ -568,7 +568,7 @@ end Main
 
 section Tag
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
+attribute [local instance] ModuleCat.hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 namespace TorsionModules

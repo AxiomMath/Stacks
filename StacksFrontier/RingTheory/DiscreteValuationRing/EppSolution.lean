@@ -561,14 +561,14 @@ private theorem ker_tensorMap_le_nilradical
     {R S T U : Type*} [CommRing R] [CommRing S] [CommRing T] [CommRing U]
     [Algebra R S] [Algebra R T] [Algebra R U]
     (f : S →ₐ[R] T) (hf : Function.Surjective f)
-    (hk : RingHom.ker f.toRingHom ≤ nilradical S) :
-    RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id R U)).toRingHom ≤
+    (hk : RingHom.ker (f : S →+* T) ≤ nilradical S) :
+    RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id R U) : S ⊗[R] U →+* T ⊗[R] U) ≤
       nilradical (S ⊗[R] U) := by
-  change RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id R U)) ≤ _
   rw [Algebra.TensorProduct.rTensor_ker (R := R) (C := U) f hf, Ideal.map_le_iff_le_comap]
   intro x hx
+  rw [Ideal.mem_comap]
   exact mem_nilradical.mpr ((mem_nilradical.mp (hk hx)).map
-    (Algebra.TensorProduct.includeLeft : S →ₐ[R] S ⊗[R] U))
+    (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] U))
 
 private theorem tensor_reduction_map
     {K L M E T U : Type*}

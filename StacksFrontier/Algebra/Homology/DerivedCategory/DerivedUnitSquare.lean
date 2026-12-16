@@ -727,12 +727,6 @@ lemma Q_map_desc {W X Y : CochainComplex D ℤ} (a : X ⟶ W) (b : Y ⟶ W) :
   · rw [biprod.inl_desc_assoc, ← Functor.map_comp, biprod.inl_desc, biprod.inl_desc]
   · rw [biprod.inr_desc_assoc, ← Functor.map_comp, biprod.inr_desc, biprod.inr_desc]
 
-/-- The image in the derived category of a quasi-isomorphism is an isomorphism. -/
-instance {K L : CochainComplex C ℤ} (f : K ⟶ L) [QuasiIso f] :
-    IsIso (DerivedCategory.Q.map f) := by
-  rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
-  infer_instance
-
 /-- **`Tot(B(R(K)))` computes `RB(K)`.** -/
 def totalIso (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] :
     DerivedCategory.Q.obj ((R.mapBicomplex K B).total (ComplexShape.up ℤ)) ≅

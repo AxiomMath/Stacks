@@ -651,7 +651,6 @@ lemma cancel_of_mono {a b c : 𝒳.val.obj} (φ : a ⟶ b)
   exact (𝒳.isFiberedInGroupoids.unique_lift φ (ψ₂ ≫ φ) (𝒳.val.p.map ψ₂)
     (Functor.map_comp _ _ _).symm).unique ⟨hp, h⟩ ⟨rfl, rfl⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- instance search for a terminal presheaf on the big fppf site exceeds the default budget
 /-- Terminal presheaves on a big fppf site over a scheme (instance search times out
 without this shortcut). -/

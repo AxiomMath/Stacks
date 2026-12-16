@@ -444,11 +444,6 @@ theorem exists_factorization_isElementaryStandard
       rw [← hcoord, hv, hliftC]
   let sourceVar : Fin nA → Fin nB := fun i =>
     Fin.castAdd rC (Fin.natAdd c i)
-  have hPzero (j : Fin (Algebra.Presentation.ofFinitePresentationRels R A)) :
-      MvPolynomial.aeval P.toGenerators.val (P.relation j) = 0 := by
-    apply RingHom.mem_ker.mp
-    rw [← P.toGenerators.ker_eq_ker_aeval_val, ← P.span_range_relation_eq_ker]
-    exact Ideal.subset_span ⟨j, rfl⟩
   have hsourceRel (j : Fin (Algebra.Presentation.ofFinitePresentationRels R A)) :
       MvPolynomial.aeval (PextFin.toGenerators.val ∘ sourceVar) (P.relation j) = 0 := by
     have hcomp : PextFin.toGenerators.val ∘ sourceVar = vC := funext hsourceExt
@@ -466,7 +461,7 @@ theorem exists_factorization_isElementaryStandard
       | C r => simp [hcoeff]
       | add q q' hq hq' => simp [map_add, hq, hq']
       | mul_X q i hq => simp [map_mul, hq, Function.comp_def]
-    rw [← hmap, hPzero j, map_zero]
+    rw [← hmap, P.aeval_val_relation j, map_zero]
   let fLoc : Fin (c + nA) → MvPolynomial (Fin nB) (Localization S) :=
     PextFin.relation
   let denUnit : Fin nB → (Localization S)ˣ := fun i =>
@@ -486,7 +481,7 @@ theorem exists_factorization_isElementaryStandard
       x ∈ Ideal.span (Set.range fLoc) ↔ MvPolynomial.aeval PextFin.toGenerators.val x = 0 := by
     rw [show Ideal.span (Set.range fLoc) = PextFin.toGenerators.ker from
       PextFin.span_range_relation_eq_ker, PextFin.toGenerators.ker_eq_ker_aeval_val,
-      RingHom.mem_ker]
+      RingHom.mem_ker, RingHom.coe_coe]
   have hrelEval (j : Fin (c + nA)) :
       MvPolynomial.aeval xLoc (fLoc j) = 0 := by
     have hzero : MvPolynomial.aeval PextFin.toGenerators.val (fLoc j) = 0 :=
@@ -593,7 +588,7 @@ theorem exists_factorization_isElementaryStandard
         symm
         exact MvPolynomial.comp_aeval_apply P.toGenerators.val
           (IsScalarTower.toAlgHom R A Λ) (P.relation j)
-      _ = 0 := by rw [hPzero j, map_zero]
+      _ = 0 := by rw [P.aeval_val_relation j, map_zero]
   have hmapEvalLoc (q : MvPolynomial (Fin nB) R) :
       MvPolynomial.aeval PextFin.toGenerators.val
           (MvPolynomial.map (algebraMap R (Localization S)) q) =

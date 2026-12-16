@@ -86,7 +86,7 @@ public instance isVariety_projectiveSpaceOfModuleToSpec :
   have : IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
   have : IsIntegral (projectiveSpaceOfModule k V) :=
     isIntegral_of_irreducibleSpace_of_isReduced _
-  constructor
+  exact ⟨inferInstance⟩
 
 omit [IsAlgClosed k] in
 /-- **A closed subvariety of `𝐏(V)`, with its reduced structure, is a variety.** It is
@@ -107,7 +107,7 @@ public theorem isVariety_closedSubschemeOfToSpec
       (⟨X, hX⟩ : Closeds (projectiveSpaceOfModule k V))).subscheme)
   have : IsIntegral (closedSubschemeOf k V X hX) :=
     isIntegral_of_irreducibleSpace_of_isReduced _
-  constructor
+  exact ⟨inferInstance⟩
 
 /-- **The product `𝐏(W) ×_k X` of a projective space with a closed subvariety is reduced**, being
 a product of two varieties over an algebraically closed field and so a variety itself, by Tag
@@ -116,8 +116,8 @@ public theorem isReduced_lineProductConstantProd
     (X : Set (projectiveSpaceOfModule k V)) (hX : IsClosed X) (hXirr : IsIrreducible X) :
     IsReduced (lineProductConstantProd k V W X hX) := by
   have := isVariety_closedSubschemeOfToSpec k V X hX hXirr
-  have := isVariety_pullback k (projectiveSpaceOfModuleToSpec k W)
-    (closedSubschemeOfToSpec k V X hX)
+  have := (isVariety_pullback k (projectiveSpaceOfModuleToSpec k W)
+    (closedSubschemeOfToSpec k V X hX)).toIsIntegral
   infer_instance
 
 /-- **The reduced closed subscheme on the constant family is the scheme-theoretic preimage of the

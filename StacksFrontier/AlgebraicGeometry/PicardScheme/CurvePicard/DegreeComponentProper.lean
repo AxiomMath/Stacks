@@ -177,7 +177,7 @@ theorem exists_surjective_abelMap_genus :
     (Stacks.Hilbert.smoothOfRelativeDimension_and_isProper_of_isCurve k
       (B.inclusion.map f) _ _ hH).2, ?_⟩
   have := (Stacks.Hilbert.isVariety_and_topologicalKrullDim_of_isCurve k
-    (B.inclusion.map f) _ _ hH).1
+    (B.inclusion.map f) _ _ hH).1.toIsIntegral
   exact inferInstanceAs (IrreducibleSpace (Over.mk (B.inclusion.map H.hom)).left)
 
 omit [IsSepClosed k] in

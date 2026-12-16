@@ -323,15 +323,15 @@ noncomputable def pushforwardModuleEquivOfSiteEquiv :
   _root_.SheafOfModules.pushforwardPushforwardEquivalence (eqv := eqv)
     (𝟙 (pushforwardRingSheafOfEquiv J eqv R)) (pushforwardRingSheafCounit J eqv R)
     (by
-      ext V : 2
-      change R.obj.map (eqv.counit.app V.unop).op =
+      ext V : 3
+      change 𝟙 _ ≫ R.obj.map (eqv.counit.app V.unop).op =
         R.obj.map (eqv.counit.app V.unop).op ≫ 𝟙 _
       simp)
     (by
-      ext V : 2
-      change R.obj.map (eqv.counit.app (eqv.functor.obj V.unop)).op ≫
+      ext V : 3
+      change (𝟙 _ ≫ R.obj.map (eqv.counit.app (eqv.functor.obj V.unop)).op) ≫
         R.obj.map (eqv.functor.map (eqv.unit.app V.unop)).op = 𝟙 _
-      rw [← CategoryTheory.Functor.map_comp, ← op_comp]
+      rw [Category.id_comp, ← CategoryTheory.Functor.map_comp, ← op_comp]
       simp)
 
 /-- The pushforward along an equivalence of sites with no change of scalars is full. -/

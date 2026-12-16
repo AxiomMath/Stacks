@@ -881,14 +881,10 @@ private lemma idealPowerMultiple_comap_ι_eq_bot_of_affine {Y : Scheme.{u}}
         (K.ideal ⟨U.val.ι ''ᵁ (⊤ : U.val.toScheme.Opens), hVa⟩) ^ t =
       Ideal.comap (U.val.ι.appIso (⊤ : U.val.toScheme.Opens)).inv.hom
         (K.ideal ⟨U.val.ι ''ᵁ (⊤ : U.val.toScheme.Opens), hVa⟩ ^ t) := by
-    change Ideal.comap
-      (U.val.ι.appIso (⊤ : U.val.toScheme.Opens)).commRingCatIsoToRingEquiv.symm _ ^ t =
-        Ideal.comap
-          (U.val.ι.appIso (⊤ : U.val.toScheme.Opens)).commRingCatIsoToRingEquiv.symm _
-    rw [← Ideal.map_comap_of_equiv
-        (U.val.ι.appIso (⊤ : U.val.toScheme.Opens)).commRingCatIsoToRingEquiv,
-      ← Ideal.map_comap_of_equiv
-        (U.val.ι.appIso (⊤ : U.val.toScheme.Opens)).commRingCatIsoToRingEquiv, Ideal.map_pow]
+    let e := (U.val.ι.appIso (⊤ : U.val.toScheme.Opens)).commRingCatIsoToRingEquiv
+    change Ideal.comap (RingHomClass.toRingHom e.symm) _ ^ t =
+      Ideal.comap (RingHomClass.toRingHom e.symm) _
+    rw [← Ideal.map_comap_of_equiv e, ← Ideal.map_comap_of_equiv e, Ideal.map_pow]
   rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion, hp] at hr
   exact hgen _ hVU _ hr x
 

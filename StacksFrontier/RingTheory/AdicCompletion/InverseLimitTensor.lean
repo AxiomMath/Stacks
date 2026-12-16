@@ -102,7 +102,7 @@ def tensorOfCoord : (κ → P) →ₗ[A] N ⊗[A] P where
   rw [tensorOfCoord_apply, map_sum, Finset.sum_eq_single i]
   · rw [tensorCoord_tmul, Module.Basis.repr_self, Finsupp.single_eq_same, one_smul]
   · intro j _ hj
-    rw [tensorCoord_tmul, Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right hj, zero_smul]
+    rw [tensorCoord_tmul, Module.Basis.repr_self, Finsupp.single_eq_of_ne' hj, zero_smul]
   · exact fun h ↦ absurd (Finset.mem_univ i) h
 
 /-- An element `z` of `N ⊗_A P` is the sum `∑ i, b i ⊗ zᵢ` of its coordinates `zᵢ`. -/

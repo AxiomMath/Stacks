@@ -90,22 +90,22 @@ theorem coeff_single_one_mul {Λ : Type*} [CommRing Λ] {n : ℕ} (i : Fin n)
       have hsum : b.1 + b.2 = Finsupp.single i 1 := hb
       have hb1i : b.1 i = 1 := by
         obtain ⟨k, hk⟩ := Finsupp.ne_iff.mp h1
-        rw [Finsupp.coe_zero, Pi.zero_apply] at hk
-        have heqk : b.1 k + b.2 k = (Finsupp.single i 1) k := by rw [← Finsupp.add_apply, hsum]
+        rw [zero_apply] at hk
+        have heqk : b.1 k + b.2 k = (Finsupp.single i 1) k := by rw [← add_apply, hsum]
         have hki : k = i := by
           by_contra hne
-          rw [Finsupp.single_apply, ite_eq_right (fun hh => hne hh.symm)] at heqk
+          rw [Finsupp.single_apply, ite_eq_right hne] at heqk
           omega
         subst hki
         rw [Finsupp.single_eq_same] at heqk
         omega
       have hb2 : b.2 = 0 := by
         ext j
-        have hj : b.1 j + b.2 j = (Finsupp.single i 1) j := by rw [← Finsupp.add_apply, hsum]
-        rw [Finsupp.coe_zero, Pi.zero_apply]
+        have hj : b.1 j + b.2 j = (Finsupp.single i 1) j := by rw [← add_apply, hsum]
+        rw [zero_apply]
         by_cases hji : j = i
         · subst hji; rw [Finsupp.single_eq_same] at hj; omega
-        · rw [Finsupp.single_apply, ite_eq_right (fun hh => hji hh.symm)] at hj; omega
+        · rw [Finsupp.single_apply, ite_eq_right hji] at hj; omega
       exact Prod.ext (by rwa [hb2, add_zero] at hsum) hb2
 
 /-- The **linear substitution** associated to a matrix `M`: `linearSubst M i = ∑ⱼ Mᵢⱼ xⱼ`,

@@ -209,7 +209,7 @@ theorem prod_coord_basis {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid
     (∏ j, (b.coord (w j)) (b (w' j))) = if w' = w then 1 else 0 := by
   have coord_basis : ∀ i k : κ, (b.coord i) (b k) = if k = i then 1 else 0 := by
     intro i k
-    rw [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
+    rw [Module.Basis.coord_apply, Module.Basis.repr_self_apply]
   simp_rw [coord_basis]
   rw [Finset.prod_boole]
   congr 1

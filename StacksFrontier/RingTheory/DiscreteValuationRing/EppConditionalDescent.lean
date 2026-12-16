@@ -219,14 +219,14 @@ theorem conjugateProjection_surjective (τ : F →ₐ[K] L) :
 
 /-- The maximal ideal of `L ⊗[K] F` cut out by the conjugate factor indexed by `τ`. -/
 noncomputable def conjugateFactor (τ : F →ₐ[K] L) : MaximalSpectrum (L ⊗[K] F) where
-  asIdeal := RingHom.ker (conjugateProjection τ)
+  asIdeal := RingHom.ker (conjugateProjection τ : L ⊗[K] F →+* L)
   isMaximal := RingHom.ker_isMaximal_of_surjective _ (conjugateProjection_surjective τ)
 
 /-- The ideal of the conjugate factor indexed by `τ` is the kernel of the conjugate projection
 indexed by `τ`. -/
 @[simp]
 theorem conjugateFactor_asIdeal (τ : F →ₐ[K] L) :
-    (conjugateFactor τ).asIdeal = RingHom.ker (conjugateProjection τ) :=
+    (conjugateFactor τ).asIdeal = RingHom.ker (conjugateProjection τ : L ⊗[K] F →+* L) :=
   rfl
 
 /-- Two `K`-algebra maps `F → L` with the same conjugate factor are equal.
@@ -234,14 +234,15 @@ theorem conjugateFactor_asIdeal (τ : F →ₐ[K] L) :
 The proof is that a surjective `L`-algebra map to `L` is determined by its kernel: for any `z`,
 the element `z - (Φ z)` of `L ⊗[K] F` lies in `ker Φ`. -/
 theorem eq_of_ker_conjugateProjection_eq {τ₁ τ₂ : F →ₐ[K] L}
-    (h : RingHom.ker (conjugateProjection τ₁) = RingHom.ker (conjugateProjection τ₂)) :
+    (h : RingHom.ker (conjugateProjection τ₁ : L ⊗[K] F →+* L) =
+      RingHom.ker (conjugateProjection τ₂ : L ⊗[K] F →+* L)) :
     τ₁ = τ₂ := by
   have key : ∀ z : L ⊗[K] F, conjugateProjection τ₂ z = conjugateProjection τ₁ z := by
     intro z
     have h1 : z - algebraMap L (L ⊗[K] F) (conjugateProjection τ₁ z) ∈
-        RingHom.ker (conjugateProjection τ₁) := by
-      rw [RingHom.mem_ker, map_sub, conjugateProjection_algebraMap, sub_self]
-    rw [h, RingHom.mem_ker, map_sub, conjugateProjection_algebraMap] at h1
+        RingHom.ker (conjugateProjection τ₁ : L ⊗[K] F →+* L) := by
+      rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, conjugateProjection_algebraMap, sub_self]
+    rw [h, RingHom.mem_ker, RingHom.coe_coe, map_sub, conjugateProjection_algebraMap] at h1
     exact sub_eq_zero.mp h1
   ext y
   have hy := key (1 ⊗ₜ[K] y)
@@ -276,9 +277,10 @@ theorem conjugateProjection_apply_congr (ρ : L ≃ₐ[K] L) (τ : F →ₐ[K] L
 /-- The factor indexed by `ρ ∘ τ` is the image of the factor indexed by `τ` under `ρ ⊗ id`. -/
 theorem mem_ker_conjugateProjection_congr (ρ : L ≃ₐ[K] L) (τ : F →ₐ[K] L) (z : L ⊗[K] F) :
     Algebra.TensorProduct.congr ρ (AlgEquiv.refl : F ≃ₐ[K] F) z ∈
-        RingHom.ker (conjugateProjection ((ρ : L →ₐ[K] L).comp τ)) ↔
-      z ∈ RingHom.ker (conjugateProjection τ) := by
-  rw [RingHom.mem_ker, RingHom.mem_ker, conjugateProjection_apply_congr]
+        RingHom.ker (conjugateProjection ((ρ : L →ₐ[K] L).comp τ) : L ⊗[K] F →+* L) ↔
+      z ∈ RingHom.ker (conjugateProjection τ : L ⊗[K] F →+* L) := by
+  rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe,
+    conjugateProjection_apply_congr]
   exact ⟨fun h => ρ.injective (by rw [h, map_zero]), fun h => by rw [h, map_zero]⟩
 
 end ConjugateFactors

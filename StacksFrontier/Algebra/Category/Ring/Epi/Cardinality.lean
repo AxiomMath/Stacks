@@ -111,9 +111,9 @@ theorem vanishesTrivially_of_en_mem_range
     apply_fun (· i) at hkn
     symm at hkn
     simp only [map_sum, finsuppScalarLeft_apply_tmul, zero_smul, Finsupp.single_zero,
-      Finsupp.sum_single_index, one_smul, Finsupp.finsetSum_apply, Finsupp.single_apply,
-      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, rTensor_tmul, coe_subtype, Finsupp.sum_apply,
-      Finsupp.sum_ite_eq', Finsupp.mem_support_iff, ne_eq, ite_not, en] at hkn
+      Finsupp.sum_single_index, one_smul, sum_apply, Finsupp.single_apply,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, rTensor_tmul, coe_subtype, Finsupp.sum_apply,
+      Finsupp.sum_ite_eq, Finsupp.mem_support_iff, ne_eq, ite_not, en] at hkn
     simp only [Finset.univ_eq_attach,
       Finset.sum_attach ma (fun x ↦ (x.fst : ι →₀ R) i • x.snd)]
     rw [hkn]
@@ -189,7 +189,7 @@ theorem equationalCriterion_infinitary
         (TensorProduct.finsuppScalarLeft R M J) ((p.fst : J →₀ R) ⊗ₜ[R] p.snd) := by
       rw [← hlhs, hrhs]
     have hmj := congrFun (congrArg (DFunLike.coe) hmeq) j
-    rw [Finsupp.finsetSum_apply] at hmj
+    rw [sum_apply] at hmj
     simp only [TensorProduct.finsuppScalarLeft_apply_tmul_apply] at hmj
     rw [hmj]
     symm
@@ -223,7 +223,7 @@ theorem equationalCriterion_bilateral
     Finset.univ.sum (fun p : Fin k => Finsupp.mapRange (· • a' p) (by simp) (c p)) with ha
   have happly : ∀ i, a i = ∑ p : Fin k, (c p i) • a' p := by
     intro i
-    rw [ha, Finsupp.finsetSum_apply]
+    rw [ha, sum_apply]
     apply Finset.sum_congr rfl
     intro p _
     rw [Finsupp.mapRange_apply]
@@ -232,9 +232,8 @@ theorem equationalCriterion_bilateral
     set b : I →₀ R := a.mapRange (fun ai => ai j) (by simp) with hb
     have hbval : b = ∑ p : Fin k, (a' p j) • (c p) := by
       ext i
-      rw [hb, Finsupp.mapRange_apply, happly i, Finsupp.finsetSum_apply]
-      simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply,
-        Finsupp.smul_apply, smul_eq_mul]
+      rw [hb, Finsupp.mapRange_apply, happly i, sum_apply]
+      simp only [sum_apply, smul_apply, smul_eq_mul]
       apply Finset.sum_congr rfl
       intro p _
       rw [mul_comm]
@@ -366,11 +365,10 @@ theorem epiRelation_hasMF_neg (R S : Type u) [CommRing R] [CommRing S] (f : R �
   have hTeq : T = insert 1 K := by rw [hK, Finset.insert_erase h1mem]
   have h1notK : (1:S) ∉ K := Finset.notMem_erase 1 T
   have hgK : g ∈ K := Finset.mem_erase.mpr ⟨hg1, hgmem⟩
-  have hmK : ∀ j ∈ K, m j = if g = j then (-1:S) else 0 := by
+  have hmK : ∀ j ∈ K, m j = if j = g then (-1:S) else 0 := by
     intro j hj
     have hjne1 : j ≠ (1:S) := fun h => h1notK (h ▸ hj)
-    rw [hm, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply,
-      ite_eq_right (fun h => hjne1 h.symm), zero_add]
+    rw [hm, add_apply, Finsupp.single_apply, Finsupp.single_apply, ite_eq_right hjne1, zero_add]
   have lemA : ∀ s, (∑ i ∈ K, (a i s) • i) = m s - (a 1 s) • (1:S) := by
     intro s
     have hms : m s = ∑ i ∈ T, (a i s) • i := by
@@ -402,14 +400,14 @@ theorem epiRelation_hasMF_neg (R S : Type u) [CommRing R] [CommRing S] (f : R �
       intro i _; rw [hsmul, hsmul, mul_assoc]
     rw [Finset.sum_congr rfl inner]
     have hmj : ∀ j ∈ K, (m j - (a 1 j) • (1:S)) * j
-        = (if g = j then (-1:S) else 0) * j - f (a 1 j) * j := by
+        = (if j = g then (-1:S) else 0) * j - f (a 1 j) * j := by
       intro j hj
       rw [hmK j hj, hsmul, mul_one, sub_mul]
     rw [Finset.sum_congr rfl hmj, Finset.sum_sub_distrib]
-    have hfirst : (∑ j ∈ K, (if g = j then (-1:S) else 0) * j) = -g := by
+    have hfirst : (∑ j ∈ K, (if j = g then (-1:S) else 0) * j) = -g := by
       rw [Finset.sum_eq_single g]
       · rw [ite_eq_left rfl]; ring
-      · intro j _ hjne; rw [ite_eq_right (fun h => hjne h.symm)]; ring
+      · intro j _ hjne; rw [ite_eq_right hjne]; ring
       · intro h; exact absurd hgK h
     have hsecond : (∑ j ∈ K, f (a 1 j) * j) = -(f (a 1 1)) := by
       have := lemB 1
@@ -436,8 +434,8 @@ theorem epiRelation_hasMF_neg (R S : Type u) [CommRing R] [CommRing S] (f : R �
     rw [lemA ((e j:↥K):S), hmK _ (e j).property, hsmul, mul_one, map_sub]
     congr 1
     by_cases hjg : ((e j:↥K):S) = g
-    · rw [ite_eq_left hjg, ite_eq_left hjg.symm, map_neg, map_one]
-    · rw [ite_eq_right hjg, ite_eq_right (fun h => hjg h.symm), map_zero]
+    · rw [ite_eq_left hjg, ite_eq_left hjg, map_neg, map_one]
+    · rw [ite_eq_right hjg, ite_eq_right hjg, map_zero]
   · intro i
     rw [hsum1 (fun s => (a (e i) s) • s)]
     rw [lemB ((e i:↥K):S), map_neg, hsmul, mul_one]
@@ -1077,10 +1075,8 @@ theorem exists_sum_repr_of_tmul_one_eq_one_tmul (R S : Type*) [CommRing R] [Comm
       = ∑ p ∈ Tfs, ((↑p.fst : F) s) • p.snd := by
     intro s
     have key := congrArg (fun (f : S →₀ S) => f s) hrel
-    simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply, Finsupp.finsetSum_apply,
-      TensorProduct.finsuppScalarLeft_apply_tmul_apply] at key
-    rw [show (s = 1) = (1 = s) from propext eq_comm, show (s = g) = (g = s) from propext eq_comm,
-        key]
+    simpa only [sub_apply, Finsupp.single_apply, sum_apply,
+      TensorProduct.finsuppScalarLeft_apply_tmul_apply] using key
   have Ker : ∀ p ∈ Tfs, ∑ s ∈ D, ((↑p.fst : F) s) • s = 0 := by
     intro p hp
     rw [← hk p hp, Finsupp.linearCombination_apply, Finsupp.sum,

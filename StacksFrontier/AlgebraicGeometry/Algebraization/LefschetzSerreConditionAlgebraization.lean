@@ -73,6 +73,7 @@ theorem two_lt_completedStalkDepth_of_hasPropertySk_three (f : X ⟶ Spec (.of k
     (2 : EInt) < enatToEInt (completedStalkDepth Y E q p) +
       krullDimToEInt (ringKrullDim (completedLocalRing Y q ⧸ p.asIdeal)) +
       krullDimToEInt (dimClosureAt X q) := by
+  have := (‹IsProperVariety k f›).toIsVariety.toIsIntegral
   have hform : ∀ x : X,
       ringKrullDim (X.presheaf.stalk x) + dimClosureAt X x = topologicalKrullDim X :=
     ringKrullDim_stalk_add_dimClosureAt k X f
@@ -172,6 +173,7 @@ theorem not_two_lt_completedStalkDepth_of_dim_le_two (f : X ⟶ Spec (.of k))
     rw [completedStalkDepth,
       Module.depth_eq_depth_of_linearEquiv _ (localizedRingEquiv p.asIdeal)]
     exact WithBot.coe_le_coe.mpr (depth_le_depth_self_of_free _)
+  have := (‹IsProperVariety k f›).toIsVariety.toIsIntegral
   have hbound : (completedStalkDepth Y E q p : WithBot ℕ∞) +
       ringKrullDim (completedLocalRing Y q ⧸ p.asIdeal) + dimClosureAt X q ≤
         ((2 : ℕ) : WithBot ℕ∞) := by

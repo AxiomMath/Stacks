@@ -727,8 +727,6 @@ private theorem fromSpecResidueField_appTop_eq_zero_iff (a : S.A) :
     (S.base.fromSpecResidueField S.closedPoint).appTop
         ((Scheme.ΓSpecIso (.of S.A)).inv a) = 0 ↔ a ∈ S.maximalIdeal := by
   rw [← basicOpen_eq_bot_iff, ← Scheme.preimage_basicOpen_top, basicOpen_eq_of_affine]
-  change (S.base.fromSpecResidueField S.closedPoint ⁻¹ᵁ PrimeSpectrum.basicOpen a) = ⊥ ↔
-    a ∈ S.maximalIdeal
   constructor
   · intro h
     by_contra hna

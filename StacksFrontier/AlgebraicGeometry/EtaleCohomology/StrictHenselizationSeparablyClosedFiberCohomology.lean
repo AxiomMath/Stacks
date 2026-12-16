@@ -446,7 +446,7 @@ public theorem eq_baseFiberPoint
   change ψ.hom r = χ r
   have hr : r - algebraMap K _ (ψ.hom r) ∈ RingHom.ker ψ.hom := by
     rw [RingHom.mem_ker, map_sub, ← RingHom.comp_apply ψ.hom, hψK, RingHom.id_apply, sub_self]
-  rw [hker, ← hχ, RingHom.mem_ker, map_sub, AlgHom.commutes, sub_eq_zero] at hr
+  rw [hker, ← hχ, RingHom.mem_ker, RingHom.coe_coe, map_sub, AlgHom.commutes, sub_eq_zero] at hr
   exact hr.symm
 
 omit [IsSepClosed K] in

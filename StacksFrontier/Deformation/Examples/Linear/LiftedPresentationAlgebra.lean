@@ -723,7 +723,7 @@ theorem mem_smul_liftedGrading_of_reduction_eq_zero
       RingHom.ker (algebraMap A k) := by
     intro m
     rw [RingHom.mem_ker, ← MvPolynomial.coeff_map, hdiff, AddMonoidAlgebra.coeff_zero,
-      Finsupp.zero_apply]
+      zero_apply]
   have hsmall : u - ∑ j, ĝ j * R j ∈
       RingHom.ker (algebraMap A k) • (⊤ : Submodule A (MvPolynomial ι A)) :=
     MvPolynomial.mem_smul_top_of_coeff_mem _ hcoeff

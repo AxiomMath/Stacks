@@ -201,7 +201,7 @@ public theorem schemeTheoreticImage_iso_quotient [Finite ι] (f : ι → A) :
     change RingHom.ker (((Scheme.ΓSpecIso (.of A)).inv ≫
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop).hom) = I
     rw [← Scheme.ΓSpecIso_inv_naturality]
-    change RingHom.ker (eQ.toRingHom.comp (Ideal.Quotient.mk I)) = I
+    change RingHom.ker ((eQ : A ⧸ I →+* Γ(Spec (.of (A ⧸ I)), ⊤)).comp (Ideal.Quotient.mk I)) = I
     rw [RingHom.ker_equiv_comp, Ideal.mk_ker]
   have hcompKer : RingHom.ker (j.appTop.hom.comp eA.toRingHom) =
       RingHom.ker (q.appTop.hom.comp eA.toRingHom) := by

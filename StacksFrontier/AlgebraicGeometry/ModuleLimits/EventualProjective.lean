@@ -41,7 +41,7 @@ Base changing `gᵢ` along that transition map therefore splits the presentation
 
 The passage from a filtered diagram to a directed system is the one already used by
 `Stacks.RingFilteredColimits.exists_descend_rTensor`:
-`CategoryTheory.IsFiltered.exists_directed_final` provides a directed partially ordered final
+`CategoryTheory.IsFiltered.exists_directed` provides a directed partially ordered final
 model of the index category, and the joint
 surjectivity and equalizer conditions are read off the whiskered colimit cocone by
 `CategoryTheory.Limits.Concrete.isColimit_exists_rep` and
@@ -274,7 +274,7 @@ theorem exists_projective_tensor_of_isColimit (hd : IsColimit d)
     (M : Type u) [AddCommGroup M] [Module A M] [Module.FinitePresentation A M]
     [Module.Projective d.pt (d.pt ⊗[A] M)] :
     ∃ l : K, Module.Projective (G.obj l) (G.obj l ⊗[A] M) := by
-  obtain ⟨J, _, _, _, GJ, _⟩ := IsFiltered.exists_directed_final K
+  obtain ⟨J, _, _, _, GJ, _⟩ := IsFiltered.exists_directed K
   let _ : ∀ j : J, Algebra (G.obj (GJ.obj j)) d.pt :=
     fun j => (d.ι.app (GJ.obj j)).hom.toAlgebra
   let _ : ∀ j : J, IsScalarTower A (G.obj (GJ.obj j)) d.pt := fun j =>

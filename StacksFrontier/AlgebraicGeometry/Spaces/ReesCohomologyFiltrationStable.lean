@@ -319,8 +319,8 @@ def cohomologyIdealPowFiltration (F : Modules.{u, u} B S hS X.obj X.property) (N
     have h1 := congrArg (fun φ => ((modulesCohomologyFunctor B S hS X p).map φ).hom z)
       (homOfLE_idealPowSmul_succ_comp_incl B S hS F N₀ I m)
     simp only [Functor.map_comp, ModuleCat.hom_comp] at h1
-    exact (ModuleCat.restrictScalars_map_hom_apply _ _ _).trans
-      (h1.trans (ModuleCat.restrictScalars_map_hom_apply _ _ _).symm)
+    exact (ModuleCat.restrictScalars.map_apply _ _ _).trans
+      (h1.trans (ModuleCat.restrictScalars.map_apply _ _ _).symm)
   smul_le m := by
     rw [Submodule.smul_le]
     rintro a ha _ ⟨z, rfl⟩
@@ -336,7 +336,7 @@ def cohomologyIdealPowFiltration (F : Modules.{u, u} B S hS X.obj X.property) (N
       (idealPowSmulIncl B S hS F N₀ I m)).hom z))
       (rightDerived_globalSections_map_globalSmul B S hS X (baseScalar f a)
         N₀.toSheafOfModules p)
-    refine (ModuleCat.restrictScalars_map_hom_apply _ _ _).trans (h1.symm.trans (h2.trans ?_))
+    refine (ModuleCat.restrictScalars.map_apply _ _ _).trans (h1.symm.trans (h2.trans ?_))
     exact (congrArg (fun c => c • (((modulesCohomologyFunctor B S hS X p).map
       (idealPowSmulIncl B S hS F N₀ I m)).hom z)) (baseScalarRingHom_apply B S hS T f a)).symm
 

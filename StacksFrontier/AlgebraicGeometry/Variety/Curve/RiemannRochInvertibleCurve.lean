@@ -166,6 +166,7 @@ theorem curveDegree_one_eq_curveChernDegree_of_isCurve [IsCurve k p]
   have : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field p
   have hLm : Stacks.Ample.IsInvertibleModule X L := hL
+  have := (‹IsCurve k p›).toIsVariety.toIsIntegral
   obtain ⟨D, D', hD, hD', -, -, ⟨e⟩⟩ :=
     InvertibleSheafGeneral.exists_effectiveCartierDivisors_tensor_invertibleSheaf_of_isReduced
       hdim L (E := (∅ : Set X)) Set.finite_empty

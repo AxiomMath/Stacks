@@ -160,7 +160,7 @@ public theorem propertySkModule_of_surjective_algebraMap {R A : Type*} [CommRing
     PropertySkModule A M k := by
   intro q _
   obtain ⟨p, hp⟩ : ∃ p : Ideal R, p = q.comap (algebraMap R A) := ⟨_, rfl⟩
-  have : p.IsPrime := hp ▸ Ideal.comap_isPrime (algebraMap R A) q
+  have : p.IsPrime := hp ▸ Ideal.comap_isPrime q (algebraMap R A)
   have : q.LiesOver p := ⟨hp⟩
   let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
     Localization.AtPrime.algebraOfLiesOver p q

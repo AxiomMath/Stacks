@@ -532,7 +532,7 @@ theorem tor_first_slot_ladder
       intro s hs x _
       rw [Finsupp.mem_submodule_iff]
       intro q
-      rw [Finsupp.smul_apply, smul_eq_mul]
+      rw [smul_apply, smul_eq_mul]
       exact J.mul_mem_right _ hs
   -- `F` is `J`-killed.
   have hFkilled : J • (⊤ : Submodule S F) = ⊥ := by
@@ -540,7 +540,7 @@ theorem tor_first_slot_ladder
     intro s hs x _
     rw [Submodule.mem_bot]
     ext q
-    rw [Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply, Algebra.smul_def,
+    rw [smul_apply, FunLike.coe_zero, Pi.zero_apply, Algebra.smul_def,
       Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.mpr hs, zero_mul]
   -- `J • ⊤_P ⊆ K` (because `πQ (J•⊤_P) = J • Q = ⊥`).
   have hsub : JP ≤ K := by

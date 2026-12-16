@@ -349,11 +349,11 @@ def nestedModulesEquivalence {X : RingedSpace.{u, u}} (U : Opens X.carrier)
           (X.restrict (U.isOpenEmbedding.functor.obj V).isOpenEmbedding)) :=
     (ObjectProperty.isoMk _ (Functor.isoWhiskerRight (NatIso.op b) O)).hom
   refine SheafOfModules.pushforwardPushforwardEquivalence E φ ψ ?_ ?_
-  · ext A : 2
+  · ext A : 3
     change O.map _ = O.map _ ≫ O.map _
     rw [← O.map_comp]
     congr 1
-  · ext A : 2
+  · ext A : 3
     change O.map _ ≫ O.map _ ≫ O.map _ = 𝟙 _
     rw [← O.map_comp, ← O.map_comp, ← O.map_id]
     congr 1

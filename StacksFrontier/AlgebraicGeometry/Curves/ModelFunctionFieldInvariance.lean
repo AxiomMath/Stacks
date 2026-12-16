@@ -120,6 +120,10 @@ public instance locallyOfFiniteType_reducedBaseChangeStructureMap
 
 /-! ### A nonsingular projective model depends only on the function field -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- A dominant morphism of curves over `k` induces a map of function fields which is a map of
 `k`-algebras: both structure maps are the germ at the generic point of the global sections of the
 structure morphism, and the morphism is over `k`. -/

@@ -284,7 +284,7 @@ private lemma eq_zero_or_eq_zero_of_mul_eq_zero_of_finiteType (K A B : Type*) [F
     intro φ z i
     induction z using TensorProduct.inductionOn with
     | tmul a m => simp [bA, Algebra.TensorProduct.basis_repr_tmul]
-    | add z w hz hw => simp only [map_add, Finsupp.add_apply, hz, hw]
+    | add z w hz hw => simp only [map_add, add_apply, hz, hw]
   have key : ∀ i j, bA.repr x i * bA.repr y j = 0 := by
     intro i j
     have hrad : (⊥ : Ideal A).jacobson = ⊥ :=
@@ -374,15 +374,14 @@ theorem irreducibleSpace_primeSpectrum_tensorProduct_of_isAlgClosed (K A B : Typ
   have hfA := Ideal.Quotient.mkₐ_surjective K (nilradical A)
   have hfB := Ideal.Quotient.mkₐ_surjective K (nilradical B)
   have hf : Function.Surjective f := Algebra.TensorProduct.map_surjective _ _ hfA hfB
-  have hker : RingHom.ker f.toRingHom ≤ nilradical (A ⊗[K] B) := by
-    have : RingHom.ker f.toRingHom = RingHom.ker f := rfl
-    rw [this, Algebra.TensorProduct.map_ker _ _ hfA hfB]
+  have hker : RingHom.ker (f : A ⊗[K] B →+* (A ⧸ nilradical A) ⊗[K] (B ⧸ nilradical B)) ≤
+      nilradical (A ⊗[K] B) := by
+    rw [Algebra.TensorProduct.map_ker _ _ hfA hfB]
     refine sup_le ?_ ?_ <;> rw [Ideal.map_le_iff_le_comap] <;> intro a ha <;>
-      simp only [RingHom.mem_ker, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem,
-        mem_nilradical] at ha <;>
+      simp only [RingHom.mem_ker, RingHom.coe_coe, Ideal.Quotient.mkₐ_eq_mk,
+        Ideal.Quotient.eq_zero_iff_mem, mem_nilradical] at ha <;>
       exact IsNilpotent.map ha _
-  have h := PrimeSpectrum.isHomeomorph_comap f.toRingHom
-    (fun z => ⟨1, one_pos, by simpa using hf z⟩) hker
+  have h := PrimeSpectrum.isHomeomorph_comap _ (fun z => ⟨1, one_pos, by simpa using hf z⟩) hker
   exact Function.Surjective.irreducibleSpace h.continuous h.surjective
 
 /-- If `k` is separably closed, base change to an algebraic closure of `k` preserves and

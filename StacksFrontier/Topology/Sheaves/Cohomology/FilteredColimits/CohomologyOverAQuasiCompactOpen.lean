@@ -126,17 +126,6 @@ occurring in it. -/
 def compactCovers (X : Type u) [TopologicalSpace X] : Set (OpenCover X) :=
   {W | Finite W.ι ∧ IsCompact (W.carrier : Set X) ∧ ∀ i, IsCompact (W.obj i : Set X)}
 
-/-- **The quasi-compact opens form a basis**, which is hypothesis (H1) read through
-`TopologicalSpace.Opens.IsBasis`: a basis of quasi-compact opens is in particular contained in
-the set of all quasi-compact opens, and a set of opens containing a basis is a basis. -/
-theorem isBasis_compactOpens {X : Type u} [TopologicalSpace X]
-    (hBasis : PrespectralSpace X) :
-    Opens.IsBasis (compactOpens X) := by
-  rw [Opens.isBasis_iff_nbhd]
-  intro V x hx
-  obtain ⟨t, htB, hxt, htV⟩ := hBasis.isTopologicalBasis.exists_subset_of_mem_open hx V.isOpen
-  exact ⟨⟨t, hBasis.isTopologicalBasis.isOpen htB⟩, htB.2, hxt, htV⟩
-
 /-- **The covers in `compactCovers` satisfy the hypothesis `hCovBasis` of Stacks 01EW**: the open
 they cover, their members, and all the intersections occurring in their Čech complex are
 quasi-compact. -/
@@ -292,7 +281,7 @@ theorem isZero_Hfunctor_succ_obj_colimit_of_injective
     (E : I ⥤ SheafOfModules.{u} R) (hE : ∀ i, Injective (E.obj i)) (n : ℕ) :
     IsZero ((Hfunctor R U (n + 1)).obj (colimit E)) :=
   BasisCycles.isZero_hgroup_of_cech_isZero_on_basis R (colimit E) (compactOpens X)
-    (isBasis_compactOpens hBasis) (compactCovers X)
+    (@PrespectralSpace.isBasis_opens X _ hBasis) (compactCovers X)
     (compactCovers_mem_compactOpens hInter)
     (fun V hV => exists_compactCover_refines hBasis hInter V hV)
     (fun W hW p hp => cechCohomologyIsZero_colimit R hBasis hInter W hW E hE p hp)

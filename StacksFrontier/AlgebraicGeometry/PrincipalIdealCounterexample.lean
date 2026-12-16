@@ -76,7 +76,7 @@ variable (A : Type u) [CommRing A]
 lemma liftedIdeal_span_singleton (r : A) :
     liftedIdeal.{u, v} A (Ideal.span {r}) =
       Ideal.span {(ULift.up r : ULift.{v} A)} := by
-  change (Ideal.span {r}).comap (ULift.ringEquiv : ULift.{v} A ≃+* A) = _
+  change (Ideal.span {r}).comap ((ULift.ringEquiv : ULift.{v} A ≃+* A) : ULift.{v} A →+* A) = _
   rw [← Ideal.map_symm (ULift.ringEquiv : ULift.{v} A ≃+* A), Ideal.map_span,
     Set.image_singleton]
   congr 1

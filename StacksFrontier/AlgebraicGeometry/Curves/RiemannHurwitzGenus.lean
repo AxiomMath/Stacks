@@ -121,6 +121,7 @@ theorem isEffectiveCartierDivisor_kaehlerDifferent_of_exists_etale_comp_ι (hf :
     (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
     Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.Discriminant.kaehlerDifferent f) := by
+  have := (‹IsCurve k pX›).toIsVariety.toIsIntegral
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
   have hét := etaleAt_of_mem_schemeAssociatedPoints_of_exists_etale_comp_ι f hgen
   subst hf
@@ -145,6 +146,10 @@ theorem not_constant_of_exists_etale_comp_ι [IsProper pX] [IsProper pY] (hf : f
   have h0 := topologicalKrullDim_zero_of_discreteTopology Y
   rw [h1] at h0
   exact absurd h0 (by decide)
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- **The degree of the differentials of a generically étale morphism of smooth proper curves.**
 Let `f : X ⟶ Y` be a morphism of smooth proper curves over a field `k` which is étale on a

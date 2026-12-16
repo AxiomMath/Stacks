@@ -193,7 +193,7 @@ private theorem tensorGaloisCoordinates_aut
     simp only [Algebra.smul_def, map_mul, σ.commutes]
   | add x y hx hy =>
     simp only [tensorGaloisAut_apply, map_add] at *
-    simp only [Finsupp.add_apply, hx, hy, map_add]
+    simp only [add_apply, hx, hy, map_add]
 
 /-- An element of a Galois extension fixed by the whole Galois group lies in the base field. -/
 private theorem galois_fixed_element_mem_range

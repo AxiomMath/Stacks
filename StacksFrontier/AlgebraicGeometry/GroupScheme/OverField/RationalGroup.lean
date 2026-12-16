@@ -347,7 +347,7 @@ lemma cubeMap_fst (z : (pullback G.hom G.hom).functionField) :
     cubeMap G (functionFieldMap (pullback.fst (pullback.fst G.hom G.hom ≫ G.hom) G.hom) z) =
       algebraMap (Sq k G.left.functionField ⊗[k] G.left.functionField) _
         (pullbackFunctionFieldEquiv k G.hom G.hom z ⊗ₜ 1) := by
-  rw [cubeMap, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  rw [cubeMap, RingHom.comp_apply, RingEquiv.coe_toRingHom,
     pullbackFunctionFieldEquiv_fst, TensorProduct.fractionRingMap_algebraMap,
     LinearMap.rTensor_tmul]
   rfl
@@ -358,7 +358,7 @@ second projection to `1 ⊗ b`. -/
 lemma cubeMap_snd (b : G.left.functionField) :
     cubeMap G (functionFieldMap (pullback.snd (pullback.fst G.hom G.hom ≫ G.hom) G.hom) b) =
       algebraMap (Sq k G.left.functionField ⊗[k] G.left.functionField) _ (1 ⊗ₜ b) := by
-  rw [cubeMap, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  rw [cubeMap, RingHom.comp_apply, RingEquiv.coe_toRingHom,
     pullbackFunctionFieldEquiv_snd, TensorProduct.fractionRingMap_algebraMap,
     LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply, map_one]
 
@@ -614,7 +614,7 @@ theorem pullbackFunctionFieldEquiv_mu_mem_range {L : Type u} [Field L] [Algebra 
         (fun x y hx hy => by simp only [map_add, hx, hy]))
     simp only [RingHom.comp_apply]
     rw [TensorProduct.fractionRingMap_algebraMap_tmul, sqSwap_algebraMap_tmul]
-    simp only [swapL, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    simp only [swapL, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
       IsFractionRing.ringEquivOfRingEquiv_algebraMap]
     rw [IsFractionRing.map, IsLocalization.map_eq]
     rfl

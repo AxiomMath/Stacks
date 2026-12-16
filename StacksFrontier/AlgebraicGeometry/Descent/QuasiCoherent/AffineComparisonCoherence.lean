@@ -266,22 +266,16 @@ section Conjugates
 variable {X Y Z : Scheme.{u}}
 
 /-- The conjugate of the transport of pullbacks along an equality of morphisms is the transport
-of pushforwards. -/
+of pushforwards: Mathlib's
+`AlgebraicGeometry.Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr`, read on the forward
+morphisms. -/
 theorem conjugateEquiv_pullbackCongr_hom {f g : X ⟶ Y} (hfg : f = g) :
     conjugateEquiv (Scheme.Modules.pullbackPushforwardAdjunction g)
         (Scheme.Modules.pullbackPushforwardAdjunction f)
         (Scheme.Modules.pullbackCongr hfg).hom =
-      (Scheme.Modules.pushforwardCongr hfg).inv := by
-  subst hfg
-  refine Eq.trans (congrArg (fun t => CategoryTheory.conjugateEquiv
-      (Scheme.Modules.pullbackPushforwardAdjunction f)
-      (Scheme.Modules.pullbackPushforwardAdjunction f) t)
-    (show (Scheme.Modules.pullbackCongr (rfl : f = f)).hom = 𝟙 _ from rfl)) ?_
-  rw [CategoryTheory.conjugateEquiv_id]
-  symm
-  ext M : 2
-  ext1
-  simp
+      (Scheme.Modules.pushforwardCongr hfg).inv :=
+  congrArg Iso.hom ((Equiv.eq_symm_apply _).1
+    (Scheme.Modules.conjugateIsoEquiv_symm_pushforwardCongr hfg).symm)
 
 end Conjugates
 

@@ -48,18 +48,19 @@ noncomputable def oneIrreducibleComponentEquiv (X : Scheme.{u})
 /-- The generic-point context of a pair of varieties over `k`: the source has the single
 irreducible component `Set.univ`, whose generic point is the generic point of the scheme. -/
 noncomputable def varietyGenericPointMapContext {k : Type u} [Field k]
-    (X Y : Variety k) : GenericPointMapContext.{u} where
-  S := Spec (.of k)
-  X := X.toScheme
-  Y := Y.toScheme
-  toBaseSource := X.structureMap
-  toBaseTarget := Y.structureMap
-  numberOfComponents := 1
-  components := oneIrreducibleComponentEquiv X.toScheme
-  genericPoint := fun _ ↦ genericPoint X.toScheme
-  isGenericPoint := fun _ ↦ by
-    change IsGenericPoint (genericPoint X.toScheme) Set.univ
-    exact genericPoint_spec X.toScheme
+    (X Y : Variety k) : GenericPointMapContext.{u} :=
+  haveI := X.isVariety.toIsIntegral
+  { S := Spec (.of k)
+    X := X.toScheme
+    Y := Y.toScheme
+    toBaseSource := X.structureMap
+    toBaseTarget := Y.structureMap
+    numberOfComponents := 1
+    components := oneIrreducibleComponentEquiv X.toScheme
+    genericPoint := fun _ ↦ genericPoint X.toScheme
+    isGenericPoint := fun _ ↦ by
+      change IsGenericPoint (genericPoint X.toScheme) Set.univ
+      exact genericPoint_spec X.toScheme }
 
 /-- A morphism of varieties over `k`, viewed as a rational map commuting with the structure
 morphisms in the sense of `AlgebraicGeometry.GenericPointMapContext.RationalMapsOver`. -/
@@ -78,6 +79,10 @@ noncomputable def rationalMapGenericData {k : Type u} [Field k]
   let C := varietyGenericPointMapContext X Y
   let i : Fin C.numberOfComponents := ⟨0, by simp [C, varietyGenericPointMapContext]⟩
   exact C.genericPointMapForRationalMaps (rationalMapOverData X Y f) i
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- A dominant rational map of varieties carries the generic point of the source to the generic
 point of the target. -/

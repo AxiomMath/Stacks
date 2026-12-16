@@ -297,19 +297,20 @@ theorem bijective_lift_of_isNilpotent [Algebra.FormallyEtale R B'] [Algebra.Form
   · intro x hx
     rw [hT]
     have h0 : π x = 0 := κ.injective (by rw [← hψφ, show φ x = 0 from hx, map_zero, map_zero])
-    have hx' : x ∈ RingHom.ker (Algebra.TensorProduct.map p p) := h0
+    have hx' : x ∈ RingHom.ker (π : B' ⊗[R] B' →+* B ⊗[R] B) := h0
     rw [Algebra.TensorProduct.map_ker p p hp hp] at hx'
     have key : ∀ g : B' →ₐ[R] B' ⊗[R] B',
-        (RingHom.ker p).map g ≤ I.map (algebraMap R (B' ⊗[R] B')) := by
+        (RingHom.ker (p : B' →+* B)).map (g : B' →+* B' ⊗[R] B') ≤
+          I.map (algebraMap R (B' ⊗[R] B')) := by
       intro g
-      rw [show RingHom.ker p = RingHom.ker (p : B' →+* B) from rfl, hker,
-        Ideal.map_le_iff_le_comap]
+      rw [hker, Ideal.map_le_iff_le_comap]
       change I.map (algebraMap R B') ≤ _
       rw [Ideal.map_le_iff_le_comap]
       intro r hr
-      rw [Ideal.mem_comap, Ideal.mem_comap, AlgHom.commutes]
+      rw [Ideal.mem_comap, Ideal.mem_comap, RingHom.coe_coe, AlgHom.commutes]
       exact Ideal.mem_map_of_mem _ hr
-    exact sup_le (key _) (key _) hx'
+    exact sup_le (key Algebra.TensorProduct.includeLeft)
+      (key Algebra.TensorProduct.includeRight) hx'
 
 end Equalizer
 

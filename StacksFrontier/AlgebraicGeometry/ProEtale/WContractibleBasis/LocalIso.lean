@@ -90,7 +90,7 @@ private theorem mulAlgHom_diagMap (x : B ⊗[A] B) :
 
 private theorem sub_one_tmul_mem (x : B ⊗[A] C) :
     x - (1 : B) ⊗ₜ[A] (mulAlgHom A B C x) ∈
-      Ideal.map (diagMap A B C) (KaehlerDifferential.ideal A B) := by
+      Ideal.map (diagMap A B C : B ⊗[A] B →+* B ⊗[A] C) (KaehlerDifferential.ideal A B) := by
   induction x with
   | tmul b c =>
       have h : (b ⊗ₜ[A] c : B ⊗[A] C) - (1 : B) ⊗ₜ[A] (mulAlgHom A B C (b ⊗ₜ c))
@@ -103,14 +103,15 @@ private theorem sub_one_tmul_mem (x : B ⊗[A] C) :
       rw [map_add, TensorProduct.tmul_add, add_sub_add_comm]
       exact add_mem hx hy
 
-private theorem ker_mulAlgHom : RingHom.ker (mulAlgHom A B C) =
-    Ideal.map (diagMap A B C) (KaehlerDifferential.ideal A B) := by
+private theorem ker_mulAlgHom : RingHom.ker (mulAlgHom A B C : B ⊗[A] C →+* C) =
+    Ideal.map (diagMap A B C : B ⊗[A] B →+* B ⊗[A] C) (KaehlerDifferential.ideal A B) := by
   refine le_antisymm (fun x hx ↦ ?_) ?_
   · have h := sub_one_tmul_mem A B C x
-    rwa [RingHom.mem_ker.mp hx, TensorProduct.tmul_zero, sub_zero] at h
+    rw [RingHom.mem_ker, RingHom.coe_coe] at hx
+    rwa [hx, TensorProduct.tmul_zero, sub_zero] at h
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
-    simp only [Ideal.mem_comap, RingHom.mem_ker, mulAlgHom_diagMap]
+    simp only [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, mulAlgHom_diagMap]
     rw [show Algebra.TensorProduct.lmul' A x = 0 from hx, map_zero]
 
 /-- If `A → B` is formally unramified and essentially of finite type and `A → C` is a local
@@ -121,16 +122,14 @@ public theorem of_restrictScalars_of_formallyUnramified [Algebra.FormallyUnramif
       KaehlerDifferential.ideal A B = Ideal.span {e} :=
     (Ideal.isIdempotentElem_iff_of_fg _ (KaehlerDifferential.ideal_fg A B)).mp <|
       (Ideal.cotangent_subsingleton_iff _).mp <| inferInstanceAs <| Subsingleton Ω[B⁄A]
-  let _ : Algebra (B ⊗[A] C) C := (mulAlgHom A B C).toRingHom.toAlgebra
+  let _ : Algebra (B ⊗[A] C) C := (mulAlgHom A B C : B ⊗[A] C →+* C).toAlgebra
   have : IsScalarTower B (B ⊗[A] C) C := by
     apply IsScalarTower.of_algebraMap_eq'
     ext b
     simp [RingHom.algebraMap_toAlgebra, mulAlgHom, Algebra.TensorProduct.algebraMap_apply]
   have hker : RingHom.ker (algebraMap (B ⊗[A] C) C) =
       Ideal.span {1 - (1 - diagMap A B C e)} := by
-    rw [sub_sub_cancel, RingHom.algebraMap_toAlgebra,
-      show RingHom.ker (mulAlgHom A B C).toRingHom = RingHom.ker (mulAlgHom A B C) from rfl,
-      ker_mulAlgHom, hsp, Ideal.map_span]
+    rw [sub_sub_cancel, RingHom.algebraMap_toAlgebra, ker_mulAlgHom, hsp, Ideal.map_span]
     simp
   have : IsLocalization.Away (1 - diagMap A B C e) C :=
     IsLocalization.away_of_isIdempotentElem (he.map (diagMap A B C)).one_sub hker

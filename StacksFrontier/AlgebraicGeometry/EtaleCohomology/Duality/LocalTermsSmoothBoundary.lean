@@ -50,7 +50,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **The boundary stalks of `ℱ_{ρ₀}` for a smooth compactification**: the statement of
 `Stacks.EtaleCohomology.LAdicSheaf.LocalTermsBoundaryStalkInput` with the extra hypothesis that

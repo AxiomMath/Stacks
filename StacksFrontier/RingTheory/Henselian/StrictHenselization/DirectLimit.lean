@@ -181,7 +181,8 @@ theorem indEtale_directLimit
   let I : Ideal (MvPolynomial (Fin n) (R k)) := Ideal.span (Set.range G')
   have : Algebra.FinitePresentation (R k) (MvPolynomial (Fin n) (R k) ⧸ I) :=
     Algebra.FinitePresentation.quotient (Submodule.fg_span (Set.finite_range G'))
-  have hIker : I ≤ RingHom.ker (MvPolynomial.aeval (R := R k) b') :=
+  have hIker : I ≤ RingHom.ker
+      (MvPolynomial.aeval (R := R k) b' : MvPolynomial (Fin n) (R k) →+* Rsh k) :=
     Ideal.span_le.mpr (by rintro _ ⟨g, rfl⟩; exact RingHom.mem_ker.mpr (hG' g))
   let uk : (MvPolynomial (Fin n) (R k) ⧸ I) →ₐ[R k] Rsh k :=
     Ideal.Quotient.liftₐ I (MvPolynomial.aeval b') fun a ha => RingHom.mem_ker.mp (hIker ha)
@@ -210,31 +211,22 @@ theorem indEtale_directLimit
     change MvPolynomial.aeval _ (MvPolynomial.map (algebraMap (R k) (colimitRing R f)) P) = _
     rw [MvPolynomial.aeval_map_algebraMap]
     exact (AlgHom.congr_fun (MvPolynomial.aeval_unique ψ) P).symm
-  have hβ : ∀ a ∈ RingHom.ker π, β a = 0 := by
-    have hle : RingHom.ker π ≤ RingHom.ker β := by
-      change RingHom.ker π.toRingHom ≤ _
-      rw [← hs]
-      refine Submodule.span_le.mpr ?_
-      intro g hg
-      refine RingHom.mem_ker.mpr ?_
-      have hgG : g = MvPolynomial.map (colimitOf R f k) (G' ⟨g, hg⟩) := by
-        have hof : (colimitOf R f k).comp (f i₀ k hk) = colimitOf R f i₀ :=
-          RingHom.ext fun x => Ring.DirectLimit.of_f hk x
-        rw [MvPolynomial.map_map, hof, hG ⟨g, hg⟩]
-      rw [hgG, hβψ]
-      change Algebra.TensorProduct.includeRight (gk (Ideal.Quotient.mk I (G' ⟨g, hg⟩))) = 0
-      rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_range_self _)), map_zero,
-        map_zero]
-    exact fun a ha => RingHom.mem_ker.mp (hle ha)
-  let α : C →ₐ[colimitRing R f] colimitRing R f ⊗[R k] E :=
-    (Ideal.Quotient.liftₐ (RingHom.ker π) β hβ).comp
-      (Ideal.quotientKerAlgEquivOfSurjective hπ).symm.toAlgHom
-  have hαπ : ∀ p, α (π p) = β p := by
-    intro p
-    change Ideal.Quotient.liftₐ (RingHom.ker π) β hβ
-      ((Ideal.quotientKerAlgEquivOfSurjective hπ).symm (π p)) = β p
-    rw [← Ideal.quotientKerAlgEquivOfSurjective_mk hπ p, AlgEquiv.symm_apply_apply]
-    rfl
+  have hle : RingHom.ker π.toRingHom ≤ RingHom.ker β.toRingHom := by
+    rw [← hs]
+    refine Submodule.span_le.mpr ?_
+    intro g hg
+    refine RingHom.mem_ker.mpr ?_
+    rw [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+    have hgG : g = MvPolynomial.map (colimitOf R f k) (G' ⟨g, hg⟩) := by
+      have hof : (colimitOf R f k).comp (f i₀ k hk) = colimitOf R f i₀ :=
+        RingHom.ext fun x => Ring.DirectLimit.of_f hk x
+      rw [MvPolynomial.map_map, hof, hG ⟨g, hg⟩]
+    rw [hgG, hβψ]
+    change Algebra.TensorProduct.includeRight (gk (Ideal.Quotient.mk I (G' ⟨g, hg⟩))) = 0
+    rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_range_self _)), map_zero,
+      map_zero]
+  let α : C →ₐ[colimitRing R f] colimitRing R f ⊗[R k] E := π.liftOfSurjective hπ β hle
+  have hαπ : ∀ p, α (π p) = β p := π.liftOfSurjective_apply hπ β hle
   refine ⟨colimitRing R f ⊗[R k] E, inferInstance, inferInstance, inferInstance, α, γ,
     (AlgHom.cancel_right hπ).mp (MvPolynomial.algHom_ext fun t => ?_)⟩
   simp only [AlgHom.comp_apply]

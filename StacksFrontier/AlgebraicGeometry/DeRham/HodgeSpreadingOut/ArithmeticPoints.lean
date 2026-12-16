@@ -61,7 +61,7 @@ theorem finite_of_moduleFinite_int (K : Type*) [Field K] [Module.Finite ℤ K] :
     have hv : b i = (2 : ℤ) • ((2 : K)⁻¹ * b i) := by
       rw [zsmul_eq_mul, Int.cast_ofNat, ← mul_assoc, mul_inv_cancel₀ two_ne_zero, one_mul]
     have := congrArg (fun v => b.repr v i) hv
-    simp only [Module.Basis.repr_self, Finsupp.single_eq_same, map_zsmul, Finsupp.smul_apply,
+    simp only [Module.Basis.repr_self, Finsupp.single_eq_same, map_zsmul, smul_apply,
       smul_eq_mul] at this
     omega
 

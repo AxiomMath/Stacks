@@ -130,7 +130,8 @@ public theorem curveLocalFrobeniusData {k : Type u} [Field k] [Finite k] (fW : W
   have : IsFractionRing A K := isFractionRing_curveLocalRingToFunctionField jW hy
   have : Nonempty W := ⟨y⟩
   have : IsCurve k fW :=
-    { topologicalKrullDim_eq_one :=
+    { toIsIntegral := inferInstance
+      topologicalKrullDim_eq_one :=
         topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW }
   have : Smooth fW := SmoothOfRelativeDimension.smooth 1 fW
   have : IsDiscreteValuationRing A := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k fW hyc

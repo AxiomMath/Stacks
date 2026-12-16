@@ -518,7 +518,7 @@ public theorem formalNeighborhoodFiltration_le_mul_sup_of_thickeningKernel_le
       rw [mem_thickeningKernel_iff, thickeningRestrictionLE_formalNeighborhoodProjection D hp1]
       exact ha
     obtain ⟨b, hb, hbv⟩ := main _ (hgenK p hv)
-    refine Submodule.mem_sup.2 ⟨b, hb, a - b, ?_, by ring⟩
+    refine Submodule.mem_sup.2 ⟨b, hb, a - b, ?_, add_sub_cancel b a⟩
     change a - b ∈ RingHom.ker (formalNeighborhoodProjection D (p + 2))
     rw [RingHom.mem_ker, map_sub, hbv, sub_self]
 

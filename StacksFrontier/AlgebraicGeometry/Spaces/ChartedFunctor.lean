@@ -418,10 +418,10 @@ lemma chartTrans_app_val (a : yoneda.obj U₀ ⟶ X) (haq : a ≫ p = yoneda.map
 closed immersion of the site. -/
 lemma isSquareZeroClosedImmersion_specOverMap {Q P : BoundedAlg (sectionsRing T') B.cutoff}
     (π : Q ⟶ P) (hπ : Function.Surjective (BoundedAlg.toAlgHom π))
-    (hker : RingHom.ker (BoundedAlg.toAlgHom π) ^ 2 = ⊥) :
+    (hker : RingHom.ker (BoundedAlg.toAlgHom π : Q.obj →+* P.obj) ^ 2 = ⊥) :
     IsSquareZeroClosedImmersion B S hS (specOverMap T' π) :=
   Stacks.Smooth.isFirstOrderThickening_specMap
-    (CommRingCat.ofHom (BoundedAlg.toAlgHom π).toRingHom) hπ hker
+    (CommRingCat.ofHom (BoundedAlg.toAlgHom π : Q.obj →+* P.obj)) hπ hker
 
 /-- **The chart is formally étale** along every surjection of bounded algebras with square-zero
 kernel, as soon as `a` is étale. -/
@@ -430,7 +430,7 @@ theorem chartTrans_formallyEtale (a : yoneda.obj U₀ ⟶ X) (haq : a ≫ p = yo
       (BigFppfOver.toScheme B S hS)).presheaf a)
     ⦃Q P : BoundedAlg (sectionsRing T') B.cutoff⦄ (π : Q ⟶ P)
     (hπ : Function.Surjective (BoundedAlg.toAlgHom π))
-    (hker : RingHom.ker (BoundedAlg.toAlgHom π) ^ 2 = ⊥)
+    (hker : RingHom.ker (BoundedAlg.toAlgHom π : Q.obj →+* P.obj) ^ 2 = ⊥)
     (ρ₀ : chartAlgebra U₀ q ⟶ P.obj) (ξ : (chartedFunctor T' X p).obj Q)
     (hξ : (chartedFunctor T' X p).map π ξ = (chartTrans U₀ q a haq).app P ρ₀) :
     ∃! ρ : chartAlgebra U₀ q ⟶ Q.obj, ρ ≫ π.hom = ρ₀ ∧ (chartTrans U₀ q a haq).app Q ρ = ξ := by

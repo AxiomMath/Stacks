@@ -370,12 +370,12 @@ public theorem _root_.CommAlgCat.map_maximalIdeal_of_ind_etale {R : Type u} {S :
   · exact Ideal.map_le_iff_le_comap.2 (maximalIdeal_comap (algebraMap R S)).ge
   · intro x hx
     obtain ⟨j, y, hy⟩ := CommAlgCat.exists_app_eq pres.isColimit x
-    let q := (maximalIdeal S).comap (pres.ι.app j).hom
+    let q := (maximalIdeal S).comap (RingHomClass.toRingHom (pres.ι.app j).hom)
     have : (maximalIdeal S).IsPrime := (maximalIdeal.isMaximal S).isPrime
-    have : q.IsPrime := Ideal.IsPrime.comap (pres.ι.app j).hom
+    have : q.IsPrime := Ideal.IsPrime.comap (RingHomClass.toRingHom (pres.ι.app j).hom)
     have hq : q.LiesOver (maximalIdeal R) := ⟨by
       ext r
-      rw [Ideal.mem_comap, Ideal.mem_comap, AlgHom.commutes]
+      rw [Ideal.mem_comap, Ideal.mem_comap, RingHom.coe_coe, AlgHom.commutes]
       exact ((SetLike.ext_iff.1 (maximalIdeal_comap (algebraMap R S))) r).symm⟩
     have : Algebra.Etale R (pres.diag.obj j : Type w) := hpres j
     have hyq : y ∈ q := by

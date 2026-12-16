@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Localization.FractionRing
 public import StacksFrontier.Examples.Flatness.OrdinaryCone.Cone
@@ -442,7 +443,7 @@ theorem e_ne_add {a b : Ω} (ha : a ∈ awayX k) (hb : b ∈ awayY k) : e k ≠ 
     simp [s] at this
   have := congrArg (fun q : MvPolynomial (Fin 2) k => q.coeff s) this
   rw [h1, AddMonoidAlgebra.coeff_add] at this
-  simp only [Finsupp.add_apply] at this
+  simp only [add_apply] at this
   rw [h2, h3, add_zero] at this
   exact one_ne_zero this
 

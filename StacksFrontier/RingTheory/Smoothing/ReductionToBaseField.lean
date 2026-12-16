@@ -669,7 +669,7 @@ private theorem exists_smooth_factorization_of_strictlyStandard
         let qbar : Ideal D4 := q.map (Ideal.Quotient.mk I_D4)
         have : qbar.IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime hIle
         let p : Ideal C := qbar.comap cD
-        have : p.IsPrime := Ideal.comap_isPrime cD qbar
+        have : p.IsPrime := Ideal.comap_isPrime qbar cD
         have : Algebra.Smooth R8 C := hCsmoothAlg
         exact hDover q hq ⟨p, inferInstance,
           Algebra.FormallySmooth.comp R8 C (Localization.AtPrime p), rfl⟩

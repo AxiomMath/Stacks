@@ -60,7 +60,7 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} [I
   (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **`H¹_c(U_k̄, K) = 0` once `R⁰g_! K = 0` and `R¹g_! K = 0`**, for an ℓ-power torsion sheaf `K`
 on `U`, `g : U ⟶ W` and any compactification of a morphism `φ = g ≫ f_W` to `Spec k`: by the Leray

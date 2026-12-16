@@ -338,7 +338,7 @@ theorem spec_image_ass_subset
     (hcompat : ∀ (r : R) (m : M), r • m = φ r • m) :
     (Ideal.comap φ) '' (assOf S (M := M)) ⊆ assOf R (M := M) := by
   rintro p ⟨q, ⟨hq, m, hm⟩, rfl⟩
-  refine ⟨Ideal.comap_isPrime φ q, m, ?_⟩
+  refine ⟨q.comap_isPrime φ, m, ?_⟩
   ext r
   rw [mem_annElem, Ideal.mem_comap, ← hm, mem_annElem, hcompat]
 
@@ -429,7 +429,7 @@ theorem coeff_eq_zero_of_mem_sqIdeal {k : Type*} [Field k] {f : MvPolynomial ℕ
     simpa using hd i
   | zero => simp
   | add x y _ _ hx hy =>
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hx d hd, hy d hd, add_zero]
+    rw [AddMonoidAlgebra.coeff_add, add_apply, hx d hd, hy d hd, add_zero]
   | smul c x _ hx =>
     rw [smul_eq_mul, MvPolynomial.coeff_mul]
     refine Finset.sum_eq_zero fun ⟨u, v⟩ huv => ?_
@@ -474,8 +474,8 @@ theorem exists_X_mul_notMem_sqIdeal {k : Type*} [Field k] {f : MvPolynomial ℕ 
   refine ⟨Finsupp.single i 1 + d, ?_, ?_⟩
   · -- single i 1 + d is squarefree
     intro j
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
-    by_cases hj : i = j
+    simp only [add_apply, Finsupp.single_apply]
+    by_cases hj : j = i
     · subst hj
       rw [ite_eq_left rfl, hi]
       omega

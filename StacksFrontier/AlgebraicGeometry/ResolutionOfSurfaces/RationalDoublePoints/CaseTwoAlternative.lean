@@ -105,27 +105,27 @@ public theorem coeffs_of_eq_smul_sq_affineLinear {k : Type*} [Field k] (a b c d 
   have key (m : Fin 2 →₀ ℕ) := congrArg (fun p : MvPolynomial (Fin 2) k => p.coeff m) hid
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hco := key (0 : Fin 2 →₀ ℕ)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial] at hco
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial] at hco
     norm_num [finsupp_fin_two_eq_iff] at hco
     linear_combination hco
   · have hco := key (Finsupp.single (0 : Fin 2) 1)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial] at hco
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial] at hco
     norm_num [finsupp_fin_two_eq_iff] at hco
     linear_combination hco
   · have hco := key (Finsupp.single (1 : Fin 2) 1)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial] at hco
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial] at hco
     norm_num [finsupp_fin_two_eq_iff] at hco
     linear_combination hco
   · have hco := key (Finsupp.single (0 : Fin 2) 2)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial] at hco
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial] at hco
     norm_num [finsupp_fin_two_eq_iff] at hco
     linear_combination hco
   · have hco := key (Finsupp.single (0 : Fin 2) 1 + Finsupp.single 1 1)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial] at hco
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial] at hco
     norm_num [finsupp_fin_two_eq_iff] at hco
     linear_combination hco
   · have hco := key (Finsupp.single (1 : Fin 2) 2)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial] at hco
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_monomial] at hco
     norm_num [finsupp_fin_two_eq_iff] at hco
     linear_combination hco
 

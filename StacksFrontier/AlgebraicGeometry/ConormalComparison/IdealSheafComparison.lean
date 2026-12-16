@@ -436,7 +436,7 @@ structure-sheaf morphisms, read backwards. -/
 public theorem modulePullbackComp_eq_modulePullbackCompIso {X Y Y' : RingedSpace.{u, u}}
     (f : X ⟶ Y) (g : Y ⟶ Y') :
     modulePullbackComp f g = modulePullbackCompIso g f :=
-  rfl
+  (modulePullbackCompIso_eq_pullbackComp_symm g f).symm
 
 /-- **Associativity of the pullback comparison, applied to a morphism out of the middle
 pullback.** For `a : X''' ⟶ X''`, `b : X'' ⟶ X'`, `c : X' ⟶ X` and morphisms

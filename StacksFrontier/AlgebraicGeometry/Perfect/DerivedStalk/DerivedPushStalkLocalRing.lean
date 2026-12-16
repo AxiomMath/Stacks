@@ -66,15 +66,16 @@ closed: what separates them is again the pair of `Category` instances, invisible
 *tactic* can.  The `Eq.trans` is there for the same reason — its middle term is written out, so
 nothing has to be matched against the goal.
 
-*Why the three exactness instances are re-seated.*  `Scheme.Modules.pushforward i` and
+*Why the left-exactness instance is re-seated.*  `Scheme.Modules.pushforward i` and
 `RingedSpaceModuleAdjunction.modulePushforward i.toLRSHom.toShHom` are the same functor —
 definitionally, and the equation checks by `rfl` — but `Scheme.Modules.pushforward` is a `def`
-whose unfolding is not reducible, and instance search runs at reducible transparency.  The three
-instances the library proves for the ringed-space spelling are therefore not found at the
-scheme spelling, which is the one `AlgebraicGeometry.pushStalkFunctorIso` is stated at.  The three
-`local instance`s below are `inferInstanceAs` of exactly those, re-seated; no new mathematics
-enters, and the alternative — restating `pushStalkFunctorIso` at the other spelling — would move
-the crossing rather than remove it.
+whose unfolding is not reducible, and instance search runs at reducible transparency.  The
+left-exactness instance the library proves for the ringed-space spelling is therefore not found at
+the scheme spelling, which is the one `AlgebraicGeometry.pushStalkFunctorIso` is stated at.  The
+`local instance` below is `inferInstanceAs` of exactly that one, re-seated; no new mathematics
+enters, and the alternative — restating `pushStalkFunctorIso` at the other spelling — would move the
+crossing rather than remove it.  Additivity needs no re-seating: Mathlib proves it at the scheme
+spelling (`AlgebraicGeometry.Scheme.Modules.instAdditivePushforward`).
 
 *Which descent helpers.*  `Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryIsoOfNatIso`
 and `…mapDerivedCategoryCompIso` are used, the same pair the rest of this directory is built
@@ -105,13 +106,6 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
-
-/-- Pushforward of sheaves of modules along a morphism of schemes is additive.  This is
-`Stacks.ClosedImmersion.additive_modulePushforward` re-seated at the `Scheme.Modules` spelling;
-see the implementation notes. -/
-local instance additive_schemeModulesPushforward :
-    (Scheme.Modules.pushforward i).Additive :=
-  inferInstanceAs (modulePushforward i.toLRSHom.toShHom).Additive
 
 /-- Pushforward of sheaves of modules along a morphism of schemes is left exact.  This is
 `Stacks.ClosedImmersion.preservesFiniteLimits_modulePushforward` re-seated at the

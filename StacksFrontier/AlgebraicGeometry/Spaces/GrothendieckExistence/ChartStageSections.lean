@@ -308,7 +308,7 @@ theorem surjective_and_ker_chartDerivedSections_of_isIso
     rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.mem_ker]
     have h := congrArg (fun f : (limit D.system : CommRingCat) →+* _ => f (e.symm z))
       (D.baseObjectProjection_ringHom_comp n)
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom] at h
     rw [show e (e.symm z) = z from e.apply_symm_apply z] at h
     rw [h]
     exact RingEquiv.map_eq_zero_iff e₀

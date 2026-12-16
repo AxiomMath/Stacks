@@ -69,7 +69,7 @@ universe u r
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **A finite type locally constant sheaf on an object of the big étale site is a descent
 sheaf of a finite étale Galois covering.** Let `T` be an irreducible geometrically unibranch

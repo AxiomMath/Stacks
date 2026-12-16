@@ -109,10 +109,10 @@ theorem unitToPushforwardObjUnit_structureMap_square :
   (congrArg (fun z ↦ z ≫ (SheafOfModules.pushforwardCongr₂.{u} _ (baseChangeOpensIso B a)
         (structureMap_comp_baseChangeOpensIso B a)).hom.app
         (SheafOfModules.unit (structureSheaf B X.obj X.property)))
-      (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp
+      (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
         (structureMap B Y.obj Y.property) (smallEtaleStructureMapRing B a))).symm.trans
     ((SheafOfModules.unitToPushforwardObjUnit_comp_pushforwardCongr₂_hom_app _ _ _).trans
-      (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp _ _))
+      (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp _ _))
 
 /-- The comparison of the Zariski restriction of a direct image along `ε_a` with the direct image
 of the Zariski restriction is, at one module, the reparametrisation of the composite comparison of
@@ -132,17 +132,17 @@ the morphism of the other.**  This is
 read as single comparisons. -/
 theorem unitToPushforwardObjUnit_comp_restrictModulePushforwardObjIso :
     SheafOfModules.unitToPushforwardObjUnit
-          (SheafOfModules.comparisonComp (structureMap B Y.obj Y.property)
+          (SheafOfModules.pushforwardCompHom (structureMap B Y.obj Y.property)
             (smallEtaleStructureMapRing B a)) ≫
         (restrictModulePushforwardObjIso B a
           (SheafOfModules.unit (structureSheaf B X.obj X.property))).hom =
       SheafOfModules.unitToPushforwardObjUnit
-        (SheafOfModules.comparisonComp (schemeHom B a).toRingCatSheafHom
+        (SheafOfModules.pushforwardCompHom (schemeHom B a).toRingCatSheafHom
           (structureMap B X.obj X.property)) := by
   rw [restrictModulePushforwardObjIso_hom,
-    SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp
+    SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
       (structureMap B Y.obj Y.property) (smallEtaleStructureMapRing B a),
-    SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp
+    SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
       ((schemeHom B a).toRingCatSheafHom) (structureMap B X.obj X.property)]
   exact unitToPushforwardObjUnit_structureMap_square B a
 
@@ -212,7 +212,7 @@ theorem unitToPushforwardObjUnit_toRingCatSheafHom_transpose :
   refine Eq.trans (whisker_eq _ inner) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker
-    (SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp
+    (SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
       ((schemeHom B a).toRingCatSheafHom) (structureMap B X.obj X.property)).symm _) ?_
   refine Eq.trans (eq_whisker
     (unitToPushforwardObjUnit_comp_restrictModulePushforwardObjIso B a).symm _) ?_
@@ -220,7 +220,7 @@ theorem unitToPushforwardObjUnit_toRingCatSheafHom_transpose :
   refine Eq.trans (whisker_eq _ (Iso.hom_inv_id (restrictModulePushforwardObjIso B a
     (SheafOfModules.unit (structureSheaf B X.obj X.property))))) ?_
   refine Eq.trans (Category.comp_id _) ?_
-  exact SheafOfModules.unitToPushforwardObjUnit_comparisonComp_eq_comp
+  exact SheafOfModules.unitToPushforwardObjUnit_pushforwardCompHom_eq_comp
     (structureMap B Y.obj Y.property) (smallEtaleStructureMapRing B a)
 
 /-- **The associated-module functor of Stacks 03DU (4) carries the Zariski structure projection

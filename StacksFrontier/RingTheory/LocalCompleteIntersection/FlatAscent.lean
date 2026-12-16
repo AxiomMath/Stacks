@@ -95,9 +95,9 @@ theorem isLocalCompleteIntersectionRing_of_ringEquiv {A B : Type u} [CommRing A]
   let : IsNoetherianRing B := isNoetherianRing_of_ringEquiv A e
   intro q hq
   exact isCompleteIntersectionRing_of_ringEquiv
-    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (q.comap e))
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (q.comap (e : A →+* B)))
       (Localization.AtPrime q) e (e.map_primeCompl_comap_eq q))
-    (hA (q.comap e))
+    (hA (q.comap (e : A →+* B)))
 
 /-- A localization of a local complete intersection ring is a local complete intersection ring. -/
 theorem isLocalCompleteIntersectionRing_of_isLocalization {A : Type u} [CommRing A]

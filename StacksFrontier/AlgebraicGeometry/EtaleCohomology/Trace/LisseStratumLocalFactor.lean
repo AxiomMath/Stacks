@@ -51,7 +51,7 @@ abbrev twistBasis {r : ℕ} (bE : E ≃ₗ[Λ] (Fin r → Λ)) :
     (twistFunctor (ZMod (ℓ ^ M)) H Λ E ρ).obj (groupRingRankOne ℓ M H) ≃ₗ[Λ] (Fin r → Λ) :=
   (twistFunctorGroupRingEquiv ℓ M H Λ E ρ).trans bE
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous

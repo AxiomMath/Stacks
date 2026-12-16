@@ -42,14 +42,22 @@ variable {CY : Type u₁} [Category.{v₁} CY] {CW : Type u₂} [Category.{v₂}
   (adj : p ⊣ q) (adj' : p' ⊣ q')
   (φ : RY ⟶ (p.sheafPushforwardContinuous RingCat.{u} JY JW).obj RW)
   (ψ : RW ⟶ (q.sheafPushforwardContinuous RingCat.{u} JW JY).obj RY)
-  (H₁ : Functor.whiskerRight (NatTrans.op adj.counit) RW.obj = ψ.hom ≫ q.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ p.op.whiskerLeft ψ.hom ≫ Functor.whiskerRight (NatTrans.op adj.unit) RY.obj =
-    𝟙 RY.obj)
+  (H₁ : haveI := Functor.isContinuous_comp q p JW JY JW
+    pushforwardIdHom RW ≫ (Functor.sheafPushforwardContinuousNatTrans adj.counit _ _ _).app RW =
+      pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp p q JY JW JY
+    pushforwardCompHom φ ψ ≫ (Functor.sheafPushforwardContinuousNatTrans adj.unit _ _ _).app RY =
+      pushforwardIdHom RY)
   (φ' : RY' ⟶ (p'.sheafPushforwardContinuous RingCat.{u} JY' JW').obj RW')
   (ψ' : RW' ⟶ (q'.sheafPushforwardContinuous RingCat.{u} JW' JY').obj RY')
-  (H₁' : Functor.whiskerRight (NatTrans.op adj'.counit) RW'.obj = ψ'.hom ≫ q'.op.whiskerLeft φ'.hom)
-  (H₂' : φ'.hom ≫ p'.op.whiskerLeft ψ'.hom ≫ Functor.whiskerRight (NatTrans.op adj'.unit) RY'.obj =
-    𝟙 RY'.obj)
+  (H₁' : haveI := Functor.isContinuous_comp q' p' JW' JY' JW'
+    pushforwardIdHom RW' ≫
+        (Functor.sheafPushforwardContinuousNatTrans adj'.counit _ _ _).app RW' =
+      pushforwardCompHom ψ' φ')
+  (H₂' : haveI := Functor.isContinuous_comp p' q' JY' JW' JY'
+    pushforwardCompHom φ' ψ' ≫
+        (Functor.sheafPushforwardContinuousNatTrans adj'.unit _ _ _).app RY' =
+      pushforwardIdHom RY')
   (γ : RW ⟶ (a.sheafPushforwardContinuous RingCat.{u} JW JW').obj RW')
   (δ : RY ⟶ (b.sheafPushforwardContinuous RingCat.{u} JY JY').obj RY')
 

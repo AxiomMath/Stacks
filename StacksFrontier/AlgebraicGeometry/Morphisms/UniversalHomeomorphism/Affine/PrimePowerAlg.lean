@@ -173,7 +173,7 @@ private theorem specResidueFieldMap_isPurelyInseparable_of_idealResidueFieldMap
     have heval' : eQ.toRingHom (((Spec.map f).residueFieldMap q).hom a) =
         Ideal.ResidueField.map _ _ f.hom hpq (eP a) := by
       simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using
+        RingHom.coe_coe, RingEquiv.symm_apply_apply] using
         congrArg (fun g => g (eP a)) hbridge
     change eQ.toRingHom (((Spec.map f).residueFieldMap q).hom a) =
       eQ.toRingHom (eQ.symm.toRingHom (Ideal.ResidueField.map _ _ f.hom hpq (eP.toRingHom a)))

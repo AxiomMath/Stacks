@@ -66,6 +66,10 @@ universe u
 
 namespace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- A nonconstant morphism of curves over a field is dominant: the target is an irreducible
 Jacobson space of dimension one, in which a subset with two points is dense. -/
 theorem isDominant_of_nontrivial_range_of_isCurve

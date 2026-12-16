@@ -588,7 +588,7 @@ public theorem false_of_one_eq_mul {u u' : P0.completion} (hu : Valued.v u ≤ 1
   calc (1 : P0.val.ValueGroup) = _ := hv
     _ ≤ P0.val.valuation x := by
         rw [← mul_assoc]
-        exact mul_le_of_le_one_left' (mul_le_one' (mul_le_one' hu hu) hu')
+        exact mul_le_of_le_one_left' (mul_le_one (mul_le_one hu hu) hu')
     _ < 1 := valuation_x_P0
 
 /-- `α(x_E)` is not of the form `o κ x_E γ` with `o` an integral unit. -/

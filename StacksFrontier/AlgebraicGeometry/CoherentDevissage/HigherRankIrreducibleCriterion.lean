@@ -28,6 +28,7 @@ public import StacksFrontier.AlgebraicGeometry.FormalGeometry.CoherentAdicPro
 public import StacksFrontier.AlgebraicGeometry.FormalGeometry.IdealPowerQuotient
 public import StacksFrontier.AlgebraicGeometry.HigherRank.Basic
 public import StacksFrontier.AlgebraicGeometry.IrreducibleDevissage.GenericIdealPushforward
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Support.Defs
 public import StacksFrontier.AlgebraicGeometry.PushforwardCoherent
 import StacksFrontier.AlgebraicGeometry.ReflexiveExtensionGate.Basic
@@ -132,7 +133,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.HigherRankIrreducibleDevissage
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor
+attribute [local implicit_reducible] TopCat.Presheaf.stalkFunctor
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules.Hom
 
@@ -963,8 +964,6 @@ private theorem property_of_ideal_of_generic_coproduct
   let : HasFiniteBiproducts Z.Modules := HasFiniteBiproducts.of_hasFiniteProducts
   let : HasFiniteBiproducts (SheafOfModules.{u} Z.ringCatSheaf) :=
     HasFiniteBiproducts.of_hasFiniteProducts
-  have : (Scheme.Modules.toPresheaf X).Additive :=
-    Functor.additive_of_preserves_binary_products _
   have : PreservesBinaryBiproducts (TopCat.Presheaf.stalkFunctor Ab.{u} ξ) :=
     preservesBinaryBiproducts_of_preservesBinaryCoproducts _
   have : (TopCat.Presheaf.stalkFunctor Ab.{u} ξ).Additive :=

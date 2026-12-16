@@ -466,7 +466,7 @@ noncomputable def freeExteriorEquiv :
         | tmul f g =>
             rw [exteriorModule_smul_tmul]
             refine Finsupp.ext fun ⟨i, j⟩ ↦ ?_
-            simp [Finsupp.smul_apply, Algebra.TensorProduct.tmul_mul_tmul]
+            simp [smul_apply, Algebra.TensorProduct.tmul_mul_tmul]
   invFun := (finsuppTensorFinsupp k A A A ι κ).symm
   left_inv := (finsuppTensorFinsupp k A A A ι κ).left_inv
   right_inv := (finsuppTensorFinsupp k A A A ι κ).right_inv

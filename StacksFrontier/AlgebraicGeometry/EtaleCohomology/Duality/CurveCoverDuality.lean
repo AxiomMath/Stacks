@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
@@ -284,6 +284,7 @@ theorem isDualityPerfect_extensionByZero_directImage_of_relSeries (hℓ : IsUnit
       Finite.one_lt_card_iff_nontrivial.mp (by rw [hY2]; exact hp.one_lt)
     obtain ⟨z, hz⟩ := exists_ne (0 : Ext ΛY ΛY 2)
     have htz : t z ≠ 0 := fun h0 => hz (ht (h0.trans (map_zero t).symm))
+    have := (‹IsCurve k (V.ι ≫ f)›).toIsVariety.toIsIntegral
     have : Surjective π := surjective_of_finiteEtale_of_connectedSpace π
     let B := (etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj ΛY
     let jS := etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι

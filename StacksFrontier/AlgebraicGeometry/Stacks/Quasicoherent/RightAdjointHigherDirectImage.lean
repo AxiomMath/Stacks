@@ -98,12 +98,12 @@ noncomputable def modulePullbackAdjunctionOfRightAdjoint :
     ⟨eqToHom (ringStructureSheafCore_obj_eq B S hS (f ⋙ q) q hp hq f rfl τ hτ)⟩
     (rightAdjointRingMap B S hS q f hp hq adj τ hτ)
     (by
-      ext y : 2
-      exact (Category.comp_id _).symm)
+      ext y : 3
+      exact (Category.id_comp _).trans (Category.comp_id _).symm)
     (by
-      ext x : 2
+      ext x : 3
       let R := (ringStructureSheafCore B S hS q hq τ hτ).obj
-      change 𝟙 _ ≫ R.map (adj.counit.app (f.obj x.unop)).op ≫
+      change (𝟙 _ ≫ R.map (adj.counit.app (f.obj x.unop)).op) ≫
         R.map (f.map (adj.unit.app x.unop)).op = 𝟙 _
       rw [Category.id_comp, ← Functor.map_comp]
       exact (congrArg (fun k => R.map (Quiver.Hom.op k))

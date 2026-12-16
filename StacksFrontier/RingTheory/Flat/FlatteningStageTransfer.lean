@@ -127,7 +127,7 @@ theorem isFlatAtPrimesAbove_iff_of_finite {A : Type u} [CommRing A] {C : Type v}
   constructor <;> intro h
   · intro 𝔓 h𝔓 hm hP
     have _ : 𝔓.IsPrime := h𝔓
-    have hp : (𝔓.comap g.toRingHom).IsPrime := Ideal.comap_isPrime _ 𝔓
+    have hp : (𝔓.comap g.toRingHom).IsPrime := Ideal.comap_isPrime 𝔓 _
     have hM := h (𝔓.comap g.toRingHom) hp (by
         rw [← hR, ← Ideal.map_map] at hm
         exact Ideal.map_le_iff_le_comap.mp hm)
@@ -138,7 +138,7 @@ theorem isFlatAtPrimesAbove_iff_of_finite {A : Type u} [CommRing A] {C : Type v}
     refine (hlocal 𝔮).mpr ((hintegral 𝔮).mpr fun 𝔓 h𝔓 h𝔓q ↦ h 𝔓 h𝔓 ?_ ?_)
     · rw [← hR, ← Ideal.map_map]
       exact Ideal.map_le_iff_le_comap.mpr (h𝔓q ▸ hm)
-    · refine huniq _ (Ideal.comap_isPrime _ 𝔓) ?_
+    · refine huniq _ (Ideal.comap_isPrime 𝔓 _) ?_
       rw [← hcomapC]
       change (𝔓.comap (algebraMap CR DR)).comap (algebraMap C CR) = _
       rw [h𝔓q, hq]

@@ -107,7 +107,7 @@ theorem Ideal.Fiber.exists_mem_isUnit_includeRight_of_one_mem_map {R S : Type*} 
     (h1 : (1 : p.Fiber S) ∈ J.map (includeRight : S →ₐ[R] p.Fiber S)) :
     ∃ g ∈ J, IsUnit (includeRight (R := R) (A := p.ResidueField) g) := by
   classical
-  rw [Ideal.map, Ideal.span, Submodule.mem_span_set'] at h1
+  rw [Ideal.map, AlgHom.coe_toRingHom, Ideal.span, Submodule.mem_span_set'] at h1
   obtain ⟨n, c, j, hcj⟩ := h1
   choose a ha haj using fun i ↦ (j i).property
   choose r hr s hs using fun i ↦ Ideal.Fiber.exists_smul_eq_one_tmul p (c i)

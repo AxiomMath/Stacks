@@ -152,7 +152,7 @@ def ofSchemeAddEquivPicardFunctorOfCurve :
   haveI : CompactSpace (B.inclusion.obj (B.obj hX)) :=
     QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map g)
   haveI : Nonempty (B.inclusion.obj (B.obj hX)) :=
-    (inferInstance : IsIntegral (B.inclusion.obj (B.obj hX))).nonempty
+    (‹IsCurve k (B.inclusion.map g)›).toIsVariety.toIsIntegral.nonempty
   ofSchemeAddEquivPicardFunctorTerminal B hX hk g
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose_spec

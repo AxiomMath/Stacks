@@ -195,7 +195,7 @@ public theorem exists_cardinalGeneratedQuasicoherentSubobject_of_section
   classical
   -- the one-element family containing `s`, of size at most one
   have hS : ∀ V, Cardinal.mk (singletonFamily F s V) ≤ κ := fun V ↦
-    (((subsingleton_singletonFamily F s V).finite.lt_aleph0.le).trans hκ)
+    (((subsingleton_singletonFamily F s V).finite.mk_lt_aleph0.le).trans hκ)
   -- the closure construction enlarges it to a compatible family, still of size at most `κ`
   obtain ⟨T, hST, hT, hTcomp⟩ :=
     exists_bounded_compatible_family F hκ hX (singletonFamily F s) hS

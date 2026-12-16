@@ -309,6 +309,7 @@ theorem isIso_zeroSchemeComparison_of_cohenMacaulayDepthDimBound
     (i : ℕ) (hi : i < σ) :
     IsIso (zeroSchemeComparison X L s E i) := by
   refine hin.isIso_zeroSchemeComparison (fun x _ => ?_) i hi
+  have := ‹IsProperVariety k fX›.toIsVariety.toIsIntegral
   refine lt_of_lt_of_le ?_
     (intCast_le_sheafDepthAt_add_dimClosureAt_of_isCohenMacaulay k fX E hCM (σ + 1) hdim x)
   exact WithBotTop.coe_lt_coe.mpr (by push_cast; omega)

@@ -204,11 +204,11 @@ private noncomputable def localizationAtPrimeQuotientKerEquiv
   let R := Localization.AtPrime p
   let eQ : (P ⧸ I) ≃+* B := RingHom.quotientKerEquivOfSurjective he
   let qbar : Ideal (P ⧸ I) := q.comap eQ.toRingHom
-  have hqbar : qbar.IsPrime := Ideal.comap_isPrime eQ.toRingHom q
+  have hqbar : qbar.IsPrime := Ideal.comap_isPrime q eQ.toRingHom
   let J : Ideal R := I.map (algebraMap P R)
   have hloc : IsLocalization (qbar.primeCompl) (R ⧸ J) := by
     have h0 : IsLocalization (Algebra.algebraMapSubmonoid (P ⧸ I) p.primeCompl) (R ⧸ J) :=
-      IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+      IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
         (M := p.primeCompl) (S := R) I
     have hsub : Algebra.algebraMapSubmonoid (P ⧸ I) p.primeCompl = qbar.primeCompl :=
       algebraMapSubmonoid_primeCompl_comap_eq e he q
@@ -274,7 +274,7 @@ private theorem exists_isRegular_ofList_eq_map_ker
   let p : Ideal P := q.comap e
   let R := Localization.AtPrime p
   let I : Ideal P := RingHom.ker e
-  let : p.IsPrime := Ideal.comap_isPrime e q
+  let : p.IsPrime := Ideal.comap_isPrime q e
   have hIle : I ≤ p := fun x hx => by
     change e x ∈ q
     rw [RingHom.mem_ker.mp hx]
@@ -352,7 +352,7 @@ public theorem isGorensteinRing_of_isLocalCompleteIntersection
   let : q.IsPrime := hq
   obtain ⟨n, p, hp, hker⟩ := hf.2
   let Q : Ideal (MvPolynomial (Fin n) A) := q.comap p.toRingHom
-  let : Q.IsPrime := Ideal.comap_isPrime p.toRingHom q
+  let : Q.IsPrime := Ideal.comap_isPrime q p.toRingHom
   exact isGorensteinLocalRing_of_isKoszulRegular_ker p.toRingHom hp hker q
     (isGorensteinLocalRing_localization_mvPolynomial hA Q)
 

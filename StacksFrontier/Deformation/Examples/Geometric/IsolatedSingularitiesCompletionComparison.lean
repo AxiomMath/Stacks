@@ -827,7 +827,7 @@ public theorem nonempty_basedIso_adicCompletionFunctor_completionFunctors
           (Ideal.fg_of_isNoetherianRing _) X) _ g hg _ _
         (fun z => ?_) (fun z => ?_)
       · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-          RingEquiv.coe_toRingHom, evalRingHom_apply]
+          RingHom.coe_coe, evalRingHom_apply]
         rw [hE5 X z i]
         have hcu : ρ (completionUnit (henselizedMaximalIdealAt (m i)) (C i)
               ((H i).functor.obj ((L i).functor.obj X))
@@ -844,7 +844,7 @@ public theorem nonempty_basedIso_adicCompletionFunctor_completionFunctors
           ← (L i).specialFiber_comm X z]
         rfl
       · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-          RingEquiv.coe_toRingHom, evalRingHom_apply]
+          RingHom.coe_coe, evalRingHom_apply]
         have hsp : σ ((D.fiberEquiv X).symm (algebraMap X.left.fiber
               (AdicCompletion ((⨅ j, (m j).asIdeal).comap X.hom.map.hom) X.left.fiber) z)) =
             algebraMap P (AdicCompletion (⨅ j, (m j).asIdeal) P) (X.hom.map.hom z) :=
@@ -899,7 +899,7 @@ public theorem nonempty_basedIso_adicCompletionFunctor_completionFunctors
           (Ideal.fg_of_isNoetherianRing _) X) _ g hg _ _
         (fun z => ?_) (fun z => ?_)
       · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-          RingEquiv.coe_toRingHom, evalRingHom_apply]
+          RingHom.coe_coe, evalRingHom_apply]
         have hmc : δ ((D.fiberEquiv X).symm (algebraMap X.left.fiber
               (AdicCompletion ((⨅ j, (m j).asIdeal).comap X.hom.map.hom) X.left.fiber) z)) =
             (D.fiberEquiv Y).symm (algebraMap Y.left.fiber
@@ -919,7 +919,7 @@ public theorem nonempty_basedIso_adicCompletionFunctor_completionFunctors
             (((C i).fiberEquiv
               ((H i).functor.obj ((L i).functor.obj Y))).apply_symm_apply _))
       · simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-          RingEquiv.coe_toRingHom, evalRingHom_apply]
+          RingHom.coe_coe, evalRingHom_apply]
         have hnatH : ((H i).functor.map ((L i).functor.map f)).left.map.hom
               ((H i).henselizationMap ((L i).functor.obj X)
                 ((L i).localizationMap X z)) = g z :=

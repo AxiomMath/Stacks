@@ -583,7 +583,7 @@ private def completionToCoefficientRingHom (k : Type*) [Field k] :
     ext q
     change completionCoefficient (1 : rationalPowerSeries k) q =
       (1 : HahnSeries ℚ≥0 k).coeff q
-    simp [completionCoefficient_one, AddMonoidAlgebra.one_def, Finsupp.single_apply, eq_comm]
+    simp [completionCoefficient_one, AddMonoidAlgebra.one_def, Finsupp.single_apply]
   map_mul' x y := by
     apply Subtype.ext
     ext q
@@ -654,7 +654,7 @@ theorem coefficientRing_equiv_t {k : Type*} [Field k]
   ext q
   have h := he (polynomialT k) q
   rw [t, h]
-  simp [polynomialT, HahnSeries.coeff_single, Finsupp.single_apply, eq_comm]
+  simp [polynomialT, HahnSeries.coeff_single, Finsupp.single_apply]
 
 /-- The ideal of elements of the coefficient ring whose coefficients vanish up to `q`. -/
 def coefficientVanishingIdeal {k : Type*} [Field k] (q : ℚ≥0) :

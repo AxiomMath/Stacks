@@ -92,7 +92,7 @@ private lemma torIndependent_localize_left
     IsLocalRing.maximalIdeal.isMaximal R |>.isPrime⟩
   let : (IsLocalRing.maximalIdeal C).IsPrime := (IsLocalRing.maximalIdeal.isMaximal C).isPrime
   let p : PrimeSpectrum A := ⟨Ideal.comap (algebraMap A C) (IsLocalRing.maximalIdeal C),
-    Ideal.comap_isPrime (algebraMap A C) (IsLocalRing.maximalIdeal C)⟩
+    Ideal.comap_isPrime (IsLocalRing.maximalIdeal C) (algebraMap A C)⟩
   let q : PrimeSpectrum B := ⟨IsLocalRing.maximalIdeal B,
     IsLocalRing.maximalIdeal.isMaximal B |>.isPrime⟩
   let : IsLocalHom (algebraMap R C) := hRC

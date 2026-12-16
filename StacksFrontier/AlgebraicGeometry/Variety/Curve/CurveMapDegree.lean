@@ -45,6 +45,10 @@ namespace AlgebraicGeometry.CurveGraph
 
 variable {k : Type u} [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 open Classical in
 /-- **The degree `deg φ`** of a morphism `φ : C ⟶ C` over `k` of a curve: the degree of the
 extension of function fields when `φ` is nonconstant, and `0` when it is constant. -/

@@ -72,7 +72,7 @@ theorem isSquareZeroClosedImmersion_specMap {C D : Type u} [CommRing C]
     [Algebra (ringOf B S hS T') C] [CommRing D] [Algebra (ringOf B S hS T') D]
     (hC : B.Contains (Spec (CommRingCat.of C))) (hD : B.Contains (Spec (CommRingCat.of D)))
     (π : C →ₐ[ringOf B S hS T'] D) (hπ : Function.Surjective π)
-    (hsq : RingHom.ker π ^ 2 = ⊥) :
+    (hsq : RingHom.ker (π : C →+* D) ^ 2 = ⊥) :
     IsSquareZeroClosedImmersion B S hS (specMap B S hS T' hC hD π) := by
   refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (π : C →+* D)) hπ, ?_⟩

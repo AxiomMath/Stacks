@@ -109,8 +109,8 @@ theorem affineLineOverIsoSpecPolynomial_inv_appTop (R : CommRingCat.{u}) :
   rfl
 
 /-- Extending a principal ideal along a ring map gives the principal ideal of the image. -/
-private theorem map_span_singleton_eq {R S F : Type*} [CommRing R] [CommRing S] [FunLike F R S]
-    [RingHomClass F R S] (f : F) (x : R) : (Ideal.span {x}).map f = Ideal.span {f x} := by
+private theorem map_span_singleton_eq {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+    (x : R) : (Ideal.span {x}).map f = Ideal.span {f x} := by
   rw [Ideal.map_span, Set.image_singleton]
 
 /-- On the chart at infinity over `U`, the divisor at infinity is cut out by the variable. -/
@@ -144,8 +144,7 @@ theorem polynomial_ulift_int_ringHom_ext {R : Type*} [Semiring R]
       (g.comp Polynomial.C).comp (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ).symm.toRingHom :=
     RingHom.ext_int _ _
   have := RingHom.congr_fun hc (ULift.ringEquiv a)
-  simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    RingEquiv.symm_apply_apply] using this
+  simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using this
 
 /-- The structure map `ULift ℤ[T] ⟶ R[T]` of a polynomial ring over a commutative ring. -/
 abbrev polynomialStructureMap (R : CommRingCat.{u}) :
@@ -321,7 +320,8 @@ theorem ideal_lineInfinityDivisor_infinityChartAffineOpen :
     (lineInfinityDivisor X).ideal (infinityChartAffineOpen U) =
       Ideal.span {infinityChartSectionsEquiv U Polynomial.X} := by
   rw [ideal_infinityChartAffineOpen_eq_map U _ (Ideal.span {Polynomial.X})
-    (ideal_comap_lineInfinityDivisor_infinityChartOver_eq_map U), map_span_singleton_eq]
+    (ideal_comap_lineInfinityDivisor_infinityChartOver_eq_map U), map_span_singleton_eq,
+    RingHom.coe_coe]
 
 /-- The coordinate `s` of the chart at infinity, as a section of the centre `∞(Z)`. -/
 def infinityChartCoordinateSection : (infinityCentreIdeal ℐ).ideal (infinityChartAffineOpen U) :=

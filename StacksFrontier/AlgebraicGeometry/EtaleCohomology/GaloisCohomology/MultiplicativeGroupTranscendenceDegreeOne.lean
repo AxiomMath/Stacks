@@ -85,6 +85,10 @@ the general instance is indexed by `max (u + 1) v` and instance search cannot so
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 universe u
 
 namespace Stacks.EtaleCohomology

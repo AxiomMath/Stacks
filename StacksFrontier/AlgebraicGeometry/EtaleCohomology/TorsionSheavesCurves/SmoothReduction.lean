@@ -292,7 +292,7 @@ theorem curveStatements_extensionByZero_constantSheaf_of_irreducible {X V : Sche
   by_cases h1 : (1 : WithBot ℕ∞) ≤ topologicalKrullDim X
   · have : IsReduced X := isReduced_of_smooth_of_isAffine π
     have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
-    have : IsVariety k π := ⟨⟩
+    have : IsVariety k π := ⟨inferInstance⟩
     have : IsCurve k π := ⟨le_antisymm hdim h1⟩
     rcases isEmpty_or_nonempty V with hV | hV
     · exact CurveStatements.of_isZero π (isZero_extensionByZero_of_isEmpty j _)

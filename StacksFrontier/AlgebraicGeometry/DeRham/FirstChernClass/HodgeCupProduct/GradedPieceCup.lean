@@ -289,20 +289,10 @@ section GradedPieceCup
 
 open Stacks.Cohomology.GlobalKunneth
 
-/-- The inverse of an isomorphism of abelian groups undoes its forward map on elements. -/
-private lemma iso_inv_hom_apply_eq {P Q : AddCommGrpCat.{u}} (e : P ≅ Q) (x : P) :
-    ConcreteCategory.hom e.inv (ConcreteCategory.hom e.hom x) = x :=
-  ConcreteCategory.congr_hom e.hom_inv_id x
-
 /-- An isomorphism of abelian groups is injective on elements. -/
 lemma eq_of_iso_hom_apply_eq {P Q : AddCommGrpCat.{u}} (e : P ≅ Q) {x y : P}
     (h : e.hom.hom x = e.hom.hom y) : x = y :=
-  (iso_inv_hom_apply_eq e x).symm.trans ((congrArg e.inv.hom h).trans (iso_inv_hom_apply_eq e y))
-
-/-- The forward map of an isomorphism of abelian groups undoes its inverse on elements. -/
-lemma iso_hom_inv_apply_eq {P Q : AddCommGrpCat.{u}} (e : P ≅ Q) (x : Q) :
-    ConcreteCategory.hom e.hom (ConcreteCategory.hom e.inv x) = x :=
-  ConcreteCategory.congr_hom e.inv_hom_id x
+  (e.hom_inv_id_apply x).symm.trans ((congrArg e.inv.hom h).trans (e.hom_inv_id_apply y))
 
 /-- **The cup product on the graded pieces of the Hodge filtration is the cup product on Hodge
 cohomology of Tag 0FM4, up to the sign `(-1)^{{ib}}`**: for `x ∈ H^{{i + a}}(X, Ω^a[-a])` and
@@ -325,13 +315,13 @@ theorem hodgeCohomologyIsoGradedPiece_gradedPieceCup (a b i j : ℕ) (n m : ℤ)
         ((hodgeCohomologyIsoGradedPiece B D b j m hm).inv.hom y) := by
   subst hn hm
   obtain ⟨z, rfl⟩ : ∃ z, (gradedPieceCohomologyIso B D a ((i : ℤ) + (a : ℤ))).hom.hom z = x :=
-    ⟨_, iso_hom_inv_apply_eq _ x⟩
+    ⟨_, Iso.inv_hom_id_apply _ x⟩
   obtain ⟨w, rfl⟩ : ∃ w, (gradedPieceCohomologyIso B D b ((j : ℤ) + (b : ℤ))).hom.hom w = y :=
-    ⟨_, iso_hom_inv_apply_eq _ y⟩
+    ⟨_, Iso.inv_hom_id_apply _ y⟩
   have hzw := TruncationCupProduct.cupGradedPiece_natCast B D truncationCupProduct a b
     ((i : ℤ) + (a : ℤ)) ((j : ℤ) + (b : ℤ)) ((gradedPieceCohomologyIso B D a _).hom.hom z)
     ((gradedPieceCohomologyIso B D b _).hom.hom w)
-  rw [iso_inv_hom_apply_eq, iso_inv_hom_apply_eq] at hzw
+  rw [Iso.hom_inv_id_apply, Iso.hom_inv_id_apply] at hzw
   rw [hzw]
   refine eq_of_iso_hom_apply_eq ((hodgeSingleCohomologyIso B D (a + b) (i + j) ((i : ℤ) + (j : ℤ))
     (by push_cast; rfl)) ≪≫ moduleHypercohomologyIso (hodgeSingle B D (a + b))
@@ -363,9 +353,9 @@ theorem hodgeCohomologyIsoGradedPiece_gradedPieceCup (a b i j : ℕ) (n m : ℤ)
     rw [Units.smul_def, Units.smul_def, map_zsmul]
   rw [hsm, hsm, mul_neg, Int.negOnePow_neg]
   refine congrArg (((i : ℤ) * (b : ℤ)).negOnePow • ·) ?_
-  rw [hodgeCup_eq, iso_hom_inv_apply_eq]
+  rw [hodgeCup_eq, Iso.inv_hom_id_apply]
   unfold canonicalPairing
-  rw [iso_hom_inv_apply_eq]
+  rw [Iso.inv_hom_id_apply]
 
 end GradedPieceCup
 

@@ -144,7 +144,7 @@ theorem map_maximalIdeal_notMem_minimalPrimes_of_genericPoints (f : X ⟶ Y) (x 
   -- the prime pulls back to the maximal ideal of `B`
   have hmle : IsLocalRing.maximalIdeal B ≤ Ideal.comap φ p := Ideal.map_le_iff_le_comap.mp hIp
   have hcomap : Ideal.comap φ p = IsLocalRing.maximalIdeal B :=
-    ((IsLocalRing.maximalIdeal.isMaximal B).eq_of_le (Ideal.comap_isPrime φ p).ne_top hmle).symm
+    ((IsLocalRing.maximalIdeal.isMaximal B).eq_of_le (Ideal.comap_isPrime p φ).ne_top hmle).symm
   -- hence `f η = f x`, contradicting the hypothesis
   have hz : (Spec.map (f.stalkMap x)) pSpec = IsLocalRing.closedPoint B :=
     PrimeSpectrum.ext hcomap

@@ -979,7 +979,7 @@ lemma map_smallPolynomialAugmentationIdealPowLinearEquiv_step (n : ℕ)
     change ((smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z :
         ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
       smallPolynomialAugmentationIdeal A B κ X ^ (n + 1)
-    rw [smallPolynomialAugmentationIdeal_pow_eq_comap, Ideal.mem_comap,
+    rw [smallPolynomialAugmentationIdeal_pow_eq_comap, Ideal.mem_comap, RingHom.coe_coe,
       smallPolynomialQuotientAlgEquiv_coe_symm]
     exact hz
 

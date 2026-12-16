@@ -118,11 +118,6 @@ theorem opensMap_obj_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
     (opensMap (hom f)).obj ⊤ = (⊤ : Opens X.carrier) :=
   rfl
 
-/-- Pushforward of module sheaves along a morphism of schemes is additive. -/
-instance pushforward_additive {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    (Scheme.Modules.pushforward f).Additive :=
-  inferInstanceAs (modulePushforward (hom f)).Additive
-
 /-- Pushforward of module sheaves along a morphism of schemes is left exact: it is a right
 adjoint. -/
 instance pushforward_preservesFiniteLimits {X Y : Scheme.{u}} (f : X ⟶ Y) :

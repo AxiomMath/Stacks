@@ -146,7 +146,7 @@ private theorem inclusion_comp {S T U : Subalgebra ℤ A} (hST : S ≤ T) (hTU :
 
 private theorem map_eq_self_of_apply_eq {R : Type*} [CommRing R] {f : R →ₐ[ℤ] R}
     (h : ∀ x, f x = x) (L : Ideal R) : L.map f = L := by
-  rw [show f = AlgHom.id ℤ R from AlgHom.ext h, Ideal.map_idₐ]
+  rw [show f = AlgHom.id ℤ R from AlgHom.ext h, AlgHom.id_toRingHom, Ideal.map_id]
 
 private theorem map_toIntAlgHom (φ : A →+* B) (L : Ideal A) :
     L.map φ.toIntAlgHom = L.map φ := rfl
@@ -158,7 +158,7 @@ private theorem eq_of_sub_eq {p q : PairApprox A I} (h : p.sub = q.sub)
   obtain ⟨ps, phfg, pi, pm⟩ := p
   obtain ⟨qs, qhfg, qi, qm⟩ := q
   obtain rfl : ps = qs := h
-  simp only [inclusion_eq_id, Ideal.map_idₐ] at e
+  simp only [inclusion_eq_id, AlgHom.id_toRingHom, Ideal.map_id] at e
   subst e
   rfl
 
@@ -170,7 +170,7 @@ defining a morphism of pairs; the morphisms over `(A, I)` are then exactly the i
 index is a partial order. -/
 instance instPartialOrder : PartialOrder (PairApprox A I) where
   le p q := ∃ h : p.sub ≤ q.sub, q.ideal = p.ideal.map (Subalgebra.inclusion h)
-  le_refl p := ⟨le_rfl, by rw [inclusion_eq_id, Ideal.map_idₐ]⟩
+  le_refl p := ⟨le_rfl, by rw [inclusion_eq_id, AlgHom.id_toRingHom, Ideal.map_id]⟩
   le_trans p q r := by
     rintro ⟨h₁, e₁⟩ ⟨h₂, e₂⟩
     exact ⟨h₁.trans h₂, by rw [e₂, e₁, Ideal.map_mapₐ, inclusion_comp]⟩
@@ -179,7 +179,7 @@ instance instPartialOrder : PartialOrder (PairApprox A I) where
     obtain ⟨qs, qhfg, qi, qm⟩ := q
     rintro ⟨h₁, e₁⟩ ⟨h₂, -⟩
     obtain rfl : ps = qs := le_antisymm h₁ h₂
-    simp only [inclusion_eq_id, Ideal.map_idₐ] at e₁
+    simp only [inclusion_eq_id, AlgHom.id_toRingHom, Ideal.map_id] at e₁
     subst e₁
     rfl
 
@@ -202,7 +202,7 @@ def ofSpanningSet (D : Subalgebra ℤ A) (hD : D.FG) (s : Set A) (hs : s ⊆ (D 
   sub_fg := hD
   ideal := Ideal.span (D.val ⁻¹' s)
   map_ideal := by
-    rw [Ideal.map_span,
+    rw [Ideal.map_span, AlgHom.coe_toRingHom,
       Set.image_preimage_eq_of_subset (fun y hy => ⟨⟨y, hs hy⟩, rfl⟩), hspan]
 
 /-- The subalgebra underlying `ofSpanningSet D hD s hs hspan` is `D`. -/
@@ -250,7 +250,7 @@ theorem exists_fin_span (p : PairApprox A I) :
 theorem span_range_val (p : PairApprox A I) {n : ℕ} {f : Fin n → p.sub}
     (hf : Ideal.span (Set.range f) = p.ideal) :
     Ideal.span (Set.range fun i => ((f i : p.sub) : A)) = I := by
-  rw [show (Set.range fun i => ((f i : p.sub) : A)) = p.sub.val '' Set.range f by
+  rw [show (Set.range fun i => ((f i : p.sub) : A)) = (p.sub.val : p.sub →+* A) '' Set.range f by
     rw [← Set.range_comp]; rfl, ← Ideal.map_span, hf, p.map_ideal]
 
 /-! ### Directedness -/
@@ -322,7 +322,8 @@ theorem exists_ge_ge (p q : PairApprox A I) : ∃ r : PairApprox A I, p ≤ r �
                 show D.val.comp (Subalgebra.inclusion hpD) = p.sub.val from
                   AlgHom.ext fun _ => rfl,
                 p.map_ideal] }, le_def.2 ⟨hpD, rfl⟩, le_def.2 ⟨hqD, ?_⟩⟩
-  change p.ideal.map (Subalgebra.inclusion hpD) = q.ideal.map (Subalgebra.inclusion hqD)
+  change p.ideal.map (Subalgebra.inclusion hpD : p.sub →+* D) =
+    q.ideal.map (Subalgebra.inclusion hqD : q.sub →+* D)
   rw [← hf, ← hg, Ideal.map_span, Ideal.map_span, ← Set.range_comp, ← Set.range_comp]
   exact hFD
 
@@ -442,7 +443,8 @@ theorem transport_sub (φ : A →+* B) (hJ : J = I.map φ) (p : PairApprox A I) 
 `restrictToImage φ.toIntAlgHom p.sub`. -/
 @[simp]
 theorem transport_ideal (φ : A →+* B) (hJ : J = I.map φ) (p : PairApprox A I) :
-    (transport φ hJ p).ideal = p.ideal.map (restrictToImage φ.toIntAlgHom p.sub) := rfl
+    (transport φ hJ p).ideal =
+      p.ideal.map (RingHomClass.toRingHom (restrictToImage φ.toIntAlgHom p.sub)) := rfl
 
 /-- The transport of approximations along a ring map is monotone: it is a functor between the
 index categories. -/
@@ -452,7 +454,8 @@ theorem transport_monotone (φ : A →+* B) (hJ : J = I.map φ) :
   obtain ⟨h₀, e⟩ := le_def.1 h
   have hle₀ : p.sub.map φ.toIntAlgHom ≤ q.sub.map φ.toIntAlgHom := Subalgebra.map_mono h₀
   have key : q.ideal.map (restrictToImage φ.toIntAlgHom q.sub) =
-      (p.ideal.map (restrictToImage φ.toIntAlgHom p.sub)).map (Subalgebra.inclusion hle₀) := by
+      (p.ideal.map (restrictToImage φ.toIntAlgHom p.sub)).map
+        (RingHomClass.toRingHom (Subalgebra.inclusion hle₀)) := by
     rw [e, Ideal.map_mapₐ, Ideal.map_mapₐ]
     congr 1
   exact le_def.2 ⟨hle₀, key⟩
@@ -471,8 +474,8 @@ theorem transport_transport (φ : A →+* B) (ψ : B →+* C) (hJ : J = I.map φ
         AlgHom.ext fun _ => rfl]
   have key : p.ideal.map (restrictToImage (ψ.comp φ).toIntAlgHom p.sub) =
       ((p.ideal.map (restrictToImage φ.toIntAlgHom p.sub)).map
-        (restrictToImage ψ.toIntAlgHom (p.sub.map φ.toIntAlgHom))).map
-          (Subalgebra.inclusion hsub.le) := by
+        (RingHomClass.toRingHom (restrictToImage ψ.toIntAlgHom (p.sub.map φ.toIntAlgHom)))).map
+          (RingHomClass.toRingHom (Subalgebra.inclusion hsub.le)) := by
     rw [Ideal.map_mapₐ, Ideal.map_mapₐ]
     congr 1
   exact eq_of_sub_eq hsub key
@@ -484,7 +487,7 @@ theorem transport_id (p : PairApprox A I) :
     rw [show (RingHom.id A).toIntAlgHom = AlgHom.id ℤ A from AlgHom.ext fun _ => rfl,
       Subalgebra.map_id]
   have key : p.ideal = (p.ideal.map (restrictToImage (RingHom.id A).toIntAlgHom p.sub)).map
-      (Subalgebra.inclusion hsub.le) := by
+      (RingHomClass.toRingHom (Subalgebra.inclusion hsub.le)) := by
     rw [Ideal.map_mapₐ]
     exact (map_eq_self_of_apply_eq (fun _ => Subtype.ext rfl) _).symm
   exact eq_of_sub_eq hsub key

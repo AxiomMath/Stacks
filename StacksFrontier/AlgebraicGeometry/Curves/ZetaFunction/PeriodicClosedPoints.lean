@@ -43,6 +43,11 @@ universe u
 -- search back through every `IsVariety ?k ?f` instance and every `Field ?k`, which times out
 -- (seen on `Neg C.functionField`). It is irrelevant here.
 attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
+-- Likewise `instIsSemirealOfNontrivialOfIsFormallyReal` (a nontrivial formally real semiring is
+-- semireal): `ring` asks for `CharZero C.functionField`, and the failing search through
+-- `IsSemireal` and `IsFormallyReal` exhausts the instance budget, so `ring` fails. It is
+-- irrelevant here.
+attribute [-instance] instIsSemirealOfNontrivialOfIsFormallyReal
 
 namespace Stacks.Zeta
 
@@ -126,6 +131,10 @@ theorem aeval_mem_subring {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] 
   refine S.sum_mem fun m _ => ?_
   rw [MvPolynomial.aeval_monomial]
   exact S.mul_mem (hP m) (prod_mem fun i _ => pow_mem (ha i) _)
+
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-! ### Values of functions at closed points -/
 

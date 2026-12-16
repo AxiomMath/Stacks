@@ -274,7 +274,7 @@ theorem exists_isJacobsonRing_isExcellent_maximalSpectrum_height_eq
     obtain ⟨m, hm⟩ :=
       IsLocalization.exists_maximalSpectrum_height_eq_of_away_of_inf_primeCompl
         (A := A) (B := B) (I.comap (Polynomial.evalRingHom 0)) (J.comap (Polynomial.evalRingHom 0))
-        (I.map Polynomial.C) Polynomial.X
+        _ Polynomial.X
         (Ideal.map_le_iff_le_comap.mpr fun _ hx => by simpa [Ideal.mem_comap] using hx)
         (fun h => hIJ fun _ hx => by
           simpa [Ideal.mem_comap] using h (Ideal.mem_map_of_mem Polynomial.C hx))

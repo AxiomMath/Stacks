@@ -120,7 +120,7 @@ theorem hypersurface_isVariety :
       (algebraMap (RatFunc (ZMod p)) (hypersurfaceRing p))))
     rw [IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
-  exact {}
+  exact { toIsIntegral := inferInstance }
 
 /-- **Stacks Project, Tag 038Y.** The hypersurface is regular. -/
 @[stacks 038Y "regular_not_geometrically_reduced"]

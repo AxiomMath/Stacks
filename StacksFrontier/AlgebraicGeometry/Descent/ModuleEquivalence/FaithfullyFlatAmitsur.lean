@@ -83,6 +83,21 @@ private instance baseChangeFunctor_additive
     (baseChangeFunctor R A).Additive where
   map_add := ModuleCat.hom_ext (LinearMap.baseChange_add _ _)
 
+/-- The two maps of the short complex at `i` of the base change of a complex `K` of `R`-modules
+along `A` form an exact pair exactly when the base changes along `A` of the two maps of `K.sc i`
+do: they are the same maps. It is stated as an equivalence of exactness statements, so that the
+statement `Function.Exact S.f S.g` that `ShortComplex.ShortExact.moduleCat_exact_iff_function_exact`
+gives for the base-changed complex becomes one about `LinearMap.baseChange`, written with
+`(K.sc i).f` and `(K.sc i).g` as in the goal it is compared with: `simpa` compares up to reducible
+unfolding only, which does not reach `K.d` through `HomologicalComplex.sc`. -/
+private lemma baseChangeFunctor_mapHomologicalComplex_sc_exact_iff {R : Type u} (A : Type v)
+    [CommRing R] [CommRing A] [Algebra R A] {ι : Type*} {c : ComplexShape ι}
+    (K : HomologicalComplex (ModuleCat.{w} R) c) (i : ι) :
+    Function.Exact ((((baseChangeFunctor R A).mapHomologicalComplex c).obj K).sc i).f
+        ((((baseChangeFunctor R A).mapHomologicalComplex c).obj K).sc i).g ↔
+      Function.Exact ((K.sc i).f.hom.baseChange A) ((K.sc i).g.hom.baseChange A) :=
+  Iff.rfl
+
 /-- A cochain complex of modules over a ring is exact once it becomes exact after tensoring
 with a faithfully flat algebra. -/
 @[sga "4½ Arcata 1.4.2" "more general"]
@@ -108,10 +123,8 @@ private theorem acyclic_of_baseChangeFunctor_acyclic
     K.Acyclic := by
   apply acyclic_of_lTensor_exact R A K
   intro i
-  have hi :=
-    (CategoryTheory.ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 (h i)
-  change Function.Exact ((K.sc i).f.hom.baseChange A)
-    ((K.sc i).g.hom.baseChange A) at hi
+  have hi := (baseChangeFunctor_mapHomologicalComplex_sc_exact_iff A K i).1
+    ((CategoryTheory.ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 (h i))
   simpa only [LinearMap.baseChange_eq_lTensor] using hi
 
 /-- A cochain complex of modules over a ring is exact once its base change along a faithfully

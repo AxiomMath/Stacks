@@ -150,8 +150,7 @@ private def koszulStageCoordinate
     (survives : CutoffLE cutoff (some (-(exteriorDegree : ℤ))))
     (subset : KoszulBasis rank exteriorDegree) :
     (standardKoszulStage family cutoff power).X (-(exteriorDegree : ℤ)) →ₗ[A] A :=
-  (Finsupp.lapply subset).comp
-    (koszulStageBasis family cutoff power exteriorDegree survives).repr.toLinearMap
+  (koszulStageBasis family cutoff power exteriorDegree survives).coord subset
 
 private theorem koszulStageCoordinate_basis
     {rank : ℕ} (family : Fin rank → A) (cutoff : Option ℤ) (power exteriorDegree : ℕ)
@@ -175,7 +174,8 @@ private def tensorKoszulCoordinate
     if rightIndex : rightDegree = -(exteriorDegree : ℤ) then
       (coefficient.X leftDegree ◁ eqToHom (congrArg
         (standardKoszulStage family cutoff power).X rightIndex)) ≫
-      ModuleCat.ofHom ((Finsupp.lapply subset).comp
+      ModuleCat.ofHom ((FunLike.evalLinearMap A
+          (KoszulBasis rank exteriorDegree →₀ coefficient.X leftDegree) subset).comp
         (TensorProduct.equivFinsuppOfBasisRight (M := coefficient.X leftDegree)
           (koszulStageBasis family cutoff power exteriorDegree survives)).toLinearMap) ≫
       eqToHom (congrArg coefficient.X (show leftDegree = totalDegree + exteriorDegree by
@@ -193,7 +193,9 @@ private theorem tensorKoszulCoordinate_ι
         (totalDegree + exteriorDegree) (-(exteriorDegree : ℤ)) totalDegree (by omega) ≫
         tensorKoszulCoordinate family cutoff power coefficient totalDegree exteriorDegree survives
           subset =
-      ModuleCat.ofHom ((Finsupp.lapply subset).comp
+      ModuleCat.ofHom ((FunLike.evalLinearMap A
+          (KoszulBasis rank exteriorDegree →₀ coefficient.X (totalDegree + exteriorDegree))
+          subset).comp
         (TensorProduct.equivFinsuppOfBasisRight (M := coefficient.X (totalDegree + exteriorDegree))
           (koszulStageBasis family cutoff power exteriorDegree survives)).toLinearMap) := by
   dsimp only [tensorKoszulCoordinate]

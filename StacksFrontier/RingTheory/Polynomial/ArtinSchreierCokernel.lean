@@ -284,8 +284,8 @@ theorem pow_eq_self_of_ringArtinSchreier_eq_C_mul (w : k[X]) (c : k)
     (h : w ^ p - w = C c * (X ^ p - X)) : c ^ p = c := by
   have hp1 := hp.out.one_lt
   have hR : ∀ n, n ≠ p → n ≠ 1 → (C c * (X ^ p - X)).coeff n = 0 := fun n h₁ h₂ => by
-    rw [coeff_C_mul, coeff_sub, coeff_X_pow, coeff_X, ite_eq_right h₁, ite_eq_right (Ne.symm h₂),
-      sub_zero, mul_zero]
+    rw [coeff_C_mul, coeff_sub, coeff_X_pow, coeff_X_of_ne_one h₂, ite_eq_right h₁, sub_zero,
+      mul_zero]
   -- `w` has degree at most one
   have hdeg : w.natDegree ≤ 1 := by
     by_contra hd
@@ -306,7 +306,7 @@ theorem pow_eq_self_of_ringArtinSchreier_eq_C_mul (w : k[X]) (c : k)
   have hc := congrArg (·.coeff (p * 1)) h
   rw [coeff_sub, coeff_pow_char_mul, hcoeff1, mul_one,
     coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hp1), sub_zero, coeff_C_mul, coeff_sub,
-    coeff_X_pow, ite_eq_left rfl, coeff_X, ite_eq_right hp1.ne, sub_zero, mul_one] at hc
+    coeff_X_pow, ite_eq_left rfl, coeff_X_of_ne_one hp1.ne', sub_zero, mul_one] at hc
   exact hc
 
 end Polynomial

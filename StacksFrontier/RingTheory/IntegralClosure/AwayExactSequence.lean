@@ -156,10 +156,10 @@ theorem toSubmodule_adjoin_pair_eq_sup {R B : Type*} [CommSemiring R] [CommSemir
   intro i j
   rcases le_total i j with h | h <;> obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   · rw [pow_add, ← mul_assoc, ← mul_pow, huv, one_pow, one_mul]
-    exact mem_sup_right ((Subalgebra.mem_toSubmodule _).2
+    exact Submodule.mem_sup_right ((Subalgebra.mem_toSubmodule _).2
       (pow_mem (Algebra.self_mem_adjoin_singleton R v) k))
   · rw [pow_add, mul_right_comm, ← mul_pow, huv, one_pow, one_mul]
-    exact mem_sup_left ((Subalgebra.mem_toSubmodule _).2
+    exact Submodule.mem_sup_left ((Subalgebra.mem_toSubmodule _).2
       (pow_mem (Algebra.self_mem_adjoin_singleton R u) k))
 
 /-- **Surjectivity of `g`**: `R[x/y, y/x] = R[x/y] + R[y/x]` because `(x/y)(y/x) = 1`. -/
@@ -236,14 +236,14 @@ theorem adjoin_inf_adjoin_le_integralClosure {R B : Type*} [CommRing R] [CommRin
     intro i j
     rcases le_total (i : ℕ) j with h | h <;> obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le h
     · rw [hk, pow_add, ← mul_assoc, ← mul_pow, huv, one_pow, one_mul]
-      exact mem_sup_right (pow_mem v (by omega))
+      exact Submodule.mem_sup_right (pow_mem v (by omega))
     · rw [hk, pow_add, mul_right_comm, ← mul_pow, huv, one_pow, one_mul]
-      exact mem_sup_left (pow_mem u (by omega))
+      exact Submodule.mem_sup_left (pow_mem u (by omega))
   have hαu : aeval u p ∈ P u := aeval_mem u p (le_max_left _ _)
   have hαv : aeval u p ∈ P v := hq ▸ aeval_mem v q (le_max_right _ _)
   refine isIntegral_of_fg_stable (P u ⊔ P v)
     ((fg_span (Set.finite_range _)).sup (fg_span (Set.finite_range _)))
-    (mem_sup_left (by simpa using pow_mem u (Nat.zero_le N))) (aeval u p) fun m hm ↦ ?_
+    (Submodule.mem_sup_left (by simpa using pow_mem u (Nat.zero_le N))) (aeval u p) fun m hm ↦ ?_
   obtain ⟨a, ha, b, hb, rfl⟩ := mem_sup.1 hm
   rw [mul_add, mul_comm _ a]
   exact add_mem (hmul (mul_mem_mul ha hαv)) (hmul (mul_mem_mul hαu hb))

@@ -38,11 +38,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The spectrum of an isomorphism of rings is an isomorphism of schemes. -/
-private instance isIso_specMap {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ] :
-    IsIso (Spec.map φ) :=
-  (Scheme.Spec.mapIso (asIso φ).op).isIso_hom
-
 /-- In a pullback square whose lower horizontal morphism is an isomorphism, the two vertical
 morphisms satisfy the same isomorphism invariant morphism properties. -/
 theorem morphismProperty_iff_of_isPullback_of_isIso {P : MorphismProperty Scheme.{u}}

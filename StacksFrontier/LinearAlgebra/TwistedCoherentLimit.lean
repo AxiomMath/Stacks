@@ -169,7 +169,7 @@ theorem cocy_add_sub_mem_van (hcnt : ∀ a : I, (Set.Iio a).Countable) {a b c : 
     cocy hcnt hab + cocy hcnt hbc - cocy hcnt (hbc.trans hab) ∈ van c := by
   intro γ hγ
   have hb : γ < b := hγ.trans_le hbc
-  simp only [Finsupp.sub_apply, Finsupp.add_apply, cocy_apply, ite_eq_left hγ, ite_eq_left hb]
+  simp only [sub_apply, add_apply, cocy_apply, ite_eq_left hγ, ite_eq_left hb]
   rw [sub_add_sub_cancel, sub_self]
 
 /-- The cocycle of a pair of equal indices vanishes: the two members of the coherent sequence
@@ -178,7 +178,7 @@ are the same one. -/
 theorem cocy_refl (hcnt : ∀ a : I, (Set.Iio a).Countable) (a : I) :
     cocy hcnt (le_refl a) = 0 := by
   refine Finsupp.ext fun γ ↦ ?_
-  rw [cocy_apply, Finsupp.coe_zero, Pi.zero_apply]
+  rw [cocy_apply, FunLike.coe_zero, Pi.zero_apply]
   by_cases h : γ < a
   · rw [ite_eq_left h, sub_self]
   · rw [ite_eq_right h]
@@ -266,7 +266,7 @@ theorem not_surjective_twSection [Uncountable I] (hcnt : ∀ a : I, (Set.Iio a).
         = (s.val b).snd := congrArg TrivSqZeroExt.snd (s.property a b h)
     rw [hone a, one_smul, ← hw a, stageMap_mk, ← hw b, ← map_add] at hrel
     have hz := (Submodule.Quotient.eq _).1 hrel γ hγ
-    simp only [Finsupp.sub_apply, Finsupp.add_apply, cocy_apply, ite_eq_left hγ] at hz
+    simp only [sub_apply, add_apply, cocy_apply, ite_eq_left hγ] at hz
     linarith [hz]
   have hgt : ∀ γ : I, ∃ a : I, γ < a := fun γ ↦ by
     obtain ⟨a, ha⟩ := exists_gt_of_countable hcnt {γ} (Set.countable_singleton γ)

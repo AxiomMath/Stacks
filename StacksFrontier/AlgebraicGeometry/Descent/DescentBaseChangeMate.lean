@@ -98,12 +98,6 @@ lemma descentSquare_eq (sq : ChosenPullback f f) :
   exact congrArg (fun z => (Scheme.Modules.pullbackComp p₁ f).hom ≫ z ≫
     (Scheme.Modules.pullbackComp p₂ f).inv) (map₂_eqToIso_hom_toNatTrans _)
 
-/-- Direct images along a morphism and along itself are compared by the identity. -/
-lemma pushforwardCongr_rfl_hom (g : X ⟶ Y) :
-    (Scheme.Modules.pushforwardCongr (rfl : g = g)).hom = 𝟙 _ := by
-  ext M U
-  simp
-
 /-- The conjugate of the transport between inverse images along equal morphisms is the
 comparison of the direct images along them. -/
 lemma conjugateEquiv_eqToHom {g₁ g₂ : X ⟶ Y} (h : g₁ = g₂) :
@@ -111,7 +105,8 @@ lemma conjugateEquiv_eqToHom {g₁ g₂ : X ⟶ Y} (h : g₁ = g₂) :
         (Scheme.Modules.pullbackPushforwardAdjunction g₂) (eqToHom (by rw [h])) =
       (Scheme.Modules.pushforwardCongr h).hom := by
   subst h
-  rw [eqToHom_refl, CategoryTheory.conjugateEquiv_id, pushforwardCongr_rfl_hom]
+  rw [eqToHom_refl, CategoryTheory.conjugateEquiv_id, Scheme.Modules.pushforwardCongr_refl,
+    Iso.refl_hom]
 
 /-- The conjugate, under the two composite pullback–pushforward adjunctions, of the comparison
 `(p₁)^* f^* ≅ (p₂)^* f^*` of inverse images over a chosen pullback of `f` with itself is the

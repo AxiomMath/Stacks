@@ -111,11 +111,6 @@ public theorem nonempty_coprimePrimes {q : ℕ} (hq : 1 ≤ q) : Nonempty (Copri
   have h1 : p ∣ 1 := by simpa using Nat.dvd_sub hpd hpq
   exact hp.ne_one (Nat.dvd_one.mp h1)
 
-/-- The `p`-adic integers form an ultrametric space. -/
-local instance isUltrametricDist_padicInt (p : ℕ) [Fact p.Prime] : IsUltrametricDist ℤ_[p] :=
-  IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun _ _ =>
-    PadicInt.nonarchimedean _ _
-
 /-- The diagonal map `ℤ → Ẑ^{(q)}` is injective for `q ≥ 1`: there is a prime `ℓ ∤ q`, and
 `ℤ → ℤ_ℓ` is injective. -/
 public theorem intCast_injective {q : ℕ} (hq : 1 ≤ q) :

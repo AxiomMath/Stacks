@@ -346,16 +346,6 @@ end Carrier
 
 open Carrier
 
-/-- The matrix of an isomorphism of free `d`-dimensional structures fixes every multiple of
-the first standard basis vector. -/
-theorem StructureIso.matrix_mul_single {m n : FiniteFreeAlgebra R d} (e : StructureIso m n)
-    (r : R) (k : Fin d) :
-    (∑ i, (e.matrix : Matrix (Fin d) (Fin d) R) k i *
-        (Pi.single (0 : Fin d) r : Fin d → R) i)
-      = (Pi.single (0 : Fin d) r : Fin d → R) k := by
-  rw [Fintype.sum_eq_single (0 : Fin d) (fun i hi => by simp [hi]), e.map_unit k]
-  simp [Pi.single_apply]
-
 /-- The `R`-algebra isomorphism of the associated algebras given by the matrix of an
 isomorphism of free `d`-dimensional structures. -/
 noncomputable def StructureIso.toAlgEquiv {m n : FiniteFreeAlgebra R d}

@@ -43,7 +43,7 @@ public theorem monic_poly : (poly k g).Monic :=
 
 /-- The cardinality of `𝔽_q` vanishes in an `𝔽_q`-algebra. -/
 public theorem card_cast_eq_zero : (Fintype.card k : A) = 0 := by
-  rw [← map_natCast (algebraMap k A), FiniteField.cast_card_eq_zero, map_zero]
+  rw [← map_natCast (algebraMap k A), Nat.cast_card_eq_zero, map_zero]
 
 /-- The derivative of `T^q - T - g` is `-1`, since `q = 0` in an `𝔽_q`-algebra. -/
 public theorem derivative_poly : derivative (poly k g) = -1 := by

@@ -78,7 +78,7 @@ then the single bidegree `(i, 0)` and the Koszul direction is not contracted. -/
 def sectorFunctional (K : W →₀ ℕ) :
     Module.Dual (B : Type uB) ((K.support : Type uW) →₀ (B : Type uB)) :=
   if h : K ≠ 0 then
-    Finsupp.lapply
+    FunLike.evalLinearMap (B : Type uB) ((K.support : Type uW) →₀ (B : Type uB))
       (⟨_, (Finsupp.support_nonempty_iff.mpr h).choose_spec⟩ : (K.support : Type uW))
   else 0
 

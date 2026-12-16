@@ -400,7 +400,7 @@ lemma exists_tensorPrime_over_pullback_point
     (pullback.snd f g).toLRSHom.prop y
   have hqprime : (Ideal.comap φ
       (IsLocalRing.maximalIdeal ((pullback f g).presheaf.stalk y))).IsPrime :=
-    Ideal.comap_isPrime φ _
+    Ideal.comap_isPrime _ φ
   have hqB := map_maximalIdeal_le_comap_maximalIdeal
     (Algebra.TensorProduct.includeLeftRingHom :
       X.presheaf.stalk (pullback.fst f g y) →+* _) φ _ hleft

@@ -182,7 +182,7 @@ theorem bijective_polyHom (hu : u ∈ 𝒜 1) (hh : h ∈ 𝒜 d) (hg : u * h = 
     refine ⟨∑ e ∈ (DFinsupp.support (DirectSum.decompose 𝒜 a)).attach, P e.val e.property, hρinj ?_⟩
     rw [← RingHom.comp_apply, hcomp, RingHom.comp_apply, map_sum, map_sum,
       awayToLocalization_awayElt]
-    simp only [RingEquiv.coe_toRingHom, hP]
+    simp only [RingHom.coe_coe, hP]
     rw [Finset.sum_attach (DFinsupp.support (DirectSum.decompose 𝒜 a))
       (fun e => (Localization.mk (DirectSum.decompose 𝒜 a e : A)
         (Stacks.GradedLaurent.powSub g k) : Localization.Away g)),

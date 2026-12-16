@@ -60,7 +60,7 @@ it. Inside it, the scalar tower `R → Rₚ g → S_s` is `IsLocalization.Away.l
 over `Rₚ g` follows from finite type over `R` by
 `Algebra.FiniteType.of_restrictScalars_finiteType`. The second part builds no algebra structure:
 `IsLocalization` for a quotient of a localization is already an instance in Mathlib
-(`IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap`), and only its
+(`IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap`), and only its
 submonoid has to be recognized as the powers of the image of `g` (`Submonoid.map_powers`).
 
 The descent of Noetherianity, Tag 00EO (6), is proved here as

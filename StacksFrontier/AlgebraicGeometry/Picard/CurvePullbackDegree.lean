@@ -30,6 +30,10 @@ universe u
 
 namespace Stacks.Picard
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Pullback of line bundles along a nonconstant morphism of proper curves multiplies degrees
 by the degree of the morphism** ([Stacks, Tag 0AYZ]): `deg (g^* L) = deg(X/Y) · deg L`. -/
 theorem picardDegree_schemePullbackClassHom {k : Type u} [Field k] {X Y : Scheme.{u}}

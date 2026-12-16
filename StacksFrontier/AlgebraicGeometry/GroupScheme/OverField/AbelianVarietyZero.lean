@@ -35,13 +35,13 @@ instance isAbelianVariety_tensorUnit (k : Type u) [Field k] :
   have : IsIso (𝟙_ (Over (Spec (.of k)))).hom := by rw [e]; infer_instance
   have : Nonempty (𝟙_ (Over (Spec (.of k)))).left :=
     ⟨(inv (𝟙_ (Over (Spec (.of k)))).hom).base (Nonempty.some inferInstance)⟩
-  have : IsIntegral (𝟙_ (Over (Spec (.of k)))).left :=
+  have hint : IsIntegral (𝟙_ (Over (Spec (.of k)))).left :=
     isIntegral_of_isOpenImmersion (𝟙_ (Over (Spec (.of k)))).hom
   have hgi : GeometricallyIntegral (𝟙_ (Over (Spec (.of k)))).hom := by
     refine ⟨fun K _ y X' fst snd h => ?_⟩
     have : IsIso snd := h.isIso_snd_of_isIso
     have : Nonempty X' := ⟨(inv snd).base (Nonempty.some inferInstance)⟩
     exact isIntegral_of_isOpenImmersion snd
-  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk)) (toGeometricallyIntegral := hgi)
+  exact .mk (toIsProperVariety := .mk (toIsVariety := .mk hint)) (toGeometricallyIntegral := hgi)
 
 end AlgebraicGeometry

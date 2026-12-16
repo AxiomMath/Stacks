@@ -339,7 +339,7 @@ private lemma hom_ext_of_sectionEmbedding (X : RingedSite.{u, u, u})
     (F.mapIso (ringedSiteSectionIso X U G V)).inv)).mp
   refine Sigma.hom_ext _ _ fun φ => ?_
   have hι := sigmaι_comp_forgetIso_inv_sectionIso_inv X U G V φ
-  erw [← Category.assoc _ _ a, ← Category.assoc _ _ b, hι]
+  rw [← Category.assoc _ _ a, ← Category.assoc _ _ b, hι]
   exact h φ
 
 /-- On the `φ`-summand, `extensionByZeroStageToStalks X p U G V y` is the germ at `y` into the

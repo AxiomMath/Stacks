@@ -146,7 +146,6 @@ theorem nonempty_dottedArrow_of_isProper {𝒜 ℬ : AlgebraicStacks.{u, w} B S 
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     simp [c₀, back, Over.iteratedSliceBackward]
-    rfl
   have h₁ : (schemeFibredCategory B S hS D.whole).val.p.IsHomLift (𝟙 D.generic)
       (eqToHom hjobj.symm) := IsHomLift.eqToHom_domain_lift_id hjobj.symm rfl
   have hc : (schemeFibredCategory B S hS D.whole).val.p.IsHomLift (𝟙 D.generic) c.hom := by
@@ -190,8 +189,7 @@ theorem nonempty_dottedArrow_of_isProper {𝒜 ℬ : AlgebraicStacks.{u, w} B S 
     Over.isoMk (Over.isoMk (Iso.refl D.whole.left)
         (by simp [back, Over.iteratedSliceBackward, T₀])) (by
       apply Over.OverMorphism.ext
-      simp [back, Over.iteratedSliceBackward, T₀]
-      rfl)
+      simp [back, Over.iteratedSliceBackward, T₀])
   have he : (schemeFibredCategory B S hS D.whole).val.p.IsHomLift (𝟙 D.whole) e.hom := by
     change (Over.forget D.whole).IsHomLift (𝟙 D.whole) e.hom
     refine IsHomLift.of_fac' _ _ _ rfl ?_ ?_
@@ -199,7 +197,6 @@ theorem nonempty_dottedArrow_of_isProper {𝒜 ℬ : AlgebraicStacks.{u, w} B S 
     · apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       simp [e, T₀, back, Over.iteratedSliceBackward]
-      rfl
   have he' : ℬ.val.val.p.IsHomLift (𝟙 D.whole) (D.y.hom.toFunctor.map e.hom) :=
     Functor.isHomLift_map_of_comp_eq D.y.hom.w (𝟙 D.whole) e.hom
   have hqv : ℬ.val.val.p.IsHomLift (𝟙 D.whole) qiso.hom := qvert

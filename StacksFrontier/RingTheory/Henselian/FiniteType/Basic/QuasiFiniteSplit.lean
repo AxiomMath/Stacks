@@ -378,7 +378,7 @@ lemma complement_not_qf_of_mem
   intro 𝔭 _ hlo hqf
   set π : S →+* (S ⧸ Ideal.span {f}) := Ideal.Quotient.mk (Ideal.span {f}) with hπ
   set 𝔮 : Ideal S := Ideal.comap π 𝔭 with h𝔮
-  have h𝔮p : 𝔮.IsPrime := Ideal.comap_isPrime π 𝔭
+  have h𝔮p : 𝔮.IsPrime := Ideal.comap_isPrime 𝔭 π
   have heq : 𝔮 = Ideal.comap π 𝔭 := h𝔮
   -- f ∈ 𝔮 since π f = 0
   have hfmem : f ∈ 𝔮 := by

@@ -62,7 +62,7 @@ public lemma isClosedPointAwayFrom_comap_of_bijective (φ : A →+* B)
   · rintro ⟨havoid, hmax⟩
     refine ⟨fun hIq => havoid (Ideal.comap_mono hIq), fun P hP hqP hIP => ?_⟩
     exact Ideal.comap_injective_of_surjective φ hφ.2
-      (hmax (P.comap φ) (Ideal.comap_isPrime φ P) (Ideal.comap_mono hqP)
+      (hmax (P.comap φ) (Ideal.comap_isPrime P φ) (Ideal.comap_mono hqP)
         fun h => hIP ((hle I P).mp h))
   · rintro ⟨havoid, hmax⟩
     refine ⟨fun hIq => havoid ((hle I q).mp hIq), fun p hp hqp hIp => ?_⟩

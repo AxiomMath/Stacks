@@ -272,7 +272,6 @@ section HomModelComparison
 
 universe u
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The canonical Hom model respects maps of both chosen representatives. -/
 private theorem homModelIso_naturality
     {R : Type u} [CommRing R] {X X' Y Y' : DerivedCategory (ModuleCat.{u} R)}

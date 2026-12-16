@@ -323,12 +323,12 @@ def torsorRetractIncl : M ⟶ permModule m ι hY :=
         apply ULift.ext
         funext y i
         change bM.repr (ρ _ (v + w)) i = bM.repr (ρ _ v) i + bM.repr (ρ _ w) i
-        rw [map_add, map_add, Finsupp.add_apply]
+        rw [map_add, map_add, add_apply]
       map_smul' := fun c v => by
         apply ULift.ext
         funext y i
         change bM.repr (ρ _ (c • v)) i = c * bM.repr (ρ _ v) i
-        rw [map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul] }
+        rw [map_smul, map_smul, smul_apply, smul_eq_mul] }
     (fun g v => by
       apply ULift.ext
       funext y i
@@ -414,7 +414,7 @@ theorem torsorRetractIncl_comp_permAverage :
       abel
     rw [show (∑ a : K, bM.repr (ρ (Multiplicative.ofAdd (-torsorDiff τ htr y₀ (τ a y))) v) i) =
         bM.repr (∑ a : K, ρ (Multiplicative.ofAdd (-torsorDiff τ htr y₀ (τ a y))) v) i by
-      rw [map_sum, Finsupp.finsetSum_apply], h, hfix, map_zero, map_zero, Finsupp.zero_apply,
+      rw [map_sum, sum_apply], h, hfix, map_zero, map_zero, zero_apply,
       mul_zero]
 
 omit [Fintype ι] in

@@ -88,11 +88,12 @@ factorisation, and `stalkOverBaseIso` is what pins the two spellings against eac
 
 ## Implementation notes
 
-The three exactness facts for the two restrictions of scalars appearing in `stalkOverBase` are
-seated as `local instance`s, for the reason recorded in the implementation notes of
-`StacksFrontier.AlgebraicGeometry.Perfect.ScalarRestrictionStalk`: Mathlib's instances are not found
-once `StacksFrontier.Algebra.Homology.DerivedCategory.MapDerivedCategoryComparisons` is in the
-import closure, and naming them weakens nothing.
+The finite-limit and finite-colimit exactness facts for the two restrictions of scalars appearing
+in `stalkOverBase` are seated as `local instance`s, for the reason recorded in the implementation
+notes of `StacksFrontier.AlgebraicGeometry.Perfect.ScalarRestrictionStalk`: Mathlib's instances are
+not found once `StacksFrontier.Algebra.Homology.DerivedCategory.MapDerivedCategoryComparisons` is in
+the import closure, and naming them weakens nothing. Additivity is Mathlib's instance
+`ModuleCat.instAdditiveRestrictScalars`, which is stated for an arbitrary ring homomorphism.
 
 Everything is read at `CategoryTheory.HasDerivedCategory.standard`, as in
 `StacksFrontier.AlgebraicGeometry.Perfect.RelativeTorDimensionStalkBridge`, because that is the
@@ -142,19 +143,13 @@ public theorem ringStalkMap_eq_comp :
 /-! ### Exactness of a restriction of scalars, seated for an arbitrary ring homomorphism
 
 `StacksDraft.PseudoCoherence.restrictScalars_preservesFiniteLimits` and its finite-colimit
-companion are already instances, and `ModuleCat.restrictScalars` is additive on the nose. Instance
-search nonetheless fails to find them at the four ring homomorphisms used below, for the reason
-recorded in the implementation notes of
-`StacksFrontier.AlgebraicGeometry.Perfect.ScalarRestrictionStalk`. The three facts are therefore
+companion are already instances. Instance search nonetheless fails to find them at the four ring
+homomorphisms used below, for the reason recorded in the implementation notes of
+`StacksFrontier.AlgebraicGeometry.Perfect.ScalarRestrictionStalk`. The two facts are therefore
 re-seated here for a *variable* ring homomorphism at high priority, so that every spelling of the
-ring instances on the two stalk rings is covered by one instance each; nothing is weakened. -/
-
-/-- Restriction of scalars along any ring homomorphism is additive: on underlying abelian groups
-it does not move the morphism. -/
-local instance (priority := 10000) additive_restrictScalars_any
-    {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨fun {_ _} {_ _} => rfl⟩
+ring instances on the two stalk rings is covered by one instance each; nothing is weakened.
+Additivity is Mathlib's instance `ModuleCat.instAdditiveRestrictScalars`, which is already stated
+for an arbitrary ring homomorphism. -/
 
 /-- Restriction of scalars along any ring homomorphism preserves finite limits. -/
 local instance (priority := 10000) preservesFiniteLimits_restrictScalars_any

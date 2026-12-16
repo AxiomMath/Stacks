@@ -396,7 +396,6 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     simp [c₀, back, Over.iteratedSliceBackward]
-    rfl
   have h₁ : (schemeFibredCategory B S hS W).val.p.IsHomLift (𝟙 V) (eqToHom hjobj.symm) :=
     IsHomLift.eqToHom_domain_lift_id hjobj.symm rfl
   have hc : (schemeFibredCategory B S hS W).val.p.IsHomLift (𝟙 V) c.hom :=
@@ -426,8 +425,7 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
     Over.isoMk (Over.isoMk (Iso.refl W.left)
         (by simp [back, Over.iteratedSliceBackward, T₀])) (by
       apply Over.OverMorphism.ext
-      simp [back, Over.iteratedSliceBackward, T₀]
-      rfl)
+      simp [back, Over.iteratedSliceBackward, T₀])
   have he : (schemeFibredCategory B S hS W).val.p.IsHomLift (𝟙 W) e.hom := by
     change (Over.forget W).IsHomLift (𝟙 W) e.hom
     refine IsHomLift.of_fac' _ _ _ rfl ?_ ?_
@@ -438,7 +436,6 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
     · apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       simp [e, T₀, back, Over.iteratedSliceBackward]
-      rfl
   have hqv : 𝒴.val.val.p.IsHomLift (𝟙 W) qiso.hom := qvert
   have hqvinv : 𝒴.val.val.p.IsHomLift (𝟙 W) qiso.inv :=
     isHomLift_id_inv 𝒴.val.val.p qiso hqv

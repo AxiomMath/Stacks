@@ -132,8 +132,8 @@ theorem isSepRootAlong_of_isStrictHenselization {A R : Type u} [CommRing A] [IsL
   have ht : IsSeparable (maximalIdeal A).ResidueField t := Algebra.IsSeparable.isSeparable _ t
   have key := (isSepRootAlong_of_isSeparable ht).map (jI.comp hsh.residueFieldEquiv.toRingHom)
   have hval : (jI.comp hsh.residueFieldEquiv.toRingHom) t = e y := by
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, t,
-      RingEquiv.apply_symm_apply, jI, Ideal.ResidueField.lift_algebraMap]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, t, RingEquiv.apply_symm_apply, jI,
+      Ideal.ResidueField.lift_algebraMap]
   rw [hval] at key
   refine IsSepRootAlong.of_comp e' ?_
   convert key using 1
@@ -141,7 +141,7 @@ theorem isSepRootAlong_of_isStrictHenselization {A R : Type u} [CommRing A] [IsL
   obtain ⟨x, rfl⟩ := Ideal.algebraMap_residueField_surjective (maximalIdeal A) z
   have hc := congrArg (fun φ => φ (algebraMap A (maximalIdeal A).ResidueField x))
     hsh.residueFieldEquiv_comp
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at hc ⊢
+  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe] at hc ⊢
   rw [hc, Ideal.ResidueField.map_algebraMap, Ideal.ResidueField.lift_algebraMap]
   simp only [jI, Ideal.ResidueField.lift_algebraMap, ResidueField.lift_residue_apply,
     RingHom.comp_apply]
@@ -432,13 +432,6 @@ theorem etaleCohomologyRestrictionMap_eq_zero_of_eq {X Y : Scheme.{u}} {f g : Y 
 
 section Maps
 
-/-- A composite of local homomorphisms is local (with the instances passed explicitly, for
-composites whose middle ring is written in two defeq ways). -/
-theorem isLocalHom_comp_of {R S T : Type*} [Semiring R] [Semiring S] [Semiring T]
-    (g : S →+* T) (f : R →+* S) (hg : IsLocalHom g) (hf : IsLocalHom f) :
-    IsLocalHom (g.comp f) :=
-  ⟨fun x hx => hf.map_nonunit x (hg.map_nonunit (f x) hx)⟩
-
 /-- Rewriting the base of `IsSepRootAlong (ResidueField.lift f)`. -/
 theorem isSepRootAlong_lift_congr {R Ω : Type*} [CommRing R] [IsLocalRing R] [Field Ω]
     {f g : R →+* Ω} [IsLocalHom f] [IsLocalHom g] (h : f = g) {z : Ω}
@@ -533,9 +526,9 @@ theorem exists_centerLevelRho [IsLocalHom ε] (M : ProperModel B) :
   have h₄ := structureSheafStalkToGeometricField_isLocalHom (BigEtaleSite.containing M.Y) M.Y
     (BigEtaleSite.contains_containing M.Y) (geometricPointOf (v ≫ M.center V hV))
   have h₅ : IsLocalHom ((algebraMap a.val (S.R a)).comp (M.centerStalkToRangeMem V hV v hv)) :=
-    isLocalHom_comp_of _ _ h₁ h₃
+    @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _ h₁ h₃
   have h₆ : IsLocalHom (ε.comp (Ring.DirectLimit.of S.R (fun a b h => S.f a b h) a)) :=
-    isLocalHom_comp_of _ _ inferInstance h₂
+    @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _ inferInstance h₂
   exact exists_ringHom_comp_eq_of_isSepRootAlong
     (indEtale_etaleLocalRing (BigEtaleSite.containing M.Y) M.Y
       (BigEtaleSite.contains_containing M.Y) (geometricPointOf (v ≫ M.center V hV)))
@@ -576,9 +569,9 @@ theorem exists_centerLevelSigma [IsLocalHom ε] (M : ProperModel B)
     (algebraMap (M.Y.presheaf.stalk (M.centerImagePoint V hV v))
       (M.centerEtaleLocalRing V hV v)).comp
         (e.symm : a.val →+* M.Y.presheaf.stalk (M.centerImagePoint V hV v))
-  have h₆ : IsLocalHom ψ := isLocalHom_comp_of _ _ h₄ h₅
+  have h₆ : IsLocalHom ψ := @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _ h₄ h₅
   have h₇ : IsLocalHom (ε.comp (Ring.DirectLimit.of S.R (fun a b h => S.f a b h) a)) :=
-    isLocalHom_comp_of _ _ inferInstance h₂
+    @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _ inferInstance h₂
   have hcomm : (M.centerEtaleEval V hV v).comp ψ =
       (ε.comp (Ring.DirectLimit.of S.R (fun a b h => S.f a b h) a)).comp
         (algebraMap a.val (S.R a)) := by

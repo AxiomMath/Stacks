@@ -133,13 +133,12 @@ theorem awayZpowBasis_repr_eval₂ (hf : f ∈ 𝒜 1) (P : Polynomial (Away �
   have hpow : ∀ i : ℕ, (algebraMap S (Localization.Away f) f) ^ i =
       awayZpowBasis 𝒜 hf (i : ℤ) := fun i => by
     rw [awayZpowBasis_apply, coe_awayUnit_zpow_natCast, map_pow]
-  rw [Polynomial.eval₂_eq_sum_range, map_sum, Finsupp.finsetSum_apply]
+  rw [Polynomial.eval₂_eq_sum_range, map_sum, sum_apply]
   have hterm : ∀ i ∈ Finset.range (P.natDegree + 1),
       (awayZpowBasis 𝒜 hf).repr (algebraMap (Away 𝒜 f) (Localization.Away f) (P.coeff i) *
         (algebraMap S (Localization.Away f) f) ^ i) (n : ℤ) = if i = n then P.coeff n else 0 :=
     fun i _ => by
-      rw [hpow, ← Algebra.smul_def, map_smul, Module.Basis.repr_self, Finsupp.smul_apply,
-        Finsupp.single_apply]
+      rw [hpow, ← Algebra.smul_def, map_smul, smul_apply, Module.Basis.repr_self_apply]
       by_cases hin : i = n
       · subst hin; simp
       · rw [ite_eq_right (fun h => hin (by exact_mod_cast h)), ite_eq_right hin, smul_zero]

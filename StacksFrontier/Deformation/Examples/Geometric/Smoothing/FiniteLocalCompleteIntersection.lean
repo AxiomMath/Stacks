@@ -109,7 +109,7 @@ private noncomputable def piQuotientAlgEquiv {R : Type*} [CommRing R] {ι : Type
     intro x
     choose y hy using fun i => Ideal.Quotient.mk_surjective (x i)
     exact ⟨y, by ext i; simp [f, hy i]⟩
-  have hker : RingHom.ker f = Ideal.pi I := by
+  have hker : RingHom.ker (f : (∀ i, B i) →+* ∀ i, B i ⧸ I i) = Ideal.pi I := by
     ext x
     rw [RingHom.mem_ker]
     change f x = 0 ↔ ∀ i, x i ∈ I i
@@ -259,8 +259,7 @@ private theorem exists_finite_flat_smoothing_of_isGlobalCompleteIntersection
       by_contra hnot
       have hu : IsUnit x := IsLocalRing.notMem_maximalIdeal.mp hnot
       have huE : IsUnit (algebraMap (PowerSeries k) E x) := hu.map _
-      have hxE : algebraMap (PowerSeries k) E x ∈ IsLocalRing.maximalIdeal E := by
-        simpa [q] using hx
+      have hxE : algebraMap (PowerSeries k) E x ∈ IsLocalRing.maximalIdeal E := hx
       exact (IsLocalRing.notMem_maximalIdeal.mpr huE) hxE
     · intro x hx
       apply Ideal.mem_comap.mpr

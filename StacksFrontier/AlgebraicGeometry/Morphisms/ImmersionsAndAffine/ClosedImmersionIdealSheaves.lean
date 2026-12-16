@@ -2,6 +2,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import StacksCore.Tactic.StacksAttribute
 
 /-!
@@ -21,7 +22,7 @@ two subschemes over `X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.isClosedImmersion_inclusion`: the morphism of
+* Mathlib's `AlgebraicGeometry.instIsClosedImmersionInclusion`, tagged here: the morphism of
   subschemes induced by an inclusion of ideal sheaves is a closed immersion.
 * `AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subscheme_sup`: the subscheme cut out by
   `I ⊔ J` is the fibre product of the subschemes cut out by `I` and by `J` over the ambient
@@ -29,11 +30,10 @@ two subschemes over `X`.
 
 ## Implementation notes
 
-Mathlib's `AlgebraicGeometry.Scheme.IdealSheafData.inclusion` is defined by gluing, with no
-closed-immersion instance attached; the instance is obtained here from
-`AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion` and
-`AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι`, which factors it through the
-closed immersion `I.subschemeι`.
+That `AlgebraicGeometry.Scheme.IdealSheafData.inclusion` is a closed immersion is Mathlib's
+instance `AlgebraicGeometry.instIsClosedImmersionInclusion`, in
+`Mathlib.AlgebraicGeometry.Morphisms.Separated`, which factors the inclusion through the closed
+immersion `I.subschemeι`; the tags 0C4I and 0C4J are registered on it here.
 
 The cartesian square is stated with the two inclusions themselves rather than with an abstract
 isomorphism onto a chosen pullback, so no choice of limit cone is involved. Its universal
@@ -54,20 +54,16 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-/-- **Stacks Project, Tag 0C4I** and **Tag 0C4J.** An inclusion `I ≤ J` of quasi-coherent
-sheaves of ideals induces a closed immersion of the associated closed subschemes.
+/- **Stacks Project, Tag 0C4I** and **Tag 0C4J.** An inclusion `I ≤ J` of quasi-coherent
+sheaves of ideals induces a closed immersion of the associated closed subschemes: Mathlib's
+instance `AlgebraicGeometry.instIsClosedImmersionInclusion`.
 
 Applied to `I ≤ I ⊔ J` and `J ≤ I ⊔ J` this gives the closed immersions of the scheme theoretic
 intersection into either of the two subschemes, and applied to `I ⊓ J ≤ I` and `I ⊓ J ≤ J` it
 gives the closed immersions of either subscheme into their scheme theoretic union. -/
-@[stacks 0C4I "closed immersions into the two factors",
-  stacks 0C4J "union_closed_immersions"]
-instance isClosedImmersion_inclusion {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I ≤ J) :
-    IsClosedImmersion (inclusion h) := by
-  have : IsClosedImmersion (inclusion h ≫ I.subschemeι) := by
-    rw [inclusion_subschemeι]
-    infer_instance
-  exact IsClosedImmersion.of_comp_isClosedImmersion _ I.subschemeι
+add_to_stacks 0C4I "closed immersions into the two factors"
+  AlgebraicGeometry.instIsClosedImmersionInclusion
+add_to_stacks 0C4J "union_closed_immersions" AlgebraicGeometry.instIsClosedImmersionInclusion
 
 /-- The subscheme cut out by the sum of two ideal sheaves is the fibre product of the
 corresponding closed subschemes over the ambient scheme. -/

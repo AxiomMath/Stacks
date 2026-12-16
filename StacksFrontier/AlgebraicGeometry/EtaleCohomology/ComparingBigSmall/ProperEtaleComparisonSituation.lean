@@ -76,12 +76,6 @@ section Projection
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
-/-- The forgetful functor from abelian groups to types preserves filtered colimits of size
-`u + 1`. -/
-local instance : PreservesFilteredColimitsOfSize.{u + 1, u + 1}
-    (forget AddCommGrpCat.{u + 1}) :=
-  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1} _
-
 /-- The full inclusion of the small étale site into the big étale slice is continuous for every
 topology on the slice equal to the slice topology. -/
 public theorem smallEtaleInclusion_isContinuous_of_eq

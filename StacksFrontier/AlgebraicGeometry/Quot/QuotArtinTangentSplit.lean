@@ -334,8 +334,8 @@ theorem siteΓ_sqArrow_of_sqResidue_eq_zero (V : FGModuleCat.{u} k)
   rw [D.siteΓ_sqArrow ι toS hk V]
   have : y.fst = 0 := by
     have h := ha
-    simp only [sqResidue, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] at h
+    simp only [sqResidue, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+      RingEquiv.symm_apply_apply] at h
     exact h
   rw [this, map_zero]
 

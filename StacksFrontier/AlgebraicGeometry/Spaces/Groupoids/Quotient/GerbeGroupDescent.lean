@@ -143,7 +143,7 @@ private theorem actionRestrictionOuterComparisonIso_inv_source
   rw [Iso.inv_comp_eq]
   dsimp only [actionRestrictionOuterComparisonIso, Iso.trans_hom, asIso_hom]
   simp only [Category.assoc]
-  erw [pullback.lift_snd_assoc]
+  rw [pullback.lift_snd_assoc]
   simp only [Category.assoc, overPullbackLeftIso_hom_snd]
   rw [← Category.assoc, overPullbackLeftIso_hom_snd]
 
@@ -160,7 +160,7 @@ private theorem actionRestrictionOuterComparisonIso_inv_target
   rw [Iso.inv_comp_eq]
   dsimp only [actionRestrictionOuterComparisonIso, Iso.trans_hom, asIso_hom]
   simp only [Category.assoc]
-  erw [pullback.lift_fst_assoc]
+  rw [pullback.lift_fst_assoc]
   simp only [Category.assoc, overPullbackLeftIso_hom_fst]
   rw [← Category.assoc, overPullbackLeftIso_hom_fst]
 

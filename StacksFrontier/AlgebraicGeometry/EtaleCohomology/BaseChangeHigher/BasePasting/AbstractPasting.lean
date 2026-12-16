@@ -318,7 +318,7 @@ public theorem exactDerivedCompIso_hom_app_qh_assoc {X : DerivedCategory.Plus E}
         H.rightDerivedFunctorPlusUnith.app (G.mapHomotopyCategoryPlus.obj M) ≫
         H.rightDerivedFunctorPlus.map (G.rightDerivedFunctorPlusUnith.app M) ≫ f := by
   rw [exactDerivedCompIso_hom_app_qh]
-  erw [Category.assoc]
+  rw [Category.assoc]
   exact congrArg _ (iteratedUnit_comp G H M f)
 
 /-- `unit_eq_comp_exactDerivedCompIso_inv` with the iterated unit written out. -/
@@ -497,7 +497,7 @@ public theorem pasteTail (K : HomotopyCategory.Plus A) :
         F''.rightDerivedFunctorPlus.map
           (H'.rightDerivedFunctorPlusUnith.app (G'.mapHomotopyCategoryPlus.obj K)) :=
     by
-    erw [secondStep F' F'' G' H H' τ₂ K]
+    rw [secondStep F' F'' G' H H' τ₂ K]
     exact unit_comp_exactUnitIso_inv_assoc H _ _
   have h₄ : F''.rightDerivedFunctorPlus.map
         (H'.rightDerivedFunctorPlusUnith.app (G'.mapHomotopyCategoryPlus.obj K)) ≫

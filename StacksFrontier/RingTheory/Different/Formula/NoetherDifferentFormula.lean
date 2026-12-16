@@ -241,7 +241,8 @@ theorem exists_linearEquiv_diagonalAnnihilator_lmul'_eq_det :
     (diagonalSequence A n h f) gij
     (Ideal.Quotient.mkₐ A (Ideal.span (Set.range (localizedRelations A n h f))))
     (localizedRelations_isKoszulRegular A n h f)
-    Ideal.Quotient.mk_surjective Ideal.mk_ker (diagonalSequence_isKoszulRegular A n h f)
+    Ideal.Quotient.mk_surjective (Ideal.Quotient.mkₐ_ker A _)
+    (diagonalSequence_isKoszulRegular A n h f)
     (span_range_diagonalSequence_eq_ker_multiplicationMap A n h f).symm
     hcoeff
   have hgen := (he 1).trans (one_smul _ _)
@@ -283,14 +284,15 @@ theorem noetherDifferent_localizedCompleteIntersection :
     (diagonalSequence A n h f) gij
     (Ideal.Quotient.mkₐ A (Ideal.span (Set.range (localizedRelations A n h f))))
     (localizedRelations_isKoszulRegular A n h f)
-    Ideal.Quotient.mk_surjective Ideal.mk_ker (diagonalSequence_isKoszulRegular A n h f)
+    Ideal.Quotient.mk_surjective (Ideal.Quotient.mkₐ_ker A _)
+    (diagonalSequence_isKoszulRegular A n h f)
     (span_range_diagonalSequence_eq_ker_multiplicationMap A n h f).symm hcoeff
   change Ideal.map (Algebra.TensorProduct.lmul' A).toRingHom
       (diagonalAnnihilator A (localizedCompleteIntersection A n h f)) = _
   change Ideal.map (Algebra.TensorProduct.lmul' A).toRingHom
-      (RingHom.ker (Algebra.TensorProduct.lmul' A :
+      (RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.lmul' A :
         localizedCompleteIntersection A n h f ⊗[A] localizedCompleteIntersection A n h f →ₐ[A]
-          localizedCompleteIntersection A n h f).toRingHom).annihilator = _
+          localizedCompleteIntersection A n h f))).annihilator = _
   rw [hann, Ideal.map_span]
   rw [Set.image_singleton]
   exact congrArg (fun z => Ideal.span {z}) (lmul'_map_det_eq_det_pderiv A n h f gij hdiag)

@@ -114,13 +114,6 @@ theorem hom_inv_app_apply (e : F1 ≅ F2) (X : C) (y : F2.obj X) :
     e.hom.app X (e.inv.app X y) = y := by
   simp
 
-/-- The equivalence `CategoryTheory.Functor.Elements.equivalenceOfIso` of categories of elements
-commutes with the projections to `C` on the nose. -/
-theorem elementsEquivOfIso_functor_comp_pi (e : F1 ≅ F2) :
-    (Functor.Elements.equivalenceOfIso e).functor ⋙ Functor.Elements.π F2 =
-      Functor.Elements.π F1 :=
-  rfl
-
 end Elements
 
 /-! ### Transporting a point along an isomorphism of its fibre -/

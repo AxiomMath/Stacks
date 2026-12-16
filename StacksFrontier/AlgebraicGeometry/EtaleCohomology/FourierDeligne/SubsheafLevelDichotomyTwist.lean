@@ -93,7 +93,7 @@ section Sheaf
 
 attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImageSheafPullbackMonoidal hasSheafify_etaleModules_fourierKernel
-  moduleCat_hasLimitsOfSize etaleModuleInverseImage_preservesFiniteLimits
+  ModuleCat.hasLimitsOfSize etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable {Λ : Type} [CommRing Λ]

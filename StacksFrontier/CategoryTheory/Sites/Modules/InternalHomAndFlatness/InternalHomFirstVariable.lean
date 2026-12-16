@@ -131,10 +131,6 @@ private theorem siteInternalHomFirstFunctor_preservesZeroMorphisms
 
 section LeftExact
 
-/-- The site is essentially small in the universe `max u v`. -/
-local instance essentiallySmall_of_module_universe : EssentiallySmall.{max u v} C :=
-  essentiallySmallSelf.{max u v, v, u} C
-
 /-- Abelian presheaves on the site with values in `AddCommGrpCat.{max u v}` can be
 sheafified. -/
 local instance hasSheafify_addCommGrpCat : HasSheafify J AddCommGrpCat.{max u v} :=

@@ -131,6 +131,8 @@ private theorem functionField_algEquiv_of_birationalOver
     ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
       ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
   intro hbir
+  have := ‹IsVariety k sX›.toIsIntegral
+  have := ‹IsVariety k sY›.toIsIntegral
   obtain ⟨h, e, he⟩ := residueFieldIso_of_birationalOver sX sY hbir
   let eX := (Stacks.Chow.rationalFunctionsEquivResidueField X).val
   let eY := (Stacks.Chow.rationalFunctionsEquivResidueField Y).val
@@ -177,6 +179,8 @@ private theorem birationalOver_of_functionField_algEquiv
     ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
       ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
   rintro ⟨e⟩
+  have := ‹IsVariety k sX›.toIsIntegral
+  have := ‹IsVariety k sY›.toIsIntegral
   let eX := (Stacks.Chow.rationalFunctionsEquivResidueField X).val
   let eY := (Stacks.Chow.rationalFunctionsEquivResidueField Y).val
   let eR := eX.symm.trans (e.toRingEquiv.trans eY)
@@ -282,6 +286,8 @@ public theorem birationalOver_tfae_functionField
       ∃ (U : X.Opens), (U : Set X).Nonempty ∧
         ∃ f : U.toScheme ⟶ Y,
           IsBirational f ∧ f ≫ sY = U.ι ≫ sX] := by
+  have := ‹IsVariety k sX›.toIsIntegral
+  have := ‹IsVariety k sY›.toIsIntegral
   tfae_have 1 ↔ 3 :=
     birationalOver_iff_exists_nonempty_open_iso sX sY
   tfae_have 3 → 4 := by

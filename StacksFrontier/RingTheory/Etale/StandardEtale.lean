@@ -68,7 +68,7 @@ in [Stacks, Tag 00UC].
 
 * `Algebra.exists_isStandardEtale_of_exists_etale`: if `R → S_{g₀}` is étale for some `g₀ ∉ q`,
   then `R → S_g` is standard étale for some `g ∉ q`.
-* `standardEtalePair_isEtale`: a standard étale ring map is étale.
+* Mathlib's `StandardEtalePair.instEtaleRing`, tagged here: a standard étale ring map is étale.
 * `standardEtalePair_baseChange_iso` and `standardEtalePair_baseChange_isStandardEtale`: the base
   change of `R[x]_g/(f)` along `R → T` is `T[x]_{g'}/(f')`, hence standard étale over `T`.
 * `standardEtalePair_localizationAway`: a principal localization of a standard étale algebra is
@@ -234,12 +234,11 @@ example {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] : Prop :=
 
 /-! ### Standard étale implies étale -/
 
-/-- For an explicit standard étale pair `(f, g)` over `R`, the canonical map
-`R → R[x]_g/(f)` is étale. -/
-@[stacks 00UC "(1)", ega "IV 18.4.3" "(F)", sga "1 I 7.3" "partial", sga "1 I 7.4" "partial"]
-theorem standardEtalePair_isEtale {R : Type*} [CommRing R] (P : StandardEtalePair R) :
-    Algebra.Etale R P.Ring :=
-  StandardEtalePair.instEtaleRing P
+-- For an explicit standard étale pair `(f, g)` over `R`, the canonical map `R → R[x]_g/(f)` is
+-- étale: Mathlib's instance `StandardEtalePair.instEtaleRing`, on which EGA IV (18.4.3) ("(F)")
+-- and SGA 1 I 7.3 and 7.4 (both "partial") are registered in
+-- `StacksFrontier.EgaSgaIndex.EGAIV.HenselianDivisors` and `StacksFrontier.EgaSgaIndex.SGA1`.
+add_to_stacks 00UC "(1)" StandardEtalePair.instEtaleRing
 
 /-! ### Base change of standard étale is standard étale -/
 

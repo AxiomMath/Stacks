@@ -141,7 +141,7 @@ theorem jacobianDet_univPoly_ne_zero [NeZero d] :
     rw [univPolyRingEquiv, MvPolynomial.mapEquiv_apply, map_jacobianDet]
     congr 1
     exact funext (univPolyRingEquiv_univPoly n d)
-  have hmem := Ideal.mem_map_of_mem (univPolyRingEquiv.{u} n d) h
+  have hmem := (Ideal.apply_mem_of_equiv_iff (f := univPolyRingEquiv.{u} n d)).mpr h
   rw [map_univPolyRingEquiv_span, heq] at hmem
   exact universalJacobian_ne_zero n d (Ideal.Quotient.eq_zero_iff_mem.mpr hmem)
 

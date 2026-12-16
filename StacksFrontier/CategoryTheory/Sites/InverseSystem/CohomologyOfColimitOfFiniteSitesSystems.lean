@@ -627,7 +627,6 @@ end ColimitPullbacks
 
 section CoveringProducts
 
-attribute [local implicit_reducible] CategoryTheory.extendFan
 
 end CoveringProducts
 

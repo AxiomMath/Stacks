@@ -388,7 +388,7 @@ private lemma semilinear_mem_power (σ : R →+* S) (I : Ideal R) (J : Ideal S)
     refine Submodule.smul_mem_smul ?_ Submodule.mem_top
     have hh := Ideal.mem_map_of_mem σ ha
     rw [Ideal.map_pow] at hh
-    exact (pow_le_pow_left' hIJ n) hh
+    exact (pow_le_pow_left hIJ n) hh
   · intro x y hx hy
     rw [map_add]
     exact Submodule.add_mem _ hx hy

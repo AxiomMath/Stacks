@@ -66,6 +66,7 @@ morphism is an isomorphism.  The underlying space is irreducible of dimension `0
 so the identity section is a surjective closed immersion into a reduced scheme. -/
 theorem isIso_hom_of_topologicalKrullDim_eq_zero [AlgebraicGeometry.IsAbelianVariety k A]
     (h : topologicalKrullDim A.left = 0) : IsIso A.hom := by
+  have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
   have hsub : Subsingleton A.left := ⟨fun x y =>
     (Stacks.Topology.Dimension.eq_of_specializes_of_topologicalKrullDim_le_zero h.le
       (genericPoint_specializes x)).symm.trans
@@ -94,6 +95,7 @@ theorem etale_torsion_iff (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpO
     by_cases hpos : 0 < topologicalKrullDim A.left
     · right
       let s : Spec (.of k) := IsLocalRing.closedPoint k
+      have := ‹AlgebraicGeometry.IsAbelianVariety k A›.toIsProperVariety.toIsVariety.toIsIntegral
       refine (unramifiedAt_zpow_id_identity_iff_isUnit k A hpos s n).mp ?_
       rw [← torsionι_left_unit_apply A n s,
         unramifiedAt_iff_of_isPullback (isPullback_torsion_left A n)]

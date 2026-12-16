@@ -227,7 +227,6 @@ lemma isEssentiallyConstantWith_of_comp_final (M : I ⥤ A) (G : J ⥤ I) [G.Fin
             r ≫ M.map (G.map σ) := (Category.assoc _ _ _).symm
       _ = (Functor.Final.extendCocone.obj s).ι.app d ≫ r ≫ M.map (G.map σ) := by
           rw [hι]
-          rfl
 
 /-- **The criterion of Tag 05PY(4)**, in the colimit-free form that holds at an index category of
 arbitrary size. Let `M : I ⥤ A` be a diagram indexed by a filtered category, `X` an object of `A`,

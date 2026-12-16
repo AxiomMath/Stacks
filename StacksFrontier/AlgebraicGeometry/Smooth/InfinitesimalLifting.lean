@@ -1011,7 +1011,7 @@ theorem phiAlg_ker_sq :
   calc (RingHom.ker (phiMap R A P f hf m o)) ^ 2
       ≤ (Ideal.map (Ideal.Quotient.mk (Kideal R A P f hf m o))
           (TrivSqZeroExt.kerIdeal (Pbar R A P f m) (IsLocalRing.ResidueField A))) ^ 2 :=
-        pow_le_pow_left' hle 2
+        pow_le_pow_left hle 2
     _ = Ideal.map (Ideal.Quotient.mk (Kideal R A P f hf m o))
           ((TrivSqZeroExt.kerIdeal (Pbar R A P f m) (IsLocalRing.ResidueField A)) ^ 2) :=
         (Ideal.map_pow _ _ 2).symm

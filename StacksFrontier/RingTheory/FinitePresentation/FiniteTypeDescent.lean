@@ -335,10 +335,11 @@ public theorem MvPolynomial.ker_restriction_eq_comap_ker
     {σ : Type*} (presentation : MvPolynomial σ A →ₐ[A] T)
     (restriction : MvPolynomial σ A₀ →ₐ[A₀] T)
     (hrestriction : ∀ f, restriction f = presentation (MvPolynomial.map (algebraMap A₀ A) f)) :
-    RingHom.ker restriction =
-      (RingHom.ker presentation).comap (MvPolynomial.map (algebraMap A₀ A)) := by
+    RingHom.ker (restriction : MvPolynomial σ A₀ →+* T) =
+      (RingHom.ker (presentation : MvPolynomial σ A →+* T)).comap
+        (MvPolynomial.map (algebraMap A₀ A)) := by
   ext f
-  simp only [RingHom.mem_ker, Ideal.mem_comap, hrestriction]
+  simp only [RingHom.mem_ker, Ideal.mem_comap, RingHom.coe_coe, hrestriction]
 
 /-- **The two fibres agree, in terms of the descended subalgebra.** Let `A[X] ↠ T` be a
 presentation and let `A₀ ⊆ A` be a subalgebra for which the descent identity of
@@ -352,10 +353,11 @@ public noncomputable def MvPolynomial.tensorRangeAlgEquiv
     (hsurjective : Function.Surjective presentation)
     (restriction : MvPolynomial σ A₀ →ₐ[A₀] T)
     (hrestriction : ∀ f, restriction f = presentation (MvPolynomial.map (algebraMap A₀ A) f))
-    (hdescent : ((RingHom.ker presentation).comap
+    (hdescent : ((RingHom.ker (presentation : MvPolynomial σ A →+* T)).comap
         (MvPolynomial.map (algebraMap A₀ A))).map
           ((MvPolynomial.map (algebraMap A L)).comp (MvPolynomial.map (algebraMap A₀ A)))
-        = (RingHom.ker presentation).map (MvPolynomial.map (algebraMap A L))) :
+        = (RingHom.ker (presentation : MvPolynomial σ A →+* T)).map
+          (MvPolynomial.map (algebraMap A L))) :
     L ⊗[A₀] restriction.range ≃ₐ[L] L ⊗[A] T :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl (R := L))
       (Ideal.quotientKerAlgEquivOfSurjective restriction.rangeRestrict_surjective).symm).trans
@@ -378,10 +380,11 @@ public theorem MvPolynomial.tensorRangeAlgEquiv_tmul
     (hsurjective : Function.Surjective presentation)
     (restriction : MvPolynomial σ A₀ →ₐ[A₀] T)
     (hrestriction : ∀ f, restriction f = presentation (MvPolynomial.map (algebraMap A₀ A) f))
-    (hdescent : ((RingHom.ker presentation).comap
+    (hdescent : ((RingHom.ker (presentation : MvPolynomial σ A →+* T)).comap
         (MvPolynomial.map (algebraMap A₀ A))).map
           ((MvPolynomial.map (algebraMap A L)).comp (MvPolynomial.map (algebraMap A₀ A)))
-        = (RingHom.ker presentation).map (MvPolynomial.map (algebraMap A L)))
+        = (RingHom.ker (presentation : MvPolynomial σ A →+* T)).map
+          (MvPolynomial.map (algebraMap A L)))
     (c : L) (x : restriction.range) :
     MvPolynomial.tensorRangeAlgEquiv presentation hsurjective restriction hrestriction hdescent
         (c ⊗ₜ[A₀] x) = c ⊗ₜ[A] (x : T) := by

@@ -74,7 +74,8 @@ theorem irrelevant_le_map_of_graded_comp_eq_id {R S σ τ : Type u} [CommRing R]
     change (f.comp g) x = x
     rw [hfg]; rfl
   rw [← hxy]
-  exact Ideal.mem_map_of_mem f (HomogeneousIdeal.mem_irrelevant_of_mem _ hk (g.map_mem hx))
+  exact (Submodule.mem_toAddSubmonoid _ _).mpr <| Ideal.mem_map_of_mem (f : R →+* S) <|
+    HomogeneousIdeal.mem_iff.mpr (HomogeneousIdeal.mem_irrelevant_of_mem _ hk (g.map_mem hx))
 
 /-- The irrelevant ideal of the polynomial ring is reached by the comparison. -/
 theorem irrelevant_le_map_freeSituationGradedInv (U : X.Opens) :

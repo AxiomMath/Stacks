@@ -47,7 +47,6 @@ local notation "𝕎" => WittVector p
 
 variable {ι : Type*}
 
-omit hp in
 /-- **Čech `H⁰` for Witt vectors.** If every element of `Ω` lying in all the subrings `A i`
 lies in `A`, then every Witt vector over `Ω` whose coefficients lie in all the `A i` has its
 coefficients in `A`. -/

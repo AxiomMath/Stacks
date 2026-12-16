@@ -61,8 +61,8 @@ of its kernel. -/
 public theorem Algebra.ker_map_id_of_flat {D C N P : Type*} [CommRing D] [CommRing C]
     [CommRing N] [CommRing P] [Algebra D C] [Algebra D N] [Algebra D P] [Module.Flat D C]
     (f : N →ₐ[D] P) :
-    RingHom.ker (Algebra.TensorProduct.map (AlgHom.id D C) f) =
-      (RingHom.ker f).map (Algebra.TensorProduct.includeRight : N →ₐ[D] C ⊗[D] N) := by
+    RingHom.ker (Algebra.TensorProduct.map (AlgHom.id D C) f : C ⊗[D] N →+* C ⊗[D] P) =
+      (RingHom.ker (f : N →+* P)).map Algebra.TensorProduct.includeRightRingHom := by
   rw [← Submodule.restrictScalars_inj D]
   change LinearMap.ker
     (TensorProduct.AlgebraTensorModule.lTensor D C f.toLinearMap) = _

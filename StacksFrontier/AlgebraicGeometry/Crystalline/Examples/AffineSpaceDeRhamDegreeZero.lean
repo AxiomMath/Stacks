@@ -223,9 +223,6 @@ public theorem eq_algebraMap_of_pderiv_eq_zero {a : T.D} (h : ∀ k, T.pderiv k 
         if m = 0 then T.monomialCoeff 0 a else 0 := by
     intro m
     rw [T.algebraMap_eq_algebraMap_C, T.monomialCoeff_algebraMap, MvPolynomial.coeff_C]
-    by_cases hm : m = 0
-    · rw [ite_eq_left hm, ite_eq_left (by rw [hm])]
-    · rw [ite_eq_right hm, ite_eq_right (by simpa [eq_comm] using hm)]
   have hvanish : ∀ m : Fin T.r →₀ ℕ, m ≠ 0 → T.monomialCoeff m a = 0 := by
     intro m hm
     obtain ⟨k, hk⟩ : ∃ k, m k ≠ 0 := by
@@ -237,7 +234,7 @@ public theorem eq_algebraMap_of_pderiv_eq_zero {a : T.D} (h : ∀ k, T.pderiv k 
       refine Finsupp.ext fun j ↦ ?_
       by_cases hj : j = k
       · subst hj
-        simp only [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
+        simp only [add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
         omega
       · simp [hj]
     have hzero : T.monomialCoeff m' (T.pderiv k a) = 0 := by rw [h k, map_zero]

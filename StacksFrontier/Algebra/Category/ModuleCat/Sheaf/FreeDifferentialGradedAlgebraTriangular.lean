@@ -141,7 +141,7 @@ theorem isPresBelow_algOf {k : I} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮 n U)
   rw [algOf, Finsupp.mem_support_iff, Finsupp.single_apply] at hw'
   by_cases h : w = w'
   · exact h ▸ hw
-  · exact absurd (ite_eq_right h) hw'
+  · exact absurd (ite_eq_right (Ne.symm h)) hw'
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The restriction along `f` of a presentation element below `k` is below `k`. -/
@@ -157,15 +157,15 @@ theorem IsPresBelow.algRestrict {k : I} {n : ℤ} {U V : Cᵒᵖ} (f : U ⟶ V)
     | single_add w r b hw hr ih =>
       intro hb
       have hw' : WordBelow k w.val := hb w (by
-        rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_eq_same,
+        rw [Finsupp.mem_support_iff, add_apply, Finsupp.single_eq_same,
           Finsupp.notMem_support_iff.mp hw, add_zero]
         exact hr)
       have hb' : IsPresBelow 𝒮 k b := by
         intro w' hw''
         refine hb w' ?_
-        rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_apply]
+        rw [Finsupp.mem_support_iff, add_apply, Finsupp.single_apply]
         have hne : w ≠ w' := fun h => hw (h ▸ hw'')
-        rw [ite_eq_right hne, zero_add]
+        rw [ite_eq_right hne.symm, zero_add]
         exact Finsupp.mem_support_iff.mp hw''
       rw [map_add]
       refine IsPresBelow.add ?_ (ih hb')

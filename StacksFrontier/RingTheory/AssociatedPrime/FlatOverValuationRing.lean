@@ -286,7 +286,7 @@ theorem maximalIdeal_mem_associatedPrimes_quotient {q : Ideal B} [q.IsPrime]
       exact (Ideal.radical_mono h1).trans
         (le_of_eq (Ideal.IsPrime.radical (Ideal.comap_isPrime _ _)))
     exact hcon <| ((maximalIdeal.isMaximal B).eq_of_le
-      (Ideal.comap_isPrime (Ideal.Quotient.mk (baseIdeal A B)) p).ne_top h2) ▸ hpull p hp
+      (Ideal.comap_isPrime p (Ideal.Quotient.mk (baseIdeal A B))).ne_top h2) ▸ hpull p hp
   -- Prime avoidance: the associated primes of the fibre are finitely many, so `q` has an
   -- element acting as a nonzerodivisor on the fibre.
   have hfin := associatedPrimes.finite (B ⧸ baseIdeal A B)

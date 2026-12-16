@@ -235,9 +235,9 @@ public theorem chartClassify_comp_nodalParam :
       (algebraMap R (nodalChartRing R h)).comp (Polynomial.eval₂RingHom c h) := by
   refine Polynomial.ringHom_ext (fun r => ?_) ?_
   · change chartClassify c h ((nodalParam R₀) (Polynomial.C r)) = _
-    simp [nodalParam, Ideal.Quotient.mkₐ_eq_mk]
+    simp [nodalParam]
   · change chartClassify c h ((nodalParam R₀) Polynomial.X) = _
-    simp [nodalParam, Ideal.Quotient.mkₐ_eq_mk]
+    simp [nodalParam]
 
 /-! ### The nodal chart is the base change of the standard family -/
 

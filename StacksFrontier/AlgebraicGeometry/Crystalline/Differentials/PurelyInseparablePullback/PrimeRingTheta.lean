@@ -204,7 +204,7 @@ public theorem primeRetraction_comp [Nontrivial (XiAlg B)] (hp : p ≠ 0) :
     rw [basisZXi_zero]
     exact Algebra.algebraMap_eq_smul_one b
   rw [LinearMap.comp_apply, h1, primeRetraction, Module.Basis.coord_apply, map_smul,
-    Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul,
+    Module.Basis.repr_self, smul_apply, Finsupp.single_eq_same, smul_eq_mul,
     mul_one, LinearMap.id_apply]
 
 /-- **Assumption (07Q4) of Lemma 07Q7 for the extension of Tag 07N1.** The map

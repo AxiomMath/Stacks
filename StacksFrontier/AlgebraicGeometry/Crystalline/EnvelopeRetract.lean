@@ -954,28 +954,12 @@ private theorem isDPMorphism_levelDescend (e : ℕ)
   rw [hcomp]
   exact ht
 
-/-- Two elements of a `p`-adic completion whose evaluations agree at every level are equal. -/
-private theorem adicCompletion_ext_evalₐ {R : Type u} [CommRing R] (J : Ideal R)
-    {x y : AdicCompletion J R}
-    (h : ∀ n, AdicCompletion.evalₐ J n x = AdicCompletion.evalₐ J n y) : x = y := by
-  refine AdicCompletion.ext fun n ↦ ?_
-  have hEq : (J ^ n • (⊤ : Submodule R R) : Ideal R) = J ^ n := by
-    ext z
-    simp
-  have hinj : Function.Injective (Ideal.Quotient.factor (le_of_eq hEq)) := by
-    simpa [RingHom.injective_iff_ker_eq_bot, Ideal.Quotient.factor_ker] using
-      Ideal.map_mk_eq_bot_of_le (le_of_eq hEq.symm)
-  refine hinj ?_
-  change (Ideal.Quotient.factor (le_of_eq hEq)) (AdicCompletion.eval J R n x) =
-    (Ideal.Quotient.factor (le_of_eq hEq)) (AdicCompletion.eval J R n y)
-  simpa [← AdicCompletion.factor_eval_eq_evalₐ] using h n
-
 /-- Two elements of a `p`-adic completion whose evaluations agree at every level from some `N` on
 are equal. -/
 private theorem adicCompletion_ext_evalₐ_of_le {R : Type u} [CommRing R] (J : Ideal R)
     {x y : AdicCompletion J R} (N : ℕ)
     (h : ∀ e, N ≤ e → AdicCompletion.evalₐ J e x = AdicCompletion.evalₐ J e y) : x = y :=
-  adicCompletion_ext_evalₐ J fun n ↦ by
+  AdicCompletion.ext_evalₐ fun n ↦ by
     rw [← AdicCompletion.factorPow_evalₐ J (le_max_right N n) x,
       ← AdicCompletion.factorPow_evalₐ J (le_max_right N n) y, h _ (le_max_left _ _)]
 

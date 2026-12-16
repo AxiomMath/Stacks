@@ -247,7 +247,7 @@ theorem coeff_mem_pow_succ_of_mem_pow
   have hcoord : coordProj I b k u = 0 := ker_mulPow_le_ker_coordProj I b hTor k u hmulmem
   intro α
   have hval : coordProj I b k u α = Ideal.Quotient.mk (I ^ (k + 1)) (f α) := by
-    rw [hu, map_finsuppSum, Finsupp.sum, Finsupp.finsetSum_apply]
+    rw [hu, map_finsuppSum, Finsupp.sum, sum_apply]
     rw [Finset.sum_eq_single α]
     · rw [coordProj_tmul]
       have hrep : b.repr (reduction I (x α)) = Finsupp.single α 1 := by
@@ -264,7 +264,7 @@ theorem coeff_mem_pow_succ_of_mem_pow
       have hz : fI α = 0 := h
       rw [coordProj_tmul, hz, map_zero, LinearMap.zero_apply]
   have hz : Ideal.Quotient.mk (I ^ (k + 1)) (f α) = 0 := by
-    rw [← hval, hcoord, Finsupp.zero_apply]
+    rw [← hval, hcoord, zero_apply]
   rwa [Ideal.Quotient.eq_zero_iff_mem] at hz
 
 /-- Reducing the coefficients of a relation modulo `J` commutes with passing to `M / J • ⊤`. -/
@@ -359,7 +359,7 @@ theorem linearIndependent_reduction_succ
   have hfin := coeff_mem_pow_succ_of_mem_pow x I b hb hTor k f hf hmem1
   -- conclude c = 0
   refine Finsupp.ext fun α => ?_
-  rw [Finsupp.zero_apply, ← hfc α, Ideal.Quotient.eq_zero_iff_mem]
+  rw [zero_apply, ← hfc α, Ideal.Quotient.eq_zero_iff_mem]
   exact hfin α
 
 /-- **(Free_k, linear-independence half — the genuine remaining core of Stacks 051H.)**

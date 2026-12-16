@@ -146,6 +146,7 @@ theorem spanFinrank_ker_comp_stalkMap_diagonal_le [PerfectField k] {X : Scheme.{
     (pullback f f : Scheme.{u}) (pullback.fst f f ≫ f) (pullback.diagonal f x)
   have hXform := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X
     (pullback.diagonal f ≫ (pullback.fst f f ≫ f)) x
+  have := ‹IsVariety k f›.toIsIntegral
   have hXn : topologicalKrullDimAt X x = (n : WithBot ℕ∞) := by
     rw [← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X
       (pullback.diagonal f ≫ (pullback.fst f f ≫ f)) x, hdim]
@@ -218,8 +219,8 @@ theorem add_topologicalKrullDim_le_add_topologicalKrullDim_of_irreducibleCompone
   set iW : J.subscheme ⟶ X := J.subschemeι with hiW
   set fV : I.subscheme ⟶ Spec (.of k) := iV ≫ f with hfV
   set fW : J.subscheme ⟶ Spec (.of k) := iW ≫ f with hfW
-  have hVvar : IsVariety k fV := ⟨⟩
-  have hWvar : IsVariety k fW := ⟨⟩
+  have hVvar : IsVariety k fV := ⟨inferInstance⟩
+  have hWvar : IsVariety k fW := ⟨inferInstance⟩
   set g : (pullback fV fW : Scheme.{u}) ⟶ (pullback f f : Scheme.{u}) :=
     pullback.map fV fW f f iV iW (𝟙 _) (Category.comp_id _) (Category.comp_id _) with hg
   -- the scheme-theoretic intersection, as the base change of the diagonal
@@ -259,6 +260,7 @@ theorem add_topologicalKrullDim_le_add_topologicalKrullDim_of_irreducibleCompone
     fun t => spanFinrank_ker_stalkMap_pullback_diagonal_le f hX n hn g t
   have hcomp : eFull '' Z ∈ irreducibleComponents T :=
     image_mem_irreducibleComponents eFull hZ
+  have := hPvar.toIsIntegral
   have hbound := topologicalKrullDim_le_topologicalKrullDim_component_add k
     (pullback.fst fV fW ≫ fV) (pullback.fst g (pullback.diagonal f)) (eFull '' Z) hcomp n hspan
   -- the dimension of the product and the dimension of the component

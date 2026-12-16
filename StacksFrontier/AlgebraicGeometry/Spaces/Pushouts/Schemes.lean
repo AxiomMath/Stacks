@@ -505,14 +505,6 @@ private noncomputable def isColimit_of_etale_isSeparated
     · exact hy
   exact ⟨isColimit_of_pointwise_pullback (schemePushoutCocone s) p p' v c.ι c'.ι h h' hc'⟩
 
--- `CategoryTheory.Over.pullback`, which `AlgebraicGeometry.baseChangeCocone` is built from, is
--- tagged `implicit_reducible` in Mathlib, and that attribute is only honoured under
--- `backward.defeqAttrib.useBackward`; Mathlib's own
--- `Mathlib/CategoryTheory/Comma/Over/Pullback.lean` sets both options on every declaration that
--- unfolds it.  Without them the pulled-back diagram's objects are not recognised as fibre products
--- and no rewrite along a projection fires.
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def isColimit_baseChange_of_etale_isSeparated
     {E : WalkingSpan ⥤ Scheme.{u}} (c : Cocone E)
     (p : E ⟶ span s.i s.j) (v : c.pt ⟶ pushoutScheme s)

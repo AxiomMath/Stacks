@@ -105,8 +105,6 @@ end ModuleCat
 namespace AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] Scheme.Modules.toPresheaf_additive
-  Scheme.Modules.toPresheaf_stalkFunctor_additive
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U : X.Opens} {V : Y.Opens} (hU : IsAffineOpen U)
   (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)

@@ -31,12 +31,6 @@ variable {X X' Y V' : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
 
 /-! ### The unit -/
 
-/-- Transport of a pushforward along the reflexivity of a morphism is the identity. -/
-theorem pushforwardCongr_rfl_app {A B : Scheme.{u}} (p : A ⟶ B) (N : A.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : p = p)).hom.app N = 𝟙 _ := by
-  ext U x
-  simp
-
 /-- Transports of pushforwards along equalities of morphisms compose. -/
 theorem pushforwardCongr_trans_app {A B : Scheme.{u}} {p q r : A ⟶ B}
     (h₁ : p = q) (h₂ : q = r) (N : A.Modules) :
@@ -44,7 +38,7 @@ theorem pushforwardCongr_trans_app {A B : Scheme.{u}} {p q r : A ⟶ B}
         (Scheme.Modules.pushforwardCongr h₂).hom.app N =
       (Scheme.Modules.pushforwardCongr (h₁.trans h₂)).hom.app N := by
   subst h₁ h₂
-  rw [pushforwardCongr_rfl_app, Category.comp_id]
+  simp
 
 /-- The unit of `(f ≫ g)^* ⊣ (f ≫ g)_*` read through the comparison of the two pullbacks and
 the comparison of the two pushforwards. -/
@@ -78,7 +72,7 @@ theorem unit_congr {A B : Scheme.{u}} {p q : A ⟶ B} (h : p = q) (M : B.Modules
   have h2 : (Scheme.Modules.pullbackCongr (rfl : p = p)).hom.app M = 𝟙 _ := by
     ext U x
     simp [Scheme.Modules.pullbackCongr]
-  rw [pushforwardCongr_rfl_app, h2, CategoryTheory.Functor.map_id]
+  rw [Scheme.Modules.pushforwardCongr_refl, h2, CategoryTheory.Functor.map_id]
   simp
 
 /-- Transport of a pullback along the reflexivity of a morphism is the identity. -/

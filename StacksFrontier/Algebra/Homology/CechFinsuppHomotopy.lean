@@ -118,7 +118,7 @@ def homotopy {p : ℕ} (c : (Fin (p + 2) → ι) → (E →₀ M)) (x : Fin (p +
 pivot of `e`. -/
 theorem homotopy_apply {p : ℕ} (c : (Fin (p + 2) → ι) → (E →₀ M)) (x : Fin (p + 1) → ι)
     (e : E) : homotopy N c x e = c (Fin.cons (pivot N e) x) e := by
-  rw [homotopy, Finsupp.finsetSum_apply, Finset.sum_eq_single (pivot N e)]
+  rw [homotopy, sum_apply, Finset.sum_eq_single (pivot N e)]
   · rw [Finsupp.filter_apply, ite_eq_left rfl]
   · intro k _ hk
     rw [Finsupp.filter_apply, ite_eq_right (Ne.symm hk)]
@@ -149,13 +149,13 @@ theorem cechCoboundary_homotopy {p : ℕ} {c : (Fin (p + 2) → ι) → (E →�
     (hcoc : ∀ y : Fin (p + 3) → ι, cechCoboundary c y = 0) (x : Fin (p + 2) → ι) :
     cechCoboundary (homotopy N c) x = c x := by
   ext e
-  have h := congrArg (Finsupp.applyAddHom e) (hcoc (Fin.cons (pivot N e) x))
-  simp only [cechCoboundary_cons, map_sub, map_sum, map_zsmul, Finsupp.applyAddHom_apply,
+  have h := congrArg (FunLike.evalAddMonoidHom (E →₀ M) e) (hcoc (Fin.cons (pivot N e) x))
+  simp only [cechCoboundary_cons, map_sub, map_sum, map_zsmul, FunLike.evalAddMonoidHom_apply,
     map_zero] at h
-  change (Finsupp.applyAddHom e) (cechCoboundary (homotopy N c) x) =
-    (Finsupp.applyAddHom e) (c x)
+  change (FunLike.evalAddMonoidHom (E →₀ M) e) (cechCoboundary (homotopy N c) x) =
+    (FunLike.evalAddMonoidHom (E →₀ M) e) (c x)
   rw [cechCoboundary]
-  simp only [map_sum, map_zsmul, Finsupp.applyAddHom_apply, homotopy_apply]
+  simp only [map_sum, map_zsmul, FunLike.evalAddMonoidHom_apply, homotopy_apply]
   exact (sub_eq_zero.1 h).symm
 
 end Homotopy

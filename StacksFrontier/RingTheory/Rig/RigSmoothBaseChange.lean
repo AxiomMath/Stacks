@@ -123,7 +123,7 @@ private theorem exists_pow_le_map_pow_of_radical_eq
     (Ideal.le_radical.trans hV.symm.le) (Ideal.fg_of_isNoetherianRing I₂)
   refine ⟨d, ?_⟩
   calc I₂ ^ (d * n) = (I₂ ^ d) ^ n := by rw [← pow_mul]
-    _ ≤ (I₁.map (algebraMap A₁ A₂)) ^ n := pow_le_pow_left' hd n
+    _ ≤ (I₁.map (algebraMap A₁ A₂)) ^ n := pow_le_pow_left hd n
     _ = (I₁ ^ n).map (algebraMap A₁ A₂) := by rw [Ideal.map_pow]
 
 /-! ## Stacks 0GAM -/

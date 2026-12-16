@@ -123,7 +123,7 @@ section HomOpSections
 
 open Stacks.AbelianInternalHom
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **A section of `ℋom^m_ℤ(L, M)` over `W` whose factors all vanish is zero.** -/
 lemma homOpComplexX_section_eq_zero {X : Scheme.{u}} (W : X.Etale) {Λ : Type} [Ring Λ]
@@ -160,7 +160,7 @@ end HomOpSections
 
 section Faithful
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {Z T : Scheme.{u}} (p : T ⟶ Z) {Λ₁ Λ₂ Λ₃ : Type} [Ring Λ₁] [Ring Λ₂] [Ring Λ₃]
   {G₁ : EtaleModules.{u, 0} Λ₁ Z} {G₂ : EtaleModules.{u, 0} Λ₂ Z} {G₃ : EtaleModules.{u, 0} Λ₃ Z}

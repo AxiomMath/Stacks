@@ -89,7 +89,7 @@ public class Algebra.PseudoCoherent (A : Type u) (B : Type v) [CommRing A] [Comm
     [Algebra A B] : Prop where
   out : ∃ (n : ℕ) (α : MvPolynomial (Fin n) A →ₐ[A] B), Function.Surjective α ∧
     Nonempty (FiniteFreeModuleResolution (MvPolynomial (Fin n) A)
-      (MvPolynomial (Fin n) A ⧸ RingHom.ker α))
+      (MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B)))
 
 namespace RingHom
 
@@ -160,9 +160,9 @@ public class Algebra.Perfect (A : Type u) (B : Type v) [CommRing A] [CommRing B]
     Prop where
   out : ∃ (n : ℕ) (α : MvPolynomial (Fin n) A →ₐ[A] B), Function.Surjective α ∧
     Nonempty (FiniteFreeModuleResolution (MvPolynomial (Fin n) A)
-      (MvPolynomial (Fin n) A ⧸ RingHom.ker α)) ∧
-    ∃ d : ℕ, HasProjectiveDimensionLE
-      (ModuleCat.of (MvPolynomial (Fin n) A) (MvPolynomial (Fin n) A ⧸ RingHom.ker α)) d
+      (MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B))) ∧
+    ∃ d : ℕ, HasProjectiveDimensionLE (ModuleCat.of (MvPolynomial (Fin n) A)
+      (MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B))) d
 
 namespace RingHom
 
@@ -230,7 +230,7 @@ public instance (priority := 100) finitePresentation [h : PseudoCoherent A B] :
     FinitePresentation A B := by
   obtain ⟨n, α, hα, ⟨F⟩⟩ := h
   have := F.finitePresentation
-  exact ⟨n, α, hα, Submodule.ker_mkQ (RingHom.ker α) ▸
+  exact ⟨n, α, hα, Submodule.ker_mkQ (RingHom.ker (α : MvPolynomial (Fin n) A →+* B)) ▸
     Module.FinitePresentation.fg_ker _ (Submodule.mkQ_surjective _)⟩
 
 /-- The quotient of `A[x₁, …, x_k]` by the kernel of a surjection `γ` onto `B` is isomorphic, as
@@ -239,7 +239,8 @@ composite. -/
 private noncomputable def quotientKerLinearEquiv {B' : Type*} [CommRing B'] [Algebra A B']
     {k : ℕ} {γ : MvPolynomial (Fin k) A →ₐ[A] B} (hγ : Function.Surjective γ) (e : B ≃ₐ[A] B') :
     letI : Module (MvPolynomial (Fin k) A) B' := Module.compHom B' (e.toAlgHom.comp γ).toRingHom
-    (MvPolynomial (Fin k) A ⧸ RingHom.ker γ) ≃ₗ[MvPolynomial (Fin k) A] B' :=
+    (MvPolynomial (Fin k) A ⧸ RingHom.ker (γ : MvPolynomial (Fin k) A →+* B))
+      ≃ₗ[MvPolynomial (Fin k) A] B' :=
   letI : Module (MvPolynomial (Fin k) A) B' := Module.compHom B' (e.toAlgHom.comp γ).toRingHom
   { ((Ideal.quotientKerAlgEquivOfSurjective hγ).trans e).toLinearEquiv.toAddEquiv with
     map_smul' := fun p x => by
@@ -256,7 +257,7 @@ quotient of a polynomial algebra over `A`, hence `u`-small, and the presentation
 public theorem nonempty_finiteFreeModuleResolution [h : PseudoCoherent A B] {n : ℕ}
     (α : MvPolynomial (Fin n) A →ₐ[A] B) (hα : Function.Surjective α) :
     Nonempty (FiniteFreeModuleResolution (MvPolynomial (Fin n) A)
-      (MvPolynomial (Fin n) A ⧸ RingHom.ker α)) := by
+      (MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B))) := by
   obtain ⟨n₀, α₀, hα₀, ⟨F₀⟩⟩ := h
   have : Small.{u} B := small_of_surjective hα₀
   let e := (Shrink.algEquiv A B).symm
@@ -275,7 +276,8 @@ public theorem equiv {B' : Type*} [CommRing B'] [Algebra A B'] (h : PseudoCohere
     (e : B ≃ₐ[A] B') : PseudoCoherent A B' := by
   obtain ⟨n, α, hα, hF⟩ := h
   refine ⟨n, e.toAlgHom.comp α, e.surjective.comp hα, ?_⟩
-  rwa [show RingHom.ker (e.toAlgHom.comp α) = RingHom.ker α by ext; simp]
+  rwa [show RingHom.ker (e.toAlgHom.comp α : MvPolynomial (Fin n) A →+* B') =
+    RingHom.ker (α : MvPolynomial (Fin n) A →+* B) by ext; simp]
 
 end
 
@@ -287,7 +289,7 @@ has one. -/
 public theorem nonempty_finiteFreeModuleResolution_quotient_iff_compHom {k : ℕ}
     {γ : MvPolynomial (Fin k) A →ₐ[A] B} (hγ : Function.Surjective γ) :
     Nonempty (FiniteFreeModuleResolution (MvPolynomial (Fin k) A)
-      (MvPolynomial (Fin k) A ⧸ RingHom.ker γ)) ↔
+      (MvPolynomial (Fin k) A ⧸ RingHom.ker (γ : MvPolynomial (Fin k) A →+* B))) ↔
       letI : Module (MvPolynomial (Fin k) A) B := Module.compHom B γ.toRingHom
       Nonempty (FiniteFreeModuleResolution (MvPolynomial (Fin k) A) B) := by
   let : Module (MvPolynomial (Fin k) A) B := Module.compHom B γ.toRingHom
@@ -356,7 +358,8 @@ public theorem equiv {B' : Type*} [CommRing B'] [Algebra A B'] (h : Perfect A B)
     (e : B ≃ₐ[A] B') : Perfect A B' := by
   obtain ⟨n, α, hα, hF⟩ := h
   refine ⟨n, e.toAlgHom.comp α, e.surjective.comp hα, ?_⟩
-  rwa [show RingHom.ker (e.toAlgHom.comp α) = RingHom.ker α by ext; simp]
+  rwa [show RingHom.ker (e.toAlgHom.comp α : MvPolynomial (Fin n) A →+* B') =
+    RingHom.ker (α : MvPolynomial (Fin n) A →+* B) by ext; simp]
 
 end Algebra.Perfect
 
@@ -386,7 +389,8 @@ public theorem perfect_iff_pseudoCoherent_and_exists_finite_projective_resolutio
   constructor
   · rintro ⟨n, α, hα, ⟨F⟩, d, hd⟩
     let : Module (MvPolynomial (Fin n) A) B := Module.compHom B α.toRingHom
-    let e : (MvPolynomial (Fin n) A ⧸ RingHom.ker α) ≃ₗ[MvPolynomial (Fin n) A] B :=
+    let e : (MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B))
+        ≃ₗ[MvPolynomial (Fin n) A] B :=
       PseudoCoherent.quotientKerLinearEquiv hα AlgEquiv.refl
     obtain ⟨G, hG, hGd⟩ :=
       (F.ofLinearEquiv e).exists_finite_projective_resolution_of_hasProjectiveDimensionLE
@@ -395,7 +399,8 @@ public theorem perfect_iff_pseudoCoherent_and_exists_finite_projective_resolutio
     exact ⟨⟨n, α, hα, ⟨F⟩⟩, n, α, hα, d, G, hG, hGd⟩
   · rintro ⟨h, n, α, hα, d, F, hF, hFd⟩
     let : Module (MvPolynomial (Fin n) A) B := Module.compHom B α.toRingHom
-    let e : (MvPolynomial (Fin n) A ⧸ RingHom.ker α) ≃ₗ[MvPolynomial (Fin n) A] B :=
+    let e : (MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B))
+        ≃ₗ[MvPolynomial (Fin n) A] B :=
       PseudoCoherent.quotientKerLinearEquiv hα AlgEquiv.refl
     have := F.hasProjectiveDimensionLE (fun i => (hF i).2) hFd
     exact ⟨n, α, hα, h.nonempty_finiteFreeModuleResolution α hα, d,

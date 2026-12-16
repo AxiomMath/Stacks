@@ -99,7 +99,7 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
         ChartFreeOfRank f F (CommRingCat.of (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a))
           (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a)))
           (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a) (f.appTop.hom a)) r
-          (Ideal.map Algebra.TensorProduct.includeRight q')) :
+          (Ideal.map (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) q')) :
     AlgebraicGeometry.FreeNearFibreGeneric (pullback.snd f (blowUpToBase ℐ))
       (sheaf f (blowUpToBase ℐ) (exceptionalIdeal ℐ) F) := by
   subst hid
@@ -142,13 +142,13 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
     congrArg PrimeSpectrum.asIdeal hmapw
   -- Step 4: the extension of `t'` is contained in `w`.
   have hq' : t'.asIdeal.IsPrime := t'.isPrime
-  have hle : Ideal.map ι t'.asIdeal ≤ w.asIdeal :=
+  have hle : Ideal.map (ι : T →+* B) t'.asIdeal ≤ w.asIdeal :=
     Ideal.map_includeRight_le_of_comap_eq t'.asIdeal w.asIdeal hcomapw
   -- Step 5: the extension of `t'` is itself a prime of the same fibre, hence equals `w`.
-  have hQ : (Ideal.map ι t'.asIdeal).IsPrime :=
+  have hQ : (Ideal.map (ι : T →+* B) t'.asIdeal).IsPrime :=
     Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres hfibre t'.asIdeal
   set v₂ : Spec (CommRingCat.of B) :=
-    ⟨Ideal.map ι t'.asIdeal, hQ⟩
+    ⟨Ideal.map (ι : T →+* B) t'.asIdeal, hQ⟩
   have hmapv₂ : Spec.map φ v₂ = t' := PrimeSpectrum.ext
     (Ideal.comap_map_includeRight_of_geometricallyIntegral_fibres hfibre t'.asIdeal)
   have hfibrev₂ : pullback.snd f (blowUpToBase ℐ) (j v₂) =
@@ -165,9 +165,9 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
       j.base.hom.continuous]
     change j v₂ ∈ closure ({j.base w} : Set (baseChange f (blowUpToBase ℐ)))
     rwa [hw]
-  have hge : w.asIdeal ≤ Ideal.map ι t'.asIdeal :=
+  have hge : w.asIdeal ≤ Ideal.map (ι : T →+* B) t'.asIdeal :=
     (PrimeSpectrum.le_iff_mem_closure (R := B) w v₂).mpr hclos'
-  have hPQ : Ideal.map ι t'.asIdeal =
+  have hPQ : Ideal.map (ι : T →+* B) t'.asIdeal =
       w.asIdeal := le_antisymm hle hge
   -- Step 6: the trivialisation of [Stacks, Tag 0810] at that prime.
   obtain ⟨g, hg, ⟨etriv⟩⟩ := hchart (a : Γ(S, ⊤)) a.property t'.asIdeal hq' (blowUpToBase ℐ)

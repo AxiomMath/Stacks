@@ -148,9 +148,9 @@ theorem nonempty_algHom_of_wLocal_extremallyDisconnected (A : Type u) [CommRing 
     let e : (B ⧸ J) ≃+* (C ⧸ K) :=
       RingEquiv.ofBijective (algebraMap (B ⧸ J) (C ⧸ K)) hquotBij
     let qbarC : Ideal (C ⧸ K) := qbarB.comap e.symm.toRingHom
-    have : qbarC.IsPrime := Ideal.comap_isPrime e.symm.toRingHom qbarB
+    have : qbarC.IsPrime := Ideal.comap_isPrime qbarB e.symm.toRingHom
     let qC : Ideal C := qbarC.comap (Ideal.Quotient.mk K)
-    have : qC.IsPrime := Ideal.comap_isPrime (Ideal.Quotient.mk K) qbarC
+    have : qC.IsPrime := Ideal.comap_isPrime qbarC (Ideal.Quotient.mk K)
     have hqbarBcomap : qbarB.comap (Ideal.Quotient.mk J) = qB.asIdeal := by
       rw [show qbarB = Ideal.map (Ideal.Quotient.mk J) qB.asIdeal from rfl,
         Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective,

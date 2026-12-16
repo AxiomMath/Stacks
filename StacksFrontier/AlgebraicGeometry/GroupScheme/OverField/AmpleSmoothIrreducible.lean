@@ -325,7 +325,7 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
   have : IsLocallyNoetherian H.X.left := LocallyOfFiniteType.isLocallyNoetherian H.X.hom
   have : CompactSpace H.X.left := QuasiCompact.compactSpace_of_compactSpace H.X.hom
   have : IsNoetherian H.X.left := ⟨⟩
-  have : IsVariety K H.X.hom := {}
+  have : IsVariety K H.X.hom := { toIsIntegral := inferInstance }
   have hUFD := uniqueFactorizationMonoid_stalk_of_smooth H.X.hom
   -- the étale chart and the affine open with its divisor
   obtain ⟨x₀⟩ : Nonempty H.X.left := inferInstance

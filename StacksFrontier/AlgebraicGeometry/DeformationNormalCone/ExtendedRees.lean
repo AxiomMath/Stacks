@@ -48,7 +48,7 @@ subscheme cut out by `ℐⁿ` vanishes. -/
 theorem idealPowerKernel_ι_comp_eq_zero {n m : ℕ} (h : n ≤ m) :
     kernel.ι (SheafOfModules.unitToPushforwardObjUnit (I ^ m).subschemeι.toRingCatSheafHom) ≫
       SheafOfModules.unitToPushforwardObjUnit (I ^ n).subschemeι.toRingCatSheafHom = 0 := by
-  have hle : I ^ m ≤ I ^ n := pow_le_pow_right_of_le_one' le_top h
+  have hle : I ^ m ≤ I ^ n := pow_le_pow_right_of_le_one le_top h
   ext U x
   have hx := congrArg (fun φ => φ.val.app U x)
     (kernel.condition (SheafOfModules.unitToPushforwardObjUnit

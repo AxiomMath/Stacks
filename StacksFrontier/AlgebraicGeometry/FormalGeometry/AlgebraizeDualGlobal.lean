@@ -135,10 +135,6 @@ section Helpers
 
 variable {C : Type*} [Category C]
 
-/-- The underlying morphism of a composite in a full subcategory. -/
-private theorem fullSubcategoryComp_hom {P : ObjectProperty C} {A B D : P.FullSubcategory}
-    (f : A ⟶ B) (g : B ⟶ D) : (f ≫ g).hom = f.hom ≫ g.hom := rfl
-
 /-- Equal morphisms of a full subcategory have equal underlying morphisms. -/
 private theorem fullSubcategoryHom_congr {P : ObjectProperty C} {A B : P.FullSubcategory}
     {f g : A ⟶ B} (h : f = g) : f.hom = g.hom := by rw [h]
@@ -432,7 +428,7 @@ public theorem localAppOpen_pushforwardChartMap_overlap {X : Scheme.{u}} [IsLoca
   exact overlapChain (e₁ := coherentModulesPushforwardRestrictIso hki Fi) (w := dk.hom.hom)
     (e₂ := coherentModulesPushforwardRestrictIso hkj Fj)
     (restrictDown_pushforwardChartMap_comp_hom_eq hki N Fi bi)
-    ((fullSubcategoryComp_hom _ _).symm.trans (fullSubcategoryHom_congr hdk))
+    ((ObjectProperty.FullSubcategory.comp_hom _ _ _).symm.trans (fullSubcategoryHom_congr hdk))
     (restrictDown_pushforwardChartMap_comp_hom_eq hkj N Fj bj)
 
 /-! ### Glueing the morphism out of `G` -/
@@ -646,7 +642,7 @@ public theorem chartIso_comp_overlapComparison {X : Scheme.{u}} [IsLocallyNoethe
       (w := (d k i j hki hkj).hom.hom) (e₂ := coherentModulesPushforwardRestrictIso hkj (F j)) hΨ
     (restrictDown_pushforwardChartMap_comp_hom_eq hki N (F i) (chart i))
     (restrictDown_pushforwardChartMap_comp_hom_eq hkj N (F j) (chart j))
-  exact ObjectProperty.hom_ext _ ((fullSubcategoryComp_hom _ _).trans hfinal)
+  exact ObjectProperty.hom_ext _ ((ObjectProperty.FullSubcategory.comp_hom _ _ _).trans hfinal)
 
 /-! ### The chart comparison of the completion read through the projections -/
 
@@ -658,7 +654,7 @@ private theorem completionMapComp_hom {Y : Scheme.{u}} [IsLocallyNoetherian Y]
     ((completionFunctor Y J).map (a ≫ b)).hom =
       ((completionFunctor Y J).map a).hom ≫ ((completionFunctor Y J).map b).hom := by
   rw [Functor.map_comp]
-  exact fullSubcategoryComp_hom _ _
+  exact ObjectProperty.FullSubcategory.comp_hom _ _ _
 
 /-- `Stacks.Algebraization.completionRestrictChartIso` unfolded, at the level of isomorphisms of
 systems. Unfolding before taking a component is what keeps the definitional check small: the

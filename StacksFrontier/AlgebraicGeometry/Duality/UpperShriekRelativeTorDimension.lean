@@ -171,12 +171,6 @@ section Chart
 
 variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
-/-- Restriction of scalars along any ring homomorphism is additive. -/
-local instance (priority := 10000) additive_restrictScalars_chart
-    {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨fun {_ _} {_ _} => rfl⟩
-
 /-- Restriction of scalars along any ring homomorphism preserves finite limits. -/
 local instance (priority := 10000) preservesFiniteLimits_restrictScalars_chart
     {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
@@ -332,8 +326,8 @@ theorem hasTorAmplitudeCanonical_stalk_base_of_modulesStalk {Z T : Scheme.{u}} (
   let rs₁ := ModuleCat.restrictScalars.{u} (ρ.comp ψ)
   let rs₂ := ModuleCat.restrictScalars.{u} ψ
   have : st.Additive := inferInstance
-  have : rs₁.Additive := additive_restrictScalars_chart _
-  have : rs₂.Additive := additive_restrictScalars_chart _
+  have : rs₁.Additive := ModuleCat.instAdditiveRestrictScalars _
+  have : rs₂.Additive := ModuleCat.instAdditiveRestrictScalars _
   let θ : st ⋙ rs₁ ≅ Stacks.Duality.modulesStalkFunctor y ⋙ rs₂ :=
     Functor.isoWhiskerLeft st (ModuleCat.restrictScalarsComp'.{u} ψ ρ (ρ.comp ψ) rfl)
   refine BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ a b h

@@ -143,7 +143,7 @@ theorem isNode_of_isNodalAlgebra_stalk
   let : Algebra K (Y.residueField xbar) := ((Y.residue xbar).hom.comp KToStalk).toAlgebra
   have hnodalY : IsNodalAlgebra K (Y.presheaf.stalk xbar) :=
     (isNodalAlgebra_stalk_iff_deltaInvariant_eq_one_and_two_geometricBranches K Y hdimY
-      xbar).mpr ⟨Algebra.isTranscendentalSeparable_of_perfectField K _, hredY, hdeltaY, hbrY⟩
+      xbar).mpr ⟨inferInstance, hredY, hdeltaY, hbrY⟩
   exact ⟨hx, xbar, hxbar,
     (isOrdinaryDoublePoint_iff_isNodalAlgebra_stalk K Y xbar).mpr ⟨hy, hnodalY⟩⟩
 

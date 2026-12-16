@@ -87,7 +87,7 @@ def clopenIndicator (U : Set G) [DecidablePred (· ∈ U)] (hU : IsClopen U) :
 `k`-point of `Spec (LocallyConstant G k)` given by evaluation at `g`; for `G` profinite these
 are all the points. -/
 def evaluationPrime (g : G) : PrimeSpectrum (LocallyConstant G k) :=
-  PrimeSpectrum.comap (LocallyConstant.evalRingHom g) ⟨⊥, inferInstance⟩
+  PrimeSpectrum.comap (FunLike.evalRingHom (LocallyConstant G k) g) ⟨⊥, inferInstance⟩
 
 /-- A locally constant function lies in the evaluation prime at `g` exactly when it vanishes
 at `g`. -/
@@ -274,7 +274,7 @@ theorem base_eq_sigmaMk_sigmaIndexOf {ι : Type u} {W : Scheme.{u}}
 /-- Evaluation at a point splits the structure map of `LocallyConstant G k` as a
 `k`-algebra: a constant function takes its own value everywhere. -/
 theorem evalRingHom_comp_algebraMap (w : G) :
-    (LocallyConstant.evalRingHom w : LocallyConstant G k →+* k).comp
+    (FunLike.evalRingHom (LocallyConstant G k) w : LocallyConstant G k →+* k).comp
         (algebraMap k (LocallyConstant G k)) =
       RingHom.id k :=
   RingHom.ext fun _ => rfl
@@ -282,7 +282,7 @@ theorem evalRingHom_comp_algebraMap (w : G) :
 /-- The `k`-point of `Y = Spec (LocallyConstant G k)` at `w` is a section of the structure
 morphism of `Y` over `Spec k`. -/
 theorem specMap_evalRingHom_comp_specMap_algebraMap (w : G) :
-    Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) ≫
+    Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) w)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) =
       𝟙 (Spec (CommRingCat.of k)) := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, evalRingHom_comp_algebraMap]
@@ -295,18 +295,19 @@ variable [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
 /-- A ring map from the locally constant maps `G → k` to a field is evaluation at a point of
 `G` followed by a map of fields. -/
 theorem exists_eq_comp_evalRingHom {K : Type v} [Field K] (φ : LocallyConstant G k →+* K) :
-    ∃ (w : G) (ι : k →+* K), φ = ι.comp (LocallyConstant.evalRingHom w) := by
+    ∃ (w : G) (ι : k →+* K), φ = ι.comp (FunLike.evalRingHom (LocallyConstant G k) w) := by
   obtain ⟨w, hw⟩ := evaluationPrime_surjective k G
     (PrimeSpectrum.comap φ (⟨⊥, inferInstance⟩ : PrimeSpectrum K))
   have hvanish : ∀ f : LocallyConstant G k,
-      LocallyConstant.evalRingHom w f = 0 → φ f = 0 := by
+      FunLike.evalRingHom (LocallyConstant G k) w f = 0 → φ f = 0 := by
     intro f hf
     have hmem : f ∈ (evaluationPrime k G w).asIdeal :=
       (mem_evaluationPrime_iff k G w f).2 hf
     rw [hw] at hmem
     simpa [PrimeSpectrum.comap, Ideal.mem_comap] using hmem
   refine ⟨w, φ.comp LocallyConstant.constRingHom, RingHom.ext fun f => ?_⟩
-  have hdiff : φ (f - LocallyConstant.const G (LocallyConstant.evalRingHom w f)) = 0 := by
+  have hdiff :
+      φ (f - LocallyConstant.const G (FunLike.evalRingHom (LocallyConstant G k) w f)) = 0 := by
     refine hvanish _ ?_
     rw [map_sub, sub_eq_zero]
     rfl
@@ -317,7 +318,7 @@ through the `k`-point of `Y` at some point of `G`. -/
 theorem exists_eq_comp_specMap_evalRingHom {K : Type u} [Field K]
     (f : Spec (.of K) ⟶ Spec (.of (LocallyConstant G k))) :
     ∃ (w : G) (g : Spec (.of K) ⟶ Spec (.of k)),
-      f = g ≫ Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) := by
+      f = g ≫ Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) w)) := by
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
   obtain ⟨w, ι, hι⟩ := exists_eq_comp_evalRingHom k G φ.hom
   refine ⟨w, Spec.map (CommRingCat.ofHom ι), ?_⟩
@@ -330,7 +331,8 @@ theorem exists_eq_comp_specMap_evalRingHom_of_comp_eq {K : Type u} [Field K]
     (p : Spec (.of K) ⟶ Spec (.of k))
     (f : Spec (.of K) ⟶ Spec (.of (LocallyConstant G k)))
     (hf : f ≫ Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) = p) :
-    ∃ w : G, f = p ≫ Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) := by
+    ∃ w : G,
+      f = p ≫ Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) w)) := by
   obtain ⟨w, g, hg⟩ := exists_eq_comp_specMap_evalRingHom k G f
   refine ⟨w, ?_⟩
   rw [show p = g from ?_, ← hg]
@@ -536,12 +538,12 @@ end Action
 instance isReduced_locallyConstant : _root_.IsReduced (LocallyConstant G k) :=
   ⟨fun f hf => by
     ext x
-    exact (hf.map (LocallyConstant.evalRingHom (Y := k) x)).eq_zero⟩
+    exact (hf.map (FunLike.evalRingHom (LocallyConstant G k) x)).eq_zero⟩
 
 /-- The `k`-point of `Y` at `w`, as a morphism of schemes, hits the evaluation prime
 at `w`. -/
 theorem evalSpecMap_base (w : G) (z : ↥(Spec (.of k))) :
-    (Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w))) z =
+    (Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) w))) z =
       evaluationPrime k G w := by
   rw [Spec.map_apply]
   congr 1
@@ -573,7 +575,7 @@ at `w`. It is a section of the structure morphism of `Y`. -/
 def evalPoint (w : G) :
     (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (Spec (.of k)) hS) ⟶ profiniteChart k G B hS hY :=
   Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w))))
+      (Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) w))))
     (ObjectProperty.hom_ext _ (specMap_evalRingHom_comp_specMap_algebraMap k G w))
 
 omit [Group G] [ContinuousMul G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
@@ -582,7 +584,7 @@ omit [Group G] [ContinuousMul G] [CompactSpace G] [T2Space G] [TotallyDisconnect
 at `w`. -/
 theorem evalPoint_left (w : G) :
     ((evalPoint k G B hS hY w).left : B.obj hS ⟶ B.obj hY).hom =
-      Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w)) := rfl
+      Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) w)) := rfl
 
 /-- The quotient of `Y` by the translation action is an algebraic space over `Spec k`: the
 action is free, so Stacks 071S applies. -/
@@ -653,7 +655,7 @@ theorem evalPoint_comp_siteTranslation (w : G) :
     evalPoint k G B hS hY 1 ≫ siteTranslation k G B hS hY w = evalPoint k G B hS hY w := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) ≫
+  change Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) (1 : G))) ≫
       Spec.map (CommRingCat.ofHom (translationRingEquiv k G w).toRingHom) = _
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
@@ -834,7 +836,7 @@ theorem not_exists_comp_evalPoint_comp_quotientMap_eq [IsTopologicalGroup G] [In
   have hbt : ρ.left.hom ≫
       (Space.actionRelationTarget (profiniteOver k G B hS hY) G (translationAction k G)).left =
       σ.left.hom ≫
-        Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) :=
+        Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) (1 : G))) :=
     congrArg (fun m : profiniteChart k G B hS hY ⟶ profiniteChart k G B hS hY =>
       m.left.hom) hρt
   rw [actionRelationTarget_left_eq k G B hS hY] at hbt
@@ -845,7 +847,7 @@ theorem not_exists_comp_evalPoint_comp_quotientMap_eq [IsTopologicalGroup G] [In
       (r ≫ Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
           (profiniteOver k G B hS hY).left ⟶ (profiniteOver k G B hS hY).left)) =
         σ.left.hom ≫
-          Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) :=
+          Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) (1 : G))) :=
     ⟨_, hsplit, htarget⟩
   have hindex : ∀ w : G,
       sigmaIndexOf (fun _ : G => (profiniteOver k G B hS hY).left) ρt
@@ -857,7 +859,7 @@ theorem not_exists_comp_evalPoint_comp_quotientMap_eq [IsTopologicalGroup G] [In
         (profiniteOver k G B hS hY).left ⟶ (profiniteOver k G B hS hY).left))
       (evaluationPrime k G w)
     have hRHS := Scheme.Hom.comp_apply σ.left.hom
-      (Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))))
+      (Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) (1 : G))))
       (evaluationPrime k G w)
     have heq := congrArg (fun m : (profiniteOver k G B hS hY).left ⟶
       (profiniteOver k G B hS hY).left => m.base (evaluationPrime k G w)) htg
@@ -930,7 +932,7 @@ zero-dimensional affine `k`-scheme and `Γ = ∐_{g ∈ G} Spec k` is `G` as a d
 `g`, which is the translate `g · e` of the origin. -/
 def orbitMap :
     (∐ fun _ : G => Spec (.of k)) ⟶ Spec (.of (LocallyConstant G k)) :=
-  Sigma.desc fun g => Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom g))
+  Sigma.desc fun g => Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) g))
 
 /-- The orbit map sends the summand of `Γ` indexed by `g` to the evaluation prime at `g`. -/
 theorem orbitMap_base_sigmaMk (g : G) (z : ↥(Spec (.of k))) :
@@ -938,7 +940,7 @@ theorem orbitMap_base_sigmaMk (g : G) (z : ↥(Spec (.of k))) :
       evaluationPrime k G g := by
   rw [AlgebraicGeometry.sigmaMk_mk, ← Scheme.Hom.comp_apply]
   have h : Sigma.ι (fun _ : G => Spec (.of k)) g ≫ orbitMap k G =
-      Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom g)) := by
+      Spec.map (CommRingCat.ofHom (FunLike.evalRingHom (LocallyConstant G k) g)) := by
     simp [orbitMap]
   rw [h]
   exact evalSpecMap_base k G g z

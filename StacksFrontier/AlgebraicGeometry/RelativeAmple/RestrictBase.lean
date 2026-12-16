@@ -166,13 +166,6 @@ theorem preimage_morphismRestrict_eq {V : S.Opens} (A : V.toScheme.Opens) :
   rw [h]
   simp
 
-/-- **The preimage under the restricted morphism, as an open of `X`.** Its image under the open
-immersion of `f⁻¹V` is `f⁻¹(V.ι ''ᵁ A)` on the nose, because that open already lies inside
-`f⁻¹V`. -/
-theorem image_preimage_morphismRestrict {V : S.Opens} (A : V.toScheme.Opens) :
-    (f ⁻¹ᵁ V).ι ''ᵁ ((f ∣_ V) ⁻¹ᵁ A) = f ⁻¹ᵁ (V.ι ''ᵁ A) := by
-  exact image_morphismRestrict_preimage f V A
-
 /-- **The bridge of clause (2) of [Stacks, Tag 01VJ].** For an open `A` of an open subscheme `V`
 of the base, ampleness of the restriction of `L|_{f⁻¹V}` to the preimage of `A` under the
 restricted morphism `f ∣_ V` is the same condition as ampleness of the restriction of `L` to
@@ -180,7 +173,7 @@ restricted morphism `f ∣_ V` is the same condition as ampleness of the restric
 
 Both sides are ampleness of a restriction of `L` along an open immersion into `X`, and the two
 immersions have the same range by
-`Stacks.RelativeAmpleRestrictBase.image_preimage_morphismRestrict`. -/
+`AlgebraicGeometry.image_morphismRestrict_preimage`. -/
 theorem isAmple_preimage_morphismRestrict_iff {V : S.Opens} (A : V.toScheme.Opens) :
     IsAmple ((f ∣_ V) ⁻¹ᵁ A).toScheme
         (pullbackModule ((f ∣_ V) ⁻¹ᵁ A).ι (pullbackModule (f ⁻¹ᵁ V).ι L)) ↔
@@ -189,7 +182,7 @@ theorem isAmple_preimage_morphismRestrict_iff {V : S.Opens} (A : V.toScheme.Open
   refine isAmple_pullbackModule_congr_range _ _ ?_ L
   have himg : ((((f ⁻¹ᵁ V).ι ''ᵁ ((f ∣_ V) ⁻¹ᵁ A) : X.Opens)) : Set X)
       = ((f ⁻¹ᵁ (V.ι ''ᵁ A) : X.Opens) : Set X) :=
-    congrArg _ (image_preimage_morphismRestrict f A)
+    congrArg _ (image_morphismRestrict_preimage f V A)
   rw [Scheme.Opens.range_ι, ← himg]
   simp [Set.range_comp, Scheme.Opens.range_ι]
 

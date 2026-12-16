@@ -785,9 +785,7 @@ private theorem compatibility_baseChange_right (a : Hom K L) (ha : a.IsDegreewis
     ha.baseChange.1 a₁ b x y)).trans
       (determinantLineBaseChangeMap_apply_baseChangeEquiv_tmul A K ψ _ _))
 
-set_option maxHeartbeats 1000000 in
 -- nested `TensorProduct.inductionOn` with `simp` over base-changed determinant modules
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem compatibility_baseChange (a : Hom K L) (ha : a.IsDegreewiseSurjective)
     [Module.Finite R (LinearMap.ker a.neg)] [Module.Projective R (LinearMap.ker a.neg)]
     [Module.Finite R (LinearMap.ker a.zero)] [Module.Projective R (LinearMap.ker a.zero)]

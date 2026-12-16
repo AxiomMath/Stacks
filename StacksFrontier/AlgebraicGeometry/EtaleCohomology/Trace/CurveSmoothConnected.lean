@@ -31,7 +31,8 @@ theorem isCurve_of_smoothOfRelativeDimension_one_of_connectedSpace {k : Type u} 
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have : IsIntegral U := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
   have : Nonempty U := ConnectedSpace.toNonempty
-  { topologicalKrullDim_eq_one := by
+  { toIsIntegral := inferInstance
+    topologicalKrullDim_eq_one := by
       exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f }
 
 end AlgebraicGeometry

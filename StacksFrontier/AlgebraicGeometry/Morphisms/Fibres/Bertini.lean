@@ -544,15 +544,15 @@ private theorem mem_adjoin_range_iff
   let D := IntermediateField.adjoin A (Set.range (algebraMap K E))
   let C := IntermediateField.adjoin K {t}
   constructor
-  · apply IntermediateField.adjoin_le_subfield
-    · rintro z ⟨a, rfl⟩
-      exact adjoin_base_le F K E {t} a.property
-    · exact C.set_range_subset
-  · apply IntermediateField.adjoin_le_subfield
-    · exact IntermediateField.subset_adjoin A _
-    · intro w hw
-      rw [Set.mem_singleton_iff.mp hw]
-      exact self_mem_adjoin_adjoin t _
+  · refine fun hz => IntermediateField.adjoin_le_subfield A _ (K := C.toSubfield) ?_
+      C.set_range_subset hz
+    rintro z ⟨a, rfl⟩
+    exact adjoin_base_le F K E {t} a.property
+  · refine fun hz => IntermediateField.adjoin_le_subfield K {t} (K := D.toSubfield)
+      (IntermediateField.subset_adjoin A _) ?_ hz
+    intro w hw
+    rw [Set.mem_singleton_iff.mp hw]
+    exact self_mem_adjoin_adjoin t _
 
 private theorem isGeometricallyIrreducible_adjoin_transcendental
     {F K E : Type u} [Field F] [Field K] [Field E]

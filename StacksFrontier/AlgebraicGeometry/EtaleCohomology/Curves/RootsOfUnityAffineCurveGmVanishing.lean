@@ -132,6 +132,7 @@ theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_clauses_one_three_of_gm
     (hn : IsUnit (n : k)) (hdvd : ∀ x : schemePicard X, ∃ y, x = n • y) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₁ q) := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   refine ⟨baseRootsToEtaleH0_bijective_of_isIntegral B k X hX f n
     (Nat.pos_of_ne_zero (ne_zero_of_isUnit_natCast k n hn)), fun q hq => ?_⟩
   rcases Nat.lt_or_ge q 3 with hq3 | hq3

@@ -55,14 +55,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The inverse of a scheme isomorphism undoes the isomorphism on points. -/
-private theorem iso_inv_hom_apply {A B : Scheme.{u}} (e : A ≅ B) (y : A) : e.inv (e.hom y) = y :=
-  (Scheme.homeoOfIso e).symm_apply_apply y
-
-/-- A scheme isomorphism undoes its inverse on points. -/
-private theorem iso_hom_inv_apply {A B : Scheme.{u}} (e : A ≅ B) (y : B) : e.hom (e.inv y) = y :=
-  (Scheme.homeoOfIso e).apply_symm_apply y
-
 namespace DescentDatum
 
 variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
@@ -102,7 +94,7 @@ lemma mem_of_isTransitionInvariantSet' (hE : D.IsTransitionInvariantSet E)
   have h : z ∈ ⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E := hz
   rw [← D.isTransitionInvariantSet_def E hE] at h
   obtain ⟨y, hy, rfl⟩ := h
-  rwa [iso_inv_hom_apply]
+  rwa [Scheme.hom_inv_apply]
 
 /-! ### The inclusion implies the equality -/
 
@@ -125,7 +117,7 @@ theorem isTransitionInvariantSet_of_subset
   · change pullback.fst (D.over.hom ≫ f) f (D.transitionPullbackIso.inv z) ∈ E
     rw [D.transitionPullbackIso_inv_eq]
     simpa only [Scheme.Hom.comp_apply, hswap] using hmem
-  · exact iso_hom_inv_apply _ z
+  · exact Scheme.inv_hom_apply _ z
 
 end DescentDatum
 
@@ -142,7 +134,7 @@ theorem isTransitionInvariantSet_of_isInvariantSet (E : Set D.over.left)
   refine D.isTransitionInvariantSet_of_subset E ?_
   rintro z ⟨y, hy, rfl⟩
   set r := (descentDatumGroupoidArrowsIso D).inv.base y with hr
-  have hey : (descentDatumGroupoidArrowsIso D).hom r = y := iso_hom_inv_apply _ y
+  have hey : (descentDatumGroupoidArrowsIso D).hom r = y := Scheme.inv_hom_apply _ y
   have hT : (equivariantActionGroupoid (descentDatumToEquivariant D)).target.left.base r ∈ E := by
     rwa [descentDatumGroupoid_target_left_apply, hey]
   have hS : (equivariantActionGroupoid (descentDatumToEquivariant D)).source.left.base r ∈ E :=
@@ -160,7 +152,7 @@ private lemma mem_of_isTransitionInvariantSet_source (E : Set D.over.left)
   rw [descentDatumGroupoid_source_left_apply] at hr
   rw [descentDatumGroupoid_target_left_apply]
   have h := D.mem_of_isTransitionInvariantSet' E hE _ hr
-  rwa [iso_inv_hom_apply] at h
+  rwa [Scheme.hom_inv_apply] at h
 
 /-- **A subset invariant under the gluing isomorphism of a descent datum is invariant under the
 groupoid of the datum.** -/

@@ -285,12 +285,13 @@ noncomputable abbrev pushX :
 noncomputable def adjunctionY : restrictionY JY JW (pY := pY) O ⊣ pushY JY JW adjY O :=
   SheafOfModules.pushforwardPushforwardAdj.{w} adjY (𝟙 _) (ringMapY JY JW adjY O)
     (by
-      ext U : 2
-      change O.obj.map (adjY.counit.app U.unop).op = O.obj.map (adjY.counit.app U.unop).op ≫ 𝟙 _
-      rw [Category.comp_id])
+      ext U : 3
+      change 𝟙 _ ≫ O.obj.map (adjY.counit.app U.unop).op =
+        O.obj.map (adjY.counit.app U.unop).op ≫ 𝟙 _
+      rw [Category.id_comp, Category.comp_id])
     (by
-      ext U : 2
-      change 𝟙 _ ≫ O.obj.map (adjY.counit.app (pY.obj U.unop)).op ≫
+      ext U : 3
+      change (𝟙 _ ≫ O.obj.map (adjY.counit.app (pY.obj U.unop)).op) ≫
         O.obj.map (pY.map (adjY.unit.app U.unop)).op = 𝟙 _
       simp only [Category.id_comp, ← Functor.map_comp, ← op_comp]
       simp)
@@ -301,16 +302,17 @@ noncomputable def adjunctionX :
   SheafOfModules.pushforwardPushforwardAdj.{w} adjX (ringMapV JX JY JV JW c O)
     (ringMapX JX JY JV JW adjX c O)
     (by
-      ext U : 2
-      change O.obj.map (u.map (adjX.counit.app U.unop)).op =
+      ext U : 3
+      change 𝟙 _ ≫ O.obj.map (u.map (adjX.counit.app U.unop)).op =
         O.obj.map (c.inv.app (b.obj U.unop) ≫ u.map (adjX.counit.app U.unop)).op ≫
           O.obj.map (c.hom.app (b.obj U.unop)).op
-      simp only [← Functor.map_comp, ← op_comp, Iso.hom_inv_id_app_assoc])
+      simp only [Category.id_comp, ← Functor.map_comp, ← op_comp, Iso.hom_inv_id_app_assoc])
     (by
-      ext V : 2
-      change O.obj.map (c.hom.app V.unop).op ≫
-        O.obj.map (c.inv.app (b.obj (p.obj V.unop)) ≫ u.map (adjX.counit.app (p.obj V.unop))).op ≫
+      ext V : 3
+      change (O.obj.map (c.hom.app V.unop).op ≫
+        O.obj.map (c.inv.app (b.obj (p.obj V.unop)) ≫ u.map (adjX.counit.app (p.obj V.unop))).op) ≫
           O.obj.map (pY.map (uV.map (adjX.unit.app V.unop))).op = 𝟙 _
+      rw [Category.assoc]
       have key : pY.map (uV.map (adjX.unit.app V.unop)) ≫ (c.inv.app (b.obj (p.obj V.unop)) ≫
           u.map (adjX.counit.app (p.obj V.unop))) ≫ c.hom.app V.unop = 𝟙 _ := by
         have h := c.inv.naturality (adjX.unit.app V.unop)

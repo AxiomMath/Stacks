@@ -268,8 +268,7 @@ private theorem spanFinrank_ker_map_le_of_gci_away_fin
       rw [← RingHom.quotientKerEquivOfSurjective_apply_mk hsurjP x, ← heS,
         RingEquiv.symm_apply_apply]
     rw [hψdef]
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, h1]
+    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom, h1]
     exact Ideal.Quotient.lift_mk _ _ _
   let : Algebra S (IsLocalRing.ResidueField A) := ψ.toAlgebra
   have : IsScalarTower P.Ring S (IsLocalRing.ResidueField A) :=
@@ -420,8 +419,6 @@ theorem Algebra.Generators.spanFinrank_ker_map_le_of_exists_isGlobalCompleteInte
     rw [Algebra.Generators.algebraMap_apply, Algebra.Generators.algebraMap_apply,
       show ρ x = MvPolynomial.rename ee x from rfl, MvPolynomial.aeval_rename]
     rfl
-  have hcc : ∀ I : Ideal P.Ring,
-      Ideal.comap ρ I = Ideal.comap (ρ : P'.Ring →+* P.Ring) I := fun _ => rfl
   have hker' : P'.ker = P.ker.comap ρ := by
     ext x
     change algebraMap P'.Ring S x = 0 ↔ _
@@ -430,14 +427,14 @@ theorem Algebra.Generators.spanFinrank_ker_map_le_of_exists_isGlobalCompleteInte
   have hq'' : q.comap (algebraMap P'.Ring S)
       = (q.comap (algebraMap P.Ring S)).comap ρ := by
     ext x
-    rw [Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_comap, hmap]
+    rw [Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_comap, hmap, RingHom.coe_coe]
   let : Algebra P'.Ring A := ((algebraMap P.Ring A).comp (ρ : P'.Ring →+* P.Ring)).toAlgebra
   have halg : ∀ x : P'.Ring, algebraMap P'.Ring A x = algebraMap P.Ring A (ρ x) := fun _ => rfl
   have hmem : ∀ x : P'.Ring, x ∈ (q.comap (algebraMap P'.Ring S)).primeCompl ↔
       ρ x ∉ q.comap (algebraMap P.Ring S) := by
     intro x
     change x ∉ q.comap (algebraMap P'.Ring S) ↔ _
-    rw [hq'', Ideal.mem_comap]
+    rw [hq'', Ideal.mem_comap, RingHom.coe_coe]
   have hmono : Submonoid.map ρ (q.comap (algebraMap P'.Ring S)).primeCompl
       = (q.comap (algebraMap P.Ring S)).primeCompl := by
     ext y
@@ -457,7 +454,7 @@ theorem Algebra.Generators.spanFinrank_ker_map_le_of_exists_isGlobalCompleteInte
   have hideal : P'.ker.map (algebraMap P'.Ring A) = P.ker.map (algebraMap P.Ring A) := by
     have h1 : (algebraMap P'.Ring A) = (algebraMap P.Ring A).comp (ρ : P'.Ring →+* P.Ring) :=
       RingHom.ext halg
-    rw [h1, ← Ideal.map_map, hker', hcc,
+    rw [h1, ← Ideal.map_map, hker',
       Ideal.map_comap_of_surjective (ρ : P'.Ring →+* P.Ring) ρ.surjective]
   rw [← hideal]
   exact spanFinrank_ker_map_le_of_gci_away_fin k S P' q c hc' A hgq hgci

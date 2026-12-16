@@ -118,7 +118,6 @@ section Projection
 -- transparency: the codomain of the whiskered transformation is `R ⋙ (Functor.const _).obj U`
 -- with `U` spelled as the point of that cocone, and the codomain of the transformation being
 -- defined is `(Functor.const _).obj U`.
-attribute [local implicit_reducible] CategoryTheory.Over.forgetCocone
 
 @[implicit_reducible] private def baseChangeProjection
     (U V : AlgebraicGeometry.BigFppfOver B S hS)

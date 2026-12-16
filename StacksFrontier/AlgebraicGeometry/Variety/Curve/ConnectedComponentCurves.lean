@@ -172,7 +172,7 @@ instance isCurve_componentι_comp (i : Fin (componentCount Y)) :
     irreducibleSpace_of_isNormal_of_connectedSpace _ inferInstance
   have : IsIntegral (componentOpens f i).toScheme :=
     isIntegral_of_irreducibleSpace_of_isReduced _
-  exact { toIsVariety := { }
+  exact { toIsVariety := { toIsIntegral := inferInstance }
           topologicalKrullDim_eq_one :=
             topologicalKrullDim_eq_of_smoothOfRelativeDimension (componentι f i ≫ f) 1 }
 

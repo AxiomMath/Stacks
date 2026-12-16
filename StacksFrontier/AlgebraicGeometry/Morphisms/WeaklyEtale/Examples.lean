@@ -21,7 +21,8 @@ a morphism `f` is weakly étale if it is
 * `AlgebraicGeometry.WeaklyEtale.of_isOpenImmersion`: an open immersion is weakly étale.
 * `AlgebraicGeometry.WeaklyEtale.of_flat_of_formallyUnramified`: a flat, formally unramified
   morphism locally of finite type is weakly étale.
-* `AlgebraicGeometry.WeaklyEtale.of_etale`: an étale morphism is weakly étale.
+* Mathlib's `AlgebraicGeometry.WeaklyEtale.instOfEtale`, tagged here: an étale morphism is
+  weakly étale.
 
 ## Implementation notes
 
@@ -59,9 +60,8 @@ theorem of_isOpenImmersion [IsOpenImmersion f] : WeaklyEtale f :=
 instance (priority := 900) of_flat_of_formallyUnramified [Flat f] [FormallyUnramified f]
     [LocallyOfFiniteType f] : WeaklyEtale f where
 
-/-- An étale morphism of schemes is weakly étale. -/
-@[stacks 094X "(4) étale"]
-theorem of_etale [Etale f] : WeaklyEtale f :=
-  of_flat_of_formallyUnramified f
+-- An étale morphism of schemes is weakly étale: Mathlib's instance
+-- `AlgebraicGeometry.WeaklyEtale.instOfEtale`.
+add_to_stacks 094X "(4) étale" AlgebraicGeometry.WeaklyEtale.instOfEtale
 
 end AlgebraicGeometry.WeaklyEtale

@@ -75,7 +75,7 @@ theorem exists_fg_le_ker_forall_exists_pow_mul_mem {A P B : Type*} [CommRing A] 
     [CommRing B] [Algebra A P] [Algebra A B] [Algebra.FinitePresentation A P]
     [Algebra.FinitePresentation A B] (ρ : P →ₐ[A] B) {ι : Type*} [Finite ι] (x : ι → P)
     (hx : ∀ i, Function.Surjective (Localization.awayMap ρ.toRingHom (x i))) :
-    ∃ I : Ideal P, I.FG ∧ I ≤ RingHom.ker ρ ∧
+    ∃ I : Ideal P, I.FG ∧ I ≤ RingHom.ker (ρ : P →+* B) ∧
       ∀ i, ∀ p, ρ p = 0 → ∃ n : ℕ, x i ^ n * p ∈ I := by
   classical
   have hfg (i : ι) :

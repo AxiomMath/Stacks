@@ -190,8 +190,7 @@ public theorem ofR_sigma0_algebraMap (f : (ZMod 2)[X]) :
 /-- The ring endomorphism `x ↦ x + 1`, `y ↦ y + x` of `K`. -/
 public def alphaHom : K →+* K :=
   AdjoinRoot.lift (ofR.comp sigma0.toRingHom) (y + x) (by
-    rw [eval₂_eqn, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      ofR_sigma0_algebraMap]
+    rw [eval₂_eqn, RingHom.comp_apply, RingEquiv.coe_toRingHom, ofR_sigma0_algebraMap]
     simp only [cub, map_add, map_pow, aeval_X, map_one]
     have h := y_sq_add_y
     linear_combination h + (x ^ 3 + 2 * x ^ 2 + 3 * x + 2 + x * y) * two_eq_zero)
@@ -777,7 +776,7 @@ public theorem pow_le_ell (m : ℕ) (hm : 1 ≤ m) :
         by_cases h2 : aeval x (p.2 : (ZMod 2)[X]) * y = 0
         · rw [h2, add_zero] at hz ⊢; exact hA hz
         exact le_trans (le_min (hA h1) (hB h2)) (ord_add_ge h1 h2 hz)
-      · simp only [D, Finsupp.single_apply, Ne.symm hv, ite_false, neg_zero]
+      · simp only [D, Finsupp.single_apply, hv, ite_false, neg_zero]
         have hx : x ∈ v.val := by
           by_contra h; exact hv (eq_infPlace h)
         exact (Place.ord_nonneg_iff (isDiscrete (ZMod 2) v) hz).2 (mem_of_x_mem_poly hx _ _)⟩
@@ -860,7 +859,7 @@ public theorem exists_principalDivisor_eq {D : Place K →₀ ℤ} (hD : divNorm
       intro u
       by_cases hu : u = v
       · subst hu; simp only [Finsupp.single_eq_same]; have := hF u; simp at this; omega
-      · simp only [Finsupp.single_apply, Ne.symm hu, ite_false]; exact hF u
+      · simp only [Finsupp.single_apply, hu, ite_false]; exact hF u
     have := divNorm_mono (ZMod 2) h1
     rw [divNorm_single, hNF, zpow_one] at this
     have hx : x ∈ v.val := by by_contra h; exact hv (eq_infPlace h)

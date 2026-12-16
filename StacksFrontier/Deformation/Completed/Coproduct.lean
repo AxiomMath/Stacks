@@ -52,7 +52,7 @@ private noncomputable def extendAlgHom
     AdicCompletion I A →ₐ[Λ] D := by
   have hpow (n : ℕ) : (I ^ n).map f.toRingHom ≤ J ^ n := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' hIJ n
+    exact pow_le_pow_left hIJ n
   let fbar : (n : ℕ) → AdicCompletion I A →ₐ[Λ] D ⧸ J ^ n := fun n =>
     (Ideal.quotientMapₐ (J ^ n) f (Ideal.map_le_iff_le_comap.mp (hpow n))).comp
       ((AdicCompletion.evalₐ I n).restrictScalars Λ)
@@ -115,7 +115,7 @@ private theorem algHom_ext_adicCompletion
       simpa only [Ideal.smul_top_eq_map, Submodule.restrictScalars_mem] using hx
     have hpow : (I ^ n).map (F.toRingHom.comp (algebraMap T (AdicCompletion I T))) ≤ J ^ n := by
       rw [Ideal.map_pow]
-      exact pow_le_pow_left' hF n
+      exact pow_le_pow_left hF n
     have := Ideal.mem_map_of_mem (f := F.toRingHom) hx'
     rw [Ideal.map_map] at this
     simpa [Ideal.mul_top] using hpow this
@@ -133,10 +133,10 @@ private noncomputable def completionObject
     {Λ k T : Type*} [CommRing Λ] [Field k] [CommRing T]
     [Algebra Λ k] [Algebra Λ T]
     (q : T →ₐ[Λ] k) (hq : Function.Surjective q)
-    (hfg : (RingHom.ker q.toRingHom).FG) :
+    (hfg : (RingHom.ker (q : T →+* k)).FG) :
     CompleteLocalAlgCat Λ k := by
-  let I : Ideal T := RingHom.ker q.toRingHom
-  have hmax : I.IsMaximal := RingHom.ker_isMaximal_of_surjective q.toRingHom hq
+  let I : Ideal T := RingHom.ker (q : T →+* k)
+  have hmax : I.IsMaximal := RingHom.ker_isMaximal_of_surjective (q : T →+* k) hq
   have hmapmax : (I.map (algebraMap T (AdicCompletion I T))).IsMaximal :=
     AdicCompletion.isMaximal_map_of_le I I le_rfl hfg
   let Ic : Ideal (AdicCompletion I T) := I.map (algebraMap T (AdicCompletion I T))
@@ -161,18 +161,18 @@ private noncomputable def completionObject
   have hnoeth : IsNoetherianRing (AdicCompletion I T) :=
     complete_local_ring_noetherian _ hcomplete hmaxfg
   have hlocal : IsLocalRing (AdicCompletion I T) := inferInstance
-  have hlocalq : IsLocalRing (AdicCompletion (RingHom.ker q.toRingHom) T) := by
+  have hlocalq : IsLocalRing (AdicCompletion (RingHom.ker (q : T →+* k)) T) := by
     change IsLocalRing (AdicCompletion I T)
     exact hlocal
   letI := hlocalq
   let qhat : AdicCompletion I T →ₐ[Λ] k := AdicCompletion.kerProj hq
   have hqhat : Function.Surjective qhat :=
     AdicCompletion.kerProj_surjective hq
-  have hker : RingHom.ker qhat.toRingHom =
+  have hker : RingHom.ker (qhat : AdicCompletion I T →+* k) =
       IsLocalRing.maximalIdeal (AdicCompletion I T) := by
-    change RingHom.ker qhat.toRingHom =
-      IsLocalRing.maximalIdeal (AdicCompletion (RingHom.ker q.toRingHom) T)
-    exact IsLocalRing.ker_eq_maximalIdeal qhat.toRingHom hqhat
+    change RingHom.ker (qhat : AdicCompletion I T →+* k) =
+      IsLocalRing.maximalIdeal (AdicCompletion (RingHom.ker (q : T →+* k)) T)
+    exact IsLocalRing.ker_eq_maximalIdeal (qhat : AdicCompletion I T →+* k) hqhat
   have hres :
       (AdicCompletion I T ⧸ IsLocalRing.maximalIdeal (AdicCompletion I T)) ≃ₐ[Λ] k :=
     (Ideal.quotientEquivAlgOfEq Λ hker.symm).trans
@@ -215,7 +215,7 @@ private theorem tensorResidueMap_surjective {Λ k : Type*} [CommRing Λ] [Field 
 private theorem tensorResidueMap_kernel_fg {Λ k : Type*} [CommRing Λ] [Field k]
     [Algebra Λ k] [Algebra.FiniteType Λ k]
     (A B : CompleteLocalAlgCat Λ k) :
-    (RingHom.ker (tensorResidueMap A B).toRingHom).FG := by
+    (RingHom.ker (tensorResidueMap A B : A ⊗[Λ] B →+* k)).FG := by
   let fA := residueAlgHom A
   let fB := residueAlgHom B
   have hfA : Function.Surjective fA :=
@@ -228,17 +228,13 @@ private theorem tensorResidueMap_kernel_fg {Λ k : Type*} [CommRing Λ] [Field k
   have hfgB : (RingHom.ker fB.toRingHom).FG := by
     rw [residueAlgHom_ker B]
     exact Ideal.fg_of_isNoetherianRing (IsLocalRing.maximalIdeal B)
-  have hkerMap : (RingHom.ker (residueTensorMap A B).toRingHom).FG := by
-    change (RingHom.ker (Algebra.TensorProduct.map fA fB)).FG
+  have hkerMap : (RingHom.ker (residueTensorMap A B : A ⊗[Λ] B →+* k ⊗[Λ] k)).FG := by
+    change (RingHom.ker (Algebra.TensorProduct.map fA fB : A ⊗[Λ] B →+* k ⊗[Λ] k)).FG
     rw [Algebra.TensorProduct.map_ker fA fB hfA hfB]
     exact Submodule.FG.sup (hfgA.map _) (hfgB.map _)
-  have hkerMul :
-      (RingHom.ker (Algebra.TensorProduct.lmul' Λ : k ⊗[Λ] k →ₐ[Λ] k).toRingHom).FG := by
-    change (KaehlerDifferential.ideal Λ k).FG
-    exact KaehlerDifferential.ideal_fg (R := Λ) (S := k)
-  exact Ideal.fg_ker_comp (residueTensorMap A B).toRingHom
-    (Algebra.TensorProduct.lmul' Λ).toRingHom hkerMap hkerMul
-    (Algebra.TensorProduct.map_surjective fA fB hfA hfB)
+  exact Ideal.fg_ker_comp (residueTensorMap A B : A ⊗[Λ] B →+* k ⊗[Λ] k)
+    ((Algebra.TensorProduct.lmul' Λ : k ⊗[Λ] k →ₐ[Λ] k) : k ⊗[Λ] k →+* k) hkerMap
+    (KaehlerDifferential.ideal_fg Λ k) (Algebra.TensorProduct.map_surjective fA fB hfA hfB)
 
 private noncomputable def binaryCoproductObject {Λ k : Type*} [CommRing Λ] [Field k]
     [Algebra Λ k] [Algebra.FiniteType Λ k]
@@ -252,7 +248,7 @@ private noncomputable def binaryCoproductObjectι {Λ k : Type*} [CommRing Λ] [
     (A B : CompleteLocalAlgCat Λ k) :
     (A ⊗[Λ] B) →ₐ[Λ] binaryCoproductObject A B := by
   let q := tensorResidueMap A B
-  let I : Ideal (A ⊗[Λ] B) := RingHom.ker q.toRingHom
+  let I : Ideal (A ⊗[Λ] B) := RingHom.ker (q : A ⊗[Λ] B →+* k)
   letI : IsScalarTower Λ (A ⊗[Λ] B) (AdicCompletion I (A ⊗[Λ] B)) :=
     IsScalarTower.of_algebraMap_eq' rfl
   exact IsScalarTower.toAlgHom Λ (A ⊗[Λ] B) (AdicCompletion I (A ⊗[Λ] B))
@@ -261,12 +257,12 @@ private theorem binaryCoproductObject_maximalIdeal {Λ k : Type*} [CommRing Λ] 
     [Algebra Λ k] [Algebra.FiniteType Λ k]
     (A B : CompleteLocalAlgCat Λ k) :
     IsLocalRing.maximalIdeal (binaryCoproductObject A B) =
-      (RingHom.ker (tensorResidueMap A B).toRingHom).map
+      (RingHom.ker (tensorResidueMap A B : A ⊗[Λ] B →+* k)).map
         (binaryCoproductObjectι A B).toRingHom := by
   let q := tensorResidueMap A B
-  let I : Ideal (A ⊗[Λ] B) := RingHom.ker q.toRingHom
+  let I : Ideal (A ⊗[Λ] B) := RingHom.ker (q : A ⊗[Λ] B →+* k)
   have hfg : I.FG := tensorResidueMap_kernel_fg A B
-  have hmax : I.IsMaximal := RingHom.ker_isMaximal_of_surjective q.toRingHom
+  have hmax : I.IsMaximal := RingHom.ker_isMaximal_of_surjective (q : A ⊗[Λ] B →+* k)
     (tensorResidueMap_surjective A B)
   have hmapi : (I.map (algebraMap (A ⊗[Λ] B) (AdicCompletion I (A ⊗[Λ] B)))).IsMaximal :=
     AdicCompletion.isMaximal_map_of_le I I le_rfl hfg
@@ -283,7 +279,7 @@ private theorem binaryCoproductObject_maximalIdeal {Λ k : Type*} [CommRing Λ] 
       I.map (algebraMap (A ⊗[Λ] B) (AdicCompletion I (A ⊗[Λ] B))) :=
     (IsLocalRing.eq_maximalIdeal hmapi).symm
   change IsLocalRing.maximalIdeal (AdicCompletion I (A ⊗[Λ] B)) =
-    (RingHom.ker (tensorResidueMap A B).toRingHom).map
+    (RingHom.ker (tensorResidueMap A B : A ⊗[Λ] B →+* k)).map
       (algebraMap (A ⊗[Λ] B) (AdicCompletion I (A ⊗[Λ] B)))
   simpa [q, I] using h
 
@@ -295,7 +291,7 @@ private theorem binaryCoproductObject_residue_map {Λ k : Type*} [CommRing Λ] [
           (binaryCoproductObjectι A B x)) =
       tensorResidueMap A B x := by
   let q := tensorResidueMap A B
-  let I : Ideal (A ⊗[Λ] B) := RingHom.ker q.toRingHom
+  let I : Ideal (A ⊗[Λ] B) := RingHom.ker (q : A ⊗[Λ] B →+* k)
   let hq := tensorResidueMap_surjective A B
   let O := binaryCoproductObject A B
   let : CommRing (AdicCompletion I (A ⊗[Λ] B)) := O.commRing
@@ -305,10 +301,9 @@ private theorem binaryCoproductObject_residue_map {Λ k : Type*} [CommRing Λ] [
   have hqhat : Function.Surjective qhat := by
     change Function.Surjective (AdicCompletion.kerProj hq)
     exact AdicCompletion.kerProj_surjective hq
-  have hker : RingHom.ker qhat =
-      IsLocalRing.maximalIdeal (AdicCompletion I (A ⊗[Λ] B)) := by
-    change RingHom.ker qhat.toRingHom = _
-    exact IsLocalRing.ker_eq_maximalIdeal qhat.toRingHom hqhat
+  have hker : RingHom.ker (qhat : AdicCompletion I (A ⊗[Λ] B) →+* k) =
+      IsLocalRing.maximalIdeal (AdicCompletion I (A ⊗[Λ] B)) :=
+    IsLocalRing.ker_eq_maximalIdeal _ hqhat
   change ((Ideal.quotientEquivAlgOfEq Λ hker.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective hqhat))
     (Ideal.Quotient.mk (IsLocalRing.maximalIdeal (AdicCompletion I (A ⊗[Λ] B)))
@@ -335,12 +330,12 @@ private noncomputable def binaryCoproductInclude {Λ : Type u} {k : Type w} [Com
             (binaryCoproductObjectι A B).toRingHom := by
         rw [Ideal.map_map]
         rfl
-      _ ≤ (RingHom.ker (tensorResidueMap A B).toRingHom).map
+      _ ≤ (RingHom.ker (tensorResidueMap A B : A ⊗[Λ] B →+* k)).map
           (binaryCoproductObjectι A B).toRingHom :=
         Ideal.map_mono <| by
           rw [Ideal.map_le_iff_le_comap]
           intro c hc
-          change i c ∈ RingHom.ker (tensorResidueMap A B).toRingHom
+          change i c ∈ RingHom.ker (tensorResidueMap A B : A ⊗[Λ] B →+* k)
           rw [RingHom.mem_ker]
           change tensorResidueMap A B (i c) = 0
           rw [hi]
@@ -423,7 +418,7 @@ private noncomputable def binaryCoproductDesc {Λ : Type u} {k : Type w} [CommRi
     binaryCoproductObject A B ⟶ D := by
   let q := tensorResidueMap A B
   let T := A ⊗[Λ] B
-  let I : Ideal T := RingHom.ker q.toRingHom
+  let I : Ideal T := RingHom.ker (q : A ⊗[Λ] B →+* k)
   let F : T →ₐ[Λ] D := binaryTensorMap A B f g
   have hresF : (residueAlgHom D).comp F = q := binaryTensorMap_residue A B f g
   have hIJ : I.map F.toRingHom ≤ IsLocalRing.maximalIdeal D := by
@@ -517,7 +512,7 @@ private theorem binaryCoproduct_hom_ext {Λ : Type u} {k : Type w} [CommRing Λ]
     (hR : binaryCoproductInr A B ≫ F = binaryCoproductInr A B ≫ G) : F = G := by
   let q := tensorResidueMap A B
   let T := A ⊗[Λ] B
-  let I : Ideal T := RingHom.ker q.toRingHom
+  let I : Ideal T := RingHom.ker (q : A ⊗[Λ] B →+* k)
   have hcomp : F.hom.comp (binaryCoproductObjectι A B) =
       G.hom.comp (binaryCoproductObjectι A B) :=
     tensor_algHom_ext

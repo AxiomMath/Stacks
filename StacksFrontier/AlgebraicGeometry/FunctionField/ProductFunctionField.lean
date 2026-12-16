@@ -352,7 +352,7 @@ theorem pullbackFunctionFieldEquiv_naturality [IsDominant π] (z : (pullback f g
     have := isFractionRing_functionFieldTensorToPullback k f g
     exact DFunLike.congr_fun (IsLocalization.ringHom_ext (nonZeroDivisors _) H) z
   refine DFunLike.ext' (tensorProduct_coe_ext _ _ fun a b => ?_)
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
   rw [functionFieldTensorToPullback_tmul, map_mul, h₁, h₂, pullbackFunctionFieldEquiv_mul,
     pullbackFunctionFieldEquiv_mul, IsFractionRing.map,
     IsLocalization.map_eq]

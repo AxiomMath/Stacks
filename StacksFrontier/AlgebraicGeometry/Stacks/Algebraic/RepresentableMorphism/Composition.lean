@@ -373,7 +373,6 @@ public lemma isRepresentableMorphism_comp
     · intro z
       apply Over.OverMorphism.ext
       simp [Over.iteratedSliceEquiv, Over.eqToHom_left]
-      rfl
   have hR := TwoFibreProductOver.fst_isFiberedInGroupoids U p r (F ⋙ G) H hp hr
     (by rw [Functor.assoc, hG, hF]) hH
   have hB' := isFibredEquivalence_of_isEquivalence (Over.forget M) _

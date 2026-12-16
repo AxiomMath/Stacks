@@ -245,7 +245,8 @@ private theorem adic_completion_quotient_map_bijective
   · rintro ⟨r⟩ ⟨s⟩ h
     apply Ideal.Quotient.eq.mpr
     have hmem : algebraMap R C r - algebraMap R C s ∈ J := Ideal.Quotient.eq.mp h
-    have hmemKer : algebraMap R C (r - s) ∈ RingHom.ker (AdicCompletion.evalₐ I n).toRingHom := by
+    have hmemKer : algebraMap R C (r - s) ∈
+        RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I R →+* R ⧸ I ^ n) := by
       rw [hker]
       simpa [map_sub] using hmem
     have hquot : Ideal.Quotient.mk (I ^ n) (r - s) = 0 := by

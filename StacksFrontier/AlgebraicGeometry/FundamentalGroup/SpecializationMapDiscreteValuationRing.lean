@@ -504,7 +504,7 @@ private theorem isNoetherianRing_of_isStrictHenselization
       rfl
     have hcomp := RingHom.congr_fun hsh.residueFieldEquiv_comp
       (algebraMap R (maximalIdeal R).ResidueField x)
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom] at hcomp
+    simp only [RingHom.comp_apply, RingHom.coe_coe] at hcomp
     rw [hval, hcomp,
       Ideal.ResidueField.map_algebraMap (maximalIdeal R) (maximalIdeal A) (algebraMap R A)
         (IsLocalRing.maximalIdeal_comap (algebraMap R A)).symm x]

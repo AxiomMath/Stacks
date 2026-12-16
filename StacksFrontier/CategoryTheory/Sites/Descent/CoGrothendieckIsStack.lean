@@ -67,15 +67,16 @@ universe w v₁ u₁ v₂ u₂
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
   (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{max v₁ v₂, max u₁ u₂})
 
-/-- **The identification of a fibre of `F` with the corresponding fibre of `∫ᶜ F` is an
+/- **The identification of a fibre of `F` with the corresponding fibre of `∫ᶜ F` is an
 equivalence.**  This is the instance Mathlib attaches to
 `CategoryTheory.Functor.Fiber.inducedFunctor` of
-`CategoryTheory.Pseudofunctor.CoGrothendieck.comp_const`, recorded at the
-`CategoryTheory.Pseudofunctor.CoGrothendieck.fiberFunctor` spelling that the comparison with the
-pullback pseudofunctor uses. -/
-@[sga "4 VI 7.1.4" "partial", sga "4 XVII 2.2.12" "partial", sga "4 XVII 3.3.3" "Reverse direction"]
-instance isEquivalence_fiberFunctor (S : 𝒮) : (fiberFunctor F S).IsEquivalence :=
-  inferInstanceAs (Fiber.inducedFunctor (comp_const F S)).IsEquivalence
+`CategoryTheory.Pseudofunctor.CoGrothendieck.comp_const`; instance synthesis also finds it at the
+`CategoryTheory.Pseudofunctor.CoGrothendieck.fiberFunctor` spelling, an abbreviation. SGA 4 XVII
+2.2.12 ("partial") is registered on it in `StacksFrontier.EgaSgaIndex.SGA4.ExposesXToXIX`. -/
+add_to_sga "4 VI 7.1.4" "partial"
+  instIsEquivalenceαCategoryObjLocallyDiscreteOppositeCatMkOpFiberForgetInducedFunctor
+add_to_sga "4 XVII 3.3.3" "Reverse direction"
+  instIsEquivalenceαCategoryObjLocallyDiscreteOppositeCatMkOpFiberForgetInducedFunctor
 
 /-- Every component of
 `CategoryTheory.Pseudofunctor.CoGrothendieck.pullbackCmpStrongTrans` is an equivalence: it is
@@ -84,7 +85,8 @@ with the corresponding fibre of `∫ᶜ F`. -/
 @[sga "4 XVII 3.3.3" "Reverse direction"]
 lemma isEquivalence_pullbackCmpStrongTrans_app (a : LocallyDiscrete 𝒮ᵒᵖ) :
     ((pullbackCmpStrongTrans F).app a).toFunctor.IsEquivalence :=
-  isEquivalence_fiberFunctor F (unop a.as)
+  instIsEquivalenceαCategoryObjLocallyDiscreteOppositeCatMkOpFiberForgetInducedFunctor F
+    (unop a.as)
 
 /-- **The pullback pseudofunctor of the Grothendieck construction of `F` is a stack for a presieve
 exactly when `F` is.**  This is the transport of being a stack along

@@ -504,7 +504,7 @@ variable {R : Type u} {S : Type v} {σ : Type w} [CommRing R] [CommRing S] [Alge
 public theorem resolutionPresentation_eq_zero_of_mem (φ : MvPolynomial σ R →ₐ[R] S)
     (s₀ : Finset (resolutionCoefficientRing R S σ))
     (hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S σ)) =
-      RingHom.ker (resolutionPresentation φ)) :
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S σ →+* S)) :
     ∀ p ∈ s₀, resolutionPresentation φ p = 0 := fun _ hp =>
   RingHom.mem_ker.1 (hs₀.le (Ideal.subset_span (Finset.mem_coe.2 hp)))
 
@@ -524,7 +524,7 @@ the index sets is `DividedPowers.TateResolution.finite_finiteTateIndex`. -/
 public noncomputable def finiteTateResolution (φ : MvPolynomial σ R →ₐ[R] S)
     (hφ : Function.Surjective φ) (s₀ : Finset (resolutionCoefficientRing R S σ))
     (hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S σ)) =
-      RingHom.ker (resolutionPresentation φ))
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S σ →+* S))
     [IsNoetherianRing (resolutionCoefficientRing R S σ)] :
     Resolution R S σ φ where
   A := (finiteResolutionAlgebra s₀).carrier
@@ -582,7 +582,7 @@ variables in each degree, which is the finiteness assertion of Tag 09PN. The var
 public theorem finite_finiteTateResolution_polynomialIndices (φ : MvPolynomial σ R →ₐ[R] S)
     (hφ : Function.Surjective φ) (s₀ : Finset (resolutionCoefficientRing R S σ))
     (hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S σ)) =
-      RingHom.ker (resolutionPresentation φ))
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S σ →+* S))
     [IsNoetherianRing (resolutionCoefficientRing R S σ)] (i : ℕ) :
     Finite ((finiteTateResolution φ hφ s₀ hs₀).polynomialIndices i) :=
   finite_finiteTateIndex (finiteResolutionBase s₀)
@@ -612,7 +612,8 @@ public theorem exists_finite_tateResolution (R S : Type u) [CommRing R] [CommRin
   have : IsNoetherianRing (resolutionCoefficientRing R S (Fin k)) :=
     isNoetherianRing_of_ringEquiv (MvPolynomial (Fin k) R) ULift.ringEquiv.symm
   obtain ⟨s₀, hs₀⟩ :=
-    IsNoetherian.noetherian (RingHom.ker (resolutionPresentation φ) : Ideal _)
+    IsNoetherian.noetherian (RingHom.ker
+      (resolutionPresentation φ : resolutionCoefficientRing R S (Fin k) →+* S) : Ideal _)
   exact ⟨k, φ, finiteTateResolution φ hφ s₀ hs₀, hφ,
     fun i => finite_finiteTateResolution_polynomialIndices φ hφ s₀ hs₀ i⟩
 

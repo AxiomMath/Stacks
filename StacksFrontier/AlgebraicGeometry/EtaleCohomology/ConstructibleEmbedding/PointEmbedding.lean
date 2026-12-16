@@ -84,7 +84,7 @@ attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_s
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+  SmallEtale.hasWeakSheafifyOver_moduleCat ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 

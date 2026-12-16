@@ -131,7 +131,7 @@ lemma X1_notMem_span_X1_mul_one_sub_X0 (k : Type) [Field k] :
   have hn := hnil (Finsupp.single 0 1) hsne
   have hc1 : (1 - X 0 : mvPolyRingFin3 k).coeff (Finsupp.single 0 1) = (-1 : k) := by
     rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_one, MvPolynomial.coeff_X,
-      ite_eq_right fun h => hsne h.symm]
+      ite_eq_right hsne]
     simp
   rw [hc1] at hn
   have hz : (-1 : k) = 0 := isNilpotent_iff_eq_zero.mp hn

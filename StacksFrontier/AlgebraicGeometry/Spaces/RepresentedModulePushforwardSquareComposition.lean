@@ -57,9 +57,10 @@ schemes, `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_factoredCompar
 that of base change of charts,
 `AlgebraicGeometry.Space.smallBaseChangeSharp_factoredCompInv` — and to
 `AlgebraicGeometry.Space.representedStructureMapRing_square` itself at the two factors.  The two
-readings of the structure map of a composite of three morphisms of ringed sites are equal by
-`rfl` (`Stacks.SheafOfModules.comparisonComp_assoc`), which is what lets the compatibility
-produced by one of the two whiskering lemmas be the hypothesis of the other.
+readings of the structure map of a composite of three morphisms of ringed sites are
+definitionally equal (Mathlib's `SheafOfModules.pushforwardCompHom_assoc`, whose associator
+factor is the identity on components), which is what lets the compatibility produced by one of
+the two whiskering lemmas be the hypothesis of the other.
 
 The composite functors of sites occurring here need their continuity in whichever bracketing the
 comparison of the two routes presents them, and the two bracketings of one composite are
@@ -87,7 +88,7 @@ What is left is exactly the bookkeeping of the first and third factors, which ar
 sandwich.  Telescoping it needs, at plain variables: the two whiskering identities of
 `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/PushforwardComparisonWhiskering.lean`
 conjugated by the `pushforwardComp` on either side; the interchangeability of the two readings
-`pushforwardComp θ (comparisonComp α β)` and `pushforwardComp (comparisonComp θ α) β` of a
+`pushforwardComp θ (pushforwardCompHom α β)` and `pushforwardComp (pushforwardCompHom θ α) β` of a
 threefold composite's comparison; and Mathlib's `SheafOfModules.pushforward_assoc`, which is
 what cancels the three residual pairs of whiskered `pushforwardComp`s.
 
@@ -295,7 +296,7 @@ compatibility that the last factor of the sites level composition law — the co
 comparison of base change of schemes, whiskered with the identification of the two sites of
 `T` — asks of the transport of a direct image of sheaves of modules. -/
 theorem representedStructureMapRing_square_schemeComp :
-    SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+    SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
           (representedSchemeStructureMapRing B S hS hgc) ≫
         (Functor.sheafPushforwardContinuousNatTrans
           (Functor.whiskerLeft (representedSmallEtaleEquivalence B S hS T).functor
@@ -303,10 +304,10 @@ theorem representedStructureMapRing_square_schemeComp :
           (SmallEtale.topology B S hS (yoneda.obj T))
           (representedSchemeSmallEtaleTopology B S hS T'')).app
           (representedSchemeStructureSheaf B S hS T'') =
-      SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
-        (SheafOfModules.comparisonComp (representedSchemeStructureMapRing B S hS g)
+      SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
+        (SheafOfModules.pushforwardCompHom (representedSchemeStructureMapRing B S hS g)
           (representedSchemeStructureMapRing B S hS h)) :=
-  Stacks.SheafOfModules.comparisonComp_natTrans_whiskerLeft _ _
+  Stacks.SheafOfModules.pushforwardCompHom_natTrans_whiskerLeft _ _
     (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
       (associatedBigEtaleSite B) h.left g.left hgc.left
       (congrArg (fun m : T'' ⟶ T => m.left) w))
@@ -315,8 +316,8 @@ theorem representedStructureMapRing_square_schemeComp :
 compatibility that the third factor of the sites level composition law asks of the transport of
 a direct image of sheaves of modules. -/
 theorem representedStructureMapRing_square_whiskerRight :
-    SheafOfModules.comparisonComp
-          (SheafOfModules.comparisonComp (representedEquivSharp B S hS T)
+    SheafOfModules.pushforwardCompHom
+          (SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T)
             (representedSchemeStructureMapRing B S hS g))
           (representedSchemeStructureMapRing B S hS h) ≫
         (Functor.sheafPushforwardContinuousNatTrans
@@ -325,21 +326,21 @@ theorem representedStructureMapRing_square_whiskerRight :
           (SmallEtale.topology B S hS (yoneda.obj T))
           (representedSchemeSmallEtaleTopology B S hS T'')).app
           (representedSchemeStructureSheaf B S hS T'') =
-      SheafOfModules.comparisonComp
-        (SheafOfModules.comparisonComp
+      SheafOfModules.pushforwardCompHom
+        (SheafOfModules.pushforwardCompHom
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
           (representedEquivSharp B S hS T'))
         (representedSchemeStructureMapRing B S hS h) :=
-  Stacks.SheafOfModules.comparisonComp_natTrans_whiskerRight _ _
+  Stacks.SheafOfModules.pushforwardCompHom_natTrans_whiskerRight _ _
     (representedStructureMapRing_square B S hS g hg)
 
 /-- **The square for `h`, whiskered with base change of charts along `g`.**  This is the
 compatibility that the second factor of the sites level composition law asks of the transport of
 a direct image of sheaves of modules. -/
 theorem representedStructureMapRing_square_whiskerLeft :
-    SheafOfModules.comparisonComp
+    SheafOfModules.pushforwardCompHom
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
-          (SheafOfModules.comparisonComp (representedEquivSharp B S hS T')
+          (SheafOfModules.pushforwardCompHom (representedEquivSharp B S hS T')
             (representedSchemeStructureMapRing B S hS h)) ≫
         (Functor.sheafPushforwardContinuousNatTrans
           (Functor.whiskerLeft (smallBaseChange B S hS (representedSpaceMap B S hS g) hg)
@@ -347,12 +348,12 @@ theorem representedStructureMapRing_square_whiskerLeft :
           (SmallEtale.topology B S hS (yoneda.obj T))
           (representedSchemeSmallEtaleTopology B S hS T'')).app
           (representedSchemeStructureSheaf B S hS T'') =
-      SheafOfModules.comparisonComp
+      SheafOfModules.pushforwardCompHom
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
-        (SheafOfModules.comparisonComp
+        (SheafOfModules.pushforwardCompHom
           (smallBaseChangeSharp B S hS (representedSpaceMap B S hS h) hh)
           (representedEquivSharp B S hS T'')) :=
-  Stacks.SheafOfModules.comparisonComp_natTrans_whiskerLeft _ _
+  Stacks.SheafOfModules.pushforwardCompHom_natTrans_whiskerLeft _ _
     (representedStructureMapRing_square B S hS h hh)
 
 /-- **The structure maps of base change of charts compose, inside the square.**  This is the
@@ -360,8 +361,8 @@ compatibility that the first factor of the sites level composition law — the c
 comparison of chart base change, whiskered with the identification of the two sites of `T''` —
 asks of the transport of a direct image of sheaves of modules. -/
 theorem representedStructureMapRing_square_chartComp :
-    SheafOfModules.comparisonComp
-          (SheafOfModules.comparisonComp
+    SheafOfModules.pushforwardCompHom
+          (SheafOfModules.pushforwardCompHom
             (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
             (smallBaseChangeSharp B S hS (representedSpaceMap B S hS h) hh))
           (representedEquivSharp B S hS T'') ≫
@@ -374,10 +375,10 @@ theorem representedStructureMapRing_square_chartComp :
           (SmallEtale.topology B S hS (yoneda.obj T))
           (representedSchemeSmallEtaleTopology B S hS T'')).app
           (representedSchemeStructureSheaf B S hS T'') =
-      SheafOfModules.comparisonComp
+      SheafOfModules.pushforwardCompHom
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS hgc) hc)
         (representedEquivSharp B S hS T'') :=
-  Stacks.SheafOfModules.comparisonComp_natTrans_whiskerRight _ _
+  Stacks.SheafOfModules.pushforwardCompHom_natTrans_whiskerRight _ _
     (smallBaseChangeSharp_factoredCompInv B S hS (representedSpaceMap B S hS h)
       (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
       (representedSpaceMap_comp_eq B S hS h g hgc w))

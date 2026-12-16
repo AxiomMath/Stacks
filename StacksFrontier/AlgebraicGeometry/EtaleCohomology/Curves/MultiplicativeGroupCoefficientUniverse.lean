@@ -58,7 +58,8 @@ theorem isCurve_opensι_comp (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ 
   have : CompactSpace U :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact _)
   have : QuasiCompact (U.ι ≫ g) := (quasiCompact_iff_compactSpace _).mpr inferInstance
-  refine (isCurve_iff k _).2 ⟨{ }, ?_⟩
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
+  refine (isCurve_iff k _).2 ⟨{ toIsIntegral := inferInstance }, ?_⟩
   rw [← IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)]
   obtain ⟨x⟩ := ‹Nonempty U›
   exact (topologicalKrullDim_eq_of_isOpen k X g (U : Set X) U.isOpen ⟨x.val, x.property⟩).symm

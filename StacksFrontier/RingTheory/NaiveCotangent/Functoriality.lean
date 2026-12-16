@@ -371,7 +371,7 @@ theorem naiveCotangentComplex_functorial (P : Generators R S ι) (P' : Generator
     fun s ↦ by simp, fun R'' S'' _ _ _ _ _ _ _ _ _ _ ↦ defaultHom_comp_defaultHom _ _⟩
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
-    rw [ker_eq_ker_aeval_val, RingHom.mem_ker] at hx
+    rw [ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe] at hx
     rw [Ideal.mem_comap, ker_eq_ker_aeval_val, RingHom.mem_ker]
     simp [hx]
   · apply LinearMap.restrictScalars_injective S

@@ -374,7 +374,7 @@ theorem exists_isPrime_comap_eq_of_isRigSurjective (I : Ideal A)
     exact hh
   -- the preimage of the maximal ideal of `R'` is a prime of `C` over `m`
   refine ⟨(IsLocalRing.maximalIdeal R').comap g.toRingHom,
-    Ideal.comap_isPrime g.toRingHom _, ?_⟩
+    Ideal.comap_isPrime _ g.toRingHom, ?_⟩
   rw [Ideal.comap_comap, hring, ← Ideal.comap_comap, IsLocalRing.maximalIdeal_comap, hrmax]
 
 /-- The criterion of Stacks 0AQY, with the representability of the adic points of `Spf A`

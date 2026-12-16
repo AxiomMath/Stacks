@@ -174,6 +174,7 @@ theorem genus_le_genus_normalization_add_ncard_singularLocus [IsAlgClosed k]
       rw [congrArg (fun ψ : k →+* X.presheaf.stalk x.val => Module.finrank k
         ((ModuleCat.restrictScalars ψ).obj (OXModule.stalk (normalizationQuotient X hX) x.val))) hφ]
       have hx : x.val ∈ singularLocus X := hsupp ▸ x.property
+      have := (‹IsCurve k f›).toIsVariety.toIsIntegral
       exact finrank_normalizationQuotientStalk_eq_one_of_isNode k X hdim1 x.val (hsing x.val hx)
     rw [Finset.sum_congr rfl fun x _ => hterm x, Finset.sum_const, smul_eq_mul, mul_one,
       Finset.card_univ, ← Set.toFinset_card, ← Set.ncard_eq_toFinset_card', hsupp]

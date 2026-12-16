@@ -331,7 +331,7 @@ abbrev zeroSchemeTowerIdeal (n : ℕ) : X.IdealSheafData := zeroScheme X L s ^ n
 /-- The powers of the ideal of a zero scheme decrease. -/
 theorem zeroSchemeTowerIdeal_succ_le (n : ℕ) :
     zeroSchemeTowerIdeal X L s (n + 1) ≤ zeroSchemeTowerIdeal X L s n :=
-  pow_le_pow_right_of_le_one' le_top (Nat.le_succ n)
+  pow_le_pow_right_of_le_one le_top (Nat.le_succ n)
 
 /-- The `n`-th infinitesimal neighbourhood `Qₙ` of the zero scheme of `s`. -/
 abbrev zeroSchemeThickening (n : ℕ) : Scheme.{u} :=

@@ -297,7 +297,7 @@ private noncomputable def curveRing_baseChangeEquiv (L : Type*) [Field L]
       (MvPolynomial.algebraTensorAlgEquiv k L).toRingEquiv
   have heI : Ideal.map e₁ (Ideal.map (algebraMap B (B ⊗[k] L)) I) = Ideal.span {f'} := by
     rw [Ideal.map_span, Ideal.map_span]
-    simp only [Set.image_singleton]
+    simp only [Set.image_singleton, RingHom.coe_coe]
     have he₁ (b : B) : e₁ (algebraMap B (B ⊗[k] L) b) = MvPolynomial.map (algebraMap k L) b := by
       change MvPolynomial.algebraTensorAlgEquiv k L (1 ⊗ₜ[k] b) = _
       rw [MvPolynomial.algebraTensorAlgEquiv_tmul]
@@ -329,7 +329,7 @@ theorem curve_isVariety (hp : 2 < p) :
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     simpa [RingHom.finiteType_algebraMap]
   have : IsAffineHom (curveToBase p) := inferInstance
-  exact {}
+  exact { toIsIntegral := inferInstance }
 
 /-- **Stacks Project, Tag 038Y.** The curve is regular. -/
 @[stacks 038Y "geometrically_reduced_not_geometrically_normal", ega "IV 6.7.5" "(i) X regular"]

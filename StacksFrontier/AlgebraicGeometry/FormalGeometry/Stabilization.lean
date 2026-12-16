@@ -163,7 +163,7 @@ public noncomputable def localCohomologyComparison
       fun i m ↦ by
         obtain ⟨n, hn, hm⟩ :=
           ((Dualizing.localCohomologyFunctor A J₀ hJ₀).obj K).property i m
-        exact ⟨n, hn, fun a ha ↦ hm a (pow_le_pow_left' h n ha)⟩⟩
+        exact ⟨n, hn, fun a ha ↦ hm a (pow_le_pow_left h n ha)⟩⟩
   (Dualizing.derivedPowerTorsionProperty A J' hJ').ι.map
     ((Dualizing.localCohomologyAdjunction A J' hJ').homEquiv X K
       ((Dualizing.localCohomologyAdjunction A J₀ hJ₀).counit.app K))

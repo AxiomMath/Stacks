@@ -84,7 +84,7 @@ the kernel of a `K`-algebra map `K ⊗_k L → K`. -/
 private theorem exists_algHom_ker_eq_of_isAlgClosed
     (k L K : Type u) [Field k] [Field L] [Field K] [Algebra k L] [Algebra k K]
     [Module.Finite k L] [IsAlgClosed K] (t : Ideal (K ⊗[k] L)) [t.IsPrime] :
-    ∃ τ : K ⊗[k] L →ₐ[K] K, RingHom.ker τ = t := by
+    ∃ τ : K ⊗[k] L →ₐ[K] K, RingHom.ker (τ : K ⊗[k] L →+* K) = t := by
   have : Module.Finite K (K ⊗[k] L) := Module.Finite.base_change k K L
   have : IsArtinianRing (K ⊗[k] L) := IsArtinianRing.of_finite K _
   have : t.IsMaximal := IsArtinianRing.isMaximal_of_isPrime t

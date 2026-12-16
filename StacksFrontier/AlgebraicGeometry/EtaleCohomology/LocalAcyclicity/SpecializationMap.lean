@@ -191,7 +191,6 @@ theorem map_comp_smallEtaleSectionsPullbackAb {V : Z.Etale} (m : W ⟶ V)
     apply pullback.hom_ext
     · erw [Category.assoc, hm1, ← Category.assoc, smallEtaleBaseChangeLift_left,
         pullback.lift_fst, pullback.lift_fst]
-      rfl
     · erw [Category.assoc, hm2, smallEtaleBaseChangeLift_left, pullback.lift_snd,
         pullback.lift_snd]
   have key := Stacks.Sites.map_comp_sectionsPullbackComparison (smallEtaleBaseChange p)

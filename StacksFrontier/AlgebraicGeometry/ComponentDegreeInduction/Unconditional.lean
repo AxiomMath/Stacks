@@ -79,6 +79,10 @@ namespace AlgebraicGeometry
 
 variable (k : Type u) [Field k] {X C W : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The inductive step of [Stacks, Tag 0AYW], with [Stacks, Tag 02O6] and [Stacks, Tag 0AYV]
 discharged.** For `j : C ⟶ X` and `i : W ⟶ X` closed immersions with `C` a proper curve over
 `k`, `ℱ` coherent on `C`, `ℰ` finite locally free of rank `n` on `X`, and a short exact sequence

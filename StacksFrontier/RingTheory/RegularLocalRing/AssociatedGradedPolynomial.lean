@@ -372,7 +372,7 @@ theorem injective_polyGradedHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i
         rwa [show Jid x = I from hI] at this
       rw [← hPmap m]
       refine MvPolynomial.ext _ _ fun e => ?_
-      rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+      rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, _root_.zero_apply,
         Ideal.Quotient.eq_zero_iff_mem]
       exact hcoeff e
     · exact MvPolynomial.homogeneousComponent_eq_zero _ _ (by

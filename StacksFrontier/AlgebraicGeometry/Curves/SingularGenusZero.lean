@@ -419,6 +419,7 @@ theorem supp_normalizationQuotient :
     _root_.SheafOfModules.supp
         (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)) =
       singularLocus X := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hN := isNagataScheme_of_locallyOfFiniteType_over_field k f
   ext x
   refine (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_
@@ -450,6 +451,7 @@ theorem topologicalKrullDim_supp_normalizationQuotient_le_zero :
     topologicalKrullDim (_root_.SheafOfModules.supp
         (normalizationQuotient X
           (finite_irreducibleComponents_of_locallyOfFiniteType k f))) ≤ 0 := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   refine topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne
     (IsCurve.topologicalKrullDim_eq_one (k := k) f).le _
     (isCoherent_normalizationQuotient k f) fun x hx hsupp => ?_
@@ -465,7 +467,9 @@ theorem shortExact_normalizationSequence :
       (normalizationModuleMap X (finite_irreducibleComponents_of_locallyOfFiniteType k
           f))).ShortExact where
   exact := ShortComplex.cokernelSequence_exact _
-  mono_f := mono_normalizationModuleMap X _
+  mono_f :=
+    have := (‹IsCurve k f›).toIsVariety.toIsIntegral
+    mono_normalizationModuleMap X _
 
 variable [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
@@ -614,6 +618,7 @@ theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈
     (((normalizationOverField k f).base _*
       (normalizationSchemeOverField k f).presheaf).germ ⊤ s trivial).hom.toAlgebra
   have hdim : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (k := k) f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hcl : IsClosed ({s} : Set X) :=
     NormalizationQuotientDirectSum.isClosed_singleton_of_not_mem_regularLocus
       X hdim.le s hs
@@ -956,6 +961,7 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
             Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hψ).symm.toRingHom)) ≫
               X.fromSpecResidueField (normalizationOverField k f y) := by rw [hsq']
       _ = _ := Category.assoc _ _ _
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hdpos : 0 < Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
       f.appTop ≫ X.presheaf.germ ⊤ (normalizationOverField k f y) trivial).hom).obj (OXModule.stalk
         (normalizationQuotient X hX) (normalizationOverField k f y))) := by
@@ -1032,7 +1038,7 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
       rw [← hpre]
       exact hcl.preimage (normalizationOverField k f).base.hom.continuous
     have : IsCurve Γ(normalizationSchemeOverField k f, ⊤) f' :=
-      { topologicalKrullDim_eq_one := hdim' }
+      { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hdim' }
     let : Algebra Γ(normalizationSchemeOverField k f, ⊤)
         ((normalizationSchemeOverField k f).residueField y) :=
       ((Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop ≫

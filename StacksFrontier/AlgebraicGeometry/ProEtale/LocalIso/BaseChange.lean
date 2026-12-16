@@ -60,7 +60,7 @@ private theorem hasIsomorphicLocalRings_comp {R S T : Type*} [CommRing R] [CommR
     (hg : HasIsomorphicLocalRings g) : HasIsomorphicLocalRings (g.comp f) := by
   intro q hq
   let p := Ideal.comap g q
-  let : p.IsPrime := Ideal.comap_isPrime g q
+  let : p.IsPrime := Ideal.comap_isPrime q g
   have hI : Ideal.comap (g.comp f) q = p.comap f := (Ideal.comap_comap f g).symm
   have hcomp : Localization.localRingHom (Ideal.comap (g.comp f) q) q (g.comp f) hI =
       (Localization.localRingHom p q g rfl).comp

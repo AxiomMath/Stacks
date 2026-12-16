@@ -197,9 +197,8 @@ variable (bas : Module.Basis ι (envelopeCompletion E p hp) (envelopeCompletionF
 /-- **The coordinate derivation `δ̂_i : D → D`** of a basis of `Ω̂^1_D`: `δ̂_i(x)` is the `i`-th
 coordinate of `d x`. -/
 def envelopeCompletionDelta (i : ι) : envelopeCompletion E p hp →+ envelopeCompletion E p hp :=
-  (Finsupp.lapply (R := (envelopeCompletion E p hp : Type u)) i).toAddMonoidHom.comp
-    (bas.repr.toAddMonoidHom.comp (AddMonoidHom.mk' (envelopeCompletionFormsDifferential E p hp)
-      (envelopeCompletionFormsDifferential_add E p hp)))
+  (bas.coord i).toAddMonoidHom.comp (AddMonoidHom.mk' (envelopeCompletionFormsDifferential E p hp)
+    (envelopeCompletionFormsDifferential_add E p hp))
 
 omit [Fintype ι] in
 /-- `δ̂_i(x)` is the `i`-th coordinate of `d x`. -/

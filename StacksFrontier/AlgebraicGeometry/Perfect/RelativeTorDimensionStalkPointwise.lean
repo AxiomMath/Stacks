@@ -20,12 +20,13 @@ single interval `[a, b]` contains the Tor amplitude of the derived stalk of `E` 
 
 ## Implementation notes
 
-The three exactness instances for a restriction of scalars are declared here as `local instance`s
-at a **variable** ring homomorphism, as in
+The two finite-exactness instances for a restriction of scalars are declared here as
+`local instance`s at a **variable** ring homomorphism, as in
 `StacksFrontier.AlgebraicGeometry.Perfect.RelativeTorDimensionStalkObject`: at the fixed spelling in
 the hypothesis below instance search does not find them, because the implicit `Ring` arguments
 agree with the ones it offers only at default transparency. They are needed to state the
-hypothesis, since `CategoryTheory.Functor.mapDerivedCategory` asks for all three, and a
+hypothesis, since `CategoryTheory.Functor.mapDerivedCategory` asks for both, together with
+additivity, which is Mathlib's global instance `ModuleCat.instAdditiveRestrictScalars`, and a
 `local instance` does not reach an importing module.
 
 ## References
@@ -48,12 +49,6 @@ attribute [local instance 10000] HasDerivedCategory.standard
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-! ### Exactness of a restriction of scalars, seated for an arbitrary ring homomorphism -/
-
-/-- Restriction of scalars along any ring homomorphism is additive. -/
-local instance (priority := 10000) additive_restrictScalars_any'
-    {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨fun {_ _} {_ _} => rfl⟩
 
 /-- Restriction of scalars along any ring homomorphism preserves finite limits. -/
 local instance (priority := 10000) preservesFiniteLimits_restrictScalars_any'

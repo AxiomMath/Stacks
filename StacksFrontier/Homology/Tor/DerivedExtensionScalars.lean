@@ -633,7 +633,7 @@ private def singleTensorIso {R : Type u} [CommRing R] (N : ModuleCat.{max u v} R
             (curriedTensor (ModuleCat.{max u v} R)) (.up ℤ)).f i ≫ _ = _
       rw [HomologicalComplex.ι_mapBifunctorMap_assoc]
       dsimp only [HomologicalComplex.id_f]
-      erw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
+      rw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
       change _ ≫ (single_tlmHC_comps N L i).inv ≫
           (single_tlmHC_comps N L i).hom = _
       simp only [Iso.inv_hom_id, Category.comp_id]

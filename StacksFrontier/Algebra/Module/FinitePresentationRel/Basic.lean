@@ -178,8 +178,7 @@ theorem Module.finitePresentationRel_comp {R A B : Type*} [CommRing R] [CommRing
     have hmap : (RingHom.ker (MvPolynomial.map (σ := Fin m) g.toRingHom)).FG := by
       rw [MvPolynomial.ker_map]
       exact hgker.map _
-    rw [← RingHom.comap_ker, RingEquiv.toRingHom_eq_coe, Ideal.comap_coe, ← Ideal.map_symm,
-      ← Ideal.map_coe]
+    rw [← RingHom.comap_ker, RingEquiv.toRingHom_eq_coe, ← Ideal.map_symm]
     exact hmap.map _
   exact @Module.finitePresentation_compHom _ _ M _ _ _ (Module.compHom M β.toRingHom) α0
     hα0_surj hα0_ker hβfp

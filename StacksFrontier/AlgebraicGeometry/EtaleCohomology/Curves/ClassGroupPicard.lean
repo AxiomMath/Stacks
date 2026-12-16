@@ -61,6 +61,10 @@ the Picard group `AlgebraicGeometry.schemePicard X` on which the degree
 
 open CategoryTheory TopologicalSpace AlgebraicGeometry
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 universe u
 
 namespace Stacks.EtaleCohomology
@@ -272,8 +276,8 @@ theorem weilDivisorClassOfInvertibleSheaf_closedPoint [AlgebraicGeometry.IsNoeth
     exact h.symm
   rw [hval, Finsupp.single_apply]
   by_cases h : Z.genericPoint = x.val
-  · rw [ite_eq_left h, ite_eq_left (Subtype.ext h.symm)]
-  · rw [ite_eq_right h, ite_eq_right fun h' => h (congrArg Subtype.val h').symm]
+  · rw [ite_eq_left h, ite_eq_left (Subtype.ext h)]
+  · rw [ite_eq_right h, ite_eq_right fun h' => h (congrArg Subtype.val h')]
 
 /-- **Under `Cl(X) ≅ Pic(X)` the class of a closed point `x` is the class of `𝒪_X(x)`.** -/
 theorem closedPointClassGroupAddEquivSchemePicard_single [AlgebraicGeometry.IsNoetherian X]

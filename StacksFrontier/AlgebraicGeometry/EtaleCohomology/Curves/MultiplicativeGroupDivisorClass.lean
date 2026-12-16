@@ -330,6 +330,10 @@ theorem isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCu
   exact ⟨isNormal_of_isCurve_of_smooth g, inferInstance, inferInstance,
     quasiSeparatedSpace_of_quasiSeparated g⟩
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 omit [IsAlgClosed k] in
 /-- **The kernel of the connecting map is the group of principal divisors.** -/
 theorem map_ker_divisorBoundary

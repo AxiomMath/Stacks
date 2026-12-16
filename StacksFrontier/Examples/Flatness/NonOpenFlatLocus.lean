@@ -262,7 +262,7 @@ public theorem pIdeal_eq_map (m : ℤ) :
 
 /-- **Statement 2.** `p_m` is the kernel of evaluation at `m`; in particular the quotient map
 `A → A ⧸ p_m` is the evaluation `c(t) + Σ c_{i,a} u_i^a ↦ c(m)`. -/
-public theorem pIdeal_eq_ker (m : ℤ) : pIdeal m = RingHom.ker (ev m).toRingHom := by
+public theorem pIdeal_eq_ker (m : ℤ) : pIdeal m = RingHom.ker (ev m : A →+* ℚ) := by
   refine le_antisymm (Ideal.span_le.2 ?_) fun a ha ↦ ?_
   · rintro x (rfl | ⟨i, rfl⟩) <;> simp [RingHom.mem_ker]
   · obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective a
@@ -277,7 +277,7 @@ public theorem ev_surjective (m : ℤ) : Function.Surjective (ev m) := fun q ↦
 /-- **Statement 2.** `p_m` is a maximal ideal. -/
 instance pIdeal_isMaximal (m : ℤ) : (pIdeal m).IsMaximal := by
   rw [pIdeal_eq_ker]
-  exact RingHom.ker_isMaximal_of_surjective (ev m).toRingHom (ev_surjective m)
+  exact RingHom.ker_isMaximal_of_surjective (ev m : A →+* ℚ) (ev_surjective m)
 
 /-- **Statement 2.** The residue field of `p_m` is `ℚ`. -/
 public def residueEquiv (m : ℤ) : (A ⧸ pIdeal m) ≃ₐ[ℚ] ℚ :=

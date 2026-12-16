@@ -64,11 +64,11 @@ theorem tensorQuotientEquiv_comp_baseChange (π x : C) :
         (LinearMap.baseChange A'
           ((LinearMap.lsmul C (C ⧸ Ideal.span {π}) x).restrictScalars A)) =
       ((LinearMap.lsmul _ _ (Ideal.Quotient.mk
-          (Ideal.map (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := C))
+          (Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := A) (A := A') (B := C))
             (Ideal.span {π})) (Algebra.TensorProduct.includeRight x))).restrictScalars A').comp
         (Algebra.TensorProduct.tensorQuotientEquiv (R := A) A' C A'
           (Ideal.span {π})).toLinearMap := by
-  set I := Ideal.map (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := C))
+  set I := Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := A) (A := A') (B := C))
     (Ideal.span {π})
   set e := Algebra.TensorProduct.tensorQuotientEquiv (R := A) A' C A' (Ideal.span {π})
   refine LinearMap.ext fun t ↦ ?_
@@ -93,14 +93,14 @@ theorem map_det_pow_eq_det_fibreRing (m : ℕ)
     (hm : Module.length A' (A' ⧸ Ideal.map (algebraMap A A') (maximalIdeal A)) = m) (π x : C)
     (hM : IsFiniteLength A (C ⧸ Ideal.span {π})) :
     ∃ hV : IsFiniteLength A' ((A' ⊗[A] C) ⧸
-        Ideal.map (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := C))
+        Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := A) (A := A') (B := C))
           (Ideal.span {π})),
       ResidueField.map (algebraMap A A')
           (FiniteLengthEndomorphism.det A hM
             ((LinearMap.lsmul C (C ⧸ Ideal.span {π}) x).restrictScalars A) ^ m) =
         FiniteLengthEndomorphism.det A' hV
           ((LinearMap.lsmul _ _ (Ideal.Quotient.mk
-            (Ideal.map (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := C))
+            (Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := A) (A := A') (B := C))
               (Ideal.span {π})) (Algebra.TensorProduct.includeRight x))).restrictScalars A') := by
   obtain ⟨hMS, h⟩ := FiniteLengthEndomorphism.map_det_pow_eq_det_baseChange m hm hM
     ((LinearMap.lsmul C (C ⧸ Ideal.span {π}) x).restrictScalars A)

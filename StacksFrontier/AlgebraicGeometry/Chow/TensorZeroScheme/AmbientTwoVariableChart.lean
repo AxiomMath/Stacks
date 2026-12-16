@@ -317,7 +317,7 @@ theorem exists_twoVariableChart_of_charts (V : Y.affineOpens)
     simp only at h0 hcomp ⊢
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
       CommRingCat.hom_ofHom, mvPolyIncl_C, RingEquiv.toCommRingCatIso_inv,
-      RingEquiv.coe_toRingHom, hs] at h0
+      RingHom.coe_coe, hs] at h0
     exact hcomp.symm.trans h0.symm
   · exact hom_variable_of_comp_eq ψ₁ _ _ 0
       ((isPushout_mvPolyIncl Γ(Y, (V.val : Y.Opens))).inl_isoIsPushout_hom _ _ hgeo')

@@ -88,12 +88,6 @@ private def IsStrictSpecializationChain {X : Type u} [TopologicalSpace X] (n : �
     (c : Fin (n + 1) → X) : Prop :=
   ∀ i : Fin n, c i.castSucc ≠ c i.succ ∧ c i.succ ⤳ c i.castSucc
 
-/-- Specializations are preserved by a continuous map. -/
-private theorem specializes_map_of_continuous {X Y : Type u} [TopologicalSpace X]
-    [TopologicalSpace Y] (f : X → Y) (hf : Continuous f) {x y : X} (h : x ⤳ y) :
-    f x ⤳ f y :=
-  h.map hf
-
 /-- The group of `ZMod 2`-valued functions on the chains of length `n` in `X` which vanish on
 every family that is not a strict specialization chain. -/
 private def chainFunctionGroup (X : Scheme.{u}) (n : ℕ) :
@@ -204,7 +198,7 @@ private theorem strictSpecializationChain_map_of_etale {X Y : Scheme.{u}}
     IsStrictSpecializationChain n (f.base.hom ∘ c) := by
   let : LocallyQuasiFinite f := locallyQuasiFinite_of_etale f
   intro i
-  refine ⟨fun heq => ?_, specializes_map_of_continuous f.base.hom f.continuous (hc i).2⟩
+  refine ⟨fun heq => ?_, (hc i).2.map f.continuous⟩
   simp only [Function.comp_apply] at heq
   have hmem₁ : c i.castSucc ∈ f.base.hom ⁻¹' {f.base.hom (c i.castSucc)} := by simp
   have hmem₂ : c i.succ ∈ f.base.hom ⁻¹' {f.base.hom (c i.castSucc)} := by
@@ -286,7 +280,7 @@ private theorem chain_map_of_chain_comp {X Y Z : Type u} [TopologicalSpace X]
     (hc : IsStrictSpecializationChain n c)
     (hcomp : IsStrictSpecializationChain n (g ∘ f ∘ c)) :
     IsStrictSpecializationChain n (f ∘ c) := fun i =>
-  ⟨fun hEq => (hcomp i).1 (congrArg g hEq), specializes_map_of_continuous f hf (hc i).2⟩
+  ⟨fun hEq => (hcomp i).1 (congrArg g hEq), (hc i).2.map hf⟩
 
 /-- Restriction of chain functions along a map of points: compose a chain with the map, and
 discard the families which are not strict specialization chains. -/
@@ -407,9 +401,9 @@ private theorem isStrictSpecializationChain_homeomorph_iff {X Y : Scheme.{u}}
     IsStrictSpecializationChain n c ↔
       IsStrictSpecializationChain n (e ∘ c) := by
   refine ⟨fun hc i => ⟨fun h => (hc i).1 (e.injective (by simpa using h)),
-    specializes_map_of_continuous e e.continuous (hc i).2⟩, fun hc i => ⟨fun h => ?_, ?_⟩⟩
+    (hc i).2.map e.continuous⟩, fun hc i => ⟨fun h => ?_, ?_⟩⟩
   · exact (hc i).1 (by simpa using congrArg e h)
-  · simpa using specializes_map_of_continuous e.symm e.symm.continuous (hc i).2
+  · simpa using (hc i).2.map e.symm.continuous
 
 /-- Restriction of chain functions along a homeomorphism is inverted by restriction along the
 inverse homeomorphism. -/

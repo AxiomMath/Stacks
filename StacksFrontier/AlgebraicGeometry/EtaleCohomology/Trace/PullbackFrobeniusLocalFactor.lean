@@ -28,7 +28,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {X X' : Scheme.{u}} (g : X' ⟶ X) (x' : X')
 

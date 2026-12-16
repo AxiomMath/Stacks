@@ -138,7 +138,8 @@ theorem topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one :
 curve. -/
 theorem isCurve_of_smoothOfRelativeDimension_one : IsCurve k f :=
   have := isIntegral_of_smooth_of_geometricallyIrreducible f
-  { topologicalKrullDim_eq_one := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one f }
+  { toIsIntegral := inferInstance
+    topologicalKrullDim_eq_one := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one f }
 
 omit [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f] in
 include f in
@@ -239,7 +240,7 @@ theorem isOfFinAddOrder_smashPointDifference_of_isOfFinAddOrder_symmetricPowerNo
   have hint := isIntegral_of_smooth_of_geometricallyIrreducible X.hom
   have hdim := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one X.hom
   have := isNoetherian_of_isProper X.hom
-  have hvar : IsVariety k X.hom := {}
+  have hvar : IsVariety k X.hom := { toIsIntegral := hint }
   obtain ⟨A, hAinv, hA⟩ := exists_isAmple_of_smoothOfRelativeDimension_one X.hom
   -- the map `π' = e ≫ π : Xⁿ ⟶ Hₙ` from the smash power's fibre power
   set e := smashFibrePowerIso k X x x' hx hx' n
@@ -252,6 +253,7 @@ theorem isOfFinAddOrder_smashPointDifference_of_isOfFinAddOrder_symmetricPowerNo
   -- `dim_δ Hₙ ≤ n`
   obtain ⟨hvarY, hdimY⟩ := isVariety_smashPointDifference k X.hom x x' hx hx' 1
     (by rw [hdim]; rfl) n
+  have := hvarY.toIsIntegral
   have hdimT : schemeDeltaDimension (fieldChowSituation k)
       (smashPointDifference k X.hom x x' hx hx' n).Y.hom ≤ ((n : ℤ) : EInt) :=
     (schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq _

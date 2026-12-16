@@ -474,8 +474,8 @@ theorem isKoszulRegularIdealSheaf_of_comp (i : Z ⟶ Y) (j : Y ⟶ X)
           (Ideal.Quotient.mk (RingHom.ker (j.app U).hom) (gU b)))
         = fun b ↦ (j.app U).hom (gU b) := by
       funext b
-      simp only [quotientDefiningIdealEquiv, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom, RingHom.quotientKerEquivOfSurjective_apply_mk]
+      simp only [quotientDefiningIdealEquiv, RingEquiv.coe_toRingHom,
+        RingHom.quotientKerEquivOfSurjective_apply_mk]
     rwa [heq] at h
   -- the kernel of `i` on sections over the preimage of `U`
   have hkeri : RingHom.ker (i.app (j ⁻¹ᵁ U)).hom =

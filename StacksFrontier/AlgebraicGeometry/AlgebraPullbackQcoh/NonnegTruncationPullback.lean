@@ -54,10 +54,6 @@ variable {X Y : Scheme.{u}} (g : X ⟶ Y)
 
 /-! ### The negative degrees are zero on both sides -/
 
-/-- The pullback of sheaves of modules along a morphism of schemes is additive. -/
-instance additive_pullback : (Scheme.Modules.pullback g).Additive :=
-  RingedSpaceModuleAdjunction.modulePullback_additive g.toLRSHom.toShHom
-
 /-- **The degreewise pullback of the truncation is a zero object in a negative degree**: it is
 the pullback of a zero object, and the pullback is additive. -/
 theorem isZero_pbGraded_nonnegTruncation_piece_negSucc (n : ℕ) :

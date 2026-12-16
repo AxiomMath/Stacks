@@ -1104,16 +1104,6 @@ private theorem locallySurjective_of_surjectiveEtale
   rintro W k ⟨⟩
   exact hq
 
-private theorem mono_left_of_mono_over {C : Type*} [Category* C] {B : C}
-    {X Y : Over B} (f : X ⟶ Y) [Mono f] : Mono f.left := by
-  constructor
-  intro Z a b hab
-  have hw : b ≫ X.hom = a ≫ X.hom := by
-    rw [← Over.w f, ← Category.assoc, ← Category.assoc, hab]
-  have h : (Over.homMk a : Over.mk (a ≫ X.hom) ⟶ X) = Over.homMk b hw :=
-    (cancel_mono f).mp (Over.OverMorphism.ext hab)
-  exact congrArg Over.Hom.left h
-
 private theorem over_prod_left_hom_ext {C : Type*} [Category* C] {B : C}
     [HasBinaryProducts (Over B)] {X Y : Over B} {Z : C}
     {a b : Z ⟶ (X ⨯ Y : Over B).left}
@@ -1611,7 +1601,7 @@ private theorem isSeparated_relation_of_isAffine
   have h : terminal.from R.left = j.left ≫ terminal.from ((U ⨯ U : Over S).left) :=
     terminal.hom_ext _ _
   rw [h]
-  let : Mono j.left := mono_left_of_mono_over j
+  let : Mono j.left := Over.mono_left_of_mono j
   let : (U ⨯ U : Over S).left.IsSeparated := hprod
   infer_instance
 

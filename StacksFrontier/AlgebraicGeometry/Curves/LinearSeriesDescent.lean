@@ -214,6 +214,10 @@ private theorem linearIndependent_cohomology_of_pinned {k : Type u} [Field k] {X
 
 /-! ### The degree of the descended module -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The degree formula of [Stacks, Tag 0AYZ] at an invertible module and its pullback.** For a
 nonconstant morphism `g : X ⟶ Y` of proper curves over `k` of degree `m` and an invertible
 `𝒪_Y`-module `ℰ` with `g ^* ℰ ≅ ℒ`, one has `m · deg ℰ = deg ℒ`: an invertible module is finite

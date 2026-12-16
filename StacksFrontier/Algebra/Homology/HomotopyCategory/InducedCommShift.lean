@@ -24,8 +24,8 @@ commutes with the shift.
 ## Main results
 
 * `CategoryTheory.commShift_mapHomologicalComplex`,
-  `CategoryTheory.commShift_mapHomologicalComplexIdIso`,
-  `CategoryTheory.commShift_mapHomologicalComplexCompIso`: the degreewise statements.
+  `CategoryTheory.commShift_mapHomologicalComplexCompIso`: the degreewise statements. The one for
+  `(𝟭 𝒜)_* ≅ 𝟭` is Mathlib's instance for `CategoryTheory.Functor.mapHomologicalComplexIdIso`.
 * `CategoryTheory.commShift_mapHomotopyCategory`: the transformation induced by `α` on homotopy
   categories commutes with the shift.
 * `CategoryTheory.commShift_mapHomotopyCategoryPlusNatTrans`: the same on bounded below homotopy
@@ -77,15 +77,6 @@ instance commShift_mapHomologicalComplex {F G : A ⥤ B} [F.Additive] [G.Additiv
   intro n
   ext K i
   simp [NatTrans.mapHomologicalComplex, CochainComplex.shiftFunctor_map_f']
-
-/-- **The comparison of the identity functor on complexes with the identity functor commutes
-with the shift**, both sides being the identity in each degree. -/
-instance commShift_mapHomologicalComplexIdIso :
-    NatTrans.CommShift (Functor.mapHomologicalComplexIdIso A (ComplexShape.up ℤ)).hom ℤ := by
-  constructor
-  intro n
-  ext K i
-  simp [CochainComplex.shiftFunctor_map_f']
 
 /-- **The comparison of a composite of functors on complexes with the functor induced by the
 composite commutes with the shift**, both sides being given in each degree by the component of

@@ -180,14 +180,6 @@ attribute [local instance] Stacks.AlgebraicGeometry.ThetaMul.schemeMonoidal
 
 /-! ### Free-shape bookkeeping -/
 
-/-- The inverse of an isomorphism is determined by a right inverse of its forward map.  Needed
-because `CategoryTheory.inv` is not exposed under the module system, so the tensorator of `f^*` —
-which is `inv` of the comparison of [Stacks, Tag 01CD] — is not definitionally the comparison's
-`Iso.inv`. -/
-private theorem iso_inv_eq_of_hom_comp {D : Type*} [Category D] {A B : D} (e : A ≅ B)
-    {g : B ⟶ A} (h : e.hom ≫ g = CategoryStruct.id A) : e.inv = g := by
-  rw [← Category.id_comp g, ← e.inv_hom_id, Category.assoc, h, Category.comp_id]
-
 /-- **A tensor product of morphisms read out of a whiskering, with the second factor cancelled
 against a retraction of it.**  The transport leg's `whisker_to_tensorHom` converts a whiskered
 composite into a tensor product of morphisms; here the identity `negSucc_gate` provides carries the
@@ -268,7 +260,7 @@ private theorem pullbackPowMulIso_hom_eq_mu (p q : ℤ) :
         (Scheme.Modules.pullback f).map (tensorPowModuleAddIso S M p q).hom := by
   let : (Scheme.Modules.pullback f).Monoidal := pullbackComparisonMonoidal f.toLRSHom.toShHom
   exact congrArg (fun z ↦ z ≫ (Scheme.Modules.pullback f).map (tensorPowModuleAddIso S M p q).hom)
-    (iso_inv_eq_of_hom_comp _
+    (Iso.inv_ext
       (Functor.Monoidal.δ_μ (Scheme.Modules.pullback f) (tensorPowModule S M p)
         (tensorPowModule S M q)))
 

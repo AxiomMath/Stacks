@@ -269,7 +269,7 @@ theorem completionCongrEquiv_completionUnit (X : ringDeformationCategory (Λ := 
         ((ringDeformationTransport (Λ := Λ) d hd).obj X) x := by
   unfold completionCongrEquiv completionUnit
   simp only [RingEquiv.trans_apply, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, Function.comp_apply, RingEquiv.apply_symm_apply]
+    RingHom.coe_coe, Function.comp_apply, RingEquiv.apply_symm_apply]
   exact congrArg _ ((adicCompletionEquivOfIdealEq (I.comap X.hom.map.hom)
       (J.comap ((ringDeformationTransport (Λ := Λ) d hd).obj X).hom.map.hom)
         (comap_transport_eq d hd I J hIJ X)).property x)

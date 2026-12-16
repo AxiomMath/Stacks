@@ -220,7 +220,7 @@ theorem nonempty_fiber_residue_algEquiv_right {A : Type u} {B : Type v} [CommRin
       (map_eq_zero_iff _ (IsFractionRing.injective _ _)).not.mpr (nonZeroDivisors.ne_zero hd)
     rw [← hxd, div_eq_mul_inv]
     exact R.mul_mem (hQmem x) (Subring.inv_mem_of_isField hfield (hQmem d) hadne)
-  exact ⟨(hker.symm : RingHom.ker Φ = P.asIdeal) ▸
+  exact ⟨(hker.symm : RingHom.ker (RingHomClass.toRingHom Φ) = P.asIdeal) ▸
     Ideal.quotientKerAlgEquivOfSurjective (f := Φ) hsurjA⟩
 
 /-- For an ind-étale algebra `S` over `R` with `S` Noetherian, the fibre at a prime `p` is

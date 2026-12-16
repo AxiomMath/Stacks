@@ -145,7 +145,7 @@ theorem mk_over_stages_op_lt (j : (D.Stages)ᵒᵖ) : #(Over j) < B.cutoff :=
   mk_over_lt_of_mk_lt B.aleph0_lt_cutoff (mk_stages_op_lt D)
     (fun k k' =>
       have : Finite (k ⟶ k') := Finite.of_subsingleton
-      (lt_aleph0_of_finite _).le) j
+      (mk_lt_aleph0 _).le) j
 
 /-- **The systems of affine charts of the restricted system of bases are size-bounded.** The
 transition morphisms of the restricted system are transition morphisms of the whole system, so

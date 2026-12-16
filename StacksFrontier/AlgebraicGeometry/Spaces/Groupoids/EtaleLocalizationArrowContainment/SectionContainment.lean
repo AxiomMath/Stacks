@@ -457,8 +457,8 @@ theorem target_eq_of_cutsOut (F : FinitePartUniversalOpen G)
           (pullback.snd (F.targetPairAt V a).toBase.hom G.source.hom) hcond =
         pullback.lift (k ≫ pullback.fst (F.targetPairAt V a).toBase.hom G.source.hom)
           (k ≫ pullback.snd (F.targetPairAt V a).toBase.hom G.source.hom) hcR :=
-      pullback.hom_ext (by erw [Category.assoc, pullback.lift_fst, pullback.lift_fst])
-        (by erw [Category.assoc, pullback.lift_snd, pullback.lift_snd])
+      pullback.hom_ext (by rw [Category.assoc, pullback.lift_fst, pullback.lift_fst])
+        (by rw [Category.assoc, pullback.lift_snd, pullback.lift_snd])
     refine Iff.trans (iff_of_eq (congrArg
       (fun z => ∃ n : yoneda.obj V' ⟶ (F.targetPairAt V a).subspace.toFunctor,
         n ≫ (F.targetPairAt V a).subspace.ι = z) hk))

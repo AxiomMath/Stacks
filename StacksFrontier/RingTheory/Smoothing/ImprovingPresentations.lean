@@ -382,8 +382,7 @@ private lemma localized_presentation_differentials_equiv
   let q := eDiff.toLinearMap ∘ₗ LinearMap.baseChange L P.toExtension.toKaehler
   have hExact₀ : Function.Exact dL
       (LinearMap.baseChange L P.toExtension.toKaehler) := by
-    change Function.Exact (LinearMap.baseChange L P.toExtension.cotangentComplex)
-      (LinearMap.baseChange L P.toExtension.toKaehler)
+    unfold dL
     simpa only [LinearMap.baseChange_eq_lTensor] using
       Module.Flat.lTensor_exact L P.toExtension.exact_cotangentComplex_toKaehler
   have hExact : Function.Exact dL q := by

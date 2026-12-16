@@ -157,7 +157,7 @@ noncomputable def quotientExtEmbedding
     rw [LinearMap.exact_iff.mp hex]
     ext x
     rw [Submodule.mem_smul_pointwise_iff_exists]
-    simp [LinearMap.mem_range, LinearMap.lsmul_apply]
+    simp [LinearMap.lsmul_apply]
   exact ⟨Submodule.liftQ _ _ hker.ge,
     LinearMap.ker_eq_bot.mp (Submodule.ker_liftQ_eq_bot _ _ hker.ge hker.le), fun _ => rfl⟩
 

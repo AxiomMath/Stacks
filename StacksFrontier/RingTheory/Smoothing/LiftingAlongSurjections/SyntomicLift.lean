@@ -458,12 +458,12 @@ private theorem syntomic_of_local_flat_and_completeIntersection
   let : Algebra S (p.Fiber S) := Algebra.TensorProduct.rightAlgebra
   apply ((IsLocalCompleteIntersection.tfae p.ResidueField (p.Fiber S)).out 1 2).mpr
   intro Q hQ T _ _ _ _ _
-  let q := Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)
+  let q : Ideal S := Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)
   have hp : q.under R = p := by
     refine Eq.trans ?_ (Ideal.over_def Q p).symm
     ext r
     rw [Ideal.under, Ideal.under, Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_comap,
-      AlgHom.commutes]
+      RingHom.coe_coe, AlgHom.commutes]
   have hci := IsCompleteIntersection.fiber_congr hp (h q).2
   let : Algebra (p.Fiber S) (p.Fiber (Localization.AtPrime q)) :=
     (Algebra.TensorProduct.map (AlgHom.id p.ResidueField p.ResidueField)

@@ -46,8 +46,8 @@ affine-base case, where it makes a one-step Čech resolution acyclic.
 
 ## Main results
 
-* `AlgebraicGeometry.SmallEtale.comparisonComp_sliceBaseChangeLocalizationIso`: the two composite
-  comparisons of structure sheaves round the base-change square agree.
+* `AlgebraicGeometry.SmallEtale.pushforwardCompHom_sliceBaseChangeLocalizationIso`: the two
+  composite comparisons of structure sheaves round the base-change square agree.
 * `isCartesianOnAffines_rightDerived_pushforward_of_quasiCompact_of_isSeparatedHom` and
   `isQuasicoherentOnSite_rightDerived_pushforward_of_quasiCompact_of_isSeparatedHom`: for `a`
   quasi-compact and separated and `𝓕` quasi-coherent on the site, `R ⁿ (ε_a)_*(𝓕)` is cartesian
@@ -285,8 +285,8 @@ comparisons of structure sheaves round the square of
 `T` of the small étale site of the scheme of `V`, both pull a global function on `T` back along
 the projection to `T` from `T ×_Y X`, the left-hand side through the two-step fibre product
 `T ×_{V₀} (V₀ ×_Y X)`. -/
-theorem comparisonComp_sliceBaseChangeLocalizationIso :
-    SheafOfModules.comparisonComp
+theorem pushforwardCompHom_sliceBaseChangeLocalizationIso :
+    SheafOfModules.pushforwardCompHom
         (𝟙 (Stacks.SheafOfModules.reindexRing
           (topology B V.obj.left.obj V.obj.left.property)
           (localizationEquivalence B Y.obj Y.property V)
@@ -297,7 +297,7 @@ theorem comparisonComp_sliceBaseChangeLocalizationIso :
         (topology B V.obj.left.obj V.obj.left.property)
         ((topology B X.obj X.property).over ((smallEtaleBaseChange B a).obj V))).app
           ((structureSheaf B X.obj X.property).over ((smallEtaleBaseChange B a).obj V)) =
-      SheafOfModules.comparisonComp
+      SheafOfModules.pushforwardCompHom
         (smallEtaleStructureMapRing B (objBaseChangeHom B a V))
         (𝟙 (Stacks.SheafOfModules.reindexRing
           (topology B ((smallEtaleBaseChange B a).obj V).obj.left.obj
@@ -341,7 +341,7 @@ def localizedPushforwardBaseChangeIso :
         ((structureSheaf B Y.obj Y.property).over V)))
       (localizedStructureMapBaseChange B a V) ≪≫
     SheafOfModules.pushforwardCongr₂.{u} _ (sliceBaseChangeLocalizationIso B a V)
-      (comparisonComp_sliceBaseChangeLocalizationIso B a V) ≪≫
+      (pushforwardCompHom_sliceBaseChangeLocalizationIso B a V) ≪≫
     (SheafOfModules.pushforwardComp.{u}
       (smallEtaleStructureMapRing B (objBaseChangeHom B a V))
       (𝟙 (Stacks.SheafOfModules.reindexRing

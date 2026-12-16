@@ -52,13 +52,6 @@ theorem isPullback_of_isPullback_app {K : Type*} [Category* K] {D : Type*} [Cate
   IsPullback.of_isLimit (evaluationJointlyReflectsLimits (PullbackCone.mk fst snd w) fun k =>
     (isLimitMapConePullbackConeEquiv ((evaluation K D).obj k) w).symm (h k).isLimit)
 
-/-- A cartesian square of functors is cartesian after evaluation at every object. -/
-theorem isPullback_app_of_isPullback {K : Type*} [Category* K] {D : Type*} [Category* D]
-    [HasPullbacks D] {P X Y Z : K ⥤ D} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
-    (h : IsPullback fst snd f g) (k : K) :
-    IsPullback (fst.app k) (snd.app k) (f.app k) (g.app k) :=
-  h.map ((evaluation K D).obj k)
-
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SpacesOverSpace
@@ -154,7 +147,7 @@ theorem isPullback_famMap_app {a' a : (pointsCategory B S hS T).obj} (u : a' ⟶
     (W : BigFppfOver B S hS) :
     IsPullback ((famMap G u).app (op W)) ((famHom G a').app (op W)) ((famHom G a).app (op W))
       ((yoneda.map u.base).app (op W)) :=
-  isPullback_app_of_isPullback (isPullback_famMap G u) (op W)
+  (isPullback_famMap G u).app (op W)
 
 /-- The map of total spaces attached to a morphism of points lies over the morphism. -/
 theorem famHom_famMap_apply {a' a : (pointsCategory B S hS T).obj} (u : a' ⟶ a)

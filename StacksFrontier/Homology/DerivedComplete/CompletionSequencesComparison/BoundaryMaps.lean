@@ -245,7 +245,7 @@ private theorem derivedCompletionBoundary_eq
       completionConeBoundary f c C p q hpq n ≫
       (homologyFunctor (ModuleCat.{v} A) q).map e.hom := by
   have h := completionConeBoundary_conj_naturality f adj c (Q.objObjPreimageIso K) e (𝟙 K) p q hpq n
-  erw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
+  rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
     CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id] at h
   exact h.symm
 

@@ -35,7 +35,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] etaleModules_ab5OfSize moduleCat_hasLimitsOfSize
+attribute [local instance] etaleModules_ab5OfSize ModuleCat.hasLimitsOfSize
 
 /-- **The stalks of a complex in `D_ctf` are perfect.** If the image in the derived category of a
 bounded below complex `K` of sheaves of `Λ`-modules on `X_étale` lies in `D_ctf(X_étale, Λ)`, then

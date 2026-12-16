@@ -131,25 +131,25 @@ theorem exists_eq_sum_trivial_of_sum_mul_X_eq_zero {j : ι → σ} (hj : Functio
     have hLδ : L δ = 0 := by
       simp only [δ, Finsupp.sum, map_sum, map_smul, L, linearCombination_koszulTrivial,
         smul_zero, Finset.sum_const_zero]
-    have hδapp : ∀ k, δ k = (if i₀ = k then L l else 0) - l k * MvPolynomial.X (j i₀) := by
+    have hδapp : ∀ k, δ k = (if k = i₀ then L l else 0) - l k * MvPolynomial.X (j i₀) := by
       intro k
-      have h1 : δ k = ∑ i ∈ l.support, (l i * (if i₀ = k then MvPolynomial.X (j i) else 0) -
-          l i * (if i = k then MvPolynomial.X (j i₀) else 0)) := by
-        simp only [δ, Finsupp.sum, Finsupp.finsetSum_apply, Finsupp.smul_apply, koszulTrivial,
-          Finsupp.sub_apply, Finsupp.single_apply, smul_eq_mul, mul_sub]
+      have h1 : δ k = ∑ i ∈ l.support, (l i * (if k = i₀ then MvPolynomial.X (j i) else 0) -
+          l i * (if k = i then MvPolynomial.X (j i₀) else 0)) := by
+        simp only [δ, Finsupp.sum, sum_apply, smul_apply, koszulTrivial, sub_apply,
+          Finsupp.single_apply, smul_eq_mul, mul_sub]
       rw [h1, Finset.sum_sub_distrib]
       congr 1
       · split_ifs with hk
         · rw [Finsupp.linearCombination_apply, Finsupp.sum]
           simp [smul_eq_mul]
         · simp
-      · simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finsupp.mem_support_iff]
+      · simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finsupp.mem_support_iff]
         split_ifs with hk
         · rfl
         · rw [not_not.1 hk, zero_mul]
     have hγ' : (γ - δ).support ⊆ F := by
       intro k hk
-      rw [Finsupp.mem_support_iff, Finsupp.sub_apply, hδapp] at hk
+      rw [Finsupp.mem_support_iff, sub_apply, hδapp] at hk
       rw [hF, Finset.mem_erase]
       by_cases hki : k = i₀
       · subst hki
@@ -159,7 +159,7 @@ theorem exists_eq_sum_trivial_of_sum_mul_X_eq_zero {j : ι → σ} (hj : Functio
         by_cases hlk : l k = 0
         · rw [Finsupp.mem_support_iff]
           intro hzero
-          simp [Ne.symm hki, hzero, hlk] at hk
+          simp [hki, hzero, hlk] at hk
         · exact Finset.mem_of_mem_erase (hl (Finsupp.mem_support_iff.2 hlk))
     have hcard : (γ - δ).support.card ≤ n := by
       have := Finset.card_le_card hγ'
@@ -357,9 +357,9 @@ theorem exists_finsupp_trivial_diagonalDifference (γ : V →₀ MvPolynomial (V
   have hk := congrArg (fun g => θ (g k)) hc
   simp only [γ', Finsupp.mapRange_apply, AlgEquiv.apply_symm_apply] at hk
   rw [← hk, Finsupp.sum_mapRange_index (by simp), Finsupp.sum, Finsupp.sum,
-    Finsupp.finsetSum_apply, map_sum]
+    sum_apply, map_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
-  simp only [Finsupp.smul_apply, koszulTrivial, Finsupp.sub_apply, Finsupp.single_apply,
+  simp only [smul_apply, koszulTrivial, sub_apply, Finsupp.single_apply,
     smul_eq_mul, map_mul]
   split_ifs <;> simp [θ, diagonalCoordinates_X_inl]
 
@@ -522,8 +522,8 @@ theorem universal_sub_mem_antisymm (ξ : I ⊗[MvPolynomial V A] I) (hξ : ideal
     have hk := hc k
     rw [Finsupp.mapRange_apply] at hk
     rw [hk]
-    simp only [Finsupp.sum, Finsupp.finsetSum_apply, Submodule.coe_sum, Finsupp.smul_apply,
-      Finsupp.sub_apply, Submodule.coe_smul, Submodule.coe_sub, Finsupp.single_apply]
+    simp only [Finsupp.sum, sum_apply, Submodule.coe_sum, smul_apply,
+      sub_apply, Submodule.coe_smul, Submodule.coe_sub, Finsupp.single_apply]
     refine Finset.sum_congr rfl fun p _ => ?_
     split_ifs <;> simp [diagonalDifferenceElem, smul_eq_mul]
   have hL : diagonalTensor I γ ∈ idealTensorAntisymm (diagonalIdeal I) := by

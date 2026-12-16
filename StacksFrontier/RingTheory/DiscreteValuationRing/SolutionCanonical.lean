@@ -224,9 +224,8 @@ theorem isSolution_canonicalBaseChange
     ((q'.comap (eB : D.B₁ →+* (canonicalBaseChange A B K L K₁).B₁)).comap
       (algebraMap D.A₁ D.B₁)).primeCompl
     (RingHom.ext fun a => ?_)
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingHom.coe_coe, localizationAtPrimeRingEquivOfRingEquiv_apply,
-    Localization.localRingHom_to_map]
+  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
+    localizationAtPrimeRingEquivOfRingEquiv_apply, Localization.localRingHom_to_map]
   exact congrArg (algebraMap _ (Localization.AtPrime q')) (hsq a)
 
 end IntegralClosureBaseChange

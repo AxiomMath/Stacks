@@ -625,7 +625,7 @@ public theorem completedLocalDepth_localization
       adicCompletion_moduleSemilinearEquiv I₀ I₁ eR hI fM
     let p₁ := p'.asIdeal
     let p₀ := p₁.comap eC.toRingHom
-    let : p₀.IsPrime := Ideal.comap_isPrime eC.toRingHom p₁
+    let : p₀.IsPrime := Ideal.comap_isPrime p₁ eC.toRingHom
     let p₀spec : PrimeSpectrum C₀ := ⟨p₀, inferInstance⟩
     let m₀ := (maximalIdeal R₀).map (algebraMap R₀ C₀)
     let m₁ := (maximalIdeal R₁).map (algebraMap R₁ C₁)
@@ -678,7 +678,7 @@ public theorem completedLocalDepth_localization
         refine ⟨?_, ?_, ?_⟩
         · rw [hm₀]
           let : m₁.IsPrime := hm₁prop.1
-          exact Ideal.comap_isPrime eC.toRingHom m₁
+          exact Ideal.comap_isPrime m₁ eC.toRingHom
         · rw [hm₀]
           exact Ideal.comap_mono hm₁prop.2.1
         · rw [hm₀, ← hJcomap]

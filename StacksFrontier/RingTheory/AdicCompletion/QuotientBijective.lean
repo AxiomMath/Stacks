@@ -23,8 +23,9 @@ theorem quotientMap_bijective {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG)
         (algebraMap R (AdicCompletion I R)) Ideal.le_comap_map) := by
   let q := Ideal.quotientMap (I.map (algebraMap R (AdicCompletion I R)))
     (algebraMap R (AdicCompletion I R)) Ideal.le_comap_map
-  let E := (Ideal.quotientEquivAlgOfEq R (AdicCompletion.ker_evalOneₐ_eq_map I hI).symm).trans
-    (Ideal.quotientKerAlgEquivOfSurjective (AdicCompletion.evalOneₐ_surjective I))
+  let E := (Ideal.quotEquivOfEq (AdicCompletion.ker_evalOneₐ_eq_map I hI).symm).trans
+    (RingHom.quotientKerEquivOfSurjective (f := (AdicCompletion.evalOneₐ I).toRingHom)
+      (AdicCompletion.evalOneₐ_surjective I))
   have he (x : R ⧸ I) : E (q x) = x := by
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
     rfl

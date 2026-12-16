@@ -35,15 +35,13 @@ universe u
 
 namespace StacksDraft
 
-/-- An isomorphism of local rings carries the maximal ideal onto the maximal ideal. -/
+/-- An isomorphism of local rings carries the maximal ideal onto the maximal ideal: Mathlib's
+`IsLocalRing.map_ringEquiv_maximalIdeal`, spelled with `RingEquiv.toRingHom` as
+`Rig.adicCompletionCongr` and `adicCompletionMap` take it. -/
 private theorem map_maximalIdeal_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) :
-    (IsLocalRing.maximalIdeal R).map e.toRingHom = IsLocalRing.maximalIdeal S := by
-  have h₁ : IsLocalHom e.toRingHom := isLocalHom_of_leftInverse e.symm e.left_inv
-  have h₂ : IsLocalHom e.symm.toRingHom := isLocalHom_of_leftInverse e e.right_inv
-  refine le_antisymm (IsLocalRing.map_maximalIdeal_le e.toRingHom) ?_
-  simpa [Ideal.map_map] using
-    Ideal.map_mono (f := e.toRingHom) (IsLocalRing.map_maximalIdeal_le e.symm.toRingHom)
+    (IsLocalRing.maximalIdeal R).map e.toRingHom = IsLocalRing.maximalIdeal S :=
+  IsLocalRing.map_ringEquiv_maximalIdeal e
 
 /-- An isomorphism of local rings induces an isomorphism of their completions at the maximal
 ideals, compatibly with the canonical maps into the completions. -/
@@ -131,7 +129,7 @@ theorem exists_adicCompletion_ringEquiv_stalkMap_of_isPullback
       exact TopCat.Presheaf.stalkSpecializes_comp X.presheaf _ _
     rw [hstalk, ← hcongr, Category.assoc]
   have he₀' := RingHom.ext_iff.mp he₀
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at he₀'
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom] at he₀'
   refine ⟨E₁.trans (e₀.trans E₃), ?_⟩
   rw [← hmor]
   refine RingHom.ext fun r => ?_

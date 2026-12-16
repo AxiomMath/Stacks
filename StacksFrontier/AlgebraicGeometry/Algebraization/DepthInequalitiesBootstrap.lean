@@ -656,7 +656,7 @@ private theorem exists_ringEquiv_adicCompletion_localization
         maximalIdeal (Localization.AtPrime q) ∧
       ∃ e : R ≃+* AdicCompletion (J.map (algebraMap R (Localization.AtPrime q)))
           (Localization.AtPrime q),
-        e.toRingHom = (algebraMap (Localization.AtPrime q) _).comp
+        RingHomClass.toRingHom e = (algebraMap (Localization.AtPrime q) _).comp
           (algebraMap R (Localization.AtPrime q)) := by
   subst hq
   let Aq := Localization.AtPrime (maximalIdeal R)
@@ -664,7 +664,7 @@ private theorem exists_ringEquiv_adicCompletion_localization
     IsLocalization.self fun a ha => IsLocalRing.notMem_maximalIdeal.mp ha
   let e₀ : Aq ≃ₐ[R] R := IsLocalization.algEquiv (maximalIdeal R).primeCompl Aq R
   let e₀r : Aq ≃+* R := e₀.toRingEquiv
-  have he₀ : e₀r.symm.toRingHom = algebraMap R Aq := by
+  have he₀ : (e₀r.symm : R →+* Aq) = algebraMap R Aq := by
     ext x
     apply e₀r.injective
     change e₀ (e₀.symm x) = e₀ (algebraMap R Aq x)
@@ -672,13 +672,12 @@ private theorem exists_ringEquiv_adicCompletion_localization
     simp
   have hcomplete : IsAdicComplete (J.map (algebraMap R Aq)) Aq := by
     have h := (IsAdicComplete.congr_ringEquiv J e₀r.symm).mpr ‹_›
-    change IsAdicComplete (J.map e₀r.symm.toRingHom) Aq at h
     rwa [he₀] at h
   refine ⟨hcomplete, he₀ ▸ e₀r.symm.bijective, ?_, e₀r.symm.trans
     (AdicCompletion.ofAlgEquiv (J.map (algebraMap R Aq))).toRingEquiv, ?_⟩
   · rw [← he₀]
     exact IsLocalRing.map_ringEquiv_maximalIdeal e₀r.symm
-  · rw [RingEquiv.toRingHom_trans', he₀]
+  · rw [RingEquiv.toRingHom_trans, he₀]
     rfl
 
 /-- **Stacks Project, Tag 0EJ4 (1).** A coherent `I`-adic system on `U` annihilated by a fixed
@@ -919,9 +918,9 @@ private theorem depthInequalities_implies_bootstrap
       obtain ⟨_, -, hmaxAq, e, hecomp⟩ :=
         exists_ringEquiv_adicCompletion_localization J q.asIdeal hqm
       let e₂ : Aq ≃ₐ[Aq] A' := AdicCompletion.ofAlgEquiv Iq
-      have hmapJ : J.map e.toRingHom = I' := by
+      have hmapJ : J.map (RingHomClass.toRingHom e) = I' := by
         rw [hecomp, ← Ideal.map_map]
-      have hmapm : (maximalIdeal R).map e.toRingHom = m' := by
+      have hmapm : (maximalIdeal R).map (RingHomClass.toRingHom e) = m' := by
         rw [hecomp, ← Ideal.map_map, hmaxAq]
       let pLoc : Ideal Aq := p.asIdeal.comap e₂.toRingEquiv.toRingHom
       have : pLoc.IsPrime := Ideal.IsPrime.comap _
@@ -930,7 +929,7 @@ private theorem depthInequalities_implies_bootstrap
       have hmapLocP : pLoc.map (algebraMap Aq A') = p.asIdeal := by
         dsimp [pLoc]
         exact Ideal.map_comap_of_surjective _ e₂.toRingEquiv.surjective _
-      have hpOrigImage : (pLoc.comap (algebraMap R Aq)).map e.toRingHom =
+      have hpOrigImage : (pLoc.comap (algebraMap R Aq)).map (RingHomClass.toRingHom e) =
           p.asIdeal := by
         rw [hecomp, ← Ideal.map_map, hcontractmap, hmapLocP]
       let p₀ : Ideal R := pLoc.comap (algebraMap R Aq)
@@ -939,35 +938,36 @@ private theorem depthInequalities_implies_bootstrap
       change {r' : Ideal A' | r'.IsPrime ∧ p.asIdeal ≤ r' ∧ I' ≤ r'} = {m'} at huniq
       have hIqmax : Iq ≤ maximalIdeal Aq := (Ideal.map_mono hJm).trans hmaxAq.le
       let : IsLocalRing A' := isLocalRing_adicCompletion_of_le_maximalIdeal Iq hIqmax
-      have hmapP : p₀.map e.toRingHom = p.asIdeal := hpOrigImage
+      have hmapP : p₀.map (RingHomClass.toRingHom e) = p.asIdeal := hpOrigImage
       have hp₀J : ¬ J ≤ p₀ := by
         intro h
         apply hp'
         rw [← hmapJ, ← hmapP]
         exact Ideal.map_mono h
-      have hcm (L : Ideal R) : (L.map e.toRingHom).comap e.toRingHom = L :=
+      have hcm (L : Ideal R) :
+          (L.map (RingHomClass.toRingHom e)).comap (RingHomClass.toRingHom e) = L :=
         Ideal.comap_map_of_bijective _ e.bijective
       have hP₀ : {r : Ideal R | r.IsPrime ∧ p₀ ≤ r ∧ J ≤ r} =
           {maximalIdeal R} := by
         ext r
         constructor
         · intro hr
-          have hr' : r.map e.toRingHom ∈
+          have hr' : r.map (RingHomClass.toRingHom e) ∈
               {r' : Ideal A' | r'.IsPrime ∧ p.asIdeal ≤ r' ∧ I' ≤ r'} := by
             let : r.IsPrime := hr.1
-            have : (r.map e.toRingHom).IsPrime := by
-              change (Ideal.map e r).IsPrime
-              exact Ideal.map_isPrime_of_equiv e
+            have : (r.map (RingHomClass.toRingHom e)).IsPrime := Ideal.map_isPrime_of_equiv e
             refine ⟨inferInstance, ?_, ?_⟩
             · rw [← hmapP]
               exact Ideal.map_mono hr.2.1
             · rw [← hmapJ]
               exact Ideal.map_mono hr.2.2
           rw [huniq] at hr'
-          have hrmap : r.map e.toRingHom = m' := by simpa using hr'
+          have hrmap : r.map (RingHomClass.toRingHom e) = m' := by simpa using hr'
           calc
-            r = (r.map e.toRingHom).comap e.toRingHom := (hcm r).symm
-            _ = ((maximalIdeal R).map e.toRingHom).comap e.toRingHom := by
+            r = (r.map (RingHomClass.toRingHom e)).comap (RingHomClass.toRingHom e) :=
+                (hcm r).symm
+            _ = ((maximalIdeal R).map (RingHomClass.toRingHom e)).comap
+                  (RingHomClass.toRingHom e) := by
                 rw [hrmap, hmapm]
             _ = maximalIdeal R := hcm (maximalIdeal R)
         · intro hr
@@ -1199,9 +1199,9 @@ public theorem satisfiesDepthInequalities_iff_bootstrapSituation
       obtain ⟨_, hbij, hmaxAq, e, hecomp⟩ :=
         exists_ringEquiv_adicCompletion_localization J q.asIdeal rfl
       let e₂ : Aq ≃ₐ[Aq] A' := AdicCompletion.ofAlgEquiv Iq
-      have hmapJ : J.map e.toRingHom = I' := by
+      have hmapJ : J.map (RingHomClass.toRingHom e) = I' := by
         rw [hecomp, ← Ideal.map_map]
-      have hmapm : m.map e.toRingHom = m' := by
+      have hmapm : m.map (RingHomClass.toRingHom e) = m' := by
         rw [hm, hecomp, ← Ideal.map_map, hmaxAq]
       let pLoc := p.asIdeal.map (algebraMap R Aq)
       have : pLoc.IsPrime := Ideal.map_isPrime_of_equiv (RingEquiv.ofBijective _ hbij)
@@ -1209,14 +1209,15 @@ public theorem satisfiesDepthInequalities_iff_bootstrapSituation
         change (pLoc.map e₂.toRingEquiv.toRingHom).IsPrime
         exact Ideal.map_isPrime_of_equiv e₂.toRingEquiv⟩
       have : p'.asIdeal.IsPrime := p'.isPrime
-      have hmapP : p.asIdeal.map e.toRingHom = p'.asIdeal := by
+      have hmapP : p.asIdeal.map (RingHomClass.toRingHom e) = p'.asIdeal := by
         rw [hecomp, ← Ideal.map_map]
-      have hcm (L : Ideal R) : (L.map e.toRingHom).comap e.toRingHom = L :=
+      have hcm (L : Ideal R) :
+          (L.map (RingHomClass.toRingHom e)).comap (RingHomClass.toRingHom e) = L :=
         Ideal.comap_map_of_bijective _ e.bijective
       have hp' : ¬ I' ≤ p'.asIdeal := by
         intro h
         apply hp
-        have h' := Ideal.comap_mono (f := e.toRingHom) h
+        have h' := Ideal.comap_mono (f := RingHomClass.toRingHom e) h
         rw [← hmapJ, ← hmapP, hcm, hcm] at h'
         exact h'
       have huniq : {r' : Ideal A' | r'.IsPrime ∧ p'.asIdeal ≤ r' ∧ I' ≤ r'} =
@@ -1224,15 +1225,15 @@ public theorem satisfiesDepthInequalities_iff_bootstrapSituation
         ext r'
         constructor
         · intro hr'
-          have hmem : r'.comap e.toRingHom ∈
+          have hmem : r'.comap (RingHomClass.toRingHom e) ∈
               {w : Ideal R | w.IsPrime ∧ p.asIdeal ≤ w ∧ J ≤ w} := by
             let : r'.IsPrime := hr'.1
             refine ⟨Ideal.IsPrime.comap _, ?_, ?_⟩
             · exact Ideal.map_le_iff_le_comap.mp (hmapP.symm ▸ hr'.2.1)
             · exact Ideal.map_le_iff_le_comap.mp (hmapJ.symm ▸ hr'.2.2)
           rw [hsingleton] at hmem
-          have hrm : r'.comap e.toRingHom = m := by simpa using hmem
-          have hrmap := Ideal.map_comap_of_surjective e.toRingHom e.surjective r'
+          have hrm : r'.comap (RingHomClass.toRingHom e) = m := by simpa using hmem
+          have hrmap := Ideal.map_comap_of_surjective (RingHomClass.toRingHom e) e.surjective r'
           rw [hrm, hmapm] at hrmap
           exact hrmap.symm
         · intro hr'

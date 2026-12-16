@@ -82,7 +82,12 @@ universe u v u' v'
 namespace AlgebraicGeometry
 
 /-- The precoverage of jointly surjective families of `P`-morphisms is stable under
-composition as soon as `P` is. -/
+composition as soon as `P` is.
+
+This is stated for a variable morphism property on purpose.  At the fixed property
+`AlgebraicGeometry.Etale` the instance of Mathlib behind it fails to apply, because unifying the
+class-valued `AlgebraicGeometry.Etale` with the morphism-property argument of that instance is a
+unification of two terms which are definitionally equal and differ in binder information. -/
 public lemma schemePrecoverage_stableUnderComposition
     (P : MorphismProperty Scheme.{u})
     [MorphismProperty.IsStableUnderComposition P] :

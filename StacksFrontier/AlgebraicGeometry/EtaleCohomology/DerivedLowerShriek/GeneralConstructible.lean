@@ -84,7 +84,7 @@ end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
@@ -293,7 +293,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_adjoinFinset_l
     Over.mk (pullback.fst ((specAdjoinFinsetDiagram R).map h₁) P₀.hom)
   have : P₁.left.IsSeparated := ht₁ t₁ le_rfl
   have hsq₁ := (IsPullback.of_hasPullback ((specAdjoinFinsetDiagram R).map h₁) P₀.hom).flip
-  have : IsSeparated P₁.hom := isSeparated_of_isSeparated_source _
+  have : IsSeparated P₁.hom := inferInstance
   have : LocallyOfFiniteType P₁.hom := MorphismProperty.of_isPullback hsq₁ ‹_›
   have : QuasiCompact P₁.hom := MorphismProperty.of_isPullback hsq₁ ‹_›
   let g₁ : X.obj ⟶ P₁.left :=

@@ -115,12 +115,13 @@ theorem ker_inclusion_pow_eq_bot {K I : X.IdealSheafData} (h : K ≤ I) {m : ℕ
     Stacks.ClosedImmersion.ker_inclusion_ideal h V, ← Ideal.map_pow, hzero]
 
 /-- **An inclusion of closed subschemes `V(I) ⟶ V(K)` with `I ^ (n + 1) ≤ K` is an `n`th-order
-thickening.** The closed immersion is `Stacks.ClosedImmersion.isClosedImmersion_inclusion` and
-the vanishing is `Stacks.Thickenings.ker_inclusion_pow_eq_bot`. -/
+thickening.** The closed immersion is Mathlib's instance
+`AlgebraicGeometry.instIsClosedImmersionInclusion` and the vanishing is
+`Stacks.Thickenings.ker_inclusion_pow_eq_bot`. -/
 theorem isNthOrderThickening_inclusion_of_pow_le {K I : X.IdealSheafData} (h : K ≤ I) {n : ℕ}
     (hn : I ^ (n + 1) ≤ K) :
     IsNthOrderThickening n (Scheme.IdealSheafData.inclusion h) :=
-  ⟨Stacks.ClosedImmersion.isClosedImmersion_inclusion h, ker_inclusion_pow_eq_bot h hn⟩
+  ⟨inferInstance, ker_inclusion_pow_eq_bot h hn⟩
 
 /-- **An inclusion of closed subschemes `V(I) ⟶ V(K)` with `I ^ 2 ≤ K` is a first-order
 thickening.** -/

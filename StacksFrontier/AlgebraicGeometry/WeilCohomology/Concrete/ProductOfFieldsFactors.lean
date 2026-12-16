@@ -109,7 +109,7 @@ variable {K : Type*} [Field K] [Algebra A K]
 `A → K`, is the kernel of multiplication by `ε`. -/
 theorem smul_top_eq_ker_lsmul {ε : A} (hε₁ : algebraMap A K ε = 1)
     (hε : ∀ a, algebraMap A K a = 0 → ε * a = 0) (M : Type*) [AddCommGroup M] [Module A M] :
-    RingHom.ker (Algebra.ofId A K) • (⊤ : Submodule A M) =
+    RingHom.ker (algebraMap A K) • (⊤ : Submodule A M) =
       LinearMap.ker (LinearMap.lsmul A M ε) := by
   apply le_antisymm
   · rw [Submodule.smul_le]
@@ -120,7 +120,7 @@ theorem smul_top_eq_ker_lsmul {ε : A} (hε₁ : algebraMap A K ε = 1)
     have h : x = (1 - ε) • x := by rw [sub_smul, one_smul, hx', sub_zero]
     rw [h]
     refine Submodule.smul_mem_smul ?_ Submodule.mem_top
-    rw [RingHom.mem_ker, Algebra.ofId_apply, map_sub, map_one, hε₁, sub_self]
+    rw [RingHom.mem_ker, map_sub, map_one, hε₁, sub_self]
 
 /-- **`K ⊗_A M ≅ ε M`** for the idempotent `ε` of a factor `K` of `A`. -/
 def tensorFactorEquivRange {ε : A} (hε₁ : algebraMap A K ε = 1)
@@ -129,7 +129,7 @@ def tensorFactorEquivRange {ε : A} (hε₁ : algebraMap A K ε = 1)
     K ⊗[A] M ≃ₗ[A] LinearMap.range (LinearMap.lsmul A M ε) :=
   TensorProduct.congr (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId A K)
       hsurj).symm.toLinearEquiv (LinearEquiv.refl A M) ≪≫ₗ
-    quotTensorEquivQuotSMul M (RingHom.ker (Algebra.ofId A K)) ≪≫ₗ
+    quotTensorEquivQuotSMul M (RingHom.ker (algebraMap A K)) ≪≫ₗ
     Submodule.quotEquivOfEq _ _ (smul_top_eq_ker_lsmul hε₁ hε M) ≪≫ₗ
     (LinearMap.lsmul A M ε).quotKerEquivRange
 

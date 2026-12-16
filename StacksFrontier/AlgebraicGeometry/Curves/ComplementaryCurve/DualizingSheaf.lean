@@ -395,7 +395,7 @@ noncomputable abbrev idealMultipleHomOfLE {I K : X.IdealSheafData} (h : I ≤ K)
       (Stacks.Algebraization.idealPowerMultiple K 1 L).asModules :=
   SheafOfModules.Submodule.homOfLE ((Stacks.Algebraization.idealPowerMultiple_le_iff I 1 L _).2
     fun U => (Submodule.smul_mono_left
-        (pow_le_pow_left' (Scheme.IdealSheafData.le_def.mp h U) 1)).trans
+        (pow_le_pow_left (Scheme.IdealSheafData.le_def.mp h U) 1)).trans
       ((Stacks.Algebraization.idealPowerMultiple_le_iff K 1 L _).1 le_rfl U))
 
 open AlgebraicGeometry.SheafOfModules.Submodule in

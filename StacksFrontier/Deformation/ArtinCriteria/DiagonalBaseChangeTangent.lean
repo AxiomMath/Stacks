@@ -159,7 +159,6 @@ theorem finiteDimensional_tangentModuleAt_overMap (V : BigFppfOver B S hS)
     refine IsHomLift.of_fac' _ _ _ rfl hc ?_
     apply Over.OverMorphism.ext
     simp [Over.eqToHom_left]
-    rfl
   have hy₀ := (transport_obj_eq B hS (Over.map V.hom) (Over.forget V) Φ rfl x₀).trans hx₀
   have hDY := isDeformationCategory_predeformationCategory B S hS (Over.forget V)
     (Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ

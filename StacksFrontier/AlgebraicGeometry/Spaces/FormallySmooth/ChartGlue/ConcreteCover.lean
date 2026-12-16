@@ -64,24 +64,27 @@ lemma bc_surjective : Function.Surjective (bc A' A N) := by
 
 include hA hI in
 /-- **The kernel of `N → A ⊗[A'] N` has square zero.** -/
-lemma ker_bc_sq : RingHom.ker (bc A' A N) ^ 2 = ⊥ := by
+lemma ker_bc_sq : RingHom.ker (bc A' A N : N →+* A ⊗[A'] N) ^ 2 = ⊥ := by
   let f : A' →ₐ[A'] A := Algebra.ofId A' A
-  have hk : RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id A' N)) =
-      (RingHom.ker f).map (Algebra.TensorProduct.includeLeft : A' →ₐ[A'] A' ⊗[A'] N) :=
+  have hk : RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id A' N) :
+        A' ⊗[A'] N →+* A ⊗[A'] N) =
+      (RingHom.ker (f : A' →+* A)).map Algebra.TensorProduct.includeLeftRingHom :=
     Algebra.TensorProduct.rTensor_ker f hA
   let e := Algebra.TensorProduct.lid A' N
   have hfac : ∀ n : N, bc A' A N n = Algebra.TensorProduct.map f (AlgHom.id A' N) (e.symm n) := by
     intro n
     simp [e, f]
-  have hsq : RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id A' N)) ^ 2 = ⊥ := by
-    rw [hk, ← Ideal.map_pow, show RingHom.ker f = RingHom.ker (algebraMap A' A) from rfl, hI,
-      Ideal.map_bot]
+  have hsq : RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id A' N) :
+      A' ⊗[A'] N →+* A ⊗[A'] N) ^ 2 = ⊥ := by
+    rw [hk, ← Ideal.map_pow,
+      show RingHom.ker (f : A' →+* A) = RingHom.ker (algebraMap A' A) from rfl, hI, Ideal.map_bot]
   rw [pow_two, eq_bot_iff, Ideal.mul_le]
   intro x hx y hy
   rw [Ideal.mem_bot]
-  have hmem : ∀ z ∈ RingHom.ker (bc A' A N),
-      e.symm z ∈ RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id A' N)) := fun z hz ↦ by
-    rwa [RingHom.mem_ker, ← hfac]
+  have hmem : ∀ z ∈ RingHom.ker (bc A' A N : N →+* A ⊗[A'] N),
+      e.symm z ∈ RingHom.ker (Algebra.TensorProduct.map f (AlgHom.id A' N) :
+        A' ⊗[A'] N →+* A ⊗[A'] N) := fun z hz ↦ by
+    rwa [RingHom.mem_ker, RingHom.coe_coe, ← hfac]
   have : e.symm x * e.symm y = 0 := by
     rw [← Ideal.mem_bot, ← hsq, pow_two]
     exact Ideal.mul_mem_mul (hmem x hx) (hmem y hy)
@@ -94,9 +97,9 @@ include hA hI in
 /-- A map out of `N` which `N → A ⊗[A'] N` factors through has square-zero kernel. -/
 lemma ker_sq_of_factor {N C : Type u} [CommRing N] [Algebra A' N] [CommRing C] [Algebra A' C]
     (π : N →ₐ[A'] C) (φ : C →ₐ[A'] A ⊗[A'] N) (h : φ.comp π = bc A' A N) :
-    RingHom.ker π ^ 2 = ⊥ := by
+    RingHom.ker (π : N →+* C) ^ 2 = ⊥ := by
   refine eq_bot_iff.2 ((Ideal.pow_right_mono (fun x hx ↦ ?_) 2).trans (ker_bc_sq A' A hA hI N).le)
-  rw [RingHom.mem_ker] at hx ⊢
+  rw [RingHom.mem_ker, RingHom.coe_coe] at hx ⊢
   rw [← h, AlgHom.comp_apply, show (π : N → C) x = 0 from hx, map_zero]
 
 variable (B' : Type u) [CommRing B'] [Algebra A' B']
@@ -150,7 +153,8 @@ lemma π₂_surjective : Function.Surjective (π₂ A' A B') := by
 
 include hA hI in
 /-- The kernel of `π₂` has square zero. -/
-lemma ker_π₂_sq : RingHom.ker (π₂ A' A B') ^ 2 = ⊥ :=
+lemma ker_π₂_sq :
+    RingHom.ker (π₂ A' A B' : B' ⊗[A'] B' →+* Bb A' A B' ⊗[A] Bb A' A B') ^ 2 = ⊥ :=
   ker_sq_of_factor A' A hA hI _ _ (φ₂_comp_π₂ A' A B')
 
 /-- `π₃ : B' ⊗[A'] (B' ⊗[A'] B') → B ⊗[A] (B ⊗[A] B)`. -/
@@ -208,7 +212,8 @@ lemma π₃_surjective : Function.Surjective (π₃ A' A B') := by
 
 include hA hI in
 /-- The kernel of `π₃` has square zero. -/
-lemma ker_π₃_sq : RingHom.ker (π₃ A' A B') ^ 2 = ⊥ :=
+lemma ker_π₃_sq : RingHom.ker (π₃ A' A B' :
+    B' ⊗[A'] (B' ⊗[A'] B') →+* Bb A' A B' ⊗[A] (Bb A' A B' ⊗[A] Bb A' A B')) ^ 2 = ⊥ :=
   ker_sq_of_factor A' A hA hI _ _ (φ₃_comp_π₃ A' A B')
 
 /-! ### The face maps and the commuting squares -/

@@ -114,11 +114,6 @@ end NatIso
 
 namespace ObjectProperty
 
-/-- Two morphisms of a full subcategory are equal exactly when their underlying morphisms are. -/
-lemma hom_eq_iff (P : ObjectProperty C) {X Y : P.FullSubcategory} (f g : X ⟶ Y) :
-    f = g ↔ f.hom = g.hom :=
-  ⟨fun h ↦ by rw [h], ObjectProperty.hom_ext P⟩
-
 /-- A morphism of a full subcategory of a preadditive category is zero exactly when its underlying
 morphism is. -/
 lemma hom_eq_zero_iff [Preadditive C] (P : ObjectProperty C) {X Y : P.FullSubcategory}
@@ -182,7 +177,7 @@ lemma tildeVect_map_pullback_eq_iff_baseChange (φ : R ⟶ S) {L L' : FinProj R}
       LinearMap.baseChange S ψ.hom.hom = LinearMap.baseChange S ψ'.hom.hom := by
   let _ : Algebra R S := φ.hom.toAlgebra
   exact Iff.trans (tildeVect_map_pullback_eq_iff φ ψ ψ')
-    (Iff.trans (ObjectProperty.hom_eq_iff _ _ _) ModuleCat.hom_ext_iff)
+    (Iff.trans ObjectProperty.hom_ext_iff ModuleCat.hom_ext_iff)
 
 /-- The dictionary of `AlgebraicGeometry.tildeVect_map_pullback_eq_zero_iff_baseChange` for a ring
 homomorphism between bare commutative rings. -/

@@ -870,7 +870,7 @@ private lemma degree_le_ringKrullDim
       WithBot.map (Nat.cast : ℕ → ℕ∞) (d : WithBot ℕ) := by
     rw [degree_map_eq_supportDim hI hP, WithBot.map_natCast]
     simpa [hd] using Module.supportDim_le_ringKrullDim R M
-  exact (WithBot.map_le_iff (Nat.cast : ℕ → ℕ∞) (by
+  exact (WithBot.map_le_map_iff (Nat.cast : ℕ → ℕ∞) (by
     intro a b
     constructor <;> intro h <;> exact_mod_cast h)).mp hm
 

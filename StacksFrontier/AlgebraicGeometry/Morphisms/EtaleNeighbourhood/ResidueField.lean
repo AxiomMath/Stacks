@@ -122,7 +122,7 @@ theorem exists_etaleNeighborhood_residueField_algEquiv_and_isAffine
     convert congrArg (fun g : S.residueField s →+* q.ResidueField => e (g a))
       (chartResidueFieldMap_bridge R i y hy (CommRingCat.of T) f z hz) using 1 <;> rfl
   rw [← hb']
-  simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using
+  simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingHom.coe_coe] using
     (congrArg (fun g : y.asIdeal.ResidueField →+* k => g (h a)) he).trans
       (congrArg (fun g : S.residueField s →+* k => g a) hcomp)
 

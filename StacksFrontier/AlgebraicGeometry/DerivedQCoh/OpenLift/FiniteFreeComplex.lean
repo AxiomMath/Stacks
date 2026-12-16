@@ -963,10 +963,6 @@ private lemma exists_principal_cover_of_open_immersion
     rw [IsOpenImmersion.lift_fac]
     exact hx
 
-private local instance tilde_additive (A : CommRingCat.{u}) :
-    (tilde.functor A).Additive :=
-  AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecFunctor
-
 private noncomputable local instance tilde_limits (A : CommRingCat.{u}) :
     PreservesFiniteLimits (tilde.functor A) :=
   AlgebraicGeometry.tilde.preservesFiniteLimits A

@@ -156,9 +156,8 @@ theorem weaklyQuasiFiniteAt_subalgebra {R S : Type u} [CommRing R] [CommRing S]
       (Ideal.Quotient.mkₐ R (Ring.jacobson (S ⧸ K))).comp (Ideal.Quotient.mkₐ R K)
     have hφsurj : Function.Surjective φ :=
       (Ideal.Quotient.mkₐ_surjective R _).comp (Ideal.Quotient.mkₐ_surjective R _)
-    have hker : IsLocalRing.maximalIdeal S ≤ RingHom.ker φ := by
+    have hker : ∀ x ∈ IsLocalRing.maximalIdeal S, φ x = 0 := by
       intro x hx
-      rw [RingHom.mem_ker]
       change (Ideal.Quotient.mk (Ring.jacobson (S ⧸ K))) (Ideal.Quotient.mk K x) = 0
       rw [Ideal.Quotient.eq_zero_iff_mem, IsLocalRing.ringJacobson_eq_maximalIdeal]
       exact hmemMax x hx

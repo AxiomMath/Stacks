@@ -40,7 +40,7 @@ namespace IsLocalRing
 /-- A surjection with nilpotent kernel onto a formally smooth algebra has an algebra section. -/
 private theorem exists_section_of_formallySmooth {R A B : Type*} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] [Algebra.FormallySmooth R B] (q : A →ₐ[R] B)
-    (hq : Function.Surjective q) (hn : IsNilpotent (RingHom.ker q)) :
+    (hq : Function.Surjective q) (hn : IsNilpotent (RingHom.ker (q : A →+* B))) :
     ∃ s : B →ₐ[R] A, q.comp s = AlgHom.id R B :=
   ⟨_, Algebra.FormallySmooth.comp_liftOfSurjective (AlgHom.id R B) q hq hn⟩
 
@@ -68,12 +68,11 @@ theorem exists_residueField_section_compatible
   let : Algebra (ZMod p) (IsLocalRing.ResidueField A) :=
     ((IsLocalRing.residue A).comp (algebraMap (ZMod p) A)).toAlgebra
   let : Algebra.FormallySmooth (ZMod p) (IsLocalRing.ResidueField A) :=
-    (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).2
-      (Algebra.isTranscendentalSeparable_of_perfectField _ _)
+    (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).2 inferInstance
   let q : A →ₐ[ZMod p] IsLocalRing.ResidueField A :=
     { IsLocalRing.residue A with
       commutes' := fun _ => rfl }
-  have hqnil : IsNilpotent (RingHom.ker q) := by
+  have hqnil : IsNilpotent (RingHom.ker (q : A →+* IsLocalRing.ResidueField A)) := by
     change IsNilpotent (RingHom.ker (IsLocalRing.residue A))
     rwa [IsLocalRing.ker_residue]
   obtain ⟨s, hs⟩ := exists_section_of_formallySmooth q IsLocalRing.residue_surjective hqnil

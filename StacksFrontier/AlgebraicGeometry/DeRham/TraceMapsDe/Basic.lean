@@ -128,7 +128,7 @@ private lemma flip_coeff (d : Fin 2 →₀ ℕ) (p : B) :
       simp only [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial]
       split_ifs <;> simp [*]
   | add p q hp hq =>
-      simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply, hp, hq]
+      simp only [map_add, AddMonoidAlgebra.coeff_add, FunLike.coe_add, Pi.add_apply, hp, hq]
       ring
 
 private lemma flip_comp_flip : flip.comp flip = AlgHom.id ℂ B := by

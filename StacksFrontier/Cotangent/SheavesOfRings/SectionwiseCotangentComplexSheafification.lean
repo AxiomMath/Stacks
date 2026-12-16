@@ -76,6 +76,9 @@ universe u v w
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
 
+attribute [local instance] hasSheafifyType wEqualsLocallyBijectiveType
+  wEqualsLocallyBijectiveCommRingCat
+
 /-! ## The complex of presheaves of modules -/
 
 /-- The differential of the sectionwise cotangent complex, as a morphism of presheaves of

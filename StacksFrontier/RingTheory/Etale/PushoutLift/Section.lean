@@ -73,7 +73,8 @@ variable (ψ : Δ →ₐ[Γ] Γ₀ ⊗[B₀] Γ₀)
 
 section OffDiagonal
 
-variable (hψ : Function.Surjective ψ) (hψker : RingHom.ker ψ = J.map (algebraMap A Δ))
+variable (hψ : Function.Surjective ψ)
+  (hψker : RingHom.ker (ψ : Δ →+* Γ₀ ⊗[B₀] Γ₀) = J.map (algebraMap A Δ))
 variable {ε₀ : Γ₀ ⊗[B₀] Γ₀} (hε₀k : 1 - ε₀ ∈ KaehlerDifferential.ideal B₀ Γ₀)
 variable {ε : Δ} (hεψ : ψ ε = ε₀)
 
@@ -88,9 +89,9 @@ lemma one_sub_idempotent_mem
   have h1 : ψ (1 - ε) ∈ (I.map (algebraMap A Δ)).map ψ.toRingHom := by
     rw [Ideal.map_map, hcomp, map_sub, map_one, hεψ]
     exact hdiag hε₀k
-  obtain ⟨y, hy, hyψ⟩ := (Ideal.mem_map_iff_of_surjective _ hψ).mp h1
+  obtain ⟨y, hy, hyψ⟩ := (Ideal.mem_map_iff_of_surjective ψ.toRingHom hψ).mp h1
   have h2 : 1 - ε - y ∈ J.map (algebraMap A Δ) := by
-    rw [← hψker, RingHom.mem_ker, map_sub]
+    rw [← hψker, RingHom.mem_ker, RingHom.coe_coe, map_sub]
     rw [← hyψ]
     exact sub_self _
   have := Submodule.add_mem_sup hy h2
@@ -116,19 +117,19 @@ omit [Algebra A Γ] [Algebra A B₀] [Algebra A Γ₀] [IsScalarTower A Γ Γ₀
 include hψker in
 /-- The kernel of `ψ` is contained in the kernel of the projection `Δ → (Δ ⧸ (ε)) ⧸ J`. -/
 lemma ker_le_offDiagonal :
-    RingHom.ker ψ ≤ RingHom.ker ((Ideal.Quotient.mkₐ A
-      (J.map (algebraMap A (Δ ⧸ Ideal.span {ε})))).comp
-        (Ideal.Quotient.mkₐ A (Ideal.span {ε}))) := by
+    RingHom.ker (ψ : Δ →+* Γ₀ ⊗[B₀] Γ₀) ≤ RingHom.ker (RingHomClass.toRingHom
+      ((Ideal.Quotient.mkₐ A (J.map (algebraMap A (Δ ⧸ Ideal.span {ε})))).comp
+        (Ideal.Quotient.mkₐ A (Ideal.span {ε})))) := by
   rw [hψker]
   intro x hx
-  rw [RingHom.mem_ker, AlgHom.coe_comp, Function.comp_apply, Ideal.Quotient.mkₐ_eq_mk,
-    Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
+  rw [RingHom.mem_ker, RingHom.coe_coe, AlgHom.coe_comp, Function.comp_apply,
+    Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
   exact mem_map_algebraMap_of_algHom J (Ideal.Quotient.mkₐ A (Ideal.span {ε})) hx
 
 /-- The comparison `Δ₀ → (Δ ⧸ (ε)) ⧸ J`, induced by `ψ`. -/
 noncomputable def offDiagonalBar :
     Γ₀ ⊗[B₀] Γ₀ →ₐ[A] (Δ ⧸ Ideal.span {ε}) ⧸ J.map (algebraMap A (Δ ⧸ Ideal.span {ε})) :=
-  (Ideal.Quotient.liftₐ (RingHom.ker ψ) ((Ideal.Quotient.mkₐ A _).comp
+  (Ideal.Quotient.liftₐ (RingHom.ker (ψ : Δ →+* Γ₀ ⊗[B₀] Γ₀)) ((Ideal.Quotient.mkₐ A _).comp
       (Ideal.Quotient.mkₐ A (Ideal.span {ε})))
     (fun _ hx => (ker_le_offDiagonal J ψ hψker) hx)).comp
     ((Ideal.quotientKerAlgEquivOfSurjective hψ).symm.toAlgHom.restrictScalars A)
@@ -138,7 +139,7 @@ lemma offDiagonalBar_apply (d : Δ) :
     offDiagonalBar J ψ hψ hψker (ε := ε) (ψ d) =
       Ideal.Quotient.mk _ (Ideal.Quotient.mk (Ideal.span {ε}) d) := by
   have : (Ideal.quotientKerAlgEquivOfSurjective hψ).symm (ψ d) =
-      Ideal.Quotient.mk (RingHom.ker ψ) d := by
+      Ideal.Quotient.mk (RingHom.ker (ψ : Δ →+* Γ₀ ⊗[B₀] Γ₀)) d := by
     rw [AlgEquiv.symm_apply_eq]
     rfl
   simp only [offDiagonalBar, AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
@@ -206,7 +207,8 @@ section SecondProjection
 variable [Algebra.FormallySmooth Γ Δ]
 variable (hΓ₀ : Function.Surjective (algebraMap Γ Γ₀))
   (hΓ₀ker : RingHom.ker (algebraMap Γ Γ₀) = J.map (algebraMap A Γ)) (hJ : IsNilpotent J)
-variable (hψ : Function.Surjective ψ) (hψker : RingHom.ker ψ = J.map (algebraMap A Δ))
+variable (hψ : Function.Surjective ψ)
+  (hψker : RingHom.ker (ψ : Δ →+* Γ₀ ⊗[B₀] Γ₀) = J.map (algebraMap A Δ))
 variable {ε₀ : Γ₀ ⊗[B₀] Γ₀} (hε₀k : 1 - ε₀ ∈ KaehlerDifferential.ideal B₀ Γ₀)
   (hε₀ : ∀ x ∈ KaehlerDifferential.ideal B₀ Γ₀, ε₀ * x = 0)
 variable {ε : Δ} (hε : IsIdempotentElem ε) (hεψ : ψ ε = ε₀)
@@ -283,7 +285,7 @@ theorem exists_secondProjection :
     have hdiff : d - d' ∈ Ideal.span {ε} := by
       rw [← Ideal.Quotient.eq, hdd']
     obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp hdiff
-    have hψd' : ψ d' = 0 := by rw [← RingHom.mem_ker, hψker]; exact hd'
+    have hψd' : ψ d' = 0 := by rw [← RingHom.coe_coe ψ, ← RingHom.mem_ker, hψker]; exact hd'
     have : ψ d = ψ a * ε₀ := by
       rw [← hεψ, ← map_mul, ha, map_sub, hψd', sub_zero]
     have hε₀i : IsIdempotentElem ε₀ := hεψ ▸ hε.map ψ

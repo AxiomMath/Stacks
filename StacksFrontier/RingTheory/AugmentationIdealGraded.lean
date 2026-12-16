@@ -304,11 +304,12 @@ theorem map_translateEquiv_span_range_X_pow (n : ℕ) :
 its translate back has all its monomials of total degree at least `n`. -/
 theorem mem_augmentationIdeal_pow_iff {n : ℕ} {p : MvPolynomial σ B} :
     p ∈ augmentationIdeal g ^ n ↔ (translateEquiv g).symm p ∈ degreeGE σ B n := by
-  rw [← map_translateEquiv_span_range_X_pow g n, Ideal.mem_map_of_equiv]
+  rw [← map_translateEquiv_span_range_X_pow g n, Ideal.mem_map_iff_of_surjective
+    (translateEquiv g : MvPolynomial σ B →+* MvPolynomial σ B) (translateEquiv g).surjective]
   refine ⟨?_, fun h => ⟨(translateEquiv g).symm p,
     mem_span_range_X_pow_of_mem_degreeGE h, by simp⟩⟩
   rintro ⟨q, hq, rfl⟩
-  rw [AlgEquiv.symm_apply_apply]
+  rw [RingHom.coe_coe, AlgEquiv.symm_apply_apply]
   exact mem_degreeGE_of_mem_span_range_X_pow hq
 
 /-- The translate of a polynomial all of whose monomials have degree at least `n` lies in

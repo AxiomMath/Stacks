@@ -270,7 +270,7 @@ theorem isOpenImmersion_stableUnderComposition :
       simp [RingHom.algebraMap_toAlgebra])
   intro q hq
   let p : Ideal S := Ideal.comap g q
-  have hp : p.IsPrime := Ideal.comap_isPrime g q
+  have hp : p.IsPrime := q.comap_isPrime g
   obtain ⟨r, hr, hrLoc⟩ := hf p
   obtain ⟨s, hs, hsLoc⟩ := hg q
   let S₁ := Localization.Away (f r)

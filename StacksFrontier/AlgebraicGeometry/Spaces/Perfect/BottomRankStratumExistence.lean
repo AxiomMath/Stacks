@@ -321,8 +321,8 @@ theorem fittingIdeal_eq_top_of_geometricPointBetti_le
   have hφ : (A.map φ).map ε.symm.toRingHom =
       A.map (repTheta (T := q.val.siteObject) q.val.value) := by
     ext i j
-    simp only [Matrix.map_apply, φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+    simp only [Matrix.map_apply, φ, RingHom.comp_apply, RingEquiv.coe_toRingHom,
+      RingEquiv.symm_apply_apply]
   rw [hφ] at hsplit
   have : Nontrivial (repRing q.val.siteObject) := ε.symm.injective.nontrivial
   have h2 : bettiAt E a q.val.siteObject (V.obj.hom.app (op q.val.siteObject) q.val.value) ≤ r :=

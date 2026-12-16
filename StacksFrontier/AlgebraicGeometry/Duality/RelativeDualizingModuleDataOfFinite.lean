@@ -211,14 +211,6 @@ theorem appLE_eq_map_comp_appIso {W : Y'.Opens} {V : Y.Opens} (h : V ≤ i ⁻¹
 
 variable (M : Y'.Modules) {N : Y.Modules} (e : N ≅ M.restrict i)
 
-/-- The identification of the sections of `M|_Y` over `V` with those of `M` over `i(V)` is
-linear along `Γ(Y', i(V)) ≅ Γ(Y, V)`. -/
-theorem restrictAppIso_inv_smul (V : Y.Opens) (r : Γ(Y', i ''ᵁ V)) (x : Γ(M, i ''ᵁ V)) :
-    (M.restrictAppIso i V).inv (r • x) =
-      (i.appIso V).hom.hom r • (M.restrictAppIso i V).inv x := by
-  simpa only [AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, Function.comp_apply,
-    Scheme.Modules.smul_apply] using congr($(Scheme.Modules.smul_restrictAppIso_inv i M V r).hom x)
-
 /-- The restriction of a section of `M` over `W` to a section of `N` over an open `V` with
 `i(V) ⊆ W`, through `N ≅ M|_Y`. -/
 def chartRestrict {W : Y'.Opens} {V : Y.Opens} (h : V ≤ i ⁻¹ᵁ W) : Γ(M, W) →+ Γ(N, V) :=
@@ -235,8 +227,9 @@ theorem chartRestrict_apply {W : Y'.Opens} {V : Y.Opens} (h : V ≤ i ⁻¹ᵁ W
 theorem chartRestrict_smul {W : Y'.Opens} {V : Y.Opens} (h : V ≤ i ⁻¹ᵁ W) (b : Γ(Y', W))
     (m : Γ(M, W)) :
     chartRestrict M e h (b • m) = (i.appLE W V h).hom b • chartRestrict M e h m := by
-  rw [chartRestrict_apply, chartRestrict_apply, M.map_smul, restrictAppIso_inv_smul,
-    Scheme.Modules.Hom.app_smul, appLE_eq_map_comp_appIso h]
+  rw [chartRestrict_apply, chartRestrict_apply, M.map_smul,
+    Scheme.Modules.smul_restrictAppIso_inv_apply, Scheme.Modules.Hom.app_smul,
+    appLE_eq_map_comp_appIso h]
   rfl
 
 /-- The restriction of sections `chartRestrict`, as a linear map over `Γ(Y', W)` acting on
@@ -284,7 +277,7 @@ theorem isBaseChange_chartRestrictₗ [M.IsQuasicoherent] {W : Y'.Opens} {V : Y.
     { toFun := fun x => e.inv.app V ((M.restrictAppIso i V).inv x)
       map_add' := fun x y => by simp only [map_add]
       map_smul' := fun c x => by
-        rw [restrictAppIso_inv_smul, Scheme.Modules.Hom.app_smul]
+        rw [Scheme.Modules.smul_restrictAppIso_inv_apply, Scheme.Modules.Hom.app_smul]
         rfl }
   have hσ : Function.Bijective σ := by
     have h1 : Function.Bijective (M.restrictAppIso i V).inv :=

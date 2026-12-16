@@ -43,7 +43,7 @@ theorem exists_prime_of_ringEquiv (e : C ≃+* D) (t : C) (𝔨 : Ideal D) [𝔨
     (hrad : maximalIdeal D ≤ (𝔨 ⊔ Ideal.span {e t}).radical) :
     ∃ 𝔨' : Ideal C, 𝔨'.IsPrime ∧ t ∉ 𝔨' ∧ (∀ k ∈ 𝔨', t * k = 0) ∧
       maximalIdeal C ≤ (𝔨' ⊔ Ideal.span {t}).radical := by
-  refine ⟨𝔨.comap e, Ideal.comap_isPrime _ _, ht,
+  refine ⟨𝔨.comap (e : C →+* D), Ideal.comap_isPrime _ _, ht,
     comap_annihilated e t 𝔨 hann, fun x hx ↦ ?_⟩
   have hx' : e x ∈ maximalIdeal D := by
     rw [mem_maximalIdeal, mem_nonunits_iff] at hx ⊢

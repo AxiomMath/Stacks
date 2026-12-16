@@ -199,6 +199,10 @@ theorem isIntegral_fiber_fst (k : Type u) [Field k] {X : Scheme.{u}}
       ⟨(fiberFstIso f (openAffineSpaceOver k U) x).hom.base hne.some⟩
   exact IsIntegral.of_isIso (fiberFstIso f (openAffineSpaceOver k U) x).inv
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks Project, Tag 0BEH, granting Tag 0BD7 at the projection.** Let `k` be a field, `X` a
 normal variety over `k`, and `U ⊆ 𝔸^n_k` an open subscheme with `k`-rational points
 `p, q ∈ U(k)`. For every invertible module `ℒ` on `X ×_{Spec k} U` the restrictions
@@ -276,6 +280,7 @@ theorem nonempty_iso_pullback_sectionOfPoint_of_finite (k : Type u) [Field k] {X
     have := AlgebraicGeometry.flat_affineSpace n (Spec (.of k))
     infer_instance
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have := (‹IsVariety k f›).toIsIntegral
   exact Stacks.InvertiblePullback.exists_isInvertible_pullback_iso_of_isTrivial_genericFiber_of_flat
     (Limits.pullback.fst f (openAffineSpaceOver k U)) L hL
     (isIntegral_fiber_fst k f U p hp) (Or.inr inferInstance) hgen

@@ -328,7 +328,7 @@ theorem continuous_subst (r : R) (hr : IsNilpotent r) : Continuous (subst r hr) 
     (Ideal.span {X}) (Ideal.span {X})).2 ⟨N + 1, by omega, fun x hx => ?_⟩
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hx
   obtain ⟨y, rfl⟩ := hx
-  rw [map_mul, map_pow, RingEquiv.coe_toRingHom, subst_X, Ideal.mem_span_singleton]
+  rw [map_mul, map_pow, RingHom.coe_coe, subst_X, Ideal.mem_span_singleton]
   refine Dvd.dvd.mul_right (PowerSeries.X_dvd_iff.2 ?_) _
   rw [map_pow, map_sub, PowerSeries.constantCoeff_X, PowerSeries.constantCoeff_C, zero_sub,
     neg_pow, hpow, mul_zero]

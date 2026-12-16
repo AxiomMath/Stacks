@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 /-!
 # The defining ideal sheaf of an inclusion of closed subschemes
@@ -31,12 +32,15 @@ image of `J.ideal U` in `Γ(X, U) ⧸ I.ideal U`, i.e. `J(U)/I(U)`.
 * `Stacks.ClosedImmersion.bijOn_subschemeι_app_ideal_ker_inclusion`: when two closed subschemes
   cover `X` scheme-theoretically, restriction to one of them maps the ideal of the other
   bijectively onto the ideal of their intersection inside it.
-* `Stacks.ClosedImmersion.isClosedImmersion_inclusion`: the inclusion is a closed immersion.
 
 ## Implementation notes
 
 In `Stacks.ClosedImmersion.ker_ideal_preimage` the affineness of the chart `g ⁻¹ᵁ U` is a
 hypothesis; `AlgebraicGeometry.IsAffineOpen.preimage` supplies it for an affine morphism.
+
+That the inclusion is a closed immersion is Mathlib's instance
+`AlgebraicGeometry.instIsClosedImmersionInclusion` of
+`Mathlib.AlgebraicGeometry.Morphisms.Separated`.
 
 ## References
 
@@ -69,14 +73,6 @@ theorem ker_ideal_preimage (f : Y ⟶ Z) (g : Z ⟶ X) [QuasiCompact g] (U : X.a
 /-! ### The inclusion of closed subschemes -/
 
 variable {I J : X.IdealSheafData}
-
-/-- The inclusion of the closed subscheme cut out by `J` into the one cut out by `I ≤ J` is a
-closed immersion. -/
-instance isClosedImmersion_inclusion (h : I ≤ J) :
-    IsClosedImmersion (Scheme.IdealSheafData.inclusion h) := by
-  have : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
-    rw [Scheme.IdealSheafData.inclusion_subschemeι]; infer_instance
-  exact IsClosedImmersion.of_comp_isClosedImmersion _ I.subschemeι
 
 /-- **The defining ideal sheaf of an inclusion of closed subschemes.** For `I ≤ J` on `X` and an
 affine open `U ⊆ X`, the ideal that `AlgebraicGeometry.Scheme.Hom.ker` assigns to the chart

@@ -229,11 +229,11 @@ theorem exists_ge_map_eq_zero_of_directed [IsDirectedOrder ι]
     ∃ (j : ι) (h : i ≤ j), map (f i j h) q = 0 := by
   classical
   have hcoeff : ∀ m : σ →₀ ℕ, φ i (q.coeff m) = 0 := fun m ↦ by
-    rw [← coeff_map, hq, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [← coeff_map, hq, AddMonoidAlgebra.coeff_zero, zero_apply]
   obtain ⟨j, hij, hj⟩ := Ring.exists_ge_forall_eq_zero_of_directed hzero
     (fun m : {m // m ∈ q.support} ↦ q.coeff (m : σ →₀ ℕ)) fun m ↦ hcoeff m
   refine ⟨j, hij, MvPolynomial.ext _ _ fun m ↦ ?_⟩
-  rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply]
   by_cases hm : m ∈ q.support
   · exact hj ⟨m, hm⟩
   · rw [notMem_support_iff.mp hm, map_zero]

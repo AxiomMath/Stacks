@@ -78,7 +78,7 @@ theorem map_toZModPow_coefficientMatrixRingHom_eq (N : ℕ) {M M' : Matrix (Fin 
   have hM : M i j * β l = M' i j * β l + ((ℓ : ℤ_[ℓ]) ^ N) • (t i j * β l) := by
     rw [Algebra.smul_def, map_pow, map_natCast, ← mul_assoc, mul_comm ((ℓ : O) ^ N), ht i j,
       sub_mul, add_sub_cancel]
-  rw [hM, map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, map_add,
+  rw [hM, map_add, map_smul, add_apply, smul_apply, smul_eq_mul, map_add,
     RingHom.map_mul, RingHom.map_pow, map_natCast, ← Nat.cast_pow, ZMod.natCast_self, zero_mul,
     add_zero]
 

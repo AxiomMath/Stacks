@@ -119,7 +119,6 @@ first `n` coefficients for every `n`, it agrees with each `x n` in its first `n`
 def truncLimit (x : ℕ → 𝕎 R) : 𝕎 R :=
   mk p fun k => (x (k + 1)).coeff k
 
-omit hp [CommRing R] in
 /-- The `k`-th coefficient of `truncLimit p x` is the `k`-th coefficient of `x (k + 1)`. -/
 @[simp]
 theorem coeff_truncLimit (x : ℕ → 𝕎 R) (k : ℕ) : (truncLimit p x).coeff k = (x (k + 1)).coeff k :=

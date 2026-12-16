@@ -134,33 +134,33 @@ private theorem quasiIso_coefficientBaseChangeKoszulChainMapULift
     (hcoeff' : ∀ i, algebraMap P (P ⊗[A] B) (f i) = ∑ j, gij i j * g j)
     (hf : Koszul.IsKoszulRegular f) (hg : Koszul.IsKoszulRegular g)
     (hq : Function.Surjective q)
-    (hkerq : RingHom.ker q.toRingHom = Ideal.span (Set.range f))
+    (hkerq : RingHom.ker (q : P →+* B) = Ideal.span (Set.range f))
     (hkerg : RingHom.ker
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom =
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) =
         Ideal.span (Set.range g)) :
     QuasiIso (coefficientBaseChangeKoszulChainMapULift f g gij hcoeff') := by
   set α := coefficientBaseChangeKoszulChainMapULift f g gij hcoeff'
   let ρ : (P ⊗[A] B) →+* B :=
-    (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom
+    Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)
   have hρ : Function.Surjective ρ := fun b => ⟨(1 : P) ⊗ₜ[A] b, by
     simp [ρ, Algebra.TensorProduct.productLeftAlgHom, Algebra.TensorProduct.lift_tmul]⟩
-  have hρq : ρ.comp (algebraMap P (P ⊗[A] B)) = q.toRingHom := RingHom.ext fun p => by
+  have hρq : ρ.comp (algebraMap P (P ⊗[A] B)) = (q : P →+* B) := RingHom.ext fun p => by
     simp [ρ, Algebra.TensorProduct.productLeftAlgHom, Algebra.TensorProduct.lift_tmul]
-  let eP := RingHom.quotientKerEquivOfSurjective hq
+  let eP := RingHom.quotientKerEquivOfSurjective (f := (q : P →+* B)) hq
   let eR := RingHom.quotientKerEquivOfSurjective hρ
   let eQ := eP.trans eR.symm
   have heQ (p : P) :
-      eQ (Ideal.Quotient.mk (RingHom.ker q.toRingHom) p) =
+      eQ (Ideal.Quotient.mk (RingHom.ker (q : P →+* B)) p) =
         Ideal.Quotient.mk (RingHom.ker ρ)
           (algebraMap P (P ⊗[A] B) p) := by
     apply eR.injective
     change eR (eR.symm
-      (eP (Ideal.Quotient.mk (RingHom.ker q.toRingHom) p))) = _
+      (eP (Ideal.Quotient.mk (RingHom.ker (q : P →+* B)) p))) = _
     rw [eR.apply_symm_apply]
     change q p = ρ (algebraMap P (P ⊗[A] B) p)
     exact (congrArg (fun h : P →+* B => h p) hρq).symm
   let eAlgQ :
-      (P ⧸ RingHom.ker q.toRingHom) ≃ₐ[P]
+      (P ⧸ RingHom.ker (q : P →+* B)) ≃ₐ[P]
         ((P ⊗[A] B) ⧸ RingHom.ker ρ) :=
     AlgEquiv.ofCommutes _ heQ
   let K := ((ModuleCat.uliftFunctor.{max v w, v} P).mapHomologicalComplex
@@ -246,7 +246,7 @@ private theorem quasiIso_coefficientBaseChangeKoszulChainMapULift
           (algebraMap P (P ⊗[A] B) p) := by
     simp only [eSpan, AlgEquiv.trans_apply, eKS, eRS,
       Ideal.quotientEquivAlgOfEq_mk]
-    have heAlg : eAlgQ (Ideal.Quotient.mk (RingHom.ker q.toRingHom) p) =
+    have heAlg : eAlgQ (Ideal.Quotient.mk (RingHom.ker (q : P →+* B)) p) =
         Ideal.Quotient.mk (RingHom.ker ρ)
           (algebraMap P (P ⊗[A] B) p) := heQ p
     rw [heAlg, Ideal.quotientEquivAlgOfEq_symm]
@@ -577,19 +577,19 @@ private theorem exists_linearEquiv_annihilator_ker_lmul_of_two_le
     (gij : Matrix (Fin (n + 2)) (Fin (n + 2)) (P ⊗[A] B)) (q : P →ₐ[A] B)
     (hf : Koszul.IsKoszulRegular f)
     (hq : Function.Surjective q)
-    (hkerq : RingHom.ker q.toRingHom = Ideal.span (Set.range f))
+    (hkerq : RingHom.ker (q : P →+* B) = Ideal.span (Set.range f))
     (hg : Koszul.IsKoszulRegular g)
     (hkerg : RingHom.ker
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom =
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) =
         Ideal.span (Set.range g))
     (hcoeff : ∀ i, f i ⊗ₜ[A] (1 : B) = ∑ j, gij i j * g j) :
     ∃ e : B ≃ₗ[B] (RingHom.ker
-      (Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B).toRingHom).annihilator,
+      ((Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B) : B ⊗[A] B →+* B)).annihilator,
       ∀ b, (e b : B ⊗[A] B) =
         b • Algebra.TensorProduct.map q (AlgHom.id A B) (Matrix.det gij) := by
   have hcoeff' : ∀ i, algebraMap P (P ⊗[A] B) (f i) = ∑ j, gij i j * g j := fun i => by
     simpa using hcoeff i
-  let : Algebra P B := q.toRingHom.toAlgebra
+  let : Algebra P B := (q : P →+* B).toAlgebra
   have : IsScalarTower A P B := IsScalarTower.of_algebraMap_eq
     (fun a => (q.commutes a).symm)
   have hfzero : ∀ i, algebraMap P B (f i) = 0 := fun i =>
@@ -615,34 +615,31 @@ theorem exists_linearEquiv_annihilator_ker_lmul
     (gij : Matrix (Fin n) (Fin n) (P ⊗[A] B)) (q : P →ₐ[A] B)
     (hf : Koszul.IsKoszulRegular f)
     (hq : Function.Surjective q)
-    (hkerq : RingHom.ker q.toRingHom = Ideal.span (Set.range f))
+    (hkerq : RingHom.ker (q : P →+* B) = Ideal.span (Set.range f))
     (hg : Koszul.IsKoszulRegular g)
     (hkerg : RingHom.ker
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom =
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) =
         Ideal.span (Set.range g))
     (hcoeff : ∀ i, f i ⊗ₜ[A] (1 : B) = ∑ j, gij i j * g j) :
     ∃ e : B ≃ₗ[B] (RingHom.ker
-      (Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B).toRingHom).annihilator,
+      ((Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B) : B ⊗[A] B →+* B)).annihilator,
       ∀ b, (e b : B ⊗[A] B) =
         b • Algebra.TensorProduct.map q (AlgHom.id A B) (Matrix.det gij) := by
-  let φ : (P ⊗[A] B) →+* (B ⊗[A] B) :=
-    (Algebra.TensorProduct.map q (AlgHom.id A B)).toRingHom
-  let ψ : (B ⊗[A] B) →+* B := (Algebra.TensorProduct.lmul' A).toRingHom
+  let φ : (P ⊗[A] B) →+* (B ⊗[A] B) := Algebra.TensorProduct.map q (AlgHom.id A B)
+  let ψ : (B ⊗[A] B) →+* B := (Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B)
   have hφ : Function.Surjective φ :=
     Algebra.TensorProduct.map_surjective q (AlgHom.id A B) hq (fun b => ⟨b, rfl⟩)
   have hψ (b : B) : ψ (algebraMap B (B ⊗[A] B) b) = b := by
     simp [ψ, Algebra.TensorProduct.lmul'_apply_tmul]
   have hkerφ : RingHom.ker φ =
       Ideal.span (Set.range (fun i : Fin n => f i ⊗ₜ[A] (1 : B))) := by
-    change RingHom.ker (Algebra.TensorProduct.map q (AlgHom.id A B)) = _
-    rw [Algebra.TensorProduct.rTensor_ker q hq]
-    change Ideal.map Algebra.TensorProduct.includeLeft (RingHom.ker q.toRingHom) = _
-    rw [hkerq, Ideal.map_span]
+    change RingHom.ker (Algebra.TensorProduct.map q (AlgHom.id A B) : P ⊗[A] B →+* B ⊗[A] B) = _
+    rw [Algebra.TensorProduct.rTensor_ker q hq, hkerq, Ideal.map_span]
     congr 1
     ext x
     simp [Set.mem_image, Set.mem_range]
   have hcomp : ψ.comp φ =
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom := by
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) := by
     refine RingHom.ext fun x => ?_
     induction x with
     | tmul a b => simp [φ, ψ, Algebra.TensorProduct.productLeftAlgHom,
@@ -717,14 +714,14 @@ theorem annihilator_ker_lmul_eq_span_det
     (gij : Matrix (Fin n) (Fin n) (P ⊗[A] B)) (q : P →ₐ[A] B)
     (hf : Koszul.IsKoszulRegular f)
     (hq : Function.Surjective q)
-    (hkerq : RingHom.ker q.toRingHom = Ideal.span (Set.range f))
+    (hkerq : RingHom.ker (q : P →+* B) = Ideal.span (Set.range f))
     (hg : Koszul.IsKoszulRegular g)
     (hkerg : RingHom.ker
-      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B)).toRingHom =
+      (Algebra.TensorProduct.productLeftAlgHom q (AlgHom.id A B) : P ⊗[A] B →+* B) =
         Ideal.span (Set.range g))
     (hcoeff : ∀ i, f i ⊗ₜ[A] (1 : B) = ∑ j, gij i j * g j) :
     (RingHom.ker
-      (Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B).toRingHom).annihilator =
+      ((Algebra.TensorProduct.lmul' A : B ⊗[A] B →ₐ[A] B) : B ⊗[A] B →+* B)).annihilator =
       Ideal.span {Algebra.TensorProduct.map q (AlgHom.id A B) (Matrix.det gij)} := by
   obtain ⟨e, he⟩ := exists_linearEquiv_annihilator_ker_lmul
     f g gij q hf hq hkerq hg hkerg hcoeff

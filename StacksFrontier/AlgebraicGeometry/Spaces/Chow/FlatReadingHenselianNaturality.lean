@@ -510,14 +510,6 @@ theorem PrimeDivisor.exists_natCast_ord_sub_eq_length_mul_ordRationalFunction
   · rw [← Ring.ord_map_of_flatHom hφloc hφflat]; exact Ring.ord_ne_top hφa
   · rw [← Ring.ord_map_of_flatHom hφloc hφflat]; exact Ring.ord_ne_top hφb
 
-/-- A unit has order of vanishing zero: the quotient by the ideal it generates is zero. -/
-private theorem ord_eq_zero_of_isUnit {A : Type*} [CommRing A] {u : A} (hu : IsUnit u) :
-    Ring.ord A u = 0 := by
-  have hspan : Ideal.span {u} = ⊤ := Ideal.span_singleton_eq_top.mpr hu
-  rw [Ring.ord, hspan]
-  have : Subsingleton (A ⧸ (⊤ : Ideal A)) := Ideal.Quotient.subsingleton_iff.mpr rfl
-  exact Module.length_eq_zero
-
 include hintY hNY in
 /-- **Over the generic point of `Y` the reading of a rational function has order zero.** In the
 situation of
@@ -618,7 +610,7 @@ theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
     ((Ring.ord _ (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
       (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) (t : Γ(V.scheme.left.obj, ⊤))))).toNat :
         ℤ) = 0
-  rw [ord_eq_zero_of_isUnit (hunit _ hs), ord_eq_zero_of_isUnit (hunit _ t.property)]
+  rw [Ring.ord_of_isUnit (hunit _ hs), Ring.ord_of_isUnit (hunit _ t.property)]
   simp
 
 end Square

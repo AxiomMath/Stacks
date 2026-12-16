@@ -127,8 +127,8 @@ noncomputable abbrev liftRed : C →+* P := H.map
 
 /-- The kernel of the base morphism of a lift over `k[V]` is the kernel of the augmentation
 `TrivSqZeroExt.fstHom`. -/
-theorem ker_base_eq_ker_fstHom : RingHom.ker H.base.hom =
-    (RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w)) :
+theorem ker_base_eq_ker_fstHom : RingHom.ker (RingHomClass.toRingHom H.base.hom) =
+    (RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) : TrivSqZeroExt k (V : Type w) →+* k) :
       Ideal (TrivSqZeroExt k (V : Type w))) :=
   Ideal.ext fun a => Iff.intro
     (fun ha => (squareZeroBase_hom_eq_fst V H.base a).symm.trans ha)
@@ -143,16 +143,18 @@ theorem liftRed_smul (a : TrivSqZeroExt k (V : Type w)) (y : C) :
 /-- The kernel of the reduction of a lift over `k[V]` is the square-zero ideal times the
 whole algebra. -/
 theorem liftRed_eq_zero_iff (y : C) : liftRed P grading V C gr H y = 0 ↔
-    y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w)) •
-      (⊤ : Submodule (TrivSqZeroExt k (V : Type w)) C) :=
-  ker_base_eq_ker_fstHom P grading V C gr H ▸
-    ProjectiveGradedAlgebra.hom_map_eq_zero_iff grading H y
+    y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) : TrivSqZeroExt k (V : Type w) →+* k) •
+      (⊤ : Submodule (TrivSqZeroExt k (V : Type w)) C) := by
+  rw [← ker_base_eq_ker_fstHom P grading V C gr H]
+  exact ProjectiveGradedAlgebra.hom_map_eq_zero_iff grading H y
 
 /-- **The comparison map of a lift over `k[V]`.** The square-zero ideal of `k[V]` tensored with
 `P` maps to the lift, injectively, by `b ⊗ₜ π y ↦ b • y`. -/
 theorem exists_liftTheta :
-    ∃ θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w))) ⊗[k] P →+ C,
-      (∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w)))) (y : C),
+    ∃ θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+        TrivSqZeroExt k (V : Type w) →+* k)) ⊗[k] P →+ C,
+      (∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+          TrivSqZeroExt k (V : Type w) →+* k))) (y : C),
           θ (b ⊗ₜ liftRed P grading V C gr H y) = (b : TrivSqZeroExt k (V : Type w)) • y) ∧
         Function.Injective θ := by
   let : ∀ i, Module.Flat (TrivSqZeroExt k (V : Type w)) (gr i) := fun _ =>
@@ -161,7 +163,7 @@ theorem exists_liftTheta :
   obtain ⟨θ, hθ, hθinj, -⟩ := Ideal.exists_addMonoidHom_tmul_smul
     (TrivSqZeroExt.fstHom k k (V : Type w))
     (liftRed P grading V C gr H).toAddMonoidHom
-    (RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w)))
+    (RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) : TrivSqZeroExt k (V : Type w) →+* k))
     TrivSqZeroExt.ker_fstHom_mul_self_eq_bot
     TrivSqZeroExt.sub_algebraMap_fst_mem_ker_fstHom
     (liftRed_smul P grading V C gr H)
@@ -220,14 +222,17 @@ def IsFiberRecord (V : FGModuleCat.{w} k)
     (fi : ∀ i, Module.Finite (TrivSqZeroExt k (V : Type w)) (gr i))
     (pj : ∀ i, Module.Projective (TrivSqZeroExt k (V : Type w)) (gr i))
     (H : liftOf (Λ := Λ) V C cr al gr gd fi pj ⟶ specialFiber (Λ := Λ) P grading)
-    (θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w))) ⊗[k] P →+ C),
+    (θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+      TrivSqZeroExt k (V : Type w) →+* k)) ⊗[k] P →+ C),
     z = ⟨Over.mk H, rfl⟩ ∧
-      (∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w)))) (y : C),
+      (∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+          TrivSqZeroExt k (V : Type w) →+* k))) (y : C),
         θ (b ⊗ₜ (H.map y : P)) = (b : TrivSqZeroExt k (V : Type w)) • y) ∧
       Function.Injective θ ∧
       ∀ q : Fin n → C, (∀ i, q i ∈ gr (dg i)) → (∀ i, (H.map (q i) : P) = xg i) →
         ∀ g : (j : Fin r) →
-            ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w))) ⊗[k] ↥(grading (eg j)),
+            ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+              TrivSqZeroExt k (V : Type w) →+* k)) ⊗[k] ↥(grading (eg j)),
           (∀ j, θ (LinearMap.lTensor _ (grading (eg j)).subtype (g j)) =
             -aeval q (MvPolynomial.map (algebraMap k (TrivSqZeroExt k (V : Type w))) (F j))) →
           GradedAlgebra.gradedJacobianCokernelRecord grading hx F hF
@@ -568,8 +573,10 @@ variable {V V' : FGModuleCat.{w} k}
 `f : V → V'` carries the kernel of the augmentation of `k[V]` into that of `k[V']`, and the
 identification of those kernels with `V` and `V'` turns it back into `f`. -/
 noncomputable def kerMap (f : V ⟶ V') :
-    ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w))) →ₗ[k]
-      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V' : Type w))) where
+    ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+        TrivSqZeroExt k (V : Type w) →+* k)) →ₗ[k]
+      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V' : Type w) :
+        TrivSqZeroExt k (V' : Type w) →+* k)) where
   toFun b := ⟨TrivSqZeroExt.map f.hom.hom (b : TrivSqZeroExt k (V : Type w)),
     (TrivSqZeroExt.mem_ker_fstHom_iff _).mpr
       ((TrivSqZeroExt.fst_map _ _).trans ((TrivSqZeroExt.mem_ker_fstHom_iff _).mp b.property))⟩
@@ -631,7 +638,8 @@ theorem isFiberRecord_eq_lTensor_of_isHomLift (f : V ⟶ V')
   have hmapsmul : ∀ (b : TrivSqZeroExt k (V : Type w)) (c : C), ρ (b • c) = σ b • ρ c :=
     a.left.map_smul
   -- the comparison maps intertwine
-  have hρsmul : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w)))) (c : C),
+  have hρsmul : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k (V : Type w) :
+      TrivSqZeroExt k (V : Type w) →+* k))) (c : C),
       ((kerMap f b : TrivSqZeroExt k (V' : Type w))) • ρ c =
         ρ ((b : TrivSqZeroExt k (V : Type w)) • c) := fun b c =>
     ((hmapsmul b c).trans (congrArg (· • ρ c) (hbasehom b))).symm
@@ -718,7 +726,7 @@ theorem finiteDimensional_tangentSpace :
   obtain ⟨n, dg, xg, hx, hxsurj, -, r, eg, F, hF, hker⟩ :=
     GradedAlgebra.exists_weightedGradedPresentation grading
   have hF0 : ∀ j, aeval xg (F j) = 0 := fun j =>
-    show F j ∈ RingHom.ker (aeval xg : MvPolynomial (Fin n) k →ₐ[k] P) by
+    show F j ∈ RingHom.ker (aeval (R := k) xg : MvPolynomial (Fin n) k →+* P) by
       rw [hker]
       exact Ideal.subset_span (Set.mem_range_self j)
   have hxker : ∀ G : MvPolynomial (Fin n) k, aeval xg G = 0 →

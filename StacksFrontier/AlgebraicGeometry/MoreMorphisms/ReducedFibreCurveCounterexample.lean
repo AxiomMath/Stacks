@@ -74,7 +74,7 @@ theorem isTranscendentalSeparable_residueField_totalMap [CharZero k] (x : total 
   let : Algebra ((base k).residueField (totalMap k x)) ((total k).residueField x) :=
     ((totalMap k).residueFieldMap x).hom.toAlgebra
   have := charZero_residueField_base k (totalMap k x)
-  exact Algebra.isTranscendentalSeparable_of_perfectField _ _
+  exact inferInstance
 
 /-- The ring `ULift ℚ` has characteristic zero. -/
 instance : CharZero (ULift.{u} ℚ) :=

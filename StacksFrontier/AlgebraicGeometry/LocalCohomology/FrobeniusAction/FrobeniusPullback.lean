@@ -242,7 +242,7 @@ theorem free_of_frobeniusPullback_equiv
         (maximalIdeal A ^ (k + 1 + 1)).comap (FrobeniusTwist.ringEquiv A p).symm := by
       rw [Ideal.map_le_iff_le_comap]
       intro y hy
-      rw [Ideal.mem_comap, Ideal.mem_comap, FrobeniusTwist.algebraMap_apply,
+      rw [Ideal.mem_comap, Ideal.mem_comap, FrobeniusTwist.algebraMap_apply, RingHom.coe_coe,
         RingEquiv.symm_apply_apply]
       refine Ideal.pow_le_pow_right ?_ (pow_mul (maximalIdeal A) (k + 1) p ▸
         Ideal.pow_mem_pow (hI hy) p)

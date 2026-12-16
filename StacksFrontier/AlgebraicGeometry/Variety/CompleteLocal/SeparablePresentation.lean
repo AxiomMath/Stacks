@@ -131,8 +131,8 @@ public theorem exists_quotient_mvPowerSeries_algEquiv_adicCompletion
         change F (MvPowerSeries.C (algebraMap k κ c)) = algebraMap k A c
         rw [hFC]
         exact σ.commutes c }
-  refine ⟨n, RingHom.ker Φ.toRingHom, ?_,
-    Ideal.quotientKerAlgEquivOfSurjective hF, ?_⟩
+  refine ⟨n, RingHom.ker (Φ : MvPowerSeries (Fin n) κ →+* A), ?_,
+    Ideal.quotientKerAlgEquivOfSurjective (f := Φ) hF, ?_⟩
   · intro p hp
     change MvPowerSeries.constantCoeff p = 0
     change F p = 0 at hp
@@ -142,8 +142,9 @@ public theorem exists_quotient_mvPowerSeries_algEquiv_adicCompletion
     intro p
     obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective p
     change AdicCompletion.evalOneₐ (maximalIdeal R)
-      ((Ideal.quotientKerAlgEquivOfSurjective hF) (Ideal.Quotient.mk _ q)) =
+      ((Ideal.quotientKerAlgEquivOfSurjective (f := Φ) hF) (Ideal.Quotient.mk _ q)) =
         MvPowerSeries.constantCoeff q
-    simpa [Ideal.quotientKerAlgEquivOfSurjective_mk, Φ] using hres q
+    rw [Ideal.quotientKerAlgEquivOfSurjective_mk]
+    exact hres q
 
 end AlgebraicGeometry

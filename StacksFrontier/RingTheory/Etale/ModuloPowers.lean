@@ -121,11 +121,9 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 /-- The values of a polynomial at `ξ` and at (the image of) a scalar `ρ` are congruent modulo any
 divisor of `ξ - ρ`. -/
 private lemma dvd_aeval_sub_eval {d ξ : S} {ρ : R} (hd : d ∣ ξ - algebraMap R S ρ) (p : R[X]) :
-    d ∣ aeval ξ p - algebraMap R S (p.eval ρ) :=
-  hd.trans <| by
-    rw [← aeval_algebraMap_apply_eq_algebraMap_eval, aeval_def, aeval_def, eval₂_eq_eval_map,
-      eval₂_eq_eval_map]
-    exact sub_dvd_eval_sub _ _ _
+    d ∣ aeval ξ p - algebraMap R S (p.eval ρ) := by
+  rw [← aeval_algebraMap_apply_eq_algebraMap_eval]
+  exact hd.trans (sub_dvd_aeval_sub ξ _ p)
 
 variable [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
 

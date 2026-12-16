@@ -337,7 +337,7 @@ private lemma adic_to_top.{u,v,w} {A : Type v} {B : Type w}
   have hmap2 : Ideal.map g (n ^ (k * 2)) ≤ (⊥ : Ideal T) := by
     rw [pow_mul, Ideal.map_pow]
     calc
-      Ideal.map g (n ^ k) ^ 2 ≤ J ^ 2 := pow_le_pow_left' hmap 2
+      Ideal.map g (n ^ k) ^ 2 ≤ J ^ 2 := pow_le_pow_left hmap 2
       _ = ⊥ := hJ
   have hg' : @Continuous B T n.adicTopology (⊥ : Ideal T).adicTopology g := by
     apply (RingHom.continuous_adic_iff g n ⊥).mpr
@@ -523,7 +523,7 @@ private theorem formallySmoothNAdic_of_isFormallySmooth.{u, v, w}
   have hmap2 : Ideal.map fA (m ^ (k * 2)) ≤ (⊥ : Ideal T) := by
     rw [pow_mul, Ideal.map_pow]
     calc
-      Ideal.map fA (m ^ k) ^ 2 ≤ J ^ 2 := pow_le_pow_left' hmap 2
+      Ideal.map fA (m ^ k) ^ 2 ≤ J ^ 2 := pow_le_pow_left hmap 2
       _ = ⊥ := hJ
   have hfA : Continuous fA := by
     apply (RingHom.continuous_adic_iff fA m ⊥).mpr
@@ -929,11 +929,11 @@ private lemma formallySmoothNAdic_of_injective_kaehlerDifferential
   have hker : maximalIdeal A ^ n ≤ RingHom.ker gbar := by
     apply Ideal.map_le_iff_le_comap.mp
     rw [Ideal.map_pow]
-    exact (pow_le_pow_left' (map_maximalIdeal_le gbar) n).trans_eq hnilq
+    exact (pow_le_pow_left (map_maximalIdeal_le gbar) n).trans_eq hnilq
   let : TopologicalSpace (ZMod p) := ⊥
   let : DiscreteTopology (ZMod p) := ⟨rfl⟩
   have hFp := isFormallySmooth_maximalIdeal_of_isRegularLocalRing.{t}
-    (k := ZMod p) (A := A) (Algebra.isTranscendentalSeparable_of_perfectField _ _)
+    (k := ZMod p) (A := A) inferInstance
   have hFpN := (isFormallySmooth_iff_formallySmoothNAdic
     (algebraMap (ZMod p) A) (maximalIdeal A) rfl).mp hFp
   obtain ⟨ψ, hψ, _⟩ := hFpN B J hJ (φ.comp (algebraMap (ZMod p) k)) gbar
@@ -1128,7 +1128,7 @@ public theorem formalSmoothness_maximalIdeal_characterizations
     · intro h
       let := h
       exact isFormallySmooth_maximalIdeal_of_isRegularLocalRing
-        (Algebra.isTranscendentalSeparable_of_perfectField k (ResidueField A))
+        (inferInstance : Algebra.IsTranscendentalSeparable k (ResidueField A))
     · exact isRegularLocalRing_of_isFormallySmooth_maximalIdeal
   · intro p _ _
     dsimp only
@@ -1504,7 +1504,7 @@ private theorem formallySmooth_quotient_X_pow_sub_C_sub_X
   let q := Ideal.Quotient.mkₐ R I
   let t : P →ₐ[R] P := MvPolynomial.aeval
     ![MvPolynomial.X 1 ^ n - MvPolynomial.C a, MvPolynomial.X 1]
-  have ht : I ≤ RingHom.ker t := by
+  have ht : I ≤ RingHom.ker (t : P →+* P) := by
     rw [Ideal.span_le]
     rintro _ rfl
     simp [P, t, g]
@@ -1543,7 +1543,7 @@ private theorem quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot
   let t : P →ₐ[R] AdjoinRoot f := MvPolynomial.aeval ![0, AdjoinRoot.root f]
   have hroot : AdjoinRoot.root f ^ n - algebraMap R (AdjoinRoot f) a = 0 := by
     simpa [f] using AdjoinRoot.eval₂_root f
-  have ht : m ≤ RingHom.ker t := by
+  have ht : m ≤ RingHom.ker (t : P →+* AdjoinRoot f) := by
     rw [Ideal.span_le]
     intro x hx
     rcases hx with rfl | rfl
@@ -2433,12 +2433,12 @@ private theorem nonempty_tensorProduct_equiv_of_ker
     [Algebra R K] [Algebra R T] [Algebra R B] [Algebra K B] [IsScalarTower R K B]
     (hr : Function.Surjective (algebraMap R K))
     (q : T →ₐ[R] B) (hq : Function.Surjective q)
-    (hker : RingHom.ker q = (RingHom.ker (algebraMap R K)).map (algebraMap R T)) :
+    (hker : RingHom.ker (q : T →+* B) = (RingHom.ker (algebraMap R K)).map (algebraMap R T)) :
     Nonempty ((K ⊗[R] T) ≃ₐ[K] B) := by
   let φ : (K ⊗[R] T) →ₐ[K] B := AlgHom.liftEquiv R K T B q
   let i : T →ₐ[R] K ⊗[R] T := Algebra.TensorProduct.includeRight
   have hi : Function.Surjective i := Algebra.TensorProduct.includeRight_surjective T hr
-  have hqi : RingHom.ker q ≤ RingHom.ker i := by
+  have hqi : RingHom.ker (q : T →+* B) ≤ RingHom.ker (i : T →+* K ⊗[R] T) := by
     rw [hker, Ideal.map_le_iff_le_comap]
     intro r hr
     change i (algebraMap R T r) = 0
@@ -2558,11 +2558,11 @@ public theorem exists_completeLocal_formallySmooth_lift
     intro b
     obtain ⟨s, rfl⟩ := hqB b
     exact ⟨π s, rfl⟩
-  have hqTker : RingHom.ker qT =
+  have hqTker : RingHom.ker (qT : T →+* B) =
       (RingHom.ker (algebraMap R (ResidueField A))).map (algebraMap R T) := by
     rw [hresker]
     calc
-      RingHom.ker qT = (RingHom.ker qB).map π :=
+      RingHom.ker (qT : T →+* B) = (RingHom.ker qB).map π :=
         (Ideal.map_comap_of_surjective π Ideal.Quotient.mk_surjective _).symm
       _ = (J ⊔ (maximalIdeal R).map g).map π := by rw [hker]
       _ = (maximalIdeal R).map (algebraMap R T) := by
@@ -2922,7 +2922,7 @@ theorem isFormallySmooth_of_formallySmoothNAdic {A : Type u} {B : Type v}
     have hzero : (m ^ (k * 2)).map g' ≤ (⊥ : Ideal C) := by
       rw [pow_mul, Ideal.map_pow]
       calc
-        (Ideal.map g' (m ^ k)) ^ 2 ≤ J ^ 2 := pow_le_pow_left' hmapJ 2
+        (Ideal.map g' (m ^ k)) ^ 2 ≤ J ^ 2 := pow_le_pow_left hmapJ 2
         _ = ⊥ := hJ
     have hcont' : @Continuous B C m.adicTopology (⊥ : Ideal C).adicTopology g' :=
       (RingHom.continuous_adic_iff g' m ⊥).mpr ⟨k * 2, by omega, by
@@ -3020,7 +3020,7 @@ private theorem exists_extension_to_adicCompletion
   let fs (n : ℕ) : R ⧸ I ^ n →+* S ⧸ J ^ n :=
     Ideal.quotientMap (J ^ n) f (by
       rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
-      exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr hf) n)
+      exact pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr hf) n)
   let qs (n : ℕ) : AdicCompletion I R →+* S ⧸ J ^ n :=
     (fs n).comp (AdicCompletion.evalₐ I n).toRingHom
   have hqs : ∀ {m n : ℕ} (hmn : m ≤ n),

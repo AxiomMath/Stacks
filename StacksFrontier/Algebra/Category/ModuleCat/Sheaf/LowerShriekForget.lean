@@ -345,17 +345,21 @@ private def inverseBigRingMap (T : Sheaf Jsmall RingCat.{0}) :
   (siteEquivalence.{u}.sheafCongr Jbig Jsmall RingCat.{0}).counitIso.inv.app T
 
 private theorem inverseBigRingMap_eq (T : Sheaf Jsmall RingCat.{0}) :
-    Functor.whiskerRight (NatTrans.op siteEquivalence.{u}.counit) T.obj =
-      (inverseBigRingMap T).hom ≫
-        siteEquivalence.{u}.inverse.op.whiskerLeft (bigRingMap T).hom := by
-  ext X
+    haveI := Functor.isContinuous_comp siteEquivalence.{u}.inverse siteEquivalence.{u}.functor
+      Jsmall Jbig Jsmall
+    SheafOfModules.pushforwardIdHom T ≫
+        (Functor.sheafPushforwardContinuousNatTrans siteEquivalence.{u}.counit _ _ _).app T =
+      SheafOfModules.pushforwardCompHom (inverseBigRingMap T) (bigRingMap T) := by
+  ext X : 3
   rfl
 
 private theorem bigRingMap_eq (T : Sheaf Jsmall RingCat.{0}) :
-    (bigRingMap T).hom ≫ siteEquivalence.{u}.functor.op.whiskerLeft
-        (inverseBigRingMap T).hom ≫
-      Functor.whiskerRight (NatTrans.op siteEquivalence.{u}.unit) (bigRingPushforward T).obj =
-        𝟙 (bigRingPushforward T).obj := by
+    haveI := Functor.isContinuous_comp siteEquivalence.{u}.functor siteEquivalence.{u}.inverse
+      Jbig Jsmall Jbig
+    SheafOfModules.pushforwardCompHom (bigRingMap T) (inverseBigRingMap T) ≫
+        (Functor.sheafPushforwardContinuousNatTrans siteEquivalence.{u}.unit _ _ _).app
+          (bigRingPushforward T) =
+      SheafOfModules.pushforwardIdHom (bigRingPushforward T) := by
   ext X x
   have ht : siteEquivalence.{u}.functor.map (siteEquivalence.{u}.unitIso.hom.app (unop X)) ≫
       siteEquivalence.{u}.counitIso.hom.app (siteEquivalence.{u}.functor.obj (unop X)) = 𝟙 _ :=

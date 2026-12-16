@@ -176,7 +176,7 @@ theorem not_maximalIdeal_pow_le_span_p (n : ℕ) :
   obtain ⟨m, hm⟩ := (isIdealOfDefinition_span_p p).2 V hV
   refine ⟨n * m, fun x hx => hm ?_⟩
   rw [pow_mul] at hx
-  exact pow_le_pow_left' hle m hx
+  exact pow_le_pow_left hle m hx
 
 /-- The quotient of the ring of integers of `ℂ_[p]` by `(p)` is nontrivial: `(p)` lies inside the
 maximal ideal. -/
@@ -199,8 +199,8 @@ instance subsingleton_primeSpectrum_quotient_span_p :
           (Ideal.span ({(p : PadicComplexInt p)} : Set (PadicComplexInt p)))) q.asIdeal =
         maximalIdeal (PadicComplexInt p) := by
     intro q
-    have hprime := Ideal.comap_isPrime (Ideal.Quotient.mk
-      (Ideal.span ({(p : PadicComplexInt p)} : Set (PadicComplexInt p)))) q.asIdeal
+    have hprime := Ideal.comap_isPrime q.asIdeal (Ideal.Quotient.mk
+      (Ideal.span ({(p : PadicComplexInt p)} : Set (PadicComplexInt p))))
     refine ((maximalIdeal.isMaximal (PadicComplexInt p)).eq_of_le hprime.ne_top ?_).symm
     rw [← radical_span_p p]
     exact hprime.radical_le_iff.mpr fun x hx => by
@@ -225,7 +225,7 @@ theorem nilradical_pow_ne_bot_quotient_span_p (n : ℕ) :
   refine not_maximalIdeal_pow_le_span_p p n ?_
   have hmapbot : Ideal.map (Ideal.Quotient.mk J) ((maximalIdeal A) ^ n) = ⊥ := by
     rw [Ideal.map_pow]
-    exact le_antisymm (hbot ▸ pow_le_pow_left' hmle n) bot_le
+    exact le_antisymm (hbot ▸ pow_le_pow_left hmle n) bot_le
   simpa [Ideal.mk_ker] using
     (Ideal.map_eq_bot_iff_le_ker (Ideal.Quotient.mk J)).mp hmapbot
 

@@ -69,15 +69,6 @@ theorem ker_inclusion_map {K I : X.IdealSheafData} (h : K ≤ I) :
   rw [← Scheme.Hom.ker_comp, Scheme.IdealSheafData.inclusion_subschemeι,
     Scheme.IdealSheafData.ker_subschemeι]
 
-/-- The inclusion `V(I) ⟶ V(K)` of subschemes attached to `K ≤ I` is a closed immersion. -/
-theorem isClosedImmersion_inclusion {K I : X.IdealSheafData} (h : K ≤ I) :
-    IsClosedImmersion (Scheme.IdealSheafData.inclusion h) := by
-  have hcomp : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ K.subschemeι) := by
-    rw [Scheme.IdealSheafData.inclusion_subschemeι]
-    infer_instance
-  exact IsClosedImmersion.of_comp_isClosedImmersion
-    (Scheme.IdealSheafData.inclusion h) K.subschemeι
-
 /-- The `(n + 1)`st power of the kernel ideal sheaf of the inclusion `V(I) ⟶ V(I ^ (n + 1))`
 vanishes. -/
 theorem ker_inclusion_pow_succ_eq_bot (I : X.IdealSheafData) (n : ℕ) :
@@ -86,7 +77,7 @@ theorem ker_inclusion_pow_succ_eq_bot (I : X.IdealSheafData) (n : ℕ) :
   set p := (I ^ (n + 1)).subschemeι
   have hker : c.ker.map p = I := ker_inclusion_map (pow_succ_le_self I n)
   have hpow : I ^ (n + 1) = p.ker := (Scheme.IdealSheafData.ker_subschemeι _).symm
-  have _ : IsClosedImmersion c := isClosedImmersion_inclusion (pow_succ_le_self I n)
+  have _ : IsClosedImmersion c := inferInstance
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun V : X.affineOpens ↦
       (⟨p ⁻¹ᵁ V.val, V.property.preimage p⟩ : (I ^ (n + 1)).subscheme.affineOpens))
@@ -114,7 +105,7 @@ theorem ker_inclusion_pow_succ_eq_bot (I : X.IdealSheafData) (n : ℕ) :
 theorem isNthOrderThickening_inclusion (I : X.IdealSheafData) (n : ℕ) :
     _root_.Stacks.Thickenings.IsNthOrderThickening n
       (Scheme.IdealSheafData.inclusion (pow_succ_le_self I n)) :=
-  ⟨isClosedImmersion_inclusion _, ker_inclusion_pow_succ_eq_bot I n⟩
+  ⟨inferInstance, ker_inclusion_pow_succ_eq_bot I n⟩
 
 /-- The subscheme of a sheaf of ideals is a first order thickening inside the subscheme of its
 square. -/

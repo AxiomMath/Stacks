@@ -306,7 +306,7 @@ theorem objIso_hom_eq (n : ℕ) (I : InjectiveResolution A) (J : InjectiveResolu
     (injectiveResolution A) J (injectiveResolution (G.obj A)) φ (canonicalDesc G hA) hφ
     (canonicalDesc_comm G hA) n
   simp only [CategoryTheory.Functor.map_id, Category.id_comp] at h
-  erw [Category.comp_id] at h
+  rw [Category.comp_id] at h
   exact (objIso_hom_chosen G T hacyc hA n).trans h
 
 /-! ### The degree-zero normalization -/

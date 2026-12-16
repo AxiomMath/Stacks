@@ -64,12 +64,9 @@ universe u u' u'' v uD vD
 
 namespace Stacks.CategoryHomology
 
-/-- Precomposition with a functor is an additive functor between functor categories into a
-preadditive category. -/
-@[ega "III 7.1.3" "more general"]
-instance additive_whiskeringLeft_obj {X Y Z : Type*} [Category X] [Category Y] [Category Z]
-    [Preadditive Z] (F : X ⥤ Y) : ((Functor.whiskeringLeft X Y Z).obj F).Additive where
-  map_add := by intros; ext; simp
+-- Precomposition with a functor is an additive functor between functor categories into a
+-- preadditive category: Mathlib's instance `CategoryTheory.Functor.instAdditiveObjWhiskeringLeft`.
+add_to_ega "III 7.1.3" "more general" CategoryTheory.Functor.instAdditiveObjWhiskeringLeft
 
 section Restriction
 

@@ -148,7 +148,7 @@ end Geometry
 
 section Cohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 

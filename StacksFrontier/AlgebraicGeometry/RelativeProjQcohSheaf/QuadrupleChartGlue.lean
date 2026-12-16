@@ -216,12 +216,13 @@ of local sections, where both give the iterated pullback-unit image
 (`Stacks.PullbackCompMonoidal.comparison_pullbackUnit` and
 `AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit`).
 
-The route through `Stacks.PullbackPseudofunctor.modulePullbackCompIso_hom_app` and the `rfl`
-`...modulePullbackCompIso_eq_pullbackComp_symm` is not taken: that `rfl` makes the elaborator
-unfold the pullback functor, a left adjoint chosen by `Classical.choice`, past the heartbeat
-budget. No `rw` is used either: the two sides use the two `rfl`-equal but syntactically distinct
-spellings `Stacks.RingedSpace.structureRingSheaf` and `structureSheafRing` of the structure sheaf
-of rings, so the goal is not type-correct at `implicit` transparency. -/
+The proof does not go through `Stacks.PullbackPseudofunctor.modulePullbackCompIso_hom_app` and
+`...modulePullbackCompIso_eq_pullbackComp_symm`, which state the identification for
+`CategoryTheory.SheafOfModules.pullbackComp` of the structure-sheaf morphisms of the underlying
+ringed spaces rather than for `AlgebraicGeometry.Scheme.Modules.pullbackComp`. No `rw` is used
+either: the two sides use the two `rfl`-equal but syntactically distinct spellings
+`Stacks.RingedSpace.structureRingSheaf` and `structureSheafRing` of the structure sheaf of rings,
+so the goal is not type-correct at `implicit` transparency. -/
 theorem compComparison_eq_pullbackComp_inv {T' T S : Scheme.{u}} (g : T' ⟶ T) (f : T ⟶ S)
     (M : SheafOfModules.{u} (structureRingSheaf S.toRingedSpace)) :
     compComparison g f M = (Scheme.Modules.pullbackComp g f).inv.app M := by

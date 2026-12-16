@@ -94,20 +94,13 @@ theorem isTranscendentalSeparable_residueField_normalization_of_isNodalAlgebra
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫ Xnorm.Γevaluation x').hom.toAlgebra
   have hred : IsReduced A := hnodal.2.1
   have hNag : IsNagataRing A := isNagataRing_stalk_of_locallyOfFiniteType k f x
-  -- `fractionRingReductionAlgEquiv` commutes with the algebra map of the local instance below,
-  -- stated with that map so that `AlgEquiv.ofCommutes` rebuilds it over the local instance
-  have hFrac (r : A) : fractionRingReductionAlgEquiv A hred (reductionFractionRingHom A r) =
-      algebraMap A (FractionRing A) r :=
-    (fractionRingReductionAlgEquiv A hred).commutes r
   -- the pushforward stalk of the normalization, and its description as the integral closure
   let : Algebra A (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  let : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
   let eS : normalizationPushforwardStalk X hX x ≃ₐ[A]
       ↥(integralClosure A (FractionRing A)) :=
     (normalizationStalkAlgEquivIntegralClosureFractionRing X hX x).trans
-      (AlgEquiv.ofCommutes (fractionRingReductionAlgEquiv A hred :
-        FractionRing (A ⧸ nilradical A) ≃+* FractionRing A) hFrac).mapIntegralClosure
+      (fractionRingReductionAlgEquiv A hred).mapIntegralClosure
   obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x
   let y : {z : Scheme.normalizationScheme X hX // Scheme.normalization X hX z = x} := ⟨x', rfl⟩
   obtain ⟨e, -, he2⟩ := fiberResidue y

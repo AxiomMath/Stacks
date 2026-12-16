@@ -100,6 +100,10 @@ def etaleAbelianDirectImageCompRestrictionCompGlobalSectionsIso :
     (Sheaf.ΓNatIsoSheafSections (Spec X.functionField).smallEtaleTopology AddCommGrpCat.{u + 1}
       (isTerminal_smallEtaleBaseChange_smallEtaleCompose_terminal U)).symm
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks 03RK on a nonempty open of a smooth curve.** Let `X` be a smooth curve over an
 algebraically closed field, `j : η ⟶ X` the inclusion of its generic point and `U ⊆ X` a nonempty
 open. Then `H^p_étale(U, (j_* 𝐆_{m,η})|_U) = 0` for every `p ≥ 1`. -/

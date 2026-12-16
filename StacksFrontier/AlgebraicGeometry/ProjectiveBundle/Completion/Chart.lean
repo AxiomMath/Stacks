@@ -390,11 +390,11 @@ theorem sectionsDehomogenize_res (a : (completionAlgebra E).sectionRing U') :
       ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom.comp
         ((sectionsDehomogenize hU').comp (sectionRingEquiv hU').symm.toRingHom) := by
     refine SymmetricAlgebra.ringHom_ext (fun r => ?_) (fun n => ?_)
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
       rw [Stacks.SymTwistChart.symSectionRingEquiv_symm_algebraMap _ _ hU' r,
         (completionAlgebra E).resRingHom_strHom, sectionsDehomogenize_strHom,
         sectionsDehomogenize_strHom, symmetricAlgebraSheaf_structure_restrict]
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
       have hn : (sectionRingEquiv hU').symm (SymmetricAlgebra.ι _ _ n) =
           DirectSum.of ((completionAlgebra E).sectionPieces U') 1
             ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U') n) :=
@@ -407,8 +407,7 @@ theorem sectionsDehomogenize_res (a : (completionAlgebra E).sectionRing U') :
         sectionsSplitting_p_restrict, sectionsSplitting_q_restrict, ungradedIncl_gen_restrict,
         symmetricAlgebraSheaf_structure_restrict]
   have hx := RingHom.congr_fun key (sectionRingEquiv hU' a)
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    RingEquiv.symm_apply_apply] at hx
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] at hx
   exact hx
 
 /-- **The charts are compatible with restriction**: for affine opens `U ⊆ U'` of `X`, the chart

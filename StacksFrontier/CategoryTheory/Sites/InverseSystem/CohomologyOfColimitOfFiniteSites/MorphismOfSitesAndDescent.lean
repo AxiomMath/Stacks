@@ -624,15 +624,6 @@ private theorem natTrans_app_map {A : Type u₃} [Category.{v₃} A] {F G : A �
     {X Y : A} (f : X ⟶ Y) (x : F.obj X) : σ.app Y (F.map f x) = G.map f (σ.app X x) :=
   ConcreteCategory.congr_hom (σ.naturality f) x
 
-/-- In `Type w` the two projections of a limit pullback cone are jointly injective. -/
-private theorem eq_of_isLimitPullbackCone {S₁ S₂ S₃ : Type w} {f : S₁ ⟶ S₃} {g : S₂ ⟶ S₃}
-    {c : PullbackCone f g} (hc : IsLimit c) (z z' : c.pt) (h₁ : c.fst z = c.fst z')
-    (h₂ : c.snd z = c.snd z') : z = z' := by
-  have key : (↾fun _ : PUnit.{w + 1} => z) = (↾fun _ : PUnit.{w + 1} => z') :=
-    PullbackCone.IsLimit.hom_ext hc (ConcreteCategory.hom_ext _ _ fun _ => h₁)
-      (ConcreteCategory.hom_ext _ _ fun _ => h₂)
-  exact ConcreteCategory.congr_hom key PUnit.unit
-
 /-- In `Type w` a limit pullback cone has a point over every compatible pair of elements. -/
 private theorem exists_of_isLimitPullbackCone {S₁ S₂ S₃ : Type w} {f : S₁ ⟶ S₃} {g : S₂ ⟶ S₃}
     {c : PullbackCone f g} (hc : IsLimit c) (a : S₁) (b : S₂) (hab : f a = g b) :
@@ -741,7 +732,7 @@ private theorem preservesFiniteLimits_of_jointlySurjective {A : Type u₃} [Cate
         exact hσ₁eq
       have hfin : σ₂.app _ (σ₁.app _ (ρ₁.app _ u₁)) = σ₂.app _ (σ₁.app _ (ρ₂.app _ u₂)) := by
         refine
-          eq_of_isLimitPullbackCone (isLimitOfHasPullbackOfPreservesLimit (Ψ n₂) f g) _ _ ?_ ?_
+          PullbackCone.IsLimit.type_ext (isLimitOfHasPullbackOfPreservesLimit (Ψ n₂) f g) ?_ ?_
         · exact
             ((natTrans_app_map σ₂ (pullback.fst f g) (σ₁.app _ (ρ₁.app _ u₁))).symm.trans
                   (TypeCat.congr_arg (σ₂.app A₁) hstep)).trans

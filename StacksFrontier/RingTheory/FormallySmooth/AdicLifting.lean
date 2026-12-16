@@ -315,7 +315,7 @@ private theorem exists_diagonal_lift
     rw [RingHom.mem_ker] at hx ⊢
     rw [← hproj, RingHom.comp_apply, hx, map_zero]
   have hkerq : (RingHom.ker q) ^ 2 = ⊥ :=
-    eq_bot_iff.mpr ((pow_le_pow_left' hkerle 2).trans hkerA.le)
+    eq_bot_iff.mpr ((pow_le_pow_left hkerle 2).trans hkerA.le)
   have hcommStep : pair.comp f = q.comp gE := by
     refine RingHom.ext fun r => Subtype.ext (Prod.ext ?_ ?_)
     · change φ (f r) = Ideal.Quotient.factor hK₁K₀

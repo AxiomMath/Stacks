@@ -131,7 +131,7 @@ private lemma aeval_id_rename_algebraMap_eq_zero_iff (hST : Function.Injective (
 /-- `R[x_s; s ∈ S] → R[x_t; t ∈ T]` carries every power of the ideal of relations of `S/R` into
 the same power of the ideal of relations of `T/R`. -/
 private lemma map_rename_ker_pow_le (n : ℕ) :
-    Ideal.map (rename (algebraMap S T) : MvPolynomial S R →ₐ[R] MvPolynomial T R)
+    Ideal.map (rename (R := R) (algebraMap S T) : MvPolynomial S R →+* MvPolynomial T R)
         (RingHom.ker ((aeval (_root_.id : S → S)).toRingHom) ^ n) ≤
       RingHom.ker ((aeval (_root_.id : T → T)).toRingHom) ^ n := by
   rw [Ideal.map_pow]

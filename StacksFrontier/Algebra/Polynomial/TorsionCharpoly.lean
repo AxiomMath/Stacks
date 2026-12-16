@@ -51,10 +51,6 @@ variable {H : Type*} [AddCommGroup H] {ℓ : ℕ} [hℓ : Fact ℓ.Prime]
 abbrev tors (H : Type*) [AddCommGroup H] (n : ℕ) : AddSubgroup H :=
   (Submodule.torsionBy ℤ H (n : ℤ)).toAddSubgroup
 
-/-- An element `x` lies in `H[n]` if and only if `n • x = 0`. -/
-theorem mem_tors {n : ℕ} {x : H} : x ∈ tors H n ↔ n • x = 0 := by
-  rw [AddSubgroup.mem_mk, Submodule.mem_toAddSubmonoid, Submodule.mem_torsionBy_iff, natCast_zsmul]
-
 /-- The `ℓ^k`-torsion of a finite group has order a power of `ℓ`. -/
 theorem exists_natCard_tors_eq_pow [Finite H] (k : ℕ) :
     ∃ a : ℕ, Nat.card (tors H (ℓ ^ k)) = ℓ ^ a := by
@@ -62,14 +58,14 @@ theorem exists_natCard_tors_eq_pow [Finite H] (k : ℕ) :
   refine ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd hpos fun {d} hd hdvd => ?_⟩
   have : Fact d.Prime := ⟨hd⟩
   obtain ⟨x, hx⟩ := exists_prime_addOrderOf_dvd_card' d hdvd
-  have h1 : (ℓ ^ k) • x = 0 := Subtype.ext (mem_tors.1 x.property)
+  have h1 : (ℓ ^ k) • x = 0 := Subtype.ext (AddSubgroup.torsionBy.nsmul_iff.1 x.property)
   have h2 : d ∣ ℓ ^ k := hx ▸ addOrderOf_dvd_of_nsmul_eq_zero h1
   exact (Nat.prime_dvd_prime_iff_eq hd hℓ.out).1 (hd.dvd_of_dvd_pow h2)
 
 omit hℓ in
 /-- For `a ≤ b`, the `ℓ^a`-torsion is contained in the `ℓ^b`-torsion. -/
 theorem tors_pow_mono {a b : ℕ} (hab : a ≤ b) : tors H (ℓ ^ a) ≤ tors H (ℓ ^ b) := fun x hx => by
-  rw [mem_tors] at hx ⊢
+  rw [AddSubgroup.torsionBy.nsmul_iff] at hx ⊢
   rw [← Nat.pow_sub_mul_pow ℓ hab, mul_comm, mul_nsmul, hx, nsmul_zero]
 
 /-- If `a * b = |H|` with `a`, `b` coprime, then `|H[a]| * |H[b]| = |H|`. -/
@@ -81,9 +77,11 @@ theorem natCard_tors_mul_natCard_tors_of_coprime [Finite H] {a b : ℕ} (hab : a
       simp only at hyz
       rw [sub_eq_sub_iff_add_eq_add, hyz, add_comm]
     have h1 : a • ((y.1 : H) - z.1) = 0 := by
-      rw [nsmul_sub, mem_tors.1 y.1.property, mem_tors.1 z.1.property, sub_zero]
+      rw [nsmul_sub, AddSubgroup.torsionBy.nsmul_iff.1 y.1.property,
+        AddSubgroup.torsionBy.nsmul_iff.1 z.1.property, sub_zero]
     have h2 : b • ((y.1 : H) - z.1) = 0 := by
-      rw [hd, nsmul_sub, mem_tors.1 y.2.property, mem_tors.1 z.2.property, sub_zero]
+      rw [hd, nsmul_sub, AddSubgroup.torsionBy.nsmul_iff.1 y.2.property,
+        AddSubgroup.torsionBy.nsmul_iff.1 z.2.property, sub_zero]
     have h0 : (y.1 : H) - z.1 = 0 := AddMonoid.addOrderOf_eq_one_iff.1 <|
       Nat.Coprime.eq_one_of_dvd (Nat.Coprime.of_dvd (addOrderOf_dvd_of_nsmul_eq_zero h1)
         (addOrderOf_dvd_of_nsmul_eq_zero h2) hab) dvd_rfl
@@ -95,7 +93,8 @@ theorem natCard_tors_mul_natCard_tors_of_coprime [Finite H] {a b : ℕ} (hab : a
       rw [hab.gcd_eq_one, Nat.cast_one] at this
       linarith
     have hnx : Nat.card H • x = 0 := addOrderOf_dvd_iff_nsmul_eq_zero.1 (addOrderOf_dvd_natCard x)
-    refine ⟨(⟨(β * b) • x, mem_tors.2 ?_⟩, ⟨(α * a) • x, mem_tors.2 ?_⟩), ?_⟩
+    refine ⟨(⟨(β * b) • x, AddSubgroup.torsionBy.nsmul_iff.2 ?_⟩,
+      ⟨(α * a) • x, AddSubgroup.torsionBy.nsmul_iff.2 ?_⟩), ?_⟩
     · rw [← natCast_zsmul, smul_smul, show (a : ℤ) * (β * b) = β * Nat.card H by
         rw [← h]; push_cast; ring, mul_zsmul, natCast_zsmul, hnx, zsmul_zero]
     · rw [← natCast_zsmul, smul_smul, show (b : ℤ) * (α * a) = α * Nat.card H by
@@ -117,7 +116,7 @@ theorem natCard_tors_pow_eq [Finite H] (N : ℕ) (hN : (Nat.card H).factorizatio
   -- `H[ℓ^N] = H[ℓ^v]`
   have hTN : tors H (ℓ ^ N) = tors H (ℓ ^ v) := by
     refine le_antisymm (fun x hx => ?_) (tors_pow_mono hN)
-    rw [mem_tors] at hx ⊢
+    rw [AddSubgroup.torsionBy.nsmul_iff] at hx ⊢
     have h2 : addOrderOf x ∣ ℓ ^ v * m := hnm ▸ addOrderOf_dvd_natCard x
     exact addOrderOf_dvd_iff_nsmul_eq_zero.1 ((Nat.Coprime.coprime_dvd_left
       (addOrderOf_dvd_of_nsmul_eq_zero hx) (Nat.Coprime.pow_left _
@@ -129,13 +128,13 @@ theorem natCard_tors_pow_eq [Finite H] (N : ℕ) (hN : (Nat.card H).factorizatio
     natCard_tors_mul_natCard_tors_of_coprime hcop hnm
   have hTm : ¬ ℓ ∣ Nat.card (tors H m) := fun hd => by
     obtain ⟨y, hy⟩ := exists_prime_addOrderOf_dvd_card' ℓ hd
-    have : m • (y : H) = 0 := mem_tors.1 y.property
+    have : m • (y : H) = 0 := AddSubgroup.torsionBy.nsmul_iff.1 y.property
     have hy' : addOrderOf (y : H) = ℓ := by rw [AddSubgroup.addOrderOf_coe, hy]
     exact hm (hy' ▸ addOrderOf_dvd_of_nsmul_eq_zero this)
   rw [ha] at hsum ⊢
   have hv : (ℓ ^ a * Nat.card (tors H m)).factorization ℓ = a := by
     rw [Nat.factorization_mul (pow_ne_zero _ hℓ.out.ne_zero) Nat.card_pos.ne',
-      Finsupp.add_apply, hℓ.out.factorization_pow, Finsupp.single_eq_same,
+      add_apply, hℓ.out.factorization_pow, Finsupp.single_eq_same,
       Nat.factorization_eq_zero_of_not_dvd hTm, add_zero]
   rw [← hv, hsum]
 
@@ -153,11 +152,12 @@ theorem factorization_le_of_natCard_tors_lt [Finite H] (N : ℕ)
     | zero => rfl
     | succ j ih =>
       refine le_antisymm (fun x hx => ?_) (ih ▸ tors_pow_mono (by omega))
-      rw [← ih, mem_tors]
+      rw [← ih, AddSubgroup.torsionBy.nsmul_iff]
       have : (ℓ ^ j) • x ∈ tors H (ℓ ^ (k + 1)) := by
-        rw [mem_tors, smul_smul, ← pow_add, show k + 1 + j = k + (j + 1) by ring]
-        exact mem_tors.1 hx
-      rw [hk, mem_tors, smul_smul, ← pow_add] at this
+        rw [AddSubgroup.torsionBy.nsmul_iff, smul_smul, ← pow_add,
+          show k + 1 + j = k + (j + 1) by ring]
+        exact AddSubgroup.torsionBy.nsmul_iff.1 hx
+      rw [hk, AddSubgroup.torsionBy.nsmul_iff, smul_smul, ← pow_add] at this
       exact this
   have hv := natCard_tors_pow_eq (H := H) (ℓ := ℓ) v le_rfl
   have main : ∀ k, k ≤ N → ℓ ^ k ≤ Nat.card (tors H (ℓ ^ k)) := by
@@ -302,7 +302,7 @@ theorem natCard_ker_mulVecMod {r : ℕ} (B : Matrix (Fin r) (Fin r) ℤ) (hB : B
       Int.coe_castRingHom]
   have hker_tors : (nsmulHom G (ℓ ^ N)).ker = tors G (ℓ ^ N) := by
     ext x
-    rw [AddMonoidHom.mem_ker, mem_tors]
+    rw [AddMonoidHom.mem_ker, AddSubgroup.torsionBy.nsmul_iff]
     rfl
   have hcomap : AddSubgroup.comap π (mulVecMod (ℓ := ℓ) B N).range =
       AddSubgroup.comap q (nsmulHom G (ℓ ^ N)).range :=

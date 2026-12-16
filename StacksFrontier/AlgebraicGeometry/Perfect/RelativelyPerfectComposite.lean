@@ -45,12 +45,6 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-/-- Restriction of scalars along a ring homomorphism is additive. -/
-local instance (priority := 10000) additive_restrictScalars_0E30
-    {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :
-    (ModuleCat.restrictScalars.{u} φ).Additive :=
-  ⟨fun {_ _} {_ _} => rfl⟩
-
 /-- Restriction of scalars along a ring homomorphism preserves finite limits. -/
 local instance (priority := 10000) preservesFiniteLimits_restrictScalars_0E30
     {A B : Type u} [Ring A] [Ring B] (φ : A →+* B) :

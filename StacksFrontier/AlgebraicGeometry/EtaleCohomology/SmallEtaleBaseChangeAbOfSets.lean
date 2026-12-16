@@ -187,8 +187,7 @@ theorem isIso_mateEquiv_symm_compositeDirectImageCell_of_sheafCompose
     (compositeDirectImageCell JS JT JX JY ug uf ue uh uk αeg αhf hi B) ?_
   simp only [mateEquiv_coefficientPullbackTwoSquare]
   refine NatTrans.ext (funext fun P => ?_)
-  rw [AlgebraicGeometry.SmallEtale.ts_whiskerLeft_app,
-    AlgebraicGeometry.SmallEtale.ts_whiskerRight_app,
+  rw [TwoSquare.whiskerLeft_app, TwoSquare.whiskerRight_app,
     AlgebraicGeometry.SmallEtale.ts_vComp_app, AlgebraicGeometry.SmallEtale.ts_vComp_app]
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U ↦ ?_))
   have E := congrArg (fun φ ↦ φ.hom.app U)

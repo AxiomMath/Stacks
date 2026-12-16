@@ -50,10 +50,9 @@ open EtaleComponent
 section EtaleToSlices
 
 attribute [local implicit_reducible] CoGrothendieck.ι Quiver.Hom.toLoc
-  CategoryTheory.SimplicialSite.totalPseudofunctor CategoryTheory.Functor.toPseudofunctor'
-  CategoryTheory.pseudofunctorOfIsLocallyDiscrete CategoryTheory.SimplicialOver.slices
-  CategoryTheory.Over.mapFunctor AlgebraicGeometry.Space.etaleSimplicialSite
-  AlgebraicGeometry.Space.etaleComponentsFunctor
+    CategoryTheory.SimplicialSite.totalPseudofunctor CategoryTheory.Functor.toPseudofunctor'
+    CategoryTheory.pseudofunctorOfIsLocallyDiscrete CategoryTheory.SimplicialOver.slices
+    AlgebraicGeometry.Space.etaleSimplicialSite AlgebraicGeometry.Space.etaleComponentsFunctor
 
 attribute [local simp] PrelaxFunctor.map₂_eqToHom
 

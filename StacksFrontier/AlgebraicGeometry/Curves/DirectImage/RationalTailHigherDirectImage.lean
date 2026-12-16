@@ -113,7 +113,7 @@ theorem isClosedImmersion_intersectionWithComplementaryCurveι_comp
       Scheme.IdealSheafData.inclusion hle := by
     rw [← Scheme.IdealSheafData.inclusion_subschemeι hle, Category.assoc, hc, Category.comp_id]
   rw [hι]
-  exact Scheme.IdealSheafData.isClosedImmersion_inclusion _
+  infer_instance
 
 /-- **A contraction carries the difference-of-restrictions map of [Stacks, Tag 0C4J] to an
 epimorphism.** The map `𝒪_C ⊞ 𝒪_{X'} ⟶ 𝒪_{C ∩ X'}` is already surjective on the first summand

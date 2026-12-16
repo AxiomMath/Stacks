@@ -127,7 +127,7 @@ private theorem ideal_isPrincipal_of_free {R : Type*} [CommSemiring R] (I : Idea
     rw [Submodule.mem_span_singleton]
     refine ⟨b.repr ⟨x, hx⟩ i, ?_⟩
     have h : (b i).val • (⟨x, hx⟩ : I) = x • b i := Subtype.ext (mul_comm _ _)
-    simpa only [map_smul, Finsupp.smul_apply, b.repr_self, Finsupp.single_eq_same,
+    simpa only [map_smul, smul_apply, b.repr_self, Finsupp.single_eq_same,
       smul_eq_mul, mul_one, mul_comm] using congrArg (fun y : I => b.repr y i) h
   · exact Submodule.span_le.mpr (Set.singleton_subset_iff.mpr (b i).property)
 

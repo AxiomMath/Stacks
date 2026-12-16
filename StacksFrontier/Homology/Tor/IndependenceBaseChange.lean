@@ -15,7 +15,6 @@ public import StacksFrontier.Homology.TensorComplex.TensorUnitIso
 
 @[expose] public noncomputable section
 
-set_option maxRecDepth 4096
 
 /-!
 # Tor-independent base change

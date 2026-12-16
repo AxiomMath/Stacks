@@ -440,29 +440,26 @@ coordinates by `π`. -/
 private theorem repr_inl_of_diagonal (x : M) (i : Fin c) :
     (b'.repr (f x)) (Sum.inl i) = π * (b.repr x) (Sum.inl i) := by
   classical
-  have hmaps : ((Finsupp.lapply (Sum.inl i)).comp b'.repr.toLinearMap).comp f =
-      (LinearMap.mulLeft R π).comp
-        ((Finsupp.lapply (Sum.inl i)).comp b.repr.toLinearMap) := by
+  have hmaps : (b'.coord (Sum.inl i)).comp f =
+      (LinearMap.mulLeft R π).comp (b.coord (Sum.inl i)) := by
     apply b.ext
     intro j
     cases j with
     | inl j => simp [hf, Finsupp.single_apply]
     | inr j => simp [hg]
-  simpa [LinearMap.comp_apply, Finsupp.lapply_apply, mul_comm] using
-    DFunLike.congr_fun hmaps x
+  simpa [LinearMap.comp_apply, mul_comm] using DFunLike.congr_fun hmaps x
 
 /-- A map which is the identity on the complement of a common sub-basis preserves the
 corresponding coordinates. -/
 private theorem repr_inr_of_diagonal (x : M) (j : ι) :
     (b'.repr (f x)) (Sum.inr j) = (b.repr x) (Sum.inr j) := by
-  have hmaps : ((Finsupp.lapply (Sum.inr j)).comp b'.repr.toLinearMap).comp f =
-      (Finsupp.lapply (Sum.inr j)).comp b.repr.toLinearMap := by
+  have hmaps : (b'.coord (Sum.inr j)).comp f = b.coord (Sum.inr j) := by
     apply b.ext
     intro k
     cases k with
     | inl k => simp [hf]
     | inr k => simp [hg]
-  simpa [LinearMap.comp_apply, Finsupp.lapply_apply] using DFunLike.congr_fun hmaps x
+  simpa [LinearMap.comp_apply] using DFunLike.congr_fun hmaps x
 
 /-- A map which is multiplication by a non-zero-divisor `π` on a common sub-basis and the
 identity on its complement is injective. -/
@@ -498,12 +495,12 @@ private theorem mem_range_of_diagonal (y : N) (hy : ∀ i, π ∣ b'.repr y (Sum
   cases k with
   | inl i =>
       rw [repr_inl_of_diagonal b b' f hf hg]
-      simp only [right, LinearEquiv.apply_symm_apply, Finsupp.add_apply,
+      simp only [right, LinearEquiv.apply_symm_apply, add_apply,
         Finsupp.embDomain_apply, Finsupp.filter_apply]
       simpa [Finsupp.equivFunOnFinite] using (hl i).symm
   | inr j =>
       rw [repr_inr_of_diagonal b b' f hf hg]
-      simp only [right, LinearEquiv.apply_symm_apply, Finsupp.add_apply,
+      simp only [right, LinearEquiv.apply_symm_apply, add_apply,
         Finsupp.embDomain_apply, Finsupp.filter_apply]
       simp [Function.Embedding.inl]
 

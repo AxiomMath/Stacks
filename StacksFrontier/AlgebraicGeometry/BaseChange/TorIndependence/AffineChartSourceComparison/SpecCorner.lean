@@ -149,7 +149,7 @@ public theorem localTailMorphism_eq (ch : BaseChangeChart f g f' g') (y : Spec c
                     ((X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
                       ch.incU.stalkMap (Spec.map ch.c y)).hom)
                   (RingHom.ext
-                    (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y)))).inv.app
+                    (CommRingCat.inv_hom_apply (ch.stalkCompAIso y)))).inv.app
                 ((derivedStalkFunctor (g' (ch.incU' y))).obj K) := by
   let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
   let := (ch.toStalkA y).toAlgebra
@@ -164,13 +164,13 @@ public theorem localTailMorphism_eq (ch : BaseChangeChart f g f' g') (y : Spec c
           (totalDerivedExtensionScalarsIsoRestrict
               ((X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
                 ch.incU.stalkMap (Spec.map ch.c y)).hom (ch.stalkCompAIso y).inv.hom
-              (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-              (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))).hom.app
+              (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+              (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))).hom.app
             ((derivedStalkFunctor (g' (ch.incU' y))).obj K) :=
     congrArg Iso.hom (derivedStalkAffineSectionsCongrIso_eq ch.incU (Spec.map ch.c y)
       (g' (ch.incU' y)) (ch.apply_g'_incU' y) K hK (ch.stalkCompAIso y).inv.hom
-      (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-      (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y)))
+      (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+      (CommRingCat.hom_inv_apply (ch.stalkCompAIso y)))
   refine Eq.trans (whisker_eq _ (whisker_eq _
     (RingTheory.TorIndependence.inv_comp_map_merge_comp_counit (ch.primeComplA y)
       (ch.stalkCompAIso y).inv.hom _ rfl
@@ -183,8 +183,8 @@ public theorem localTailMorphism_eq (ch : BaseChangeChart f g f' g') (y : Spec c
     (AlgebraicGeometry.map_totalDerivedExtensionScalarsIsoRestrict_hom_comp_counit_eq
       ((X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
         ch.incU.stalkMap (Spec.map ch.c y)).hom (ch.stalkCompAIso y).inv.hom
-      (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
-      (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))
+      (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
+      (CommRingCat.hom_inv_apply (ch.stalkCompAIso y))
       ((derivedStalkFunctor (g' (ch.incU' y))).obj K))))
 
 /-- The chart's comparison at `U` read backwards and then along `g'` is the stalk map of
@@ -204,7 +204,7 @@ public theorem stalkMap_comp_stalkCompAIso_inv (ch : BaseChangeChart f g f' g') 
   simp only [RingHom.comp_apply] at hsq
   refine Eq.trans hsq ?_
   refine Eq.trans (congrArg ((Spec.map ch.c).stalkMap y).hom
-    (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y) x)) ?_
+    (CommRingCat.hom_inv_apply (ch.stalkCompAIso y) x)) ?_
   exact (h₂ (((Spec.map ch.c).stalkMap y).hom x)).symm
 
 /-- The transport the chase is read across. -/
@@ -356,7 +356,7 @@ private theorem specCornerTail (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
                 ((ch.stalkCompAIso y).inv.hom.comp
                   ((X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
                     ch.incU.stalkMap (Spec.map ch.c y)).hom)
-                (RingHom.ext (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y)))).inv.app
+                (RingHom.ext (CommRingCat.inv_hom_apply (ch.stalkCompAIso y)))).inv.app
               ((derivedStalkFunctor (g' (ch.incU' y))).obj K)) =
       (ch.chaseTransport y ε' h₁ h₂).hom.app
           ((totalDerivedExtensionScalars.{u, u, u}
@@ -395,7 +395,7 @@ private theorem specCornerTail (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
       ((X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
         ch.incU.stalkMap (Spec.map ch.c y)).hom =
       RingHom.id (ToType (X.presheaf.stalk (g' (ch.incU' y)))) :=
-    RingHom.ext (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
+    RingHom.ext (CommRingCat.inv_hom_apply (ch.stalkCompAIso y))
   have hι : ε'.comp (ch.incU'.stalkMap y).hom =
       RingHom.id (ToType (X'.presheaf.stalk (ch.incU' y))) := RingHom.ext h₁
   have hιb : (ε'.comp (ch.incU'.stalkMap y).hom).comp (g'.stalkMap (ch.incU' y)).hom =

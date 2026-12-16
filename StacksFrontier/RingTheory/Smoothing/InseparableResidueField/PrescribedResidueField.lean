@@ -131,7 +131,8 @@ private theorem exists_mvPolynomial_flat_localization_of_basis {k Λ : Type u} [
     rw [hA₀L]
     exact (IsLocalization.lift_eq hunit' x).symm
   have hploc : IsLocalization.AtPrime (Localization.AtPrime 𝔭')
-      (Ideal.comap φ' (maximalIdeal (Localization.AtPrime 𝔮))) :=
+      (Ideal.comap (φ' : MvPolynomial (Fin t) k →+* Localization.AtPrime 𝔮)
+        (maximalIdeal (Localization.AtPrime 𝔮))) :=
     inferInstanceAs (IsLocalization.AtPrime (Localization.AtPrime 𝔭') 𝔭')
   -- Lemma 07E6 over the first block of variables
   obtain ⟨hflat0, hregfib⟩ :=

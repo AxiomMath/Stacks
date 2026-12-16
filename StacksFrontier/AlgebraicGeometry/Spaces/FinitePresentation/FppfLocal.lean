@@ -57,7 +57,6 @@ namespace AlgebraicGeometry
 Making `Over.lift` reducible for unification lets `rw` and instance search see through it,
 instead of relying on relaxed transparency. (`PullbackCone.mk`, `prod.functor` and `Over.post`
 are already `[implicit_reducible]` in Mathlib.) -/
-attribute [local implicit_reducible] CategoryTheory.Over.lift
 
 attribute [local instance] IsCofiltered.isConnected IsFiltered.isConnected
 

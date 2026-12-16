@@ -263,7 +263,7 @@ private theorem map_eq_map_of_constCoeff_id
           (MvPowerSeries.map (σ := Fin (n + 1)) (Ideal.Quotient.mk p))
       let : (Ideal.map
           (MvPowerSeries.C : R →+* MvPowerSeries (Fin (n + 1)) R) p).IsPrime := hpC
-      let : I'.IsPrime := Ideal.map_isPrime_of_equiv e
+      let : I'.IsPrime := Ideal.map_isPrime_of_equiv eR
       have hEq : I' = J' :=
         PowerSeries.eq_of_le_of_X_notMem_of_fg_of_isPrime hJI hX hJfg hconst.le
       have hback := congrArg (Ideal.map eR.symm.toRingHom) hEq
@@ -655,7 +655,7 @@ private theorem exists_finset_coeff_mem_maximalIdeal_pow
         (IsLocalRing.maximalIdeal (MvPowerSeries (Fin 0) A) ^ N) := by
       rw [hepow]
       simpa [heval] using hf 0 (by simp)
-    obtain ⟨g, hg, hgf⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).1 hfmap
+    obtain ⟨g, hg, hgf⟩ := (Ideal.mem_map_of_equiv e (e f)).1 hfmap
     have hgeq : g = f := e.injective hgf
     simpa [hgeq] using hg
   | succ n ih =>
@@ -686,7 +686,7 @@ private theorem exists_finset_coeff_mem_maximalIdeal_pow
         (IsLocalRing.maximalIdeal (MvPowerSeries (Fin (n + 1)) A) ^ N) := by
       rw [Ideal.map_pow, hmap]
       exact map_C_sup_span_X_pow_le_maximalIdeal_pow (MvPowerSeries (Fin n) A) N hsum
-    obtain ⟨g, hg, hgf⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).1 hmem
+    obtain ⟨g, hg, hgf⟩ := (Ideal.mem_map_of_equiv e (e f)).1 hmem
     have hgeq : g = f := e.injective hgf
     simpa [hgeq] using hg
 

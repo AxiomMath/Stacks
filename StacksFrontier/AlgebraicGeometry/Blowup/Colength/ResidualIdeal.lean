@@ -95,16 +95,17 @@ public theorem support_comap_ofIdealTop_subset_exceptionalIdeal
   rw [supportSet_ker_residuePoint]
   let g : A ≃+* ↥Γ(Spec (.of A), ⊤) :=
     (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
-  have hpre : g ⁻¹' (Ideal.map g I : Set ↥Γ(Spec (.of A), ⊤)) = (I : Set A) := by
+  have hpre : g ⁻¹' (Ideal.map (g : A →+* ↥Γ(Spec (.of A), ⊤)) I : Set ↥Γ(Spec (.of A), ⊤)) =
+      (I : Set A) := by
     ext a
-    change g a ∈ Ideal.map g I ↔ a ∈ I
-    rw [Ideal.mem_map_iff_of_surjective g g.surjective]
+    change g a ∈ Ideal.map (g : A →+* ↥Γ(Spec (.of A), ⊤)) I ↔ a ∈ I
+    rw [Ideal.mem_map_iff_of_surjective (g : A →+* ↥Γ(Spec (.of A), ⊤)) g.surjective]
     exact ⟨fun ⟨b, hb, hba⟩ => g.injective hba ▸ hb, fun ha => ⟨a, ha, rfl⟩⟩
   change y ∈ ((Scheme.IdealSheafData.ofIdealTop
     (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).support : Set (Spec (.of A))) at hx
   rw [Scheme.IdealSheafData.coe_support_ofIdealTop, Spec_zeroLocus] at hx
   change (y : PrimeSpectrum A) ∈ PrimeSpectrum.zeroLocus
-      (g ⁻¹' (Ideal.map g I : Set ↥Γ(Spec (.of A), ⊤))) at hx
+      (g ⁻¹' (Ideal.map (g : A →+* ↥Γ(Spec (.of A), ⊤)) I : Set ↥Γ(Spec (.of A), ⊤))) at hx
   rw [hpre] at hx
   have hx' : I ≤ (y : PrimeSpectrum A).asIdeal := (PrimeSpectrum.mem_zeroLocus _ _).1 hx
   have hm : IsLocalRing.maximalIdeal A ≤ (y : PrimeSpectrum A).asIdeal :=

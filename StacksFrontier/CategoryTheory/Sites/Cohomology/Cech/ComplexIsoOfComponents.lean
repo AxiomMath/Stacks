@@ -91,7 +91,6 @@ variable (he : ∀ (n : ℕ) (d : Fin (n + 1) → Fin (n + 2)) (i : Fin (n + 2) 
         Q.map ((cechFormalCoproductMap (PreZeroHypercover.mk I Z' g') d).φ i).left.op)
 
 include he in
-attribute [local implicit_reducible] CategoryTheory.Limits.FormalCoproduct.evalOp in
 /-- The degreewise comparison maps commute with each signed coface map. -/
 theorem cechComplexIsoOfComponentsDegree_zsmul_δ_comm (n : ℕ) (k : Fin (n + 2)) :
     (cechComplexIsoOfComponentsDegree Z g Z' g' P Q e n).hom ≫

@@ -103,13 +103,13 @@ theorem isAssociatedPrime_map_of_ringEquiv {R S : Type*} [CommRing R] [CommRing 
     rw [hpa, Submodule.mem_colon_singleton, Submodule.mem_bot, smul_eq_mul]
   rw [Ideal.map_comap_of_equiv e]
   refine isAssociatedPrime_iff.mpr
-    ⟨Ideal.comap_isPrime (H := hprime) (e.symm : S →+* R) p, e a, ?_⟩
+    ⟨Ideal.comap_isPrime (H := hprime) p (e.symm : S →+* R), e a, ?_⟩
   ext s
   rw [Ideal.mem_comap, Submodule.mem_colon_singleton, Submodule.mem_bot, smul_eq_mul]
   refine (hmemR _).trans ⟨fun h => ?_, fun h => e.injective ?_⟩
-  · simpa only [map_mul, map_zero, RingEquiv.coe_toRingHom, e.apply_symm_apply] using
+  · simpa only [map_mul, map_zero, RingHom.coe_coe, e.apply_symm_apply] using
       congrArg e h
-  · simpa only [map_mul, map_zero, RingEquiv.coe_toRingHom, e.apply_symm_apply] using h
+  · simpa only [map_mul, map_zero, RingHom.coe_coe, e.apply_symm_apply] using h
 
 /-- Absence of embedded associated primes of a Noetherian commutative ring over itself is
 invariant under ring isomorphism. -/

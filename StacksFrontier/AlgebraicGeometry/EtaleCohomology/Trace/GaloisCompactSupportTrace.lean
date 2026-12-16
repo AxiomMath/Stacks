@@ -824,7 +824,6 @@ lemma galoisCompactSupportForgetIso_hom_eq (K : CochainComplex.Plus (EtaleModule
     Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.associator_hom_app,
     Functor.associator_inv_app, Iso.symm_hom, Category.id_comp, Category.comp_id]
 
-set_option maxHeartbeats 1000000 in
 -- long proof chaining naturality of the derived-category comparison isomorphisms
 /-- **The underlying map of `Hᵐ(Γ^Gal(I)) ≅ Hᵐ(RΓ^Gal_c(X_k̄, F))` is
 `Hᵐ(Γ(X̄_k̄, I|)) ≅ Hᵐ_c(X_k̄, F)`** (`Stacks.EtaleCohomology.galoisCompactSupportResolutionIso`),

@@ -196,8 +196,8 @@ theorem mem_range_algebraMap_of_ringHom_artinSchreierCoverRing {p : ℕ} [hp : F
   have hφ : ∀ c : k', φ (e.symm (C c * Polynomial.X)) =
       C (c * μ⁻¹) * (Polynomial.X ^ p - Polynomial.X) :=
     fun c => by
-      simp only [φ, q, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-        RingEquiv.apply_symm_apply, coe_eval₂RingHom, eval₂_mul, eval₂_C, eval₂_X, C_mul, mul_assoc]
+      simp only [φ, q, RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply,
+        coe_eval₂RingHom, eval₂_mul, eval₂_C, eval₂_X, C_mul, mul_assoc]
   have hφa : φ a = Polynomial.X ^ p - Polynomial.X := by
     rw [ha, hφ, mul_inv_cancel₀ hμ0, C_1, one_mul]
   let j : artinSchreierCoverRing p a →+* k'[X] := AdjoinRoot.lift φ Polynomial.X (by

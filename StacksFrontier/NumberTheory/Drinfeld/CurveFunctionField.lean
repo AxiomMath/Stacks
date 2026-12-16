@@ -215,6 +215,10 @@ theorem exists_algebra_functionField_fg_trdeg [LocallyOfFiniteType f] [Universal
 
 end IsIntegral
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The function field of a proper curve over `k` is a function field over `k`**: it carries a
 `k`-algebra and a `k(X)`-algebra structure for which it is a finite extension of `k(X)`. -/
 theorem exists_functionField_of_isCurve [IsCurve k f] [IsProper f] :

@@ -79,7 +79,7 @@ noncomputable def polyRecord (ε : A →ₐ[k] k) (I : Ideal A) (hεI : ∀ a : 
   ∑ m ∈ H.support,
     (⟨H.coeff m, hεI _ (by
       have hc := MvPolynomial.coeff_map (ε : A →+* k) H m
-      rw [hH, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hc
+      rw [hH, AddMonoidAlgebra.coeff_zero, zero_apply] at hc
       exact hc.symm)⟩ : ↥I) ⊗ₜ[k] aeval x ((MvPolynomial.monomial m) (1 : k))
 
 /-- **The defining property of `polyRecord`**, for *every* family of lifts of the generators:
@@ -225,10 +225,10 @@ theorem exists_algEquiv_of_record_eq {Q' : Type t} [CommRing Q'] [Algebra A Q']
       ∀ (e' : ℕ) (y : Q), y ∈ gradingQ e' → Φ y ∈ gradingQ' e' := by
   have hspan := span_eq_span_of_record_eq ε π π' I hIsq hεI hπsmul hπ'smul θ hθ hθinj θ' hθ'
     hθ'inj hxker hq hq' hqsurj hq'surj Flift Flift' hFmap hFval hF'map hF'val G hG hG'
-  have hker : RingHom.ker (aeval q : MvPolynomial (Fin n) A →ₐ[A] Q) =
-      RingHom.ker (aeval q' : MvPolynomial (Fin n) A →ₐ[A] Q') := by
+  have hker : RingHom.ker (aeval (R := A) q : MvPolynomial (Fin n) A →+* Q) =
+      RingHom.ker (aeval (R := A) q' : MvPolynomial (Fin n) A →+* Q') := by
     refine Ideal.ext fun g => ?_
-    rw [RingHom.mem_ker, RingHom.mem_ker,
+    rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe,
       aeval_eq_zero_iff_mem_span_of_flat ε π I hIsq hπsmul hεI hxker hq hqsurj Flift hFmap
         hFval g,
       aeval_eq_zero_iff_mem_span_of_flat ε π' I hIsq hπ'smul hεI hxker hq' hq'surj Flift'

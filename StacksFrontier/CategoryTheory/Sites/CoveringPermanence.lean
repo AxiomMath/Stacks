@@ -639,6 +639,7 @@ theorem matchingSkeletonHomEquiv_comp {X Y : D} (f : X ⟶ Y)
     ((SSet.truncation k).obj (Δ[k + 1] : SSet.{v'}))
     (K ⋙ coyoneda.obj (op X))).symm ?_)
     ((SSet.skAdj k).homEquiv_naturality_right_symm _ _)
+  simp only [Equiv.toFun_as_coe]
   rw [hy]
   exact rightKanHomEquiv_naturality_right (matchingCoyonedaCounit_naturality_right K k f) _ _
 

@@ -102,16 +102,16 @@ theorem eval_const_eq_of_totalDegree_le_one {P : MvPolynomial (Fin 1) ℚ}
   have hP : P = C (constantCoeff P) + C (P.coeff (Finsupp.single 0 1)) * X 0 := by
     ext d
     by_cases h0 : d = 0
-    · subst h0; simp [coeff_C, coeff_X, constantCoeff, hne]
+    · subst h0; simp [coeff_C, coeff_X, constantCoeff, Ne.symm hne]
     by_cases h1 : d = Finsupp.single 0 1
-    · subst h1; simp [coeff_C, coeff_X, Ne.symm hne]
+    · subst h1; simp [coeff_C, coeff_X, hne]
     · have hns : d ∉ P.support := fun hm ↦ by
         rcases key d hm with h | h
         exacts [h0 h, h1 h]
       rw [notMem_support_iff.mp hns]
-      simp [coeff_C, coeff_X, Ne.symm h0, Ne.symm h1]
+      simp [coeff_C, coeff_X, h0, h1]
   rw [hP]
-  simp [Ne.symm hne]
+  simp
 
 end MvPolynomial
 

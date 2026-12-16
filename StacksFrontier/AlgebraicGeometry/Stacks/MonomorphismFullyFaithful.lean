@@ -194,7 +194,8 @@ private theorem isHomLift_id_map_iteratedSliceBackward (B : BigFppfSite.{u}) (S 
   have _ : 𝒴.val.p.IsHomLift f₀ (c.map f₀ y) := inferInstance
   have h : 𝒴.val.p.IsHomLift (eqToHom (map_hom_obj_mk_id B S hS U).symm ≫ f₀) (c.map f₀ y) :=
     IsHomLift.lift_eqToHom_comp 𝒴.val.p f₀ (c.map f₀ y) (map_hom_obj_mk_id B S hS U).symm
-  simpa [hf₀] using h
+  simp only [hf₀, eqToHom_trans, eqToHom_refl] at h
+  exact h
 
 /-- **The fullness half of Stacks 05UK.** If every algebraic space representing a base change of
 `j` along a scheme-valued point of `𝒴` has monomorphism structural morphism, then the functor

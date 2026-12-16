@@ -112,8 +112,8 @@ is **not** definitional: `rfl` fails on it, and a blanket `simp` after `ext L` d
 It is `leftComparisonPinnedApp_eq_curryApp`, and its whole content is that the chain applies `Lf^*`
 to the identity-wrapped composite `𝟙 ≫ (derivedToTensorNatTrans Y).app (K, L) ≫ 𝟙` where the
 curried comparison applies it to the bare component: one `CategoryTheory.Category.id_comp` under
-`Lf^*`, stated in `derivedToTensorPinnedApp_app` and pasted by the three private bookkeeping
-lemmas above, each of which has every object a variable.  With it,
+`Lf^*`, stated in `derivedToTensorPinnedApp_app` and pasted by the bookkeeping lemmas `id_comp_id`
+and `id_id_paste`, each of which has every object a variable.  With it,
 `leftComparisonCurryApp_commShift` carries `leftComparisonPinnedApp_commShift` across the pinning
 isomorphisms and **is the `commShift_app` field of
 `Stacks.Cohomology.DerivedPullbackTensor.LeftComparisonCommShift₂`**.  What that proposition still
@@ -168,7 +168,7 @@ attribute [local implicit_reducible] structureSheafRing
 
 /-! ### Bookkeeping shapes, with every object a variable
 
-The three identity shapes are pure `CategoryTheory.Category.id_comp` arithmetic and the last lemma
+The two identity shapes are pure `CategoryTheory.Category.id_comp` arithmetic and the last lemma
 reads a conjugation backwards; all are stated over an abstract category with every object a
 variable so that the single identification they are applied across is one `isDefEq` rather than a
 dozen keyed rewrites.
@@ -185,16 +185,11 @@ lemma id_comp_id {D : Type*} [Category D] {A B : D} (g : A ⟶ B) :
   simp
 
 /-- Two factors of a chain, each wrapped in identities, against their composite wrapped in
-identities — with the first factor replaced along a given equality. -/
-lemma id_paste {D : Type*} [Category D] {A B C : D} {g g' : A ⟶ B} (u : B ⟶ C)
-    (h : g = g') : 𝟙 A ≫ g ≫ 𝟙 B ≫ u = 𝟙 A ≫ (g' ≫ u) ≫ 𝟙 C := by
-  rw [h]
-  simp
-
-/-- `id_paste` with the first identity on the right a composite of two identities, as it comes
-out of a pinning isomorphism that is a composite of two isomorphisms with
-`CategoryTheory.Iso.refl` components.  In a localized category such as `DerivedCategory` the
-elaborator does not identify `𝟙 A ≫ 𝟙 A` with `𝟙 A`: the composition there is not exposed. -/
+identities — with the first factor replaced along a given equality, and the first identity on the
+right a composite of two identities, as it comes out of a pinning isomorphism that is a composite
+of two isomorphisms with `CategoryTheory.Iso.refl` components.  In a localized category such as
+`DerivedCategory` the elaborator does not identify `𝟙 A ≫ 𝟙 A` with `𝟙 A`: the composition there
+is not exposed. -/
 lemma id_id_paste {D : Type*} [Category D] {A B C : D} {g g' : A ⟶ B} (u : B ⟶ C)
     (h : g = g') : 𝟙 A ≫ g ≫ 𝟙 B ≫ u = (𝟙 A ≫ 𝟙 A) ≫ (g' ≫ u) ≫ 𝟙 C := by
   rw [h]

@@ -192,7 +192,7 @@ private theorem formallySmoothNAdic_of_perfectField_residueField_sameUniverse
     RingHom.FormallySmoothNAdic.{max uA uB} (algebraMap A B)
       (IsLocalRing.maximalIdeal B) :=
   (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A B).2
-    ⟨h, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
+    ⟨h, inferInstance⟩
 
 /-- The perfect-residue criterion for formal smoothness holds for test rings in any universe. -/
 private theorem formallySmoothNAdic_of_perfectField_residueField
@@ -208,8 +208,6 @@ private theorem formallySmoothNAdic_of_perfectField_residueField
   let B' := ULift.{v} B
   let eA : A' ≃+* A := ULift.ringEquiv
   let eB : B' ≃+* B := ULift.ringEquiv
-  have : IsDomain A' := eA.injective.isDomain eA
-  have : IsDomain B' := eB.injective.isDomain eB
   have : IsDiscreteValuationRing A' :=
     IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing eA.symm
   have : IsDiscreteValuationRing B' :=

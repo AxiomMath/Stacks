@@ -240,10 +240,14 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [eqv.functor.IsContinuous J K] [eqv.inverse.IsContinuous K J]
   (φ : S ⟶ (eqv.functor.sheafPushforwardContinuous RingCat.{w} J K).obj R)
   (ψ : R ⟶ (eqv.inverse.sheafPushforwardContinuous RingCat.{w} K J).obj S)
-  (H₁ : Functor.whiskerRight (NatTrans.op eqv.counit) R.obj =
-    ψ.hom ≫ eqv.inverse.op.whiskerLeft φ.hom)
-  (H₂ : φ.hom ≫ eqv.functor.op.whiskerLeft ψ.hom ≫
-    Functor.whiskerRight (NatTrans.op eqv.unit) S.obj = 𝟙 S.obj)
+  (H₁ : haveI := Functor.isContinuous_comp eqv.inverse eqv.functor K J K
+    SheafOfModules.pushforwardIdHom R ≫
+      (Functor.sheafPushforwardContinuousNatTrans eqv.counit _ _ _).app R =
+        SheafOfModules.pushforwardCompHom ψ φ)
+  (H₂ : haveI := Functor.isContinuous_comp eqv.functor eqv.inverse J K J
+    SheafOfModules.pushforwardCompHom φ ψ ≫
+      (Functor.sheafPushforwardContinuousNatTrans eqv.unit _ _ _).app S =
+        SheafOfModules.pushforwardIdHom S)
 
 /-- **The inverse of the unit of a pushforward-pushforward equivalence is restriction along the
 inverse of the counit of the equivalence of sites.** -/
@@ -313,9 +317,7 @@ theorem induced_representedModuleSiteEquivalence_unitIso_inv (C : BigFppfOver B 
         ((representedSmallEtaleEquivalence B S hS C).inverse.obj T)) T :=
   Stacks.SectionsComponents.Induced.pushforwardPushforwardEquivalenceUnitIsoInv
     (representedSmallEtaleEquivalence B S hS C) (representedStructureMap B S hS C)
-    (representedStructureMapInverse B S hS C)
-    (representedStructureMap_counit_coherence B S hS C)
-    (representedStructureMap_unit_coherence B S hS C) M (op T)
+    (representedStructureMapInverse B S hS C) _ _ M (op T)
 
 /-- **The inverse of the counit of the equivalence of module categories of Stacks 03DX (2) is
 restriction along the inverse of the unit of the equivalence of sites.**  Over an object `Z` of
@@ -330,9 +332,7 @@ theorem induced_representedModuleSiteEquivalence_counitIso_inv (C : BigFppfOver 
         ((representedSmallEtaleEquivalence B S hS C).functor.obj Z)) :=
   Stacks.SectionsComponents.Induced.pushforwardPushforwardEquivalenceCounitIsoInv
     (representedSmallEtaleEquivalence B S hS C) (representedStructureMap B S hS C)
-    (representedStructureMapInverse B S hS C)
-    (representedStructureMap_counit_coherence B S hS C)
-    (representedStructureMap_unit_coherence B S hS C) N (op Z)
+    (representedStructureMapInverse B S hS C) _ _ N (op Z)
 
 /-- **The inverse of the counit of the equivalence of module categories of Stacks 03DX (2) is
 restriction along the inverse of the unit of the equivalence of sites**, in the spelling

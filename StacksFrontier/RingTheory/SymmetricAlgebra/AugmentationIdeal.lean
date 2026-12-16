@@ -49,7 +49,8 @@ variable (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] [Module R M]
 /-- The augmentation ideal of `SymmetricAlgebra R M`, i.e. the kernel of the augmentation
 `SymmetricAlgebra.algebraMapInv : SymmetricAlgebra R M →ₐ[R] R`. Geometrically it is the ideal
 of the origin of the affine space attached to `M`. -/
-def augIdeal : Ideal (SymmetricAlgebra R M) := RingHom.ker (algebraMapInv (R := R) (M := M))
+def augIdeal : Ideal (SymmetricAlgebra R M) :=
+  RingHom.ker (algebraMapInv (R := R) (M := M) : SymmetricAlgebra R M →+* R)
 
 variable {R M}
 

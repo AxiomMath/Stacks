@@ -124,7 +124,7 @@ theorem ker_chartPresentation_of_ker_app (G : MvPolynomial (Fin n) R)
     RingHom.ker (chartPresentation i j) = Ideal.span {G} := by
   ext y
   simp only [RingHom.mem_ker, chartPresentation, RingHom.coe_comp, Function.comp_apply,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   rw [show ((i.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
       (MvPolynomial.X j))).hom (sectionsChartEquiv R j y) = 0) ↔
       sectionsChartEquiv R j y ∈ RingHom.ker (i.app (Proj.basicOpen

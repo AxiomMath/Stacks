@@ -45,11 +45,6 @@ theorem minpolyGen_powerBasis : (powerBasis a b).minpolyGen = X ^ 2 - C b * X - 
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Nat.mod_succ, pow_one]
   ring
 
-/-- The minimal polynomial of `ω` over `R` is `X ^ 2 - b * X - a`. -/
-theorem minpoly_omega :
-    minpoly R (omega : QuadraticAlgebra R a b) = X ^ 2 - C b * X - C a := by
-  rw [← powerBasis_gen, ← PowerBasis.minpolyGen_eq, minpolyGen_powerBasis]
-
 /-- The natural degree of the minimal polynomial of `ω` is `2`. -/
 @[simp] theorem natDegree_minpoly_omega [Nontrivial R] :
     (minpoly R (omega : QuadraticAlgebra R a b)).natDegree = 2 := by
@@ -148,7 +143,7 @@ theorem exists_algEquiv
     have : Nontrivial ((R ⧸ M) ⊗[R] S) := (finrank_pos_iff_of_free (R ⧸ M) ..).mp (by simp)
     refine one_ne_zero (α := (R ⧸ M) ⊗[R] S) ?_
     rw [← (b.baseChange (R ⧸ M)).repr.injective.eq_iff, map_zero, TensorProduct.one_def]
-    simp_rw [Finsupp.ext_iff, Finsupp.zero_apply, Fin.forall_fin_two,
+    simp_rw [Finsupp.ext_iff, zero_apply, Fin.forall_fin_two,
       b.baseChange_repr_tmul (R ⧸ M), ← algebraMap_eq_smul_one,
       Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem]
     exact ⟨hM <| Ideal.subset_span (by simp [v]), hM <| Ideal.subset_span (by simp [v])⟩

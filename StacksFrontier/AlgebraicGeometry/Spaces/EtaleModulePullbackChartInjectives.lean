@@ -219,15 +219,11 @@ noncomputable def chartLocalizationModuleEquivalence
       ((smallEtaleRingedSite B S hS X.obj X.property).J.over W)
       (smallEtaleRingedSite B S hS (chartSpace B S hS X W).obj
         (chartSpace B S hS X W).property).J).obj RW := 𝟙 _
-  have H₁ : Functor.whiskerRight (NatTrans.op E.counit) (RX.over W).obj =
-      ψ.hom ≫ E.inverse.op.whiskerLeft φ.hom := by
-    ext : 2
+  refine SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ ?_ ?_
+  · ext : 3
     exact rfl
-  have H₂ : φ.hom ≫ E.functor.op.whiskerLeft ψ.hom ≫
-      Functor.whiskerRight (NatTrans.op E.unit) RW.obj = 𝟙 RW.obj := by
-    ext : 2
+  · ext : 3
     exact rfl
-  exact SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ H₁ H₂
 
 /-- **Stacks 03F3, part (1), at the small étale site of an algebraic space.** Pullback of
 `𝒪_X`-modules along the structure morphism of an étale scheme chart `W` of an algebraic space

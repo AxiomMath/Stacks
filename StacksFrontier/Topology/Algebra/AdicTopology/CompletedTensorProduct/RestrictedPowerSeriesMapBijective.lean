@@ -105,8 +105,8 @@ public theorem bijective_coefficientQuotientMap_adicCompletion (J : Ideal R) (hJ
     (n : ℕ) :
     Function.Bijective (coefficientQuotientMap (B := AdicCompletion J R) J n) := by
   let E : AdicCompletion J R ⧸ (J.map (algebraMap R (AdicCompletion J R))) ^ n →+* R ⧸ J ^ n :=
-    Ideal.Quotient.lift _ (AdicCompletion.evalₐ J n).toRingHom fun b hb =>
-      RingHom.mem_ker.mp (by rwa [AdicCompletion.ker_evalₐ J hJ n])
+    Ideal.Quotient.lift _ (AdicCompletion.evalₐ J n : AdicCompletion J R →+* R ⧸ J ^ n)
+      fun b hb => RingHom.mem_ker.mp (by rwa [AdicCompletion.ker_evalₐ J hJ n])
   have hEc : ∀ z : R ⧸ J ^ n, E (coefficientQuotientMap (B := AdicCompletion J R) J n z) = z := by
     intro z
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z

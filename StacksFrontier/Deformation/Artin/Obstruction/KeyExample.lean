@@ -147,10 +147,11 @@ theorem presentation_val (i : Fin n) :
 `(presentation J).toExtension.Cotangent` is the source's `J/J²`. -/
 theorem presentation_ker : (presentation J).ker = J := by
   rw [Algebra.Generators.ker_eq_ker_aeval_val]
-  change RingHom.ker (MvPolynomial.aeval (R := Λ) (S₁ := MvPolynomial (Fin n) Λ ⧸ J)
-    fun i => Ideal.Quotient.mk J (MvPolynomial.X i)) = J
+  change RingHom.ker ((MvPolynomial.aeval fun i => Ideal.Quotient.mk J (MvPolynomial.X i) :
+    MvPolynomial (Fin n) Λ →ₐ[Λ] MvPolynomial (Fin n) Λ ⧸ J) :
+      MvPolynomial (Fin n) Λ →+* MvPolynomial (Fin n) Λ ⧸ J) = J
   rw [aeval_mk_X_eq_mkₐ]
-  exact Ideal.mk_ker
+  exact Ideal.Quotient.mkₐ_ker Λ J
 
 end Presentation
 
@@ -351,7 +352,7 @@ theorem algebraMap_extensionRing {P : Algebra.Generators Λ R (Fin n)} (x : P.to
 generators. -/
 theorem mem_ker_iff {P : Algebra.Generators Λ R (Fin n)} (f : MvPolynomial (Fin n) Λ) :
     f ∈ P.ker ↔ MvPolynomial.aeval P.val f = 0 := by
-  rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker]
+  rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe]
 
 /-- Every element of `J/J²` is the class of an element of `J`. -/
 theorem exists_cotangent_mk (P : Algebra.Generators Λ R (Fin n))
@@ -580,11 +581,12 @@ theorem hasLift_of_obsClass_eq_zero (l : t.Lift) (h : obsClass l = 0) : HasLift 
   have hsurj : Function.Surjective
       ⇑(MvPolynomial.aeval P.val : MvPolynomial (Fin n) Λ →ₐ[Λ] R) :=
     fun s => ⟨P.σ s, P.aeval_val_σ s⟩
-  have hkerEq : RingHom.ker (MvPolynomial.aeval P.val :
-      MvPolynomial (Fin n) Λ →ₐ[Λ] R) = P.ker :=
+  have hkerEq : RingHom.ker ((MvPolynomial.aeval P.val :
+      MvPolynomial (Fin n) Λ →ₐ[Λ] R) : MvPolynomial (Fin n) Λ →+* R) = P.ker :=
     (Algebra.Generators.ker_eq_ker_aeval_val P).symm
   refine ⟨(Ideal.Quotient.liftₐ
-      (RingHom.ker (MvPolynomial.aeval P.val : MvPolynomial (Fin n) Λ →ₐ[Λ] R))
+      (RingHom.ker ((MvPolynomial.aeval P.val : MvPolynomial (Fin n) Λ →ₐ[Λ] R) :
+        MvPolynomial (Fin n) Λ →+* R))
       (MvPolynomial.aeval l'.val)
       (fun f hf => hkill f (hkerEq ▸ hf))).comp
     (Ideal.quotientKerAlgEquivOfSurjective hsurj).symm.toAlgHom, ?_⟩
@@ -592,8 +594,8 @@ theorem hasLift_of_obsClass_eq_zero (l : t.Lift) (h : obsClass l = 0) : HasLift 
   obtain ⟨g, rfl⟩ := hsurj s
   have hgo : (Ideal.quotientKerAlgEquivOfSurjective hsurj).symm
       (MvPolynomial.aeval P.val g) =
-      Ideal.Quotient.mk (RingHom.ker (MvPolynomial.aeval P.val :
-        MvPolynomial (Fin n) Λ →ₐ[Λ] R)) g := by
+      Ideal.Quotient.mk (RingHom.ker ((MvPolynomial.aeval P.val :
+        MvPolynomial (Fin n) Λ →ₐ[Λ] R) : MvPolynomial (Fin n) Λ →+* R)) g := by
     rw [AlgEquiv.symm_apply_eq]
     rfl
   have hfin := AlgHom.congr_fun l'.proj_comp_aeval g

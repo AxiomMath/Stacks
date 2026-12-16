@@ -65,6 +65,7 @@ theorem hasAffineFinitePointsInFibres_of_isCurve [IsProper f] [IsCurve k f] :
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨A, hA, hample⟩ :=
     AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
       (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
@@ -214,7 +215,8 @@ theorem isVariety_and_topologicalKrullDim_of_isCurve [IsProper f] [IsCurve k f] 
   obtain ⟨_, _⟩ := smoothOfRelativeDimension_and_isProper_of_isCurve k f d H hH
   have : Smooth H.hom := SmoothOfRelativeDimension.smooth d _
   have : IsIntegral H.left := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth H.hom
-  exact ⟨{ }, topologicalKrullDim_eq_of_smoothOfRelativeDimension H.hom d⟩
+  exact ⟨{ toIsIntegral := inferInstance },
+    topologicalKrullDim_eq_of_smoothOfRelativeDimension H.hom d⟩
 
 /-- The base change `X_{k'}` of `X` to a field extension `k'`, as a scheme over `k`. -/
 abbrev fieldExtOver (k' : Type u) [Field k'] [Algebra k k'] : Over (Spec (.of k)) :=

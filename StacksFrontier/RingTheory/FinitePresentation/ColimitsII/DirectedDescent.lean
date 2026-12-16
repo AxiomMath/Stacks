@@ -91,12 +91,13 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_relativeDim
     P.IsRelativeGlobalCompleteIntersection := by
   refine ⟨fun p _ hnt => le_antisymm ?_ ?_⟩
   · obtain ⟨Q, hQ⟩ := Ideal.exists_maximal (p.Fiber S)
-    set q := Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)
+    set q := Q.comap
+      (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S))
     have hunder : q.under R = p := by
       refine Eq.trans ?_ (Ideal.over_def Q p).symm
       ext r
       rw [Ideal.under, Ideal.under, Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_comap,
-        AlgHom.commutes]
+        RingHom.coe_coe, AlgHom.commutes]
     have hcn : c ≤ n := by
       have h0 : (0 : WithBot ℕ∞) ≤ Algebra.relativeDimensionAt R q := by
         rw [Algebra.relativeDimensionAt, topologicalKrullDimAt]

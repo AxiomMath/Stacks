@@ -213,9 +213,9 @@ of the matrix `f p.nextCoeff`. -/
     simp [hp.nextCoeff_polyTomatrix, Matrix.trace]
   · rw [← Units.smul_def, smul_eq_zero_iff_eq, this]
     refine coeff_eq_zero_of_natDegree_lt <| Nat.lt_sub_of_add_lt ?_
-    obtain ⟨i, his, j, hjs, hij⟩ := one_lt_card.mp (σ.one_lt_card_support_of_ne_one hσ)
-    rw [Equiv.Perm.mem_support] at his hjs
-    have hn := (σ.two_le_card_support_of_ne_one hσ).trans (card_le_univ _)
+    obtain ⟨i, his, j, hjs, hij⟩ := one_lt_card.mp (σ.one_lt_card_supportFinset_of_ne_one hσ)
+    rw [Equiv.Perm.mem_supportFinset_iff] at his hjs
+    have hn := (σ.two_le_card_supportFinset_of_ne_one hσ).trans (card_le_univ _)
     grw [natDegree_prod_le, Nat.lt_iff_add_one_le, ← sum_erase_add (a := i) (h := by simp),
       add_assoc (Finset.sum _ _), add_right_comm, ← sum_erase_add (a := j) (h := by grind),
       add_assoc (Finset.sum _ _), sum_le_sum fun _ _ ↦ natDegree_polyToMatrix_le ..,
@@ -301,7 +301,7 @@ of `s` in the original basis. -/
 @[simp] theorem basis_repr_C_mul_X_pow {R S ι : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
     (b : Basis ι R S) (s : S) (n : ℕ) (i : ι) :
     (basis b).repr (C s * X ^ n) i = C (b.repr s i) * X ^ n := by
-  rw [← X_pow_mul_C, ← algebraMap_X_pow R, ← Algebra.smul_def, map_smul, Finsupp.smul_apply,
+  rw [← X_pow_mul_C, ← algebraMap_X_pow R, ← Algebra.smul_def, map_smul, smul_apply,
     basis_repr_C, smul_eq_mul, X_pow_mul_C]
 
 /-- The `i`-th coordinate of `C s * X` in the lifted basis is `C (b.repr s i) * X`. -/
@@ -512,7 +512,7 @@ theorem charpoly_restrictScalars_of_tower (R : Type*) {S A : Type*}
   congr 1; ext ij kl : 1; obtain ⟨i, j⟩ := ij; obtain ⟨k, l⟩ := kl
   simp only [charmatrix, scalar_apply, RingHom.mapMatrix_apply, Matrix.sub_apply, diagonal_apply,
     Prod.mk.injEq, map_apply, LinearMap.toMatrix_apply, Basis.smulTower_apply,
-    LinearMap.coe_restrictScalars, map_smul, Basis.smulTower_repr, Finsupp.coe_smul, Pi.smul_apply,
+    LinearMap.coe_restrictScalars, map_smul, Basis.smulTower_repr, FunLike.coe_smul, Pi.smul_apply,
     smul_eq_mul, AlgHom.coe_polyToMatrix, reindex_apply, Equiv.prodComm_symm, Equiv.coe_prodComm,
     submatrix_apply, Prod.swap_prod_mk, comp_apply, map_sub, apply_ite, RingHom.polyToMatrix_X,
     map_zero, RingHom.polyToMatrix_C, RingHom.coe_coe, leftMulMatrix_apply, coe_lmul_eq_mul,
@@ -572,7 +572,7 @@ theorem charpoly_mul_adjoin_eq_minpoly
     [Free R R[x]] [Module.Finite R R[x]] :
     (mul R R[x] ⟨x, by simp⟩).charpoly = minpoly R x := by
   let y : R[x] := ⟨x, by simp⟩
-  let e : (R[X] ⧸ RingHom.ker (aeval (R := R) x)) ≃ₐ[R] R[x] :=
+  let e : (R[X] ⧸ RingHom.ker (aeval (R := R) x : R[X] →+* S)) ≃ₐ[R] R[x] :=
     (Ideal.quotientKerEquivRange _).trans <| Subalgebra.equivOfEq _ _
       (adjoin_singleton_eq_range_aeval _ _).symm
   have := Free.of_equiv e.symm.toLinearEquiv

@@ -81,12 +81,6 @@ private theorem presheaf_map_comp_preimage (N : X'.Modules) (U : T.Opens) :
     (f ≫ p) ⁻¹ᵁ U = f ⁻¹ᵁ (p ⁻¹ᵁ U))) = 𝟙 _ from Subsingleton.elim _ _]
   exact N.val.presheaf.map_id _
 
-/-- Along `rfl`, the comparison of direct images of `pushforwardCongr` is the identity. -/
-private theorem pushforwardCongr_rfl_app_app (N : X'.Modules) (U : T.Opens) :
-    ((Scheme.Modules.pushforwardCongr (rfl : f ≫ p = f ≫ p)).hom.app N).app U = 𝟙 _ := by
-  rw [Scheme.Modules.pushforwardCongr_hom_app_app]
-  exact N.presheaf.map_id _
-
 /-- **The pullback of an adjoint transpose.** For `h : M ⟶ p_* N` and `h' : M ⟶ p'_* N'`
 compatible with `θ : f^* N ≅ N'`, the pullback along `f` of the transpose of `h` is the transpose
 of `h'`, under `f^* p^* M ≅ p'^* M`. -/
@@ -184,7 +178,8 @@ public theorem pullbackUnit_restrict_comp [IsOpenImmersion f] {M : T.Modules} {N
   refine (ConcreteCategory.id_apply _).trans ?_
   refine congrArg (φ.val.app _) ?_
   exact (ConcreteCategory.congr_hom
-    (pushforwardCongr_rfl_app_app f p (Scheme.Modules.restrict N f) U)
+    (congrArg (fun e => (e.hom.app (Scheme.Modules.restrict N f)).app U)
+      (Scheme.Modules.pushforwardCongr_refl (f ≫ p)))
     (N.val.presheaf.map (homOfLE (f.image_preimage_le (p ⁻¹ᵁ U))).op (h.val.app (op U) s))).symm
 
 /-- `(a ≪≫ G.mapIso c).hom ≫ t = a.hom ≫ G.map c.hom ≫ t`. -/
@@ -338,7 +333,8 @@ public theorem pushforwardPullbackIso_hom_app_rfl (M : X.Modules) (U : T.Opens)
     ((pushforwardPullbackIso f p (f ≫ p) rfl).hom.app M).val.app (op U) x =
       pbUnit f M (p ⁻¹ᵁ U) x := by
   exact ConcreteCategory.congr_hom
-    (pushforwardCongr_rfl_app_app f p ((Scheme.Modules.pullback f).obj M) U) _
+    (congrArg (fun e => (e.hom.app ((Scheme.Modules.pullback f).obj M)).app U)
+      (Scheme.Modules.pushforwardCongr_refl (f ≫ p))) _
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G]
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G'] in

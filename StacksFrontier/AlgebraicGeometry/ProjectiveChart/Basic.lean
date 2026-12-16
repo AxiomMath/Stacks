@@ -249,7 +249,7 @@ theorem dehom_comp_chartHom {n : ℕ} (i : Fin (n + 1)) :
     change dehomPolynomial R i r.val = MvPolynomial.C r
     rw [coe_eq_C_degreeZeroEquiv R r]
     simp only [dehomPolynomial, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
-      RingEquiv.symm_apply_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
   · intro j
     change dehom R i (chartHom R i (MvPolynomial.X j)) = MvPolynomial.X j
     rw [show (chartHom R i) (MvPolynomial.X j) = ratio R i (i.succAbove j) from

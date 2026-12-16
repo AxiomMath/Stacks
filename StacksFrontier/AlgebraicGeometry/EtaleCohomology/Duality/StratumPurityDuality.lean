@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize comp_preservesFiniteLimits
+attribute [local instance] ModuleCat.hasLimitsOfSize comp_preservesFiniteLimits
   comp_preservesFiniteColimits
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {T W X Tb : Scheme.{u}} (i : T ⟶ W) (u : T ⟶ Tb) (j : W ⟶ X)

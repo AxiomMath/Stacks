@@ -223,19 +223,6 @@ def isLimit_kernelFork_of_natIsoId {F : C ⥤ C} (α : F ≅ 𝟭 C) {A O P K Kw
     (mono_of_mono_fac hk') hm hιK hk' hgm h0 hker w
 
 omit [HasZeroMorphisms C] in
-/-- The forward morphism of an isomorphism is an isomorphism. -/
-theorem isIso_hom_app {A Bd : C} (e : A ≅ Bd) : IsIso e.hom :=
-  ⟨e.inv, e.hom_inv_id, e.inv_hom_id⟩
-
-omit [HasZeroMorphisms C] in
-/-- The composite of two isomorphisms is an isomorphism. -/
-theorem isIso_comp_of {A Bd K : C} (f : A ⟶ Bd) (g : Bd ⟶ K) (hf : IsIso f) (hg : IsIso g) :
-    IsIso (f ≫ g) := by
-  have _ := hf
-  have _ := hg
-  infer_instance
-
-omit [HasZeroMorphisms C] in
 /-- A functor carries an isomorphism to an isomorphism. -/
 theorem isIso_map_of {D : Type*} [Category D] (F : C ⥤ D) {A Bd : C} (f : A ⟶ Bd)
     (hf : IsIso f) : IsIso (F.map f) := by
@@ -702,12 +689,12 @@ theorem exact_conormalShortComplex :
       (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)
       (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
       (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z))
-    (isIso_comp_of _ _
+    (IsIso.comp_isIso'
       (isIso_map_of _ _
         (isIso_conormalPullbackComparison B S hS Z Y (𝟙 X)
           (ObjectProperty.homMk (Subfunctor.homOfLe hZY))
           (subspaceInclusion_homOfLe_square B S hS Y Z hZY)))
-      (isIso_hom_app
+      (Iso.isIso_hom
         ((conormalPullbackCompIso B S hS
             (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
             (subspaceInclusion B S hS X Y)
@@ -715,14 +702,14 @@ theorem exact_conormalShortComplex :
             (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)).app
           ((modulePullback B S hS (𝟙 X)).obj
             (definingIdealSheaf B S hS X Y).toSheafOfModules))))
-    (isIso_hom_app
+    (Iso.isIso_hom
       ((conormalPullbackCompIso B S hS
           (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
           (subspaceInclusion B S hS X Y)
           (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
           (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)).app
         (definingIdealSheaf B S hS X Z).toSheafOfModules))
-    (isIso_hom_app (Iso.refl _))
+    (Iso.isIso_hom (Iso.refl _))
     (exact_mk_map_idealSheafSequence B S hS Y Z hZY)
 
 end Preimage

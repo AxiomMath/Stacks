@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Homology.Embedding.HomEquiv
 public import Mathlib.CategoryTheory.Functor.Currying
 public import StacksFrontier.Algebra.Homology.HomBicomplexExt
 public import StacksFrontier.Algebra.Homology.Koszul.AlternatingCechColimit
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 public import StacksFrontier.Homology.HomComplex.DerivedAdjunction
 public import StacksFrontier.Homology.KFlat.Flat
 public import StacksFrontier.Topology.Sheaves.Cohomology.CechSpectralSequence.SequenceAndSecondPage
@@ -186,8 +187,6 @@ noncomputable abbrev associatedAbelianPresheafComplexFunctor (A : Type u) [CommR
       CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} (Spec (CommRingCat.of A))) ℤ := by
   letI : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Additive :=
     AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecFunctor
-  letI : (Scheme.Modules.toPresheaf (Spec (CommRingCat.of A))).PreservesZeroMorphisms :=
-    ⟨fun _ _ ↦ rfl⟩
   exact (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙
     Scheme.Modules.toPresheaf (Spec (CommRingCat.of A))).mapHomologicalComplex (up ℤ)
 

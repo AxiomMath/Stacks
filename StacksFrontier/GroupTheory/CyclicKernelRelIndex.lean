@@ -40,7 +40,7 @@ theorem dvd_pow_of_dvd_of_dvd_pow_succ {c e n : ℕ} (he : e ≠ 0) (hn : n ≠ 
   have h1 := (Nat.factorization_le_iff_dvd hc (pow_ne_zero _ hn)).2 hcn ℓ
   have h2 := (Nat.factorization_le_iff_dvd hc he).2 hce ℓ
   have h3 : e.factorization ℓ < e := Nat.factorization_lt ℓ he
-  simp only [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul] at h1 ⊢
+  simp only [Nat.factorization_pow, smul_apply, smul_eq_mul] at h1 ⊢
   rcases Nat.eq_zero_or_pos (n.factorization ℓ) with h0 | h0
   · rw [h0, mul_zero] at h1 ⊢
     exact h1

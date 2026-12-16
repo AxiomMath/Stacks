@@ -32,7 +32,7 @@ namespace AlgebraicGeometry.SmallEtale
 
 open Stacks.ConstantSheaf
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 attribute [local instance] Stacks.Sites.overPost_isDenseSubsite
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]

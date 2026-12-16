@@ -143,7 +143,7 @@ private theorem map_maximalIdeal_le_iff_under_eq
     (IsLocalRing.maximalIdeal A).map (algebraMap A C) ≤ q ↔
       Ideal.under A q = IsLocalRing.maximalIdeal A :=
   ⟨fun h => ((IsLocalRing.maximalIdeal.isMaximal A).eq_of_le
-    (Ideal.IsPrime.ne_top (Ideal.comap_isPrime (algebraMap A C) q))
+    (Ideal.IsPrime.ne_top (Ideal.comap_isPrime q (algebraMap A C)))
     (Ideal.map_le_iff_le_comap.mp h)).symm,
    fun h => Ideal.map_le_iff_le_comap.mpr h.ge⟩
 

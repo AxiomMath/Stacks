@@ -158,26 +158,42 @@ variable (U : BigFppfOver B S hS)
 `AlgebraicGeometry.Space.representedSmallEtaleEquivalence`.  Both comparisons are identities and
 the counit of the equivalence does not move the underlying scheme of an object, so both sides are
 the identity. -/
-theorem representedStructureMap_counit_whiskerRight :
-    Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS U).counit)
+theorem representedStructureMap_pushforwardIdHom_comp_counit :
+    haveI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS U).inverse
+      (representedSmallEtaleEquivalence B S hS U).functor
+      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
+      (SmallEtale.topology B S hS (yoneda.obj U))
+      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    SheafOfModules.pushforwardIdHom
         (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj =
-      (representedStructureMapInverse B S hS U).hom ≫
-        (representedSmallEtaleEquivalence B S hS U).inverse.op.whiskerLeft
-          (representedStructureMap B S hS U).hom := by
-  ext : 2
+          ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (representedSmallEtaleEquivalence B S hS U).counit _ _ _).app
+          (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+          ((BigFppfOver.toScheme B S hS).obj U) U.left.property) =
+      SheafOfModules.pushforwardCompHom (representedStructureMapInverse B S hS U)
+        (representedStructureMap B S hS U) := by
+  ext : 3
   exact rfl
 
 /-- The second coherence identity of the two structure-sheaf comparisons of
 `AlgebraicGeometry.Space.representedSmallEtaleEquivalence`. -/
-theorem representedStructureMap_unit_whiskerRight :
-    (representedStructureMap B S hS U).hom ≫
-        (representedSmallEtaleEquivalence B S hS U).functor.op.whiskerLeft
-          (representedStructureMapInverse B S hS U).hom ≫
-        Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS U).unit)
-          (ringStructureSheaf B S hS (yoneda.obj U)).obj =
-      𝟙 (ringStructureSheaf B S hS (yoneda.obj U)).obj := by
-  ext : 2
+theorem representedStructureMap_pushforwardCompHom_comp_unit :
+    haveI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS U).functor
+      (representedSmallEtaleEquivalence B S hS U).inverse
+      (SmallEtale.topology B S hS (yoneda.obj U))
+      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
+      (SmallEtale.topology B S hS (yoneda.obj U))
+    SheafOfModules.pushforwardCompHom (representedStructureMap B S hS U)
+        (representedStructureMapInverse B S hS U) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (representedSmallEtaleEquivalence B S hS U).unit _ _ _).app
+          (ringStructureSheaf B S hS (yoneda.obj U)) =
+      SheafOfModules.pushforwardIdHom (ringStructureSheaf B S hS (yoneda.obj U)) := by
+  ext : 3
   exact rfl
 
 /-- **The modules on the small étale site of a represented algebraic space are the modules on the
@@ -193,8 +209,8 @@ noncomputable def representedModuleEquivalence :
   SheafOfModules.pushforwardPushforwardEquivalence
     (representedSmallEtaleEquivalence B S hS U)
     (representedStructureMap B S hS U) (representedStructureMapInverse B S hS U)
-    (representedStructureMap_counit_whiskerRight B S hS U)
-    (representedStructureMap_unit_whiskerRight B S hS U)
+    (representedStructureMap_pushforwardIdHom_comp_counit B S hS U)
+    (representedStructureMap_pushforwardCompHom_comp_unit B S hS U)
 
 /-- The functor of `AlgebraicGeometry.Space.representedModuleEquivalence` is
 `AlgebraicGeometry.Space.representedModulePushforward`. -/

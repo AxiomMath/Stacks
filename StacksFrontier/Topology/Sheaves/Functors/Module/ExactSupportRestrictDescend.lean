@@ -1,6 +1,5 @@
 module
 
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
 public import StacksFrontier.Topology.Sheaves.Functors.Module.ExactSupportRestrictRingSheaf
 public import StacksFrontier.Topology.Sheaves.Functors.Module.ExactSupportRestrictSections
 
@@ -88,11 +87,11 @@ is `PresheafOfModules.pushforward` along the inclusion of opens (`restMod`, henc
 is, on underlying presheaves of modules, a single pushforward along the composite index functor,
 and `moduleDescend_comp_moduleRestriction_val` and
 `moduleRestrictionPushedRing_comp_moduleDescend_val` record that by `rfl`. This is the only reason
-the comparison can be taken from the generic `Stacks.PresheafOfModules.pushforwardIndexMap` rather
-than built by hand with its semilinearity.
+the comparison can be taken from Mathlib's `PresheafOfModules.pushforwardNatTrans`, followed by
+`PresheafOfModules.pushforwardCongr`, rather than built by hand with its semilinearity.
 
 *The index functors are not isomorphic.* `i_! V` and `i_! V ⊓ U` are different opens of `X`, so
-`Stacks.PresheafOfModules.pushforwardIsoOfIndexIso` does not apply: only the *map* comes from the
+`PresheafOfModules.pushforwardNatIso` does not apply: only the *map* comes from the
 generic machinery, and invertibility comes from the gluing argument of
 `ExactSupportRestrictSections.lean`. This is also why descent is not an instance of
 `Stacks.Cohomology.HigherDirectImage.modulePushforwardRestrictIso`, which identifies two
@@ -212,10 +211,12 @@ private lemma mapZ_eq_mapZ {A B : (Opens S.Z)ᵒᵖ} (f g : A ⟶ B) :
     (structureSheafRing S.Z).obj.map f = (structureSheafRing S.Z).obj.map g := by
   rw [Subsingleton.elim f g]
 
-/-- **The two scalar morphisms are compatible with the inclusion of index functors.** This is the
-hypothesis of `Stacks.PresheafOfModules.pushforwardIndexMap`, and it is what makes the
-restriction map of `𝓜` from `i_! V` to `i_! V ⊓ U` semilinear over `𝒪_{Z|_{i⁻¹U}}(V)`; without
-it the comparison does not exist as a morphism of presheaves of modules.
+/-- **The two scalar morphisms are compatible with the inclusion of index functors.** Along this
+equation `PresheafOfModules.pushforwardCongr` identifies the target of
+`PresheafOfModules.pushforwardNatTrans` with the pushforward along `descendRestrictScalarsRight`,
+and it is what makes the restriction map of `𝓜` from `i_! V` to `i_! V ⊓ U` semilinear over
+`𝒪_{Z|_{i⁻¹U}}(V)`; without it the comparison does not exist as a morphism of presheaves of
+modules.
 
 Both sides are, at an open `V`, a composite of two restriction maps of `𝒪_Z` from `i⁻¹ V`, read
 as an open of `Z`, to `i⁻¹(i_! V ⊓ U)`. They therefore agree because the hom types of `Opens Z`
@@ -247,12 +248,12 @@ theorem descendRestrictScalars_compat :
 /-- **The comparison of descent-then-restrict with restrict-then-descend**, as a natural
 transformation of pushforwards of presheaves of modules. Its component at `𝓜` and an open `V` of
 `Z|_{i⁻¹U}` is the restriction map of `𝓜` from `i_! V` to `i_! V ⊓ U`, by
-`Stacks.PresheafOfModules.pushforwardIndexMap_app_app_apply`. -/
+`PresheafOfModules.pushforwardNatTrans_app_app_apply`. -/
 def descendRestrictPresheafMap :
     PresheafOfModules.pushforward.{u} (S.descendRestrictScalarsLeft U) ⟶
       PresheafOfModules.pushforward.{u} (S.descendRestrictScalarsRight U) :=
-  Stacks.PresheafOfModules.pushforwardIndexMap
-    (NatTrans.op (S.descendRestrictOpensHom U)) (S.descendRestrictScalars_compat U)
+  PresheafOfModules.pushforwardNatTrans _ (S.descendRestrictOpensHom U) ≫
+    (PresheafOfModules.pushforwardCongr (S.descendRestrictScalars_compat U)).hom
 
 /-- **Every component of the comparison is bijective.** The component at `𝓜` and `V` is the
 restriction map of `𝓜` between the two opens `i_! V` and `i_! V ⊓ U`, whose difference misses the

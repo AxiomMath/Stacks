@@ -95,12 +95,13 @@ def modulePullbackCompIso :
     (associatedTopology B S hS q B.topology) (associatedTopology B S hS r B.topology)
   dsimp only [modulePullback]
   refine SheafOfModules.pushforwardCongr ?_ ≪≫ (SheafOfModules.pushforwardComp _ _).symm
-  apply Sheaf.hom_ext
-  refine NatTrans.ext (funext fun U => ?_)
-  simp only [Functor.sheafPushforwardContinuous, ObjectProperty.lift_map]
-  rw [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app]
-  simp only [Functor.comp_map, ObjectProperty.ι_map, Functor.whiskeringLeft_obj_map,
-    ObjectProperty.homMk_hom, Functor.whiskerLeft_app, eqToHom_app, eqToHom_trans]
+  have key : eqToHom (ringStructureSheafCore_obj_eq B S hS p r hp hr (f ⋙ g) hfg B.topology
+      le_rfl) = PresheafOfModules.pushforwardCompHom
+        (eqToHom (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf B.topology le_rfl))
+        (eqToHom (ringStructureSheafCore_obj_eq B S hS q r hq hr g hg B.topology le_rfl)) := by
+    ext U : 2
+    simp only [PresheafOfModules.pushforwardCompHom_app, eqToHom_app, eqToHom_trans]
+  exact Sheaf.hom_ext key
 
 /-- **The direct image along a composite is the composite of the direct images**, for modules on
 the associated fppf sites at section universe `u + 1`: both are right adjoint to the inverse image

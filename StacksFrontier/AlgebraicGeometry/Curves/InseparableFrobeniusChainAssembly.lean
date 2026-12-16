@@ -143,6 +143,10 @@ theorem nontrivial_range_of_isDominant_of_isCurve {k : Type u} [Field k] {X Y : 
 
 /-! ### The relative Frobenius of a smooth curve -/
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **[Stacks, Tag 0CCF] at a smooth curve.** The relative Frobenius of a smooth curve over a
 field of characteristic `p` has residue degree `p` at the generic point. -/
 theorem residueDegree_relativeFrobenius_isCurve {k : Type u} [Field k] (p : ℕ) [Fact p.Prime]

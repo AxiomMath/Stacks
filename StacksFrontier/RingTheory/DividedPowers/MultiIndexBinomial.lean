@@ -152,7 +152,7 @@ theorem prod_dpow_add {ι : Type*} [DecidableEq ι] {x y : ι → A} (s : Finset
         congr 1
         · simp [hL']
         · refine Finset.prod_congr rfl fun i hi ↦ ?_
-          rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (hne i hi), zero_add]
+          rw [add_apply, Finsupp.single_eq_of_ne (hne i hi), zero_add]
       rw [key uv.1 L.1 x hz.1 hxs, key uv.2 L.2 y hz.2 hys]
       ring
 
@@ -200,7 +200,7 @@ theorem prod_dpow_mul_support {ι : Type*} {x : ι → A} (hx : ∀ i, x i ∈ I
   rw [hI.prod_dpow_support_eq_prod hx J (Finsupp.support_mono le_self_add),
     hI.prod_dpow_support_eq_prod hx K (Finsupp.support_mono le_add_self),
     hI.prod_dpow_mul (J + K).support (fun i _ ↦ hx i) J K]
-  exact congrArg _ (Finset.prod_congr rfl fun i _ ↦ by rw [Finsupp.add_apply])
+  exact congrArg _ (Finset.prod_congr rfl fun i _ ↦ by rw [add_apply])
 
 end DividedPowers
 

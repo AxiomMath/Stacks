@@ -39,7 +39,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize etaleModules_ab5OfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize etaleModules_ab5OfSize
 
 /-- The stalk functor at a geometric point `s`, on sheaves of `Λ`-modules on `X_étale`. -/
 abbrev geometricStalkFunctor (Λ : Type r) [Ring Λ] {X : Scheme.{u}} (s : GeometricPoint X) :

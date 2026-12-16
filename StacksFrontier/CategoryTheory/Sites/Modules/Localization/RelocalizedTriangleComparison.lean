@@ -277,7 +277,7 @@ theorem Hom.relocKeyNat (A : Sheaf X.J (Type u)) :
           ((X.representableLocalizationInverseImageIso (f.u.obj V)).hom.app A) =
       (X.representableLocalizationInverseImageIso U).hom.app A :=
   Eq.trans
-    (CategoryTheory.comp_right_of_eq (f.relocCompareInverseImageIso_inv_app c A) _)
+    (CategoryTheory.eq_whisker (f.relocCompareInverseImageIso_inv_app c A) _)
     (X.representableRelocalizationSheafMapCompInverseImageIso_hom_app_comp c A)
 
 /-! ### The structure maps of the two composites -/
@@ -304,7 +304,7 @@ theorem Hom.forgetRing_relocSiteComp_fSharpInverseImage :
   refine Eq.trans (CategoryTheory.comp_left_of_eq _
     (X.forgetRing_relocalizationRingedToposHom_fSharpInverseImage c)) ?_
   refine (Category.comp_id _).trans ?_
-  exact CategoryTheory.map_of_eq
+  exact CategoryTheory.Functor.congr_map
     (X.relocalizationRingedToposHom c).toToposHom.inverseImage
     (f.forgetRing_compareMid_fSharpInverseImage V)
 
@@ -498,12 +498,12 @@ theorem Hom.relocTriangleInverseImageIdentity :
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (NatTrans.comp_app _ _ A)) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_left_of_eq _
     (Eq.trans (Functor.whiskerRight_app _ _ _)
-      (Eq.trans (CategoryTheory.map_of_eq _ (NatTrans.id_app _ _))
+      (Eq.trans (CategoryTheory.Functor.congr_map _ (NatTrans.id_app _ _))
         ((representableLocalizationRingedMorphism X
           U).toToposHom.inverseImage.map_id _))))) ?_
   refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.comp_id _)) ?_
   refine Eq.trans ?_ (Eq.trans (NatTrans.comp_app _ _ A)
-    (Eq.trans (CategoryTheory.comp_right_of_eq
+    (Eq.trans (CategoryTheory.eq_whisker
         (show (eqToIso (inverseImage_eq X.J c (Type u))).inv.app A = 𝟙 _ from rfl) _)
       (Category.id_comp _))).symm
   exact (Stacks.CategoryTheory.inv_comp_eq_of_comp₂

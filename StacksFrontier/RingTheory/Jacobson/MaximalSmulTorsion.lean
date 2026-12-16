@@ -39,9 +39,9 @@ theorem repr_mem_of_mem_smul_top {S : Type u} [CommRing S] {M : Type u} [AddComm
     (hy : y ∈ I • (⊤ : Submodule S M)) (i : ι) : b.repr y i ∈ I :=
   Submodule.smul_induction_on hy
     (fun a ha m _ => by
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [map_smul, smul_apply, smul_eq_mul]
       exact I.mul_mem_right _ ha)
-    (fun y z hy hz => by rw [map_add, Finsupp.add_apply]; exact I.add_mem hy hz)
+    (fun y z hy hz => by rw [map_add, add_apply]; exact I.add_mem hy hz)
 
 /-- **An element of `𝔪 N` for every maximal ideal `𝔪` of a Noetherian Jacobson domain is
 torsion.** -/

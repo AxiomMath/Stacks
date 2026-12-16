@@ -675,12 +675,10 @@ private lemma etale_augmentation_isSeparable
     IsSeparable k (f x) := by
   let D := k ⊗[A] C
   let g : D →ₐ[k] K := AlgHom.liftEquiv A k C K f
-  let p := RingHom.ker g
-  have : p.IsPrime := RingHom.ker_isPrime g
-  let t : D ⧸ p →ₐ[k] K := Ideal.Quotient.liftₐ p g (fun a ha => ha)
-  have ht : Function.Injective t := RingHom.kerLift_injective g.toRingHom
-  have h := IsSeparable.map t ht (Algebra.IsSeparable.isSeparable k
-    (Ideal.Quotient.mk p (Algebra.TensorProduct.includeRight x)))
+  let p := RingHom.ker (g : D →+* K)
+  have : p.IsPrime := RingHom.ker_isPrime _
+  have h := IsSeparable.map (Ideal.kerLiftAlg g) (Ideal.kerLiftAlg_injective g)
+    (Algebra.IsSeparable.isSeparable k (Ideal.Quotient.mk p (Algebra.TensorProduct.includeRight x)))
   change IsSeparable k (g (1 ⊗ₜ[A] x)) at h
   exact (AlgHom.liftEquiv_tmul f 1 x).trans (one_smul k (f x)) ▸ h
 

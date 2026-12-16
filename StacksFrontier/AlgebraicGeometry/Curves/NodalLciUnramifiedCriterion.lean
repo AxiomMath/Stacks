@@ -236,7 +236,7 @@ theorem hasAtWorstNodalSingularities_of_isLocalCompleteIntersectionOverField
         X.presheaf.germ ⊤ x (by simp)).hom).toAlgebra
     have hsepk : Algebra.IsSeparable k (X.residueField x) :=
       (isSeparable_residueField_base_iff k (X ↘ AlgebraicGeometry.Spec (.of k)) x).mp hsep
-    have hc₅ := And.intro (Algebra.IsTranscendentalSeparable.of_isSeparable k (X.residueField x))
+    have hc₅ := And.intro (inferInstance : Algebra.IsTranscendentalSeparable k (X.residueField x))
       (And.intro hdepth hfit)
     exact ((isNode_tfae_of_isClosed k X hdim x hx).out 5 1).mp hc₅
 

@@ -157,8 +157,8 @@ lemma X_sub_C_ne_zero [Nontrivial B] (i : σ) :
   have h3 : (Finsupp.single i 1 : σ →₀ ℕ) ≠ 0 := by simp [Finsupp.single_eq_zero]
   have h1 : (X i - C (g i) : MvPolynomial σ B).coeff (Finsupp.single i 1) = 1 := by
     rw [AddMonoidAlgebra.coeff_sub_apply, coeff_X_same, coeff_C,
-      ite_eq_right (fun hh => h3 hh.symm), sub_zero]
-  rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h1
+      ite_eq_right h3, sub_zero]
+  rw [h, AddMonoidAlgebra.coeff_zero, zero_apply] at h1
   exact zero_ne_one h1
 
 /-- **The augmentation ideal is nonzero.** This is the obstruction in its sharpest form: at the

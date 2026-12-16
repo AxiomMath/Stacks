@@ -121,11 +121,11 @@ theorem ringHom_ext_sectionRing {S : Type*} [Semiring S] {f f' : (alg E).section
     refine SymmetricAlgebra.ringHom_ext (fun r => ?_) (fun m => h1 m)
     have := Stacks.SymTwistChart.symSectionRingEquiv_symm_algebraMap E
       (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent E) hU r
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
     rw [this, h0]
   refine RingHom.ext fun x => ?_
   have := RingHom.congr_fun key (e x)
-  simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     RingEquiv.symm_apply_apply] using this
 
 /-- The restriction map of degree-zero localizations carries the structure map over `U` to the

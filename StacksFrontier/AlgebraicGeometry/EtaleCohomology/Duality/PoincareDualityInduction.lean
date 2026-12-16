@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize isClosedImmersion_restrictOpen_closedSpaceι
+attribute [local instance] ModuleCat.hasLimitsOfSize isClosedImmersion_restrictOpen_closedSpaceι
   preservesFiniteColimits_restrictOpen_closedSpaceι
 
 variable (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Field k]

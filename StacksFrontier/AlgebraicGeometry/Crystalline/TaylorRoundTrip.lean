@@ -167,7 +167,7 @@ theorem sum_support_sub_single_eq (R : Finset (ι →₀ ℕ)) (hR : ∀ K ∈ R
   · intro K hK
     obtain ⟨-, hKi⟩ := Finset.mem_filter.mp hK
     refine Finset.mem_filter.mpr ⟨hKi, ?_⟩
-    simp [Finsupp.add_apply]
+    simp [add_apply]
   · intro K hK
     obtain ⟨-, hKi⟩ := Finset.mem_filter.mp hK
     exact tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hKi))
@@ -413,14 +413,13 @@ theorem coordOp_taylorRoundTrip (j : ι) (m : M) :
   have hrepr_mono : ∀ K : ι →₀ ℕ, b.repr (d (taylorMonomial D xi K)) j =
       ∑ i ∈ K.support, taylorMonomial D xi (K - e i) * b.repr (d (xi i)) j := by
     intro K
-    rw [hdmono K, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+    rw [hdmono K, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [map_smul, smul_apply, smul_eq_mul]
   have hrepr_xi : ∀ i, b.repr (d (xi i)) j = (if i = j then 1 else 0) - c i j := by
     intro i
     have h := congrArg (fun ω ↦ b.repr ω j) (hdxi i)
-    simp only [← hbx, Module.Basis.repr_self, map_add, Finsupp.add_apply] at h
-    rw [Finsupp.single_apply] at h
+    simp only [← hbx, Module.Basis.repr_self_apply, map_add, add_apply] at h
     rw [hc]
     simp only at h ⊢
     rw [eq_sub_iff_add_eq, add_comm]

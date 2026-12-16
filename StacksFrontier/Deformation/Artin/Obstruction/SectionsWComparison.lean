@@ -333,7 +333,7 @@ theorem pushforwardCongr_symm_trans_pushforwardComp_symm_hom_app {X' X Y : Schem
   rw [modulesPushforwardCompIso_hom_app]
   refine Scheme.Modules.hom_ext _ _ fun U => ?_
   simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Scheme.Modules.Hom.comp_app,
-    pushforwardCongr_rfl_inv_app, eqToHom_refl]
+    Scheme.Modules.pushforwardCongr_refl, Iso.refl_inv, eqToHom_refl]
   rw [NatTrans.id_app (modulesPushforward (i ≫ p)) K]
   exact (Scheme.Modules.Hom.comp_app _ _).symm
 

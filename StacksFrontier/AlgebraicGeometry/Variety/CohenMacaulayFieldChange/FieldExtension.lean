@@ -140,25 +140,22 @@ private theorem isMaximalCohenMacaulay_localizationAtPrime_iff (k S K : Type*) [
       q.map (algebraMap S (Localization.AtPrime qK)) := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   have hmapE : ((q.map (algebraMap S (K ⊗[k] S))).map (algebraMap (K ⊗[k] S)
-        (Localization.AtPrime (Q.comap (Algebra.TensorProduct.includeRight :
-          (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S)))))).map
+        (Localization.AtPrime (Q.comap
+          (RingHomClass.toRingHom Algebra.TensorProduct.includeRight))))).map
         (e2 : _ →+* Localization.AtPrime qK) =
       q.map (algebraMap S (Localization.AtPrime qK)) := by
     have hcomp : (e2 : _ →+* Localization.AtPrime qK).comp (algebraMap S (Localization.AtPrime
-        (Q.comap (Algebra.TensorProduct.includeRight :
-          (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S))))) =
+        (Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)))) =
         algebraMap S (Localization.AtPrime qK) :=
       RingHom.ext fun x => by
         rw [RingHom.comp_apply,
           IsScalarTower.algebraMap_apply S (K ⊗[k] S) (Localization.AtPrime qK),
           IsScalarTower.algebraMap_apply S (K ⊗[k] S) (Localization.AtPrime
-            (Q.comap (Algebra.TensorProduct.includeRight :
-              (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S))))]
+            (Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight)))]
         exact e2.commutes _
     rw [Ideal.map_map, Ideal.map_map, RingHom.comp_assoc,
       ← IsScalarTower.algebraMap_eq S (K ⊗[k] S) (Localization.AtPrime
-        (Q.comap (Algebra.TensorProduct.includeRight :
-          (K ⊗[k] S) →ₐ[S] q.Fiber (K ⊗[k] S)))), hcomp]
+        (Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight))), hcomp]
   have E := (Ideal.Fiber.algEquivAux₂ q Q).toRingEquiv.trans
     (Ideal.quotientEquiv _ _ e2.toRingEquiv (hIeq.trans hmapE.symm))
   have hnt : Nontrivial (Localization.AtPrime qK ⧸

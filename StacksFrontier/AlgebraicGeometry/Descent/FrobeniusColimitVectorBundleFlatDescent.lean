@@ -170,14 +170,12 @@ lemma _root_.Stacks.SheafOfModules.pullbackComp_id_trans_eqToHom_trans_id_comp
     {_ : (_root_.SheafOfModules.pushforward.{u} c).IsRightAdjoint}
     {_ : (_root_.SheafOfModules.pushforward.{u} ρ).IsRightAdjoint}
     (hc : HEq c (𝟙 R)) (hρ : HEq ρ (𝟙 S))
-    (h : _root_.SheafOfModules.pullback.{u} (F := F ⋙ F)
-        (ι ≫ (F.sheafPushforwardContinuous RingCat.{u} J J).map c) =
-      _root_.SheafOfModules.pullback.{u} (F := F ⋙ F)
-        (ρ ≫ (F.sheafPushforwardContinuous RingCat.{u} J J).map ι))
-    (hcid : _root_.SheafOfModules.pullback.{u} c = _root_.SheafOfModules.pullback.{u} (F := 𝟭 C)
-      (𝟙 R))
-    (hρid : _root_.SheafOfModules.pullback.{u} ρ = _root_.SheafOfModules.pullback.{u} (F := 𝟭 C)
-      (𝟙 S))
+    (h : _root_.SheafOfModules.pullback.{u} (_root_.SheafOfModules.pushforwardCompHom ι c) =
+      _root_.SheafOfModules.pullback.{u} (_root_.SheafOfModules.pushforwardCompHom ρ ι))
+    (hcid : _root_.SheafOfModules.pullback.{u} c =
+      _root_.SheafOfModules.pullback.{u} (_root_.SheafOfModules.pushforwardIdHom R))
+    (hρid : _root_.SheafOfModules.pullback.{u} ρ =
+      _root_.SheafOfModules.pullback.{u} (_root_.SheafOfModules.pushforwardIdHom S))
     (θc : _root_.SheafOfModules.pullback.{u} c ⟶ 𝟭 _)
     (hθc : θc = (eqToIso hcid ≪≫ _root_.SheafOfModules.pullbackId.{u} R).hom)
     (θρ : 𝟭 _ ⟶ _root_.SheafOfModules.pullback.{u} ρ)
@@ -189,13 +187,32 @@ lemma _root_.Stacks.SheafOfModules.pullbackComp_id_trans_eqToHom_trans_id_comp
         (_root_.SheafOfModules.pullback.{u} ι).map (θρ.app N) := by
   subst hθc hθρ
   subst hF
-  obtain rfl := eq_of_heq hc
-  obtain rfl := eq_of_heq hρ
-  have h₁ := NatTrans.congr_app (congrArg Iso.hom (_root_.SheafOfModules.pullback_comp_id.{u} ι)) N
-  have h₂ := NatTrans.congr_app (congrArg Iso.inv (_root_.SheafOfModules.pullback_id_comp.{u} ι)) N
+  have hc' : c = _root_.SheafOfModules.pushforwardIdHom R := eq_of_heq hc
+  have hρ' : ρ = _root_.SheafOfModules.pushforwardIdHom S := eq_of_heq hρ
+  subst hc' hρ'
+  have h₁' := NatTrans.congr_app (congrArg Iso.hom (Adjunction.leftAdjointCompIso_comp_id
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} ι)
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
+      (_root_.SheafOfModules.pushforwardIdHom R))
+    (_root_.SheafOfModules.pushforwardComp.{u} ι (_root_.SheafOfModules.pushforwardIdHom R))
+    (_root_.SheafOfModules.pushforwardId.{u} R) (by ext; rfl))) N
+  have h₂' := NatTrans.congr_app (congrArg Iso.inv (Adjunction.leftAdjointCompIso_id_comp
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
+      (_root_.SheafOfModules.pushforwardIdHom S))
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} ι)
+    (_root_.SheafOfModules.pushforwardComp.{u} (_root_.SheafOfModules.pushforwardIdHom S) ι)
+    (_root_.SheafOfModules.pushforwardId.{u} S) (by ext; rfl))) N
   simp only [Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app, Functor.whiskerRight_app,
-    Functor.rightUnitor_hom_app, Functor.leftUnitor_inv_app, Category.id_comp] at h₁ h₂
+    Functor.rightUnitor_hom_app, Functor.leftUnitor_inv_app, Category.id_comp] at h₁' h₂'
+  have h₁ : (_root_.SheafOfModules.pullbackComp.{u} ι
+      (_root_.SheafOfModules.pushforwardIdHom R)).hom.app N =
+      (_root_.SheafOfModules.pullbackId.{u} R).hom.app
+        ((_root_.SheafOfModules.pullback.{u} ι).obj N) ≫ 𝟙 _ := h₁'
+  have h₂ : (_root_.SheafOfModules.pullbackComp.{u}
+      (_root_.SheafOfModules.pushforwardIdHom S) ι).inv.app N =
+      (_root_.SheafOfModules.pullback.{u} ι).map
+        ((_root_.SheafOfModules.pullbackId.{u} S).inv.app N) := h₂'
   have he : (eqToHom h).app N = 𝟙 _ := rfl
   have he₁ : (eqToIso hcid).hom = 𝟙 _ := rfl
   have he₂ : (eqToIso hρid).inv = 𝟙 _ := rfl

@@ -168,7 +168,6 @@ theorem chartBaseChangeAlgEquiv_tmul_basis (e : Module.Basis (Fin d) A B) (he : 
     Carrier.basisVector_apply]
   change (e.baseChange A').repr (1 ⊗ₜ[A] e i) k = _
   rw [← Module.Basis.baseChange_apply, Module.Basis.repr_self, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 /-- The base change identification in coordinates:
 `x = ∑ₖ (chartBaseChangeAlgEquiv x)ₖ · (1 ⊗ e k)`. -/

@@ -30,7 +30,7 @@ theorem exists_eq_smul_pow_of_smul_eq_smul_of_projective {R : Type u} [CommRing 
         s v p = e (X j) ^ l * e ((e.symm (s u p)).divMonomial d) := by
     intro p
     have hp : e.symm (s u p) * X j ^ l = e.symm (s v p) * X i ^ k := by
-      simpa [map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, map_pow, mul_comm] using
+      simpa [map_smul, smul_apply, smul_eq_mul, map_mul, map_pow, mul_comm] using
         congrArg (fun z => e.symm (s z p)) h
     obtain ⟨c, hu, hv⟩ := exists_eq_mul_X_pow_of_mul_X_pow_eq_mul_X_pow hij hp
     have hdiv : (e.symm (s u p)).divMonomial d = c := by

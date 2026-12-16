@@ -68,7 +68,7 @@ theorem _root_.Stacks.Thickenings.isFirstOrderThickening_descendsAlong_fppf :
     rw [← h.flip.isoPullback_inv_snd]
     exact MorphismProperty.RespectsIso.precomp _ _ _ hfst
   have := Stacks.Thickenings.isFirstOrderThickening_isZariskiLocalAtTarget.{u}
-  exact AlgebraicGeometry.descendsAlong_fppf_of _
+  exact AlgebraicGeometry.Space.descendsAlong_fppf _
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
 

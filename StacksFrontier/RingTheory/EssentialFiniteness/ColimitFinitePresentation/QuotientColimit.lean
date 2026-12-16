@@ -580,7 +580,7 @@ lemma RtoR_ker_descent
   classical
   have hcoeff : ∀ v, RtoR fR eR j (D.coeff v) = 0 := by
     intro v
-    rw [← MvPolynomial.coeff_map, hD, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [← MvPolynomial.coeff_map, hD, AddMonoidAlgebra.coeff_zero, zero_apply]
   choose! jv hjv hjva using fun (v : Fin n →₀ ℕ) =>
     RtoR_ker_elt fR eR hRdir j (D.coeff v) (hcoeff v)
   obtain ⟨J, hJ⟩ := (D.support.image jv).exists_le

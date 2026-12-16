@@ -163,8 +163,10 @@ theorem forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
     apply hηnc
     refine hcollapse ⟨D.subschemeι y, fun a => ?_⟩
     rw [← hh, Scheme.Hom.comp_base, TopCat.comp_app, hy a]
-  have : IsCurve k (C.subschemeι ≫ (X ↘ Spec (.of k))) := { topologicalKrullDim_eq_one := hCdim }
-  have : IsCurve k (D.subschemeι ≫ (Y ↘ Spec (.of k))) := { topologicalKrullDim_eq_one := hDdim }
+  have : IsCurve k (C.subschemeι ≫ (X ↘ Spec (.of k))) :=
+    { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hCdim }
+  have : IsCurve k (D.subschemeι ≫ (Y ↘ Spec (.of k))) :=
+    { toIsIntegral := inferInstance, topologicalKrullDim_eq_one := hDdim }
   have hcomp : h ≫ D.subschemeι ≫ (Y ↘ Spec (.of k)) = C.subschemeι ≫ (X ↘ Spec (.of k)) := by
     rw [← Category.assoc, hh, Category.assoc, hf]
   let hL := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback D.subschemeι

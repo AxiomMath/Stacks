@@ -113,7 +113,6 @@ section Naturality
 
 open TopCat.Presheaf
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 variable (C : Type u) [Category.{v} C] [HasColimits.{v} C] {X Y : TopCat.{v}}
 
@@ -191,7 +190,6 @@ public def stalkSheafPullbackIso (f : X ⟶ Y) (F : TopCat.Sheaf A Y) (x : X) :
 
 section
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
 /-- The inverse of `Stacks.SheafifyStalk.stalkSheafPullbackIso` written out: the presheaf-level
 comparison `F_{f(x)} ⟶ (f⁻¹F)_x`, then the stalk of the sheafification unit, then the stalk of

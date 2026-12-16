@@ -218,6 +218,7 @@ public theorem exists_invertible_isZero_cohomologyOverField_one [IsProper f] [Is
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have _ : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨A, hA, hample⟩ :=
     AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
       (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
@@ -660,6 +661,7 @@ public theorem isZero_cohomologyOverField_one_of_two_mul_genus_sub_one_le_invert
         - @invertibleCurveDegree k _ X f _ hdim N hN :=
     @invertibleCurveDegree_tensorSheaf_tensorPowerModule_neg_one k _ X f _ _ hdim N L hN hL
   have hdegN := invertibleCurveDegree_eq_genus_sub_finrank_of_isZero k f hdim N hN hN₀ hN₁
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hpos := zero_lt_finrank_cohomologyOverField_zero_unit k f
   have hrr := finrank_cohomologyOverField_zero_sub_one_eq k f hdim
     (L ⊗ tensorPowerModule N (-1) : X.Modules) hMa

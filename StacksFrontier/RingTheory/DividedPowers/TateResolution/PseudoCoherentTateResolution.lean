@@ -97,23 +97,23 @@ public theorem exists_finite_tateResolution_of_pseudoCoherent_of_surjective
   have hP : IsModulePseudoCoherent (R := resolutionCoefficientRing R S (Fin k)) S :=
     isModulePseudoCoherent_restrictScalars_of_ringEquiv e.toRingEquiv (ModuleCat.of _ S) hQ
   -- The kernel of the presentation is finitely generated (Stacks 0682).
-  obtain ⟨t, ht⟩ : (RingHom.ker φ : Ideal (MvPolynomial (Fin k) R)).FG :=
+  obtain ⟨t, ht⟩ : (RingHom.ker (φ : MvPolynomial (Fin k) R →+* S)).FG :=
     Algebra.FinitePresentation.ker_fG_of_surjective φ hφ
   -- Move it along the identification of the polynomial ring with its moved copy.
   let s₀ : Finset (resolutionCoefficientRing R S (Fin k)) := t.image e.symm
   have hs₀ : Ideal.span (↑s₀ : Set (resolutionCoefficientRing R S (Fin k))) =
-      RingHom.ker (resolutionPresentation φ) := by
+      RingHom.ker (resolutionPresentation φ : resolutionCoefficientRing R S (Fin k) →+* S) := by
     refine le_antisymm ?_ fun x hx => ?_
     · rw [Ideal.span_le]
       rintro x hx
       obtain ⟨y, hy, rfl⟩ := Finset.mem_image.1 hx
       refine RingHom.mem_ker.2 ?_
-      rw [resolutionPresentation_apply, e.apply_symm_apply]
+      rw [RingHom.coe_coe, resolutionPresentation_apply, e.apply_symm_apply]
       exact RingHom.mem_ker.1 (ht ▸ Ideal.subset_span hy)
     · have hex : e x ∈ Ideal.span (↑t : Set (MvPolynomial (Fin k) R)) :=
         ht ▸ RingHom.mem_ker.2 (RingHom.mem_ker.1 hx)
-      have hkey := Ideal.mem_map_of_mem e.symm hex
-      rwa [Ideal.map_span, ← Finset.coe_image, e.symm_apply_apply] at hkey
+      have hkey := Ideal.mem_map_of_mem (RingHomClass.toRingHom e.symm) hex
+      rwa [Ideal.map_span, RingHom.coe_coe, ← Finset.coe_image, e.symm_apply_apply] at hkey
   -- The presentation, as a linear map over the moved copy.
   let π : resolutionCoefficientRing R S (Fin k) →ₗ[resolutionCoefficientRing R S (Fin k)] S :=
     { toFun := resolutionPresentation φ

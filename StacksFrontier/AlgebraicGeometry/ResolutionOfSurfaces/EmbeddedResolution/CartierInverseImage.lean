@@ -220,8 +220,7 @@ public theorem not_isEffectiveCartierDivisor_comap_of_infinite {X Y : Scheme.{u}
     rw [Ideal.map_span, Set.image_singleton] at h1
     have he : (CommRingCat.Hom.hom (Scheme.Hom.stalkMap f y)) = e.toRingHom := rfl
     rw [he] at h1
-    simpa only [RingEquiv.toRingHom_eq_coe, Ideal.map_of_equiv, RingEquiv.coe_toRingHom]
-      using h1
+    simpa only [RingEquiv.toRingHom_eq_coe, Ideal.map_of_equiv, RingHom.coe_coe] using h1
   have hle : (IsLocalRing.maximalIdeal (X.presheaf.stalk (f y))).spanFinrank ≤ 1 := by
     rw [hm]
     simpa using Submodule.spanFinrank_span_le_ncard_of_finite

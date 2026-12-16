@@ -70,6 +70,7 @@ theorem exists_section_of_smooth_of_isSepClosed (k : Type u) [Field k] [IsSepClo
 @[ega "IV 4.4.4" "special case"]
 theorem geometricallyIrreducible_of_isCurve_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] : GeometricallyIrreducible f :=
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
 
 /-- A smooth geometrically irreducible curve is smooth of relative dimension one. -/

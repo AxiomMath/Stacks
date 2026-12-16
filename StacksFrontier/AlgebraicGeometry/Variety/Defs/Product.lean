@@ -83,13 +83,15 @@ public instance isVariety_pullback (k : Type u) [Field k] [IsAlgClosed k]
     {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
     [IsVariety k f] [IsVariety k g] :
     IsVariety k (pullback.fst f g ≫ f) := by
+  have := (‹IsVariety k f›).toIsIntegral
+  have := (‹IsVariety k g›).toIsIntegral
   have : GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   have : GeometricallyReduced f := geometricallyReduced_of_isReduced f
   have : GeometricallyIntegral f :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  constructor
+  exact { toIsIntegral := inferInstance }
 
 /-- Let `X` and `Y` be varieties over a field `k`. The dimension of the product
 `X ×_{Spec k} Y` is the sum of the dimensions of `X` and of `Y`. -/
@@ -301,7 +303,7 @@ public theorem gaussianRationals_isVariety :
   have : LocallyOfFiniteType gaussianRationalsToRat := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     simpa [RingHom.finiteType_algebraMap]
-  exact IsVariety.mk
+  exact { toIsIntegral := inferInstance }
 
 /-- The product `Spec ℚ(i) ×_{Spec ℚ} Spec ℚ(i)` is reducible. -/
 @[stacks 020G "the product is reducible"]

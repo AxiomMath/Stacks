@@ -178,6 +178,10 @@ theorem exists_units_appTop_eq_of_forall_genericFibreOrd_eq_zero {X U : Scheme.{
   exact (congrArg (fun φ => (CommRingCat.Hom.hom φ) (s : Γ(U, ⊤)))
     (appTop_genericFibreToFunctionField q)).trans hs
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **On an étale scheme over a curve, a section of `j_* 𝐆_{m,η}` killed by the second map of
 Stacks 03RI has order of vanishing zero at every codimension-one point.** -/
 private theorem etaleGenericFibreOrdOfPoint_eq_zero_of_closedPointDivisorSheafSection_eq_zero

@@ -325,9 +325,9 @@ variable (F : MvPolynomial (Fin 3) R) {d : ℕ} (hF : F.IsHomogeneous d)
 /-- The ideal of `φ F` is the extension of `(F)` along `R[T] → S ⊗[R] R[T] ≅ S[T]`. -/
 theorem equationIdeal_map_eq :
     (equationIdeal (MvPolynomial.map (algebraMap R S) F) (hF.map _)).toIdeal =
-      Ideal.map (MvPolynomial.algebraTensorAlgEquiv R S)
-        (Ideal.map (Algebra.TensorProduct.includeRight :
-            MvPolynomial (Fin 3) R →ₐ[R] S ⊗[R] MvPolynomial (Fin 3) R)
+      Ideal.map (MvPolynomial.algebraTensorAlgEquiv (σ := Fin 3) R S :
+          S ⊗[R] MvPolynomial (Fin 3) R →+* MvPolynomial (Fin 3) S)
+        (Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S) (R := R))
           (equationIdeal F hF).toIdeal) := by
   change Ideal.span {MvPolynomial.map (algebraMap R S) F} =
     Ideal.map _ (Ideal.map _ (Ideal.span {F}))

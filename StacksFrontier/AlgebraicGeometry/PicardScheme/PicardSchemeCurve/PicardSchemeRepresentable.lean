@@ -178,6 +178,7 @@ theorem isRepresentable_picardFunctor_of_isSepClosed
     (Stacks.PicardFunctor.picardFunctor B hX hk (ObjectProperty.homMk f)).IsRepresentable := by
   classical
   have : IsProper f := inferInstance
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   -- a rational point ([Stacks, Tag 056U])
   obtain ⟨σ, hσ, -⟩ := exists_section_of_isSepClosed f
   -- it suffices to represent `Pic_{X/k, σ}`

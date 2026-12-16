@@ -469,7 +469,6 @@ private theorem exists_integral_section_near (X : Scheme.{u})
     exists_map_eq_of_germ_eq A.right.presheaf hxW hxW rW 0 (by simpa using hvalW)
   have hlead : X.presheaf.germ W x hxW (q.coeff p.natDegree) = 1 := by
     rw [hcoeff, hp.coeff_natDegree]
-    rfl
   obtain ⟨W₂, hxW₂, h₂, h₂', hleadEq⟩ :=
     exists_map_eq_of_germ_eq X.presheaf hxW hxW (q.coeff p.natDegree) 1 (by simpa using hlead)
   let U := W₁ ⊓ W₂

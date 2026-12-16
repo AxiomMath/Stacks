@@ -962,7 +962,7 @@ private theorem exists_ringHom_comp_eq_residue {S K : Type*} [CommRing S] [IsLoc
     ⟨(ResidueField.lift f).injective,
       .of_comp (g := residue S) (by simpa [Function.comp_def] using hf)⟩
   refine ⟨((RingEquiv.ofBijective _ hbij).symm : K →+* ResidueField S), RingHom.ext fun x => ?_⟩
-  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
+  simp only [RingHom.comp_apply]
   exact (RingEquiv.ofBijective (ResidueField.lift f) hbij).symm_apply_eq.mpr
     (ResidueField.lift_residue_apply f x).symm
 

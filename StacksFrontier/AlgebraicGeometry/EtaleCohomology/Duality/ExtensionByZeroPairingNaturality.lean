@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] Sheaf.monoidalCategory moduleCat_hasLimitsOfSize
+attribute [local instance] Sheaf.monoidalCategory ModuleCat.hasLimitsOfSize
   isMonoidal_W_etaleModules
 
 /-- Sheafification of étale sheaves of modules at the coefficient universe `u + 1`, pinned so that

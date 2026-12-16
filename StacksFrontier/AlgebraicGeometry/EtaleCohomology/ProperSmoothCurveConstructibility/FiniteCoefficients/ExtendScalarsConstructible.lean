@@ -76,7 +76,7 @@ def moduleCatIntEquivalenceForgetIso (ℓ : ℕ) :
 section
 
 attribute [local instance] preservesSheafification_forget₂_moduleCat_smallEtale
-  moduleCat_hasLimitsOfSize
+  ModuleCat.hasLimitsOfSize
 
 variable (Λ : Type (u + 1)) [CommRing Λ] (ℓ : ℕ) [Fact ℓ.Prime] {S : Scheme.{u}}
   (B : BigEtaleSite.{u}) (hS : B.Contains S)

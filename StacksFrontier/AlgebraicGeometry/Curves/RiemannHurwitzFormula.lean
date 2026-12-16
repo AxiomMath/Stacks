@@ -115,6 +115,10 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
   (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY] [IsProper pX]
   (f : X ⟶ Y) (hf : f ≫ pY = pX)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 include hf in
 /-- For a generically étale morphism of smooth curves with proper source, `Ω_{X/Y}` is coherent
 and supported in dimension zero, away from the generic point. -/

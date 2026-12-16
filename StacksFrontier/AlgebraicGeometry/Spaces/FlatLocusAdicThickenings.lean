@@ -241,7 +241,7 @@ private theorem weaklyEtale_of_eq_germ_comp_symm (U : BigFppfOver B (Spec (.of A
     subst hφ
     ext a
     simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_refl,
-      RingHom.id_apply, RingEquiv.coe_toRingHom]
+      RingHom.id_apply]
     exact (RingHom.comp_apply _ _ _).trans (RingHom.congr_arg _ (e.symm_apply_apply a))
   rw [hc]
   exact weaklyEtale_etaleLocalRingGerm_yoneda U y

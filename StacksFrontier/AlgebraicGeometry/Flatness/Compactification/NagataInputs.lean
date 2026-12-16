@@ -138,14 +138,6 @@ end AlgebraicGeometry
 
 namespace Stacks.Compactification
 
-/-- A quasi-compact open subset of a quasi-separated space is constructible. -/
-theorem isConstructible_of_isOpen_of_isCompact {Z : Type u} [TopologicalSpace Z]
-    [QuasiSeparatedSpace Z] {A : Set Z} (hAopen : IsOpen A) (hAcompact : IsCompact A) :
-    Topology.IsConstructible A := by
-  have hAretro : IsRetrocompact A :=
-    fun _ hUcompact hUopen ↦ hAcompact.inter_of_isOpen hUcompact hAopen hUopen
-  exact hAretro.isConstructible hAopen
-
 /-- In a prespectral space a compact subset of an open subset is contained in a quasi-compact
 open subset of it: cover the compact set by basic quasi-compact opens inside the open set and
 take a finite subcover. -/
@@ -179,8 +171,8 @@ theorem exists_disjoint_isClosed_isConstructible_superset {Z : Type u} [Topologi
     exists_isOpen_isCompact_between hA'closed.isCompact hBclosed.isOpen_compl hA'inBcomp
   exact ⟨Uᶜ, U'ᶜ, hA'A, fun x hxB hxU' => hU'Bcomp hxU' hxB, hA'closed,
     hU'open.isClosed_compl,
-    (isConstructible_of_isOpen_of_isCompact hUopen hUcompact).compl,
-    (isConstructible_of_isOpen_of_isCompact hU'open hU'compact).compl,
+    (hUcompact.isConstructible hUopen).compl,
+    (hU'compact.isConstructible hU'open).compl,
     Set.disjoint_left.mpr fun x hxA' hxB' => hxB' (hA'U' hxA')⟩
 
 end Stacks.Compactification

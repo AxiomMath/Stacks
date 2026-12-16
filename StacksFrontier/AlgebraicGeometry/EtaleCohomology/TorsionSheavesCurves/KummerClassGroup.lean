@@ -133,6 +133,8 @@ theorem sheafH_one_multiplicativeSheaf_of_classGroup {ℓ : ℕ} (hℓ : ℓ ≠
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve q
   let e := sheafHOneMultiplicativeAddEquivClosedPointClassGroup g
+  have := (‹IsCurve k g›).toIsVariety.toIsIntegral
+  have := hcq.toIsVariety.toIsIntegral
   let φ := closedPointClassGroupRestriction g q j
   have hφ : Function.Surjective φ := surjective_closedPointClassGroupRestriction g q j
   have hker := ker_closedPointClassGroupRestriction g q j

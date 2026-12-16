@@ -186,7 +186,7 @@ public theorem IndEtale.exists_idempotent_not_mem_mul_eq_zero [IsSepClosed K]
 /-- **Every prime of an ind-étale algebra over a separably closed field is a `K`-point.** For
 a prime `𝔭` of such an algebra `B` there is a `K`-algebra map `B → K` with kernel `𝔭`. -/
 public theorem IndEtale.exists_algHom_ker_eq [IsSepClosed K] (hB : IndEtale K B)
-    (P : Ideal B) [P.IsPrime] : ∃ χ : B →ₐ[K] K, RingHom.ker χ = P := by
+    (P : Ideal B) [P.IsPrime] : ∃ χ : B →ₐ[K] K, RingHom.ker (χ : B →+* K) = P := by
   have hsurj : Function.Surjective (algebraMap K (B ⧸ P)) := by
     intro x
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -196,7 +196,7 @@ public theorem IndEtale.exists_algHom_ker_eq [IsSepClosed K] (hB : IndEtale K B)
   let ψ : K ≃ₐ[K] B ⧸ P := AlgEquiv.ofBijective (Algebra.ofId K (B ⧸ P)) ⟨hinj, hsurj⟩
   refine ⟨(ψ.symm : B ⧸ P →ₐ[K] K).comp (Ideal.Quotient.mkₐ K P), ?_⟩
   ext b
-  simp only [RingHom.mem_ker, AlgHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.mem_ker, RingHom.coe_coe, AlgHom.coe_comp, Function.comp_apply]
   rw [show ((ψ.symm : B ⧸ P →ₐ[K] K) (Ideal.Quotient.mkₐ K P b) = 0) ↔
       Ideal.Quotient.mkₐ K P b = 0 from by
     exact ⟨fun h => by simpa using congrArg ψ h, fun h => by simp [h]⟩]

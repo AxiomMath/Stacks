@@ -126,7 +126,7 @@ public theorem idealMapPow_le {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) (f : R →+* S) (h : I.map f ≤ J) (n : ℕ) :
     I ^ n ≤ (J ^ n).comap f := by
   rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
-  exact pow_le_pow_left' h n
+  exact pow_le_pow_left h n
 
 /-- The compatible family `Â_I → S ⧸ J ^ n` out of which the map of adic completions induced
 by a homomorphism carrying `I` into `J` is assembled. -/
@@ -251,9 +251,10 @@ public theorem finiteType_quotient_adicCompletion {R S : Type*} [CommRing R] [Co
   let p : AdicCompletion I S →ₐ[R] S ⧸ I :=
     (AdicCompletion.evalOneₐ I).restrictScalars R
   have hp : Function.Surjective p := AdicCompletion.evalOneₐ_surjective I
-  have hker : RingHom.ker p.toRingHom =
-      I.map (algebraMap S (AdicCompletion I S)) :=
-    AdicCompletion.ker_evalOneₐ_eq_map I hI
+  have hker : RingHom.ker (p : AdicCompletion I S →+* S ⧸ I) =
+      I.map (algebraMap S (AdicCompletion I S)) := by
+    rw [← AlgHom.toRingHom_eq_coe]
+    exact AdicCompletion.ker_evalOneₐ_eq_map I hI
   let e : (AdicCompletion I S ⧸ I.map (algebraMap S (AdicCompletion I S))) ≃ₐ[R]
       (S ⧸ I) :=
     (Ideal.quotientEquivAlgOfEq R hker.symm).trans

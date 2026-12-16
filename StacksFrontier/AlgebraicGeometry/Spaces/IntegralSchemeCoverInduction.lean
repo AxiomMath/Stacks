@@ -225,7 +225,7 @@ theorem existsIntegralSurjectiveSchemeCover_of_openSubspace_cover
       exact Set.mem_iUnion.2 ⟨⟨false⟩, w, hw⟩
   have hY'rep : Y'.IsRepresentable := by
     refine isRepresentable_of_isOpenImmersion_cover B S hS hY'.isSheaf
-      (ι := ULift.{u} Bool) ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff)
+      (ι := ULift.{u} Bool) ((Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff)
       (μ := max ((BigFppfOver.toScheme B S hS).obj Zc).size
         ((BigFppfOver.toScheme B S hS).obj (pullback ν j).reprX).size)
       (max_lt Zc.left.property (pullback ν j).reprX.left.property)

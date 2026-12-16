@@ -50,7 +50,7 @@ theorem mk_le_max_of_finiteType {R A : Type u} [CommRing R] [CommRing A] (f : R 
   let := f.toAlgebra
   obtain ⟨ι, _, g, hg⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial'.1 hf
   refine (mk_le_of_surjective hg).trans (MvPolynomial.cardinalMk_le_max.trans ?_)
-  exact max_le (max_le (le_max_left _ _) ((lt_aleph0_of_finite ι).le.trans (le_max_right _ _)))
+  exact max_le (max_le (le_max_left _ _) ((mk_lt_aleph0 ι).le.trans (le_max_right _ _)))
     (le_max_right _ _)
 
 /-- **An algebra sheaf of finite presentation satisfies the size condition of the bounded

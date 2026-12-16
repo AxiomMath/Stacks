@@ -56,7 +56,7 @@ theorem completionObject_residue (x : R) :
 private theorem map_pow_le_pow_of_map_le {S D : Type u} [CommRing S] [CommRing D] {I : Ideal S}
     {J : Ideal D} {f : S →+* D} (h : I.map f ≤ J) (n : ℕ) : (I ^ n).map f ≤ J ^ n := by
   rw [Ideal.map_pow]
-  exact pow_le_pow_left' h n
+  exact pow_le_pow_left h n
 
 /-- An algebra map out of `R` sending the kernel of `q` into an ideal for which the target is
 adically complete extends to the completion. -/
@@ -67,7 +67,7 @@ noncomputable def extendToCompletion {D : Type u} [CommRing D] [Algebra Λ D]
   let I := RingHom.ker q.toRingHom
   have hpow (n : ℕ) : (I ^ n).map f.toRingHom ≤ J ^ n := by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' hIJ n
+    exact pow_le_pow_left hIJ n
   let fbar : (n : ℕ) → AdicCompletion I R →ₐ[Λ] D ⧸ J ^ n := fun n =>
     (Ideal.quotientMapₐ (J ^ n) f (Ideal.map_le_iff_le_comap.mp (hpow n))).comp
       ((AdicCompletion.evalₐ I n).restrictScalars Λ)

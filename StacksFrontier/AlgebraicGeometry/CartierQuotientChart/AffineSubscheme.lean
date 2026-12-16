@@ -44,11 +44,6 @@ namespace Stacks.CartierQuotientChart
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- The inverse of `AlgebraicGeometry.Scheme.topIso` followed by the inclusion of `⊤` is the
-identity. -/
-private theorem topIso_inv_comp_top_ι : (Scheme.topIso X).inv ≫ (⊤ : X.Opens).ι = 𝟙 X :=
-  Iso.inv_hom_id _
-
 /-- The identity of `I.subscheme` has the same range as the inclusion of the preimage of `⊤`
 under the closed immersion `I.subschemeι`. -/
 theorem range_id_subscheme :
@@ -66,7 +61,7 @@ def topChart : pullback I.subschemeι (⊤ : X.Opens).ι ≅ I.subscheme :=
 theorem id_subschemeι_comp :
     (I.subschemeι ≫ (Scheme.topIso X).inv) ≫ (⊤ : X.Opens).ι =
       (𝟙 I.subscheme) ≫ I.subschemeι := by
-  rw [Category.assoc, topIso_inv_comp_top_ι, Category.comp_id, Category.id_comp]
+  rw [Category.assoc, Scheme.toIso_inv_ι, Category.comp_id, Category.id_comp]
 
 /-- Composing `topChart` with the closed immersion `I.subschemeι`, read into `⊤` through
 `AlgebraicGeometry.Scheme.topIso`, gives the second projection of the fibre product. -/
@@ -81,7 +76,7 @@ the open `⊤` with it. -/
 theorem topIso_inv_isoSpec_hom [IsAffine X] :
     (Scheme.topIso X).inv ≫ (isAffineOpen_top X).isoSpec.hom = X.isoSpec.hom := by
   rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.Scheme.Opens.toSpecΓ_top,
-    Scheme.isoSpec_hom, ← Category.assoc, topIso_inv_comp_top_ι, Category.id_comp]
+    Scheme.isoSpec_hom, ← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
 
 /-- **The closed subscheme of an affine scheme is the spectrum of a quotient of its global
 functions.** -/

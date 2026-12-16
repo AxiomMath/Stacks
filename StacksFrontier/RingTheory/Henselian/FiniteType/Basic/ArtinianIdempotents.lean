@@ -375,7 +375,7 @@ lemma reduction_of_isolating_idem
     intro q' _ _ hne
     -- P'' := comap of q' along δ : R' ⊗ A → A.  It is prime, lies over P, comaps to q'.
     set P'' : Ideal (TensorProduct R R' A) := Ideal.comap δ.toRingHom q' with hP''def
-    have hP''prime : P''.IsPrime := Ideal.comap_isPrime δ.toRingHom q'
+    have hP''prime : P''.IsPrime := Ideal.comap_isPrime q' δ.toRingHom
     -- δ ∘ includeRight = id_A  (δ (1 ⊗ a) = a).
     have hδι : ∀ a : A, δ (Algebra.TensorProduct.includeRight a) = a := by
       intro a

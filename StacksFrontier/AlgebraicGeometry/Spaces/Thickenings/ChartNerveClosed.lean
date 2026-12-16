@@ -57,8 +57,7 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {f : A ⟶ B
       have : (RingHom.quotientKerEquivOfSurjective hg).symm (g.hom a) =
           Ideal.Quotient.mk (RingHom.ker g.hom) a :=
         (RingEquiv.symm_apply_eq _).2 rfl
-      simp only [ψ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, this,
-        Ideal.Quotient.lift_mk]
+      simp only [ψ, RingHom.comp_apply, RingEquiv.coe_toRingHom, this, Ideal.Quotient.lift_mk]
     let φ : P ⟶ of (B ⧸ J) := H.desc (ofHom (Ideal.Quotient.mk J)) (ofHom ψ) (by
       ext a; exact (hψ a).symm)
     intro x hx

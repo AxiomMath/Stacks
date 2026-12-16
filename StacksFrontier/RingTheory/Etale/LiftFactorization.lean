@@ -483,7 +483,7 @@ private theorem nonempty_adicCompletion_equiv_padicInt {R : Type*} [CommRing R]
     ext x
     apply (e m).injective
     have hc := RingHom.congr_fun (he h) ((e n).symm (AdicCompletion.evalₐ I n x))
-    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply] at hc
+    simp only [RingHom.comp_apply, RingHom.coe_coe, RingEquiv.apply_symm_apply] at hc
     simpa [f] using hc.symm.trans (AdicCompletion.factorPow_evalₐ I h x)
   let F : AdicCompletion I R →+* ℤ_[p] := PadicInt.lift hf
   let g : (n : ℕ) → ℤ_[p] →+* R ⧸ I ^ n := fun n => (e n : _ →+* _).comp (PadicInt.toZModPow n)

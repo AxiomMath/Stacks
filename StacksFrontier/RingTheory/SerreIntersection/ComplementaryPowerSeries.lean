@@ -93,7 +93,7 @@ theorem splitCoeff_rename_inl_mul (r : MvPowerSeries σ K) (g : MvPowerSeries (�
     · rw [Finset.mem_antidiagonal]
       ext x
       have := congrArg (fun f => f (Sum.inl x)) hq
-      simp only [Finsupp.add_apply, Finsupp.sumElim_inl] at this
+      simp only [add_apply, Finsupp.sumElim_inl] at this
       rw [← this, ← hc]
       simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
     · have hq1 : q.1 = Finsupp.sumElim c 0 := by
@@ -102,7 +102,7 @@ theorem splitCoeff_rename_inl_mul (r : MvPowerSeries σ K) (g : MvPowerSeries (�
       ext (x | y)
       · simp [i]
       · have := congrArg (fun f => f (Sum.inr y)) hq
-        simp only [Finsupp.add_apply, Finsupp.sumElim_inr, hq1] at this
+        simp only [add_apply, Finsupp.sumElim_inr, hq1] at this
         simpa [i] using this.symm
 
 /-- The splitting of coefficients is a bijection onto power series in the variables of `τ` with
@@ -148,7 +148,8 @@ theorem flat_rename_inl [IsNoetherianRing (MvPowerSeries σ K)] (m : ℕ) :
 /-- **The kernel of killing the variables of `σ`** in `K[[σ ⊕ τ]]` is the ideal they generate,
 for `σ` finite. -/
 theorem ker_killCompl_inr [Finite σ] :
-    RingHom.ker (killCompl (R := K) (Function.Embedding.inr : τ ↪ σ ⊕ τ)) =
+    RingHom.ker (killCompl (R := K) (Function.Embedding.inr : τ ↪ σ ⊕ τ) :
+        MvPowerSeries (σ ⊕ τ) K →+* MvPowerSeries τ K) =
       Ideal.span (Set.range fun i : σ => (X (Sum.inl i) : MvPowerSeries (σ ⊕ τ) K)) := by
   classical
   have := Fintype.ofFinite σ
@@ -158,7 +159,7 @@ theorem ker_killCompl_inr [Finite σ] :
     simp [Set.range_comp']
   apply le_antisymm
   · intro g hg
-    rw [RingHom.mem_ker] at hg
+    rw [RingHom.mem_ker, RingHom.coe_coe] at hg
     rw [hset]
     refine Stacks.MvPowerSeries.RegularParameters.QuotInitVars.mem_span_X_image_of_coeff_eq_zero
       _ _ fun e he => ?_

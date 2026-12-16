@@ -16,9 +16,6 @@ localization at the prime, is invariant under such a square.
 
 ## Main results
 
-* `Stacks.DiscreteValuationRing.EppLevelInduction.map_le_pow_iff_of_ringEquiv_square`: the
-  inequality `map (algebraMap R S) p ≤ P ^ n` between powers of ideals is invariant under the
-  square.
 * `Stacks.DiscreteValuationRing.EppLevelInduction.map_eq_comap_symm`, `isPrime_map`,
   `map_primeCompl`, `under_map`, `quotient_length_eq`: transports of `Ideal.map`, of primality, of
   the prime complement, of `Ideal.under` and of the length of a quotient along ring isomorphisms.
@@ -35,23 +32,6 @@ localization at the prime, is invariant under such a square.
 @[expose] public section
 
 namespace Stacks.DiscreteValuationRing.EppLevelInduction
-
-/-- **The inequality `map (algebraMap R S) p ≤ P ^ n` is invariant under a square of ring
-isomorphisms.** If `e : R ≃+* R'` and `e' : S ≃+* S'` commute with the structure maps, then
-`Ideal.map (algebraMap R S) p ≤ P ^ n` holds if and only if it holds for the images of `p` and `P`
-under `e` and `e'`. -/
-theorem map_le_pow_iff_of_ringEquiv_square
-    {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
-    [Algebra R S] [Algebra R' S']
-    (e : R ≃+* R') (e' : S ≃+* S')
-    (hsq : ∀ x : R, algebraMap R' S' (e x) = e' (algebraMap R S x))
-    (p : Ideal R) (P : Ideal S) (n : ℕ) :
-    Ideal.map (algebraMap R' S') (p.map (e : R →+* R')) ≤ (P.map (e' : S →+* S')) ^ n
-      ↔ Ideal.map (algebraMap R S) p ≤ P ^ n := by
-  have hcomp : (algebraMap R' S').comp (e : R →+* R') = (e' : S →+* S').comp (algebraMap R S) :=
-    RingHom.ext hsq
-  rw [Ideal.map_map, hcomp, ← Ideal.map_map, ← Ideal.map_pow]
-  exact e'.idealComapOrderIso.symm.le_iff_le
 
 /-! ### The square for `Ideal.ramificationIdx` -/
 

@@ -64,10 +64,10 @@ gives Stacks 0DG0 there).
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
--- The slice-category smallness instances `CategoryTheory.small_over` and
--- `CategoryTheory.locallySmall_over` send the searches for the sheaf pullback's left Kan
--- extensions here into a typeclass timeout, so they are switched off in this file.
-attribute [-instance] CategoryTheory.small_over CategoryTheory.locallySmall_over
+-- The slice-category smallness instance `CategoryTheory.small_over` sends the searches for the
+-- sheaf pullback's left Kan extensions here into a typeclass timeout, so it is switched off in
+-- this file.
+attribute [-instance] CategoryTheory.small_over
 
 universe u v w
 

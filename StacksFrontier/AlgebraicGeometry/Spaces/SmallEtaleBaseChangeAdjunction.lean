@@ -378,27 +378,32 @@ theorem etaleModulePullback_eq_pushforward :
 
 /-- The structure map of base change is adjunct to the identity, on the counit side. -/
 theorem smallBaseChangeSharp_counit :
-    Functor.whiskerRight
-        (NatTrans.op (smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).counit)
-        (smallEtaleRingSheaf B S hS Y.obj Y.property).obj =
-      (smallBaseChangeSharp B S hS f hrep).hom ≫
-        (smallBaseChange B S hS f hrep).op.whiskerLeft
-          (etaleRestrictionSharp B S hS f hf).hom := by
-  ext U : 2
-  exact congrArg (bigFppfGammaMap B S hS)
-    (smallEtalePostcompBaseChangeAdjunction_counit_left B S hS f hf hrep U.unop)
+    haveI := Functor.isContinuous_comp (smallBaseChange B S hS f hrep)
+      (smallEtalePostcomp B S hS f hf) (SmallEtale.topology B S hS Y.obj)
+      (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Y.obj)
+    SheafOfModules.pushforwardIdHom (smallEtaleRingSheaf B S hS Y.obj Y.property) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).counit _ _ _).app
+          (smallEtaleRingSheaf B S hS Y.obj Y.property) =
+      SheafOfModules.pushforwardCompHom (smallBaseChangeSharp B S hS f hrep)
+        (etaleRestrictionSharp B S hS f hf) := by
+  ext U : 3
+  exact (Category.id_comp _).trans (congrArg (bigFppfGammaMap B S hS)
+    (smallEtalePostcompBaseChangeAdjunction_counit_left B S hS f hf hrep U.unop))
 
 /-- The structure map of base change is adjunct to the identity, on the unit side. -/
 theorem smallBaseChangeSharp_unit :
-    (etaleRestrictionSharp B S hS f hf).hom ≫
-        (smallEtalePostcomp B S hS f hf).op.whiskerLeft
-          (smallBaseChangeSharp B S hS f hrep).hom ≫
-        Functor.whiskerRight
-          (NatTrans.op (smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit)
-          (smallEtaleRingSheaf B S hS X.obj X.property).obj =
-      𝟙 (smallEtaleRingSheaf B S hS X.obj X.property).obj := by
-  ext U : 2
-  refine (Category.id_comp _).trans ?_
+    haveI := Functor.isContinuous_comp (smallEtalePostcomp B S hS f hf)
+      (smallBaseChange B S hS f hrep) (SmallEtale.topology B S hS X.obj)
+      (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)
+    SheafOfModules.pushforwardCompHom (etaleRestrictionSharp B S hS f hf)
+        (smallBaseChangeSharp B S hS f hrep) ≫
+        (Functor.sheafPushforwardContinuousNatTrans
+          (smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit _ _ _).app
+          (smallEtaleRingSheaf B S hS X.obj X.property) =
+      SheafOfModules.pushforwardIdHom (smallEtaleRingSheaf B S hS X.obj X.property) := by
+  ext U : 3
+  refine (Category.assoc _ _ _).trans ((Category.id_comp _).trans ?_)
   refine Eq.trans ?_ (bigFppfGammaMap_id B S hS _)
   refine Eq.trans (bigFppfGammaMap_comp B S hS
     (((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app U.unop).hom.left)
@@ -419,8 +424,7 @@ noncomputable def etaleModulePullbackSmallBaseChangeAdjunction :
   SheafOfModules.pushforwardPushforwardAdj
     (smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep)
     (etaleRestrictionSharp B S hS f hf) (smallBaseChangeSharp B S hS f hrep)
-    (smallBaseChangeSharp_counit B S hS f hf hrep)
-    (smallBaseChangeSharp_unit B S hS f hf hrep)
+    (smallBaseChangeSharp_counit B S hS f hf hrep) (smallBaseChangeSharp_unit B S hS f hf hrep)
 
 /-- **The direct image of modules along an étale representable morphism of algebraic spaces is
 restriction of sections along base change of étale charts.**

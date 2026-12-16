@@ -81,7 +81,7 @@ public theorem moduleFinite_restrictScalars_of_ringEquiv
       map_add' := fun _ _ => rfl
       map_smul' := fun r m => by
         change r • m = (φ.toRingHom (φ.symm r)) • m
-        rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply] }
+        rw [RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply] }
     Function.surjective_id
 
 /-- `ℤ`-modules are the same thing as `ULift ℤ`-modules, by restriction of scalars along

@@ -230,14 +230,14 @@ theorem isKoszulRegularImmersion_of_stalk_isWeaklyRegular {Z S : Scheme.{u}}
   · have hmap := (Koszul.isWeaklyRegular_ringEquiv e (List.ofFn g)).mp hgw
     rwa [List.map_ofFn, show (⇑e ∘ g) = fun k => e (g k) from rfl] at hmap
   · have hkercomap : RingHom.ker (i.stalkMap z).hom
-        = Ideal.comap e (RingHom.ker (i.liftCoborder.stalkMap z).hom) := by
+        = Ideal.comap e.toRingHom (RingHom.ker (i.liftCoborder.stalkMap z).hom) := by
       ext c
-      simp only [RingHom.mem_ker, Ideal.mem_comap]
+      simp only [RingHom.mem_ker, Ideal.mem_comap, RingEquiv.coe_toRingHom]
       rw [hcomp c]
-    have hrange : (Set.range fun k => e (g k)) = e '' Set.range g :=
+    have hrange : (Set.range fun k => e (g k)) = e.toRingHom '' Set.range g :=
       Set.range_comp (⇑e) g
     rw [hrange, ← Ideal.map_span, hgspan, hkercomap,
-      Ideal.map_comap_of_surjective _ e.surjective]
+      Ideal.map_comap_of_surjective e.toRingHom e.surjective]
 
 end Immersion
 

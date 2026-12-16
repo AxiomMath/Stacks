@@ -233,7 +233,7 @@ private theorem flat_of_equiv {R S M N : Type*} [CommRing R] [CommRing S]
 private theorem flat_quotient_iff_of_equiv {R S M N : Type*} [CommRing R] [CommRing S]
     [AddCommGroup M] [AddCommGroup N] [Module R M] [Module S N]
     (e : R ≃+* S) (f : M ≃+ N) (hf : ∀ r x, f (r • x) = e r • f x)
-    (I : Ideal R) (J : Ideal S) (hIJ : J = I.map e) :
+    (I : Ideal R) (J : Ideal S) (hIJ : J = I.map (e : R →+* S)) :
     Module.Flat (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)) ↔
       Module.Flat (S ⧸ J) (N ⧸ J • (⊤ : Submodule S N)) := by
   have := RingHomInvPair.of_ringEquiv e
@@ -246,11 +246,11 @@ private theorem flat_quotient_iff_of_equiv {R S M N : Type*} [CommRing R] [CommR
     apply le_antisymm
     · rw [Submodule.map_le_iff_le_comap]
       refine Submodule.smul_le.2 fun r hr x _ => ?_
-      change f (r • x) ∈ I.map e • (⊤ : Submodule S N)
+      change f (r • x) ∈ I.map (e : R →+* S) • (⊤ : Submodule S N)
       rw [hf]
-      exact Submodule.smul_mem_smul (Ideal.mem_map_of_mem e hr) Submodule.mem_top
+      exact Submodule.smul_mem_smul (Ideal.mem_map_of_mem (e : R →+* S) hr) Submodule.mem_top
     · refine Submodule.smul_le.2 fun s hs y _ => ?_
-      obtain ⟨r, hr, rfl⟩ := (Ideal.mem_map_iff_of_surjective e e.surjective).mp hs
+      obtain ⟨r, hr, rfl⟩ := (Ideal.mem_map_of_equiv e s).mp hs
       refine Submodule.mem_map.2 ⟨r • f.symm y,
         Submodule.smul_mem_smul hr Submodule.mem_top, ?_⟩
       exact (hf _ _).trans (by rw [f.apply_symm_apply])
@@ -288,7 +288,7 @@ private theorem flat_quotient_pow_of_isZero_tor
   let N := ULift.{u} M
   let e : R ≃+* S := ULift.ringEquiv.symm
   let f : M ≃+ N := (ULift.moduleEquiv : N ≃ₗ[R] M).symm.toAddEquiv
-  let J : Ideal S := I.map e
+  let J : Ideal S := I.map (e : R →+* S)
   have hf : ∀ r x, f (r • x) = e r • f x := fun _ _ => rfl
   have hflat' := (flat_quotient_iff_of_equiv e f hf I J rfl).mp hflat
   let er := Ideal.quotientEquiv I J e rfl
@@ -322,7 +322,7 @@ private theorem flat_quotient_pow_of_isZero_tor
       infer_instance
     | succ n => exact flat_quotient_pow J hflat' ht' (n + 1) (Nat.succ_pos n)
   exact (flat_quotient_iff_of_equiv e f hf (I ^ n) (J ^ n)
-    (Ideal.map_pow e I n).symm).mpr hpow
+    (Ideal.map_pow (e : R →+* S) I n).symm).mpr hpow
 
 private abbrev liftedEval {R : Type u} [CommRing R] (I : Ideal R) (n : ℕ) :
     ULift.{v} (AdicCompletion I R) →+* R ⧸ I ^ n :=
@@ -332,25 +332,14 @@ private theorem ker_liftedEval {R : Type u} [CommRing R] (I : Ideal R)
     (hI : I.FG) (n : ℕ) :
     RingHom.ker (liftedEval.{u, v} I n) =
       (I.map (algebraMap R (ULift.{v} (AdicCompletion I R)))) ^ n := by
-  change (RingHom.ker (AdicCompletion.evalₐ I n).toRingHom).comap
-    ULift.ringEquiv.toRingHom = _
-  rw [AdicCompletion.ker_evalₐ I hI n]
-  calc
-    _ = ((I.map (algebraMap R (AdicCompletion I R))) ^ n).map
-        (ULift.ringEquiv.symm : AdicCompletion I R ≃+* ULift.{v} (AdicCompletion I R)) :=
-      (Ideal.map_symm _).symm
-    _ = _ := by
-      have hc : (ULift.ringEquiv :
-          ULift.{v} (AdicCompletion I R) ≃+* AdicCompletion I R).symm.toRingHom.comp
-          (algebraMap R (AdicCompletion I R)) =
-          algebraMap R (ULift.{v} (AdicCompletion I R)) := by
-        ext r
-        rfl
-      rw [Ideal.map_pow]
-      change ((I.map (algebraMap R (AdicCompletion I R))).map
-        (ULift.ringEquiv : ULift.{v} (AdicCompletion I R) ≃+*
-          AdicCompletion I R).symm.toRingHom) ^ n = _
-      rw [Ideal.map_map, hc]
+  let e : ULift.{v} (AdicCompletion I R) ≃+* AdicCompletion I R := ULift.ringEquiv
+  have hc : (e.symm : AdicCompletion I R →+* ULift.{v} (AdicCompletion I R)).comp
+      (algebraMap R (AdicCompletion I R)) = algebraMap R (ULift.{v} (AdicCompletion I R)) := by
+    ext r
+    rfl
+  change (RingHom.ker (AdicCompletion.evalₐ I n : AdicCompletion I R →+* R ⧸ I ^ n)).comap
+    (e : ULift.{v} (AdicCompletion I R) →+* AdicCompletion I R) = _
+  rw [AdicCompletion.ker_evalₐ I hI n, ← Ideal.map_symm, Ideal.map_pow, Ideal.map_map, hc]
 
 private abbrev quotientModule {R : Type u} [CommRing R] (I : Ideal R)
     (M : Type v) [AddCommGroup M] [Module R M] (n : ℕ) :

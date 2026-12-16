@@ -58,7 +58,7 @@ private theorem reductionMap_bijective_of_surjective_of_ker_le
     {R : Type uR} {A : Type uA} {B : Type uB}
     [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (hker : RingHom.ker f ≤ nilradical A) :
+    (hker : RingHom.ker (f : A →+* B) ≤ nilradical A) :
     Function.Bijective (reductionMap f) := by
   constructor
   · rw [injective_iff_map_eq_zero]
@@ -66,7 +66,7 @@ private theorem reductionMap_bijective_of_surjective_of_ker_le
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     rw [reductionMap_mk, Ideal.Quotient.eq_zero_iff_mem, mem_nilradical] at hx
     obtain ⟨n, hn⟩ := hx
-    have : x ^ n ∈ RingHom.ker f := by simpa [RingHom.mem_ker] using hn
+    have : x ^ n ∈ RingHom.ker (f : A →+* B) := by simpa [RingHom.mem_ker] using hn
     obtain ⟨m, hm⟩ := mem_nilradical.mp (hker this)
     rw [Ideal.Quotient.eq_zero_iff_mem, mem_nilradical]
     exact ⟨n * m, by rw [pow_mul, hm]⟩
@@ -80,12 +80,11 @@ private theorem ker_rTensor_mk_nilradical_le
     {R : Type uR} {A : Type uA} {C : Type uC}
     [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C] :
     RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R (nilradical A))
-      (AlgHom.id R C)) ≤ nilradical (A ⊗[R] C) := by
+      (AlgHom.id R C) : A ⊗[R] C →+* (A ⧸ nilradical A) ⊗[R] C) ≤ nilradical (A ⊗[R] C) := by
   rw [Algebra.TensorProduct.rTensor_ker _ (Ideal.Quotient.mkₐ_surjective R _),
-    Ideal.map_le_iff_le_comap]
+    Ideal.Quotient.mkₐ_ker, Ideal.map_le_iff_le_comap]
   intro x hx
   rw [Ideal.mem_comap, mem_nilradical]
-  rw [RingHom.mem_ker, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem] at hx
   exact (mem_nilradical.mp hx).map _
 
 open _root_.ReducedTensorTower in

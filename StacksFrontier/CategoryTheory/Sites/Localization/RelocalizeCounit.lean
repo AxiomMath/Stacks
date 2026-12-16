@@ -85,13 +85,6 @@ section Congr
 
 variable {D : Type*} [Category D]
 
-/-- Congruence in the first factor of a composite, with the second factor an argument rather than
-part of a `congrArg` motive: a step of a long computation can then be applied with the surrounding
-factors left to unification. -/
-private theorem compRightOfEq {W X Y : D} {g g' : W ⟶ X} (e : g = g') (h : X ⟶ Y) :
-    g ≫ h = g' ≫ h :=
-  congrArg (fun z => z ≫ h) e
-
 /-- Congruence in the second factor of a composite, with the first factor an argument. -/
 private theorem compLeftOfEq {W X Y : D} (g : W ⟶ X) {h h' : X ⟶ Y} (e : h = h') :
     g ≫ h = g ≫ h' :=
@@ -186,11 +179,11 @@ theorem shriek_unitIso_inv_app (T : Sheaf (J.over U) (Type v)) :
   refine Eq.trans ((sheafFunctorToOverForgetIso (U := U) J).hom.naturality
     ((sheafEquivalence (U := U) J).unitIso.inv.app T)).symm ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
-  refine compRightOfEq ?_ _
+  refine eq_whisker ?_ _
   refine Eq.trans ?_ (compLeftOfEq _ (inverseCompShriekIso_hom_app J
     ((sheafFunctorToOver (U := U) J).obj T))).symm
   refine Eq.trans ?_ (Category.assoc _ _ _)
-  refine Eq.trans ?_ (compRightOfEq
+  refine Eq.trans ?_ (eq_whisker
     ((sheafFunctorToOverForgetIso (U := U) J).hom_inv_id_app _).symm _)
   refine Eq.trans ?_ (Category.id_comp _).symm
   exact (congrArg (Over.forget ((presheafToSheaf J (Type v)).obj (yoneda.obj U))).map
@@ -243,15 +236,15 @@ theorem counit_comp_eq_leftAdjointIso_inv_app_comp (A : Sheaf J (Type v)) :
         (((Over.map f).sheafAdjunctionContinuous (Type v) (J.over V) (J.over U)).comp
           ((Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J)).counit.app A := by
     refine Eq.trans (Eq.trans (Category.id_comp _).symm
-      (compRightOfEq (CategoryTheory.Functor.map_id _ _).symm _)) ?_
+      (eq_whisker (CategoryTheory.Functor.map_id _ _).symm _)) ?_
     refine Eq.trans (leftAdjointIso_hom_app_comp_map_comp_counit J f (Type v)
       (T := (J.overPullback (Type v) V).obj A) (Z := A) (𝟙 _)) ?_
     refine compLeftOfEq _ ?_
-    exact Eq.trans (compRightOfEq (CategoryTheory.Functor.map_id _ _) _) (Category.id_comp _)
+    exact Eq.trans (eq_whisker (CategoryTheory.Functor.map_id _ _) _) (Category.id_comp _)
   refine Eq.trans ?_ (compLeftOfEq _ h2).symm
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine Eq.trans (Category.id_comp _).symm ?_
-  exact compRightOfEq ((leftAdjointIso J f (Type v)).inv_hom_id_app _).symm _
+  exact eq_whisker ((leftAdjointIso J f (Type v)).inv_hom_id_app _).symm _
 
 /-! ### Reading the chain defining Stacks 04IL (2) through `Over.forget` -/
 
@@ -289,7 +282,7 @@ private theorem comp_sheafFunctorToOverForgetIso_hom (P : (Over U)ᵒᵖ ⥤ Typ
     ((Over.forget U).sheafPullback (Type v) (J.over U) J).map
       ((sheafificationAdjunction (J.over U) (Type v)).counit.app _)) = _
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq ((sheafifyNatIso (U := U) J).inv.naturality _) _) ?_
+  refine Eq.trans (eq_whisker ((sheafifyNatIso (U := U) J).inv.naturality _) _) ?_
   refine Eq.trans (Category.assoc _ _ _) (Eq.trans (compLeftOfEq _ ?_) (Category.comp_id _))
   refine Eq.trans (CategoryTheory.Functor.map_comp
     ((Over.forget U).sheafPullback (Type v) (J.over U) J) _ _).symm ?_
@@ -311,7 +304,7 @@ private theorem sheafifyCompFunctorToOverIso_forget :
     ((presheafToSheaf J (Type v)).obj (yoneda.obj U))).mapIso
       ((asIso (sheafifyCompFunctorToOverHom (U := U) J)).app P))).1 ?_).symm
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq (comp_sheafFunctorToOverForgetIso_hom J P) _) ?_
+  refine Eq.trans (eq_whisker (comp_sheafFunctorToOverForgetIso_hom J P) _) ?_
   exact (sheafifyNatIso (U := U) J).inv_hom_id_app P
 
 omit [HasWeakSheafify J (Type v)] [J.WEqualsLocallyBijective (Type v)]
@@ -423,11 +416,11 @@ private theorem relocalizeInner_leftAdjointUniq :
         ((presheafAdjunction (U := V)).comp (sheafificationAdjunction J (Type v)))).hom :=
     Eq.trans (whiskerRightOfEq (presheafRelocalizationForgetIso_eq_canonical f) _)
       (leftAdjointUniq_whiskerRight _ _ (sheafificationAdjunction J (Type v)))
-  refine Eq.trans (compRightOfEq (relocalizeSheafifyIso_inv_whiskerRight f J) _) ?_
-  refine Eq.trans (compLeftOfEq _ (compRightOfEq h2 _)) ?_
+  refine Eq.trans (eq_whisker (relocalizeSheafifyIso_inv_whiskerRight f J) _) ?_
+  refine Eq.trans (compLeftOfEq _ (eq_whisker h2 _)) ?_
   refine Eq.trans (compLeftOfEq _ (compLeftOfEq _ h3)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq (Adjunction.leftAdjointUniq_trans _ _ _) _) ?_
+  refine Eq.trans (eq_whisker (Adjunction.leftAdjointUniq_trans _ _ _) _) ?_
   exact Adjunction.leftAdjointUniq_trans _ _ _
 
 omit [J.WEqualsLocallyBijective (Type v)] [HasWeakSheafify (J.over U) (Type v)]
@@ -471,10 +464,10 @@ private theorem relocalizeInnerIso_forget :
   refine Eq.trans (compLeftOfEq _ (compLeftOfEq _ (Functor.whiskerRight_comp _ _ _))) ?_
   refine Eq.trans (compLeftOfEq _ (compLeftOfEq _
     (Eq.trans (compLeftOfEq _ (mapCompPost_forget_eq_id f J)) (Category.comp_id _)))) ?_
-  refine Eq.trans (compLeftOfEq _ (compRightOfEq hw2 _)) ?_
+  refine Eq.trans (compLeftOfEq _ (eq_whisker hw2 _)) ?_
   refine Eq.trans (compLeftOfEq _ (Category.assoc _ _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq (Functor.whiskerLeft_comp_whiskerRight
+  refine Eq.trans (eq_whisker (Functor.whiskerLeft_comp_whiskerRight
     (relocalizeSheafifyIso f J).inv (sheafFunctorToOverForgetIso (U := U) J).hom).symm _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   exact compLeftOfEq _ (relocalizeInner_leftAdjointUniq f J)
@@ -524,14 +517,14 @@ private theorem counit_whisker_leftAdjointUniq_app (G : Sheaf (J.over V) (Type v
     ((Over.forget V).sheafAdjunctionContinuous (Type v) (J.over V) J)).hom.naturality
       ((sheafificationAdjunction (J.over V) (Type v)).counit.app G)).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq (CategoryTheory.Functor.map_comp
+  refine Eq.trans (eq_whisker (CategoryTheory.Functor.map_comp
     ((Over.map f).sheafPullback (Type v) (J.over V) (J.over U) ⋙
       (Over.forget U).sheafPullback (Type v) (J.over U) J) _ _).symm _) ?_
-  refine Eq.trans (compRightOfEq (congrArg
+  refine Eq.trans (eq_whisker (congrArg
     ((Over.map f).sheafPullback (Type v) (J.over V) (J.over U) ⋙
       (Over.forget U).sheafPullback (Type v) (J.over U) J).map
     ((asIso (sheafificationAdjunction (J.over V) (Type v)).counit).inv_hom_id_app G)) _) ?_
-  exact Eq.trans (compRightOfEq (CategoryTheory.Functor.map_id _ _) _) (Category.id_comp _)
+  exact Eq.trans (eq_whisker (CategoryTheory.Functor.map_id _ _) _) (Category.id_comp _)
 
 omit [J.WEqualsLocallyBijective (Type v)] [HasWeakSheafify (J.over U) (Type v)] in
 /-- Stacks 03CD at `V`, inverted, turns the comparison of Stacks 04IL (2) into Stacks 03EH's. -/
@@ -598,7 +591,7 @@ private theorem shriek_counit_whisker :
         Functor.whiskerRight (sheafificationAdjunction (J.over V) (Type v)).counit
           ((Over.forget V).sheafPullback (Type v) (J.over V) J) := by
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    refine compRightOfEq ?_ _
+    refine eq_whisker ?_ _
     exact Eq.trans (Functor.whiskerLeft_comp _ _ _).symm
       (whiskerLeftOfEq _ (leftAdjointUniq_comp_sheafifyNatIso_inv f J))
   refine Eq.trans (compLeftOfEq _ hbracket) ?_
@@ -637,14 +630,14 @@ private theorem shriekCompSheafFunctorToOverIso_forget :
             ((presheafAdjunction (U := V)).comp (sheafificationAdjunction J (Type v)))).hom :=
     Eq.trans (whiskerLeftOfEq _ (relocalizeInnerIso_forget f J))
       (Functor.whiskerLeft_comp _ _ _)
-  refine Eq.trans (compRightOfEq (Functor.whiskerRight_comp _ _ _) _) ?_
-  refine Eq.trans (compRightOfEq (compLeftOfEq _ (Functor.whiskerRight_comp _ _ _)) _) ?_
-  refine Eq.trans (compRightOfEq
-    (Eq.trans (compRightOfEq hid _) (Category.id_comp _)) _) ?_
-  refine Eq.trans (compRightOfEq (compLeftOfEq _ hwB) _) ?_
-  refine Eq.trans (compRightOfEq (Category.assoc _ _ _).symm _) ?_
+  refine Eq.trans (eq_whisker (Functor.whiskerRight_comp _ _ _) _) ?_
+  refine Eq.trans (eq_whisker (compLeftOfEq _ (Functor.whiskerRight_comp _ _ _)) _) ?_
+  refine Eq.trans (eq_whisker
+    (Eq.trans (eq_whisker hid _) (Category.id_comp _)) _) ?_
+  refine Eq.trans (eq_whisker (compLeftOfEq _ hwB) _) ?_
+  refine Eq.trans (eq_whisker (Category.assoc _ _ _).symm _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  refine Eq.trans (compRightOfEq (Functor.whiskerLeft_comp_whiskerRight
+  refine Eq.trans (eq_whisker (Functor.whiskerLeft_comp_whiskerRight
     (Functor.whiskerRight (asIso (sheafificationAdjunction (J.over V) (Type v)).counit).inv
       ((Over.map f).sheafPullback (Type v) (J.over V) (J.over U)))
     (sheafFunctorToOverForgetIso (U := U) J).hom).symm _) ?_
@@ -685,11 +678,11 @@ theorem forgetIso_inv_app_comp_left_shriekCompSheafFunctorToOverIso_hom_app
   refine Eq.trans (compLeftOfEq _ (compLeftOfEq _
     ((sheafFunctorToOverForgetIso (U := V) J).hom_inv_id_app T).symm)) ?_
   refine Eq.trans (compLeftOfEq _ (Category.assoc _ _ _).symm) ?_
-  refine Eq.trans (compLeftOfEq _ (compRightOfEq
+  refine Eq.trans (compLeftOfEq _ (eq_whisker
     (left_shriekCompSheafFunctorToOverIso_hom_app_comp f J T) _)) ?_
   refine Eq.trans (compLeftOfEq _ (Category.assoc _ _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq
+  refine Eq.trans (eq_whisker
     ((sheafFunctorToOverForgetIso (U := U) J).inv_hom_id_app _) _) ?_
   exact Category.id_comp _
 
@@ -729,11 +722,11 @@ theorem shriek_inverseCompShriekRelocalizeIso_hom_app_comp
   refine Eq.trans (map_comp_eq_of_eq _ hcomp _) ?_
   refine Eq.trans (compLeftOfEq _ ((inverseCompShriekIso (U := U) J).hom.naturality _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq (shriek_unitIso_hom_app_comp J _) _) ?_
+  refine Eq.trans (eq_whisker (shriek_unitIso_hom_app_comp J _) _) ?_
   refine Eq.trans (compLeftOfEq _
     ((Over.forget ((presheafToSheaf J (Type v)).obj (yoneda.obj U))).map_comp _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq
+  refine Eq.trans (eq_whisker
     (forgetIso_inv_app_comp_left_shriekCompSheafFunctorToOverIso_hom_app f J _) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   exact compLeftOfEq _ (inverseCompShriekIso_hom_app J H).symm
@@ -761,10 +754,10 @@ theorem shriek_relocalizeCounit_comp_counit (A : Sheaf J (Type v)) :
   refine Eq.trans (map_comp_eq_of_eq _ (Adjunction.comp_counit_app _ _ _) _) ?_
   refine Eq.trans (compLeftOfEq _ (counit_comp_eq_leftAdjointIso_inv_app_comp f J A)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq ((leftAdjointIso J f (Type v)).inv.naturality _) _) ?_
+  refine Eq.trans (eq_whisker ((leftAdjointIso J f (Type v)).inv.naturality _) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine compLeftOfEq _ ?_
-  refine Eq.trans (compRightOfEq (shriek_unitIso_inv_app J _) _) ?_
+  refine Eq.trans (eq_whisker (shriek_unitIso_inv_app J _) _) ?_
   exact Category.assoc _ _ _
 
 omit [HasWeakSheafify (J.over U) (Type v)] in
@@ -790,12 +783,12 @@ theorem shriek_map_comp_relocalizeCounit_comp_counit (A : Sheaf J (Type v))
   refine Eq.trans (map_comp_eq_of_eq _ rfl _) ?_
   refine Eq.trans (compLeftOfEq _ (shriek_relocalizeCounit_comp_counit f J A)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq ((leftAdjointIso J f (Type v)).inv.naturality
+  refine Eq.trans (eq_whisker ((leftAdjointIso J f (Type v)).inv.naturality
     ((sheafEquivalence (U := V) J).inverse.map m)) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine compLeftOfEq _ ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq ((inverseCompShriekIso (U := V) J).hom.naturality m) _) ?_
+  refine Eq.trans (eq_whisker ((inverseCompShriekIso (U := V) J).hom.naturality m) _) ?_
   exact Category.assoc _ _ _
 
 omit [HasWeakSheafify (J.over V) (Type v)]
@@ -829,12 +822,12 @@ theorem shriek_mapPullbackCounit_comp_counit (A : Sheaf J (Type v)) :
         ((presheafToSheaf J (Type v)).map (yoneda.map f)) := by
     simp
   refine Eq.trans (map_comp_eq_of_eq _ (Adjunction.comp_counit_app _ _ _) _) ?_
-  refine Eq.trans (compLeftOfEq _ (compRightOfEq (shriek_unitIso_inv_app J _) _)) ?_
+  refine Eq.trans (compLeftOfEq _ (eq_whisker (shriek_unitIso_inv_app J _) _)) ?_
   refine Eq.trans (compLeftOfEq _ (Category.assoc _ _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (compRightOfEq ((inverseCompShriekIso (U := U) J).hom.naturality _) _) ?_
+  refine Eq.trans (eq_whisker ((inverseCompShriekIso (U := U) J).hom.naturality _) _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  exact compLeftOfEq _ (compRightOfEq hpsi _)
+  exact compLeftOfEq _ (eq_whisker hpsi _)
 
 /-- **Stacks 04IL (1) carries the counit of `j_{V!} ⊣ j_V^{-1}` to that of
 `j_{U!} ⊣ j_U^{-1}`.**  The inverse of Stacks 04IL (1) at a restricted sheaf `j_U^{-1}A`, read
@@ -888,7 +881,7 @@ theorem left_inverseImageCompSheafFunctorToOverIso_inv_app_comp_counit
   refine Eq.trans (map_comp_eq_of_eq _ H1 _) ?_
   refine Eq.trans (compLeftOfEq _ (shriek_mapPullbackCounit_comp_counit f J A)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  exact compRightOfEq (shriek_inverseCompShriekRelocalizeIso_hom_app_comp f J _) _
+  exact eq_whisker (shriek_inverseCompShriekRelocalizeIso_hom_app_comp f J _) _
 
 end TwoObjects
 

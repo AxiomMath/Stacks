@@ -48,7 +48,7 @@ universe u r v
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
+attribute [local instance] ModuleCat.hasLimitsOfSize HasDerivedCategory.standard
 
 /-! ### The trace through a decomposition of a functor -/
 

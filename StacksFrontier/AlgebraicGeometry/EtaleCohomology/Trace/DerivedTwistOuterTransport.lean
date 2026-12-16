@@ -150,7 +150,7 @@ public theorem derivedTwistEndo_outerTwistIso
       ν.hom.naturality (g.hom.f n)
     change F₂.map (F₁.map (g.hom.f n) ≫ θ.hom.app (T.obj.X n)) ≫ ν.hom.app (T.obj.X n) =
       ν.hom.app (T.obj.X n) ≫ G₂.map (G₁.map (g.hom.f n) ≫ θ'.hom.app (T.obj.X n))
-    erw [F₂.map_comp, G₂.map_comp, Category.assoc]
+    rw [F₂.map_comp, G₂.map_comp, Category.assoc]
     exact (congrArg (_ ≫ ·) (hν (T.obj.X n))).trans ((Category.assoc _ _ _).symm.trans
       ((congrArg (· ≫ _) hνn).trans (Category.assoc _ _ _)))
   refine DerivedCategory.Plus.ι.map_injective ?_

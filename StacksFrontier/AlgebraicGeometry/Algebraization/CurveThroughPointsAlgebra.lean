@@ -82,10 +82,10 @@ fraction `g a / g b` with `g b` a unit, and such that the contraction of the max
 maximal. Then the residue field of `S` is integral over `k`. -/
 theorem isIntegral_residue {A S : Type*} [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
     [CommRing S] [IsLocalRing S] [Algebra k S] (g : A →ₐ[k] S)
-    (hm : ((maximalIdeal S).comap g).IsMaximal)
+    (hm : ((maximalIdeal S).comap (g : A →+* S)).IsMaximal)
     (hl : ∀ w : S, ∃ a b : A, g b ∉ maximalIdeal S ∧ g b * w = g a) (w : S) :
     IsIntegral k (residue S w) := by
-  set P := (maximalIdeal S).comap g
+  set P := (maximalIdeal S).comap (g : A →+* S)
   let : Field (A ⧸ P) := Ideal.Quotient.field P
   have : Module.Finite k (A ⧸ P) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ P)
   let φ : A ⧸ P →ₐ[k] ResidueField S :=
@@ -471,16 +471,19 @@ theorem exists_prime_specializing
     (ρp : Sp →ₐ[k] K) (ρq : Sq →ₐ[k] K) (ρr : Sr →ₐ[k] K)
     (gp : A →ₐ[k] Sp) (gq : A' →ₐ[k] Sq) (gr : A →ₐ[k] Sr) (gr' : A' →ₐ[k] Sr)
     (hpr : ρp.comp gp = ρr.comp gr) (hqr : ρq.comp gq = ρr.comp gr')
-    (hmp : ((maximalIdeal Sp).comap gp).IsMaximal) (hmq : ((maximalIdeal Sq).comap gq).IsMaximal)
-    (hmr : ((maximalIdeal Sr).comap gr).IsMaximal)
-    (hmr' : ((maximalIdeal Sr).comap gr').IsMaximal)
+    (hmp : ((maximalIdeal Sp).comap (gp : A →+* Sp)).IsMaximal)
+    (hmq : ((maximalIdeal Sq).comap (gq : A' →+* Sq)).IsMaximal)
+    (hmr : ((maximalIdeal Sr).comap (gr : A →+* Sr)).IsMaximal)
+    (hmr' : ((maximalIdeal Sr).comap (gr' : A' →+* Sr)).IsMaximal)
     (hlp : ∀ w : Sp, ∃ a b : A, gp b ∉ maximalIdeal Sp ∧ gp b * w = gp a)
     (hlq : ∀ w : Sq, ∃ a b : A', gq b ∉ maximalIdeal Sq ∧ gq b * w = gq a)
     (hlr : ∀ w : Sr, ∃ a b : A, gr b ∉ maximalIdeal Sr ∧ gr b * w = gr a)
     (hgen : ∀ z : K, ∃ a b : A, ρr (gr b) ≠ 0 ∧ z = ρr (gr a) / ρr (gr b))
     (hdim : 2 ≤ (Cardinal.toENat (Algebra.trdeg k K) : WithBot ℕ∞)) :
-    ∃ Q : Ideal Sr, Q.IsPrime ∧ RingHom.ker ρr ≤ Q ∧ ¬ Q ≤ RingHom.ker ρr ∧
-      Q.comap gr ≤ (maximalIdeal Sp).comap gp ∧ Q.comap gr' ≤ (maximalIdeal Sq).comap gq := by
+    ∃ Q : Ideal Sr, Q.IsPrime ∧ RingHom.ker (ρr : Sr →+* K) ≤ Q ∧
+      ¬ Q ≤ RingHom.ker (ρr : Sr →+* K) ∧
+      Q.comap (gr : A →+* Sr) ≤ (maximalIdeal Sp).comap (gp : A →+* Sp) ∧
+        Q.comap (gr' : A' →+* Sr) ≤ (maximalIdeal Sq).comap (gq : A' →+* Sq) := by
   classical
   have hip := isIntegral_residue gp hmp hlp
   have hiq := isIntegral_residue gq hmq hlq
@@ -662,7 +665,7 @@ theorem exists_prime_specializing
         · exact Or.inl ⟨ea, hea, ya, h, heya⟩
         · exact Or.inr ⟨eb, heb, yb, h, heyb⟩
   refine ⟨Q, hQ, fun w hw => ⟨1, hone, 0, zero_mem _, by
-      rw [RingHom.mem_ker] at hw; simp [hw]⟩, ?_, ?_, ?_⟩
+      rw [RingHom.mem_ker, RingHom.coe_coe] at hw; simp [hw]⟩, ?_, ?_, ?_⟩
   · intro hle
     obtain ⟨x₀, hx₀, hx₀0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h𝔡0
     obtain ⟨w, hw⟩ := hRr x₀.property

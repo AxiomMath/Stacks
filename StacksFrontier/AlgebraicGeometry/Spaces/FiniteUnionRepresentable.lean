@@ -62,7 +62,7 @@ namespace AlgebraicGeometry.Space
 cofinality being uncountable. -/
 theorem mk_lt_cutoff_ord_cof_of_finite (B : BigFppfSite.{u}) (ι : Type u) [Finite ι] :
     Cardinal.mk ι < B.cutoff.ord.cof :=
-  (Cardinal.lt_aleph0_of_finite ι).trans B.aleph0_lt_cutoff_cof
+  (Cardinal.mk_lt_aleph0 ι).trans B.aleph0_lt_cutoff_cof
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}

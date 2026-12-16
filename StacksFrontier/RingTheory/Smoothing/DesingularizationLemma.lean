@@ -541,12 +541,13 @@ private theorem map_relIdeal_eq_bot_of_flat_of_defect {R A T : Type*} [CommRing 
 private theorem exists_quotient_factorization {R A S Λ : Type*} [CommRing R] [CommRing A]
     [CommRing S] [CommRing Λ] [Algebra R A] [Algebra R S] [Algebra R Λ]
     (P : Presentation R A) (f : A →ₐ[R] Λ) (θ : MvPolynomial (Fin P.n) R →ₐ[R] S)
-    (e : S →ₐ[R] Λ) (I : Ideal S) (hθ : ∀ j, θ (P.f j) ∈ I) (he : I ≤ RingHom.ker e)
+    (e : S →ₐ[R] Λ) (I : Ideal S) (hθ : ∀ j, θ (P.f j) ∈ I) (he : I ≤ RingHom.ker (e : S →+* Λ))
     (hcomp : e.comp θ = f.comp (presentationHom P)) :
     ∃ (u : A →ₐ[R] S ⧸ I) (v : S ⧸ I →ₐ[R] Λ),
       v.comp u = f ∧ u.comp (presentationHom P) = (Ideal.Quotient.mkₐ R I).comp θ := by
   let q := Ideal.Quotient.mkₐ R I
-  have hker : Ideal.span (Set.range P.f) ≤ RingHom.ker (q.comp θ) := by
+  have hker : Ideal.span (Set.range P.f) ≤
+      RingHom.ker (q.comp θ : MvPolynomial (Fin P.n) R →+* S ⧸ I) := by
     rw [Ideal.span_le]
     rintro _ ⟨j, rfl⟩
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hθ j)
@@ -730,7 +731,7 @@ private theorem isUnit_algebraMap_atPrime {R B : Type*} [CommRing R] [CommRing B
 private theorem sup_span_range_le_ker {S T F : Type*} [CommRing S] [CommRing T] [FunLike F S T]
     [RingHomClass F S T] {ι κ : Type*} (e : F) (a : ι → S) (b : κ → S) (ha : ∀ i, e (a i) = 0)
     (hb : ∀ j, e (b j) = 0) :
-    Ideal.span (Set.range a) ⊔ Ideal.span (Set.range b) ≤ RingHom.ker e :=
+    Ideal.span (Set.range a) ⊔ Ideal.span (Set.range b) ≤ RingHom.ker (e : S →+* T) :=
   sup_le (Ideal.span_le.mpr (Set.range_subset_iff.mpr ha))
     (Ideal.span_le.mpr (Set.range_subset_iff.mpr hb))
 
@@ -844,7 +845,7 @@ private theorem smoothAt_deformation_quotient_of_notMem {R A : Type*} [CommRing 
       apply (hπD.pow 3).mul_right_eq_zero.mp
       have h := hErel (Fin.castLE hcm j)
       rwa [hg, map_mul, map_pow, show E (C π) = algebraMap R D π from E.commutes π] at h
-    have hEI : I ≤ RingHom.ker E.toRingHom :=
+    have hEI : I ≤ RingHom.ker (E : S →+* D) :=
       hI.le.trans (sup_span_range_le_ker E _ _ hErel hEg)
     let L : B →ₐ[R] D := Ideal.Quotient.liftₐ I E hEI
     have hL (x : B) : k (L x) = φ (κ x) := by
@@ -935,7 +936,7 @@ private theorem smoothAt_deformation_quotient_of_mem {R A : Type*} [CommRing R] 
     rwa [τ.commutes]
   have hzero := map_relIdeal_eq_bot_of_flat_of_defect (A := A) (T := T) (θ := β.comp θ)
     P π a c hcm hcond hfirst hdiv hπ ha hau
-  have hβI : I ≤ RingHom.ker β.toRingHom := by
+  have hβI : I ≤ RingHom.ker (β : S →+* T) := by
     refine hI.le.trans (sup_span_range_le_ker β _ _ (fun j => ?_) hg0)
     have hm := Ideal.mem_map_of_mem (β.comp θ).toRingHom
       (show P.f j ∈ P.relIdeal from Ideal.subset_span (Set.mem_range_self j))
@@ -995,7 +996,7 @@ theorem exists_finitePresentation_factorization_singularIdeal
     rw [← hg j]
     exact heθ _
   let I : Ideal S := Ideal.span (Set.range fun j => θ (P.f j)) ⊔ Ideal.span (Set.range g)
-  have heI : I ≤ RingHom.ker e := sup_span_range_le_ker e _ _ heθ heg
+  have heI : I ≤ RingHom.ker (e : S →+* Λ) := sup_span_range_le_ker e _ _ heθ heg
   obtain ⟨u, v, hvu, hu⟩ := exists_quotient_factorization P f θ e I
     (fun j => Ideal.mem_sup_left (Ideal.subset_span (Set.mem_range_self j))) heI hcomp
   have : Algebra.FinitePresentation R (S ⧸ I) :=

@@ -66,7 +66,7 @@ universe u v
 idempotent. -/
 private theorem exists_isIdempotentElem_span_eq_ker_aux {A A' : Type u} [CommRing A] [CommRing A']
     [Algebra A A'] [Algebra.Etale A A'] (τ : A' →ₐ[A] A) :
-    ∃ g : A', IsIdempotentElem g ∧ Ideal.span {g} = RingHom.ker τ := by
+    ∃ g : A', IsIdempotentElem g ∧ Ideal.span {g} = RingHom.ker (τ : A' →+* A) := by
   have hτ : Function.Surjective τ := fun a => ⟨algebraMap A A' a, by simp⟩
   let _ : Algebra A' A := τ.toAlgebra
   have _ : IsScalarTower A A' A := .of_algebraMap_eq' τ.comp_algebraMap.symm
@@ -157,7 +157,7 @@ image, cut out by that idempotent. -/
 @[sga "7 XII 1.11" "special case"]
 theorem Algebra.Etale.exists_isIdempotentElem_span_eq_ker {A A' : Type u} [CommRing A]
     [CommRing A'] [Algebra A A'] [Algebra.Etale A A'] (τ : A' →ₐ[A] A) :
-    ∃ g : A', IsIdempotentElem g ∧ Ideal.span {g} = RingHom.ker τ := by
+    ∃ g : A', IsIdempotentElem g ∧ Ideal.span {g} = RingHom.ker (τ : A' →+* A) := by
   exact exists_isIdempotentElem_span_eq_ker_aux τ
 
 /-- **Splitting an étale algebra over an algebra integral over a henselian local ring.** Let `C` be

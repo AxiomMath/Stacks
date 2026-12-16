@@ -40,13 +40,10 @@ are, and finite local freeness descends along the same gluing.
 map `π` out of the free module on the index type be an isomorphism, so everything here is a
 statement about `π` of a transported family of generating sections.  The two transports used by
 `bindLocalGeneratorsData` are `SheafOfModules.GeneratingSections.ofEpi`, whose effect on `π` is
-`SheafOfModules.GeneratingSections.ofEpi_π`, and `SheafOfModules.GeneratingSections.map`, for which
-pinned Mathlib records no `π` lemma; `isIso_map_π` reads it off from `Equiv.symm_apply_apply`. The
-canonical map of the image family and the image of the original canonical map, precomposed with
-`SheafOfModules.mapFreeIso`, are literally the same term after one application of
-`Equiv.symm_apply_apply`, because
-`SheafOfModules.GeneratingSections.map` stores its sections as the image under
-`SheafOfModules.freeHomEquiv` of exactly the morphism the right-hand side names.
+`SheafOfModules.GeneratingSections.ofEpi_π`, and `SheafOfModules.GeneratingSections.map`, whose
+effect on `π` is `SheafOfModules.GeneratingSections.map_π_eq`. That the latter preserves being a
+basis is a Mathlib instance, `IsIso (σ.map F η).π` for `IsIso σ.π`; `isIso_map_π` restates it as
+a lemma because instance search does not find it for the transported family.
 
 The hypotheses are those of the gluing, not of the conclusion: besides the slice sheafification
 hypotheses that `SheafOfModules.LocalGeneratorsData` itself carries, the *twice* iterated slices

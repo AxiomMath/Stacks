@@ -181,10 +181,10 @@ theorem algClosedBase_myPhi_repr (Ω : Type*) [Field Ω] (Ebar : Type*) [Field E
       rw [algClosedBase_myPhi_tmul, Algebra.TensorProduct.comm_tmul,
         Algebra.TensorProduct.basis_repr_tmul, MvPolynomial.aeval_eq_eval, mul_comm x,
         ← Algebra.smul_def, map_smul]
-      simp only [Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul,
+      simp only [smul_apply, Finsupp.mapRange_apply, smul_eq_mul,
         MvPolynomial.algebraMap_eq, MvPolynomial.eval_mul, MvPolynomial.eval_C]
   | add x y hx hy =>
-      simp only [map_add, Finsupp.add_apply, hx, hy]
+      simp only [map_add, add_apply, hx, hy]
 
 /-- (helper) Bridge formula for `algClosedBase_incl`: the `i`-th `b`-coordinate (over `K₀`) of
 `incl w` is `jK` of the `i`-th `P`-coordinate of `w`. -/
@@ -203,14 +203,14 @@ theorem algClosedBase_incl_repr (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Eb
       rw [algClosedBase_incl_tmul, Algebra.TensorProduct.comm_tmul,
         Algebra.TensorProduct.basis_repr_tmul, Algebra.TensorProduct.comm_tmul,
         Algebra.TensorProduct.basis_repr_tmul]
-      simp only [Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul, map_mul]
+      simp only [smul_apply, Finsupp.mapRange_apply, smul_eq_mul, map_mul]
       congr 1
       rw [MvPolynomial.algebraMap_eq,
         show (MvPolynomial.C ((b.repr x) i) : MvPolynomial ι Ω)
           = algebraMap Ω (MvPolynomial ι Ω) ((b.repr x) i) from rfl,
         AlgHom.commutes]
   | add x y hx hy =>
-      simp only [map_add, Finsupp.add_apply, hx, hy]
+      simp only [map_add, add_apply, hx, hy]
 
 /-- (helper) A root of a `(d+1)`-term polynomial with nonzero leading coefficient is integral. -/
 theorem algClosedBase_isIntegral_of_relation (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
@@ -268,7 +268,7 @@ theorem algClosedBase_specialization_slice
       apply (Algebra.TensorProduct.basis (MvPolynomial ι Ω) b).repr.injective
       rw [map_zero]
       refine Finsupp.ext (fun i => ?_)
-      rw [← hcop v i, hcon i, Finsupp.coe_zero, Pi.zero_apply]
+      rw [← hcop v i, hcon i, FunLike.coe_zero, Pi.zero_apply]
     have hinj := (Algebra.TensorProduct.comm Ω Ebar (MvPolynomial ι Ω)).injective
     apply hinj
     rw [h0, map_zero]
@@ -335,7 +335,7 @@ theorem algClosedBase_specialization_slice
         have hvv := algClosedBase_myPhi_repr Ω Ebar ι b lam v i
         rw [← hΦ, ← hpu, ← hcop u i] at hu
         rw [← hΦ, ← hpv, ← hcop v i] at hvv
-        rw [hpu_eq, map_smul, Finsupp.smul_apply, smul_eq_mul, hvv] at hu
+        rw [hpu_eq, map_smul, smul_apply, smul_eq_mul, hvv] at hu
         rw [← hu]
       -- conclude eval lam g = 0
       rw [map_sub, map_mul, map_mul, hslice i, hslice istar]
@@ -366,7 +366,7 @@ theorem algClosedBase_specialization_slice
       (algClosedBase_incl Ω Ebar K₀ ι e v)
       = r • (Algebra.TensorProduct.comm Ω Ebar K₀) (algClosedBase_incl Ω Ebar K₀ ι e v) from by
     rw [Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self_apply]]
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
+  rw [map_smul, smul_apply, smul_eq_mul,
     algClosedBase_incl_repr Ω Ebar K₀ ι e b v i, ← hcop v i]
   exact hjK i
 

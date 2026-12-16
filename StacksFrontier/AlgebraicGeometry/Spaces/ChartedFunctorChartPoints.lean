@@ -74,14 +74,14 @@ private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^
     (m₁ : Stacks.ChartedFunctor.quot (baseAlg T') J ⟶ A₁)
     (hm₁E : Etale (Spec.map (ringHomOf T' m₁))) (hm₁S : Surjective (Spec.map (ringHomOf T' m₁))) :
     ∃ (P₁ : BoundedAlg (sectionsRing T') B.cutoff) (φ : baseAlg T' ⟶ P₁)
-      (e : (Stacks.ChartedFunctor.quot P₁ (J.map (BoundedAlg.toAlgHom φ))).obj ≃ₐ[sectionsRing T']
-        A₁.obj),
+      (e : (Stacks.ChartedFunctor.quot P₁
+          (J.map (RingHomClass.toRingHom (BoundedAlg.toAlgHom φ)))).obj ≃ₐ[sectionsRing T'] A₁.obj),
       Etale (Spec.map (ringHomOf T' φ)) ∧ Surjective (Spec.map (ringHomOf T' φ)) ∧
       Etale (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
-        (f := BoundedAlg.toAlgHom φ))))) ∧
+        (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ)))))) ∧
       Surjective (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
-        (f := BoundedAlg.toAlgHom φ))))) ∧
-      quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ)) ≫
+        (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ)))))) ∧
+      quotMap φ (Ideal.le_comap_map (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ))) ≫
         BoundedAlg.ofHom e.toAlgHom = m₁ := by
   let Q₀ := Stacks.ChartedFunctor.quot (baseAlg T') J
   let A' : Type u := sectionsRing T'
@@ -96,11 +96,12 @@ private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^
   let P₁ : BoundedAlg (sectionsRing T') B.cutoff :=
     BoundedAlg.of C (mk_lt_cutoff_of_finitePresentation (T' := T'))
   let φ : baseAlg T' ⟶ P₁ := BoundedAlg.ofHom (Algebra.ofId A' C)
-  let J₁ : Ideal P₁.obj := J.map (BoundedAlg.toAlgHom φ)
+  let J₁ : Ideal P₁.obj := J.map (RingHomClass.toRingHom (BoundedAlg.toAlgHom φ))
   have hker : RingHom.ker (ψ : C →+* A₁.obj) = J₁ := hψker
   let e : (Stacks.ChartedFunctor.quot P₁ J₁).obj ≃ₐ[A'] A₁.obj :=
     (Ideal.quotientEquivAlgOfEq A' hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hψ)
-  have hme : quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ)) ≫
+  have hme : quotMap φ (Ideal.le_comap_map
+      (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ))) ≫
       BoundedAlg.ofHom e.toAlgHom = m₁ := by
     apply BoundedAlg.hom_ext
     apply Ideal.Quotient.algHom_ext
@@ -109,7 +110,7 @@ private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^
     (ConcreteCategory.isIso_iff_bijective _).2 e.bijective
   have : IsIso (Spec.map (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom))) := inferInstance
   have hSpecQ : Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
-      (f := BoundedAlg.toAlgHom φ)))) =
+      (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ))))) =
       inv (Spec.map (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom))) ≫
         Spec.map (ringHomOf T' m₁) := by
     rw [IsIso.eq_inv_comp, ← Spec.map_comp, ← hme]
@@ -172,11 +173,12 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
       (c : EtaleChart (chartedFunctor T' X p)),
       Etale (Spec.map (ringHomOf T' φ)) ∧ Surjective (Spec.map (ringHomOf T' φ)) ∧
       Etale (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
-        (f := BoundedAlg.toAlgHom φ))))) ∧
+        (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ)))))) ∧
       Surjective (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
-        (f := BoundedAlg.toAlgHom φ))))) ∧
+        (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ)))))) ∧
       c.IsChartPoint ((chartedFunctor T' X p).map
-        (quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ))) x) := by
+        (quotMap φ (Ideal.le_comap_map (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ))))
+          x) := by
   let G := BigFppfOver.toScheme B S hS
   let Q₀ := Stacks.ChartedFunctor.quot (baseAlg T') J
   let TA := specOver T' Q₀
@@ -220,7 +222,7 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
     BoundedAlg.hom_ext (AlgHom.ext e.symm_apply_apply)
   refine ⟨P₁, φ, c, hφE, hφS, hqE, hqS, ?_⟩
   have h1 : (chartedFunctor T' X p).map (quotMap φ (Ideal.le_comap_map
-      (f := BoundedAlg.toAlgHom φ))) x =
+      (f := RingHomClass.toRingHom (BoundedAlg.toAlgHom φ)))) x =
       (chartedFunctor T' X p).map (BoundedAlg.ofHom e.symm.toAlgHom)
         ((chartedFunctor T' X p).map m₁ x) := by
     rw [← hme, Functor.map_comp_apply, ← Functor.map_comp_apply _

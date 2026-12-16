@@ -110,6 +110,7 @@ public theorem isAmple_of_isAffineOpen_nonvanishingOpen_of_isCurve [IsCurve k f]
     @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono X _
       (SheafOfModules.unit (structureSheafRing X.toRingedSpace)) J
       (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X) hJ ι hmono
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   obtain ⟨N, hN, hz⟩ :=
     exists_isZero_cohomologyOverField_one_twist k f P s hdim hU hne J hJcoh hJ
   exact ⟨N, hN, ModuleCat.isZero_iff_subsingleton.mpr

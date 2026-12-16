@@ -621,7 +621,7 @@ lemma iUnion_range_smallEtaleBaseChangeTransport_eq_univ {X' X Y : Scheme.{u}} (
         ((smallEtaleBaseChange_w e (ψ x)).trans (pullback.lift_snd _ _ _).symm)
     rw [hψl]
     exact isPullback_pullback_lift_of_comp (Z x).hom V₀.hom e φ e' he.symm _ _
-  obtain ⟨y', -, hy'⟩ := AlgebraicGeometry.IsPullback.exists_preimage_scheme hsq z y hz
+  obtain ⟨y', -, hy'⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq z y hz
   exact Set.mem_iUnion.2 ⟨x, y', hy'⟩
 
 section Surjectivity

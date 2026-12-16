@@ -426,11 +426,11 @@ noncomputable def coeffSubmodule (M : Submodule R (FractionRing R)) :
   carrier := {t | ∀ n, t.coeff n ∈ M}
   add_mem' := by
     intro s t hs ht n
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    rw [AddMonoidAlgebra.coeff_add, add_apply]
     exact M.add_mem (hs n) (ht n)
   zero_mem' := by
     intro n
-    rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [AddMonoidAlgebra.coeff_zero, zero_apply]
     exact M.zero_mem
   smul_mem' := by
     intro a t ht n

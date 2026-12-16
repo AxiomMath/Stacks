@@ -44,7 +44,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] Sheaf.monoidalCategory moduleCat_hasLimitsOfSize
+attribute [local instance] Sheaf.monoidalCategory ModuleCat.hasLimitsOfSize
   etaleModules_AB5OfSize etaleModules_preservesFilteredColimits_forget
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight

@@ -91,7 +91,7 @@ noncomputable def restrictModulePushforwardSquareIso :
   SheafOfModules.pushforwardComp.{u} (structureMap B Y.obj Y.property)
       (smallEtaleStructureMapRing B a) ≪≫
     SheafOfModules.pushforwardCongr₂.{u}
-      (SheafOfModules.comparisonComp (structureMap B Y.obj Y.property)
+      (SheafOfModules.pushforwardCompHom (structureMap B Y.obj Y.property)
         (smallEtaleStructureMapRing B a))
       (baseChangeOpensIso B a) (structureMap_comp_baseChangeOpensIso B a) ≪≫
     (SheafOfModules.pushforwardComp.{u} (schemeHom B a).toRingCatSheafHom

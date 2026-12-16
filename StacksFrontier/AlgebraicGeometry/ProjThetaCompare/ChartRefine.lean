@@ -89,13 +89,9 @@ public theorem pushforwardCongr_map_comp {X Y Z : Scheme.{u}} {f g : X ⟶ Y} (h
         ≫ (Scheme.Modules.pushforwardCongr hgc).hom.app N
       = (Scheme.Modules.pushforwardCongr hfc).hom.app N := by
   subst hfg
-  obtain rfl : hgc = hfc := Subsingleton.elim _ _
-  have hid : (Scheme.Modules.pushforward c).map
-      ((Scheme.Modules.pushforwardCongr (rfl : f = f)).hom.app N) =
-      𝟙 ((Scheme.Modules.pushforward (f ≫ c)).obj N) :=
-    (congrArg (fun z => (Scheme.Modules.pushforward c).map z)
-      (pushforwardCongr_refl_hom_app f rfl N)).trans (CategoryTheory.Functor.map_id _ _)
-  exact (eq_whisker hid _).trans (Category.id_comp _)
+  simp only [Scheme.Modules.pushforwardCongr_refl, Iso.refl_hom, NatTrans.id_app,
+    CategoryTheory.Functor.map_id]
+  exact Category.id_comp _
 
 /-! ### Tag 01NO's pushed-forward comparison at the second spelling -/
 

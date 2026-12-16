@@ -88,18 +88,6 @@ universe u w
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-/-- A map is closed as soon as its precomposition with a continuous surjection is closed: the
-image of a closed set is the image of its preimage along the surjection. -/
-private theorem isClosedMap_of_comp_of_surjective {A C D : Type*} [TopologicalSpace A]
-    [TopologicalSpace C] [TopologicalSpace D] {a : A → C} {b : C → D}
-    (ha : Continuous a) (hsurj : Function.Surjective a)
-    (h : IsClosedMap (b ∘ a)) : IsClosedMap b := by
-  intro T hT
-  have himg : b '' T = (b ∘ a) '' (a ⁻¹' T) := by
-    rw [Set.image_comp, Set.image_preimage_eq _ hsurj]
-  rw [himg]
-  exact h _ (hT.preimage ha)
-
 /-- **Stacks 0CQK, universal closedness of the image.** If the composite `f ≫ q` of 1-morphisms
 of algebraic stacks over `S` is universally closed and `f` is surjective, then `q` is universally
 closed. -/
@@ -123,12 +111,12 @@ theorem universallyClosed_of_surjective_comp
     Stack.isSurjective_of_isTwoFibreProduct B S hS _
       (Bicategory.isTwoFibreProduct_swap
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS A.snd f)) hf
-  refine @isClosedMap_of_comp_of_surjective _ _ _
-    (Stack.pointTopology B S hS C.pt.val) (Stack.pointTopology B S hS A.pt.val)
-    (Stack.pointTopology B S hS 𝒵'.val)
+  refine @IsClosedMap.of_comp_surjective _ _ _
     (Stack.pointsMap B S hS C.pt.val.val C.pt.val.property A.pt.val.property C.fst.hom.hom)
     (Stack.pointsMap B S hS A.pt.val.val A.pt.val.property 𝒵'.val.property A.fst.hom.hom)
-    (Stack.continuous_pointsMap B S hS C.pt.val A.pt.val C.fst.hom.hom) hCfst ?_
+    (Stack.pointTopology B S hS C.pt.val) (Stack.pointTopology B S hS A.pt.val)
+    (Stack.pointTopology B S hS 𝒵'.val)
+    hCfst (Stack.continuous_pointsMap B S hS C.pt.val A.pt.val C.fst.hom.hom) ?_
   rw [← Stack.AlgebraicStacks.pointsMap_comp B S hS C.fst A.fst]
   exact hDclosed
 

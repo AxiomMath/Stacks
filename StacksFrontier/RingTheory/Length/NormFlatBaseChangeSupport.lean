@@ -45,7 +45,7 @@ variable {A : Type u} {S : Type v} {B : Type w} [CommRing A] [CommRing S] [CommR
 /-- The maximal ideal of `S ⊗_A B / π` under a maximal ideal of `S ⊗_A B` containing `π`. -/
 private theorem isMaximal_map_tensorSupport (r : tensorSupport A S π) :
     (Ideal.map (Ideal.Quotient.mk
-      (Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})))
+      (Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π})))
       r.val.asIdeal).IsMaximal := by
   refine Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective ?_
   rw [Ideal.mk_ker]
@@ -55,7 +55,7 @@ private theorem isMaximal_map_tensorSupport (r : tensorSupport A S π) :
 `S ⊗_A B / π`. -/
 private theorem comap_map_tensorSupport (r : tensorSupport A S π) :
     (Ideal.map (Ideal.Quotient.mk
-      (Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})))
+      (Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π})))
       r.val.asIdeal).comap (Ideal.Quotient.mk _) = r.val.asIdeal := by
   rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective,
     ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left]
@@ -70,7 +70,7 @@ include hM
 /-- `S ⊗_A B / π` is a finite `S`-algebra when `B / πB` has finite length. -/
 private theorem finite_tensor_quotient :
     Module.Finite S (S ⊗[A] B ⧸
-      Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})) := by
+      Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π})) := by
   have hMA : IsFiniteLength A (B ⧸ Ideal.span {π}) :=
     isFiniteLength_restrictScalars_of_finite_residueField A B (B ⧸ Ideal.span {π}) hM
   have : IsNoetherian A (B ⧸ Ideal.span {π}) :=
@@ -84,11 +84,12 @@ variable [IsLocalRing S]
 theorem finite_tensorSupport : Finite (tensorSupport A S π) := by
   have := finite_tensor_quotient (A := A) (S := S) hM
   have := finite_maximalSpectrum (A := S)
-    (B := S ⊗[A] B ⧸ Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π}))
+    (B := S ⊗[A] B ⧸
+      Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π}))
   exact Finite.of_injective
     (fun r : tensorSupport A S π => (⟨_, isMaximal_map_tensorSupport r⟩ :
       MaximalSpectrum (S ⊗[A] B ⧸
-        Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π}))))
+        Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π}))))
     fun r r' h => Subtype.ext <| MaximalSpectrum.ext <| by
       have h' := congrArg MaximalSpectrum.asIdeal h
       dsimp only at h'
@@ -100,7 +101,7 @@ theorem comap_tensorSupport_eq_maximalIdeal (r : tensorSupport A S π) :
   have := finite_tensor_quotient (A := A) (S := S) hM
   have h := comap_asIdeal_eq_maximalIdeal (A := S)
     (⟨_, isMaximal_map_tensorSupport r⟩ : MaximalSpectrum (S ⊗[A] B ⧸
-      Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})))
+      Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S)) (Ideal.span {π})))
   rwa [IsScalarTower.algebraMap_eq S (S ⊗[A] B), ← Ideal.comap_comap, Ideal.Quotient.algebraMap_eq,
     comap_map_tensorSupport r] at h
 
@@ -121,7 +122,7 @@ theorem finite_residueField_tensorSupport (r : tensorSupport A S π) :
     Module.Finite (ResidueField S) (ResidueField (Localization.AtPrime r.val.asIdeal)) := by
   have := isLocalHom_algebraMap_tensorSupport hM r
   have := finite_tensor_quotient (A := A) (S := S) hM
-  let I := Ideal.map (Algebra.TensorProduct.includeRight (A := S) (R := A) (B := B))
+  let I := Ideal.map (Algebra.TensorProduct.includeRightRingHom (A := S) (R := A) (B := B))
     (Ideal.span {π})
   have hI : I ≤ RingHom.ker (algebraMap (S ⊗[A] B) r.val.asIdeal.ResidueField) := by
     rw [Ideal.ker_algebraMap_residueField]

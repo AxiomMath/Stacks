@@ -51,11 +51,6 @@ lemma NoetherianSpace.finite_connectedComponents
   rw [ConnectedComponents.coe_eq_coe']
   exact hI.1.isConnected.subset_connectedComponent hxI hI.1.nonempty.some_mem
 
-/-- The fibre of `ConnectedComponents.mk` over the class of `y` is `connectedComponent y`. -/
-private theorem preimage_mk_singleton_eq_connectedComponent (y : α) :
-    ConnectedComponents.mk ⁻¹' {(ConnectedComponents.mk y)} = connectedComponent y :=
-  Set.ext fun _ => ConnectedComponents.coe_eq_coe'
-
 /-- In a space with finitely many connected components, every component is clopen. -/
 lemma isClopen_connectedComponent_of_finite_connectedComponents
     [Finite (ConnectedComponents α)] (x : α) : IsClopen (connectedComponent x) := by
@@ -64,10 +59,10 @@ lemma isClopen_connectedComponent_of_finite_connectedComponents
       IsClosed (ConnectedComponents.mk ⁻¹' ({c} : Set _)) := by
     intro c
     obtain ⟨y, rfl⟩ := ConnectedComponents.surjective_coe c
-    rw [preimage_mk_singleton_eq_connectedComponent]
+    rw [connectedComponents_preimage_singleton]
     exact isClosed_connectedComponent
   refine ⟨isClosed_connectedComponent, ?_⟩
-  rw [← preimage_mk_singleton_eq_connectedComponent,
+  rw [← connectedComponents_preimage_singleton,
     ← isClosed_compl_iff, ← Set.preimage_compl,
     show ConnectedComponents.mk ⁻¹' ({ConnectedComponents.mk x}ᶜ : Set _) =
         ⋃ c ∈ ({ConnectedComponents.mk x}ᶜ : Set _),

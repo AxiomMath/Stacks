@@ -706,6 +706,7 @@ theorem invertibleCurveDegree_le_of_hom_ne_zero [IsCurve k f] [IsProper f]
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (φ : N ⟶ L) (hφ : φ ≠ 0) :
     invertibleCurveDegree k f hdim N ≤ invertibleCurveDegree k f hdim L := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   have hnn := invertibleCurveDegree_nonneg_of_eval_top_ne_zero k f hdim
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj L).obj
@@ -731,6 +732,7 @@ theorem isIso_of_invertibleCurveDegree_eq_of_hom_ne_zero [IsCurve k f] [IsProper
       (isInvertible_tensorSheaf_tensorPowerModule_neg_one L N) ≤ 0 := by
     rw [invertibleCurveDegree_tensorSheaf_tensorPowerModule_neg_one k f hdim N L, heq]
     omega
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   exact isIso_of_isIso_unitHomEquiv_symm_tensorInverseHomSection N L φ
     (isIso_unitHomEquiv_symm_of_invertibleCurveDegree_nonpos k f hdim
       (((Stacks.SheafOfModules.Tensor.sheafTensor

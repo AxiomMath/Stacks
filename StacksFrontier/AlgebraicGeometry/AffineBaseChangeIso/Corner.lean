@@ -48,7 +48,7 @@ horizontally, and in both composites every factor other than the model one is in
 are discharged by `subst`, which is legitimate because the base-change morphism depends on the
 proof of commutativity only through proof irrelevance.
 
-Every `IsIso` for a composite is supplied by writing out `CategoryTheory.IsIso.comp_isIso`
+Every `IsIso` for a composite is supplied by writing out `CategoryTheory.IsIso.comp_isIso'`
 with its arguments: the category structure on `AlgebraicGeometry.Scheme.Modules` is a
 different instance from the one on `SheafOfModules`, equal to it only after unfolding a
 definition that is not reducible, and instance search does not see through that.
@@ -82,12 +82,6 @@ lemma isEquivalence_pullback {X Y : Scheme.{u}} (h : X ⟶ Y) [IsIso h] :
     Stacks.AlgebraicGeometry.CoherentKernel.isEquivalence_restrictFunctor_inv (asIso h).symm
   exact Functor.isEquivalence_of_iso (Scheme.Modules.restrictFunctorIsoPullback h)
 
-/-- Explicit-argument form of `IsIso.comp_isIso`, usable where instance search does not see
-through the category structure on `Scheme.Modules`. -/
-private theorem isIso_comp_of_isIso {C : Type*} [Category C] {A B D : C} {f : A ⟶ B}
-    {g : B ⟶ D} (hf : IsIso f) (hg : IsIso g) : IsIso (f ≫ g) :=
-  @IsIso.comp_isIso _ _ _ _ _ _ _ hf hg
-
 section Model
 
 variable {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
@@ -110,7 +104,7 @@ theorem isIso_baseChangeNatTrans_of_isIso (w : g' ≫ f = f' ≫ g) [IsIso g'] [
   have a3 : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction g).counit.app
       ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F))) :=
     NatIso.isIso_app_of_isIso _ _
-  exact isIso_comp_of_isIso a1 (isIso_comp_of_isIso a2 a3)
+  exact IsIso.comp_isIso' a1 (IsIso.comp_isIso' a2 a3)
 
 end Model
 
@@ -135,7 +129,7 @@ lemma isIso_baseChangeNatTrans_pasteLeft (w₂ : g'₂ ≫ f₂ = f'₂ ≫ g₂
       ((Scheme.Modules.pullback g'₂).obj M)) := isIso_baseChangeNatTrans_of_isIso _ _
   have b4 : IsIso ((Scheme.Modules.pushforward f'₁).map
       ((Scheme.Modules.pullbackComp a g'₂).hom.app M)) := Functor.map_isIso _ _
-  exact isIso_comp_of_isIso b1 (isIso_comp_of_isIso b2 (isIso_comp_of_isIso b3 b4))
+  exact IsIso.comp_isIso' b1 (IsIso.comp_isIso' b2 (IsIso.comp_isIso' b3 b4))
 
 /-- **Transport of base-change invertibility along isomorphisms of the four corners.**  If the
 two squares are identified by isomorphisms `a`, `b`, `c`, `d` of their corners, compatibly
@@ -163,7 +157,7 @@ theorem isIso_baseChangeNatTrans_of_cornerIso (w₁ : g'₁ ≫ f₁ = f'₁ ≫
       exact Functor.map_isIso _ _
     have b4 : IsIso ((Scheme.Modules.pushforward f'₁).map
         ((Scheme.Modules.pullbackComp (a ≫ g'₂) b).hom.app F)) := Functor.map_isIso _ _
-    exact isIso_comp_of_isIso b1 (isIso_comp_of_isIso b2 (isIso_comp_of_isIso hin b4))
+    exact IsIso.comp_isIso' b1 (IsIso.comp_isIso' b2 (IsIso.comp_isIso' hin b4))
   subst hg'
   subst hg
   exact hout

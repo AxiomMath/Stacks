@@ -226,8 +226,8 @@ public theorem solution
   have hπB : Function.Surjective ((AlgHom.snd R (∀ i, A i) B).comp e.toAlgHom) :=
     Prod.snd_surjective.comp e.surjective
   have : Algebra.FiniteType R B := Algebra.FiniteType.of_surjective _ hπB
-  exact ⟨n, fun i ↦ RingHom.ker (Algebra.ofId R (A i)), B, inferInstance, inferInstance,
-    ⟨e.trans (AlgEquiv.prodCongr (AlgEquiv.piCongrRight fun i ↦
+  exact ⟨n, fun i ↦ RingHom.ker (Algebra.ofId R (A i) : R →+* A i), B, inferInstance,
+    inferInstance, ⟨e.trans (AlgEquiv.prodCongr (AlgEquiv.piCongrRight fun i ↦
       (Ideal.quotientKerAlgEquivOfSurjective (hsurj i)).symm) AlgEquiv.refl)⟩,
     fun i ↦ RingHom.ker_ne_top _,
     not_liesOver_of_isUnramifiedIn R B _ hBnqf (isUnramifiedIn_of_surjective _ hπB _ hS)⟩

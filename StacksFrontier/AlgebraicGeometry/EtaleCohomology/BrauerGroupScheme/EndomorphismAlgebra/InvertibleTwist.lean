@@ -91,9 +91,6 @@ private lemma exists_isIso_intertwinerSection_of_conjAlgEquiv
     {F G : SheafOfModules.{u} (structureSheaf Rc)}
     (HFF : SheafHom Rc F F) (HGG : SheafHom Rc G G)
     (HFG : SheafHom Rc F G) (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens X, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens X) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -105,13 +102,13 @@ private lemma exists_isIso_intertwinerSection_of_conjAlgEquiv
     (eF : SheafOfModules.free I ≅ F.over U)
     (eG : SheafOfModules.free K ≅ G.over U)
     (T : F.val.obj (op U) ≃ₗ[Rc.obj.obj (op U)] G.val.obj (op U))
-    (hT : sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp U eF eG =
+    (hT : sheafEndSectionAlgEquiv HFF HGG α hα_comp U eF eG =
       T.conjAlgEquiv (Rc.obj.obj (op U))) :
     ∃ t : (sheafIntertwiner HFF HGG HFG α.hom).toSheafOfModules.val.obj (op U),
       IsIso (HFG.sectionsEquiv U t.val) := by
   obtain ⟨t, ht⟩ := (sheafHomApp_bijective_of_free HFG eF).surjective T.toLinearMap
   have ht' : sheafHomSectionLinearMap HFG U t = T.toLinearMap := ht
-  refine ⟨⟨t, sheafHom_intertwines_of_conjugator HFF HGG HFG α hα_one hα_comp U eF eG t T
+  refine ⟨⟨t, sheafHom_intertwines_of_conjugator HFF HGG HFG α hα_comp U eF eG t T
     ht' hT⟩, isIso_of_bijective_on_sections U eF eG _ ?_⟩
   change Function.Bijective (sheafHomSectionLinearMap HFG U t)
   rw [ht']
@@ -218,9 +215,6 @@ private lemma exists_isIso_intertwinerSection_neighborhood
       q.IsLocallyFreeData ∧ ∀ i, Nonempty (q.generators i).I)
     (HFF : SheafHom S.sheaf F F) (HGG : SheafHom S.sheaf G G)
     (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens S, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens S) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -242,7 +236,7 @@ private lemma exists_isIso_intertwinerSection_neighborhood
   have hxW : x ∈ W := ⟨hxU₀, hxV₀⟩
   let eFW := restrictFreeIso eF₀ (inf_le_left : W ≤ U₀)
   let eGW := restrictFreeIso eG₀ (inf_le_right : W ≤ V₀)
-  let a := sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp W eFW eGW
+  let a := sheafEndSectionAlgEquiv HFF HGG α hα_comp W eFW eGW
   let basis {J : Type u} [Finite J] {M : SheafOfModules.{u} (structureSheaf S.sheaf)} {W : Opens S}
       (e : SheafOfModules.free J ≅ M.over W) :
       Module.Basis J (S.sheaf.obj.obj (op W)) (M.val.obj (op W)) :=
@@ -262,7 +256,7 @@ private lemma exists_isIso_intertwinerSection_neighborhood
   let eGV := restrictFreeIso eGW hVW
   let bFV := basis eFV
   let bGV := basis eGV
-  let aV := sheafEndSectionAlgEquiv HFF HGG α hα_one hα_comp V eFV eGV
+  let aV := sheafEndSectionAlgEquiv HFF HGG α hα_comp V eFV eGV
   let pV : Module.End (S.sheaf.obj.obj (op V)) (F.val.obj (op V)) :=
     LinearMap.smulRight (bFV.coord i₀) (bFV i₀)
   obtain ⟨sW, hsW⟩ := (sheafHomApp_bijective_of_free HFF eFW).surjective pW
@@ -272,7 +266,7 @@ private lemma exists_isIso_intertwinerSection_neighborhood
   have hcoef : bGV.coord j (aV pV (bGV k)) =
       (S.sheaf.obj.map (homOfLE hVW).op).hom (bG'.coord j (a pW (bG' k))) := by
     rw [← hsV, ← hsW']
-    exact sheafEndSectionAlgEquiv_coord_restrict HFF HGG α hα_one hα_comp hVW eFW eGW sW j k
+    exact sheafEndSectionAlgEquiv_coord_restrict HFF HGG α hα_comp hVW eFW eGW sW j k
   have hc : IsUnit (bGV.coord j (aV pV (bGV k))) := by
     rw [hcoef]
     obtain rfl : (homOfLE hVW : V ⟶ W) = iVW := Subsingleton.elim _ _
@@ -281,7 +275,7 @@ private lemma exists_isIso_intertwinerSection_neighborhood
   obtain ⟨T, hT⟩ := exists_linearEquiv_conjAlgEquiv_of_isUnit_coord bFV bGV aV
     i₀ j k hc
   obtain ⟨tL, htIso⟩ := exists_isIso_intertwinerSection_of_conjAlgEquiv HFF HGG
-    (internalSheafHom S F G) α hα_one hα_comp V eFV eGV T hT
+    (internalSheafHom S F G) α hα_comp V eFV eGV T hT
   exact ⟨V, I, hI, hIpos, eFV, tL, hxV, htIso⟩
 
 /-- The content of Tag 0A2K: the intertwiner sheaf of a given isomorphism of endomorphism sheaves
@@ -300,9 +294,6 @@ private theorem exists_invertible_tensor_iso_of_endomorphism_algebra_iso_aux
       q.IsLocallyFreeData ∧ ∀ i, Nonempty (q.generators i).I)
     (HFF : SheafHom S.sheaf F F) (HGG : SheafHom S.sheaf G G)
     (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens S, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens S) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -337,7 +328,7 @@ private theorem exists_invertible_tensor_iso_of_endomorphism_algebra_iso_aux
         (sheafHomApp HFG U V hVU (N.ι.val.app (op U) t))) := by
     intro x
     obtain ⟨U, I, hI, hIne, eF, t, hxU, ht⟩ :=
-      exists_isIso_intertwinerSection_neighborhood S F G hF hG HFF HGG α hα_one hα_comp x
+      exists_isIso_intertwinerSection_neighborhood S F G hF hG HFF HGG α hα_comp x
     let := hI
     let := hIne
     let := ht
@@ -350,7 +341,10 @@ private theorem exists_invertible_tensor_iso_of_endomorphism_algebra_iso_aux
     fun U s f l => sheafIntertwiner_evaluation_commutes X HFF HGG HFG α.hom U s f l⟩
 
 /-- An isomorphism of the endomorphism algebra sheaves of two positive-rank vector
-bundles is conjugation by an isomorphism after an invertible twist. -/
+bundles is conjugation by an isomorphism after an invertible twist.
+
+The isomorphism `α` is only asked to be compatible with composition over every open: being
+bijective, it then preserves the identities too. -/
 @[stacks 0A2K]
 public theorem exists_invertible_tensor_iso_of_endomorphism_algebra_iso
     (S : Scheme.{u})
@@ -365,9 +359,6 @@ public theorem exists_invertible_tensor_iso_of_endomorphism_algebra_iso
       q.IsLocallyFreeData ∧ ∀ i, Nonempty (q.generators i).I)
     (HFF : SheafHom S.sheaf F F) (HGG : SheafHom S.sheaf G G)
     (α : HFF.obj ≅ HGG.obj)
-    (hα_one : ∀ U : Opens S, HGG.sectionsEquiv U
-      (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (𝟙 (F.over U)))) =
-        𝟙 (G.over U))
     (hα_comp : ∀ (U : Opens S) (f g : F.over U ⟶ F.over U),
       HGG.sectionsEquiv U
         (α.hom.val.app (op U) ((HFF.sectionsEquiv U).symm (f ≫ g))) =
@@ -392,7 +383,7 @@ public theorem exists_invertible_tensor_iso_of_endomorphism_algebra_iso
                 ((((HFF.sectionsEquiv U s).val.app (op (Over.mk (𝟙 U)))).hom f) ⊗ₜ[
                   (O S.toLocallyRingedSpace.toRingedSpace).obj (op U)] l)) :=
   exists_invertible_tensor_iso_of_endomorphism_algebra_iso_aux
-    S F G hF hG HFF HGG α hα_one hα_comp
+    S F G hF hG HFF HGG α hα_comp
 
 
 /-- After an algebra isomorphism of endomorphism algebras, some matrix coefficient of the image of

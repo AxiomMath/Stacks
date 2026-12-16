@@ -217,16 +217,6 @@ open StacksDerivedFunctorComparison
 
 variable {A B : Type*} [Category A] [Category B] [Abelian A] [Abelian B]
 
-/-- The quasi-isomorphisms `Qis(A)` of `K(A)` admit a calculus of left fractions. -/
-lemma hasLeftCalculusOfFractions_qisBig : (qisBig A).HasLeftCalculusOfFractions := by
-  rw [qisBig, HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
-  infer_instance
-
-/-- The quasi-isomorphisms `Qis(A)` of `K(A)` admit a calculus of right fractions. -/
-lemma hasRightCalculusOfFractions_qisBig : (qisBig A).HasRightCalculusOfFractions := by
-  rw [qisBig, HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
-  infer_instance
-
 /-- The quasi-isomorphisms `Qis⁺(A)` of `K⁺(A)` admit a calculus of left fractions. -/
 lemma hasLeftCalculusOfFractions_qisPlus : (qisPlus A).HasLeftCalculusOfFractions := by
   rw [qisPlus, HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
@@ -262,7 +252,6 @@ is defined. -/
 to `Qis(A)`, a functor on the objects where it is defined"]
 noncomputable def rightDerivedK :
     ((Fbig F).rightDerivedDomain (qisBig A)).FullSubcategory ⥤ DerivedCategory B :=
-  haveI := hasLeftCalculusOfFractions_qisBig (A := A)
   (Fbig F).rightDerivedPartial (qisBig A)
 
 /-- **Stacks 0157(1), case (2) of Situation 05T4.** A right derived functor of the additive
@@ -284,7 +273,6 @@ is defined. -/
 to `Qis(A)`, a functor on the objects where it is defined"]
 noncomputable def leftDerivedK :
     ((Fbig F).leftDerivedDomain (qisBig A)).FullSubcategory ⥤ DerivedCategory B :=
-  haveI := hasRightCalculusOfFractions_qisBig (A := A)
   (Fbig F).leftDerivedPartial (qisBig A)
 
 /-- **Stacks 0157(2), case (4) of Situation 05T4.** A left derived functor of the additive

@@ -124,8 +124,7 @@ lemma exists_chart_of_localPresentation (M : SheafOfModules.{u} R) (x : X)
   have hid1g : ∀ i i', (∑ k : LP.Gen, TopCat.Presheaf.germ R.obj U₃ x hxU₃ (A i k)
       * TopCat.Presheaf.germ R.obj U₃ x hxU₃ (B k i')) = if i = i' then 1 else 0 := by
     intro i i'
-    rw [hcoef _ _ (hbasi i).symm i', bas.repr_self]
-    simp [Finsupp.single_apply]
+    rw [hcoef _ _ (hbasi i).symm i', bas.repr_self_apply]
   have hz : ∀ l, (∑ k : LP.Gen, resR R fU (LP.rel l k) • res M fU (LP.gens k))
       = (0 : ToType (M.val.obj (op U₃))) := by
     intro l

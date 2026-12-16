@@ -160,7 +160,7 @@ theorem free_not_equalizer :
         (fun g : squareZeroAlgebra ℚ pairOne →ₐ[ℚ] squareZeroAlgebra ℚ pairOne =>
           g.comp quotHom) η hom₁ = 0 :=
       Finsupp.mapDomain_of_notMem_range η hom₁ hom₁_notMem_range_comp_quot
-    rw [hη, Finsupp.sub_apply, Finsupp.single_eq_same,
+    rw [hη, sub_apply, Finsupp.single_eq_same,
       Finsupp.single_eq_of_ne hom₁_ne_hom₂, sub_zero] at hzero
     exact one_ne_zero (show (1 : ℚ) = 0 from congrArg TrivSqZeroExt.fst hzero)
 

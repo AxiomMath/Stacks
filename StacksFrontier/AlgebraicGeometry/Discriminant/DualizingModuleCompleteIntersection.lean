@@ -162,7 +162,8 @@ private theorem isLocalCompleteIntersection_algebraMap
   rw [RingHom.IsLocalCompleteIntersection, toAlgebra_algebraMap]
   refine ⟨RingHom.finiteType_algebraMap.mpr inferInstance,
     n, MvPolynomial.aeval P.val, P.aeval_val_surjective, ?_⟩
-  change Ideal.IsKoszulRegular (RingHom.ker (MvPolynomial.aeval (R := k) P.val))
+  change Ideal.IsKoszulRegular
+    (RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.aeval (R := k) P.val))
   rw [← P.ker_eq_ker_aeval_val, ← P.span_range_relation_eq_ker]
   exact isKoszulRegularIdeal_span_range P.relation
     (RingHom.isKoszulRegular_relation_of_isRelativeGlobalCompleteIntersection P hP)

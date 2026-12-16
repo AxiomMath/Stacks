@@ -199,6 +199,7 @@ private theorem residueFieldTranscendenceDegree_genericPoint_eq_one (c : C ⟶ S
   have hη : genericPoint X ∈ Set.range j := by
     rw [(genericPoint_spec X).mem_open_set_iff (IsOpenImmersion.isOpen_range j),
       Set.univ_inter]
+    have := (‹IsCurve K c›).toIsVariety.toIsIntegral
     obtain ⟨z⟩ := (inferInstance : Nonempty C)
     exact ⟨j (e.hom z), e.hom z, rfl⟩
   have hs : p (genericPoint X) ∈ Set.range i₀ := by
@@ -218,6 +219,7 @@ dimension is at most the dimension one of `Spec R` plus the transcendence degree
 field extension at its generic point, which is the dimension one of the generic fibre. -/
 theorem topologicalKrullDim_le_two_of_isModel (hX : IsModel c p e) :
     topologicalKrullDim X ≤ 2 := by
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have : IsIntegral X := isIntegral_of_isModel c p e hX
   have : LocallyOfFiniteType p := hX.2.1
   have hR : topologicalKrullDim (Spec (.of R)) = 1 := by
@@ -255,6 +257,7 @@ theorem topologicalKrullDim_eq_two_of_isModel (hX : IsModel c p e)
     topologicalKrullDim X = 2 := by
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
   have : IsOpenImmersion i₀ := genericFiberSpec_isOpenImmersion
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have : IsIntegral X := isIntegral_of_isModel c p e hX
   have : IsNoetherian X := isNoetherian_of_isModel c p e hX
   have : LocallyOfFiniteType p := hX.2.1
@@ -379,6 +382,7 @@ theorem exists_isResolution_of_isModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K
     (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsModel c p e) :
     ∃ (_ : IsIntegral X) (_ : IsNoetherian X) (Y : Scheme.{u}) (f : Y ⟶ X), IsResolution f := by
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have hI : IsIntegral X := isIntegral_of_isModel c p e hX
   have hN : IsNoetherian X := isNoetherian_of_isModel c p e hX
   refine ⟨hI, hN, ?_⟩

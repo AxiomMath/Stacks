@@ -290,9 +290,7 @@ private lemma bijective_baseChange_of_bijective_liftBaseChange
     simp [he', LinearMap.liftBaseChange_tmul]
   have hb : Function.Bijective ((LinearMap.baseChange A
       ((KaehlerDifferential.map T T R B).liftBaseChange B)) ∘ e.symm) := by
-    change Function.Bijective ((LinearMap.baseChange A
-      ((KaehlerDifferential.map T T R B).liftBaseChange B)).comp e.symm.toLinearMap)
-    rw [he]
+    rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, he]
     exact hbij
   exact (EquivLike.bijective_comp e.symm _).mp hb
 

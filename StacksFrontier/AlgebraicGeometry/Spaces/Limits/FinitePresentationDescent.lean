@@ -1869,24 +1869,6 @@ private theorem isPullback_kernelPair_diagonal
   · simp only [IsPullback.lift_fst, ← hρ₁, reassoc_of% h₁]
   · simp only [IsPullback.lift_snd, ← hρ₂, reassoc_of% h₁]
 
-private theorem mono_of_mono_left {C : Type*} [Category* C] {X : C} {A A' : Over X}
-    (f : A ⟶ A') (hf : Mono f.left) : Mono f := by
-  refine ⟨fun {T} g h hgh => ?_⟩
-  apply Over.OverMorphism.ext
-  apply (cancel_mono f.left).mp
-  simpa only [Over.comp_left] using congrArg (fun k => k.left) hgh
-
-private theorem mono_left_of_mono {C : Type*} [Category* C] {X : C} {A A' : Over X}
-    (f : A ⟶ A') (hf : Mono f) : Mono f.left := by
-  refine ⟨fun {T} g h hgh => ?_⟩
-  have hb : h ≫ A.hom = g ≫ A.hom := by
-    rw [← Over.w f, ← Category.assoc, ← hgh, Category.assoc, Over.w f]
-  let g' : Over.mk (g ≫ A.hom) ⟶ A := Over.homMk g
-  let h' : Over.mk (g ≫ A.hom) ⟶ A := Over.homMk h hb
-  have hgh' : g' ≫ f = h' ≫ f := Over.OverMorphism.ext (by simpa [g', h'] using hgh)
-  simpa [g', h'] using congrArg (fun k => k.left) ((cancel_mono f).mp hgh')
-
-
 /-- A morphism of the site whose Yoneda image is a monomorphism of presheaves is a
 monomorphism of schemes over the base. -/
 @[sga "3 VIB 10.1" "partial"]

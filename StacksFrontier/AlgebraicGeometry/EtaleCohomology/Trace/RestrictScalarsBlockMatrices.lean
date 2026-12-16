@@ -245,7 +245,7 @@ theorem restrictScalarsCoordMatrix_mul (t : s) (X : Matrix (Fin m) (Fin m) E₁)
     Matrix.mulVecLin_apply, Function.comp_apply, Module.Basis.coord_apply, Matrix.mulVec,
     dotProduct, Matrix.map_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← smul_eq_mul, algebraMap_smul, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [← smul_eq_mul, algebraMap_smul, map_smul, smul_apply, smul_eq_mul]
 
 /-- The image of the scalar matrix `e` under `algebraMap E₁ E₂` is the scalar matrix of the image
 of `e`. -/

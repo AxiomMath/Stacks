@@ -70,7 +70,7 @@ public theorem restrictScalarsMatrix_mulVec_restrictScalarsCoords {m n : ℕ}
   rw [restrictScalarsCoords_apply, Matrix.mulVec, dotProduct, ← finProdFinEquiv.sum_comp,
     Fintype.sum_prod_type]
   simp only [restrictScalarsMatrix_apply, restrictScalarsCoords_apply]
-  rw [Matrix.mulVec, dotProduct, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+  rw [Matrix.mulVec, dotProduct, map_sum, FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   have := congrFun (Algebra.leftMulMatrix_mulVec_repr b (M i j) (x j)) l
   rw [Matrix.mulVec, dotProduct] at this

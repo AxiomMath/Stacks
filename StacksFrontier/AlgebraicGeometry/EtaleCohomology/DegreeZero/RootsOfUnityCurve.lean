@@ -69,6 +69,7 @@ public theorem baseRootsToEtaleH0_bijective_of_isCurve
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})] :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) := by
+  have := ‹IsCurve k f›.toIsVariety.toIsIntegral
   refine baseRootsToEtaleH0_bijective_of_isIntegral B k X hX f n (Nat.pos_of_ne_zero ?_)
   rintro rfl
   simp at hn

@@ -235,6 +235,7 @@ theorem isRepresentable_picardFunctor_of_isSepClosed (k : Type u) [Field k] [IsS
         ((degreeLocus (B.inclusion.map f) (topologicalKrullDim_fiber_le_one_of_isCurve k _) σ hσ P e
           d).ι ≫ P.X.hom)
       inferInstance)
+  have := (‹IsCurve k (B.inclusion.map f)›).toIsVariety.toIsIntegral
   exact (picardFunctorRepresentableBy B hX hk f σ hσ P e hP
     (fun U => isIso_bcProj_c (B.inclusion.map f) σ hσ (siteOver B hk U))).isRepresentable
 

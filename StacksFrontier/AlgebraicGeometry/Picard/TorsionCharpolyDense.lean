@@ -53,8 +53,8 @@ private theorem coeff_eq_one_of_map_toZModPow_eq_charpoly {F : ℤ_[ℓ][X]}
 group. -/
 private theorem coe_mem_torsionBy_iff_mem_tors {Q : Type*} [AddCommGroup Q] {K : AddSubgroup Q}
     {n : ℕ} (x : K) : (x : Q) ∈ Submodule.torsionBy ℤ Q (n : ℤ) ↔ x ∈ tors K n := by
-  rw [mem_tors, Submodule.mem_torsionBy_iff, ← Subtype.coe_inj, AddSubgroup.coe_nsmul,
-    AddSubgroup.coe_zero, natCast_zsmul]
+  rw [AddSubgroup.torsionBy.nsmul_iff, Submodule.mem_torsionBy_iff, ← Subtype.coe_inj,
+    AddSubgroup.coe_nsmul, AddSubgroup.coe_zero, natCast_zsmul]
 
 /-- For an integer matrix `M` reducing modulo `ℓ^N` to `R` evaluated at the level-`N` matrix of
 `u`, the kernel of `M` on `(ℤ/ℓ^N)^r` is the `ℓ^N`-torsion of `Ker R(u)`. -/

@@ -210,7 +210,7 @@ lemma finiteEtaleBaseChangeSection_comp_factor_left {x a : FiniteEtaleCovers B S
 -- `FiniteEtaleCovers.baseChange` is a plain `def`, so a goal composing a morphism into the total
 -- space of a base change with a projection of the fibre product is not type-correct at
 -- `implicit` transparency and `rw` refuses it.
-attribute [local implicit_reducible] FiniteEtaleCovers.baseChange MorphismProperty.Arrow.mk in
+attribute [local implicit_reducible] FiniteEtaleCovers.baseChange in
 /-- **The gluing half of condition (2) of Stacks 026F for `FÉt`.** Let `a` and `b` be finite
 étale covers, let `u` be a morphism of their bases and let `R` be a covering sieve of the base
 of `a`. A family of morphisms `W ⟶ b` of `FÉt`, one for each morphism `W ⟶ a` lying over a

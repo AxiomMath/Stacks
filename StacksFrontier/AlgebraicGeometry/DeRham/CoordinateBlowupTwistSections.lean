@@ -43,8 +43,8 @@ theorem exists_polyLaurent_eq (g : ((Fin m ⊕ Fin n) →₀ ℤ) →₀ R)
   classical
   refine ⟨Stacks.MoreMorphisms.gammaEquiv R m n
     (∑ e ∈ g.support, MvPolynomial.monomial (Finsupp.mapRange Int.toNat (by simp) e) (g e)), ?_⟩
-  simp only [polyLaurent, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply, map_sum, toLaurent_monomial]
+  simp only [polyLaurent, RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply,
+    map_sum, toLaurent_monomial]
   conv_rhs => rw [← AddMonoidAlgebra.ofCoeff_coeff (AddMonoidAlgebra.ofCoeff g),
     AddMonoidAlgebra.coeff_ofCoeff, ← Finsupp.sum_single g, Finsupp.sum,
     AddMonoidAlgebra.ofCoeff_sum]

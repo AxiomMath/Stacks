@@ -346,7 +346,7 @@ theorem isIntegral_pow_mul_derivL (D : Derivation k B B) (hD : D (algebraMap k[X
   rw [pow_mul_derivL_eq D hD m z, ← hw]
   refine (Valuation.map_add _ _ _).trans (max_le (valuation_theta_le_one D hD v w) ?_)
   rw [map_mul]
-  exact mul_le_one' (v.valuation_natCast_le_one _) (v.valuation_le_one w)
+  exact mul_le_one (v.valuation_natCast_le_one _) (v.valuation_le_one w)
 
 /-! ### Elements of `B` without pole at infinity are constant -/
 

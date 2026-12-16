@@ -405,8 +405,7 @@ private lemma isNode_iff_and_isNode_of_depth_of_isTranscendentalSeparable
           IsNode k X ((pullback.fst f g).base y) := by
     intro hfitB t ht htreg
     refine hnode.mpr ((hTFAE.out 5 1).mp ?_)
-    exact ⟨Algebra.isTranscendentalSeparable_of_perfectField K _,
-      depth_eq_one_of_isSMulRegular_of_flat ht htreg hdimB, hfitB⟩
+    exact ⟨inferInstance, depth_eq_one_of_isSMulRegular_of_flat ht htreg hdimB, hfitB⟩
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, fun h => ?_⟩
   · obtain ⟨-, hredB, hfitB⟩ := (hTFAE.out 1 4).mp (hnode.mp h)
     have := hredB

@@ -108,13 +108,13 @@ public noncomputable def overComparison :
 sheaves.  Both composites restrict a section along the product projection and then transport it
 along `φ`; they agree because `φ` is natural and the horizontal isomorphism of the square is the
 product comparison map, whose composite with the projection is the image of the projection. -/
-public theorem comparisonComp_overComparison
+public theorem pushforwardCompHom_overComparison
     (e : Over.star X ⋙ Over.post F ≅ F ⋙ Over.star (F.obj X))
     (hleft : ∀ Y : C, (e.hom.app Y).left = prodComparison F X Y) :
-    comparisonComp φ (pushforwardOver (F.obj X)) ≫
+    pushforwardCompHom φ (pushforwardOver (F.obj X)) ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J
           (K.over (F.obj X))).app (R'.over (F.obj X)) =
-      comparisonComp (pushforwardOver X) (overComparison φ X) := by
+      pushforwardCompHom (pushforwardOver X) (overComparison φ X) := by
   ext : 2
   funext Y
   change φ.hom.app Y ≫ R'.obj.map (prod.snd).op ≫
@@ -152,7 +152,7 @@ public noncomputable def overFunctorPullbackIso
       pullback.{v} φ ⋙ overFunctor.{v} R' (F.obj X) :=
   Functor.isoWhiskerRight (pullbackPushforwardOverIso.{v} X).symm _ ≪≫
     pullbackSquareIso.{v} (pushforwardOver X) (overComparison φ X) φ
-      (pushforwardOver (F.obj X)) e (comparisonComp_overComparison φ X e hleft) ≪≫
+      (pushforwardOver (F.obj X)) e (pushforwardCompHom_overComparison φ X e hleft) ≪≫
     Functor.isoWhiskerLeft _ (pullbackPushforwardOverIso.{v} (F.obj X))
 
 end SheafOfModules

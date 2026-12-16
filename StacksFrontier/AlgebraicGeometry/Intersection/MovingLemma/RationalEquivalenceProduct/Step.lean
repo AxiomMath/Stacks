@@ -135,6 +135,8 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
       (zeroFiber p (W i)).subschemeι r).val -
       (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
         (infinityFiber p (W i)).subschemeι r).val)) = α at hαz hαmem ⊢
+  have := (‹IsVariety k p›).toIsIntegral
+  have := (‹IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))›).toIsIntegral
   -- `Y` has the dimension of `X̄`
   obtain ⟨y₁⟩ : Nonempty Y := ⟨z⟩
   have hdY : topologicalKrullDim Y = (n : WithBot ℕ∞) := by

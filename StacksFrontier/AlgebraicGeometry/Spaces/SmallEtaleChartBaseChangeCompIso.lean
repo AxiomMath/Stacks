@@ -265,9 +265,9 @@ along `(V ×_C A) ×_A D ⟶ V ×_C A` is pulling it back along `V ×_C D ⟶ V`
 comparison `AlgebraicGeometry.Space.smallBaseChangeChartCompIso` of the two base changes.
 
 This is the analogue, for the chart base change of a representable morphism of algebraic spaces,
-of `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp`. -/
-theorem smallBaseChangeSharp_comparisonComp :
-    SheafOfModules.comparisonComp (smallBaseChangeSharp B S hS g hrepg)
+of `AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_pushforwardCompHom`. -/
+theorem smallBaseChangeSharp_pushforwardCompHom :
+    SheafOfModules.pushforwardCompHom (smallBaseChangeSharp B S hS g hrepg)
           (smallBaseChangeSharp B S hS h hreph) ≫
         (Functor.sheafPushforwardContinuousNatTrans
             (smallBaseChangeChartCompIso B S hS h g hreph hrepg hrephg).hom RingCat.{u}

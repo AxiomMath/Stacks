@@ -195,25 +195,29 @@ theorem gradedRecord_eq_rTensor_of_ringHom (gradingP : ℕ → Submodule k P)
     (hπ'smul : ∀ (a : TrivSqZeroExt k M') (y : Q'), π' (a • y) = TrivSqZeroExt.fst a • π' y)
     (hπ'surj : Function.Surjective π')
     (hπ'ker : ∀ y : Q', π' y = 0 ↔
-      y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k M') • (⊤ : Submodule (TrivSqZeroExt k M') Q'))
-    (θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M)) ⊗[k] P →+ Q)
-    (hθ : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M))) (y : Q),
+      y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k) •
+        (⊤ : Submodule (TrivSqZeroExt k M') Q'))
+    (θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k)) ⊗[k] P →+ Q)
+    (hθ : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k))) (y : Q),
       θ (b ⊗ₜ π y) = (b : TrivSqZeroExt k M) • y)
-    (θ' : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M')) ⊗[k] P →+ Q')
-    (hθ' : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M'))) (y : Q'),
+    (θ' : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k)) ⊗[k] P →+ Q')
+    (hθ' : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k))) (y : Q'),
       θ' (b ⊗ₜ π' y) = (b : TrivSqZeroExt k M') • y)
     (ρ : Q →+* Q')
-    (ψ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M)) →ₗ[k]
-      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M')))
+    (ψ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k)) →ₗ[k]
+      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k)))
     (hρπ : ∀ y, π' (ρ y) = π y)
-    (hρsmul : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M))) (y : Q),
+    (hρsmul : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k))) (y : Q),
       ((ψ b : TrivSqZeroExt k M')) • ρ y = ρ ((b : TrivSqZeroExt k M) • y))
     {n r : ℕ} {e : Fin r → ℕ} {q : Fin n → Q} (F : Fin r → MvPolynomial (Fin n) k)
     (hρaeval : ∀ j, ρ (aeval q (MvPolynomial.map (algebraMap k (TrivSqZeroExt k M)) (F j))) =
       aeval (fun i => ρ (q i))
         (MvPolynomial.map (algebraMap k (TrivSqZeroExt k M')) (F j)))
-    {g : (j : Fin r) → ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M)) ⊗[k] ↥(gradingP (e j))}
-    {g' : (j : Fin r) → ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M')) ⊗[k] ↥(gradingP (e j))}
+    {g : (j : Fin r) →
+      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k)) ⊗[k] ↥(gradingP (e j))}
+    {g' : (j : Fin r) →
+      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k)) ⊗[k]
+        ↥(gradingP (e j))}
     (hg : ∀ j, θ (LinearMap.lTensor _ (gradingP (e j)).subtype (g j)) =
       -aeval q (MvPolynomial.map (algebraMap k (TrivSqZeroExt k M)) (F j)))
     (hg' : ∀ j, θ' (LinearMap.lTensor _ (gradingP (e j)).subtype (g' j)) =
@@ -221,7 +225,8 @@ theorem gradedRecord_eq_rTensor_of_ringHom (gradingP : ℕ → Submodule k P)
         (MvPolynomial.map (algebraMap k (TrivSqZeroExt k M')) (F j))) :
     g' = fun j => LinearMap.rTensor ↥(gradingP (e j)) ψ (g j) := by
   have hinj' := injective_lTensor_subtype_record gradingP gradingQ'
-    (TrivSqZeroExt.fstHom k k M') π' (RingHom.ker (TrivSqZeroExt.fstHom k k M'))
+    (TrivSqZeroExt.fstHom k k M') π'
+    (RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k))
     TrivSqZeroExt.ker_fstHom_mul_self_eq_bot
     TrivSqZeroExt.sub_algebraMap_fst_mem_ker_fstHom hπ'mem hπ'smul hπ'surj hπ'ker θ' hθ'
   refine funext fun j => ?_
@@ -258,23 +263,25 @@ theorem squareZeroRecord_eq_lTensor_of_ringHom (gradingP : ℕ → Submodule k P
     (hπsmul : ∀ (a : TrivSqZeroExt k M) (y : Q), π (a • y) = TrivSqZeroExt.fst a • π y)
     (hπsurj : Function.Surjective π)
     (hπker : ∀ y : Q, π y = 0 ↔
-      y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k M) • (⊤ : Submodule (TrivSqZeroExt k M) Q))
+      y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k) •
+        (⊤ : Submodule (TrivSqZeroExt k M) Q))
     (hπ'mem : ∀ (e' : ℕ) (y : Q'), y ∈ gradingQ' e' → π' y ∈ gradingP e')
     (hπ'smul : ∀ (a : TrivSqZeroExt k M') (y : Q'), π' (a • y) = TrivSqZeroExt.fst a • π' y)
     (hπ'surj : Function.Surjective π')
     (hπ'ker : ∀ y : Q', π' y = 0 ↔
-      y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k M') • (⊤ : Submodule (TrivSqZeroExt k M') Q'))
-    (θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M)) ⊗[k] P →+ Q)
-    (hθ : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M))) (y : Q),
+      y ∈ RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k) •
+        (⊤ : Submodule (TrivSqZeroExt k M') Q'))
+    (θ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k)) ⊗[k] P →+ Q)
+    (hθ : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k))) (y : Q),
       θ (b ⊗ₜ π y) = (b : TrivSqZeroExt k M) • y)
-    (θ' : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M')) ⊗[k] P →+ Q')
-    (hθ' : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M'))) (y : Q'),
+    (θ' : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k)) ⊗[k] P →+ Q')
+    (hθ' : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k))) (y : Q'),
       θ' (b ⊗ₜ π' y) = (b : TrivSqZeroExt k M') • y)
     (ρ : Q →+* Q')
-    (ψ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M)) →ₗ[k]
-      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M')))
+    (ψ : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k)) →ₗ[k]
+      ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k)))
     (hρπ : ∀ y, π' (ρ y) = π y)
-    (hρsmul : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M))) (y : Q),
+    (hρsmul : ∀ (b : ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k))) (y : Q),
       ((ψ b : TrivSqZeroExt k M')) • ρ y = ρ ((b : TrivSqZeroExt k M) • y))
     (hρmem : ∀ (e' : ℕ) (y : Q), y ∈ gradingQ e' → ρ y ∈ gradingQ' e')
     (f : M →ₗ[k] M')
@@ -292,13 +299,17 @@ theorem squareZeroRecord_eq_lTensor_of_ringHom (gradingP : ℕ → Submodule k P
     {w' : (((j : Fin r) → ↥(gradingP (e j))) ⧸
       LinearMap.range (gradedJacobian gradingP hx F hF)) ⊗[k] M'}
     (hw : ∀ q : Fin n → Q, (∀ i, q i ∈ gradingQ (d i)) → (∀ i, π (q i) = x i) →
-      ∀ g : (j : Fin r) → ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M)) ⊗[k] ↥(gradingP (e j)),
+      ∀ g : (j : Fin r) →
+        ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k)) ⊗[k]
+          ↥(gradingP (e j)),
         (∀ j, θ (LinearMap.lTensor _ (gradingP (e j)).subtype (g j)) =
           -aeval q (MvPolynomial.map (algebraMap k (TrivSqZeroExt k M)) (F j))) →
         gradedJacobianCokernelRecord gradingP hx F hF
           (TrivSqZeroExt.kerFstHomEquiv (R := k) (M := M)).toLinearMap g = w)
     (hw' : ∀ q : Fin n → Q', (∀ i, q i ∈ gradingQ' (d i)) → (∀ i, π' (q i) = x i) →
-      ∀ g : (j : Fin r) → ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M')) ⊗[k] ↥(gradingP (e j)),
+      ∀ g : (j : Fin r) →
+        ↥(RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k)) ⊗[k]
+          ↥(gradingP (e j)),
         (∀ j, θ' (LinearMap.lTensor _ (gradingP (e j)).subtype (g j)) =
           -aeval q (MvPolynomial.map (algebraMap k (TrivSqZeroExt k M')) (F j))) →
         gradedJacobianCokernelRecord gradingP hx F hF
@@ -307,13 +318,15 @@ theorem squareZeroRecord_eq_lTensor_of_ringHom (gradingP : ℕ → Submodule k P
   obtain ⟨q, hqmem, hq⟩ := exists_homogeneous_lift_generators gradingP gradingQ π hπmem hπsurj
     d x hx
   obtain ⟨g, hg⟩ := exists_gradedRecord gradingP gradingQ (TrivSqZeroExt.fstHom k k M) π
-    (RingHom.ker (TrivSqZeroExt.fstHom k k M)) TrivSqZeroExt.ker_fstHom_mul_self_eq_bot
+    (RingHom.ker (TrivSqZeroExt.fstHom k k M : TrivSqZeroExt k M →+* k))
+    TrivSqZeroExt.ker_fstHom_mul_self_eq_bot
     TrivSqZeroExt.sub_algebraMap_fst_mem_ker_fstHom hπmem hπsmul hπsurj hπker θ hθ hqmem hq
     F hF hF0
   have hqmem' : ∀ i, ρ (q i) ∈ gradingQ' (d i) := fun i => hρmem _ _ (hqmem i)
   have hq' : ∀ i, π' (ρ (q i)) = x i := fun i => (hρπ (q i)).trans (hq i)
   obtain ⟨g', hg'⟩ := exists_gradedRecord gradingP gradingQ' (TrivSqZeroExt.fstHom k k M') π'
-    (RingHom.ker (TrivSqZeroExt.fstHom k k M')) TrivSqZeroExt.ker_fstHom_mul_self_eq_bot
+    (RingHom.ker (TrivSqZeroExt.fstHom k k M' : TrivSqZeroExt k M' →+* k))
+    TrivSqZeroExt.ker_fstHom_mul_self_eq_bot
     TrivSqZeroExt.sub_algebraMap_fst_mem_ker_fstHom hπ'mem hπ'smul hπ'surj hπ'ker θ' hθ'
     (q := fun i => ρ (q i)) hqmem' hq' F hF hF0
   have hgg : g' = fun j => LinearMap.rTensor ↥(gradingP (e j)) ψ (g j) :=

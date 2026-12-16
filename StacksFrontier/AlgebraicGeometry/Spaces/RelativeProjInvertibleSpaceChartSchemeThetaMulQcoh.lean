@@ -80,9 +80,6 @@ open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {W F : BigFppfOver B S hS}
   (c : W ⟶ F)
 
-set_option maxHeartbeats 400000 in
--- eliminating the heterogeneous equalities and matching the scheme-level square unfolds
--- large quasi-coherent module terms, which exceeds the default heartbeat limit
 /-- **The multiplicative square of the scheme factor of a chart map, as morphisms of
 quasi-coherent modules, from its scheme-level form.**  For a morphism `c : W ⟶ F` of the site, a
 homomorphism `θ` of [Stacks, Tag 01O9] on `W` (`P`, read along a right inverse `g` of

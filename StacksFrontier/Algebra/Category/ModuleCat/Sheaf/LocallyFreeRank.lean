@@ -1167,7 +1167,7 @@ theorem Trivialization.stalk_linearEquiv_finsupp
   change (Finsupp.mapRange.addEquiv e.toAddEquiv (e.symm c • g m)) i
       = (c • Finsupp.mapRange.addEquiv e.toAddEquiv (g m)) i
   have he : ∀ y : restrictStalkRing X O x U hU, (e.toAddEquiv y) = e y := fun _ => rfl
-  simp only [Finsupp.mapRange.addEquiv_apply, Finsupp.mapRange_apply, Finsupp.coe_smul,
+  simp only [Finsupp.mapRange.addEquiv_apply, Finsupp.mapRange_apply, FunLike.coe_smul,
     Pi.smul_apply, smul_eq_mul, he, map_mul, e.apply_symm_apply]
 
 /-- **Well-definedness of the rank (crux).**  Any two trivialisations of `F` whose open

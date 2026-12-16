@@ -136,7 +136,6 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PullbackULift
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PullbackUnitOfTerminal
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PullbackUnivLE
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardAdjunction
-public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardIndexIso
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PushforwardPushforwardAdjunction
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.QuasiIso
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.QuasicoherentChaotic
@@ -24025,6 +24024,7 @@ public import StacksFrontier.AlgebraicGeometry.Modules.TildeReflexiveRank
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeSymmetricPower
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeTensorPower
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeTransportRestrict
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 public import StacksFrontier.AlgebraicGeometry.Modules.TransposeFactorization
 public import StacksFrontier.AlgebraicGeometry.Modules.TrivialGenerator
 public import StacksFrontier.AlgebraicGeometry.Modules.TrivialisationTransport

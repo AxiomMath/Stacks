@@ -70,6 +70,10 @@ theorem nonempty_linearSeries_relativeDifferentials (hg : 1 ≤ genus f) :
            V := ⊤
            finrank_eq := by rw [finrank_top, h0]; omega }⟩
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- On a smooth proper curve `X` over a perfect field `k` with `H⁰(X, 𝒪_X) = k` and genus
 `g ≥ 2`, a pencil in the canonical linear series gives a nonconstant morphism `X ⟶ 𝐏¹_k` over `k`
 of degree at most `2g - 2` ([Stacks, Tags 0CCQ, 0CCR]). -/

@@ -43,6 +43,7 @@ theorem topologicalKrullDim_eq_of_smoothOfRelativeDimension {k : Type u} [Field 
 /-- **A smooth curve is smooth of relative dimension one.** -/
 theorem smoothOfRelativeDimension_one_of_isCurve (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] : SmoothOfRelativeDimension 1 f := by
+  have := (‹IsCurve k f›).toIsVariety.toIsIntegral
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f 1 fun x ↦ ?_
   rw [topologicalKrullDimAt_fiber_eq,
     ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,

@@ -457,7 +457,7 @@ theorem isUnramifiedAt_of_formallyUnramified_localAtGen {F K'' N : Type*} [Field
   have hle : Ideal.span {adjoinGen F s} ≤
       P.comap (algebraMap (Algebra.adjoin F {s}) (integralClosure (Algebra.adjoin F {s}) N)) :=
     (Ideal.span_singleton_le_iff_mem _).mpr hsP
-  have heq := (hP₀.eq_of_le (Ideal.comap_isPrime _ P).ne_top hle).symm
+  have heq := (hP₀.eq_of_le (Ideal.comap_isPrime P _).ne_top hle).symm
   have hdisj : Disjoint ((Ideal.span {adjoinGen F s}).primeCompl : Set (Algebra.adjoin F {s}))
       (P.comap (algebraMap (Algebra.adjoin F {s}) (integralClosure (Algebra.adjoin F {s}) N))) :=
     Set.disjoint_left.mpr fun m hm hmP ↦ hm (heq ▸ hmP)

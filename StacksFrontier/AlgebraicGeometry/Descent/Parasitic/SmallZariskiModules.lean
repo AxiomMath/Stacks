@@ -87,17 +87,6 @@ public noncomputable def smallZariskiModuleEquiv
         (SmallZariski.topology B S hS)).obj
           (SmallZariski.structureSheaf B S hS) :=
     ObjectProperty.homMk ((smallZariskiStructureSheaf_iso B S hS).inv.hom)
-  have hψ_hom :
-      ψ.hom =
-        ((smallZariskiSheafEquivWith B S hS RingCat).counitIso.app
-          S.ringCatSheaf).inv.hom ≫
-        ((smallZariskiSheafEquivWith B S hS RingCat).functor.map
-          (smallZariskiStructureSheaf_pullbackIso B S hS).hom).hom := by
-    rfl
-  have hleft :
-      Functor.whiskerRight (NatTrans.op E.counit) S.ringCatSheaf.obj =
-        ((smallZariskiSheafEquivWith B S hS RingCat).counitIso.app
-          S.ringCatSheaf).inv.hom := rfl
   have hcancel :
       ((smallZariskiSheafEquivWith B S hS RingCat).functor.map
         (smallZariskiStructureSheaf_pullbackIso B S hS).hom).hom ≫
@@ -110,22 +99,30 @@ public noncomputable def smallZariskiModuleEquiv
     have happ := congrArg
       (fun f => f.hom.app (E.inverse.op.obj X)) hglobal
     exact congrArg (fun f => f x) happ
+  -- `ψ` is the inverse of the counit of the equivalence of sheaf categories followed by the
+  -- image of `smallZariskiStructureSheaf_pullbackIso`, and the inverse of the counit is, on
+  -- sections, restriction along the counit of `E`; `hcancel` cancels the rest.
   have h₁ :
-      Functor.whiskerRight (NatTrans.op E.counit)
-          (S.ringCatSheaf : Sheaf (Opens.grothendieckTopology S.carrier) RingCat).obj =
-        ψ.hom ≫ E.inverse.op.whiskerLeft φ.hom := by
-    rw [hleft, hψ_hom]
-    exact ((congrArg (fun z =>
-      ((smallZariskiSheafEquivWith B S hS RingCat).counitIso.app S.ringCatSheaf).inv.hom ≫ z)
-      hcancel).trans (Category.comp_id _)).symm
+      haveI := Functor.isContinuous_comp E.inverse E.functor
+        (Opens.grothendieckTopology S.carrier) (SmallZariski.topology B S hS)
+        (Opens.grothendieckTopology S.carrier)
+      SheafOfModules.pushforwardIdHom S.ringCatSheaf ≫
+        (Functor.sheafPushforwardContinuousNatTrans E.counit _ _ _).app S.ringCatSheaf =
+      SheafOfModules.pushforwardCompHom ψ φ := by
+    ext X : 3
+    exact (Category.id_comp _).trans (((congrArg (_ ≫ ·) (NatTrans.congr_app hcancel X)).trans
+      (Category.comp_id _)).symm.trans (Category.assoc _ _ _).symm)
   have htri (X : SmallZariski B S hS) :
       E.functor.map (E.unit.app X) ≫ E.counitIso.hom.app (E.functor.obj X) =
         𝟙 (E.functor.obj X) := E.functor_unitIso_comp X
   have h₂ :
-      φ.hom ≫ E.functor.op.whiskerLeft ψ.hom ≫
-        Functor.whiskerRight (NatTrans.op E.unit)
-          (SmallZariski.structureSheaf B S hS).obj =
-        𝟙 (SmallZariski.structureSheaf B S hS).obj := by
+      haveI := Functor.isContinuous_comp E.functor E.inverse
+        (SmallZariski.topology B S hS) (Opens.grothendieckTopology S.carrier)
+        (SmallZariski.topology B S hS)
+      SheafOfModules.pushforwardCompHom φ ψ ≫
+        (Functor.sheafPushforwardContinuousNatTrans E.unit _ _ _).app
+          (SmallZariski.structureSheaf B S hS) =
+      SheafOfModules.pushforwardIdHom (SmallZariski.structureSheaf B S hS) := by
     ext X x
     let j := E.unit.app (Opposite.unop X)
     have hαnat :
@@ -147,8 +144,7 @@ public noncomputable def smallZariskiModuleEquiv
     have hαnat_apply := congrArg (fun f => f t) hαnat
     have hres_apply := congrArg (fun f => f r) hres
     simp only [SmallZariski.structureSheaf_obj, Functor.comp_obj, Functor.op_obj,
-      Functor.id_obj, Opposite.op_unop, ObjectProperty.ι_obj, Over.forget_obj, Scheme.Γ_obj,
-      CommRingCat.forgetToRingCat_obj, NatTrans.id_app, RingCat.hom_id]
+      ObjectProperty.ι_obj, Over.forget_obj, Scheme.Γ_obj, CommRingCat.forgetToRingCat_obj]
     change (CommRingCat.Hom.hom
         (Scheme.Hom.appTop (Over.Hom.left j.hom).hom))
         ((RingCat.Hom.hom
@@ -177,8 +173,7 @@ public noncomputable def smallZariskiModuleEquiv
     have hglobal := (smallZariskiStructureSheaf_pullbackIso B S hS).inv_hom_id
     have happ := congrArg (fun f => f.hom.app X) hglobal
     exact congrArg (fun f => f x) happ
-  exact (SheafOfModules.pushforwardPushforwardEquivalence
-    (eqv := E) φ ψ h₁ h₂).symm
+  exact (SheafOfModules.pushforwardPushforwardEquivalence (eqv := E) φ ψ h₁ h₂).symm
 /-- The module equivalence induces the usual equivalence on underlying sheaves
 of sets. -/
 @[stacks 03FG "compatibility with underlying sheaves"]

@@ -248,11 +248,11 @@ theorem map_infinityChartResidualIdeal_self (I : Ideal A) :
   refine congrArg Ideal.span (Set.ext fun z => ⟨?_, ?_⟩)
   · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
     refine ⟨_, ⟨⟨a, by rw [pow_one]; exact a.property⟩, rfl⟩, ?_⟩
-    rw [conormalEquivInfinityChartFibre_classOfPow]
+    rw [RingHom.coe_coe, conormalEquivInfinityChartFibre_classOfPow]
     rfl
   · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
     refine ⟨_, ⟨⟨a, by simpa using a.property⟩, rfl⟩, ?_⟩
-    rw [conormalEquivInfinityChartFibre_classOfPow]
+    rw [RingHom.coe_coe, conormalEquivInfinityChartFibre_classOfPow]
     rfl
 
 /-- Cancelling a nonzerodivisor from a principal power: `c g ∈ (g)^(k+1)` forces `c ∈ (g)^k`. -/

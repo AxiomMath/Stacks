@@ -108,7 +108,7 @@ def constTerm : ring k →ₐ[k] k :=
 @[simp] lemma constTerm_xx (n : ℤ) : constTerm k (xx k n) = 0 := by simp [xx]
 
 /-- The point of `Spec R` all of whose coordinates `x_n` vanish. -/
-def originIdeal : Ideal (ring k) := RingHom.ker (constTerm k)
+def originIdeal : Ideal (ring k) := RingHom.ker (constTerm k : ring k →+* k)
 
 /-- The constant-term homomorphism is surjective. -/
 lemma constTerm_surjective : Function.Surjective (constTerm k) :=
@@ -295,7 +295,7 @@ def toPoly : ring k →ₐ[k] Polynomial k :=
     toPoly k n (Ideal.Quotient.mk _ f) = toPolyAux k n f := rfl
 
 /-- The prime `(x_m ; m ≠ n)` of `R`, the kernel of `R → k[t]`. -/
-def coordIdeal : Ideal (ring k) := RingHom.ker (toPoly k n)
+def coordIdeal : Ideal (ring k) := RingHom.ker (toPoly k n : ring k →+* Polynomial k)
 
 /-- The ideal `(x_m ; m ≠ n)` is prime. -/
 instance coordIdeal_isPrime : (coordIdeal k n).IsPrime :=
@@ -306,7 +306,7 @@ lemma coordIdeal_le_originIdeal : coordIdeal k n ≤ originIdeal k := by
   intro r hr
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective r
   have h1 : toPolyAux k n f = 0 := by
-    rw [coordIdeal, RingHom.mem_ker, toPoly_mk] at hr; exact hr
+    rw [coordIdeal, RingHom.mem_ker, RingHom.coe_coe, toPoly_mk] at hr; exact hr
   rw [mem_originIdeal_iff, constTerm_mk,
     ← apply_eq_aeval_zero_of_apply_X_eq_zero k (toPolyAux k n) (Polynomial.aeval (0 : k)) ?_ f]
   · simp [h1]
@@ -315,7 +315,7 @@ lemma coordIdeal_le_originIdeal : coordIdeal k n ≤ originIdeal k := by
 
 /-- The variable `x_n` does not lie in the prime `(x_m ; m ≠ n)`. -/
 lemma xx_notMem_coordIdeal : xx k n ∉ coordIdeal k n := by
-  rw [coordIdeal, RingHom.mem_ker]
+  rw [coordIdeal, RingHom.mem_ker, RingHom.coe_coe]
   simp only [xx, toPoly_mk, toPolyAux, MvPolynomial.aeval_X]
   exact Polynomial.X_ne_zero
 

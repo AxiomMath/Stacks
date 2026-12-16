@@ -179,7 +179,7 @@ public theorem exists_solution_of_henselianPair
     Algebra.FinitePresentation.quotient hJfg
   have hJle : ∀ x ∈ J, MvPolynomial.aeval â x = 0 := by
     intro x hx
-    have : J ≤ RingHom.ker (MvPolynomial.aeval â : MvPolynomial (Fin n) A →ₐ[A] _) := by
+    have : J ≤ RingHom.ker (RingHomClass.toRingHom (MvPolynomial.aeval (R := A) â)) := by
       rw [hJdef, Ideal.span_le]
       rintro y ⟨j, rfl⟩
       simpa using hâ j

@@ -99,7 +99,7 @@ private theorem IsLocalization.ringEquivOfRingEquiv_comp_eq {R A B S P Q : Type*
   refine IsLocalization.ringHom_ext M (RingHom.ext fun a ↦ ?_)
   have hfa := RingHom.congr_fun hf a
   have hga := RingHom.congr_fun hg a
-  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom] at hfa hga ⊢
+  simp only [RingHom.comp_apply, RingHom.coe_coe] at hfa hga ⊢
   rw [hfa, hga, ringEquivOfRingEquiv_eq, h]
 
 namespace AlgebraicGeometry

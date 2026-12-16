@@ -165,7 +165,7 @@ theorem stalkFun_one (ν : Y ⟶ X) (D' : SheafDerivationOf (ν ≫ hX)) (x : X)
 
 /-- The stalk at `x` of `ν_* 𝒪_Y` as an algebra over the local ring of `X` at `x`, through the
 comparison map of stalks of `ν^♯`. For the normalization of a reduced scheme this is
-`AlgebraicGeometry.Scheme.normalizationPushforwardStalkAlgebra`. -/
+`Stacks.NormalizationStalkAmbient.normalizationPushforwardStalkAlgebra`. -/
 @[instance_reducible]
 def directImageStalkAlgebra (ν : Y ⟶ X) (x : X) :
     Algebra (X.presheaf.stalk x) ((ν.base _* Y.presheaf).stalk x) :=

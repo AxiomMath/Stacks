@@ -221,7 +221,7 @@ theorem exists_quotient_coordinates (b : Module.Basis (Fin e) R S) :
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     rw [Ideal.quotientMap_mk, ← map_mul, hπ, hπ, ← map_mul, ← Algebra.smul_def, map_smul]
     rfl
-  · rw [hπ, Module.Basis.repr_self, Finsupp.single_apply]
+  · rw [hπ, Module.Basis.repr_self_apply]
     split_ifs <;> simp
   · obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     calc ∑ i, Ideal.quotientMap _ (algebraMap R S) (span_natCast_pow_le_comap ℓ k)

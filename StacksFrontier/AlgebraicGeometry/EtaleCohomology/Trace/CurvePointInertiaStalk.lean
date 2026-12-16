@@ -36,7 +36,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   GeometricPoint.residueFieldAlgebra
 
 /-- Ring homomorphisms whose induced maps on spectra satisfy a commutation relation satisfy

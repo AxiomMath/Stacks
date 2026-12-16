@@ -47,7 +47,7 @@ theorem fromSpecResidueField_comp_eq_specMap_algebraMap {k : Type u} [Field k] {
   refine Eq.trans ?_ h
   exact congrArg (· ≫ f) (Category.id_comp _).symm
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),

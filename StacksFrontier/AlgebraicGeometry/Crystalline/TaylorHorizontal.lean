@@ -143,7 +143,7 @@ omit [DecidableEq ι] in
 /-- The entry of `K + e_i` at `i` is positive. -/
 theorem finsupp_one_le_add_single (K : ι →₀ ℕ) (i : ι) :
     1 ≤ (K + Finsupp.single i 1 : ι →₀ ℕ) i := by
-  rw [Finsupp.add_apply, Finsupp.single_eq_same]
+  rw [add_apply, Finsupp.single_eq_same]
   omega
 
 end Index

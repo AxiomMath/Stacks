@@ -97,8 +97,9 @@ theorem isMittagLefflerCategorical_reductionSections_of_adicModel (hI : I.FG) (U
   have hmap : (I.map (algebraMap Λ (AdicCompletion I Λ))).map
       (AdicCompletion.evalₐ I (n + 1)).toRingHom = I.map (Ideal.Quotient.mk (I ^ (n + 1))) := by
     rw [Ideal.map_map, hgφ]
-  have hker : RingHom.ker (AdicCompletion.evalₐ I (n + 1)).toRingHom ≤
-      I.map (algebraMap Λ (AdicCompletion I Λ)) ^ (n + 1) := by
+  have hker : RingHom.ker (AdicCompletion.evalₐ I (n + 1) :
+      AdicCompletion I Λ →+* Λ ⧸ I ^ (n + 1)) ≤
+        I.map (algebraMap Λ (AdicCompletion I Λ)) ^ (n + 1) := by
     rw [AdicCompletion.ker_evalₐ I hI (n + 1)]
   obtain ⟨e, he⟩ := exists_le_iso_comp_of_iso
     (reductionLevelSectionsIso (Ideal.Quotient.mk (I ^ (n + 1)))

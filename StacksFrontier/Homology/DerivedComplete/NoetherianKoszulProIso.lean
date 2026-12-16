@@ -58,7 +58,6 @@ applied to the cycles of the Koszul complex, which is where the Noetherian hypot
 
 @[expose] public section
 
-set_option maxRecDepth 4096
 
 open CategoryTheory Opposite
 

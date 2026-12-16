@@ -181,7 +181,6 @@ public theorem exteriorProjection_mul_exteriorSection :
     funext t
     simp [Pi.basisFun_apply]
   rw [hb, Module.Basis.repr_self, Finsupp.single_apply, Matrix.one_apply]
-  exact if_congr eq_comm rfl rfl
 
 /-- **The entries of `P` are integers**: determinants of `0`-`1` matrices. -/
 public theorem exteriorProjection_apply (S : Set.powersetCard (Fin r) k) (I : Fin (r ^ k)) :

@@ -46,7 +46,7 @@ public theorem bijective_quotientMapOfPow (hI : I.FG) :
     intro a x
     change Ideal.Quotient.mk _ (algebraMap L (AdicCompletion I L) a) = _ ↔ _
     rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem, ← AdicCompletion.ker_evalₐ_eq_map_pow I hI n,
-      RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub,
+      RingHom.mem_ker, RingHom.coe_coe, map_sub,
       hevalₐ, sub_eq_zero, eq_comm]
   constructor
   · intro z w hzw

@@ -375,7 +375,7 @@ attribute [local instance] MvPolynomial.algebraMvPolynomial in
 coefficient of every relation of the presentation `π`, then the localized presentation `π_f` is
 injective. -/
 private theorem injective_of_mul_coeff_eq_zero (π : MvPolynomial σ R →ₐ[R] S) (f : R)
-    (hf : ∀ p ∈ RingHom.ker π, ∀ v, f * p.coeff v = 0)
+    (hf : ∀ p ∈ RingHom.ker (π : MvPolynomial σ R →+* S), ∀ v, f * p.coeff v = 0)
     (πf : MvPolynomial σ (Localization.Away f) →ₐ[Localization.Away f]
       Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers f)))
     (hcomp : ∀ p, πf (map (algebraMap R (Localization.Away f)) p) =
@@ -392,12 +392,12 @@ private theorem injective_of_mul_coeff_eq_zero (π : MvPolynomial σ R →ₐ[R]
     rw [← hcomp, ← hpq, map_mul, hq, zero_mul]
   obtain ⟨⟨_, _, ⟨j, rfl⟩, rfl⟩, hj⟩ :=
     (IsLocalization.map_eq_zero_iff (Algebra.algebraMapSubmonoid S (Submonoid.powers f)) _ _).mp hp
-  have hker : C (f ^ j) * p ∈ RingHom.ker π := by
+  have hker : C (f ^ j) * p ∈ RingHom.ker (π : MvPolynomial σ R →+* S) := by
     rw [RingHom.mem_ker]
     simpa [← MvPolynomial.algebraMap_eq] using hj
   have hmap : map (algebraMap R Rf) p = 0 := by
     ext v
-    rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply]
     refine (IsLocalization.map_eq_zero_iff (Submonoid.powers f) _ _).mpr
       ⟨⟨f ^ (j + 1), ⟨j + 1, rfl⟩⟩, ?_⟩
     have := hf _ hker v
@@ -727,7 +727,7 @@ private theorem dense_goodLocus_of_forall_isUnit.{u₁, u₂} {n : ℕ}
   have : Nontrivial R := (algebraMap R S).domain_nontrivial
   obtain ⟨v₀, hv₀⟩ := hex
   have hg : g ≠ 0 := fun h => hv₀.ne_zero (by
-    rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
+    rw [h, AddMonoidAlgebra.coeff_zero, zero_apply])
   cases n with
   | zero =>
     exfalso
@@ -814,13 +814,13 @@ private theorem presentedStatement_of_lt.{u₁, u₂} (n : ℕ)
     (IH : ∀ n', n = n' + 1 → PresentedStatement.{u₁, u₁} n') :
     PresentedStatement.{u₁, u₂} n := by
   intro R S _ _ _ _ π hπ
-  set t : Set R := {c | ∃ p ∈ RingHom.ker π, ∃ v, p.coeff v = c}
+  set t : Set R := {c | ∃ p ∈ RingHom.ker (π : MvPolynomial (Fin n) R →+* S), ∃ v, p.coeff v = c}
   refine dense_of_basicOpen_subset_closure _ (dense_iUnion_basicOpen_union_annihilator t)
     fun f hf => basicOpen_subset_closure_of_dense_localization_self f ?_
   obtain ⟨πf, hπf, hcomp⟩ := exists_localized_presentation π hπ f
   rcases hf with ⟨p, hp, v, rfl⟩ | hf
   · refine dense_goodLocus_of_card_le IH _ (Localization.Away (p.coeff v)) _ πf hπf
-      (map (algebraMap R _) p) (by rw [hcomp, RingHom.mem_ker.mp hp, map_zero])
+      (map (algebraMap R _) p) (by rw [hcomp, ← RingHom.coe_coe π, RingHom.mem_ker.mp hp, map_zero])
       ⟨v, ?_⟩ le_rfl
     rw [coeff_map]
     exact IsLocalization.Away.algebraMap_isUnit _

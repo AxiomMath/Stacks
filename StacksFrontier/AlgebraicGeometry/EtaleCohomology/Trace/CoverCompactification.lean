@@ -63,9 +63,10 @@ theorem isCurve_comp_of_isFinite_of_etale : IsCurve k (f ≫ pU) := by
   let Y : FiniteEtaleOver U := MorphismProperty.Over.mk ⊤ f ⟨inferInstance, inferInstance⟩
   have : Nonempty Y.left := inferInstanceAs (Nonempty V)
   have : IsIntegral ((𝟭 Scheme).obj V) := ‹IsIntegral V›
-  exact (isCurve_iff k _).2 ⟨IsVariety.mk, le_antisymm (hdimU ▸ topologicalKrullDim_le_of_etale f)
-    (hdimU ▸ topologicalKrullDim_le_of_surjective_of_isClosedMap f (surjective_of_finiteEtale Y)
-      f.isClosedMap)⟩
+  exact (isCurve_iff k _).2 ⟨IsVariety.mk inferInstance,
+    le_antisymm (hdimU ▸ topologicalKrullDim_le_of_etale f)
+      (hdimU ▸ topologicalKrullDim_le_of_surjective_of_isClosedMap f (surjective_of_finiteEtale Y)
+        f.isClosedMap)⟩
 
 end Cover
 
@@ -125,6 +126,7 @@ private theorem exists_extension_of_open_immersion (K : Type u) [Field K] {V Vb 
     (hfin : ((Set.range j.base)ᶜ).Finite)
     (hcl : ∀ y : Vb, y ∉ Set.range j.base → IsClosed ({y} : Set Vb)) (g : V ⟶ Y)
     (hg : g ≫ pY = j ≫ q) : ∃ F : Vb ⟶ Y, F ≫ pY = q ∧ j ≫ F = g := by
+  have := (‹IsCurve K q›).toIsVariety.toIsIntegral
   have hdense : Dense ((j.opensRange : Vb.Opens) : Set Vb) :=
     j.opensRange.isOpen.dense ⟨_, (Classical.arbitrary V), rfl⟩
   have hfin' : (((j.opensRange : Vb.Opens) : Set Vb)ᶜ).Finite := by

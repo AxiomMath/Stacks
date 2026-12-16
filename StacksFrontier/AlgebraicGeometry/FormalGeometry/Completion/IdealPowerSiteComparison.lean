@@ -138,7 +138,7 @@ theorem idealPowSmul_le_idealPowerMultiple (n : ℕ) :
         (idealSheafSiteSubmodule I) (op U.val) :=
     Ideal.map_le_iff_le_comap.mpr fun z hz =>
       (idealSheafSiteSubmodule I).toSubmodule.map (homOfLE hU).op hz
-  have hpow := pow_le_pow_left' hi n
+  have hpow := pow_le_pow_left hi n
   rw [← Ideal.map_pow] at hpow
   exact (sectionIdeal_pow_affine I U n).le (hpow (Ideal.mem_map_of_mem _ ha'))
 

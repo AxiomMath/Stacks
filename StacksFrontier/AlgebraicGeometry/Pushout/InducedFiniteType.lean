@@ -40,7 +40,6 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 attribute [local implicit_reducible] CommRingCat.pullbackCone
-  CategoryTheory.IsPullback.cone
 
 namespace AlgebraicGeometry
 

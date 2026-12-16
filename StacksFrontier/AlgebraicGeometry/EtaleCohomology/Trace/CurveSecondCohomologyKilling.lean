@@ -59,6 +59,10 @@ lemma sheafH_eq_zero_of_map_isIso {C : Type*} [Category C] {J : GrothendieckTopo
   have h2 := congrArg (Sheaf.H.map (inv φ) q) h
   rwa [← Sheaf.H.map_comp_apply, IsIso.hom_inv_id, Sheaf.H.map_id_apply, map_zero] at h2
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- A class of `H²(T, A)`, `A` finite and killed by `n`, dies on pulling back along `b ≫ a`, where
 `a : X ⟶ T` and `b : Y ⟶ X` is a nonconstant morphism of smooth proper curves with
 `n ∣ deg(Y/X)`. -/

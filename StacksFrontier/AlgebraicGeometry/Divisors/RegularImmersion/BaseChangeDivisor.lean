@@ -102,7 +102,7 @@ theorem ker_algebraMap_eq_map_ker_of_pushout
         (R := R) (A := B) (B := R)).toRingHom := by
     ext x
     simp [r, Algebra.smul_def]
-  rw [h4, h5, ← Ideal.map_map, Ideal.comap_coe, Ideal.map_coe, Ideal.comap_symm]
+  rw [h4, h5, ← Ideal.map_map, Ideal.comap_symm]
 
 /-- **The kernel of a pushout square of commutative rings**, in the categorical spelling. -/
 theorem ker_eq_map_ker_of_pushout {R B C P : CommRingCat.{u}}

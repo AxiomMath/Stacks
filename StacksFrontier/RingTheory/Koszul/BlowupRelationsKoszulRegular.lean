@@ -222,8 +222,7 @@ theorem smooth_quotientMap_affineBlowup {A : Type u} [CommRing A] {r : ℕ}
       (algebraMap A (affineBlowup (Ideal.span (Set.range f)) (f 0))) Ideal.le_comap_map =
       (Ψ.symm.toRingEquiv.toRingHom).comp MvPolynomial.C := by
     refine Ideal.Quotient.ringHom_ext (RingHom.ext fun a => ?_)
-    simp only [RingHom.comp_apply, Ideal.quotientMap_mk, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
+    simp only [RingHom.comp_apply, Ideal.quotientMap_mk, RingEquiv.toRingHom_eq_coe]
     refine (Ψ.symm_apply_eq.2 ?_).symm
     change MvPolynomial.C (Ideal.Quotient.mk _ a) = Ψ (algebraMap A _ a)
     rw [AlgEquiv.commutes]

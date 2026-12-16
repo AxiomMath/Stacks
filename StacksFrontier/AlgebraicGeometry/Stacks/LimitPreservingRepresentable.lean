@@ -1601,7 +1601,7 @@ private noncomputable def sectionIso_of_iteratedSlice
 -- The comparison isomorphism is transported along the iterated-slice equivalence, so the
 -- components to be identified are typed through it.
 attribute [local implicit_reducible] sectionIso_of_iteratedSlice iteratedSliceBackward_mapIso
-  Over.iteratedSliceBackward Over.iteratedSliceForward Over.iteratedSliceEquivOverMapIso in
+    Over.iteratedSliceEquivOverMapIso in
 private theorem sectionIso_of_iteratedSlice_isHomLift
     {C : Type u₁} [Category.{v₁} C] {S : C}
     {U V : Over S} (q : U ⟶ V)
@@ -1630,6 +1630,7 @@ private theorem sectionIso_of_iteratedSlice_isHomLift
   apply IsHomLift.of_fac' p _ _ hsource htarget
   have haW := IsHomLift.fac' p (𝟙 (U.iteratedSliceBackward.obj W).left)
     (a.hom.app (U.iteratedSliceBackward.obj W))
+  simp only [Over.iteratedSliceBackward_obj] at haW
   have hmapy {A B : Over U.left} (g : A ⟶ B) :
       p.map (y.map g) =
         eqToHom (Functor.congr_obj hy A) ≫ (Over.map U.hom).map g ≫
@@ -1643,8 +1644,7 @@ private theorem sectionIso_of_iteratedSlice_isHomLift
   apply Over.OverMorphism.ext
   simp [sectionIso_of_iteratedSlice, iteratedSliceBackward_mapIso,
     hmapz, haW]
-  simp [Over.iteratedSliceEquiv, Over.iteratedSliceForward,
-    Over.iteratedSliceBackward, hmapy]
+  simp [hmapy]
 private theorem iteratedSliceForward_overMap_eq_forget
     (B : BigFppfSite.{u}) {S : Scheme.{u}} {hS : B.Contains S}
     (U : BigFppfOver B S hS) :

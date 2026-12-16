@@ -130,7 +130,7 @@ theorem exists_isOpenImmersion_represented_hilbertPolynomialQuot
   let φ : ∀ T : (BigFppfOver B S hS)ᵒᵖ, QA.toFunctor.obj T → U.toFunctor.obj T := fun T x =>
     ⟨(e.inv.app T (w T x.val x.property)).down, by
       rw [hmemU, ← he_app]
-      erw [hw T x.val x.property]
+      rw [hw T x.val x.property]
       exact (D.exists_quotFamilyOverExtend_eq_iff _).1 ⟨x.val, rfl⟩⟩
   have hφ_bij : ∀ T, Function.Bijective (φ T) := by
     intro T

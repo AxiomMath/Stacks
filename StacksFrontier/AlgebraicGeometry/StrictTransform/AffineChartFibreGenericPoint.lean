@@ -144,7 +144,8 @@ public theorem Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres
       letI := hp
       Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
     (q : Ideal T) [q.IsPrime] :
-    (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) q).IsPrime := by
+    (Ideal.map ((Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) : T →+* A ⊗[R] T)
+      q).IsPrime := by
   let : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
   have : Module.Flat T (A ⊗[R] T) := Module.Flat.tensorProduct_right
   exact Ideal.isPrime_map_of_flat_of_isDomain_fiber' (S := A ⊗[R] T) q

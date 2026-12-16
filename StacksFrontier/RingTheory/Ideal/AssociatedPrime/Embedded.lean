@@ -1000,7 +1000,7 @@ theorem IsAssociatedPrime.comap_algebraMap_quotient {R : Type*} [CommRing R] {I 
     {P : Ideal (R ⧸ I)} (h : IsAssociatedPrime P (R ⧸ I)) :
     IsAssociatedPrime (Ideal.comap (algebraMap R (R ⧸ I)) P) (R ⧸ I) := by
   obtain ⟨hPrime, x, hx⟩ := h
-  refine ⟨Ideal.comap_isPrime _ P, x, ?_⟩
+  refine ⟨Ideal.comap_isPrime P _, x, ?_⟩
   rw [hx, Ideal.comap_radical]
   congr 1
 

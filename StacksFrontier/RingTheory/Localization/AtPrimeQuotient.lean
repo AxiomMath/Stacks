@@ -30,6 +30,6 @@ theorem isLocalization_atPrime_quotient {B : Type*} [CommRing B]
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
     refine ⟨fun ⟨z, hz, hzy⟩ hy ↦ hz ?_, fun hy ↦ ⟨y, hy, rfl⟩⟩
     rwa [SetLike.mem_coe, Ideal.mem_comap, ← Ideal.Quotient.algebraMap_eq, hzy]
-  have := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
+  have := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapAlgebraMap
     (M := 𝔫.primeCompl) (S := Bq) J
   rwa [hsub] at this

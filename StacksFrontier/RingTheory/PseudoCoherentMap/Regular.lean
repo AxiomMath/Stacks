@@ -78,8 +78,8 @@ public theorem of_finiteType_of_isRegularRing (A : Type u) (B : Type v) [CommRin
   obtain ⟨n, α, hα⟩ :=
     (Algebra.FiniteType.iff_quotient_mvPolynomial'' (R := A) (S := B)).mp inferInstance
   refine .equiv ?_ (Ideal.quotientKerAlgEquivOfSurjective hα)
-  let Q := MvPolynomial (Fin n) A ⧸ RingHom.ker α
-  let β := Ideal.Quotient.mkₐ A (RingHom.ker α)
+  let Q := MvPolynomial (Fin n) A ⧸ RingHom.ker (α : MvPolynomial (Fin n) A →+* B)
+  let β := Ideal.Quotient.mkₐ A (RingHom.ker (α : MvPolynomial (Fin n) A →+* B))
   have : Algebra.FiniteType A Q := .of_surjective β (Ideal.Quotient.mkₐ_surjective A _)
   refine Algebra.perfect_iff_pseudoCoherent_and_exists_finite_projective_resolution.mpr
     ⟨.of_finiteType A Q, n, β, Ideal.Quotient.mkₐ_surjective A _, ?_⟩

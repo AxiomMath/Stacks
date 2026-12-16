@@ -74,12 +74,13 @@ variable {A' A B P' : Type u} [CommRing A'] [CommRing A] [CommRing B] [CommRing 
 over `A' ⧸ I`. -/
 theorem flat_reduction_of_sup_eq_ker (hsurjA : Function.Surjective (algebraMap A' A))
     [Module.Flat A B] (π : P' →ₐ[A'] B) (hπ : Function.Surjective π) (𝔞 : Ideal P')
-    (h𝔞 : 𝔞 ⊔ (RingHom.ker (algebraMap A' A)).map (algebraMap A' P') = RingHom.ker π) :
+    (h𝔞 : 𝔞 ⊔ (RingHom.ker (algebraMap A' A)).map (algebraMap A' P') =
+      RingHom.ker (π : P' →+* B)) :
     Module.Flat (A' ⧸ RingHom.ker (algebraMap A' A))
       ((P' ⧸ 𝔞) ⧸ (RingHom.ker (algebraMap A' A) • (⊤ : Submodule A' (P' ⧸ 𝔞)))) := by
   set I := RingHom.ker (algebraMap A' A) with hI
   set N := I • (⊤ : Submodule A' (P' ⧸ 𝔞)) with hN
-  have hle : 𝔞 ≤ RingHom.ker π := h𝔞 ▸ le_sup_left
+  have hle : 𝔞 ≤ RingHom.ker (π : P' →+* B) := h𝔞 ▸ le_sup_left
   let πq : (P' ⧸ 𝔞) →ₐ[A'] B := Ideal.Quotient.liftₐ 𝔞 π fun x hx => hle hx
   have hNle : N ≤ LinearMap.ker πq.toLinearMap := by
     rw [hN, Submodule.smul_le]
@@ -154,7 +155,7 @@ private theorem flat_quotient_map_of_isSolution {Λ A S B₀ : Type u} [CommRing
     (hsol : IsSolution ((RingHom.ker (algebraMap Λ A)).map (algebraMap Λ S)) fh rh k F G)
     (π : S →ₐ[Λ] B₀) (hπ : Function.Surjective π)
     (hker : Ideal.span (Set.range fh) ⊔ (RingHom.ker (algebraMap Λ A)).map (algebraMap Λ S) =
-      RingHom.ker π) :
+      RingHom.ker (π : S →+* B₀)) :
     Module.Flat (Λ ⧸ RingHom.ker (algebraMap Λ A) ^ k)
       ((S ⧸ (RingHom.ker (algebraMap Λ A) ^ k).map (algebraMap Λ S)) ⧸
         (Ideal.span (Set.range F)).map
@@ -177,10 +178,10 @@ private theorem flat_quotient_map_of_isSolution {Λ A S B₀ : Type u} [CommRing
     Ideal.Quotient.lift_surjective_of_surjective _ _ hsurj
   have hkerk : RingHom.ker (algebraMap Λk A) = 𝔫.map (Ideal.Quotient.mk (𝔫 ^ k)) :=
     Ideal.ker_quotient_lift _ hpow
-  have hπk : (𝔫 ^ k).map (algebraMap Λ S) ≤ RingHom.ker π := by
+  have hπk : (𝔫 ^ k).map (algebraMap Λ S) ≤ RingHom.ker (π : S →+* B₀) := by
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
-    rw [Ideal.mem_comap, RingHom.mem_ker, AlgHom.commutes,
+    rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes,
       IsScalarTower.algebraMap_apply Λ A B₀, show algebraMap Λ A a = 0 from hpow ha, map_zero]
   let πk : Sk →ₐ[Λk] B₀ :=
     { (Ideal.Quotient.lift _ π.toRingHom hπk) with
@@ -194,9 +195,10 @@ private theorem flat_quotient_map_of_isSolution {Λ A S B₀ : Type u} [CommRing
       𝔦.map (Ideal.Quotient.mk ((𝔫 ^ k).map (algebraMap Λ S))) := by
     rw [hkerk, Ideal.map_map, h𝔦, Ideal.map_map]
     rfl
-  have hF𝔦 : Ideal.span (Set.range F) ⊔ 𝔦 = RingHom.ker π :=
+  have hF𝔦 : Ideal.span (Set.range F) ⊔ 𝔦 = RingHom.ker (π : S →+* B₀) :=
     (span_sup_eq_of_sub_mem' hsol.1).trans hker
-  have hsup : 𝔞 ⊔ (RingHom.ker (algebraMap Λk A)).map (algebraMap Λk Sk) = RingHom.ker πk := by
+  have hsup : 𝔞 ⊔ (RingHom.ker (algebraMap Λk A)).map (algebraMap Λk Sk) =
+      RingHom.ker (πk : Sk →+* B₀) := by
     rw [hmapk, h𝔞, ← Ideal.map_sup, hF𝔦]
     exact (Ideal.ker_quotient_lift π.toRingHom hπk).symm
   have hrel : 𝔞 ⊓ (RingHom.ker (algebraMap Λk A)).map (algebraMap Λk Sk) ≤
@@ -224,7 +226,7 @@ theorem flat_quotient_of_isSolution {Λ A S B₀ : Type u} [CommRing Λ] [CommRi
     (hsol : IsSolution ((RingHom.ker (algebraMap Λ A)).map (algebraMap Λ S)) fh rh k F G)
     (π : S →ₐ[Λ] B₀) (hπ : Function.Surjective π)
     (hker : Ideal.span (Set.range fh) ⊔ (RingHom.ker (algebraMap Λ A)).map (algebraMap Λ S) =
-      RingHom.ker π) :
+      RingHom.ker (π : S →+* B₀)) :
     letI : Algebra (Λ ⧸ RingHom.ker (algebraMap Λ A) ^ k)
         (S ⧸ (Ideal.span (Set.range F) ⊔ (RingHom.ker (algebraMap Λ A) ^ k).map
           (algebraMap Λ S))) :=
@@ -271,7 +273,7 @@ theorem syntomic_of_flat_of_surjective {Λ A B B₀ : Type u} [CommRing Λ] [Com
     (hsurj : Function.Surjective (algebraMap Λ A))
     (hnil : IsNilpotent (RingHom.ker (algebraMap Λ A))) (β : B →ₐ[Λ] B₀)
     (hβ : Function.Surjective β)
-    (hker : RingHom.ker β = (RingHom.ker (algebraMap Λ A)).map (algebraMap Λ B)) :
+    (hker : RingHom.ker (β : B →+* B₀) = (RingHom.ker (algebraMap Λ A)).map (algebraMap Λ B)) :
     Algebra.Syntomic Λ B := by
   set 𝔫 := RingHom.ker (algebraMap Λ A) with h𝔫
   let eA : (Λ ⧸ 𝔫) ≃+* A := RingHom.quotientKerEquivOfSurjective hsurj
@@ -327,8 +329,8 @@ theorem exists_flat_quotient_of_syntomic {A' S D : Type u} [CommRing A'] [CommRi
     exact ⟨x, rfl⟩
   let q : Ã →ₐ[A'] Ã ⧸ K := Ideal.Quotient.mkₐ A' K
   have hqsurj : Function.Surjective q := Ideal.Quotient.mk_surjective
-  have hqker : RingHom.ker q = K := Ideal.Quotient.mkₐ_ker A' K
-  have hqnil : IsNilpotent (RingHom.ker q) := by
+  have hqker : RingHom.ker (q : Ã →+* Ã ⧸ K) = K := Ideal.Quotient.mkₐ_ker A' K
+  have hqnil : IsNilpotent (RingHom.ker (q : Ã →+* Ã ⧸ K)) := by
     rw [hqker, ← hK]; exact isNilpotent_ideal_map h𝔪 _
   let ψ : S →ₐ[A'] Ã := Algebra.FormallySmooth.liftOfSurjective τ q hqsurj hqnil
   have hψ : ∀ x, q (ψ x) = τ x := fun x =>
@@ -341,16 +343,17 @@ theorem exists_flat_quotient_of_syntomic {A' S D : Type u} [CommRing A'] [CommRi
       refine eq_top_iff.mpr fun y _ => ?_
       obtain ⟨x, hx⟩ := hτsurj (q y)
       have hmem : y - ψ x ∈ K := by
-        rw [← hqker, RingHom.mem_ker, map_sub, hψ, hx, sub_self]
+        rw [← hqker, RingHom.mem_ker, RingHom.coe_coe, map_sub, hψ, hx, sub_self]
       rw [show y = ψ x + (y - ψ x) by ring]
       refine Submodule.add_mem _ (Submodule.mem_sup_left ⟨x, rfl⟩) (Submodule.mem_sup_right ?_)
       rw [Ideal.smul_top_eq_map, hK]; exact hmem
     exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_sup_ideal_smul_top_eq_top h𝔪 htop)
-  refine ⟨RingHom.ker ψ, Module.Flat.of_linearEquiv
+  refine ⟨RingHom.ker (ψ : S →+* Ã), Module.Flat.of_linearEquiv
     (Ideal.quotientKerAlgEquivOfSurjective (f := ψ) hψsurj).toLinearEquiv, ?_⟩
   ext x
   have h1 : x ∈ RingHom.ker γ ↔ ψ x ∈ K := by
-    rw [← hqker, RingHom.mem_ker, RingHom.mem_ker, hψ, hτ, map_eq_zero_iff _ e.injective]
+    rw [← hqker, RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, hψ, hτ,
+      map_eq_zero_iff _ e.injective]
   rw [h1, hKψ]
   change x ∈ _ ↔ x ∈ Ideal.comap ψ.toRingHom (Ideal.map ψ.toRingHom _)
   rw [Ideal.comap_map_of_surjective ψ.toRingHom hψsurj, sup_comm]
@@ -497,7 +500,7 @@ private theorem syntomic_quotient_of_isSolution {A' A L B₀ : Type u} [CommRing
     (hβ : Function.Surjective β) {m s : ℕ} {fh : Fin m → L} {rh : Fin s → Fin m → L}
     (hsyz : SyzygyGenerators ((RingHom.ker (algebraMap A' A)).map (algebraMap A' L)) fh rh)
     (hker : Ideal.span (Set.range fh) ⊔ (RingHom.ker (algebraMap A' A)).map (algebraMap A' L) =
-      RingHom.ker β) {k : ℕ} (hk : 1 ≤ k) {F : Fin m → L} {G : Fin s → Fin m → L}
+      RingHom.ker (β : L →+* B₀)) {k : ℕ} (hk : 1 ≤ k) {F : Fin m → L} {G : Fin s → Fin m → L}
     (hsol : IsSolution ((RingHom.ker (algebraMap A' A)).map (algebraMap A' L)) fh rh k F G) :
     letI : Algebra (A' ⧸ RingHom.ker (algebraMap A' A) ^ k)
         (L ⧸ (Ideal.span (Set.range F) ⊔ (RingHom.ker (algebraMap A' A) ^ k).map
@@ -521,7 +524,7 @@ private theorem syntomic_quotient_of_isSolution {A' A L B₀ : Type u} [CommRing
     Ideal.Quotient.lift_surjective_of_surjective _ _ hsurjA
   have hkerk : RingHom.ker (algebraMap (A' ⧸ I ^ k) A) = I.map (Ideal.Quotient.mk (I ^ k)) :=
     Ideal.ker_quotient_lift _ hpow
-  have hF𝔦 : Ideal.span (Set.range F) ⊔ I.map (algebraMap A' L) = RingHom.ker β :=
+  have hF𝔦 : Ideal.span (Set.range F) ⊔ I.map (algebraMap A' L) = RingHom.ker (β : L →+* B₀) :=
     (span_sup_eq_of_sub_mem' hsol.1).trans hker
   have h𝔟I : 𝔟 ≤ Ideal.span (Set.range F) ⊔ I.map (algebraMap A' L) :=
     sup_le_sup_left (Ideal.map_mono (Ideal.pow_le_self (by omega))) _
@@ -532,10 +535,10 @@ private theorem syntomic_quotient_of_isSolution {A' A L B₀ : Type u} [CommRing
         change β (algebraMap A' L a) = algebraMap A B₀ (algebraMap A' A a)
         rw [AlgHom.commutes, IsScalarTower.algebraMap_apply A' A B₀] }
   have hβksurj : Function.Surjective βk := Ideal.Quotient.lift_surjective_of_surjective _ _ hβ
-  have hβkker : RingHom.ker βk =
+  have hβkker : RingHom.ker (βk : L ⧸ 𝔟 →+* B₀) =
       (RingHom.ker (algebraMap (A' ⧸ I ^ k) A)).map (algebraMap (A' ⧸ I ^ k) (L ⧸ 𝔟)) := by
     rw [hkerk, Ideal.map_map]
-    refine (Ideal.ker_quotient_lift β.toRingHom _).trans ?_
+    refine (Ideal.ker_quotient_lift β.toRingHom (h𝔟I.trans hF𝔦.le)).trans ?_
     change _ = I.map ((Ideal.Quotient.mk 𝔟).comp (algebraMap A' L))
     rw [← Ideal.map_map, show RingHom.ker β.toRingHom = _ from hF𝔦.symm, Ideal.map_sup,
       Ideal.map_mk_eq_bot_of_le le_sup_left, bot_sup_eq]
@@ -560,7 +563,7 @@ theorem relVec_mem_solvable_of_syntomic {A' A L B₀ : Type u} [CommRing A'] [Co
     (hβ : Function.Surjective β) {m s : ℕ} {fh : Fin m → L} {rh : Fin s → Fin m → L}
     (hsyz : SyzygyGenerators ((RingHom.ker (algebraMap A' A)).map (algebraMap A' L)) fh rh)
     (hker : Ideal.span (Set.range fh) ⊔ (RingHom.ker (algebraMap A' A)).map (algebraMap A' L) =
-      RingHom.ker β) {k : ℕ} (hk : 1 ≤ k) {F : Fin m → L} {G : Fin s → Fin m → L}
+      RingHom.ker (β : L →+* B₀)) {k : ℕ} (hk : 1 ≤ k) {F : Fin m → L} {G : Fin s → Fin m → L}
     (hsol : IsSolution ((RingHom.ker (algebraMap A' A)).map (algebraMap A' L)) fh rh k F G) :
     relVec F G ∈ solvable ((RingHom.ker (algebraMap A' A)).map (algebraMap A' L)) fh rh k := by
   set I := RingHom.ker (algebraMap A' A) with hI
@@ -598,7 +601,7 @@ theorem obstructionTorsion_of_syntomic (A' A B P' : Type u) [CommRing A'] [CommR
     (hnilA : IsNilpotent (RingHom.ker (algebraMap A' A))) (π : P' →ₐ[A'] B)
     (hπ : Function.Surjective π) (b : Ideal B)
     (hsyn : ∀ h ∈ b, Algebra.Syntomic A (Localization.Away h)) {m s : ℕ} (fh : Fin m → P')
-    (rh : Fin s → Fin m → P') (hfh : Ideal.span (Set.range fh) = RingHom.ker π)
+    (rh : Fin s → Fin m → P') (hfh : Ideal.span (Set.range fh) = RingHom.ker (π : P' →+* B))
     (hsyz : SyzygyGenerators ((RingHom.ker (algebraMap A' A)).map (algebraMap A' P')) fh rh)
     {k : ℕ} (hk : 1 ≤ k) :
     ObstructionTorsion ((RingHom.ker (algebraMap A' A)).map (algebraMap A' P'))
@@ -628,18 +631,20 @@ theorem obstructionTorsion_of_syntomic (A' A B P' : Type u) [CommRing A'] [CommR
         rw [hβr, AlgHom.commutes, ← IsScalarTower.algebraMap_apply] }
   have hβ : Function.Surjective β := IsLocalization.map_surjective_of_surjective
     (M := Submonoid.powers g) (S := L) (Q := B₀) (g := π.toRingHom) hπ
-  have hβker : RingHom.ker β = (RingHom.ker π).map φ :=
+  have hβker : RingHom.ker (β : L →+* B₀) = (RingHom.ker (π : P' →+* B)).map φ :=
     IsLocalization.ker_map (M := Submonoid.powers g) (S := L) (Q := B₀) (g := π.toRingHom)
       (T := (Submonoid.powers g).map π.toRingHom) rfl
-  have hIker : I.map (algebraMap A' P') ≤ RingHom.ker π := by
+  have hIker : I.map (algebraMap A' P') ≤ RingHom.ker (π : P' →+* B) := by
     refine Ideal.map_le_iff_le_comap.mpr fun a ha => ?_
-    rw [Ideal.mem_comap, RingHom.mem_ker, π.commutes, IsScalarTower.algebraMap_apply A' A B,
+    rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, π.commutes,
+      IsScalarTower.algebraMap_apply A' A B,
       show algebraMap A' A a = 0 from ha, map_zero]
   have hIL : I.map (algebraMap A' L) = (I.map (algebraMap A' P')).map φ := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   have hker : Ideal.span (Set.range (fun i => φ (fh i))) ⊔ I.map (algebraMap A' L) =
-      RingHom.ker β := by
-    have hspan : Ideal.span (Set.range (fun i => φ (fh i))) = (RingHom.ker π).map φ := by
+      RingHom.ker (β : L →+* B₀) := by
+    have hspan : Ideal.span (Set.range (fun i => φ (fh i))) =
+        (RingHom.ker (π : P' →+* B)).map φ := by
       rw [← hfh, Ideal.map_span, ← Set.range_comp]; rfl
     rw [hβker, hIL, hspan]
     exact sup_eq_left.mpr (Ideal.map_mono hIker)

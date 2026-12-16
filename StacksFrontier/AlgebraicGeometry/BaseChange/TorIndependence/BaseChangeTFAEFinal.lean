@@ -329,7 +329,7 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
     fun m₀ =>
       Eq.trans (congrArg th1.hom
           (ModuleCat.extendScalarsComp_hom_app_one_tmul kc pp HH m₀).symm)
-        (ModuleCat.iso_inv_hom_apply ((ModuleCat.extendScalarsComp kc pp).app HH) _)
+        (ModuleCat.inv_hom_apply ((ModuleCat.extendScalarsComp kc pp).app HH) _)
   let HL := RingTheory.TorIndependence.baseChangeCohomology
     (R := ToType (S.presheaf.stalk (f (g' (ch.incU' y)))))
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
@@ -464,7 +464,7 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
         ((1 : ch.A') ⊗ₜ[ch.A ⊗[ch.R] ch.R', kc] m₀)).symm
     · intro v₁ v₂ hv₁ hv₂
       exact Eq.mpr (congrArg P (io.hom.hom.map_add v₁ v₂)) (hPadd _ _ hv₁ hv₂)
-  exact Eq.mpr (congrArg P (ModuleCat.iso_hom_inv_apply io m).symm) (key (io.inv.hom m))
+  exact Eq.mpr (congrArg P (ModuleCat.hom_inv_apply io m).symm) (key (io.inv.hom m))
 
 end BaseChangeChart
 

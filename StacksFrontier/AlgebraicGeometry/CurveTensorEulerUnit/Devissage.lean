@@ -187,6 +187,10 @@ theorem eulerCharacteristic_tensorSheaf_add_of_shortExact_of_finiteDimensional [
       (c S.X₁) (c S.X₂) (c S.X₃) (h02O6 _ (c S.X₁)) (h02O6 _ (c S.X₃))).trans
       (congrArg₂ (· + ·) (e S.X₁) (e S.X₃)))
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **The conclusion of [Stacks, Tag 0AYV]**, from three inputs: the finite dimensionality of
 [Stacks, Tag 02O6], the dévissage of [Stacks, Tag 01YH], and the formula of [Stacks, Tag 0AYT] (5)
 for a module with zero-dimensional support.

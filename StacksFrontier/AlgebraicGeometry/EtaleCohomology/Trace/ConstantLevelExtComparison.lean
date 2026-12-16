@@ -44,7 +44,7 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius Stacks.InverseS
 
 universe u
 
-attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 namespace AlgebraicGeometry.SmallEtale
 

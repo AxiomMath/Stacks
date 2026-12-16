@@ -75,7 +75,7 @@ private def localizationTwiceEquiv
     LocalizedModule p.primeCompl M ≃ₗ[A]
       LocalizedModule P.primeCompl (LocalizedModule T M) := by
   let p := P.comap (algebraMap A (Localization T))
-  haveI : p.IsPrime := Ideal.comap_isPrime _ P
+  haveI : p.IsPrime := Ideal.comap_isPrime P _
   haveI : IsLocalization p.primeCompl (Localization.AtPrime P) :=
     IsLocalization.isLocalization_atPrime_localization_atPrime T P
   let g : M →ₗ[A] LocalizedModule P.primeCompl (LocalizedModule T M) :=

@@ -279,9 +279,7 @@ private lemma finitePresentation_closedSubschemeOfStalkIdeal
   let E := (asIso e).commRingCatIsoToRingEquiv
   have hK : (J.comap e.hom).FG := by
     change (J.comap E.toRingHom).FG
-    simpa only [RingEquiv.toRingHom_eq_coe, Ideal.map_coe, Ideal.comap_coe,
-      Ideal.map_symm] using
-      (hJ.map E.symm.toRingHom)
+    simpa only [RingEquiv.toRingHom_eq_coe, Ideal.map_symm] using hJ.map E.symm.toRingHom
   have hker : (RingHom.ker I.subschemeι.appTop.hom).FG := by
     change (RingHom.ker (I.subschemeι.app (⟨⊤, isAffineOpen_top S⟩ : S.affineOpens)).hom).FG
     rwa [Scheme.IdealSheafData.ker_subschemeι_app, closedSubschemeOfStalkIdeal_ideal_top]

@@ -220,7 +220,7 @@ theorem compose_coe_apply (hid : (algebraMap B A : B →+* A) = G.identity) (hK 
   have hle : G.pairIdeal ^ 2 ≤ (K ^ 2).comap φ.map := by
     refine Ideal.map_le_iff_le_comap.mp ?_
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr (φ.pairIdeal_le_comap hid)) 2
+    exact pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr (φ.pairIdeal_le_comap hid)) 2
   have hmem := hle hJ2
   rw [hK] at hmem
   have h0 : φ.map (G.comp (x : B) - (G.first (x : B) + G.second (x : B))) = 0 := hmem

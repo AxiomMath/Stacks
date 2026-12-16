@@ -170,6 +170,7 @@ theorem existsUnique_exceptionalContractionSequence_of_isMinimalModel {C X Y : S
   have hproj := hX.curveProjective
   have hYs := isIntegralRegularSurface_of_isModel c hproj q eY hmod hreg
   have hYint := hYs.isIntegral
+  have := (‹IsCurve K c›).toIsVariety.toIsIntegral
   have : Nonempty C := inferInstance
   obtain ⟨X₀, p₀, e₀, g, hseq, hmin₀⟩ :=
     exists_exceptionalContractionSequence_isMinimalModel c hproj hX.isIso_globalSections q eY hmod

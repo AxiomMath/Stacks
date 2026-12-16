@@ -61,7 +61,7 @@ convenience of that case, not a hypothesis of the comparison.
 * `AlgebraicGeometry.BigFppfOver.associatedModuleObjIso` and
   `AlgebraicGeometry.BigFppfOver.associatedModuleObjObjIso`: **the comparison at an arbitrary
   object**, `(f^*𝓕)^a ≅ (𝓕^a)|_{(Sch/S)_fppf / T}`.
-* `AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso`: the two routes round the square
+* `AlgebraicGeometry.BigFppfOver.pushforwardCompHom_objStarIso`: the two routes round the square
   carry the same comparison of structure sheaves, the second proviso of
   `SheafOfModules.pullbackSquareIso`.
 * `AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_comp`: restriction along a morphism of
@@ -318,12 +318,12 @@ scheme of `T`: going round the big site one restricts along the product projecti
 along the comparison `f⁻¹(V) ⟶ T ⨯ V`, whose composite is the unique morphism `f⁻¹(V) ⟶ V`;
 going round the small sites one applies `f^♯` and then identifies global functions.  The two
 agree by `AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_comp`. -/
-public theorem comparisonComp_objStarIso :
-    SheafOfModules.comparisonComp (structureMap B S hS) (SheafOfModules.pushforwardOver T) ≫
+public theorem pushforwardCompHom_objStarIso :
+    SheafOfModules.pushforwardCompHom (structureMap B S hS) (SheafOfModules.pushforwardOver T) ≫
         (Functor.sheafPushforwardContinuousNatTrans (objStarIso B S hS T).hom RingCat.{u}
           (Opens.grothendieckTopology ↥S) ((topology B S hS).over T)).app
           ((structureSheaf B S hS).over T) =
-      SheafOfModules.comparisonComp (objHom B S hS T).toRingCatSheafHom
+      SheafOfModules.pushforwardCompHom (objHom B S hS T).toRingCatSheafHom
         (objSliceStructureMap B S hS T) := by
   ext : 2
   funext V
@@ -398,7 +398,7 @@ public noncomputable def associatedModuleObjIso :
   SheafOfModules.pullbackSquareIso.{u} (objHom B S hS T).toRingCatSheafHom
       (objSliceStructureMap B S hS T) (structureMap B S hS)
       (SheafOfModules.pushforwardOver T) (objStarIso B S hS T)
-      (comparisonComp_objStarIso B S hS T) ≪≫
+      (pushforwardCompHom_objStarIso B S hS T) ≪≫
     Functor.isoWhiskerLeft _ (SheafOfModules.pullbackPushforwardOverIso.{u} T)
 
 /-- **Stacks 03DV, the step the source leaves implicit, at an arbitrary object and at one

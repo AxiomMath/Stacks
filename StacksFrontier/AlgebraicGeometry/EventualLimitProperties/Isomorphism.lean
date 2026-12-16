@@ -71,13 +71,6 @@ lemma ringHomProperty_of_comp_isos
   rw [e1, hP.cancel_left_isIso a (g ≫ b), e2, hP.cancel_right_isIso g b]
   exact h
 
-/-- An affine open neighbourhood of a point inside a prescribed open. -/
-lemma exists_isAffineOpen_mem_le {X : Scheme.{u}} (x : X) (O : X.Opens) (hx : x ∈ O) :
-    ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ V ≤ O := by
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVO⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx O.is_open'
-  exact ⟨V, hV, hxV, hVO⟩
-
 /-! ### The setting -/
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -215,8 +208,9 @@ theorem eventually_isIso_π_app (hp : c.π ≫ t = (Functor.const Iᵒᵖ).map p
       IsAffineOpen W ∧ IsAffineOpen V ∧ x ∈ V ∧ V ≤ t.app (op i₀) ⁻¹ᵁ W := by
     intro x
     obtain ⟨W, hW, hxW, -⟩ :=
-      exists_isAffineOpen_mem_le ((t.app (op i₀)).base x) ⊤ (by trivial)
-    obtain ⟨V, hV, hxV, hVW⟩ := exists_isAffineOpen_mem_le x (t.app (op i₀) ⁻¹ᵁ W) hxW
+      exists_isAffineOpen_mem_and_subset (x := (t.app (op i₀)).base x) (U := ⊤) (by trivial)
+    obtain ⟨V, hV, hxV, hVW⟩ :=
+      exists_isAffineOpen_mem_and_subset (x := x) (U := t.app (op i₀) ⁻¹ᵁ W) hxW
     exact ⟨W, V, hW, hV, hxV, hVW⟩
   choose W V hW hV hxV hVW using hcov
   -- a finite subcover

@@ -203,25 +203,26 @@ private lemma isLocalRing_tensorProduct_left
   let r : D →ₐ[F] F :=
     { residue D with
       commutes' := fun x => congrArg (fun h : F →+* F => h x) hsec }
-  let g : (L ⊗[F] D) →ₐ[L] (L ⊗[F] F) := Algebra.TensorProduct.map (AlgHom.id L L) r
-  let e : (L ⊗[F] F) ≃ₐ[L] L := Algebra.TensorProduct.rid F L L
+  let g : (L ⊗[F] D) →ₐ[F] (L ⊗[F] F) := Algebra.TensorProduct.map (AlgHom.id F L) r
+  let e : (L ⊗[F] F) ≃ₐ[F] L := Algebra.TensorProduct.rid F F L
   let f : (L ⊗[F] D) →+* L := (e.toAlgHom.comp g).toRingHom
   have hg : Function.Surjective g :=
-    Algebra.TensorProduct.map_surjective (AlgHom.id L L) r (fun x => ⟨x, rfl⟩) residue_surjective
+    Algebra.TensorProduct.map_surjective (AlgHom.id F L) r (fun x => ⟨x, rfl⟩) residue_surjective
   have hf : Function.Surjective f := e.surjective.comp hg
-  have hker : RingHom.ker g = Ideal.map Algebra.TensorProduct.includeRight (RingHom.ker r) :=
+  have hker : RingHom.ker (g : L ⊗[F] D →+* L ⊗[F] F) =
+      (RingHom.ker (r : D →+* F)).map Algebra.TensorProduct.includeRightRingHom :=
     Algebra.TensorProduct.lTensor_ker r residue_surjective
-  have hmax : RingHom.ker r = maximalIdeal D := IsLocalRing.ker_residue (R := D)
+  have hmax : RingHom.ker (r : D →+* F) = maximalIdeal D := IsLocalRing.ker_residue (R := D)
   have hnil : IsNilpotent (RingHom.ker f) := by
     have hD : IsNilpotent (maximalIdeal D) :=
       (isArtinianRing_iff_isNilpotent_maximalIdeal D).mp inferInstance
-    have hmap : IsNilpotent (Ideal.map
-        (Algebra.TensorProduct.includeRight : D →ₐ[F] (L ⊗[F] D)) (maximalIdeal D)) := by
+    have hmap : IsNilpotent ((maximalIdeal D).map
+        (Algebra.TensorProduct.includeRightRingHom : D →+* L ⊗[F] D)) := by
       obtain ⟨m, hm⟩ := hD
       refine ⟨m, ?_⟩
       rw [← Ideal.map_pow, hm]
       exact Ideal.map_bot
-    have hkerf : RingHom.ker f = RingHom.ker g := by
+    have hkerf : RingHom.ker f = RingHom.ker (g : L ⊗[F] D →+* L ⊗[F] F) := by
       ext x
       change e (g x) = 0 ↔ g x = 0
       rw [← map_zero e]
@@ -273,16 +274,15 @@ private lemma isMaximal_map_maximalIdeal_includeLeft
   have hg : Function.Surjective g :=
     Algebra.TensorProduct.map_surjective r (AlgHom.id F L) residue_surjective (fun x => ⟨x, rfl⟩)
   have hf : Function.Surjective f := e.surjective.comp hg
-  have hker : RingHom.ker g = Ideal.map Algebra.TensorProduct.includeLeft (RingHom.ker r) :=
+  have hker : RingHom.ker (g : D ⊗[F] L →+* F ⊗[F] L) =
+      (RingHom.ker (r : D →+* F)).map Algebra.TensorProduct.includeLeftRingHom :=
     Algebra.TensorProduct.rTensor_ker r residue_surjective
-  have hkerf : RingHom.ker f = RingHom.ker g := by
+  have hkerf : RingHom.ker f = RingHom.ker (g : D ⊗[F] L →+* F ⊗[F] L) := by
     ext x
     change e (g x) = 0 ↔ g x = 0
     rw [← map_zero e]
     exact e.injective.eq_iff
-  have hmax : RingHom.ker r = maximalIdeal D := IsLocalRing.ker_residue (R := D)
-  change (Ideal.map (Algebra.TensorProduct.includeLeft : D →ₐ[F] D ⊗[F] L)
-    (maximalIdeal D)).IsMaximal
+  have hmax : RingHom.ker (r : D →+* F) = maximalIdeal D := IsLocalRing.ker_residue (R := D)
   rw [← hmax, ← hker, ← hkerf]
   exact RingHom.ker_isMaximal_of_surjective f hf
 
@@ -381,7 +381,7 @@ private lemma exists_formallySmooth_lift_to_artinian
   let g : T →ₐ[F] K :=
     { toRingHom := residue T
       commutes' := fun _ => rfl }
-  have hnil : IsNilpotent (RingHom.ker g) := by
+  have hnil : IsNilpotent (RingHom.ker (g : T →+* K)) := by
     change IsNilpotent (RingHom.ker (residue T))
     rw [IsLocalRing.ker_residue]
     exact (isArtinianRing_iff_isNilpotent_maximalIdeal T).mp inferInstance

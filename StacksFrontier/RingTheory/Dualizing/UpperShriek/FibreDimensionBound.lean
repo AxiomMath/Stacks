@@ -471,7 +471,7 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
     Ideal.Fiber.exists_comap_includeRight_eq q.asIdeal pBase rfl
   let : QA.IsPrime := hQA
   let Qp : Ideal FpP := Ideal.comap fFiberRing QA
-  let : Qp.IsPrime := Ideal.comap_isPrime fFiberRing QA
+  let : Qp.IsPrime := Ideal.comap_isPrime QA fFiberRing
   have hcompFiber : fFiberRing.comp
       (Algebra.TensorProduct.includeRight : P →ₐ[R] FpP).toRingHom =
       (Algebra.TensorProduct.includeRight : A →ₐ[R] FpA).toRingHom.comp p.toRingHom := by
@@ -546,7 +546,8 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
     rw [← Localization.AtPrime.map_eq_maximalIdeal,
       Ideal.map_map, ← IsScalarTower.algebraMap_eq R R₀ S₀]
   let : Algebra R₀ (Localization.AtPrime
-      (Ideal.comap (Algebra.TensorProduct.includeRight : P →ₐ[R] FpP) Qp)) :=
+      (Ideal.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : P →ₐ[R] FpP))
+        Qp)) :=
     Localization.AtPrime.algebraOfLiesOver pBase _
   let eFiberP := Ideal.Fiber.localizationAlgEquivQuotient pBase Qp
   have hCMQ : Module.IsMaximalCohenMacaulay (Localization.AtPrime Qp)
@@ -585,7 +586,8 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
       ← RingHom.ker_eq_comap_bot]
   let eQuot := (Ideal.quotEquivOfEq hker.symm).trans (g.quotientKerEquivOfSurjective hg)
   let : Algebra R₀ (Localization.AtPrime
-      (Ideal.comap (Algebra.TensorProduct.includeRight : A →ₐ[R] FpA) QA)) :=
+      (Ideal.comap (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : A →ₐ[R] FpA))
+        QA)) :=
     Localization.AtPrime.algebraOfLiesOver pBase _
   let eFiberA := Ideal.Fiber.localizationAlgEquivQuotient pBase QA
   have hdimA : ringKrullDim (S₀ ⧸ (J₀ ⊔ I₀)) = (QA.height : WithBot ℕ∞) :=

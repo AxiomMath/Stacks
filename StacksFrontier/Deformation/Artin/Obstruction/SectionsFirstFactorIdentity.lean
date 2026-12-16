@@ -143,14 +143,6 @@ namespace Deformation.Artin.SectionsSheaf
 -- where it also carries `@[reassoc]`. A copy stood here; the module docstring above recorded it
 -- as debt and asked for exactly this pass.
 
-/-- **The transport of the pushforward along `rfl` is the identity.** Its component over an open
-`U` is the restriction map of the module along an equality of opens, which is the identity by
-functoriality. -/
-theorem pushforwardCongr_refl_inv_app {X Y : Scheme.{u}} (f : X ⟶ Y) (M : X.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : f = f)).inv.app M = 𝟙 _ := by
-  ext U
-  simp [Scheme.Modules.pushforwardCongr_inv_app_app]
-
 /-! ### The pullback identity laws read across a base-change square -/
 
 section PullbackIdentity
@@ -222,7 +214,9 @@ theorem unit_comp_pullbackSpecIdIso (hu : u = 𝟙 Y) (G : Y.Modules) :
         (Scheme.Modules.pushforwardCongr hu).inv.app G := by
   subst hu
   exact ((whisker_eq _ (Category.id_comp _)).trans (unit_comp_pullbackId_hom_app Y G)).trans
-    ((whisker_eq _ (pushforwardCongr_refl_inv_app (𝟙 Y) G)).trans (Category.comp_id _)).symm
+    ((whisker_eq _ (NatTrans.congr_app
+      (congrArg Iso.inv (Scheme.Modules.pushforwardCongr_refl (𝟙 Y))) G)).trans
+        (Category.comp_id _)).symm
 
 end PullbackIdentity
 

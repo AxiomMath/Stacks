@@ -151,7 +151,7 @@ theorem ker_le_ker_localCohomologyModuleFunctor_iff_forall_exists_comp_eq
               hS.singleTriangle.invRotate.mor₁)).hom from
         (range_localCohomology_invRotate_mor₁_eq_ker B (IsLocalRing.maximalIdeal B)
           (IsNoetherian.noetherian _) hS i).symm]
-    erw [Functor.map_comp, Functor.map_comp]
+    rw [Functor.map_comp, Functor.map_comp]
     refine ⟨fun h => ModuleCat.hom_ext (LinearMap.ext fun x => h ⟨x, rfl⟩), ?_⟩
     rintro h _ ⟨x, rfl⟩
     exact ConcreteCategory.congr_hom h x

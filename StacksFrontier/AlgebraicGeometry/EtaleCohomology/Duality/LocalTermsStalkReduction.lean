@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 /-- **`InertiaLevelsKilledBy` is monotone in the exponent.** -/
 theorem InertiaLevelsKilledBy.mono {ℓ r : ℕ} [Fact ℓ.Prime] {G : Type*} [Group G]

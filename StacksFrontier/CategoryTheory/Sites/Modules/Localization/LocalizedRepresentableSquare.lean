@@ -684,7 +684,7 @@ theorem Hom.representableLocalizationInverseImageIso_inv_comp_triangle :
   Eq.trans
     (CategoryTheory.comp_left_of_eq _
       (Eq.trans
-        (CategoryTheory.comp_right_of_eq (Functor.whiskerRight_id' _) _)
+        (CategoryTheory.eq_whisker (Functor.whiskerRight_id' _) _)
         (Eq.trans
           (CategoryTheory.comp_left_of_eq _
             (Stacks.CategoryTheory.associator_hom_eq_id _ _ _))
@@ -716,18 +716,18 @@ theorem Hom.locSquareCompareSite_eq_locSquareCompareTopos :
   refine Stacks.CategoryTheory.conjugateEquiv_of_eq _ _ ?_
   refine Eq.trans (f.locSquareCompareSite_alpha_eq V) ?_
   refine Eq.trans ?_ (Eq.trans
-      (CategoryTheory.comp_right_of_eq
+      (CategoryTheory.eq_whisker
         (congrArg
           (fun z ↦ Functor.whiskerLeft f.ringedToposHom.toToposHom.inverseImage z)
           (f.representableLocalizationInverseImageIso_inv_comp_triangle V)) _)
       (CategoryTheory.comp_left_of_eq _
         (Eq.trans
-          (CategoryTheory.comp_right_of_eq
+          (CategoryTheory.eq_whisker
             (Stacks.CategoryTheory.associator_inv_eq_id _ _ _) _)
           (Eq.trans (Category.id_comp _)
             (CategoryTheory.comp_left_of_eq _
               (Eq.trans
-                (CategoryTheory.comp_right_of_eq
+                (CategoryTheory.eq_whisker
                   (Stacks.CategoryTheory.associator_hom_eq_id _ _ _) _)
                 (Category.id_comp _))))))).symm
   exact NatTrans.ext (funext fun A ↦

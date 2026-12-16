@@ -47,7 +47,7 @@ universe u
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 open SchemeHigherDirectImage (rightDerivedPlusRestrictObjIso)
-open SchemeRestrictionSmallerOpen (preimage_mono rightDerivedPlusRestrictionOfLEObjIso
+open SchemeRestrictionSmallerOpen (rightDerivedPlusRestrictionOfLEObjIso
   rightDerivedPlusRestrictObjIso_ofLE_eq rightDerivedPlusRestrictionOfLEObjIso_hom_naturality)
 
 noncomputable section
@@ -106,9 +106,9 @@ theorem conjugateRestrict_restrictLEIso (H : X.Modules)
       (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj H)
     (τ' : (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W).ι).obj F ⟶
       (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W).ι).obj H)
-    (hτ : (ModuleLimits.restrictLEIso (preimage_mono f h)).inv.app F ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map τ ≫
-          (ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app H = τ') :
+    (hτ : (ModuleLimits.restrictLEIso (f.preimage_mono h)).inv.app F ≫
+        (Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h))).map τ ≫
+          (ModuleLimits.restrictLEIso (f.preimage_mono h)).hom.app H = τ') :
     (ModuleLimits.restrictLEIso h).inv.app
           (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) ≫
         (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
@@ -128,16 +128,16 @@ theorem conjugateRestrict_restrictLEIso (H : X.Modules)
         (rightDerivedPlusRestrictionOfLEObjIso f h n
             ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj M)).inv ≫
           ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
-              ((ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app M) ≫
+              ((ModuleLimits.restrictLEIso (f.preimage_mono h)).hom.app M) ≫
             (rightDerivedPlusRestrictObjIso f W n M).hom := fun M => by
     rw [SchemeRestrictionCocycle.rightDerivedPlusRestrictObjIso_ofLE f h n M,
       rightDerivedPlusRestrictObjIso_ofLE_eq f h n M, Category.assoc]
   have h₄ : ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
-          ((ModuleLimits.restrictLEIso (preimage_mono f h)).inv.app F) ≫
+          ((ModuleLimits.restrictLEIso (f.preimage_mono h)).inv.app F) ≫
         ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
-            ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map τ) ≫
+            ((Scheme.Modules.restrictFunctor (X.homOfLE (f.preimage_mono h))).map τ) ≫
           ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
-            ((ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app H) =
+            ((ModuleLimits.restrictLEIso (f.preimage_mono h)).hom.app H) =
       ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map τ' := by
     rw [← Functor.map_comp, ← Functor.map_comp, hτ]
   rw [Functor.map_comp, Functor.map_comp]
@@ -155,9 +155,9 @@ theorem conjugateRestrict_restrictLEIso (H : X.Modules)
     ((ModuleLimits.restrictLEIso h).app
       (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj H))
     (((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).mapIso
-      ((ModuleLimits.restrictLEIso (preimage_mono f h)).app F))
+      ((ModuleLimits.restrictLEIso (f.preimage_mono h)).app F))
     (((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).mapIso
-      ((ModuleLimits.restrictLEIso (preimage_mono f h)).app H))
+      ((ModuleLimits.restrictLEIso (f.preimage_mono h)).app H))
     (rightDerivedPlusRestrictObjIso f W n F) (rightDerivedPlusRestrictObjIso f W n H)
     (hcoc F) (hcoc H) (rightDerivedPlusRestrictionOfLEObjIso_hom_naturality f h n τ) h₄
 
@@ -168,7 +168,7 @@ variable (G : Y.Modules)
 /-- **The unit of `f^* ⊣ f_*` commutes with restriction of sections.**  The pullback of the
 restriction of a section of `G` to `W` is the restriction to `f⁻¹(W)` of its pullback. -/
 theorem unit_app_presheaf_map (s : Γ(G, V)) :
-    ((Scheme.Modules.pullback f).obj G).presheaf.map (homOfLE (preimage_mono f h)).op
+    ((Scheme.Modules.pullback f).obj G).presheaf.map (homOfLE (f.preimage_mono h)).op
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app V s) =
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app W
         (G.presheaf.map (homOfLE h).op s) :=
@@ -196,7 +196,7 @@ theorem higherDirectImageTensorSection_restrictLEIso (s : Γ(G, V)) :
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
         ((Scheme.Modules.pullback f).obj G))) _ _ ?_
   refine Eq.trans (tensorLocalSection_restrictLEIso F ((Scheme.Modules.pullback f).obj G)
-    (preimage_mono f h)
+    (f.preimage_mono h)
     (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app V s)) ?_
   rw [unit_app_presheaf_map f h G s]
 

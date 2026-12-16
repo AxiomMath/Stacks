@@ -167,20 +167,6 @@ public theorem normalizationModuleStalkMap_epi_iff_ringStalkMap_surjective (X : 
   exact (iff_of_eq (congrArg Function.Surjective hpoint.symm)).trans
     (Function.Surjective.of_comp_iff' e₁.addCommGroupIsoToAddEquiv.bijective _)
 
-/-- For a reduced ring the reduction is the ring itself, so the total ring of fractions of the
-reduction is the total ring of fractions. -/
-public noncomputable def reductionFractionRingAlgEquivSelf (A : Type u) [CommRing A]
-    [IsReduced A] :
-    FractionRing (A ⧸ nilradical A) ≃ₐ[A] FractionRing A :=
-  let hq : A ⧸ nilradical A ≃+* A :=
-    (Ideal.quotEquivOfEq (nilradical_eq_bot_iff.2 inferInstance)).trans (RingEquiv.quotientBot A)
-  AlgEquiv.ofCommutes (IsFractionRing.ringEquivOfRingEquiv hq) fun a => by
-    change IsFractionRing.ringEquivOfRingEquiv hq
-        (algebraMap (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A))
-          (Ideal.Quotient.mk (nilradical A) a)) = algebraMap A (FractionRing A) a
-    rw [IsFractionRing.ringEquivOfRingEquiv_algebraMap hq]
-    simp [hq]
-
 /-- **Stacks Project, Tag 0C3B(2)** for a reduced scheme: the stalk of the pushforward of the
 structure sheaf of the normalization is the integral closure of the local ring in its own total
 ring of fractions, the reduction being the local ring itself. -/
@@ -193,14 +179,9 @@ public noncomputable def normalizationStalkAlgEquivIntegralClosureSelf (X : Sche
       integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x)) :=
   letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  letI : IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
-  have hc := (reductionFractionRingAlgEquivSelf (X.presheaf.stalk x)).commutes
-  letI : Algebra (X.presheaf.stalk x)
-      (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
-    (reductionFractionRingHom (X.presheaf.stalk x)).toAlgebra
   (normalizationStalkAlgEquivIntegralClosureFractionRing X hX x).trans
-    (AlgEquiv.ofCommutes (reductionFractionRingAlgEquivSelf (X.presheaf.stalk x) : _ ≃+* _)
-      hc).mapIntegralClosure
+    (fractionRingReductionAlgEquiv (X.presheaf.stalk x)
+      (AlgebraicGeometry.isReduced_stalk_of_isReduced X x)).mapIntegralClosure
 
 /-- On a reduced scheme the stalk of the ring map to the normalization is injective: it is the
 inclusion of a local ring into its integral closure in its total ring of fractions. -/

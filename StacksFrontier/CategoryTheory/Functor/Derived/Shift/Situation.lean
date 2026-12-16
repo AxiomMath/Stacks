@@ -266,7 +266,6 @@ def leftFractionsToCanonicalFullyFaithful (X : sit.D) :
       (CostructuredArrow.homMk f.left (MorphismProperty.Over.w f))
   map_preimage f := by ext; rfl
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The legacy-to-canonical left-fraction functor is essentially surjective. -/
 abbrev leftFractionsToCanonicalEssSurj (X : sit.D) :
     (sit.leftFractionsToCanonical X).EssSurj where

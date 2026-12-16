@@ -520,10 +520,10 @@ private theorem inf_smul_top_eq_bot
     intro K x hx i
     refine Submodule.smul_induction_on hx ?_ ?_
     · intro r hr n hn
-      rw [map_smul, Finsupp.smul_apply]
+      rw [map_smul, smul_apply]
       exact Ideal.mul_mem_right _ _ hr
     · intro y z hy hz
-      rw [map_add, Finsupp.add_apply]
+      rw [map_add, add_apply]
       exact Ideal.add_mem _ hy hz
   rw [eq_bot_iff]
   intro x hx
@@ -531,7 +531,7 @@ private theorem inf_smul_top_eq_bot
   rw [Submodule.mem_bot]
   apply b.ext_elem
   intro i
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   have hI : b.repr x i ∈ I := key I x hxI i
   have hJ : b.repr x i ∈ J := key J x hxJ i
   have hmem : b.repr x i ∈ I ⊓ J := ⟨hI, hJ⟩

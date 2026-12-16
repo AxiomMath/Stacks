@@ -50,7 +50,7 @@ substance of `StacksFrontier.AlgebraicGeometry.Descent.AssociatedModule.BaseRing
 
 * `AlgebraicGeometry.BigFppfOver.isContinuous_baseChange_base`: base change along `f` is
   continuous for the two `τ`-localized topologies.
-* `AlgebraicGeometry.BigFppfOver.comparisonComp_baseOpensBaseChangeIso`: the two routes round
+* `AlgebraicGeometry.BigFppfOver.pushforwardCompHom_baseOpensBaseChangeIso`: the two routes round
   the square carry the same comparison of structure sheaves, the second proviso of
   `SheafOfModules.pullbackSquareIso`, in each of the five topologies.
 
@@ -151,13 +151,13 @@ going round the small sites one applies `f^♯` and then identifies global funct
 agree by `AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_comp`.
 
 This is the second proviso of `SheafOfModules.pullbackSquareIso`. -/
-public theorem comparisonComp_baseOpensBaseChangeIso :
-    SheafOfModules.comparisonComp (baseStructureMap B Y hY τ)
+public theorem pushforwardCompHom_baseOpensBaseChangeIso :
+    SheafOfModules.pushforwardCompHom (baseStructureMap B Y hY τ)
           (baseStructureComparison B hX hY f τ) ≫
         (Functor.sheafPushforwardContinuousNatTrans (opensBaseChangeIso B hX hY f).hom
           RingCat.{u} (Opens.grothendieckTopology ↥Y) (baseOverTopology B X hX τ)).app
           (FibredSite.baseRingStructureSheaf B X hX τ) =
-      SheafOfModules.comparisonComp f.toRingCatSheafHom (baseStructureMap B X hX τ) := by
+      SheafOfModules.pushforwardCompHom f.toRingCatSheafHom (baseStructureMap B X hX τ) := by
   ext : 2
   funext V
   change (structureMap B Y hY).hom.app V ≫
@@ -201,7 +201,7 @@ No hypothesis: the morphism of ringed sites is `AlgebraicGeometry.BigFppfOver.ba
 together with `AlgebraicGeometry.BigFppfOver.baseStructureComparison`, and the two provisos of
 `SheafOfModules.pullbackSquareIso` are
 `AlgebraicGeometry.BigFppfOver.opensBaseChangeIso`, which is topology-free, and
-`AlgebraicGeometry.BigFppfOver.comparisonComp_baseOpensBaseChangeIso`.
+`AlgebraicGeometry.BigFppfOver.pushforwardCompHom_baseOpensBaseChangeIso`.
 
 Together with
 `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso` (the small étale `f_small`) and
@@ -225,7 +225,7 @@ public noncomputable def associatedModuleBasePullbackIso :
     inferInstanceAs (Scheme.Modules.pushforward f).IsRightAdjoint
   SheafOfModules.pullbackSquareIso.{u} f.toRingCatSheafHom (baseStructureMap B X hX τ)
     (baseStructureMap B Y hY τ) (baseStructureComparison B hX hY f τ)
-    (opensBaseChangeIso B hX hY f) (comparisonComp_baseOpensBaseChangeIso B hX hY f τ)
+    (opensBaseChangeIso B hX hY f) (pushforwardCompHom_baseOpensBaseChangeIso B hX hY f τ)
 
 /-- **Stacks 03FH, part (2), at one module**: `(f^*𝓕)^a ≅ f_big^*(𝓕^a)` for the morphism of big
 sites `f_big` at each of the five topologies, read off from

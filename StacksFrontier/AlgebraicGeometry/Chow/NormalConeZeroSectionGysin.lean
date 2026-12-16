@@ -108,16 +108,9 @@ section Immersions
 
 variable (C : ChowSituation.{u})
 
-/-- A closed immersion is isomorphic onto its scheme-theoretic image. -/
-theorem isIso_toImage_of_isClosedImmersion {T M : Scheme.{u}} (i : T ⟶ M) [IsClosedImmersion i] :
-    IsIso i.toImage :=
-  IsClosedImmersion.isIso_of_ker_eq i i.imageι i.toImage i.toImage_imageι
-    (Scheme.IdealSheafData.ker_subschemeι _).symm
-
 /-- **The image of the inverse image of an ideal along a closed immersion `i` is `ker i ⊔ J`.** -/
 theorem map_comap_of_isClosedImmersion {T M : Scheme.{u}} (i : T ⟶ M) [IsClosedImmersion i]
     (J : M.IdealSheafData) : (J.comap i).map i = i.ker ⊔ J := by
-  have := isIso_toImage_of_isClosedImmersion i
   calc (J.comap i).map i = (J.comap (i.toImage ≫ i.imageι)).map (i.toImage ≫ i.imageι) := by
         rw [i.toImage_imageι]
     _ = i.ker ⊔ J := by

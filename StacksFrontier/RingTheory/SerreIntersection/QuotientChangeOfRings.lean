@@ -40,12 +40,12 @@ variable {S T : Type u} [CommRing S] [CommRing T] [Algebra S T]
 def quotientLinearEquiv : T ≃ₗ[S] S ⧸ Ideal.span {f} :=
   (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId S T) hT).symm.toLinearEquiv.trans
     (Ideal.quotientEquivAlgOfEq S
-      (show RingHom.ker (Algebra.ofId S T) = Ideal.span {f} from hf)).toLinearEquiv
+      (show RingHom.ker (Algebra.ofId S T : S →+* T) = Ideal.span {f} from hf)).toLinearEquiv
 
 /-- `quotientLinearEquiv` sends `1` to `1`. -/
 theorem quotientLinearEquiv_one : quotientLinearEquiv hT hf (1 : T) = 1 := by
   change (Ideal.quotientEquivAlgOfEq S
-    (show RingHom.ker (Algebra.ofId S T) = Ideal.span {f} from hf))
+    (show RingHom.ker (Algebra.ofId S T : S →+* T) = Ideal.span {f} from hf))
       ((Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId S T) hT).symm 1) = 1
   rw [map_one, map_one]
 
@@ -174,6 +174,17 @@ def coverSCReduce {N : Type u} [AddCommGroup N] [Module S N] {j : ℕ}
       (LinearMap.ext fun x ↦ (exact_baseChange_cover p hp).apply_apply_eq_zero x))
 
 omit [IsNoetherianRing S] in
+/-- The second map of `coverSCReduce p hp` is surjective exactly when the base change of `p` is:
+the two are the same map. It is stated as an equivalence of surjectivity statements, so that `rw`
+turns the goal `Function.Surjective S.g` of `ModuleCat.shortComplex_shortExact` into a statement
+about `LinearMap.baseChange`. -/
+theorem coverSCReduce_g_surjective_iff {N : Type u} [AddCommGroup N] [Module S N] {j : ℕ}
+    (p : (Fin j → S) →ₗ[S] N) (hp : Function.Surjective p) :
+    Function.Surjective (coverSCReduce (T := T) p hp).g ↔
+      Function.Surjective (LinearMap.baseChange T p) :=
+  Iff.rfl
+
+omit [IsNoetherianRing S] in
 include hT hf in
 /-- The reduction modulo `f` of a finite free cover of `N` is short exact when `f` is a
 nonzerodivisor on `N`. -/
@@ -185,8 +196,7 @@ theorem coverSCReduce_shortExact {N : Type u} [AddCommGroup N] [Module S N] {j :
   · change f • a = f • b at hab
     let e := p.quotKerEquivOfSurjective hp
     exact e.injective (hN (show f • e a = f • e b by rw [← map_smul, ← map_smul, hab]))
-  · change Function.Surjective (LinearMap.baseChange T p)
-    rw [LinearMap.baseChange_eq_lTensor]
+  · rw [coverSCReduce_g_surjective_iff, LinearMap.baseChange_eq_lTensor]
     exact LinearMap.lTensor_surjective _ hp
 
 /-- The `T`-module `T ⊗_S S^j` is projective. -/

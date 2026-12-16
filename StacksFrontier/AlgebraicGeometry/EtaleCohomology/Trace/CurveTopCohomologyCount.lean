@@ -193,7 +193,7 @@ end Coinvariants
 
 section Count
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj]
   {k : Type u} [Field k] [Finite k] (f : U.obj ⟶ Spec (.of k))

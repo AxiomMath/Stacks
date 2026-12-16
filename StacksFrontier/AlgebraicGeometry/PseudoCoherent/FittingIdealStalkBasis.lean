@@ -308,7 +308,7 @@ theorem nonempty_stalkCochain_iso (M : DerivedFreeModel K U) {x : X} (hx : x ∈
   refine ModuleCat.hom_ext ((β i).ext fun k => ?_)
   have h1 : (β i).equivFun (β i k) = Pi.single k 1 := by
     rw [Module.Basis.equivFun_apply, (β i).repr_self]
-    exact Finsupp.single_eq_pi_single k 1
+    exact Finsupp.coe_single k 1
   have h2 : ((Stacks.Duality.modulesStalkFunctor x).map (M.model.d i (i + 1))).hom (β i k) =
       Scheme.Modules.stalkGerm (M.model.X (i + 1)) x U hx
         ((M.model.d i (i + 1)).val.app (op U) (M.basis i k)) := by

@@ -107,8 +107,8 @@ theorem map_ker_le_map_of_twoIso {V Yw E : BigFppfOver B S hS}
     ext b
     have h : (RingHom.quotientKerEquivOfSurjective hπ).symm (π b) = Ideal.Quotient.mk _ b := by
       rw [RingEquiv.symm_apply_eq, RingHom.quotientKerEquivOfSurjective_apply_mk]
-    simp only [χ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, h,
-      Ideal.Quotient.lift_mk, Ideal.Quotient.algebraMap_eq]
+    simp only [χ, RingHom.comp_apply, RingEquiv.coe_toRingHom, h, Ideal.Quotient.lift_mk,
+      Ideal.Quotient.algebraMap_eq]
   let Zs := BigFppfOver.specObj E (Γ((BigFppfOver.toScheme B S hS).obj E, ⊤) ⧸ I)
   let zE : Zs ⟶ E := BigFppfOver.specObjToBase E _
   let zY : Zs ⟶ Yw := BigFppfOver.specObjHomOver c s χ hχ

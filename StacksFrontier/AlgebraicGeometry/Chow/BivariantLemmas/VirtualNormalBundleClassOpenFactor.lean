@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Conormal.OpenFactorization
 public import StacksFrontier.AlgebraicGeometry.Conormal.SquareMap
 public import StacksFrontier.AlgebraicGeometry.Chow.BivariantLemmas.CompletedVirtualNormalBundleClass
 public import StacksFrontier.AlgebraicGeometry.Chow.BivariantLemmas.Completion
+import StacksFrontier.Topology.Sheaves.Functors.Module.PullbackCompSupplement
 
 /-!
 # The virtual normal Gysin class along an open factorization
@@ -68,33 +69,6 @@ section Coherence
 
 variable {Z X : RingedSpace.{u, u}}
 
-/-- `(𝟙 ≫ j)^* ≅ j^* ⋙ 𝟙^*` is, read backwards, the identification `𝟙^* ≅ 𝟭`. -/
-theorem modulePullbackComp_id_inv_app (j : Z ⟶ X) (M : SheafOfModules.{u} (structureSheafRing X)) :
-    (modulePullbackComp (𝟙 Z) j).inv.app M =
-      (modulePullbackId Z).hom.app ((modulePullback j).obj M) := by
-  have h : modulePullbackComp (𝟙 Z) j =
-      (Functor.isoWhiskerLeft (modulePullback j) (modulePullbackId Z) ≪≫
-        Functor.rightUnitor (modulePullback j)).symm :=
-    congrArg Iso.symm (SheafOfModules.pullback_comp_id.{u} (structureSheafHom j))
-  rw [h]
-  simp only [Iso.symm_inv, Iso.trans_hom, Functor.isoWhiskerLeft_hom, NatTrans.comp_app,
-    Functor.whiskerLeft_app, Functor.rightUnitor_hom_app]
-  rfl
-
-/-- `(j ≫ 𝟙)^* ≅ 𝟙^* ⋙ j^*` is `j^*` applied to the identification `𝟙^* ≅ 𝟭`, read backwards. -/
-theorem modulePullbackComp_comp_id_hom_app (j : Z ⟶ X)
-    (M : SheafOfModules.{u} (structureSheafRing X)) :
-    (modulePullbackComp j (𝟙 X)).hom.app M =
-      (modulePullback j).map ((modulePullbackId X).inv.app M) := by
-  have h : modulePullbackComp j (𝟙 X) =
-      (Functor.isoWhiskerRight (modulePullbackId X) (modulePullback j) ≪≫
-        Functor.leftUnitor (modulePullback j)).symm :=
-    congrArg Iso.symm (SheafOfModules.pullback_id_comp.{u} (structureSheafHom j))
-  rw [h]
-  simp only [Iso.symm_hom, Iso.trans_inv, Functor.isoWhiskerRight_inv, NatTrans.comp_app,
-    Functor.whiskerRight_app, Functor.leftUnitor_inv_app, Category.id_comp]
-  rfl
-
 /-- The transport `(𝟙 ≫ j)^* ≅ j^*` along `𝟙 ≫ j = j` is the identity. -/
 theorem modulePullbackCongr_id_comp_hom_app (j : Z ⟶ X)
     (M : SheafOfModules.{u} (structureSheafRing X)) :
@@ -127,7 +101,7 @@ theorem conormalSheafMap_ofRestrict
     Stacks.ClosedImmersion.pullbackCompIso, Stacks.ClosedImmersion.conormalSheafOfRestrictIso]
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
     Category.assoc]
-  rw [modulePullbackComp_id_inv_app, modulePullbackCongr_id_comp_hom_app]
+  rw [modulePullbackComp_id_left_inv_app, modulePullbackCongr_id_comp_hom_app]
   exact congrArg (_ ≫ ·) (Category.id_comp _)
 
 end Coherence
@@ -198,7 +172,7 @@ theorem immersionConormalSheafMap_id_homOfLE {i : Z ⟶ X} [IsImmersion i] {U V 
       (Iso.cancel_iso_hom_right _ _ ((modulePullbackId Z.toRingedSpace).app M)).1
         ((modulePullbackId Z.toRingedSpace).hom.naturality
           ((modulePullbackId Z.toRingedSpace).hom.app M))
-    rw [hn, ← modulePullbackComp_id_inv_app]
+    rw [hn, ← modulePullbackComp_id_left_inv_app]
     exact Iso.hom_inv_id_app _ _
   have hnat := (modulePullbackId Z.toRingedSpace).hom.naturality
     (immersionConormalSheafFactorIso U iU hU).inv
@@ -515,7 +489,7 @@ theorem immersionConormalSheafMap_componentShrink {i : Z ⟶ X} [IsImmersion i]
       (M : SheafOfModules.{u} (structureSheafRing B.toRingedSpace)),
       (modulePullbackComp j.toLRSHom.toShHom (Scheme.Hom.toLRSHom (𝟙 B)).toShHom).hom.app M =
         (modulePullback j.toLRSHom.toShHom).map ((modulePullbackId B.toRingedSpace).inv.app M) :=
-    fun j M ↦ modulePullbackComp_comp_id_hom_app j.toLRSHom.toShHom M
+    fun j M ↦ modulePullbackComp_id_right_hom_app j.toLRSHom.toShHom M
   have hic : ∀ {A B : Scheme.{u}} (j : A ⟶ B)
       (M : SheafOfModules.{u} (structureSheafRing B.toRingedSpace)),
       (modulePullbackComp (Scheme.Hom.toLRSHom (𝟙 A)).toShHom j.toLRSHom.toShHom).hom.app M =
@@ -523,7 +497,7 @@ theorem immersionConormalSheafMap_componentShrink {i : Z ⟶ X} [IsImmersion i]
     intro A B j M
     exact (Iso.hom_eq_inv ((modulePullbackComp (Scheme.Hom.toLRSHom (𝟙 A)).toShHom
       j.toLRSHom.toShHom).app M) ((modulePullbackId A.toRingedSpace).app _)).2
-      (modulePullbackComp_id_inv_app j.toLRSHom.toShHom M).symm
+      (modulePullbackComp_id_left_inv_app j.toLRSHom.toShHom M).symm
   rw [hci] at c1 c3
   rw [hic] at c2
   have hA := (congrArg (fun φ ↦

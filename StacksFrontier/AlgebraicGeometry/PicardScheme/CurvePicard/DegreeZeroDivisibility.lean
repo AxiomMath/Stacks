@@ -74,6 +74,7 @@ theorem exists_jacobian_data (K : Type u) [Field K] [Algebra k K]
   have : IsCurve k (B.inclusion.map f) := ‹IsCurve k q›
   have : Smooth (B.inclusion.map f) := ‹Smooth q›
   have : IsProper (B.inclusion.map f) := ‹IsProper q›
+  have := (‹IsCurve k q›).toIsVariety.toIsIntegral
   have : GeometricallyIrreducible (B.inclusion.map f) :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k Y q
   have hprojM : IsProjectiveMorphism (B.inclusion.map f) :=

@@ -146,6 +146,10 @@ theorem etaleAt_zpow_id_left_unit_of_isUnit [AlgebraicGeometry.IsAbelianVariety 
     ((η[A]).left (IsLocalRing.closedPoint k))).out 1 4).mpr
   exact h4 (And.intro (flat_stalkMap_zpow_id_left_unit A d hd) h3)
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **For `d` invertible in `k`, multiplication by `d` on an abelian variety fixes the generic
 point.** It is étale, hence open, on a neighbourhood of the identity; the image of that
 neighbourhood contains the generic point, and a generization of the generic point is the generic

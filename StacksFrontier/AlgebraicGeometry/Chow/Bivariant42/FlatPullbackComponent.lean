@@ -263,20 +263,6 @@ theorem cycleAssociatedToClosedSubscheme_eq_of_iso (C : ChowSituation.{u}) {X A 
 
 /-! ### Generic points under a flat morphism -/
 
-/-- A flat morphism of schemes lifts generalizations: flatness gives going down on each affine
-piece, and going down is exactly the lifting of generalizations on prime spectra. -/
-private lemma flat_generalizingMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] :
-    GeneralizingMap f := by
-  have := HasRingHomProperty.of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget.{u}
-    (topologically GeneralizingMap)
-  change topologically GeneralizingMap f
-  rw [HasRingHomProperty.iff_appLE (P := topologically GeneralizingMap)]
-  intro U V e
-  algebraize [(f.appLE U V e).hom]
-  apply Algebra.HasGoingDown.iff_generalizingMap_primeSpectrumComap.mp
-  convert! Algebra.HasGoingDown.of_flat
-  exact HasRingHomProperty.appLE @Flat f ‹_› U V e
-
 /-- Every generic point of the pullback of a flat morphism along a morphism with irreducible
 source lies over the generic point of that source. -/
 private lemma snd_genericPoint_pullback_eq

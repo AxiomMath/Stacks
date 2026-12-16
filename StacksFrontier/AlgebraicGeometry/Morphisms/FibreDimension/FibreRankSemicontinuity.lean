@@ -6,7 +6,6 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.Etale.Open
 public import StacksFrontier.AlgebraicGeometry.Morphisms.EtaleNeighbourhood.SplitFiniteFibre
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FibreDimension.OpenSubschemeRankBound
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FibreDimension.UniversallyBoundedBaseChange
-import StacksCore.Tactic.EgaSgaAttribute
 
 /-!
 # Lower semicontinuity of the degree of the fibres of a quasi-finite flat morphism
@@ -32,11 +31,10 @@ No new definitions are introduced.
 * `AlgebraicGeometry.isFinite_fiberToSpecResidueField_of_finite_fibre`: a fibre of a locally
   quasi-finite morphism with finitely many points is a finite scheme over the residue field
   below it, with no quasi-compactness of the morphism assumed.
-* `AlgebraicGeometry.finite_preimage_singleton_of_locallyQuasiFinite`: a fibre of a
-  quasi-compact locally quasi-finite morphism has finitely many points.
-* `AlgebraicGeometry.isFinite_fiberToSpecResidueField`: hence such a fibre is a finite scheme
-  over the residue field below it.
-* `AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_fiberToSpecResidueField`: such a fibre is
+* `AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_fiberToSpecResidueField`: a fibre of a
+  quasi-compact locally quasi-finite morphism, which is a finite scheme over the residue field
+  below it by Mathlib's instance
+  `AlgebraicGeometry.instIsFiniteFiberToSpecResidueFieldOfLocallyQuasiFiniteOfQuasiCompact`, is
   finite locally free of some rank, i.e. it has a degree. This is what makes the hypothesis of
   the next result satisfiable at *every* point of the target.
 * `AlgebraicGeometry.exists_opens_mem_forall_le_rank_fiberToSpecResidueField`: the degree of
@@ -145,35 +143,17 @@ theorem isFinite_fiberToSpecResidueField_of_finite_fibre [LocallyQuasiFinite g] 
     quasiCompact_iff_forall_isAffineOpen.mpr fun _ _ => (Set.toFinite _).isCompact
   exact IsFinite.of_locallyQuasiFinite _
 
-/-- The set of points of the source of a quasi-compact locally quasi-finite morphism lying over
-a given point of the target is finite. -/
-theorem finite_preimage_singleton_of_locallyQuasiFinite
-    [LocallyQuasiFinite g] [QuasiCompact g] (y : Y) : (g.base ⁻¹' {y}).Finite := by
-  have h1 : LocallyQuasiFinite (g.fiberToSpecResidueField y) :=
-    inferInstanceAs (LocallyQuasiFinite (pullback.snd g (Y.fromSpecResidueField y)))
-  have : IsLocallyArtinian (g.fiber y) :=
-    IsLocallyArtinian.of_locallyQuasiFinite (g.fiberToSpecResidueField y)
-  have : DiscreteTopology (g.fiber y) := inferInstance
-  have : Finite (g.fiber y) := finite_of_compact_of_discrete
-  have : Finite ↑(g.base ⁻¹' {y}) := Finite.of_equiv _ (g.fiberHomeo y).toEquiv
-  exact Set.toFinite _
-
-/-- The fibre of a quasi-compact locally quasi-finite morphism over a point is a finite scheme
-over the residue field at that point. -/
-@[ega "II 6.1.7" "more general"]
-theorem isFinite_fiberToSpecResidueField [LocallyQuasiFinite g] [QuasiCompact g] (y : Y) :
-    IsFinite (g.fiberToSpecResidueField y) :=
-  isFinite_fiberToSpecResidueField_of_finite_fibre g y
-    (finite_preimage_singleton_of_locallyQuasiFinite g y)
+-- The fibre of a quasi-compact locally quasi-finite morphism over a point is a finite scheme over
+-- the residue field at that point: Mathlib's instance
+-- `AlgebraicGeometry.instIsFiniteFiberToSpecResidueFieldOfLocallyQuasiFiniteOfQuasiCompact`, on
+-- which EGA II (6.1.7) ("more general") is registered in `StacksFrontier.EgaSgaIndex.EGAII`.
 
 /-- Every fibre of a quasi-compact locally quasi-finite morphism is finite locally free of some
 rank over the residue field at the point below it: every fibre has a degree. -/
 theorem exists_isFiniteLocallyFreeOfRank_fiberToSpecResidueField
     [LocallyQuasiFinite g] [QuasiCompact g] (y : Y) :
-    ∃ r : ℕ, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y) r := by
-  have hfin : IsFinite (g.fiberToSpecResidueField y) :=
-    isFinite_fiberToSpecResidueField g y
-  exact exists_isFiniteLocallyFreeOfRank_of_isFinite
+    ∃ r : ℕ, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y) r :=
+  exists_isFiniteLocallyFreeOfRank_of_isFinite
     (k := (Y.residueField y : Type u)) (g.fiberToSpecResidueField y)
 
 /-- The part of the fibre of `pullback.snd g g'` over `u` which lies in an open `V` of the fibre
@@ -285,7 +265,7 @@ theorem exists_opens_mem_forall_le_rank_fiberToSpecResidueField
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y') r := by
   obtain ⟨U, g', u, hetale, hgu, -, V, W, hcompl, hVfin, hWu⟩ :=
     exists_elementaryEtale_isCompl_isEmpty_fiber_of_finite_fiber g
-      (finite_preimage_singleton_of_locallyQuasiFinite g y)
+      (g.finite_preimage_singleton y)
   have _hetale : Etale g' := hetale
   have _hVfin : IsFinite (V.ι ≫ pullback.snd g g') := hVfin
   -- over `u` the finite piece is the whole fibre, so the rank there is `e`

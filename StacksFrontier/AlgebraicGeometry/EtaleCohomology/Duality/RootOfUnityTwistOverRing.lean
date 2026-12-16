@@ -106,8 +106,7 @@ theorem appTop_structMap_eq {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k)) (fY : Y
       (Scheme.Hom.comp_appTop _ _).symm.trans ((congrArg Scheme.Hom.appTop hg).trans
         (Scheme.Hom.comp_appTop _ _))
     simp only [e, em]
-    erw [Category.assoc, eg, Scheme.ΓSpecIso_inv_naturality_assoc]
-    rfl
+    rw [Category.assoc, eg, Scheme.ΓSpecIso_inv_naturality_assoc]
   exact congrArg (fun φ : CommRingCat.of k ⟶ Γ(Y, ⊤) => φ.hom c) key
 
 /-- **The twist of the root of unity under pullback.** Let `g : Y ⟶ X` with

@@ -108,8 +108,9 @@ theorem mk_powSecAt (x : (tp L 1).val.obj (op V)) (d : ℕ) :
   | zero => rfl
   | succ d ih =>
       rw [pow_succ, ← ih, mk_mul_mk']
-      exact Sigma.ext (succ_cast d).symm
-        ((heq_of_eq (powSecAt_succ L (op V) x d)).trans (heq_reix L (succ_cast d) (op V) _))
+      exact Sigma.ext (Int.natCast_add_one d)
+        ((heq_of_eq (powSecAt_succ L (op V) x d)).trans
+          (heq_reix L (Int.natCast_add_one d).symm (op V) _))
 
 end GradedMonoid
 

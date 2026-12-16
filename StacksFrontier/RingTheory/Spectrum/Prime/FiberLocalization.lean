@@ -42,7 +42,8 @@ instance Fiber.isPrime_primeOfLiesOver : (Fiber.primeOfLiesOver p q).IsPrime :=
 
 /-- The prime `𝔮̄` of the fibre pulls back to `𝔮` along `S → κ(𝔭) ⊗_R S`. -/
 theorem Fiber.comap_primeOfLiesOver :
-    (Fiber.primeOfLiesOver p q).comap Algebra.TensorProduct.includeRight = q := by
+    (Fiber.primeOfLiesOver p q).comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) =
+      q := by
   have := congrArg Subtype.val ((PrimeSpectrum.primesOverOrderIsoFiber R S p).symm_apply_apply
     ⟨q, ‹q.IsPrime›, ‹q.LiesOver p›⟩)
   rwa [PrimeSpectrum.coe_primesOverOrderIsoFiber_symm_apply] at this
@@ -51,7 +52,7 @@ theorem Fiber.comap_primeOfLiesOver :
 `S` is `𝔮`: Mathlib's `Ideal.Fiber.algEquivAux₂`, with the ideal `𝔭S_𝔮` extended directly
 from `R`. -/
 noncomputable def Fiber.localizationAlgEquivQuotientOfComapEq (Q : Ideal (p.Fiber S)) [Q.IsPrime]
-    (h : Q.comap Algebra.TensorProduct.includeRight = q) :
+    (h : Q.comap (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) = q) :
     Localization.AtPrime Q ≃ₐ[R]
       Localization.AtPrime q ⧸ p.map (algebraMap R (Localization.AtPrime q)) := by
   subst h

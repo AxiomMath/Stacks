@@ -116,8 +116,8 @@ theorem lt_aleph0_cardinalSum {ι : Type*} {f : ι → Cardinal.{v}}
     (Cardinal.mk_eq_zero_iff.1 (by rw [Cardinal.mk_out]; exact h0)).elim x
   have : Finite {i // f i ≠ 0} := Set.Finite.to_subtype hsupp
   have : ∀ i, Finite (f i).out := fun i =>
-    Cardinal.lt_aleph0_iff_finite.1 (by rw [Cardinal.mk_out]; exact hf i)
-  rw [hmk, Cardinal.lt_aleph0_iff_finite]
+    Cardinal.mk_lt_aleph0_iff.1 (by rw [Cardinal.mk_out]; exact hf i)
+  rw [hmk, Cardinal.mk_lt_aleph0_iff]
   exact Finite.of_equiv _
     (Equiv.sigmaSubtypeEquivOfSubset (fun i => (f i).out) (fun i => f i ≠ 0) hne)
 

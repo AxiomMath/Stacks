@@ -77,16 +77,13 @@ theorem Scheme.IdealSheafData.exists_pow_succ_eq_bot_of_isArtinianRing {T : Sche
   set I₀ := I.ideal ⟨⊤, isAffineOpen_top T⟩ with hI₀
   have hI₀top : I₀ ≠ ⊤ := fun h =>
     hI (Scheme.IdealSheafData.ext_of_isAffine (by rw [← hI₀, h]; rfl))
-  have hmap : I₀.map ρ ≠ ⊤ := by
-    intro h
-    apply hI₀top
-    have := congrArg (Ideal.comap ρ) h
-    rwa [Ideal.comap_map_of_bijective ρ ρ.bijective, Ideal.comap_top] at this
+  have hmap : I₀.map (ρ : Γ(T, ⊤) →+* R) ≠ ⊤ :=
+    (Ideal.map_eq_top_of_bijective (ρ : Γ(T, ⊤) →+* R) ρ.bijective).not.mpr hI₀top
   refine ⟨N, Scheme.IdealSheafData.ext_of_isAffine ?_⟩
   change I₀ ^ (N + 1) = ⊥
-  refine (Ideal.map_eq_bot_iff_of_injective ρ.injective).mp ?_
+  refine (Ideal.map_eq_bot_iff_of_injective (f := (ρ : Γ(T, ⊤) →+* R)) ρ.injective).mp ?_
   rw [Ideal.map_pow, eq_bot_iff]
-  calc I₀.map ρ ^ (N + 1) ≤ IsLocalRing.maximalIdeal R ^ (N + 1) :=
+  calc I₀.map (ρ : Γ(T, ⊤) →+* R) ^ (N + 1) ≤ IsLocalRing.maximalIdeal R ^ (N + 1) :=
         Ideal.pow_right_mono (IsLocalRing.le_maximalIdeal hmap) _
     _ ≤ IsLocalRing.maximalIdeal R ^ N := Ideal.pow_le_pow_right (Nat.le_succ N)
     _ = ⊥ := by rw [hN, Ideal.zero_eq_bot]

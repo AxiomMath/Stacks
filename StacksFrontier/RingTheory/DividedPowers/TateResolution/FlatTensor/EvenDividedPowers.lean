@@ -369,6 +369,7 @@ private noncomputable def dividedPowersOnBaseChangedEven
   intro 𝒜'
   letI : IsStrictlyGradedComm 𝒜' := strictlyGradedComm_baseChange 𝒜
   exact _root_.DividedPowers.ofRingEquiv
+    (e := (evenSubalgebraTensorEquiv (P := P) 𝒜).toRingEquiv)
     (positiveEvenIdeal_tensorHom_eq 𝒜)
     (dividedPowers_on_evenTensor 𝒜 γ)
 

@@ -130,9 +130,9 @@ variable (ε : RC ⟶ (E.sheafPushforwardContinuous RingCat.{w} JC JD).obj RD)
   (σ : RC ⟶ (bcg.sheafPushforwardContinuous RingCat.{w} JC JC').obj RC')
   (ε' : RC' ⟶ (E'.sheafPushforwardContinuous RingCat.{w} JC' JD').obj RD')
   (e : bcg ⋙ E' ≅ E ⋙ scg)
-  (he : SheafOfModules.comparisonComp ε ρ ≫
+  (he : SheafOfModules.pushforwardCompHom ε ρ ≫
     (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{w} JC JD').app RD' =
-      SheafOfModules.comparisonComp σ ε')
+      SheafOfModules.pushforwardCompHom σ ε')
 
 /-- **The structural square of two morphisms of ringed sites.**  Let the two composite index
 functors of a square of sites be identified by `e`, compatibly with the four structure maps.
@@ -181,21 +181,21 @@ variable (ε : RC ⟶ (E.sheafPushforwardContinuous RingCat.{w} JC JD).obj RD)
   (σk : RC ⟶ (bck.sheafPushforwardContinuous RingCat.{w} JC JC'').obj RC'')
   (eg : bcg ⋙ E' ≅ E ⋙ scg) (eh : bch ⋙ E'' ≅ E' ⋙ sch) (ek : bck ⋙ E'' ≅ E ⋙ sck)
   (cc : bck ≅ bcg ⋙ bch) (scc : scg ⋙ sch ≅ sck)
-  (heg : SheafOfModules.comparisonComp ε ρg ≫
+  (heg : SheafOfModules.pushforwardCompHom ε ρg ≫
     (Functor.sheafPushforwardContinuousNatTrans eg.hom RingCat.{w} JC JD').app RD' =
-      SheafOfModules.comparisonComp σg ε')
-  (heh : SheafOfModules.comparisonComp ε' ρh ≫
+      SheafOfModules.pushforwardCompHom σg ε')
+  (heh : SheafOfModules.pushforwardCompHom ε' ρh ≫
     (Functor.sheafPushforwardContinuousNatTrans eh.hom RingCat.{w} JC' JD'').app RD'' =
-      SheafOfModules.comparisonComp σh ε'')
-  (hek : SheafOfModules.comparisonComp ε ρk ≫
+      SheafOfModules.pushforwardCompHom σh ε'')
+  (hek : SheafOfModules.pushforwardCompHom ε ρk ≫
     (Functor.sheafPushforwardContinuousNatTrans ek.hom RingCat.{w} JC JD'').app RD'' =
-      SheafOfModules.comparisonComp σk ε'')
+      SheafOfModules.pushforwardCompHom σk ε'')
   (hcc : letI := Functor.isContinuous_comp bcg bch JC JC' JC''
-    SheafOfModules.comparisonComp σg σh ≫
+    SheafOfModules.pushforwardCompHom σg σh ≫
       (Functor.sheafPushforwardContinuousNatTrans cc.hom RingCat.{w} JC JC'').app RC'' = σk)
   (hscc : ρk ≫
     (Functor.sheafPushforwardContinuousNatTrans scc.hom RingCat.{w} JD JD'').app RD'' =
-      SheafOfModules.comparisonComp ρg ρh)
+      SheafOfModules.pushforwardCompHom ρg ρh)
 
 /-- **Structural squares paste.**  Pasting the square of the second morphism against the square
 of the first and contracting the two direct images along the bottom edge is contracting the two
@@ -485,7 +485,7 @@ theorem representedModuleStructuralSquareIso_comp :
     (smallBaseChangeSharp_factoredComparisonComp B S hS (representedSpaceMap B S hS h)
       (representedSpaceMap B S hS g) (representedSpaceMap B S hS (h ≫ g))
       (representedSpaceMap_comp B S hS h g) hh hg hhg)
-    (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp
+    (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_pushforwardCompHom
       (associatedBigEtaleSite B) h.left g.left)
     fun V => (Iso.eq_comp_inv (Iso.app
       (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B)

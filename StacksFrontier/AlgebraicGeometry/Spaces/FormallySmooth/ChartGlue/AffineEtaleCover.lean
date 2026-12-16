@@ -106,8 +106,8 @@ theorem exists_affine_etale_refinement {Z W T : BigFppfOver B S hS} (wZ : W ⟶ 
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover Uo hUo hcov
   choose V r hoi hrange haff using fun O : s ↦ BigFppfOver.exists_affineOpen_restrict B S hS Z O.val
   have hsum : B.Contains (∐ fun O : s => (BigFppfOver.toScheme B S hS).obj (V O)) :=
-    BigFppfSite.contains_sigma_of_lt_cof B (Cardinal.mk_lt_aleph0.trans B.aleph0_lt_cutoff_cof) _
-      fun O ↦ (V O).left.property
+    BigFppfSite.contains_sigma_of_lt_cof B
+      ((Cardinal.mk_lt_aleph0 _).trans B.aleph0_lt_cutoff_cof) _ fun O ↦ (V O).left.property
   have : ∀ O, IsAffine ((BigFppfOver.toScheme B S hS).obj (V O)) := haff
   refine ⟨BigFppfOver.sigmaOver B S hS V hsum, sigmaDescOver B S hS V hsum r, ?_, ?_, ?_⟩
   · change IsAffine (∐ fun O : s => (BigFppfOver.toScheme B S hS).obj (V O))

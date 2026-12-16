@@ -489,8 +489,8 @@ theorem rootlift_rank1_cyclic_faithful (R : Type) [CommRing R] [IsLocalRing R] (
     have hmap : jp k ∈ I • LinearMap.range jp := by
       have := Submodule.mem_map_of_mem (f := jp) hkITop
       rw [Submodule.map_smul''] at this
-      have hrng : Submodule.map jp (⊤ : Submodule A A) = LinearMap.range jp := by
-        ext z; simp [LinearMap.mem_range]
+      have hrng : Submodule.map jp (⊤ : Submodule A A) = LinearMap.range jp :=
+        Submodule.map_top jp
       rw [hrng] at this
       exact this
     rw [hjp_fix k hk] at hmap

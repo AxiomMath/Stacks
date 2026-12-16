@@ -245,7 +245,7 @@ section Standard
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
-  AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
+  AlgebraicGeometry.preservesFiniteColimits_modulesPullback
 attribute [local instance] projectiveSpaceOver_isLocallyNoetherian
 
 /-- **`(p^*ω̃_A)[-k]` is a dualizing complex on `ℙⁿ_A`**, at the standard model, when `ω_A[-k]`

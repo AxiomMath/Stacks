@@ -105,6 +105,7 @@ theorem isProper_hom_and_irreducibleSpace_of_represents [IsCurve k f] [Smooth f]
         hrank y]
       exact Nat.succ_le_succ (Nat.zero_le d)
     have hsrc : IsProper (H d ⨯ Over.mk f).hom := isProper_prod_hom f (H d)
+    have : IsIntegral (Over.mk f).left := (‹IsCurve k f›).toIsVariety.toIsIntegral
     have : IrreducibleSpace (H d ⨯ Over.mk f).left :=
       irreducibleSpace_prod_left k (H d) (Over.mk f)
     have hpq : p ≫ (H (d + 1)).hom = (H d ⨯ Over.mk f).hom := Over.w a

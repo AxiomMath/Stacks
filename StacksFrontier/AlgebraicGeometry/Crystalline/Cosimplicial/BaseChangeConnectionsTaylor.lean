@@ -436,7 +436,7 @@ theorem baseChangeConnection_map_delta_of_taylor
       i ∈ L.support := by
     intro K i h
     have h2 := Finsupp.le_def.mp (hle n _ (le_max_right _ _) h) i
-    rw [Finsupp.add_apply, Finsupp.single_eq_same] at h2
+    rw [add_apply, Finsupp.single_eq_same] at h2
     rw [Finsupp.mem_support_iff]
     omega
   have hexp : ∀ K : ι →₀ ℕ, CompletedDeRham.IsLevelExpansionAt p (E.completedRing p 0)

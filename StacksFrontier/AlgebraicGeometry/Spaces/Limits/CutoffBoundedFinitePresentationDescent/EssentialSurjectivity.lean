@@ -332,7 +332,7 @@ private theorem exists_model_of_stage_relation
       simp only [← Category.assoc]
       rw [hab']
   have hmonoψ : Mono ((Over.pullback (limit.π D nn)).map ψ) := by
-    apply mono_of_mono_left
+    refine Over.mono_of_mono_left _ (hk := ?_)
     have := hμ
     rw [show (F.map ψ).left = inv hRnlim.isoPullback.hom ≫
       (hRnlim.isoPullback.hom ≫ (F.map ψ).left) from by simp]
@@ -581,7 +581,7 @@ private theorem exists_model_of_stage_relation
     inferInstanceAs (IsIso ((Over.forget (D.obj oo.left)).map εRO.hom))
   have hνmono : Mono (εRO.hom.left ≫
       ((Over.pullback (D.map oo.hom)).map ψ).left) := by
-    have := mono_left_of_mono _ hmonoO
+    have := Over.mono_left_of_mono ((Over.pullback (D.map oo.hom)).map ψ)
     have : Mono εRO.hom.left := IsIso.mono_of_iso _
     exact mono_comp _ _
   have hνfst : εRO.hom.left ≫ ((Over.pullback (D.map oo.hom)).map ψ).left ≫

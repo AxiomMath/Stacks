@@ -902,7 +902,7 @@ public def tensorSheafHomIso (R : Sheaf J RingCat.{u})
           (SheafOfModules.toSheaf R).map map)
     conv_rhs =>
       rw [Adjunction.homEquiv_naturality_right, Equiv.apply_symm_apply]
-    erw [Equiv.apply_symm_apply, Adjunction.homEquiv_naturality_right]
+    rw [Equiv.apply_symm_apply, Adjunction.homEquiv_naturality_right]
     simp [tensorPresheafHomAddEquiv]
     rfl
 

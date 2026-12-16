@@ -111,7 +111,7 @@ theorem smoothProperCurve_tfae :
   tfae_have 3 → 4 := by
     rintro ⟨hsm, hd, hint⟩
     have : IsIntegral (pullback f ι) := (geometricallyIntegral_iff_isIntegral_pullback f).1 hint K
-    have : IsVariety K (pullback.snd f ι) := ⟨⟩
+    have : IsVariety K (pullback.snd f ι) := ⟨inferInstance⟩
     exact ⟨MorphismProperty.of_isPullback (P := @Smooth) (IsPullback.of_hasPullback f ι) hsm,
       (isCurve_iff K _).2 ⟨this, hdim.trans hd⟩⟩
   tfae_have 4 → 3 := by
@@ -122,6 +122,7 @@ theorem smoothProperCurve_tfae :
     have : GeometricallyReduced f :=
       (geometricallyReduced_iff_forall_isGeometricallyReducedAt f).2
         fun x K' _ _ x' hx' => (hnormal x K' x' hx').isReduced
+    have := hc.toIsVariety.toIsIntegral
     have : GeometricallyIrreducible f :=
       geometricallyIrreducible_of_irreducibleSpace_pullback_isAlgClosure k f K
     exact GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f

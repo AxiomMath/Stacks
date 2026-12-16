@@ -65,7 +65,7 @@ variable {k : Type u} [Field k] (V : (SmoothProjective k).FullSubcategory)
 
 /-- The underlying space of a smooth projective variety is connected. -/
 instance connectedSpace_left : ConnectedSpace ((toSchemeCat k).obj V).obj.left := by
-  have : IsIntegral V.obj.left := V.property.1.toIsVariety.toIsIntegral
+  have : IsIntegral ((toSchemeCat k).obj V).obj.left := V.property.1.toIsVariety.toIsIntegral
   exact { toPreconnectedSpace := ⟨(IrreducibleSpace.isIrreducible_univ _).2.isPreconnected⟩
           toNonempty := inferInstance }
 
@@ -74,6 +74,7 @@ instance subsingleton_components : Subsingleton (Components ((toSchemeCat k).obj
   ⟨fun a b ↦ by
     obtain ⟨x, rfl⟩ := _root_.ConnectedComponents.surjective_coe a
     obtain ⟨y, rfl⟩ := _root_.ConnectedComponents.surjective_coe b
+    have := V.property.1.toIsVariety.toIsIntegral
     exact _root_.ConnectedComponents.coe_eq_coe'.2 (by simp)⟩
 
 /-- The index type of the connected components of a variety is a subsingleton. -/

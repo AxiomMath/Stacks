@@ -334,8 +334,17 @@ noncomputable def sliceEquiv : SheafOfModules.{u} (Sheaf.over X.ringCatSheaf W.l
     SheafOfModules.{u} ((Sheaf.over X.ringCatSheaf U).over W) :=
   SheafOfModules.pushforwardPushforwardEquivalence.{u} (Over.iteratedSliceEquiv W)
     (S := (X.ringCatSheaf.over U).over W) (R := X.ringCatSheaf.over W.left) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact X.ringCatSheaf.obj.map_id _)
-    (by ext : 2; exact X.ringCatSheaf.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardIdHom_hom,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+      exact X.ringCatSheaf.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, SheafOfModules.pushforwardIdHom_hom,
+        PresheafOfModules.pushforwardIdHom_app]
+      exact X.ringCatSheaf.obj.map_id _)
 
 /-- The structure sheaf of the slice of the slice is carried to the structure sheaf. -/
 noncomputable def sliceEquivUnitIso :

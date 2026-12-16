@@ -206,7 +206,8 @@ theorem range_subset_iUnion_zeroLocus_imageIdeal (J : Ideal (MvPolynomial (Fin n
   intro f hf
   refine Ideal.mem_comap.mpr ?_
   refine (Ideal.Quotient.eq_zero_iff_mem (I := q.asIdeal)).mp ?_
-  rw [hkey f, hφ, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr hf, map_zero]
+  rw [RingHom.coe_coe, hkey f, hφ, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr hf,
+    map_zero]
 
 -- Main Statement(s)
 

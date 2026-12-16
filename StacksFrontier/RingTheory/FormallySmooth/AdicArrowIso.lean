@@ -50,26 +50,27 @@ A lifting problem for `φ'` is transported to one for `φ` by composing the two 
 theorem FormallySmoothNAdic.of_arrowEquiv {R : Type v} {S : Type w} {R' : Type v'} {S' : Type w'}
     [CommRing R] [CommRing S] [CommRing R'] [CommRing S'] {φ : R →+* S} {φ' : R' →+* S'}
     {n : Ideal S} (eR : R ≃+* R') (eS : S ≃+* S')
-    (hcomm : φ'.comp eR.toRingHom = eS.toRingHom.comp φ)
+    (hcomm : φ'.comp (eR : R →+* R') = (eS : S →+* S').comp φ)
     (h : FormallySmoothNAdic.{u, v, w} φ n) :
-    FormallySmoothNAdic.{u, v', w'} φ' (n.map eS.toRingHom) := by
+    FormallySmoothNAdic.{u, v', w'} φ' (n.map (eS : S →+* S')) := by
   intro A _ J hJ f ψ hsq hk
   obtain ⟨k, hk1, hkle⟩ := hk
   have hpt : ∀ a : R, φ' (eR a) = eS (φ a) := RingHom.congr_fun hcomm
   have hsqpt : ∀ b : R', ψ (φ' b) = Ideal.Quotient.mk J (f b) := RingHom.congr_fun hsq
-  have hsq' : (ψ.comp eS.toRingHom).comp φ = (Ideal.Quotient.mk J).comp (f.comp eR.toRingHom) :=
+  have hsq' : (ψ.comp (eS : S →+* S')).comp φ =
+      (Ideal.Quotient.mk J).comp (f.comp (eR : R →+* R')) :=
     RingHom.ext fun x => (congrArg ψ (hpt x)).symm.trans (hsqpt (eR x))
-  have hker : n ^ k ≤ RingHom.ker (ψ.comp eS.toRingHom) := by
+  have hker : n ^ k ≤ RingHom.ker (ψ.comp (eS : S →+* S')) := by
     intro x hx
-    have hmem : eS x ∈ n.map eS.toRingHom ^ k := by
+    have hmem : eS x ∈ n.map (eS : S →+* S') ^ k := by
       rw [← Ideal.map_pow]
       exact Ideal.mem_map_of_mem _ hx
     simpa [RingHom.mem_ker] using hkle hmem
   obtain ⟨g, hgψ, hgφ⟩ :=
-    h A J hJ (f.comp eR.toRingHom) (ψ.comp eS.toRingHom) hsq' ⟨k, hk1, hker⟩
+    h A J hJ (f.comp (eR : R →+* R')) (ψ.comp (eS : S →+* S')) hsq' ⟨k, hk1, hker⟩
   have hgψpt : ∀ b : S, Ideal.Quotient.mk J (g b) = ψ (eS b) := RingHom.congr_fun hgψ
   have hgφpt : ∀ a : R, g (φ a) = f (eR a) := RingHom.congr_fun hgφ
-  refine ⟨g.comp eS.symm.toRingHom, RingHom.ext fun y => ?_, RingHom.ext fun y => ?_⟩
+  refine ⟨g.comp (eS.symm : S' →+* S), RingHom.ext fun y => ?_, RingHom.ext fun y => ?_⟩
   · exact (hgψpt (eS.symm y)).trans (congrArg ψ (eS.apply_symm_apply y))
   · have h1 : φ' y = eS (φ (eR.symm y)) :=
       (congrArg φ' (eR.apply_symm_apply y)).symm.trans (hpt (eR.symm y))
@@ -84,7 +85,8 @@ rings identified by `eS`. -/
 theorem FormallySmoothNAdic.of_arrowEquiv_of_map_eq {R : Type v} {S : Type w} {R' : Type v'}
     {S' : Type w'} [CommRing R] [CommRing S] [CommRing R'] [CommRing S'] {φ : R →+* S}
     {φ' : R' →+* S'} {n : Ideal S} {n' : Ideal S'} (eR : R ≃+* R') (eS : S ≃+* S')
-    (hcomm : φ'.comp eR.toRingHom = eS.toRingHom.comp φ) (hn : n.map eS.toRingHom = n')
+    (hcomm : φ'.comp (eR : R →+* R') = (eS : S →+* S').comp φ)
+    (hn : n.map (eS : S →+* S') = n')
     (h : FormallySmoothNAdic.{u, v, w} φ n) :
     FormallySmoothNAdic.{u, v', w'} φ' n' :=
   hn ▸ FormallySmoothNAdic.of_arrowEquiv eR eS hcomm h

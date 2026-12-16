@@ -183,7 +183,6 @@ theorem reesGrading_reduction {a b : R} (ha : a ∈ I) (hb : b ∈ I)
     Polynomial.monomial_mul_monomial, ← map_add]
   rw [add_comm 1 k]
 
-set_option maxHeartbeats 400000 in
 -- long chain of `rw`/`change` steps through sections of `Proj` of the Rees algebra
 open Stacks.Cohomology.CechSheaf Stacks.Cohomology.Basis in
 /-- **`H¹(Proj(⨁ Iᵏ), 𝒪) = 0` for an ideal with a two-generated reduction of reduction number

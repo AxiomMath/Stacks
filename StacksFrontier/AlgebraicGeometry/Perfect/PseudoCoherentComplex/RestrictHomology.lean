@@ -1,5 +1,6 @@
 module
 
+public import StacksFrontier.AlgebraicGeometry.Modules.ToPresheafAdditive
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Support.Defs
 public import StacksFrontier.AlgebraicGeometry.PseudoCoherent.BoundedApproximation
 public import StacksFrontier.Topology.Sheaves.Cohomology.PerfectComplexes.BasicProperties
@@ -82,10 +83,6 @@ noncomputable def restrictModulesIsoRestrict (X : Scheme.{u}) (U : X.Opens) :
 and the stalk functor are both additive. -/
 theorem isZero_stalk_of_isZero {Y : Scheme.{u}} (N : Y.Modules) (hN : IsZero N) (p : Y) :
     IsZero (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) N.val.presheaf p) := by
-  have hpres : (Scheme.Modules.toPresheaf Y).PreservesZeroMorphisms := by
-    change (SheafOfModules.forget _ ⋙
-      PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).PreservesZeroMorphisms
-    infer_instance
   have := Functor.preservesZeroMorphisms_of_additive
     (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} p)
   exact Functor.map_isZero (Scheme.Modules.toPresheaf Y ⋙

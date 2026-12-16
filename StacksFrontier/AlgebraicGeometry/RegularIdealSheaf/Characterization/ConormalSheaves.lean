@@ -195,7 +195,7 @@ include h in
 lemma map_pow_mem {n : ℕ} {x : R} (hx : x ∈ I ^ n) : φ x ∈ K ^ n :=
   (Ideal.map_le_iff_le_comap.mp (by
     rw [Ideal.map_pow]
-    exact pow_le_pow_left' (Ideal.map_le_iff_le_comap.mpr h) n)) hx
+    exact pow_le_pow_left (Ideal.map_le_iff_le_comap.mpr h) n)) hx
 
 /-- The restriction of `φ` to a semilinear map `I → K`. -/
 noncomputable def idealMap : I →ₛₗ[φ] K :=

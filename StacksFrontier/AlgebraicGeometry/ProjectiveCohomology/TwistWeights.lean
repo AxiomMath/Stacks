@@ -184,7 +184,7 @@ theorem chartExponent_eq_zero {i : Fin (n + 1)} (hi : i ∉ Set.range s) :
 
 /-- The total degree of the product of the `r + 1` inverted coordinates is `r + 1`. -/
 theorem sum_chartExponent : ∑ i, (chartExponent s i : ℤ) = (r : ℤ) + 1 := by
-  simp only [chartExponent, Finsupp.finsetSum_apply, Nat.cast_sum]
+  simp only [chartExponent, sum_apply, Nat.cast_sum]
   rw [Finset.sum_comm]
   simp [Finsupp.single_apply]
 
@@ -211,7 +211,7 @@ theorem twistWeightMonomial_eq_mk (d : ℤ) (e : TwistWeight s d) (m : ℕ)
   · exact congrArg (fun x : MvPolynomial (Fin (n + 1)) R => x ^ m)
       (prod_X_eq_monomial_chartExponent R s)
   · ext i
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, natToInt_apply, nsmul_eq_mul]
+    simp only [add_apply, smul_apply, natToInt_apply, nsmul_eq_mul]
     exact h i
 
 /-- The Laurent monomials of total degree `d` of a Čech term are linearly independent. -/

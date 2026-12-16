@@ -89,9 +89,10 @@ theorem exists_dualBasis_of_flat_of_finitePresentation (A B : Type u) [CommRing 
       ∀ b : B, ∑ j, f j b • e j = b := by
   obtain ⟨m, h₂, h₃, h⟩ := Module.Flat.exists_factorization_of_finitePresentation
     (LinearMap.id : B →ₗ[A] B)
-  refine ⟨m, fun j => h₃ (Finsupp.single j 1), fun j => Finsupp.lapply j ∘ₗ h₂, fun b => ?_⟩
+  refine ⟨m, fun j => h₃ (Finsupp.single j 1),
+    fun j => FunLike.evalLinearMap A (Fin m →₀ A) j ∘ₗ h₂, fun b => ?_⟩
   conv_rhs => rw [show b = h₃ (h₂ b) from congrArg (fun g : B →ₗ[A] B => g b) h]
-  simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lapply_apply, ← map_smul,
+  simp only [LinearMap.coe_comp, Function.comp_apply, FunLike.evalLinearMap_apply, ← map_smul,
     Finsupp.smul_single, smul_eq_mul, mul_one, ← map_sum, Finsupp.univ_sum_single]
 
 /-! ### Sections-level constructions of morphisms of modules -/

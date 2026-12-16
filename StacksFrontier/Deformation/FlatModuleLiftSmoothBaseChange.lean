@@ -868,7 +868,7 @@ theorem splitTensorHom_surjective : Function.Surjective (splitTensorHom A' A P) 
 `A' ⊗[A] P` is `1 ⊗ p`, because `x ⊗ p` differs from `1 ⊗ x̄ · p` by `(x - x̄) ⊗ p` and
 `x - x̄` lies in the kernel of `A' → A`, where `x̄` is read back into `A'` along the section. -/
 theorem ker_splitTensorHom :
-    RingHom.ker (splitTensorHom A' A P) =
+    RingHom.ker (splitTensorHom A' A P : A' ⊗[A] P →+* P) =
       (RingHom.ker (algebraMap A' A)).map (algebraMap A' (A' ⊗[A] P)) := by
   have hmem : ∀ (y : A') (p : P), y ∈ RingHom.ker (algebraMap A' A) →
       y ⊗ₜ[A] p ∈ (RingHom.ker (algebraMap A' A)).map (algebraMap A' (A' ⊗[A] P)) := by
@@ -901,11 +901,12 @@ theorem ker_splitTensorHom :
         exact Ideal.add_mem _ hz hw
   refine le_antisymm (fun z hz => ?_) ?_
   · have h := hkey z
-    rw [RingHom.mem_ker.mp hz, TensorProduct.tmul_zero, sub_zero] at h
+    rw [RingHom.mem_ker, RingHom.coe_coe] at hz
+    rw [hz, TensorProduct.tmul_zero, sub_zero] at h
     exact h
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
-    rw [Ideal.mem_comap, RingHom.mem_ker, AlgHom.commutes,
+    rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, AlgHom.commutes,
       IsScalarTower.algebraMap_apply A' A P, RingHom.mem_ker.mp hx, map_zero]
 
 /-- **The retraction `A' → A` of a split base, as an `A`-linear map.** `A'` is an `A`-algebra

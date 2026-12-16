@@ -153,17 +153,14 @@ private theorem exists_tensorQuotientAlgHom {Q : Type u} [CommRing Q] [Algebra R
       (g := Ideal.Quotient.mkₐ R J) hmkI hmkJ
   have hker : RingHom.ker q.toRingHom ≤ RingHom.ker ψ.toRingHom := by
     change RingHom.ker (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I)
-      (Ideal.Quotient.mkₐ R J)) ≤ RingHom.ker ψ
-    have hkerI : RingHom.ker (Ideal.Quotient.mkₐ R I) = I := by
-      ext a; exact Ideal.Quotient.eq_zero_iff_mem
-    have hkerJ : RingHom.ker (Ideal.Quotient.mkₐ R J) = J := by
-      ext c; exact Ideal.Quotient.eq_zero_iff_mem
+      (Ideal.Quotient.mkₐ R J) : A ⊗[R] C →+* (A ⧸ I) ⊗[R] (C ⧸ J)) ≤
+        RingHom.ker (ψ : A ⊗[R] C →+* Q)
     rw [Algebra.TensorProduct.map_ker (f := Ideal.Quotient.mkₐ R I)
-      (g := Ideal.Quotient.mkₐ R J) hmkI hmkJ, hkerI, hkerJ]
+      (g := Ideal.Quotient.mkₐ R J) hmkI hmkJ, Ideal.Quotient.mkₐ_ker, Ideal.Quotient.mkₐ_ker]
     refine sup_le ?_ ?_
     · rw [Ideal.map_le_iff_le_comap]
       intro a ha
-      change ψ (Algebra.TensorProduct.includeLeft a) = 0
+      change ψ (Algebra.TensorProduct.includeLeft (S := R) a) = 0
       calc ψ (Algebra.TensorProduct.includeLeft a)
           = f a := congrArg (fun k : A →ₐ[R] Q => k a)
             (Algebra.TensorProduct.lift_comp_includeLeft f g (fun _ _ => Commute.all _ _))

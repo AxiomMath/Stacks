@@ -153,7 +153,7 @@ theorem tensorCoordinate_tmul (j : ι) (m : M) (omega : Omega) :
     tensorCoordinate b j (m ⊗ₜ[D] omega) = b.repr omega j • m := by
   rw [tensorCoordinate]
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-    TensorProduct.equivFinsuppOfBasisRight_apply_tmul, Finsupp.lapply_apply,
+    TensorProduct.equivFinsuppOfBasisRight_apply_tmul, FunLike.evalLinearMap_apply,
     Finsupp.mapRange_apply]
 
 /-- **The Leibniz rule for the coordinate operators**: `θ_j(a m) = a θ_j(m) + ∂_j(a) m`, with

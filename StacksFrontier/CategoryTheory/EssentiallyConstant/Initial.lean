@@ -59,7 +59,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.EssentiallyConstantPro
 -- and the coherence `M(v) = α_j ∘ r ∘ M(u)` becomes `M.map v = M.map u ≫ r ≫ c.π.app j`.
 -- This is `CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro`.
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Backward direction (←) of Stacks Tag 0A1T.** If `H ⋙ M` is essentially constant then so
 is `M`. This is the easy direction: a direct cone transport along the initial functor `H`, with
 no extra cofilteredness needed.

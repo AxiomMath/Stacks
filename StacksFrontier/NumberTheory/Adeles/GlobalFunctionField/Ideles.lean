@@ -152,19 +152,19 @@ public theorem idelDiv_apply (c : (AdeleRing K)ˣ) (v : Place K) :
 public theorem idelDiv_mul (c c' : (AdeleRing K)ˣ) :
     idelDiv k K (c * c') = idelDiv k K c + idelDiv k K c' := by
   ext v
-  simp only [idelDiv_apply, Units.val_mul, Finsupp.coe_add, Pi.add_apply]
+  simp only [idelDiv_apply, Units.val_mul, FunLike.coe_add, Pi.add_apply]
   exact Place.ordC_mul (isDiscrete k v) (idele_apply_ne_zero c v) (idele_apply_ne_zero c' v)
 
 /-- The divisor of the inverse of an idele is the negative of its divisor. -/
 public theorem idelDiv_inv (c : (AdeleRing K)ˣ) : idelDiv k K c⁻¹ = -idelDiv k K c := by
   ext v
-  simp only [idelDiv_apply, Finsupp.coe_neg, Pi.neg_apply]
+  simp only [idelDiv_apply, FunLike.coe_neg, Pi.neg_apply]
   exact ordC_inv_idele k c v
 
 /-- The divisor of the unit idele is `0`. -/
 public theorem idelDiv_one : idelDiv k K 1 = 0 := by
   ext v
-  simp only [idelDiv_apply, Units.val_one, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [idelDiv_apply, Units.val_one, FunLike.coe_zero, Pi.zero_apply]
   exact ordC_one k v
 
 /-- Multiplication by an idele `c` maps `A(E)` onto `A(E - div c)`. -/
@@ -174,7 +174,7 @@ public theorem idele_mul_mem_adeleLattice_iff (c : (AdeleRing K)ˣ) {E : Place K
   simp only [mem_adeleLattice]
   refine forall_congr' fun v => ?_
   have : -(E - idelDiv k K c) v = -E v + v.ordC ((c : AdeleRing K) v) := by
-    simp only [Finsupp.coe_sub, Pi.sub_apply, idelDiv_apply]; ring
+    simp only [FunLike.coe_sub, Pi.sub_apply, idelDiv_apply]; ring
   rw [this]
   exact Place.mul_mem_ball_iff (isDiscrete k v) (idele_apply_ne_zero c v)
 
@@ -201,7 +201,7 @@ public theorem exists_integralUnit_of_idelDiv_eq_zero {c : (AdeleRing K)ˣ}
     rw [← Place.mem_ball_zero_iff, Place.mem_ball_iff_ordC (isDiscrete k v)]
     right
     have := congrArg (fun D => D v) hd
-    simp only [idelDiv_apply, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [idelDiv_apply, FunLike.coe_zero, Pi.zero_apply] at this
     omega
   have h' : idelDiv k K c⁻¹ = 0 := by rw [idelDiv_inv, h, neg_zero]
   refine ⟨⟨⟨c, hmem c h⟩, ⟨_, hmem c⁻¹ h'⟩, Subtype.ext c.mul_inv, Subtype.ext c.inv_mul⟩, rfl⟩
@@ -250,12 +250,12 @@ public theorem idelDiv_unifInvIdele (v : Place K) :
     idelDiv k K (unifInvIdele k v) = -Finsupp.single v 1 := by
   classical
   ext w
-  simp only [idelDiv_apply, Finsupp.coe_neg, Pi.neg_apply, Finsupp.single_apply]
+  simp only [idelDiv_apply, FunLike.coe_neg, Pi.neg_apply, Finsupp.single_apply]
   by_cases hw : w = v
   · subst hw
     rw [unifInvIdele, localIdele_apply_self, ite_eq_left rfl,
       ← _root_.zpow_neg_one, ← map_zpow₀, ordC_coeRingHom_unif_zpow k w]
-  · rw [unifInvIdele, localIdele_apply_ne hw, ite_eq_right (Ne.symm hw), ordC_one k, neg_zero]
+  · rw [unifInvIdele, localIdele_apply_ne hw, ite_eq_right hw, ordC_one k, neg_zero]
 
 /-- The scalar matrix of the inverse uniformizer at `v` is central data for `U_v`. -/
 public theorem isCentralDataAt_scalarGL_unifInvIdele (v : Place K) :

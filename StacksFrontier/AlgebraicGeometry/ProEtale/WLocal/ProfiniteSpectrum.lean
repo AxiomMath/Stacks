@@ -90,7 +90,7 @@ theorem primeSpectrum_isProfinite_of_isAlgebraic_residueField
   apply (spec_profinite_tfae B).out 6 1 |>.mp
   intro q hq
   have hmaxA : ∀ p : Ideal A, p.IsPrime → p.IsMaximal := ((spec_profinite_tfae A).out 1 6).mp hA
-  have hcomapMax : (q.comap f).IsMaximal := hmaxA (q.comap f) (Ideal.comap_isPrime f q)
+  have hcomapMax : (q.comap f).IsMaximal := hmaxA (q.comap f) (Ideal.comap_isPrime q f)
   let instAlg : Algebra (q.comap f).ResidueField q.ResidueField :=
     (Ideal.ResidueField.map (q.comap f) q f rfl).toAlgebra
   have hqalg : Algebra.IsAlgebraic (q.comap f).ResidueField q.ResidueField := halg q

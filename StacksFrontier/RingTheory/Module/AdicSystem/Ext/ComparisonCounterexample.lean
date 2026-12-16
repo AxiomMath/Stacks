@@ -262,7 +262,7 @@ private theorem X_zero_eq : (X 0 : MvPolynomial (Fin 3) k) = monomial (ex 1 0 0)
 private theorem coeff_eq_zero_of_mem_J {N : ℕ} {p : MvPolynomial (Fin 3) k} (hp : p ∈ J k N)
     {s : Fin 3 →₀ ℕ} (h0 : s 0 < 2) (hd : degree s < N) : p.coeff s = 0 := by
   obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hp
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, (mem_pow_idealOfVars_iff' N b).mp hb s hd,
+  rw [AddMonoidAlgebra.coeff_add, add_apply, (mem_pow_idealOfVars_iff' N b).mp hb s hd,
     add_zero]
   obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp ha
   rw [X_pow_eq_monomial, coeff_mul_monomial', ite_eq_right_iff]
@@ -455,7 +455,8 @@ private theorem coeff_sum_monomial {ι : Type*} (T : Finset ι) (φ : ι → Fin
   rw [coeff_sum, Finset.sum_eq_single j]
   · simp
   · intro i hi hij
-    rw [coeff_monomial, ite_eq_right_iff.mpr fun h => absurd (hφ hi hj h) hij]
+    rw [coeff_monomial, ite_eq_right_iff]
+    exact fun h => absurd (hφ hi hj h.symm) hij
   · intro h
     exact absurd hj h
 

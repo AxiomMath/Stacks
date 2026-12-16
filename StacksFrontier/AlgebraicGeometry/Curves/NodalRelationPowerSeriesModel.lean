@@ -75,8 +75,8 @@ theorem ker_presentationHom :
       Ideal.span (Set.range P.relation) := by
     rw [P.span_range_relation_eq_ker, Algebra.Generators.ker_eq_ker_aeval_val]
     rfl
-  rw [presentationHom, ← RingHom.comap_ker, RingEquiv.toRingHom_eq_coe, Ideal.comap_coe,
-    Ideal.comap_symm, hker, Ideal.map_span, ← Set.range_comp]
+  rw [presentationHom, ← RingHom.comap_ker, RingEquiv.toRingHom_eq_coe, Ideal.comap_symm, hker,
+    Ideal.map_span, ← Set.range_comp]
   rfl
 
 /-- The isomorphism of polynomial rings induced by `e` carries the ideal of variables to the
@@ -84,7 +84,7 @@ ideal of variables. -/
 theorem map_mapEquiv_idealOfVars :
     Ideal.map (MvPolynomial.mapEquiv (Fin n) e) (MvPolynomial.idealOfVars (Fin n) R) =
       MvPolynomial.idealOfVars (Fin n) K := by
-  rw [← Ideal.map_coe, ← RingEquiv.toRingHom_eq_coe]
+  rw [← RingEquiv.toRingHom_eq_coe]
   exact map_idealOfVars_mapEquiv e n
 
 /-- For a presentation whose generators lie in a maximal ideal `p`, the preimage of `p` under the
@@ -101,14 +101,15 @@ theorem comap_presentationHom (hv : ∀ i, P.val i ∈ p) :
   have hstep : p.comap (presentationHom K e P) =
       Ideal.map (MvPolynomial.mapEquiv (Fin n) e)
         (p.comap (aeval (R := R) P.val).toRingHom) := by
-    rw [presentationHom, ← Ideal.comap_comap, RingEquiv.toRingHom_eq_coe, Ideal.comap_coe,
-      Ideal.comap_symm]
+    rw [presentationHom, ← Ideal.comap_comap, RingEquiv.toRingHom_eq_coe, Ideal.comap_symm]
   rw [hstep]
   refine ((isMaximal_idealOfVars_fin (k := K) n).eq_of_le ?_ ?_).symm
   · intro htop
     refine hqmax.ne_top ?_
-    have hc := congrArg (Ideal.comap (MvPolynomial.mapEquiv (Fin n) e)) htop
-    rwa [Ideal.comap_map_of_bijective (MvPolynomial.mapEquiv (Fin n) e)
+    have hc := congrArg (Ideal.comap (MvPolynomial.mapEquiv (Fin n) e :
+      MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) K)) htop
+    rwa [Ideal.comap_map_of_bijective (MvPolynomial.mapEquiv (Fin n) e :
+        MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) K)
       (MvPolynomial.mapEquiv (Fin n) e).bijective, Ideal.comap_top] at hc
   · rw [← map_mapEquiv_idealOfVars K e]
     exact Ideal.map_mono hvars

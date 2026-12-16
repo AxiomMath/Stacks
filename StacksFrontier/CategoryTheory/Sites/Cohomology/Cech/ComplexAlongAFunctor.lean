@@ -202,7 +202,6 @@ theorem cechComplexMapOfFunctorDegree_comp_π (I : Dᵒᵖ ⥤ A) (n : ℕ)
         I.map (cechProductMapOfFunctor u E n i).left.op :=
   Pi.lift_comp_π _ _
 
-attribute [local implicit_reducible] CategoryTheory.Limits.FormalCoproduct.evalOp in
 /-- The degreewise comparison maps commute with each signed coface map of the cosimplicial
 objects whose alternating-coface complexes are the two Čech complexes. -/
 theorem cechComplexMapOfFunctorDegree_zsmul_δ_comm (I : Dᵒᵖ ⥤ A) (n : ℕ) (k : Fin (n + 2)) :
@@ -269,7 +268,6 @@ theorem cechComplexMapOfFunctorDegree_comm (I : Dᵒᵖ ⥤ A) (n : ℕ) :
     (fun m l ↦ cechComplexMapOfFunctorDegree_zsmul_δ_comm u E I m l) n
 
 omit [Preadditive A] in
-attribute [local implicit_reducible] CategoryTheory.Limits.FormalCoproduct.evalOp in
 /-- If every comparison map of iterated fibre products in degree `n` is invertible, so is the
 degree-`n` comparison map of Čech complexes. -/
 theorem isIso_cechComplexMapOfFunctorDegree (I : Dᵒᵖ ⥤ A) (n : ℕ)

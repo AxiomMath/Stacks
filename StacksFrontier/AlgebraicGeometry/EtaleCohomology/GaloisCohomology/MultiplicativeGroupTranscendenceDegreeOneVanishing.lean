@@ -88,6 +88,10 @@ theorem subsingleton_sheafH_multiplicativeSheaf_spec_of_isAlgebraic (k : Type u)
   exact subsingleton_sheafH_multiplicativeSheaf_spec_of_trdeg_eq_one k L
     (trdeg_eq_one_of_isAlgebraic k K hK L) q hq
 
+-- Statements in this file use the integrality of a variety's source, which `IsVariety` no longer
+-- provides as a global instance (see `AlgebraicGeometry.IsVariety`).
+attribute [local instance] AlgebraicGeometry.IsVariety.toIsIntegral
+
 /-- **Stacks 03RG at the function field of a curve.** Let `X` be a curve over an algebraically
 closed field `k`. Then `H^q_étale(Spec k(X), 𝐆_m) = 0` for every `q ≥ 1`. The Brauer premise of
 the criterion is `Stacks.EtaleCohomology.brauerGroup_eq_one_of_module_finite_functionField`. -/

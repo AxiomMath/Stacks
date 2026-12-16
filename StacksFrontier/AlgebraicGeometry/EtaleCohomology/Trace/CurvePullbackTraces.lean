@@ -46,7 +46,9 @@ def curvePullbackTraceValue (φ : C ⟶ C) (w : φ ≫ g = g) (hnc : ¬ ∃ y : 
   | 1 =>
     haveI : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
     picardTorsionTrace C (Stacks.Picard.schemePullbackClassHom φ) ℓ m
-  | 2 => ((@degreeOver C C φ _ _ (locallyOfFiniteType_of_isCurve_comp k g g φ w)
+  | 2 =>
+    haveI := (‹IsCurve k g›).toIsVariety.toIsIntegral
+    ((@degreeOver C C φ _ _ (locallyOfFiniteType_of_isCurve_comp k g g φ w)
       (isDominant_of_not_constant k g g φ hnc) : ℕ) : ZMod (ℓ ^ m))
   | _ + 3 => 0
 

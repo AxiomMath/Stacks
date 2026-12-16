@@ -333,9 +333,6 @@ variable {X : Type u} [TopologicalSpace X]
   {U V W : OpenCoverSet X}
   {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}}
 
-/-- The degree of the integer-graded Čech complex at the image of a natural number. -/
-private theorem embeddingUpNat_f (m : ℕ) : ComplexShape.embeddingUpNat.f m = (m : ℤ) := rfl
-
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] in
 /-- In the degree of a natural number, the map of integer-graded Čech complexes induced by a
@@ -344,10 +341,11 @@ complexes. -/
 private theorem cechComplexIntFunctor_map_f (φ : F ⟶ G) (m : ℕ) :
     ((CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X)
         (hypercover U)).map φ).f (m : ℤ) =
-      (CechSite.cechIntXIsoPre.{v} (hypercover U) F.obj m m (embeddingUpNat_f m)).hom ≫
+      (CechSite.cechIntXIsoPre.{v} (hypercover U) F.obj m m (ComplexShape.embeddingUpNat_f m)).hom ≫
         ((CechSite.cechComplexFunctor (hypercover U)).map φ.hom).f m ≫
-        (CechSite.cechIntXIsoPre.{v} (hypercover U) G.obj m m (embeddingUpNat_f m)).inv :=
-  HomologicalComplex.extendMap_f _ ComplexShape.embeddingUpNat (embeddingUpNat_f m)
+        (CechSite.cechIntXIsoPre.{v} (hypercover U) G.obj m m
+          (ComplexShape.embeddingUpNat_f m)).inv :=
+  HomologicalComplex.extendMap_f _ ComplexShape.embeddingUpNat (ComplexShape.embeddingUpNat_f m)
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] in
@@ -355,11 +353,13 @@ omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
 the corresponding refinement map of natural-number-graded Čech complexes. -/
 private theorem refinementComplexIntNat_app_f (f : U ⟶ V) (m : ℕ) :
     ((refinementComplexIntNat f).app G).f (m : ℤ) =
-      (CechSite.cechIntXIsoPre.{v} (hypercover U) G.obj m m (embeddingUpNat_f m)).hom ≫
+      (CechSite.cechIntXIsoPre.{v} (hypercover U) G.obj m m (ComplexShape.embeddingUpNat_f m)).hom ≫
         (refinementCochainMap f G.obj).f m ≫
-        (CechSite.cechIntXIsoPre.{v} (hypercover V) G.obj m m (embeddingUpNat_f m)).inv := by
+        (CechSite.cechIntXIsoPre.{v} (hypercover V) G.obj m m
+          (ComplexShape.embeddingUpNat_f m)).inv := by
   rw [refinementComplexIntNat_app]
-  exact HomologicalComplex.extendMap_f _ ComplexShape.embeddingUpNat (embeddingUpNat_f m)
+  exact HomologicalComplex.extendMap_f _ ComplexShape.embeddingUpNat
+    (ComplexShape.embeddingUpNat_f m)
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] in
@@ -406,18 +406,19 @@ theorem exists_refinement_cochain_preimage_int [T2Space X] [CompactSpace X]
     exact ⟨U, 𝟙 U, 0, Subsingleton.elim _ _⟩
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, (m : ℤ) = q := ⟨q.toNat, by omega⟩
   obtain ⟨c', hc'⟩ : ∃ c', (CechSite.cechIntXIsoPre.{v} (hypercover U) S.X₂.obj m m
-      (embeddingUpNat_f m)).hom c = c' := ⟨_, rfl⟩
+      (ComplexShape.embeddingUpNat_f m)).hom c = c' := ⟨_, rfl⟩
   have hc'0 : ((CechSite.cechComplexFunctor (hypercover U)).map S.g.hom).f m c' = 0 := by
     have h := ConcreteCategory.congr_hom (cechComplexIntFunctor_map_f.{v} (U := U) S.g m) c
     rw [hc] at h
     apply (ConcreteCategory.bijective_of_isIso
-      (CechSite.cechIntXIsoPre.{v} (hypercover U) S.X₃.obj m m (embeddingUpNat_f m)).inv).1
+      (CechSite.cechIntXIsoPre.{v} (hypercover U) S.X₃.obj m m
+        (ComplexShape.embeddingUpNat_f m)).inv).1
     rw [map_zero]
     simp only [ConcreteCategory.comp_apply, hc'] at h
     exact h.symm
   obtain ⟨W, f, b', hb'⟩ := exists_refinement_cochain_preimage S hS U m c' hc'0
   refine ⟨W, f, (CechSite.cechIntXIsoPre.{v} (hypercover W) S.X₁.obj m m
-    (embeddingUpNat_f m)).inv b', ?_⟩
+    (ComplexShape.embeddingUpNat_f m)).inv b', ?_⟩
   rw [ConcreteCategory.congr_hom (cechComplexIntFunctor_map_f.{v} (U := W) S.f m),
     ConcreteCategory.congr_hom (refinementComplexIntNat_app_f.{v} f (G := S.X₂) m)]
   simp only [ConcreteCategory.comp_apply, Iso.inv_hom_id_apply, hc', hb']

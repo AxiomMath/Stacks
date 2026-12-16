@@ -229,7 +229,7 @@ theorem isAffineHom_of_zariskiCover_isAffineHom
     · exact B.contains_of_isEmpty ⟨fun z => hemp.false (hkcov z).choose⟩
     · have := hk
       exact B.contains_of_openCover
-        (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) B.aleph0_lt_cutoff_cof.le)
+        (lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) B.aleph0_lt_cutoff_cof.le)
         k hkcov fun i => (W i.val).left.property
   obtain ⟨Y₀, e, P, hP, hQP⟩ := exists_representing_over_of_openCover B S hS
     isZariskiLocalAtTarget_isAffineHom

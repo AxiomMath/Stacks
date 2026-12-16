@@ -64,6 +64,8 @@ lemma isFlat_of_nonconstant_of_isNormal
     [IsNormal Y] :
     IsFlat f.toLRSHom.toShHom := by
   have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace pY
+  have := ‹IsCurve k pX›.toIsVariety.toIsIntegral
+  have := ‹IsCurve k pY›.toIsVariety.toIsIntegral
   have hinjAll : ∀ x : X, Function.Injective (f.stalkMap x) :=
     ((tfae_isDominant_of_isIntegral f).out 1 6).mp (IsDominant.mk
       (Stacks.Topology.Dimension.denseRange_of_nontrivial_of_topologicalKrullDim_eq_one

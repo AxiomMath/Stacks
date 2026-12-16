@@ -54,10 +54,13 @@ theorem Algebra.EssFiniteType.exists_finiteType_isLocalization_atPrime (A : Type
     (inferInstance : Algebra.FiniteType A (Algebra.EssFiniteType.subalgebra A B))
   let ψ : MvPolynomial (Fin n) A →ₐ[A] B := (Algebra.EssFiniteType.subalgebra A B).val.comp f
   let ψ' := Ideal.kerLiftAlg ψ
-  let : Algebra (MvPolynomial (Fin n) A ⧸ RingHom.ker ψ) B := ψ'.toRingHom.toAlgebra
-  have hψ' : ∀ y, algebraMap (MvPolynomial (Fin n) A ⧸ RingHom.ker ψ) B y = ψ' y := fun _ => rfl
+  let : Algebra (MvPolynomial (Fin n) A ⧸ RingHom.ker (ψ : MvPolynomial (Fin n) A →+* B)) B :=
+    ψ'.toRingHom.toAlgebra
+  have hψ' : ∀ y, algebraMap (MvPolynomial (Fin n) A ⧸
+      RingHom.ker (ψ : MvPolynomial (Fin n) A →+* B)) B y = ψ' y := fun _ => rfl
   have hmk : ∀ y, ψ' (Ideal.Quotient.mk _ y) = (f y : B) := fun _ => rfl
-  refine ⟨MvPolynomial (Fin n) A ⧸ RingHom.ker ψ, inferInstance, inferInstance,
+  refine ⟨MvPolynomial (Fin n) A ⧸ RingHom.ker (ψ : MvPolynomial (Fin n) A →+* B), inferInstance,
+    inferInstance,
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ A _)
       Ideal.Quotient.mk_surjective,
     inferInstance, IsScalarTower.of_algebraMap_eq fun a => (ψ'.commutes a).symm, ?_⟩
@@ -69,7 +72,8 @@ theorem Algebra.EssFiniteType.exists_finiteType_isLocalization_atPrime (A : Type
     obtain ⟨y', hy'⟩ := hf y
     obtain ⟨t', ht'⟩ := hf t.val
     refine ⟨⟨Ideal.Quotient.mk _ y', ⟨Ideal.Quotient.mk _ t', fun hm => ?_⟩⟩, ?_⟩
-    · have hm' : algebraMap _ B (Ideal.Quotient.mk (RingHom.ker ψ) t') ∈ maximalIdeal B := hm
+    · have hm' : algebraMap _ B (Ideal.Quotient.mk
+          (RingHom.ker (ψ : MvPolynomial (Fin n) A →+* B)) t') ∈ maximalIdeal B := hm
       rw [hψ', hmk, ht'] at hm'
       exact (mem_maximalIdeal _).mp hm' t.property
     · change b * ψ' (Ideal.Quotient.mk _ t') = ψ' (Ideal.Quotient.mk _ y')

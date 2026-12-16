@@ -91,7 +91,7 @@ theorem IsWeightedHomogeneous.pderiv_eq_zero_of_lt {d : ι → ℕ} {n : ℕ} {i
     pderiv i φ = 0 := by
   classical
   ext a
-  rw [coeff_pderiv, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [coeff_pderiv, AddMonoidAlgebra.coeff_zero, zero_apply]
   have hz : φ.coeff (a + Finsupp.single i 1) = 0 := by
     by_contra hc
     have hw := hφ hc
@@ -210,9 +210,10 @@ theorem exists_fin_isWeightedHomogeneous_span_ker [Finite ι] [IsNoetherianRing 
     ∃ (m : ℕ) (F : Fin m → MvPolynomial ι R) (e : Fin m → ℕ),
       (∀ j, (F j).IsWeightedHomogeneous d (e j)) ∧
         Ideal.span (Set.range F) =
-          RingHom.ker (aeval x : MvPolynomial ι R →ₐ[R] S) := by
+          RingHom.ker (aeval (R := R) x : MvPolynomial ι R →+* S) := by
   classical
-  set K : Ideal (MvPolynomial ι R) := RingHom.ker (aeval x : MvPolynomial ι R →ₐ[R] S) with hK
+  set K : Ideal (MvPolynomial ι R) := RingHom.ker (aeval (R := R) x : MvPolynomial ι R →+* S)
+    with hK
   obtain ⟨s, hs⟩ := (isNoetherian_def.mp (inferInstance : IsNoetherian _ _) K)
   -- the finite index set of all weighted homogeneous components of all chosen generators
   set T : {p : MvPolynomial ι R // p ∈ s} → Finset ℕ :=
@@ -273,7 +274,7 @@ structure WeightedHomogeneousPresentation (R : Type u) (S : Type v) [CommRing R]
     ∀ j, (relation j).IsWeightedHomogeneous varDegree (relDegree j)
   /-- The relations generate the kernel of the presentation. -/
   span_range_relation_eq_ker :
-    Ideal.span (Set.range relation) = RingHom.ker (aeval val : MvPolynomial ι R →ₐ[R] S)
+    Ideal.span (Set.range relation) = RingHom.ker (aeval (R := R) val : MvPolynomial ι R →+* S)
 
 namespace WeightedHomogeneousPresentation
 
@@ -283,7 +284,7 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 /-- A relation of a presentation evaluates to zero at the chosen generators. -/
 theorem aeval_val_relation (P : WeightedHomogeneousPresentation R S 𝒜 ι σ) (j : σ) :
     aeval P.val (P.relation j) = 0 := by
-  have hmem : P.relation j ∈ RingHom.ker (aeval P.val : MvPolynomial ι R →ₐ[R] S) := by
+  have hmem : P.relation j ∈ RingHom.ker (aeval (R := R) P.val : MvPolynomial ι R →+* S) := by
     rw [← P.span_range_relation_eq_ker]
     exact Ideal.subset_span ⟨j, rfl⟩
   exact hmem

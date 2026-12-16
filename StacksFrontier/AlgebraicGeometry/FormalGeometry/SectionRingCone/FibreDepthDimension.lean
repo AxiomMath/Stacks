@@ -887,7 +887,7 @@ theorem coreToAtPrime_degreeZeroAlgebraMap (c : k) :
       (homogeneousCompl_le_comap 𝒜 p) (HomogeneousLocalization.mk _)).val
     rw [HomogeneousLocalization.map_mk]
     rfl
-  rw [coreToAtPrime, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, he]
+  rw [coreToAtPrime, RingHom.comp_apply, RingEquiv.coe_toRingHom, he]
   change degreeZeroToAtPrime 𝒜 p (degreeZeroFraction (hk c) SetLike.GradedOne.one_mem
     (homogeneousCompl 𝒜 p).one_mem) = _
   rw [degreeZeroToAtPrime_fraction, IsScalarTower.algebraMap_apply k A (Localization.AtPrime p)]

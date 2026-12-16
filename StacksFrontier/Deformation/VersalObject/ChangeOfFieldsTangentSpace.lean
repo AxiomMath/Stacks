@@ -1635,7 +1635,7 @@ public noncomputable def tangentSpaceChangeOfFields
     have hx : cast (congrArg (fun H => H.obj V) L.forget_comp) (e V x) =
         tangentTensorToChangedAt S 𝓕 hp hS2 V x := by
       change cast _ (cast _ _) = _
-      simp only [cast_cast, cast_eq]
+      simp only [cast_cast, cast_eq, Equiv.toFun_as_coe]
     rw [hx]
     exact tangentTensorToChangedAt_naturality S 𝓕 hp hS2 f x)
   exact (tangentTensorUnitEquiv S (ModuleCat.of S.k T)).trans <|

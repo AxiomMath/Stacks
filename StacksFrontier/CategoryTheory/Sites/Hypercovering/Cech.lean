@@ -103,12 +103,6 @@ private theorem ofArrows_congr {T : C} {ι : Type*} {A B : ι → C} (gA : ∀ i
 private theorem isIso_left {X : C} {A B : Over X} (φ : A ⟶ B) [IsIso φ] : IsIso φ.left :=
   inferInstanceAs (IsIso ((Over.forget X).map φ))
 
-/-- The underlying morphism of an `eqToHom` of objects over `X`. -/
-private theorem eqToHom_left {X : C} {A B : Over X} (h : A = B) :
-    (eqToHom h).left = eqToHom (congrArg Comma.left h) := by
-  subst h
-  simp
-
 /-- The morphisms to a terminal object of a slice category out of two equal objects. -/
 private theorem left_from_eq {X : C} {t : Over X} (hT : IsTerminal t) {Y Y' : Over X}
     (h : Y' = Y) :

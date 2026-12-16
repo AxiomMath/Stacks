@@ -433,7 +433,7 @@ public noncomputable def irreducibleComponentsThrough_equiv_of_isOpenEmbedding
 public noncomputable def minimalPrimes_equiv_of_ringEquiv
     {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S) :
     minimalPrimes R ≃ minimalPrimes S where
-  toFun p := ⟨p.val.map e, by
+  toFun p := ⟨p.val.map (e : R →+* S), by
     have hp : Minimal Ideal.IsPrime p.val := (IsMinimalPrime.iff_minimal p.val).mp p.property
     apply (IsMinimalPrime.iff_minimal _).mpr
     rw [minimal_iff] at hp ⊢
@@ -441,32 +441,36 @@ public noncomputable def minimalPrimes_equiv_of_ringEquiv
     refine ⟨Ideal.map_isPrime_of_equiv e, ?_⟩
     intro q hq hqle
     have : q.IsPrime := hq
-    have hq' : (q.comap e).IsPrime := Ideal.IsPrime.comap e
-    have hq'le : q.comap e ≤ p.val := calc
-      q.comap e ≤ (p.val.map e).comap e := e.idealComapOrderIso.monotone hqle
-      _ = p.val := Ideal.comap_map_of_bijective e e.bijective
+    have hq' : (q.comap (e : R →+* S)).IsPrime := Ideal.IsPrime.comap (e : R →+* S)
+    have hq'le : q.comap (e : R →+* S) ≤ p.val := calc
+      q.comap (e : R →+* S) ≤ (p.val.map (e : R →+* S)).comap (e : R →+* S) :=
+          e.idealComapOrderIso.monotone hqle
+      _ = p.val := Ideal.comap_map_of_bijective (e : R →+* S) e.bijective
     calc
-      p.val.map e = (q.comap e).map e := congrArg (fun I : Ideal R => I.map e) (hp.2 hq' hq'le)
-      _ = q := Ideal.map_comap_of_surjective e e.surjective q
+      p.val.map (e : R →+* S) = (q.comap (e : R →+* S)).map (e : R →+* S) :=
+          congrArg (fun I : Ideal R => I.map (e : R →+* S)) (hp.2 hq' hq'le)
+      _ = q := Ideal.map_comap_of_surjective (e : R →+* S) e.surjective q
     ⟩
-  invFun q := ⟨q.val.comap e, by
+  invFun q := ⟨q.val.comap (e : R →+* S), by
     have hq : Minimal Ideal.IsPrime q.val := (IsMinimalPrime.iff_minimal q.val).mp q.property
     apply (IsMinimalPrime.iff_minimal _).mpr
     rw [minimal_iff] at hq ⊢
     have : q.val.IsPrime := hq.1
-    refine ⟨Ideal.IsPrime.comap e, ?_⟩
+    refine ⟨Ideal.IsPrime.comap (e : R →+* S), ?_⟩
     intro p hp hple
     have : p.IsPrime := hp
-    have hp' : (p.map e).IsPrime := Ideal.map_isPrime_of_equiv e
-    have hple' : p.map e ≤ q.val := calc
-      p.map e ≤ (q.val.comap e).map e := e.idealComapOrderIso.symm.monotone hple
-      _ = q.val := Ideal.map_comap_of_surjective e e.surjective q.val
+    have hp' : (p.map (e : R →+* S)).IsPrime := Ideal.map_isPrime_of_equiv e
+    have hple' : p.map (e : R →+* S) ≤ q.val := calc
+      p.map (e : R →+* S) ≤ (q.val.comap (e : R →+* S)).map (e : R →+* S) :=
+          e.idealComapOrderIso.symm.monotone hple
+      _ = q.val := Ideal.map_comap_of_surjective (e : R →+* S) e.surjective q.val
     calc
-      q.val.comap e = (p.map e).comap e := congrArg (fun I : Ideal S => I.comap e) (hq.2 hp' hple')
-      _ = p := Ideal.comap_map_of_bijective e e.bijective
+      q.val.comap (e : R →+* S) = (p.map (e : R →+* S)).comap (e : R →+* S) :=
+          congrArg (fun I : Ideal S => I.comap (e : R →+* S)) (hq.2 hp' hple')
+      _ = p := Ideal.comap_map_of_bijective (e : R →+* S) e.bijective
     ⟩
-  left_inv p := Subtype.ext (Ideal.comap_map_of_bijective e e.bijective)
-  right_inv q := Subtype.ext (Ideal.map_comap_of_surjective e e.surjective q.val)
+  left_inv p := Subtype.ext (Ideal.comap_map_of_bijective (e : R →+* S) e.bijective)
+  right_inv q := Subtype.ext (Ideal.map_comap_of_surjective (e : R →+* S) e.surjective q.val)
 
 /-- The irreducible components containing a point, as a subtype of `irreducibleComponents`
 rather than as a subtype of `Set`. -/

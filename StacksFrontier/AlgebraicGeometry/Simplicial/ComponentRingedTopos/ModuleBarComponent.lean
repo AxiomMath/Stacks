@@ -154,7 +154,9 @@ def moduleBarProjection {n m : SimplexCategory} (φ : n ⟶ m) :
     (componentModuleRestriction S O m).obj (moduleBarSheaf M n) ⟶
       (componentModuleRestriction S O m).obj M :=
   ⟨PresheafOfModules.homMk
-    { app := fun U => AddCommGrpCat.ofHom (Finsupp.applyAddHom (barLabel φ U.unop))
+    { app := fun U => AddCommGrpCat.ofHom (FunLike.evalAddMonoidHom
+        ((simplexIndices.{u, u} S n).obj (Opposite.op ((componentFunctor S m).obj U.unop)) →₀
+          M.val.obj (Opposite.op ((componentFunctor S m).obj U.unop))) (barLabel φ U.unop))
       naturality := by
         intro U V g
         ext x
@@ -221,7 +223,7 @@ theorem sum_moduleBarProjection_comp_moduleBarSummand :
   change ∑ φ : n ⟶ m, Finsupp.single (barLabel φ U.unop) (y (barLabel φ U.unop)) = y
   ext a
   obtain ⟨ψ, rfl⟩ := barLabel_surjective U.unop a
-  rw [Finsupp.finsetSum_apply, Fintype.sum_eq_single ψ]
+  rw [sum_apply, Fintype.sum_eq_single ψ]
   · exact Finsupp.single_eq_same
   · exact fun φ hφ => single_barLabel_apply_barLabel_of_ne hφ U.unop _
 

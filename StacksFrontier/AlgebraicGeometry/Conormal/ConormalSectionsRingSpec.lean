@@ -129,10 +129,6 @@ namespace Stacks.Conormal
 
 variable (R : CommRingCat.{u}) (I : Ideal R)
 
-/-- `Spec(R ⧸ I) ⟶ Spec R` is a closed immersion, the quotient map being surjective. -/
-instance isClosedImmersion_quotImmersion : IsClosedImmersion (quotImmersion R I) :=
-  IsClosedImmersion.spec_of_surjective (quotHom I) Ideal.Quotient.mk_surjective
-
 /-- A closed immersion restricts to a closed immersion over `⊤`, which is the hypothesis the
 chart-level identification of [Stacks, Tag 0633] takes. -/
 theorem isClosedImmersion_resLE_top_quotImmersion :

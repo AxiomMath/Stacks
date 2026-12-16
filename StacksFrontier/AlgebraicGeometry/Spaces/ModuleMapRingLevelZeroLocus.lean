@@ -104,7 +104,7 @@ theorem descendsAlongAffineLimits_isZeroAt_of_ringLevelZeroLocus
   let := Q.addCommGroup_target
   let := Q.module_target
   intro I _ _ E c hc hE hpt hzero
-  obtain ⟨α, _, _, _, F, _⟩ := CategoryTheory.IsFiltered.exists_directed_final Iᵒᵖ
+  obtain ⟨α, _, _, _, F, _⟩ := CategoryTheory.IsFiltered.exists_directed Iᵒᵖ
   have hc' : IsLimit ((D.testScheme.mapCone c).whisker F.leftOp) :=
     (Functor.Initial.isLimitWhiskerEquiv F.leftOp (D.testScheme.mapCone c)).symm hc
   have : ∀ a : αᵒᵖ, IsAffine ((F.leftOp ⋙ E ⋙ D.testScheme).obj a) := fun a ↦ hE _

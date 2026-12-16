@@ -139,7 +139,7 @@ public def genericFiberIsoFiberBot :
 isomorphic to the smooth curve `C`. -/
 public theorem isIntegral_fiber_genericPoint :
     IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) := by
-  have hC : IsIntegral S.C := inferInstance
+  have hC : IsIntegral S.C := S.isCurve.toIsVariety.toIsIntegral
   have hgen : IsIntegral S.genericFiber := IsIntegral.of_isIso S.genericFiberIso.hom
   have hBot : IsIntegral (S.X_to_R.fiber (⊥ : PrimeSpectrum S.R)) :=
     IsIntegral.of_isIso S.genericFiberIsoFiberBot.hom

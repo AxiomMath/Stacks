@@ -242,7 +242,7 @@ section Cochains
 
 open CochainComplex.HomComplex Stacks.AbelianInternalHom
 
-attribute [local instance] moduleCat_hasLimitsOfSize
+attribute [local instance] ModuleCat.hasLimitsOfSize
 
 variable {X : Scheme.{u}} (W : X.Etale) {Λ : Type} [Ring Λ] {n : ℕ} (ψ : ZMod n →+* Λ)
 

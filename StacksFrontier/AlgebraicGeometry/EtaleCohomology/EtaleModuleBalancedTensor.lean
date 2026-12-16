@@ -96,7 +96,7 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape
 attribute [local instance] balancedTensorFunctor_additive balancedTensorFunctor_isLeftAdjoint
-  HasDerivedCategory.standard moduleCat_hasLimitsOfSize etaleModules_ab5OfSize
+  HasDerivedCategory.standard ModuleCat.hasLimitsOfSize etaleModules_ab5OfSize
 
 /-! ### The tensor bifunctor on sheaves -/
 

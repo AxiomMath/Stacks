@@ -49,7 +49,7 @@ theorem ιMulti_ne_zero_of_linearIndependent {n : ℕ} {v : Fin n → V}
     congr 1
     ext i j
     simp [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply,
-      Matrix.one_apply]
+      Matrix.one_apply, eq_comm]
   have hne : exteriorPower.ιMulti K n b ≠ 0 := fun h => by simp [h] at h1
   rw [← hb, ← exteriorPower.map_apply_ιMulti]
   exact fun h => hne (exteriorPower.map_injective_field (Submodule.injective_subtype _)

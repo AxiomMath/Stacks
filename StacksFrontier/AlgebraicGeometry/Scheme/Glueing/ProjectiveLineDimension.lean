@@ -93,6 +93,7 @@ instance projectiveLineXChart_isDominant : IsDominant (projectiveLineXChart k) :
 
 /-- The projective line over a field is a variety over that field. -/
 instance projectiveLine_isVariety : IsVariety k (projectiveLine k ↘ Spec (.of k)) where
+  toIsIntegral := inferInstance
 
 /-- **The projective line over a field is a curve**: a variety of Krull dimension one. -/
 instance projectiveLine_isCurve : IsCurve k (projectiveLine k ↘ Spec (.of k)) where

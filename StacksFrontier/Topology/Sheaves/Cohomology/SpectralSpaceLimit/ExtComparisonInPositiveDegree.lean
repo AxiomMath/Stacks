@@ -339,8 +339,8 @@ open TopologicalSpace Stacks.Cohomology.AbelianColimit
 
 /-! #### Two reassociation helpers
 
-As with `Stacks.Cohomology.ExtComparison.assoc₂` and `assoc₃`, these are stated in an abstract
-category so that no foreign constant is traversed, and they are applied by `exact` rather than by
+As with `Stacks.Cohomology.ExtComparison.assoc₃`, these are stated in an abstract category so
+that no foreign constant is traversed, and they are applied by `exact` rather than by
 `rw`: the goals they rearrange contain spelling crossings that a rewriting tactic cannot build a
 motive across. -/
 
@@ -640,8 +640,8 @@ theorem isCohomologyMap_extSpacePullbackMap_succ_of_comparison (n : ℕ)
   · refine ι_comp_pushforwardAdjunctComplex_f_zero f φ _ _ _ _ _ ?_
     exact ((Category.assoc _ _ _).symm.trans
       (congrArg (fun w => w ≫ g.f 0) hχ₀)).trans hg0
-  · have k3 := (assoc₂ _ _ ((H'isoRightDerivedSections U (n + 1)).inv.app F)).symm.trans
-      ((whiskerRightEq (extSpacePullbackMap_succ_eq f φ V U h n χ₀ hχ₀ g hg) _).trans
+  · have k3 := (Category.assoc _ _ ((H'isoRightDerivedSections U (n + 1)).inv.app F)).symm.trans
+      ((eq_whisker (extSpacePullbackMap_succ_eq f φ V U h n χ₀ hχ₀ g hg) _).trans
         (assoc₄ _ _ _ _ _))
     rw [Iso.hom_inv_id_app, Category.comp_id] at k3
     exact k3

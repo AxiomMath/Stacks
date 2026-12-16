@@ -120,7 +120,17 @@ private theorem isFinitePresentation_of_isFinite_presentation
     eCat.toAdjunction.isContinuous_of_isCocontinuous (J.over U) J
   let e := SheafOfModules.pushforwardPushforwardEquivalence eCat
     (S := R.over U) (R := R) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardIdHom_hom,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+      exact R.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, SheafOfModules.pushforwardIdHom_hom,
+        PresheafOfModules.pushforwardIdHom_app]
+      exact R.obj.map_id _)
   have : CategoryTheory.Limits.PreservesColimitsOfSize.{w, w} e.functor :=
     CategoryTheory.Adjunction.isEquivalence_preservesColimits e.functor
   let P' : (e.functor.obj N).Presentation := P.map e.functor (.refl _)
@@ -146,6 +156,27 @@ private theorem isFinitePresentation_of_isFinite_presentation
   refine ⟨q, ⟨fun i => ?_⟩⟩
   let : P'.IsFinite := hP'
   exact inferInstanceAs ((P'.ofIsIso iso.hom).IsFinite)
+
+/-- Sheaves of modules on an iterated slice site `(C/X)/V` are sheaves of modules on the slice
+site `C/V.left`: the pushforwards along the two functors of `Over.iteratedSliceEquiv V` form an
+equivalence. -/
+private noncomputable def iteratedSliceModulesEquivalence
+    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
+    {X : C} (V : Over X) :
+    SheafOfModules.{w} (R.over V.left) ≌ SheafOfModules.{w} ((R.over X).over V) :=
+  SheafOfModules.pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv V)
+    (S := (R.over X).over V) (R := R.over V.left) (𝟙 _) (𝟙 _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, SheafOfModules.pushforwardIdHom_hom,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+      exact R.obj.map_id _)
+    (by
+      ext : 3
+      simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+        Functor.sheafPushforwardContinuousNatTrans_app_hom, SheafOfModules.pushforwardIdHom_hom,
+        PresheafOfModules.pushforwardIdHom_app]
+      exact R.obj.map_id _)
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{w} R)
@@ -186,10 +217,7 @@ theorem isFinitePresentation_iff_exists_cover_isFinitePresentation
         X ij := ((D ij.1).X ij.2).left
         coversTop := hU.over (fun i => (D i).coversTop)
         presentation ij := by
-          letI e := SheafOfModules.pushforwardPushforwardEquivalence
-            (Over.iteratedSliceEquiv ((D ij.1).X ij.2))
-            (S := (R.over _).over _) (R := R.over _) (𝟙 _) (𝟙 _)
-            (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+          letI e := iteratedSliceModulesEquivalence (R := R) ((D ij.1).X ij.2)
           exact (((D ij.1).presentation ij.2).map e.inverse (.refl _)).ofIsIso
             (e.fullyFaithfulFunctor.preimageIso
               (by exact e.counitIso.app ((M.over (U ij.1)).over ((D ij.1).X ij.2)))).hom }

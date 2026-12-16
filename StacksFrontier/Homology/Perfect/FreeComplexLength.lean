@@ -188,7 +188,7 @@ lemma eq_zero_of_forall_extendScalars_residueField_map_eq_zero [IsReduced R]
   ext x
   let b := Module.Free.chooseBasis R N
   refine b.ext_elem fun j => ?_
-  simp only [ModuleCat.hom_zero, LinearMap.zero_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [ModuleCat.hom_zero, LinearMap.zero_apply, map_zero, FunLike.coe_zero, Pi.zero_apply]
   refine IsReduced.eq_zero _ ((mem_nilradical).1 ?_)
   rw [nilradical_eq_sInf, Ideal.mem_sInf]
   intro p (hp : p.IsPrime)
